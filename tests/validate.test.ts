@@ -80,6 +80,20 @@ test('Overall：位置加權，明星 > 角色球員；Potential 年齡曲線', 
   assert.equal(estimatePotential(80, 32), 80);
 });
 
+test('小樣本修正：高上場時間的傷病球季不應被大幅打折（2026-12-07，2K 校準回歸）', () => {
+  // Tatum 式：只打 16 場但每場 32.6 分鐘，21.8 分 10 籃板 5.3 助攻，Overall 應 ≥ 86。
+  // 誠實上限：他 2K 的 94 是吃過去幾季的名聲＋41% 命中率的 16 場球季算不出 94，
+  // 單季數據公式的上限約 87，再往上只能手動錨定（見回報）。
+  const tatum = ratingsFromStats('SF', { gp: 16, mpg: 32.6, ppg: 21.8, rpg: 10, apg: 5.3, spg: 1.4, bpg: 0.2, fgPct: 0.411, threePct: 0.329, ftPct: 0.823 }, 28);
+  assert.ok(computeOverall('SF', tatum) >= 86, `Tatum 式 OVR ${computeOverall('SF', tatum)} 應 ≥ 86`);
+  // Giannis 式：36 場 28.9 分鐘，27.6 分 9.8 籃板，Overall 應 ≥ 90（2K 給 97，單季公式約 91）
+  const giannis = ratingsFromStats('PF', { gp: 36, mpg: 28.9, ppg: 27.6, rpg: 9.8, apg: 5.4, spg: 0.9, bpg: 0.7, fgPct: 0.624, threePct: 0.333, ftPct: 0.65 }, 31);
+  assert.ok(computeOverall('PF', giannis) >= 90, `Giannis 式 OVR ${computeOverall('PF', giannis)} 應 ≥ 90`);
+  // 但低上場時間的小樣本仍要打折（3 場 8 分鐘不應變明星）
+  const tiny = ratingsFromStats('SG', { gp: 3, mpg: 8, ppg: 25, rpg: 4, apg: 4, spg: 1, bpg: 0.3, fgPct: 0.47, threePct: 0.38, ftPct: 0.85 }, 24);
+  assert.ok(computeOverall('SG', tiny) < 80, `3 場小樣本 OVR ${computeOverall('SG', tiny)} 應 < 80`);
+});
+
 test('Overall 校準：巨星數據應算出 90+，角色球員在 70 上下（2026-12-07 實測回歸）', () => {
   const jokic = ratingsFromStats('C', { gp: 65, mpg: 34.8, ppg: 27.7, rpg: 12.9, apg: 10.7, spg: 1.4, bpg: 0.8, fgPct: 0.569, threePct: 0.38, ftPct: 0.831 }, 31);
   const jokicOvr = computeOverall('C', jokic);

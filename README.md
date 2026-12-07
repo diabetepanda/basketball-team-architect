@@ -16,7 +16,7 @@
 
 ## 名單快照
 - 基準：2026-12-07 當日名單（季中），非開季日。
-- Overall 分布：中位數 76、最高 96、最低 55；≥90 共 9 人（Doncic 96、Jokic 95、SGA 95、Cade 94、Maxey 93、Murray 92、Wembanyama 92、Harden 91、Brunson 90）。
+- Overall 分布（2026-12-07 第二次校準後）：中位數 75、最高 97、最低 55；≥90 共 20 人（Cade／Jokic／Luka／SGA 97、Wemby 96、Maxey 95）。
 - 已知限制：26 人無 2025-26 出賽數據（能力值以位置先驗估算，可能低估）；Giannis（36 場）、Curry（43 場）因樣本小被往下拉；wingspan 全部未知；13 名雙向球員年薪以 $636,000 估算；灰熊總薪資 $119.8M 低於最低薪資線（重建期原貌）。
 - 重磅交易皆經 Reuters／ESPN／AP 交叉確認：Giannis→熱火、Jaylen Brown＋LeBron→76 人、Trae Young＋AD→巫師、Kawhi→暴龍、Harden→騎士、Morant→拓荒者、LaMelo→灰狼。
 

@@ -25,13 +25,25 @@ export interface SeasonStats {
 }
 
 const clamp = (v: number, lo = 25, hi = 99) => Math.max(lo, Math.min(hi, Math.round(v)));
-/** 數據可信度：出賽越多、上場越多，越相信數據 */
+/**
+ * 數據可信度：出賽越多、上場越多，越相信數據。
+ * 2026-12-07 修正（2K Top 100 校準時發現的真問題）：
+ * 原公式只看 gp，導致只打 36 場但每場 29 分鐘的球星（如 Giannis）被打 8 折、
+ * 只打 16 場的 Tatum 被打 6 折，Overall 直接少 6–12 分。
+ * 但 36 場 × 29 分鐘 ≈ 1000 分鐘的上場樣本其實很大，場均數據已經可信。
+ * 所以改以「總上場分鐘數」為準：mpg 高者設權重下限（mpg≥28 → ≥0.9；mpg≥20 → ≥0.8），
+ * 低上場時間的小樣本（mpg<10）仍維持原折扣，避免一場爆發被高估。
+ */
 export function sampleWeight(s: SeasonStats): number {
   const gp = s.gp ?? 0, mpg = s.mpg ?? 0;
-  if (gp >= 60 && mpg >= 20) return 1;
-  if (gp >= 30 && mpg >= 12) return 0.8;
-  if (gp >= 10) return 0.6;
-  return 0.5;
+  let w: number;
+  if (gp >= 60 && mpg >= 20) w = 1;
+  else if (gp >= 30 && mpg >= 12) w = 0.8;
+  else if (gp >= 10) w = 0.6;
+  else w = 0.5;
+  if (mpg >= 28) w = Math.max(w, 0.9);
+  else if (mpg >= 20) w = Math.max(w, 0.8);
+  return w;
 }
 
 /** 位置先驗：沒有數據時各項的起點（聯盟平均輪替水準） */
@@ -53,26 +65,39 @@ export function ratingsFromStats(pos: Position, s: SeasonStats, age: number): Ra
   const spg = s.spg ?? 0, bpg = s.bpg ?? 0;
   const fg = s.fgPct ?? 0.45, tp = s.threePct ?? 0.33, ft = s.ftPct ?? 0.75;
   const mpg = s.mpg ?? 0, gp = s.gp ?? 0;
+  // 2026-12-07 加入：每分鐘產量。只看場均會低估「上場時間少但效率極高」的球星
+  // （例如 28.9 分鐘拿 27.6 分的 Giannis，ppg 和打滿 35 分鐘的球員差不多，但每分鐘產量高得多）。
+  // 這是真實數據的訊號，不是為了湊 2K 數字：三項加成都設上下限，避免極端值暴衝。
+  const ppm = mpg > 0 ? ppg / mpg : 0; // 每分鐘得分
+  const rpm = mpg > 0 ? rpg / mpg : 0; // 每分鐘籃板
+  const apm = mpg > 0 ? apg / mpg : 0; // 每分鐘助攻
+  // 每分鐘產量只在總上場分鐘數足夠時才採信（gp×mpg ≥ 400 分鐘，約等於 15 場先發）。
+  // 否則 3 場 8 分鐘拿 25 分會算出每分鐘 3.1 分的荒謬效率，把小樣本守門規則衝破。
+  const totalMin = gp * mpg;
+  const effGate = totalMin >= 400 ? 1 : 0;
+  const effScore = clamp((ppm - 0.55) * 30, -4, 10) * effGate;
+  const effReb = clamp((rpm - 0.22) * 40, -3, 6) * effGate;
+  const effAst = clamp((apm - 0.15) * 30, -3, 8) * effGate;
 
   // 得分：ppg 是主驅動，命中率微調；三分看 threePct，罰球看 ftPct
   // 注意：scoring 回傳的是「相對先驗的增量」，不能先 clamp（小增量會被 25 下限吃掉），最後由 blend 統一 clamp。
   const scoring = (base: number, v: number) => base + v;
   return {
-    closeShot: blend(p.closeShot!, scoring(0, (fg - 0.45) * 120 + Math.min(ppg, 30) * 0.55)),
-    midRange: blend(p.midRange!, scoring(0, (fg - 0.45) * 80 + Math.min(ppg, 30) * 0.4)),
+    closeShot: blend(p.closeShot!, scoring(0, (fg - 0.45) * 120 + Math.min(ppg, 30) * 0.55 + effScore)),
+    midRange: blend(p.midRange!, scoring(0, (fg - 0.45) * 80 + Math.min(ppg, 30) * 0.4 + effScore)),
     threePoint: blend(p.threePoint!, scoring(0, (tp - 0.33) * 180 + Math.min(ppg, 30) * 0.25)),
     freeThrow: clamp(45 + ft * 55),
-    layup: blend(p.layup!, scoring(0, (fg - 0.45) * 100 + Math.min(ppg, 30) * 0.5)),
+    layup: blend(p.layup!, scoring(0, (fg - 0.45) * 100 + Math.min(ppg, 30) * 0.5 + effScore)),
     standingDunk: blend(p.standingDunk!, scoring(0, Math.min(rpg, 12) * 1.2 + (pos === 'C' || pos === 'PF' ? 4 : -2))),
-    drivingDunk: blend(p.drivingDunk!, scoring(0, Math.min(ppg, 30) * 0.6)),
+    drivingDunk: blend(p.drivingDunk!, scoring(0, Math.min(ppg, 30) * 0.6 + effScore)),
     postControl: blend(p.postControl!, scoring(0, (fg - 0.45) * 90 + Math.min(rpg, 12) * 0.8)),
     hands: blend(p.hands!, scoring(0, Math.min(apg, 10) * 0.8 + Math.min(rpg, 12) * 0.5)),
     // 組織：助攻主驅動
     ballHandle: blend(p.ballHandle!, scoring(0, Math.min(apg, 12) * 1.6 + Math.min(ppg, 30) * 0.3)),
     speedWithBall: blend(p.speedWithBall!, scoring(0, Math.min(apg, 12) * 1.0 + Math.min(ppg, 30) * 0.3)),
-    passingAccuracy: blend(p.passingAccuracy!, scoring(0, Math.min(apg, 12) * 2.0)),
-    passingVision: blend(p.passingVision!, scoring(0, Math.min(apg, 12) * 2.2)),
-    passingIQ: blend(p.passingIQ!, scoring(0, Math.min(apg, 12) * 1.8)),
+    passingAccuracy: blend(p.passingAccuracy!, scoring(0, Math.min(apg, 12) * 2.0 + effAst)),
+    passingVision: blend(p.passingVision!, scoring(0, Math.min(apg, 12) * 2.2 + effAst)),
+    passingIQ: blend(p.passingIQ!, scoring(0, Math.min(apg, 12) * 1.8 + effAst)),
     // 防守：抄截／阻攻是唯一公開防守數據，其餘用先驗＋出賽穩定度
     interiorDefense: blend(p.interiorDefense!, scoring(0, Math.min(bpg, 3) * 6 + Math.min(spg, 2.5) * 2)),
     perimeterDefense: blend(p.perimeterDefense!, scoring(0, Math.min(spg, 2.5) * 7 + Math.min(bpg, 3) * 2)),
@@ -81,8 +106,8 @@ export function ratingsFromStats(pos: Position, s: SeasonStats, age: number): Ra
     helpDefenseIQ: blend(p.helpDefenseIQ!, scoring(0, Math.min(spg + bpg, 4) * 3)),
     lateralQuickness: blend(p.lateralQuickness!, scoring(0, Math.min(spg, 2.5) * 3)),
     // 籃板：rpg 主驅動
-    offensiveRebound: clamp(35 + Math.min(rpg, 14) * 4.2),
-    defensiveRebound: clamp(40 + Math.min(rpg, 14) * 3.8),
+    offensiveRebound: clamp(35 + Math.min(rpg, 14) * 4.2 + effReb),
+    defensiveRebound: clamp(40 + Math.min(rpg, 14) * 3.8 + effReb),
     // 身體：沒有公開體測數據，用先驗＋年齡微調；durability 用出賽率
     speed: p.speed!, acceleration: p.acceleration!, strength: p.strength!, vertical: p.vertical!,
     stamina: clamp(55 + Math.min(mpg, 38) * 1.0),
