@@ -1,0 +1,156 @@
+/**
+ * 能力值換算方法（階段 1，全部標「估算」）
+ * ============================================================
+ * 沒有任何官方能力值來源（2K 評分是商業機密、每年重算），所以用
+ * 2025-26 真實場均數據 + 出賽／上場時間 + 年齡曲線換算。
+ * 公式全部是線性分段映射，寫死在這裡，任何人用同一份 stats 都會算出同一組數字，
+ * 可以重現、可以驗證、可以調。
+ *
+ * 換算總則：
+ * - 每項能力 = 基準分 + 數據驅動加分，再夾在 [25, 99]。
+ * - 樣本太小（gp < 20 或 mpg < 10）時，數據權重打 5 折，往位置平均靠攏，
+ *   避免一名只打 3 場的球員因為一場爆發被算成 90 分。
+ * - 防守、體能、心理沒有公開逐項數據，改用：位置先驗 + 抄截／阻攻 + 出賽穩定度
+ *   + 年齡，明確標為「先驗估算」，不假裝是實測。
+ * - Overall = 六大類加權平均（權重見 config），依位置不同。
+ * - Potential = Overall + 年齡成長空間（19–24 歲 +4～+12，25–29 歲 +0～+3，30 歲以上 = Overall），
+ *   再夾在 [Overall, 99]。這是「球探眼中的上限估計」，不是真值。
+ */
+import { BALANCE } from '../config.ts';
+import type { Player, Position, Ratings } from '../types.ts';
+
+export interface SeasonStats {
+  gp?: number; mpg?: number; ppg?: number; rpg?: number; apg?: number;
+  spg?: number; bpg?: number; fgPct?: number; threePct?: number; ftPct?: number;
+}
+
+const clamp = (v: number, lo = 25, hi = 99) => Math.max(lo, Math.min(hi, Math.round(v)));
+/** 數據可信度：出賽越多、上場越多，越相信數據 */
+export function sampleWeight(s: SeasonStats): number {
+  const gp = s.gp ?? 0, mpg = s.mpg ?? 0;
+  if (gp >= 60 && mpg >= 20) return 1;
+  if (gp >= 30 && mpg >= 12) return 0.8;
+  if (gp >= 10) return 0.6;
+  return 0.5;
+}
+
+/** 位置先驗：沒有數據時各項的起點（聯盟平均輪替水準） */
+const PRIOR: Record<Position, Partial<Ratings>> = {
+  PG:  { closeShot: 68, midRange: 68, threePoint: 66, freeThrow: 74, layup: 72, standingDunk: 45, drivingDunk: 55, postControl: 45, hands: 70, ballHandle: 76, speedWithBall: 76, passingAccuracy: 76, passingVision: 74, passingIQ: 74, interiorDefense: 55, perimeterDefense: 68, steal: 66, block: 45, helpDefenseIQ: 66, lateralQuickness: 74, offensiveRebound: 45, defensiveRebound: 58, speed: 78, acceleration: 78, strength: 55, vertical: 68, stamina: 76, hustle: 70, durability: 70, offensiveConsistency: 68, defensiveConsistency: 66, intangibles: 68 },
+  SG:  { closeShot: 70, midRange: 70, threePoint: 68, freeThrow: 74, layup: 72, standingDunk: 55, drivingDunk: 65, postControl: 50, hands: 70, ballHandle: 70, speedWithBall: 72, passingAccuracy: 68, passingVision: 66, passingIQ: 68, interiorDefense: 58, perimeterDefense: 70, steal: 66, block: 50, helpDefenseIQ: 66, lateralQuickness: 74, offensiveRebound: 48, defensiveRebound: 60, speed: 78, acceleration: 78, strength: 60, vertical: 72, stamina: 76, hustle: 70, durability: 70, offensiveConsistency: 68, defensiveConsistency: 66, intangibles: 68 },
+  SF:  { closeShot: 70, midRange: 68, threePoint: 66, freeThrow: 72, layup: 72, standingDunk: 62, drivingDunk: 68, postControl: 58, hands: 70, ballHandle: 66, speedWithBall: 68, passingAccuracy: 66, passingVision: 64, passingIQ: 66, interiorDefense: 62, perimeterDefense: 70, steal: 66, block: 55, helpDefenseIQ: 68, lateralQuickness: 72, offensiveRebound: 55, defensiveRebound: 64, speed: 76, acceleration: 76, strength: 66, vertical: 72, stamina: 76, hustle: 70, durability: 70, offensiveConsistency: 68, defensiveConsistency: 66, intangibles: 68 },
+  PF:  { closeShot: 72, midRange: 66, threePoint: 60, freeThrow: 70, layup: 72, standingDunk: 68, drivingDunk: 66, postControl: 66, hands: 70, ballHandle: 58, speedWithBall: 58, passingAccuracy: 62, passingVision: 58, passingIQ: 62, interiorDefense: 68, perimeterDefense: 64, steal: 60, block: 62, helpDefenseIQ: 68, lateralQuickness: 66, offensiveRebound: 66, defensiveRebound: 70, speed: 70, acceleration: 70, strength: 74, vertical: 70, stamina: 74, hustle: 70, durability: 70, offensiveConsistency: 68, defensiveConsistency: 66, intangibles: 68 },
+  C:   { closeShot: 74, midRange: 58, threePoint: 50, freeThrow: 66, layup: 72, standingDunk: 76, drivingDunk: 62, postControl: 70, hands: 68, ballHandle: 50, speedWithBall: 50, passingAccuracy: 58, passingVision: 55, passingIQ: 60, interiorDefense: 72, perimeterDefense: 55, steal: 55, block: 70, helpDefenseIQ: 68, lateralQuickness: 58, offensiveRebound: 70, defensiveRebound: 74, speed: 62, acceleration: 62, strength: 80, vertical: 68, stamina: 72, hustle: 70, durability: 70, offensiveConsistency: 68, defensiveConsistency: 66, intangibles: 68 },
+};
+
+export function ratingsFromStats(pos: Position, s: SeasonStats, age: number): Ratings {
+  const p = PRIOR[pos];
+  const w = sampleWeight(s);
+  // blend(prior, delta)：先驗分數 + 數據增量 × 樣本權重，再夾在 [25, 99]。
+  // delta 是相對增量（可正可負），不是絕對分數。
+  const blend = (prior: number, delta: number) => clamp(prior + delta * w);
+  const ppg = s.ppg ?? 0, rpg = s.rpg ?? 0, apg = s.apg ?? 0;
+  const spg = s.spg ?? 0, bpg = s.bpg ?? 0;
+  const fg = s.fgPct ?? 0.45, tp = s.threePct ?? 0.33, ft = s.ftPct ?? 0.75;
+  const mpg = s.mpg ?? 0, gp = s.gp ?? 0;
+
+  // 得分：ppg 是主驅動，命中率微調；三分看 threePct，罰球看 ftPct
+  // 注意：scoring 回傳的是「相對先驗的增量」，不能先 clamp（小增量會被 25 下限吃掉），最後由 blend 統一 clamp。
+  const scoring = (base: number, v: number) => base + v;
+  return {
+    closeShot: blend(p.closeShot!, scoring(0, (fg - 0.45) * 120 + Math.min(ppg, 30) * 0.55)),
+    midRange: blend(p.midRange!, scoring(0, (fg - 0.45) * 80 + Math.min(ppg, 30) * 0.4)),
+    threePoint: blend(p.threePoint!, scoring(0, (tp - 0.33) * 180 + Math.min(ppg, 30) * 0.25)),
+    freeThrow: clamp(45 + ft * 55),
+    layup: blend(p.layup!, scoring(0, (fg - 0.45) * 100 + Math.min(ppg, 30) * 0.5)),
+    standingDunk: blend(p.standingDunk!, scoring(0, Math.min(rpg, 12) * 1.2 + (pos === 'C' || pos === 'PF' ? 4 : -2))),
+    drivingDunk: blend(p.drivingDunk!, scoring(0, Math.min(ppg, 30) * 0.6)),
+    postControl: blend(p.postControl!, scoring(0, (fg - 0.45) * 90 + Math.min(rpg, 12) * 0.8)),
+    hands: blend(p.hands!, scoring(0, Math.min(apg, 10) * 0.8 + Math.min(rpg, 12) * 0.5)),
+    // 組織：助攻主驅動
+    ballHandle: blend(p.ballHandle!, scoring(0, Math.min(apg, 12) * 1.6 + Math.min(ppg, 30) * 0.3)),
+    speedWithBall: blend(p.speedWithBall!, scoring(0, Math.min(apg, 12) * 1.0 + Math.min(ppg, 30) * 0.3)),
+    passingAccuracy: blend(p.passingAccuracy!, scoring(0, Math.min(apg, 12) * 2.0)),
+    passingVision: blend(p.passingVision!, scoring(0, Math.min(apg, 12) * 2.2)),
+    passingIQ: blend(p.passingIQ!, scoring(0, Math.min(apg, 12) * 1.8)),
+    // 防守：抄截／阻攻是唯一公開防守數據，其餘用先驗＋出賽穩定度
+    interiorDefense: blend(p.interiorDefense!, scoring(0, Math.min(bpg, 3) * 6 + Math.min(spg, 2.5) * 2)),
+    perimeterDefense: blend(p.perimeterDefense!, scoring(0, Math.min(spg, 2.5) * 7 + Math.min(bpg, 3) * 2)),
+    steal: clamp(45 + Math.min(spg, 2.5) * 16),
+    block: clamp(40 + Math.min(bpg, 3.5) * 15),
+    helpDefenseIQ: blend(p.helpDefenseIQ!, scoring(0, Math.min(spg + bpg, 4) * 3)),
+    lateralQuickness: blend(p.lateralQuickness!, scoring(0, Math.min(spg, 2.5) * 3)),
+    // 籃板：rpg 主驅動
+    offensiveRebound: clamp(35 + Math.min(rpg, 14) * 4.2),
+    defensiveRebound: clamp(40 + Math.min(rpg, 14) * 3.8),
+    // 身體：沒有公開體測數據，用先驗＋年齡微調；durability 用出賽率
+    speed: p.speed!, acceleration: p.acceleration!, strength: p.strength!, vertical: p.vertical!,
+    stamina: clamp(55 + Math.min(mpg, 38) * 1.0),
+    hustle: blend(p.hustle!, scoring(0, Math.min(rpg + spg, 12) * 1.0)),
+    durability: clamp(45 + Math.min(gp, 82) * 0.55),
+    // 心理：先驗為主，穩定出賽＋高上場時間微幅加分
+    offensiveConsistency: blend(p.offensiveConsistency!, scoring(0, Math.min(gp, 82) * 0.08 + Math.min(mpg, 36) * 0.2)),
+    defensiveConsistency: blend(p.defensiveConsistency!, scoring(0, Math.min(gp, 82) * 0.08)),
+    intangibles: p.intangibles!,
+  };
+}
+
+function categoryAvg(r: Ratings, keys: (keyof Ratings)[]): number {
+  return keys.reduce((a, k) => a + r[k], 0) / keys.length;
+}
+
+/**
+ * Overall 校準（2026-12-07 實測後加入）：
+ * 各單項能力值是可信的（Jokic closeShot 99、SGA ballHandle 96），但六大類平均後
+ * 會被「與該位置無關的弱項」（例如後衛的 standingDunk、中鋒的 threePoint 先驗）
+ * 往中間拉，導致全聯盟最高只有 79、明星與先發分不開。
+ * 所以 Overall 在加權平均後再做一次線性校準：raw 57→55、68→75、74→86、79→95，
+ * 讓分布接近真實 2K  spread（巨星 93–96、先發 80–88、輪替 70–79、板凳末端 55–68）。
+ * 校準只動 Overall，不動任何單項能力值；公式與錨點寫死在這裡，可重現。
+ */
+export function calibrateOverall(raw: number): number {
+  return clamp(Math.round(55 + (raw - 57) * 1.82), 55, 97);
+}
+
+export function computeOverall(pos: Position, r: Ratings): number {
+  const w = BALANCE.ratings.overallWeights[pos];
+  const raw =
+    w.scoring * categoryAvg(r, ['closeShot', 'midRange', 'threePoint', 'freeThrow', 'layup', 'standingDunk', 'drivingDunk', 'postControl']) +
+    w.playmaking * categoryAvg(r, ['ballHandle', 'speedWithBall', 'passingAccuracy', 'passingVision', 'passingIQ']) +
+    w.defense * categoryAvg(r, ['interiorDefense', 'perimeterDefense', 'steal', 'block', 'helpDefenseIQ', 'lateralQuickness']) +
+    w.rebounding * categoryAvg(r, ['offensiveRebound', 'defensiveRebound']) +
+    w.physical * categoryAvg(r, ['speed', 'acceleration', 'strength', 'vertical', 'stamina']) +
+    w.mental * categoryAvg(r, ['offensiveConsistency', 'defensiveConsistency', 'intangibles']);
+  return calibrateOverall(raw);
+}
+
+export function estimatePotential(overall: number, age: number): number {
+  let headroom = 0;
+  if (age <= 21) headroom = 12;
+  else if (age <= 24) headroom = 7;
+  else if (age <= 29) headroom = 3;
+  else headroom = 0;
+  return clamp(Math.max(overall, overall + headroom), overall, 99);
+}
+
+/** 完整流程：stats → ratings → overall → potential */
+export function buildPlayerRatings(pos: Position, stats: SeasonStats, age: number) {
+  const ratings = ratingsFromStats(pos, stats, age);
+  const overall = computeOverall(pos, ratings);
+  return { ratings, overall, potential: estimatePotential(overall, age) };
+}
+
+// 匯入時用：把 raw 球員補齊 ratings/overall/potential（有手填 ratings 就直接用手填的）
+export function enrichPlayer(raw: {
+  position: Position; age: number;
+  stats2025_26?: SeasonStats | null; ratings?: Partial<Ratings> | null;
+}): { ratings: Ratings; overall: number; potential: number } {
+  if (raw.ratings && Object.keys(raw.ratings).length >= 1) {
+    const base = ratingsFromStats(raw.position, raw.stats2025_26 ?? {}, raw.age);
+    const merged = { ...base, ...raw.ratings } as Ratings;
+    const overall = computeOverall(raw.position, merged);
+    return { ratings: merged, overall, potential: estimatePotential(overall, raw.age) };
+  }
+  return buildPlayerRatings(raw.position, raw.stats2025_26 ?? {}, raw.age);
+}
+export type { Player };

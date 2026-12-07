@@ -1,0 +1,289 @@
+/**
+ * 籃球球隊架構模擬 — 階段 1 資料模型
+ * ============================================================
+ * 設計原則（支撐全部 10 個階段，階段 1 只實作其中一部分）：
+ * - 所有關聯都用字串 ID 當外鍵，不用物件巢狀互相引用，避免循環與存檔爆炸。
+ * - 金額一律 USD 整數（分位以下捨去），避免浮點誤差。
+ * - 能力值一律 0–99 整數；Overall / Potential 由位置加權算出，不手填。
+ * - 凡是「玩家不該直接看到」的數值（真實潛力上限、球探誤差後的真值）都放在
+ *   hidden 欄位，UI 只讀 scouted / estimated，階段 6 選秀才會用到。
+ * - 每個實體都有 createdAt / updatedAt（ISO 字串），方便存檔比對與除錯。
+ * - 階段 1 尚未實作的欄位（如比賽逐回合、AI 個性細節）先留型別與預設值，
+ *   不在階段 1 的 UI 出現，但型別已定，後面階段不用改模型。
+ */
+
+// ------------------------------------------------------------------ 共用
+export type Position = 'PG' | 'SG' | 'SF' | 'PF' | 'C';
+export type Hand = 'R' | 'L';
+export type BadgeTier = 'bronze' | 'silver' | 'gold' | 'hof';
+export type StaffGrade = 'F' | 'D' | 'C' | 'B' | 'A' | 'A+';
+export type InjurySeverity = 'minor' | 'moderate' | 'major';
+export type ContractType = 'standard' | 'rookieScale' | 'twoWay' | 'tenDay' | 'minimum' | 'midLevel' | 'bird';
+export type TeamPhase = 'contender' | 'competitive' | 'rebuilding';
+export type AiPersonality = 'conservative' | 'aggressive' | 'youthFirst' | 'veteranFirst' | 'balanced';
+
+/** 0–99 能力值，階段 1 只填寫，階段 7 才會變動。 */
+export interface Ratings {
+  // 得分
+  closeShot: number; midRange: number; threePoint: number; freeThrow: number;
+  layup: number; standingDunk: number; drivingDunk: number; postControl: number; hands: number;
+  // 組織
+  ballHandle: number; speedWithBall: number; passingAccuracy: number; passingVision: number; passingIQ: number;
+  // 防守
+  interiorDefense: number; perimeterDefense: number; steal: number; block: number;
+  helpDefenseIQ: number; lateralQuickness: number;
+  // 籃板
+  offensiveRebound: number; defensiveRebound: number;
+  // 身體
+  speed: number; acceleration: number; strength: number; vertical: number; stamina: number;
+  hustle: number; durability: number;
+  // 心理
+  offensiveConsistency: number; defensiveConsistency: number; intangibles: number;
+}
+export type RatingKey = keyof Ratings;
+
+export interface Badge { name: string; tier: BadgeTier; }
+
+export interface Injury {
+  id: string; playerId: string;
+  description: string; severity: InjurySeverity;
+  startedOn: string; /** YYYY-MM-DD */
+  expectedReturnOn: string | null; /** null = 未定 / 整季報銷 */
+  gamesMissed: number;
+  /** 重傷永久影響：復出後哪些能力永久 -N，階段 7 用 */
+  permanentEffect: Partial<Record<RatingKey, number>>;
+}
+
+export interface Contract {
+  id: string; playerId: string; teamId: string;
+  type: ContractType;
+  /** 每年年薪（USD），陣列長度 = 年限；第 1 筆 = 當季年薪 */
+  annualSalaries: number[];
+  yearsRemaining: number; /** 含當季 */
+  guaranteed: boolean;
+  playerOption: boolean; teamOption: boolean;
+  noTradeClause: boolean;
+  /** 簽約日 / 最近交易日，用來算交易限制（階段 5） */
+  signedOn: string | null; acquiredOn: string | null;
+  /** 買斷 / Stretch 後剩餘要認的金額（階段 4） */
+  deadMoney: number;
+}
+
+// ------------------------------------------------------------------ 球員
+export interface Player {
+  id: string; /** 例：LAL-luka-doncic，全聯盟唯一 */
+  teamId: string | null; /** null = 自由球員 */
+  name: string; nameZh: string | null;
+  position: Position; secondaryPositions: Position[];
+  jersey: number | null;
+  age: number; /** 開季日（每年 10/1）年齡 */
+  heightCm: number; weightKg: number; wingspanCm: number | null;
+  hand: Hand; nationality: string;
+  draftYear: number | null; draftPick: number | null; /** 落選 = null */
+  yearsInTeam: number;
+  ratings: Ratings;
+  overall: number; potential: number; /** 0–99；potential 是「球探眼中的上限估計」，非真值 */
+  badges: Badge[];
+  // 狀態（階段 7/8 才會大幅變動，階段 1 先給預設值）
+  health: 'healthy' | 'injured' | 'dayToDay';
+  fatigue: number; /** 0–100 */
+  morale: number; /** 0–100 */
+  satisfaction: number; /** 0–100：上場時間、角色、球隊表現、合約綜合 */
+  injury: Injury | null;
+  coachRelationship: number; /** -100–100，負值 = 不合 */
+  trainingFocus: RatingKey | 'balanced' | null;
+  targetMinutes: number; /** 目標上場時間 */
+  isUntouchable: boolean; /** 玩家標記「不可觸碰」（階段 5 交易用） */
+  // 來源與可信度（階段 1 誠實標示用）
+  dataSource: 'verified' | 'estimated' | 'unknown';
+  dataNotes: string | null;
+  createdAt: string; updatedAt: string;
+}
+
+// ------------------------------------------------------------------ 球隊
+export interface Team {
+  id: string; /** 例：LAL */
+  name: string; nameZh: string; abbreviation: string;
+  conference: 'East' | 'West';
+  division: string; /** 例：Pacific */
+  city: string;
+  colors: { primary: string; secondary: string };
+  rosterIds: string[]; /** 15 人上限；順序 = 先發在前（階段 1 先用此順序） */
+  twoWayIds: string[];
+  gLeagueIds: string[];
+  /** 戰術（階段 8 才可調，階段 1 先給預設值） */
+  tactics: Tactics;
+  rotation: Rotation;
+  staffIds: string[];
+  draftPickIds: string[]; /** 擁有的未來選秀權 */
+  phase: TeamPhase; aiPersonality: AiPersonality;
+  /** 戰績快取，階段 2 比賽模擬後更新 */
+  wins: number; losses: number;
+}
+
+export interface Tactics {
+  pace: number; /** 0–100 */
+  threePointTendency: number;
+  playMix: { pickAndRoll: number; post: number; drive: number; motion: number }; /** 加總 100 */
+  defense: { scheme: 'man' | 'zone' | 'press'; switchRate: number; doubleTeam: number; protectPaint: number; contestThree: number };
+  roles: Record<string, 'firstOption' | 'playmaker' | 'threeAndD' | 'defender' | 'benchScorer' | 'role'>; /** key = playerId */
+}
+
+export interface Rotation {
+  starters: string[]; /** 5 人 playerId */
+  benchOrder: string[]; /** 輪替順序 */
+  targetMinutes: Record<string, number>; /** key = playerId */
+  auto: boolean;
+}
+
+// ------------------------------------------------------------------ 選秀權 / 新秀
+export interface DraftPick {
+  id: string;
+  ownerTeamId: string; /** 現在持有者 */
+  originalTeamId: string;
+  season: number; /** 例：2027 = 2027 年選秀 */
+  round: 1 | 2;
+  /** 保護條件，例：top-4 protected；無保護 = null（階段 6） */
+  protection: string | null;
+  /** Stepien 規則檢查用：是否可交易（階段 5） */
+  tradeable: boolean;
+}
+
+export type ProspectArchetype =
+  | 'threeAndDWing' | 'stretchBig' | 'ballHandler' | 'rimProtector'
+  | 'scoringGuard' | 'playmakingWing' | 'energyBig' | 'shooter' | 'twoWayGuard' | 'unknown';
+
+export type ProspectTrait = 'highMotor' | 'injuryProne' | 'earlyBloomer' | 'lateBloomer' | 'steady' | 'highBbiqGrowth' | 'lowBbiqGrowth';
+
+export interface DraftProspect {
+  id: string;
+  name: string; nameZh: string | null;
+  position: Position; secondaryPositions: Position[];
+  age: number; heightCm: number; weightKg: number; wingspanCm: number | null; standingReachCm: number | null;
+  source: 'college' | 'overseas' | 'highSchool' | 'gLeague';
+  sourceTeam: string; /** 大學 / 海外球隊名 */
+  archetype: ProspectArchetype;
+  /** 三層數值：真實值（隱藏）、潛力上限（隱藏）、球探評估值（玩家看到的） */
+  trueRatings: Ratings;
+  truePotentialCeiling: number; /** 0–99，隱藏 */
+  scoutedRatings: Ratings; /** = 真實值 ± 誤差 */
+  scoutError: number; /** ±N，球探等級越高越小 */
+  scoutedPotential: number;
+  combine: { verticalCm: number | null; sprintSec: number | null; agilitySec: number | null; benchReps: number | null; bodyFatPct: number | null };
+  /** 學院／海外數據 × 對手強度係數（階段 6） */
+  collegeStats: { ppg: number; rpg: number; apg: number; fgPct: number; threePct: number; opponentStrength: number } | null;
+  hiddenTraits: ProspectTrait[];
+  scoutReport: { strengths: string[]; weaknesses: string[]; riskTags: string[] };
+  draftYear: number; projectedPick: number | null;
+  draftedByTeamId: string | null; draftedPick: number | null;
+}
+
+// ------------------------------------------------------------------ 職員
+export type StaffRole = 'headCoach' | 'assistantCoach' | 'cfo' | 'gm' | 'scout' | 'trainer';
+export interface Staff {
+  id: string; teamId: string | null;
+  name: string; role: StaffRole;
+  salary: number; /** 年薪 USD */
+  skills: Record<string, StaffGrade>; /** 依 role 而定，例：headCoach={offense, defense, potential}；trainer 欄位先留空物件，階段 8 補 */
+  potential: StaffGrade;
+}
+
+// ------------------------------------------------------------------ 比賽 / 賽季
+export interface GameEvent {
+  id: string; gameId: string;
+  quarter: number; clockSec: number;
+  type: 'shot' | 'foul' | 'turnover' | 'rebound' | 'substitution' | 'injury' | 'timeout';
+  text: string; /** 逐回合文字轉播用（階段 2） */
+  playerId: string | null; teamId: string | null;
+  points: number;
+}
+
+export interface PlayerBoxScore {
+  playerId: string; minutes: number;
+  points: number; rebounds: number; assists: number; steals: number; blocks: number;
+  turnovers: number; fouls: number;
+  fgMade: number; fgAtt: number; threeMade: number; threeAtt: number; ftMade: number; ftAtt: number;
+}
+
+export interface Game {
+  id: string; season: number;
+  date: string; /** YYYY-MM-DD */
+  homeTeamId: string; awayTeamId: string;
+  homeScore: number | null; awayScore: number | null; /** null = 未打 */
+  status: 'scheduled' | 'inProgress' | 'final';
+  isPlayoff: boolean; playoffRound: string | null; playoffGame: number | null;
+  isPlayIn: boolean; isAllStar: boolean;
+  boxScore: PlayerBoxScore[];
+  events: GameEvent[]; /** 階段 2 逐回合才填，平常可為空 */
+}
+
+export interface Season {
+  id: string; /** 例：2026-27 */
+  year: number; /** 開季年 2026 */
+  currentDate: string; /** YYYY-MM-DD，推進游標 */
+  phase: 'preseason' | 'regular' | 'tradeDeadline' | 'allStar' | 'playIn' | 'playoffs' | 'finals' | 'awards' | 'offseason' | 'draft' | 'freeAgency' | 'summerLeague';
+  standings: Record<string, { wins: number; losses: number }>; /** key = teamId */
+  championTeamId: string | null;
+  awards: Award[];
+}
+
+export interface Award {
+  id: string; season: number;
+  type: 'MVP' | 'ROY' | 'DPOY' | 'SixthMan' | 'MIP' | 'AllNBA1' | 'AllNBA2' | 'AllNBA3' | 'CoachOfYear';
+  playerId: string | null; teamId: string | null; coachId: string | null;
+}
+
+// ------------------------------------------------------------------ 交易 / 歷史
+export interface Transaction {
+  id: string; date: string; season: number;
+  type: 'trade' | 'signing' | 'waive' | 'buyout' | 'draft' | 'extension';
+  teamIds: string[];
+  playerIds: string[];
+  pickIds: string[];
+  cashUsd: number;
+  description: string; /** 例：LAL 得到 Luka Doncic；DAL 得到 Anthony Davis */
+  aiEvaluation: string | null; /** 階段 5：AI 評價說明／拒絕原因 */
+}
+
+export interface HistoryRecord {
+  id: string; season: number; date: string;
+  kind: 'championship' | 'award' | 'record' | 'milestone' | 'trade' | 'signing' | 'injury' | 'retirement';
+  title: string; detail: string;
+  teamId: string | null; playerId: string | null;
+}
+
+// ------------------------------------------------------------------ 聯盟 / 存檔
+export interface League {
+  id: string; name: string;
+  currentSeason: number; /** 開季年 */
+  season: Season;
+  teams: Team[];
+  players: Player[];
+  prospects: DraftProspect[]; /** 當年選秀池 */
+  picks: DraftPick[];
+  staff: Staff[];
+  games: Game[]; /** 當季賽程，階段 2 才生成 */
+  transactions: Transaction[];
+  history: HistoryRecord[];
+  userTeamId: string;
+  seed: number; /** 可設種子的亂數（階段 2 以後用） */
+  createdAt: string; updatedAt: string;
+  version: number; /** 存檔格式版本，升級時用 */
+}
+
+/** 匯入檔格式（階段 1）：JSON 或 CSV，見 data/IMPORT_FORMAT.md */
+export interface RosterImportFile {
+  meta: { leagueName: string; season: number; exportedAt: string; source: string };
+  teams: Array<{ id: string; name: string; nameZh: string; abbreviation: string; conference: 'East' | 'West'; division: string; city: string }>;
+  players: Array<{
+    id: string; teamId: string; name: string; nameZh?: string | null;
+    position: Position; secondaryPositions?: Position[];
+    jersey?: number | null; age: number; heightCm: number; weightKg: number; wingspanCm?: number | null;
+    hand?: Hand; nationality?: string; draftYear?: number | null; draftPick?: number | null; yearsInTeam?: number;
+    salary2026_27?: number | null; contractYearsRemaining?: number | null;
+    contractType?: 'standard' | 'twoWay'; /** 雙向合約不佔 15 人名單，階段 1 由組裝程式依研究筆記標記 */
+    playerOption?: boolean; teamOption?: boolean; noTradeClause?: boolean; guaranteed?: boolean;
+    stats2025_26?: { gp?: number; mpg?: number; ppg?: number; rpg?: number; apg?: number; spg?: number; bpg?: number; fgPct?: number; threePct?: number; ftPct?: number } | null;
+    ratings?: Partial<Ratings> | null; /** 有給就直接用，沒給就由換算公式從 stats 算 */
+  }>;
+}
