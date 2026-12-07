@@ -44,15 +44,18 @@ export function validateRosterImport(data: unknown): ValidationResult {
     if (!p.id) { err('players[].id', '球員缺少 id'); continue; }
     if (playerIds.has(p.id)) err(`players.${p.id}`, `球員 id 重複：${p.id}`);
     playerIds.add(p.id);
-    if (!teamIds.has(p.teamId)) err(`players.${p.id}.teamId`, `teamId ${p.teamId} 不存在於 teams`);
-    if ((p as { contractType?: string }).contractType !== 'twoWay') perTeam.set(p.teamId, (perTeam.get(p.teamId) ?? 0) + 1);
+    // teamId 為 null = 自由球員／G League 池，不佔任何球隊名單，不計入 15 人上限
+    if (p.teamId != null) {
+      if (!teamIds.has(p.teamId)) err(`players.${p.id}.teamId`, `teamId ${p.teamId} 不存在於 teams`);
+      if ((p as { contractType?: string }).contractType !== 'twoWay') perTeam.set(p.teamId, (perTeam.get(p.teamId) ?? 0) + 1);
+    }
     if (!p.name) err(`players.${p.id}.name`, '缺少姓名');
     if (!POSITIONS.has(p.position)) err(`players.${p.id}.position`, `位置必須是 PG/SG/SF/PF/C，收到 ${p.position}`);
     if (typeof p.age !== 'number' || p.age < 18 || p.age > 45) err(`players.${p.id}.age`, `年齡不合理：${p.age}`);
     if (typeof p.heightCm !== 'number' || p.heightCm < 160 || p.heightCm > 230) err(`players.${p.id}.heightCm`, `身高不合理：${p.heightCm}cm`);
     if (typeof p.weightKg !== 'number' || p.weightKg < 60 || p.weightKg > 180) warn(`players.${p.id}.weightKg`, `體重異常請確認：${p.weightKg}kg`);
     if (p.salary2026_27 != null && (p.salary2026_27 < 0 || p.salary2026_27 > 80_000_000)) err(`players.${p.id}.salary2026_27`, `年薪不合理：${p.salary2026_27}`);
-    if (p.salary2026_27 == null) warn(`players.${p.id}.salary2026_27`, '年薪未知，匯入後以底薪估算並標示 unknown');
+    if (p.salary2026_27 == null && (p as { contractType?: string }).contractType !== 'freeAgent') warn(`players.${p.id}.salary2026_27`, '年薪未知，匯入後以底薪估算並標示 unknown');
     if (p.ratings) for (const [k, v] of Object.entries(p.ratings)) {
       if (typeof v !== 'number' || v < 0 || v > 99) err(`players.${p.id}.ratings.${k}`, `能力值必須在 0–99，收到 ${v}`);
     }

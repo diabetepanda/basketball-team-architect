@@ -97,6 +97,10 @@ export interface Player {
   // 來源與可信度（階段 1 誠實標示用）
   dataSource: 'verified' | 'estimated' | 'unknown';
   dataNotes: string | null;
+  /** 自由球員池／G League 池（teamId 為 null 的球員才有；名單內球員無此欄位） */
+  pool?: 'freeAgent' | 'gLeague';
+  gleagueTeam?: string | null; /** G League 所屬球隊（僅 G League 池） */
+  nbaRights?: string | null; /** 持有 NBA 權利的球隊縮寫，如雙向合約所屬隊（僅 G League 池） */
   createdAt: string; updatedAt: string;
 }
 
@@ -276,12 +280,13 @@ export interface RosterImportFile {
   meta: { leagueName: string; season: number; exportedAt: string; source: string };
   teams: Array<{ id: string; name: string; nameZh: string; abbreviation: string; conference: 'East' | 'West'; division: string; city: string }>;
   players: Array<{
-    id: string; teamId: string; name: string; nameZh?: string | null;
+    id: string; teamId: string | null; name: string; nameZh?: string | null;
     position: Position; secondaryPositions?: Position[];
     jersey?: number | null; age: number; heightCm: number; weightKg: number; wingspanCm?: number | null;
-    hand?: Hand; nationality?: string; draftYear?: number | null; draftPick?: number | null; yearsInTeam?: number;
+    hand?: Hand | null; nationality?: string; draftYear?: number | null; draftPick?: number | null; yearsInTeam?: number;
     salary2026_27?: number | null; contractYearsRemaining?: number | null;
-    contractType?: 'standard' | 'twoWay'; /** 雙向合約不佔 15 人名單，階段 1 由組裝程式依研究筆記標記 */
+    contractType?: 'standard' | 'twoWay' | 'freeAgent'; /** 雙向合約不佔 15 人名單；freeAgent = 自由球員／G League 池（teamId 為 null） */
+    pool?: 'freeAgent' | 'gLeague'; gleagueTeam?: string | null; nbaRights?: string | null;
     playerOption?: boolean; teamOption?: boolean; noTradeClause?: boolean; guaranteed?: boolean;
     stats2025_26?: { gp?: number; mpg?: number; ppg?: number; rpg?: number; apg?: number; spg?: number; bpg?: number; fgPct?: number; threePct?: number; ftPct?: number } | null;
     ratings?: Partial<Ratings> | null; /** 有給就直接用，沒給就由換算公式從 stats 算 */

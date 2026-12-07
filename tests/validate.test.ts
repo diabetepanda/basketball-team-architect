@@ -1,6 +1,7 @@
 /** 階段 1 單元測試：匯入格式驗證、資料完整性、能力值換算、薪資檢查。跑法：node --test tests/ */
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { validateRosterImport, salaryCheck } from '../src/lib/validate.ts';
 import { ratingsFromStats, computeOverall, estimatePotential, enrichPlayer } from '../src/lib/ratings.ts';
 import { BALANCE, TEAMS_META } from '../src/config.ts';
@@ -118,6 +119,22 @@ test('薪資檢查：三條線判斷正確（2026-27 官方數字）', () => {
   assert.equal(over.overTax, true); assert.equal(over.overCap, true); assert.equal(over.underFloor, false);
   const under = salaryCheck(100_000_000, BALANCE.salary.cap, BALANCE.salary.luxuryTaxLine, BALANCE.salary.minTeamSalary);
   assert.equal(under.underFloor, true);
+});
+
+test('自由球員池／G League 池：74 人、teamId 皆 null、無重複 id、G League 折算合理（2026-12-07）', () => {
+  const d = JSON.parse(readFileSync('data/roster-2026-27.json', 'utf8'));
+  assert.equal(d.players.length, 527, `總人數應為 527，實際 ${d.players.length}`);
+  const pool = d.players.filter((p: any) => p.teamId == null);
+  assert.equal(pool.length, 74, `池內人數應為 74，實際 ${pool.length}`);
+  assert.equal(pool.filter((p: any) => p.pool === 'freeAgent').length, 36, '自由球員應為 36 人（37 減 Batum）');
+  assert.equal(pool.filter((p: any) => p.pool === 'gLeague').length, 38, 'G League 應為 38 人（41 減 3 名兩池重複）');
+  assert.equal(new Set(d.players.map((p: any) => p.id)).size, d.players.length, '全聯盟 id 不可重複');
+  assert.equal(d.players.filter((p: any) => p.name === 'Nicolas Batum').length, 1, 'Batum 只應出現一次（快艇）');
+  assert.ok(pool.every((p: any) => p.dataSource === 'estimated' && p.contractType === 'freeAgent'), '池內球員皆為 estimated／freeAgent');
+  const gl = pool.filter((p: any) => p.pool === 'gLeague');
+  assert.ok(Math.max(...gl.map((p: any) => p.overall)) < 90, `G League 折算後最高 OVR 應 < 90，實際 ${Math.max(...gl.map((p: any) => p.overall))}`);
+  const whitehead = pool.find((p: any) => p.name === 'Dariq Whitehead');
+  assert.ok(whitehead.overall < 85, `Whitehead 6 場小樣本 OVR ${whitehead.overall} 應 < 85`);
 });
 
 test('資料完整性：30 隊、東西區各 15 隊、每隊 id 唯一', () => {
