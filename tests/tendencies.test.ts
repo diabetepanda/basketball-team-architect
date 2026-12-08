@@ -52,6 +52,32 @@ test('名單傾向：585 人皆有 tendencies、五項加總為 1、usage 在 8�
   }
 });
 
+test('FGA 佔比 fgaRate：實測路徑有值（與 usage 同尺度）、估算路徑無值、五項傾向加總仍為 1', () => {
+  // 2026-12-08 模擬端修正第 4 步：出手挑選權重改以 FGA 佔比（fgaRate）計，不用 USG% usage。
+  // fgaRate = (FGA／MP)／0.37 × 20，平均 20，與 usage 同尺度；Doncic 34.4（usage 37）、
+  // Curry 32.5（usage 30.8，高於 usage——低罰球／低失誤射手的 FGA 佔比高於 USG% 佔比，
+  // 這正是舊版以 USG% 加權會壓低聯盟三分佔比的原因）。
+  const doncic = byName.get('Luka Doncic')!;
+  assert.equal(doncic.tendencies!.fgaRate, 34.4, `Doncic fgaRate 應為 34.4，實際 ${doncic.tendencies!.fgaRate}`);
+  const curry = byName.get('Stephen Curry')!;
+  assert.equal(curry.tendencies!.fgaRate, 32.5, `Curry fgaRate 應為 32.5，實際 ${curry.tendencies!.fgaRate}`);
+  const sga = byName.get('Shai Gilgeous-Alexander')!;
+  assert.equal(sga.tendencies!.fgaRate, 31.6, `SGA fgaRate 應為 31.6，實際 ${sga.tendencies!.fgaRate}`);
+  // 估算路徑（無 BRef 數據者）無 fgaRate，模擬端 fallback 用 usage
+  for (const p of players) {
+    if (p.tendencySource === 'estimated') {
+      assert.equal(p.tendencies!.fgaRate, undefined, `${p.name}（estimated）不應有 fgaRate`);
+    } else if (p.tendencies!.fgaRate != null) {
+      assert.ok(p.tendencies!.fgaRate >= 0 && p.tendencies!.fgaRate <= 40, `${p.name} fgaRate 應在合理範圍，實際 ${p.tendencies!.fgaRate}`);
+    }
+    // fgaRate 是獨立欄位，不進五項加總（五項仍精確為 1）
+    assertTendencySums(p.tendencies!, p.name);
+  }
+  // computeTendencies 直接算：有 mpg 才有 fgaRate；無 mpg 則無
+  const t = computeTendencies('PG', { ppg: 33.5, mpg: 35.8, gp: 64 }, ratingsFromStats('PG', { ppg: 33.5, mpg: 35.8, gp: 64, rpg: 7.7, apg: 8.3, spg: 1.6, bpg: 0.5, fgPct: 0.476, threePct: 0.366, ftPct: 0.78, tsPct: 0.616 }, 27), undefined, { fga: 22.8, fg3a: 10.8, fta: 10.1, usgPct: 38.1, gp: 64 });
+  assert.equal(t.fgaRate, 34.4, `computeTendencies 應算出 fgaRate 34.4，實際 ${t.fgaRate}`);
+});
+
 test('長人三分：Gobert／Allen 維持低量；Kessler 實測路徑約 0.05–0.09（小樣本如實註明）', () => {
   // Gobert（實測 3PA 0.1／FGA 6.5）與 Allen 維持低量；Duren 實測 0 顆三分 → 接近零。
   const gobert = byName.get('Rudy Gobert')!;

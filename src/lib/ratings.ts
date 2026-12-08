@@ -326,7 +326,15 @@ export function computeTendencies(
     if (out[k] > out[maxKey]) maxKey = k;
   }
   out[maxKey] = Math.round((out[maxKey] + (1 - sum)) * 1000) / 1000;
-  return { usage, ...out };
+  // FGA 佔比（僅實測路徑）：出手挑選用的權重，見 types.ts PlayerTendencies.fgaRate。
+  // 數學上 usage_fga ∝ FGA／MP（USG% 公式裡的 FTA／失誤項與分母約掉，只剩全隊常數），
+  // 故直接以 FGA／MP 計算，不必另補失誤數據；歸一到 usage 尺度（平均 20）。
+  // 注意：這不是傾向數據的改動，是新增的獨立欄位；五項傾向值本身未動。
+  let fgaRate: number | undefined;
+  if (measured && attempts!.fga > 0 && (stats.mpg ?? 0) > 0) {
+    fgaRate = Math.round(((attempts!.fga / stats.mpg) / t.fgaPerMinLeagueAvg * 20) * 10) / 10;
+  }
+  return { usage, ...out, ...(fgaRate != null ? { fgaRate } : {}) };
 }
 
 /**

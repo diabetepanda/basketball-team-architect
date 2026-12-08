@@ -119,11 +119,11 @@ export function sortLeaders(lines: PlayerSeasonLine[], key: LeaderKey, limit?: n
 
 export function leagueAverages(games: Game[]): {
   games: number; pts: number; poss: number; fgPct: number; threeAtt: number;
-  threePct: number; ftPct: number; reb: number; ast: number; tov: number; stl: number; blk: number;
+  threePct: number; ftPct: number; fta: number; reb: number; ast: number; tov: number; stl: number; blk: number;
 } {
   const zero = {
     games: 0, pts: 0, poss: 0, fgPct: 0, threeAtt: 0,
-    threePct: 0, ftPct: 0, reb: 0, ast: 0, tov: 0, stl: 0, blk: 0,
+    threePct: 0, ftPct: 0, fta: 0, reb: 0, ast: 0, tov: 0, stl: 0, blk: 0,
   };
   const finals = games.filter((g) => g.status === 'final');
   if (finals.length === 0) return zero;
@@ -169,6 +169,7 @@ export function leagueAverages(games: Game[]): {
     threeAtt: threeAtt / teamGames,
     threePct: rate(threeMade, threeAtt),
     ftPct: rate(ftMade, ftAtt),
+    fta: ftAtt / teamGames,
     reb: reb / teamGames,
     ast: ast / teamGames,
     tov: tov / teamGames,

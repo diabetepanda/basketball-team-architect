@@ -121,6 +121,26 @@ const attemptsFor = (name: string): any | null => {
   if (alias) return attemptsByName.get(normName(alias)) ?? null;
   return null;
 };
+// ---- 造犯規能力 foulDraw（2026-12-08 模擬端修正第 4 步，與傾向同一管線、同一 BRef 來源） ----
+// foulDraw ＝ 球員真實 FTA／FGA ÷ 聯盟平均 FTA／FGA（FGA 加權，ΣFTA×gp／ΣFGA×gp）。
+// 聯盟平均 0.2659；Doncic 1.67、SGA 1.74、Duren 1.99、Kessler 2.03、Lopez 0.52。
+// 模擬端投籃犯規機率 × foulDraw（見 src/lib/sim.ts）：無 BRef 數據者與 G League 來源者取 1.0（中性）。
+// 這是獨立的真實數據欄位，不動傾向（tendencies）本身；夾取範圍見 BALANCE.sim。
+const leagueFtaPerFga = (() => {
+  let totFga = 0;
+  let totFta = 0;
+  for (const a of attemptsRaw) {
+    const gp = a.gp ?? 0;
+    totFga += (a.fga ?? 0) * gp;
+    totFta += (a.fta ?? 0) * gp;
+  }
+  return totFga > 0 ? totFta / totFga : 0.266;
+})();
+const foulDrawFor = (att: any | null, useMeasured: boolean): number => {
+  if (!useMeasured || !att || !(att.fga > 0) || att.fta == null) return 1;
+  const v = (att.fta / att.fga) / leagueFtaPerFga;
+  return Math.round(Math.max(BALANCE.sim.foulDrawMin, Math.min(BALANCE.sim.foulDrawMax, v)) * 100) / 100;
+};
 // (4) G League 池中有 2K 球隊歸屬者（如雙向合約球員）移入該隊名單：
 //     依 2K 名單為準，他們是球隊的人，不可留在自由池子裡被別隊簽走。
 const twoKTeamByName = new Map<string, string>();
@@ -233,6 +253,7 @@ const setTendencies = (p: any, teamPpg?: number) => {
   p.tendencies = computeTendencies(p.position, p.stats2025_26 ?? {}, p.ratings, teamPpg != null ? { teamPpg } : undefined, att, useMeasured);
   const measured = !!(att && att.fga > 0 && useMeasured);
   p.tendencySource = measured ? 'measured' : 'estimated';
+  p.foulDraw = foulDrawFor(att, useMeasured);
   const note = measured ? TENDENCY_NOTE_MEASURED : TENDENCY_NOTE_ESTIMATED;
   p.dataNotes = p.dataNotes ? `${p.dataNotes}；${note}` : note;
 };
@@ -290,7 +311,7 @@ const key3Str = key3.map((n) => { const pp = enriched.find((q: any) => q.name ==
 lines.push('', '## 出手傾向（2026-12-08，真實出手數據）', '');
 lines.push(`- 三分佔比與使用率以 2025-26 真實出手數據計算者（measured）${measuredCount} 人，估算者 ${enriched.length - measuredCount} 人（無 BRef 數據的新秀／整季報銷／G League 來源）。來源：Basketball-Reference 每場＋進階表，見 shooting-attempts-2025-26.json（2026-12-08 查核）。`);
 lines.push(`- 關鍵球員三分佔比：${key3Str}。`);
-lines.push('- 中距離／切入／低位／擋拆四項 BRef 無拆分，仍以位置先驗＋能力值推算；FTA 已收集但不直接用於傾向（罰球由能力值與犯規邏輯處理）。');
+lines.push('- 中距離／切入／低位／擋拆四項 BRef 無拆分，仍以位置先驗＋能力值推算；FTA 用於造犯規能力 foulDraw（真實 FTA／FGA ÷ 聯盟平均 0.2659，見 types.ts），不直接用於傾向。');
 
 mkdirSync('data', { recursive: true });
 writeFileSync('data/roster-2026-27.json', JSON.stringify({ meta: importFile.meta, teams: TEAMS_META, players: enriched }, null, 2));

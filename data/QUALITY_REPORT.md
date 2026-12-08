@@ -1,6 +1,6 @@
 # 名單品質報告（階段 1）
 
-產生時間：2026-12-08T06:44:47.764Z
+產生時間：2026-12-08T07:17:03.414Z
 球員總數：585
 
 | 球隊 | 人數 | 總薪資 | 狀態 | 年薪未知人數 | 最高 OVR |
@@ -61,4 +61,4 @@
 
 - 三分佔比與使用率以 2025-26 真實出手數據計算者（measured）464 人，估算者 121 人（無 BRef 數據的新秀／整季報銷／G League 來源）。來源：Basketball-Reference 每場＋進階表，見 shooting-attempts-2025-26.json（2026-12-08 查核）。
 - 關鍵球員三分佔比：Luka Doncic 0.477、Stephen Curry 0.586、Shai Gilgeous-Alexander 0.263、Walker Kessler 0.068、Rudy Gobert 0.019、Brook Lopez 0.434、Jalen Duren 0.006。
-- 中距離／切入／低位／擋拆四項 BRef 無拆分，仍以位置先驗＋能力值推算；FTA 已收集但不直接用於傾向（罰球由能力值與犯規邏輯處理）。
+- 中距離／切入／低位／擋拆四項 BRef 無拆分，仍以位置先驗＋能力值推算；FTA 用於造犯規能力 foulDraw（真實 FTA／FGA ÷ 聯盟平均 0.2659，見 types.ts），不直接用於傾向。

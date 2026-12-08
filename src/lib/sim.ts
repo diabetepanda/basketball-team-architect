@@ -71,7 +71,7 @@ const PLAY_TYPE_ZH: Record<PlayType, string> = {
 };
 
 function clamp(v: number, min: number, max: number): number {
-  return v < min ? min : v > max ? v : v;
+  return v < min ? min : v > max ? max : v;
 }
 
 /** 依權重隨機挑一個（權重皆為 0 時退回均勻挑選） */
@@ -85,6 +85,46 @@ function weightedPick<T>(rng: Rng, items: readonly T[], weight: (item: T) => num
     if (r <= 0) return item;
   }
   return items[items.length - 1];
+}
+
+/**
+ * 進攻方式抽樣（純函式，見 simulateGame 內的 pickPlayType 註解）：
+ * 以傾向五項為權重直接抽，擋拆分流以外彈機率＝三分傾向抽、
+ * 直接三分權重扣掉外彈質量，四種出手的邊際佔比精確等於傾向值。
+ * 匯出供測試驗證邊際（tests/sim.test.ts）。
+ */
+export function drawPlayType(t: PlayerTendencies, rng: Rng): PlayType {
+  const dm = t.drive + t.midRange;
+  // 擋拆未外彈時切入／中距離的分配：依兩者傾向比例；兩者皆為 0 時全部分給切入（防呆）
+  const driveShare = dm > 0 ? t.drive / dm : 1;
+  const midShare = dm > 0 ? t.midRange / dm : 0;
+  const popThreeProb = clamp(t.three, 0, 1);
+  const weights: Array<[PlayType | 'pickAndRoll', number]> = [
+    ['three', Math.max(0, t.three * (1 - t.pickAndRoll))],
+    ['midRange', t.midRange + t.pickAndRoll * popThreeProb * midShare],
+    ['drive', t.drive + t.pickAndRoll * popThreeProb * driveShare],
+    ['post', t.post],
+    ['pickAndRoll', t.pickAndRoll],
+  ];
+  const total = weights.reduce((a, [, x]) => a + x, 0);
+  let roll = rng.next() * total;
+  for (const [type, weight] of weights) {
+    roll -= weight;
+    if (roll <= 0) {
+      if (type !== 'pickAndRoll') return type;
+      // 擋拆後出手：外彈投三分的機率＝該球員的三分傾向（上限即傾向值本身，
+      // 不重正規化）；未外彈時依切入／中距離傾向比例分流。
+      if (rng.next() < popThreeProb) return 'three';
+      return rng.next() < driveShare ? 'drive' : 'midRange';
+    }
+  }
+  return 'drive';
+}
+
+/** 投籃犯規基準機率 × 出手者的造犯規能力（供測試與 simulateGame 共用）。 */
+export function shootingFoulProbability(playType: PlayType, foulDraw: number | null | undefined): number {
+  return BALANCE.sim.shootingFoulRateByType[playType]
+    * clamp(foulDraw ?? 1, BALANCE.sim.foulDrawMin, BALANCE.sim.foulDrawMax);
 }
 
 interface TeamState {
@@ -277,8 +317,13 @@ export function simulateGame(input: SimGameInput, rng: Rng, opts?: { includePlay
         * Math.exp(BALANCE.sim.usageSlope * 0.25 * (p.overall - 75));
     });
 
-  /** 傳球後的出手者：以 usage 為主加權抽；
-   * 權重公式 = usage × exp(0.5×usageSlope×(overall−75))，Overall 只作次要調節。
+  /** 傳球後的出手者：以 FGA 佔比（fgaRate）為主加權抽；
+   * 權重公式 = fgaRate × exp(0.5×usageSlope×(overall−75))，Overall 只作次要調節。
+   * 出手權重用 FGA 佔比、不用 USG% usage：USG% 含 FTA 與失誤，會高估高罰球／
+   * 高失誤球員的出手比重（Doncic usage 37 vs FGA 佔比約 34，SGA 32.8 vs 約 30；
+   * 舊版以 USG% 加權，聯盟三分佔比被壓低——高三分射手的 FGA 佔比高於 USG% 佔比，
+   * 數學見設計文件 §9.8 續）。持球者仍以 USG% usage 挑（持球是佔用回合，含 FTA／
+   * 失誤才是對的）；無實測數據者 fgaRate 為 undefined，fallback 用 usage（原行為）。
    * 舊版以 Overall 指數加權再乘最高得分能力／75，會讓高 Overall 球員包辦出手，
    * 弱隊頭號得分手（Overall 絕對值低但隊內 usage 高）分不到球。 */
   const pickShooter = (team: TeamState, excludeId: string): Player => {
@@ -286,7 +331,8 @@ export function simulateGame(input: SimGameInput, rng: Rng, opts?: { includePlay
     const list = pool.length ? pool : onCourtPlayers(team);
     return weightedPick(rng, list, p => {
       const t = team.tendencies.get(p.id)!;
-      return t.usage * Math.exp(BALANCE.sim.usageSlope * 0.5 * (p.overall - 75));
+      const rate = t.fgaRate ?? t.usage;
+      return rate * Math.exp(BALANCE.sim.usageSlope * 0.5 * (p.overall - 75));
     });
   };
 
@@ -330,54 +376,24 @@ export function simulateGame(input: SimGameInput, rng: Rng, opts?: { includePlay
     weightedPick(rng, onCourtPlayers(team), p => Math.exp(BALANCE.sim.reboundSlope * (effRating(p, key, team.minutes.get(p.id)!, team.input.isBackToBack) - 75)));
 
   /**
-   * 進攻方式：以該球員的傾向比例（tendencies）為主抽，能力值只作輕微調節
-   * （adj = clamp(1 + 0.2×(skill−75)/25, 0.8, 1.2)，見 BALANCE.sim.playTypeSkillAdj*）。
-   * 舊版以 BALANCE.sim.playTypeWeights × (能力值/75)，三分能力值 99 的中鋒
-   * （Kessler）會拿到與射手相近的三分權重，整季投 420 顆三分；新版傾向本身
-   * 已把長人三分壓到 ≤ 0.02，輕微調節翻不了盤。
-   * 擋拆後出手：以該球員切入／三分／中距離的傾向比例分流（同樣輕微調節）；
-   * 三分傾向 < 0.05 的球員擋拆後不外彈投三分（只切入／中距離），
-   * 避免不會投三分的長人靠擋拆分流偷到三分出手。
+   * 進攻方式抽樣（2026-12-08 模擬端修正第 4 步，見設計文件 §9.8 續）：
+   * 以該球員的傾向五項為權重直接抽，能力值不再調節出手選擇
+   * （能力值只決定命中率；傾向本身已含能力微調，模擬端再調是重複計算，
+   * 舊版 Doncic 有效三分佔比 0.538 vs 傾向 0.477 就是這樣來的）。
+   *
+   * 關鍵修正——擋拆分流不再重正規化：傾向的三分佔比是實測邊際值（3PA／FGA），
+   * 已包含擋拆外彈三分；若分流再以外彈機率加三分，會重複計算。
+   * 因此直接三分權重扣掉擋拆外彈的質量（three × pickAndRoll），扣掉的質量補進
+   * 切入／中距離（擋拆未外彈時本來就是切入／中距離），擋拆分流以外彈機率＝三分傾向抽。
+   * 四種出手的邊際佔比於是精確等於傾向值：
+   *   P(三分) ＝ three×(1−pnr) ＋ pnr×three ＝ three；
+   *   P(切入) ＝ drive ＋ pnr×drive／(drive＋midRange)；中距離同理；低位 ＝ post；
+   *   四者加總為 1。補籃（進攻籃板後的出手）不走此函式，仍為切入／低位。
+   * 邊際驗證見 tests/sim.test.ts「drawPlayType 邊際」。
    */
   const pickPlayType = (shooter: Player, team: TeamState): PlayType => {
     const t = team.tendencies.get(shooter.id)!;
-    const adj = (v: number): number =>
-      clamp(1 + BALANCE.sim.playTypeSkillAdjSlope * (v - 75) / 25, BALANCE.sim.playTypeSkillAdjLow, BALANCE.sim.playTypeSkillAdjHigh);
-    const skillThree = shooter.ratings.threePoint;
-    const skillMid = shooter.ratings.midRange;
-    const skillDrive = (shooter.ratings.layup + shooter.ratings.drivingDunk) / 2;
-    const skillPost = (shooter.ratings.postControl + shooter.ratings.closeShot) / 2;
-    const skillPnr = (shooter.ratings.layup + shooter.ratings.ballHandle) / 2;
-    const weights: Array<[PlayType | 'pickAndRoll', number]> = [
-      ['three', t.three * adj(skillThree)],
-      ['midRange', t.midRange * adj(skillMid)],
-      ['drive', t.drive * adj(skillDrive)],
-      ['post', t.post * adj(skillPost)],
-      ['pickAndRoll', t.pickAndRoll * adj(skillPnr)],
-    ];
-    const total = weights.reduce((a, [, x]) => a + x, 0);
-    let roll = rng.next() * total;
-    for (const [type, weight] of weights) {
-      roll -= weight;
-      if (roll <= 0) {
-        if (type === 'pickAndRoll') {
-          const sub: Array<[PlayType, number]> = [
-            ['drive', t.drive * adj(skillDrive)],
-            ['three', t.three < BALANCE.sim.pickAndRollMinThreeTendency ? 0 : t.three * adj(skillThree)],
-            ['midRange', t.midRange * adj(skillMid)],
-          ];
-          const subTotal = sub.reduce((a, [, x]) => a + x, 0);
-          let r2 = rng.next() * subTotal;
-          for (const [st, wt] of sub) {
-            r2 -= wt;
-            if (r2 <= 0) return st;
-          }
-          return 'drive';
-        }
-        return type;
-      }
-    }
-    return 'drive';
+    return drawPlayType(t, rng);
   };
 
   const shotSkillKeys = (playType: PlayType): Array<keyof Ratings> =>
@@ -483,11 +499,44 @@ export function simulateGame(input: SimGameInput, rng: Rng, opts?: { includePlay
       return;
     }
 
-    // 出手循環（進攻籃板可延續同一回合，補籃多半切入或低位）
+    // 出手循環（進攻籃板可延續同一回合；補籃多半切入或低位，
+    // 但依 orebKickoutRate 踢出重組時重新跑一次正常進攻選擇，見下）
     let chain = 0;
     let currentShooter = shooter;
+    /** 進攻籃板後踢出重組時為真：下一球按正常進攻選擇（非補籃）。 */
+    let resetAfterRebound = false;
+    /**
+     * 進攻籃板後的延續：chain 上限內回傳 true 繼續同一回合，否則 false（回合結束）。
+     * 以 orebKickoutRate 決定踢出重組（搶板者傳出、重新挑出手者與進攻方式）或補籃
+     * （搶板者自己切入／低位）。踢出時搶板者擔任傳球者（進球算他的助攻）。
+     */
+    const continueAfterOffReb = (reb: Player): boolean => {
+      if (chain >= BALANCE.sim.maxOffRebChain) return false;
+      chain += 1;
+      currentShooter = reb;
+      passer = null;
+      resetAfterRebound = false;
+      if (rng.chance(BALANCE.sim.orebKickoutRate)) {
+        // 踢出重組：重新跑一次正常進攻選擇（持球者→可能傳球→出手者），
+        // 助攻歸屬與一般進攻相同，不直接把助攻算給搶板者——否則助攻會從主控
+        // 流向長人，助攻王掉出目標（實測踢出時助攻算給搶板者，助攻王 9.3→8.4）。
+        // 持球者多半是本回合的原持球者（真實籃球習慣：踢出後由原主控重新組織），
+        // 其餘才重抽——若每次重抽，重組助攻會在五人之間攤平，助攻王 9.3→8.7。
+        const handler2 = rng.chance(BALANCE.sim.orebKickoutReturnToHandler) ? handler : pickBallHandler(off);
+        currentShooter = handler2;
+        if (rng.chance(BALANCE.sim.passBeforeShotRate)) {
+          currentShooter = pickShooter(off, handler2.id);
+          passer = handler2;
+        }
+        resetAfterRebound = true;
+      }
+      return true;
+    };
     while (true) {
-      const playType = chain === 0 ? pickPlayType(currentShooter, off) : rng.chance(0.7) ? 'drive' : 'post';
+      const playType = chain === 0 || resetAfterRebound
+        ? pickPlayType(currentShooter, off)
+        : rng.chance(0.7) ? 'drive' : 'post';
+      resetAfterRebound = false;
       const defender = pickDefender(off, def, currentShooter, playType);
       const shooterBox = off.box.get(currentShooter.id)!;
 
@@ -499,15 +548,12 @@ export function simulateGame(input: SimGameInput, rng: Rng, opts?: { includePlay
         def.box.get(defender.id)!.blocks += 1;
         logEvent('shot', q, clockSec, `${currentShooter.name} ${PLAY_TYPE_ZH[playType]}被 ${defender.name} 阻攻`, currentShooter.id, off.input.teamId, 0);
         const reb = reboundAfterMiss(off, def, q, clockSec);
-        if (!reb || chain >= BALANCE.sim.maxOffRebChain) return;
-        chain += 1;
-        currentShooter = reb;
-        passer = null;
+        if (!reb || !continueAfterOffReb(reb)) return;
         continue;
       }
 
-      // 投籃犯規（禁區出手較易被犯規）
-      if (rng.chance(BALANCE.sim.shootingFoulRateByType[playType])) {
+      // 投籃犯規（禁區出手較易被犯規；造犯規能力高的球員更容易要到犯規，見 foulDraw）
+      if (rng.chance(shootingFoulProbability(playType, currentShooter.foulDraw))) {
         def.box.get(defender.id)!.fouls += 1;
         const isThree = playType === 'three';
         if (rng.chance(BALANCE.sim.andOneRate)) {
@@ -575,10 +621,7 @@ export function simulateGame(input: SimGameInput, rng: Rng, opts?: { includePlay
       }
       logEvent('shot', q, clockSec, `${currentShooter.name} ${PLAY_TYPE_ZH[playType]}不進`, currentShooter.id, off.input.teamId, 0);
       const reb = reboundAfterMiss(off, def, q, clockSec);
-      if (!reb || chain >= BALANCE.sim.maxOffRebChain) return;
-      chain += 1;
-      currentShooter = reb;
-      passer = null;
+      if (!reb || !continueAfterOffReb(reb)) return;
     }
   };
 

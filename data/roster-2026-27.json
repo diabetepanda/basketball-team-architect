@@ -368,9 +368,11 @@
         "midRange": 0.139,
         "drive": 0.204,
         "post": 0.189,
-        "pickAndRoll": 0.186
+        "pickAndRoll": 0.186,
+        "fgaRate": 26.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.17
     },
     {
       "id": "ATL-dyson-daniels",
@@ -462,9 +464,11 @@
         "midRange": 0.188,
         "drive": 0.355,
         "post": 0.073,
-        "pickAndRoll": 0.202
+        "pickAndRoll": 0.202,
+        "fgaRate": 16.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.59
     },
     {
       "id": "ATL-cj-mccollum",
@@ -556,9 +560,11 @@
         "midRange": 0.121,
         "drive": 0.247,
         "post": 0.019,
-        "pickAndRoll": 0.168
+        "pickAndRoll": 0.168,
+        "fgaRate": 28.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.82
     },
     {
       "id": "ATL-luguentz-dort",
@@ -650,9 +656,11 @@
         "midRange": 0.076,
         "drive": 0.115,
         "post": 0.105,
-        "pickAndRoll": 0.105
+        "pickAndRoll": 0.105,
+        "fgaRate": 15.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.4
     },
     {
       "id": "ATL-onyeka-okongwu",
@@ -744,9 +752,11 @@
         "midRange": 0.045,
         "drive": 0.13,
         "post": 0.314,
-        "pickAndRoll": 0.141
+        "pickAndRoll": 0.141,
+        "fgaRate": 20.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.88
     },
     {
       "id": "ATL-nickeil-alexander-walker",
@@ -838,9 +848,11 @@
         "midRange": 0.115,
         "drive": 0.204,
         "post": 0.025,
-        "pickAndRoll": 0.129
+        "pickAndRoll": 0.129,
+        "fgaRate": 24.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.96
     },
     {
       "id": "ATL-dorian-finney-smith",
@@ -932,9 +944,11 @@
         "midRange": 0.104,
         "drive": 0.157,
         "post": 0.142,
-        "pickAndRoll": 0.145
+        "pickAndRoll": 0.145,
+        "fgaRate": 11.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.3
     },
     {
       "id": "ATL-jock-landale",
@@ -1026,9 +1040,11 @@
         "midRange": 0.058,
         "drive": 0.164,
         "post": 0.406,
-        "pickAndRoll": 0.175
+        "pickAndRoll": 0.175,
+        "fgaRate": 19.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.87
     },
     {
       "id": "ATL-corey-kispert",
@@ -1120,9 +1136,11 @@
         "midRange": 0.112,
         "drive": 0.216,
         "post": 0.041,
-        "pickAndRoll": 0.116
+        "pickAndRoll": 0.116,
+        "fgaRate": 21.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.85
     },
     {
       "id": "ATL-aaron-wiggins",
@@ -1214,9 +1232,11 @@
         "midRange": 0.117,
         "drive": 0.209,
         "post": 0.026,
-        "pickAndRoll": 0.136
+        "pickAndRoll": 0.136,
+        "fgaRate": 20.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.5
     },
     {
       "id": "ATL-kingston-flemings",
@@ -1310,7 +1330,8 @@
         "post": 0.019,
         "pickAndRoll": 0.169
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "ATL-zuby-ejiofor",
@@ -1404,7 +1425,8 @@
         "post": 0.191,
         "pickAndRoll": 0.181
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "ATL-asa-newell",
@@ -1496,9 +1518,11 @@
         "midRange": 0.123,
         "drive": 0.173,
         "post": 0.171,
-        "pickAndRoll": 0.157
+        "pickAndRoll": 0.157,
+        "fgaRate": 18
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.69
     },
     {
       "id": "ATL-mouhamed-gueye",
@@ -1590,9 +1614,11 @@
         "midRange": 0.119,
         "drive": 0.175,
         "post": 0.168,
-        "pickAndRoll": 0.159
+        "pickAndRoll": 0.159,
+        "fgaRate": 13.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.79
     },
     {
       "id": "ATL-henri-veesaar",
@@ -1686,7 +1712,8 @@
         "post": 0.494,
         "pickAndRoll": 0.218
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "ATL-rayj-dennis",
@@ -1778,9 +1805,11 @@
         "midRange": 0.124,
         "drive": 0.249,
         "post": 0.019,
-        "pickAndRoll": 0.176
+        "pickAndRoll": 0.176,
+        "fgaRate": 17.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.3
     },
     {
       "id": "ATL-jalen-wilson",
@@ -1872,9 +1901,11 @@
         "midRange": 0.106,
         "drive": 0.157,
         "post": 0.145,
-        "pickAndRoll": 0.144
+        "pickAndRoll": 0.144,
+        "fgaRate": 17.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.33
     },
     {
       "id": "ATL-rafael-castro",
@@ -1968,7 +1999,8 @@
         "post": 0.494,
         "pickAndRoll": 0.218
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "BOS-jayson-tatum",
@@ -2060,9 +2092,11 @@
         "midRange": 0.122,
         "drive": 0.239,
         "post": 0.043,
-        "pickAndRoll": 0.127
+        "pickAndRoll": 0.127,
+        "fgaRate": 29.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.03
     },
     {
       "id": "BOS-paul-george",
@@ -2154,9 +2188,11 @@
         "midRange": 0.105,
         "drive": 0.156,
         "post": 0.143,
-        "pickAndRoll": 0.142
+        "pickAndRoll": 0.142,
+        "fgaRate": 24.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.81
     },
     {
       "id": "BOS-derrick-white",
@@ -2248,9 +2284,11 @@
         "midRange": 0.093,
         "drive": 0.194,
         "post": 0.014,
-        "pickAndRoll": 0.139
+        "pickAndRoll": 0.139,
+        "fgaRate": 22.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.68
     },
     {
       "id": "BOS-mitchell-robinson",
@@ -2342,9 +2380,11 @@
         "midRange": 0.072,
         "drive": 0.188,
         "post": 0.521,
-        "pickAndRoll": 0.205
+        "pickAndRoll": 0.205,
+        "fgaRate": 9.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.88
     },
     {
       "id": "BOS-sam-hauser",
@@ -2436,9 +2476,11 @@
         "midRange": 0.053,
         "drive": 0.08,
         "post": 0.074,
-        "pickAndRoll": 0.073
+        "pickAndRoll": 0.073,
+        "fgaRate": 16.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.3
     },
     {
       "id": "BOS-payton-pritchard",
@@ -2530,9 +2572,11 @@
         "midRange": 0.106,
         "drive": 0.214,
         "post": 0.017,
-        "pickAndRoll": 0.151
+        "pickAndRoll": 0.151,
+        "fgaRate": 23
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.46
     },
     {
       "id": "BOS-ron-harper-jr",
@@ -2624,9 +2668,11 @@
         "midRange": 0.108,
         "drive": 0.21,
         "post": 0.039,
-        "pickAndRoll": 0.112
+        "pickAndRoll": 0.112,
+        "fgaRate": 18.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.3
     },
     {
       "id": "BOS-chris-cenac-jr",
@@ -2720,7 +2766,8 @@
         "post": 0.191,
         "pickAndRoll": 0.181
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "BOS-hugo-gonzalez",
@@ -2812,9 +2859,11 @@
         "midRange": 0.126,
         "drive": 0.215,
         "post": 0.028,
-        "pickAndRoll": 0.14
+        "pickAndRoll": 0.14,
+        "fgaRate": 12.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.46
     },
     {
       "id": "BOS-luka-garza",
@@ -2906,9 +2955,11 @@
         "midRange": 0.056,
         "drive": 0.153,
         "post": 0.391,
-        "pickAndRoll": 0.165
+        "pickAndRoll": 0.165,
+        "fgaRate": 17.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.23
     },
     {
       "id": "BOS-baylor-scheierman",
@@ -3000,9 +3051,11 @@
         "midRange": 0.085,
         "drive": 0.162,
         "post": 0.032,
-        "pickAndRoll": 0.088
+        "pickAndRoll": 0.088,
+        "fgaRate": 12.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.35
     },
     {
       "id": "BOS-neemias-queta",
@@ -3094,9 +3147,11 @@
         "midRange": 0.071,
         "drive": 0.188,
         "post": 0.515,
-        "pickAndRoll": 0.207
+        "pickAndRoll": 0.207,
+        "fgaRate": 14.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.31
     },
     {
       "id": "BOS-mike-conley",
@@ -3188,9 +3243,11 @@
         "midRange": 0.08,
         "drive": 0.164,
         "post": 0.013,
-        "pickAndRoll": 0.12
+        "pickAndRoll": 0.12,
+        "fgaRate": 11.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.85
     },
     {
       "id": "BOS-jordan-walsh",
@@ -3282,9 +3339,11 @@
         "midRange": 0.116,
         "drive": 0.165,
         "post": 0.165,
-        "pickAndRoll": 0.151
+        "pickAndRoll": 0.151,
+        "fgaRate": 11.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.77
     },
     {
       "id": "BOS-devin-carter",
@@ -3376,9 +3435,11 @@
         "midRange": 0.132,
         "drive": 0.266,
         "post": 0.02,
-        "pickAndRoll": 0.189
+        "pickAndRoll": 0.189,
+        "fgaRate": 22.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.22
     },
     {
       "id": "BOS-dillon-mitchell",
@@ -3472,7 +3533,8 @@
         "post": 0.051,
         "pickAndRoll": 0.142
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "BOS-amari-williams",
@@ -3564,9 +3626,11 @@
         "midRange": 0.146,
         "drive": 0.207,
         "post": 0.2,
-        "pickAndRoll": 0.186
+        "pickAndRoll": 0.186,
+        "fgaRate": 7.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 2.5
     },
     {
       "id": "BKN-michael-porter-jr",
@@ -3658,9 +3722,11 @@
         "midRange": 0.117,
         "drive": 0.228,
         "post": 0.042,
-        "pickAndRoll": 0.117
+        "pickAndRoll": 0.117,
+        "fgaRate": 30.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.9
     },
     {
       "id": "BKN-julius-randle",
@@ -3752,9 +3818,11 @@
         "midRange": 0.139,
         "drive": 0.204,
         "post": 0.186,
-        "pickAndRoll": 0.182
+        "pickAndRoll": 0.182,
+        "fgaRate": 25.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.55
     },
     {
       "id": "BKN-terance-mann",
@@ -3846,9 +3914,11 @@
         "midRange": 0.134,
         "drive": 0.233,
         "post": 0.03,
-        "pickAndRoll": 0.155
+        "pickAndRoll": 0.155,
+        "fgaRate": 12.9
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.84
     },
     {
       "id": "BKN-dayron-sharpe",
@@ -3940,9 +4010,11 @@
         "midRange": 0.067,
         "drive": 0.182,
         "post": 0.476,
-        "pickAndRoll": 0.198
+        "pickAndRoll": 0.198,
+        "fgaRate": 16.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.65
     },
     {
       "id": "BKN-moritz-wagner",
@@ -4036,7 +4108,8 @@
         "post": 0.405,
         "pickAndRoll": 0.179
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.39
     },
     {
       "id": "BKN-keon-ellis",
@@ -4128,9 +4201,11 @@
         "midRange": 0.107,
         "drive": 0.187,
         "post": 0.024,
-        "pickAndRoll": 0.122
+        "pickAndRoll": 0.122,
+        "fgaRate": 15.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.81
     },
     {
       "id": "BKN-mikel-brown-jr",
@@ -4224,7 +4299,8 @@
         "post": 0.019,
         "pickAndRoll": 0.169
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "BKN-egor-demin",
@@ -4316,9 +4392,11 @@
         "midRange": 0.075,
         "drive": 0.152,
         "post": 0.011,
-        "pickAndRoll": 0.109
+        "pickAndRoll": 0.109,
+        "fgaRate": 18.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.57
     },
     {
       "id": "BKN-noah-clowney",
@@ -4410,9 +4488,11 @@
         "midRange": 0.088,
         "drive": 0.133,
         "post": 0.12,
-        "pickAndRoll": 0.12
+        "pickAndRoll": 0.12,
+        "fgaRate": 19.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.33
     },
     {
       "id": "BKN-josh-minott",
@@ -4504,9 +4584,11 @@
         "midRange": 0.111,
         "drive": 0.209,
         "post": 0.041,
-        "pickAndRoll": 0.112
+        "pickAndRoll": 0.112,
+        "fgaRate": 20.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.13
     },
     {
       "id": "BKN-nolan-traore",
@@ -4598,9 +4680,11 @@
         "midRange": 0.126,
         "drive": 0.258,
         "post": 0.019,
-        "pickAndRoll": 0.187
+        "pickAndRoll": 0.187,
+        "fgaRate": 20.9
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.74
     },
     {
       "id": "BKN-drake-powell",
@@ -4692,9 +4776,11 @@
         "midRange": 0.126,
         "drive": 0.222,
         "post": 0.027,
-        "pickAndRoll": 0.146
+        "pickAndRoll": 0.146,
+        "fgaRate": 14.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.79
     },
     {
       "id": "BKN-ben-saraf",
@@ -4786,9 +4872,11 @@
         "midRange": 0.164,
         "drive": 0.288,
         "post": 0.036,
-        "pickAndRoll": 0.191
+        "pickAndRoll": 0.191,
+        "fgaRate": 17.9
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.09
     },
     {
       "id": "BKN-joshua-jefferson",
@@ -4882,7 +4970,8 @@
         "post": 0.191,
         "pickAndRoll": 0.181
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "BKN-danny-wolf",
@@ -4974,9 +5063,11 @@
         "midRange": 0.047,
         "drive": 0.138,
         "post": 0.326,
-        "pickAndRoll": 0.15
+        "pickAndRoll": 0.15,
+        "fgaRate": 20
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.93
     },
     {
       "id": "BKN-chaney-johnson",
@@ -5068,9 +5159,11 @@
         "midRange": 0.15,
         "drive": 0.276,
         "post": 0.057,
-        "pickAndRoll": 0.15
+        "pickAndRoll": 0.15,
+        "fgaRate": 14.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.44
     },
     {
       "id": "BKN-grant-nelson",
@@ -5162,9 +5255,11 @@
         "midRange": 0.144,
         "drive": 0.269,
         "post": 0.054,
-        "pickAndRoll": 0.144
+        "pickAndRoll": 0.144,
+        "fgaRate": 14.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 2.5
     },
     {
       "id": "BKN-tyler-bilodeau",
@@ -5258,7 +5353,8 @@
         "post": 0.191,
         "pickAndRoll": 0.181
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "age": 26,
@@ -5352,9 +5448,11 @@
         "midRange": 0.113,
         "drive": 0.231,
         "post": 0.017,
-        "pickAndRoll": 0.156
+        "pickAndRoll": 0.156,
+        "fgaRate": 23.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.4
     },
     {
       "age": 27,
@@ -5448,9 +5546,11 @@
         "midRange": 0.101,
         "drive": 0.147,
         "post": 0.14,
-        "pickAndRoll": 0.134
+        "pickAndRoll": 0.134,
+        "fgaRate": 23.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.53
     },
     {
       "age": 30,
@@ -5542,9 +5642,11 @@
         "midRange": 0.086,
         "drive": 0.157,
         "post": 0.018,
-        "pickAndRoll": 0.099
+        "pickAndRoll": 0.099,
+        "fgaRate": 24.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.95
     },
     {
       "age": 23,
@@ -5638,9 +5740,11 @@
         "midRange": 0.115,
         "drive": 0.226,
         "post": 0.041,
-        "pickAndRoll": 0.118
+        "pickAndRoll": 0.118,
+        "fgaRate": 28.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.79
     },
     {
       "age": 33,
@@ -5732,9 +5836,11 @@
         "midRange": 0.133,
         "drive": 0.272,
         "post": 0.02,
-        "pickAndRoll": 0.198
+        "pickAndRoll": 0.198,
+        "fgaRate": 15.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.31
     },
     {
       "age": 27,
@@ -5828,9 +5934,11 @@
         "midRange": 0.093,
         "drive": 0.134,
         "post": 0.129,
-        "pickAndRoll": 0.125
+        "pickAndRoll": 0.125,
+        "fgaRate": 13.9
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.11
     },
     {
       "age": 33,
@@ -5924,9 +6032,11 @@
         "midRange": 0.058,
         "drive": 0.114,
         "post": 0.022,
-        "pickAndRoll": 0.063
+        "pickAndRoll": 0.063,
+        "fgaRate": 15.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.3
     },
     {
       "age": 21,
@@ -6020,9 +6130,11 @@
         "midRange": 0.099,
         "drive": 0.194,
         "post": 0.036,
-        "pickAndRoll": 0.103
+        "pickAndRoll": 0.103,
+        "fgaRate": 23
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.79
     },
     {
       "age": 21,
@@ -6114,9 +6226,11 @@
         "midRange": 0.112,
         "drive": 0.161,
         "post": 0.159,
-        "pickAndRoll": 0.146
+        "pickAndRoll": 0.146,
+        "fgaRate": 15
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.96
     },
     {
       "age": 20,
@@ -6212,7 +6326,8 @@
         "post": 0.191,
         "pickAndRoll": 0.181
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "age": 20,
@@ -6306,7 +6421,8 @@
         "post": 0.019,
         "pickAndRoll": 0.169
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "age": 20,
@@ -6398,9 +6514,11 @@
         "midRange": 0.116,
         "drive": 0.224,
         "post": 0.042,
-        "pickAndRoll": 0.119
+        "pickAndRoll": 0.119,
+        "fgaRate": 14.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.58
     },
     {
       "age": 24,
@@ -6494,9 +6612,11 @@
         "midRange": 0.172,
         "drive": 0.234,
         "post": 0.254,
-        "pickAndRoll": 0.216
+        "pickAndRoll": 0.216,
+        "fgaRate": 10.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.81
     },
     {
       "age": 23,
@@ -6590,9 +6710,11 @@
         "midRange": 0.097,
         "drive": 0.173,
         "post": 0.021,
-        "pickAndRoll": 0.116
+        "pickAndRoll": 0.116,
+        "fgaRate": 10.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1
     },
     {
       "age": 24,
@@ -6684,9 +6806,11 @@
         "midRange": 0.075,
         "drive": 0.188,
         "post": 0.506,
-        "pickAndRoll": 0.205
+        "pickAndRoll": 0.205,
+        "fgaRate": 10.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.52
     },
     {
       "age": 23,
@@ -6780,9 +6904,11 @@
         "midRange": 0.125,
         "drive": 0.255,
         "post": 0.02,
-        "pickAndRoll": 0.185
+        "pickAndRoll": 0.185,
+        "fgaRate": 22.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.19
     },
     {
       "age": 27,
@@ -6874,9 +7000,11 @@
         "midRange": 0.069,
         "drive": 0.191,
         "post": 0.495,
-        "pickAndRoll": 0.211
+        "pickAndRoll": 0.211,
+        "fgaRate": 16.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.48
     },
     {
       "age": 33,
@@ -6968,9 +7096,11 @@
         "midRange": 0.131,
         "drive": 0.23,
         "post": 0.028,
-        "pickAndRoll": 0.141
+        "pickAndRoll": 0.141,
+        "fgaRate": 28.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.34
     },
     {
       "age": 25,
@@ -7064,9 +7194,11 @@
         "midRange": 0.096,
         "drive": 0.144,
         "post": 0.13,
-        "pickAndRoll": 0.134
+        "pickAndRoll": 0.134,
+        "fgaRate": 17.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.57
     },
     {
       "age": 25,
@@ -7160,9 +7292,11 @@
         "midRange": 0.125,
         "drive": 0.24,
         "post": 0.046,
-        "pickAndRoll": 0.13
+        "pickAndRoll": 0.13,
+        "fgaRate": 14.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.93
     },
     {
       "age": 20,
@@ -7256,7 +7390,8 @@
         "post": 0.191,
         "pickAndRoll": 0.181
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "age": 33,
@@ -7348,9 +7483,11 @@
         "midRange": 0.121,
         "drive": 0.209,
         "post": 0.026,
-        "pickAndRoll": 0.137
+        "pickAndRoll": 0.137,
+        "fgaRate": 12
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.39
     },
     {
       "age": 26,
@@ -7444,9 +7581,11 @@
         "midRange": 0.045,
         "drive": 0.127,
         "post": 0.312,
-        "pickAndRoll": 0.136
+        "pickAndRoll": 0.136,
+        "fgaRate": 19.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.89
     },
     {
       "age": 28,
@@ -7540,9 +7679,11 @@
         "midRange": 0.066,
         "drive": 0.182,
         "post": 0.453,
-        "pickAndRoll": 0.194
+        "pickAndRoll": 0.194,
+        "fgaRate": 18.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.18
     },
     {
       "age": 26,
@@ -7634,9 +7775,11 @@
         "midRange": 0.163,
         "drive": 0.316,
         "post": 0.027,
-        "pickAndRoll": 0.224
+        "pickAndRoll": 0.224,
+        "fgaRate": 19
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.39
     },
     {
       "age": 21,
@@ -7730,9 +7873,11 @@
         "midRange": 0.116,
         "drive": 0.224,
         "post": 0.043,
-        "pickAndRoll": 0.118
+        "pickAndRoll": 0.118,
+        "fgaRate": 23.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.93
     },
     {
       "age": 19,
@@ -7824,9 +7969,11 @@
         "midRange": 0.142,
         "drive": 0.224,
         "post": 0.185,
-        "pickAndRoll": 0.198
+        "pickAndRoll": 0.198,
+        "fgaRate": 27
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.3
     },
     {
       "age": 21,
@@ -7922,7 +8069,8 @@
         "post": 0.029,
         "pickAndRoll": 0.145
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "age": 22,
@@ -8014,9 +8162,11 @@
         "midRange": 0.13,
         "drive": 0.184,
         "post": 0.183,
-        "pickAndRoll": 0.166
+        "pickAndRoll": 0.166,
+        "fgaRate": 29.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.71
     },
     {
       "age": 30,
@@ -8108,9 +8258,11 @@
         "midRange": 0.135,
         "drive": 0.24,
         "post": 0.029,
-        "pickAndRoll": 0.147
+        "pickAndRoll": 0.147,
+        "fgaRate": 32.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.15
     },
     {
       "age": 25,
@@ -8204,9 +8356,11 @@
         "midRange": 0.147,
         "drive": 0.21,
         "post": 0.205,
-        "pickAndRoll": 0.188
+        "pickAndRoll": 0.188,
+        "fgaRate": 22.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.31
     },
     {
       "age": 37,
@@ -8300,9 +8454,11 @@
         "midRange": 0.104,
         "drive": 0.215,
         "post": 0.016,
-        "pickAndRoll": 0.148
+        "pickAndRoll": 0.148,
+        "fgaRate": 21
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.62
     },
     {
       "age": 28,
@@ -8394,9 +8550,11 @@
         "midRange": 0.073,
         "drive": 0.196,
         "post": 0.5,
-        "pickAndRoll": 0.208
+        "pickAndRoll": 0.208,
+        "fgaRate": 18.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.88
     },
     {
       "age": 24,
@@ -8490,9 +8648,11 @@
         "midRange": 0.147,
         "drive": 0.282,
         "post": 0.056,
-        "pickAndRoll": 0.152
+        "pickAndRoll": 0.152,
+        "fgaRate": 19.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.22
     },
     {
       "age": 30,
@@ -8584,9 +8744,11 @@
         "midRange": 0.074,
         "drive": 0.13,
         "post": 0.016,
-        "pickAndRoll": 0.083
+        "pickAndRoll": 0.083,
+        "fgaRate": 19
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.53
     },
     {
       "age": 23,
@@ -8680,9 +8842,11 @@
         "midRange": 0.129,
         "drive": 0.246,
         "post": 0.049,
-        "pickAndRoll": 0.133
+        "pickAndRoll": 0.133,
+        "fgaRate": 20.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.59
     },
     {
       "age": 29,
@@ -8774,9 +8938,11 @@
         "midRange": 0.052,
         "drive": 0.145,
         "post": 0.355,
-        "pickAndRoll": 0.154
+        "pickAndRoll": 0.154,
+        "fgaRate": 19.9
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.92
     },
     {
       "age": 25,
@@ -8868,9 +9034,11 @@
         "midRange": 0.131,
         "drive": 0.19,
         "post": 0.186,
-        "pickAndRoll": 0.173
+        "pickAndRoll": 0.173,
+        "fgaRate": 16.9
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.77
     },
     {
       "age": 26,
@@ -8962,9 +9130,11 @@
         "midRange": 0.126,
         "drive": 0.253,
         "post": 0.02,
-        "pickAndRoll": 0.182
+        "pickAndRoll": 0.182,
+        "fgaRate": 12.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.56
     },
     {
       "age": 22,
@@ -9058,9 +9228,11 @@
         "midRange": 0.104,
         "drive": 0.209,
         "post": 0.016,
-        "pickAndRoll": 0.147
+        "pickAndRoll": 0.147,
+        "fgaRate": 22.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.75
     },
     {
       "age": 20,
@@ -9154,7 +9326,8 @@
         "post": 0.029,
         "pickAndRoll": 0.145
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "age": 24,
@@ -9248,7 +9421,8 @@
         "post": 0.494,
         "pickAndRoll": 0.218
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "age": 31,
@@ -9344,7 +9518,8 @@
         "post": 0.051,
         "pickAndRoll": 0.142
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "age": 25,
@@ -9438,9 +9613,11 @@
         "midRange": 0.143,
         "drive": 0.297,
         "post": 0.022,
-        "pickAndRoll": 0.205
+        "pickAndRoll": 0.205,
+        "fgaRate": 29.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.21
     },
     {
       "age": 22,
@@ -9532,9 +9709,11 @@
         "midRange": 0.079,
         "drive": 0.203,
         "post": 0.501,
-        "pickAndRoll": 0.211
+        "pickAndRoll": 0.211,
+        "fgaRate": 22
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.99
     },
     {
       "age": 29,
@@ -9628,9 +9807,11 @@
         "midRange": 0.131,
         "drive": 0.184,
         "post": 0.183,
-        "pickAndRoll": 0.165
+        "pickAndRoll": 0.165,
+        "fgaRate": 19.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.86
     },
     {
       "age": 32,
@@ -9724,9 +9905,11 @@
         "midRange": 0.069,
         "drive": 0.134,
         "post": 0.026,
-        "pickAndRoll": 0.073
+        "pickAndRoll": 0.073,
+        "fgaRate": 18
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.58
     },
     {
       "age": 27,
@@ -9820,9 +10003,11 @@
         "midRange": 0.07,
         "drive": 0.123,
         "post": 0.015,
-        "pickAndRoll": 0.078
+        "pickAndRoll": 0.078,
+        "fgaRate": 19.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.84
     },
     {
       "age": 23,
@@ -9916,9 +10101,11 @@
         "midRange": 0.206,
         "drive": 0.385,
         "post": 0.08,
-        "pickAndRoll": 0.214
+        "pickAndRoll": 0.214,
+        "fgaRate": 16.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.24
     },
     {
       "age": 21,
@@ -10012,9 +10199,11 @@
         "midRange": 0.147,
         "drive": 0.286,
         "post": 0.055,
-        "pickAndRoll": 0.156
+        "pickAndRoll": 0.156,
+        "fgaRate": 19
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.02
     },
     {
       "age": 28,
@@ -10108,9 +10297,11 @@
         "midRange": 0.122,
         "drive": 0.215,
         "post": 0.027,
-        "pickAndRoll": 0.14
+        "pickAndRoll": 0.14,
+        "fgaRate": 18.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.3
     },
     {
       "age": 27,
@@ -10204,9 +10395,11 @@
         "midRange": 0.068,
         "drive": 0.183,
         "post": 0.471,
-        "pickAndRoll": 0.195
+        "pickAndRoll": 0.195,
+        "fgaRate": 20.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.23
     },
     {
       "age": 25,
@@ -10298,9 +10491,11 @@
         "midRange": 0.132,
         "drive": 0.27,
         "post": 0.02,
-        "pickAndRoll": 0.195
+        "pickAndRoll": 0.195,
+        "fgaRate": 21.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.05
     },
     {
       "age": 33,
@@ -10394,9 +10589,11 @@
         "midRange": 0.105,
         "drive": 0.182,
         "post": 0.024,
-        "pickAndRoll": 0.119
+        "pickAndRoll": 0.119,
+        "fgaRate": 15.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.13
     },
     {
       "age": 32,
@@ -10490,9 +10687,11 @@
         "midRange": 0.095,
         "drive": 0.18,
         "post": 0.035,
-        "pickAndRoll": 0.099
+        "pickAndRoll": 0.099,
+        "fgaRate": 16.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.3
     },
     {
       "age": 26,
@@ -10586,9 +10785,11 @@
         "midRange": 0.148,
         "drive": 0.211,
         "post": 0.204,
-        "pickAndRoll": 0.19
+        "pickAndRoll": 0.19,
+        "fgaRate": 14.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 2.5
     },
     {
       "age": 24,
@@ -10680,9 +10881,11 @@
         "midRange": 0.112,
         "drive": 0.199,
         "post": 0.023,
-        "pickAndRoll": 0.127
+        "pickAndRoll": 0.127,
+        "fgaRate": 18.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.3
     },
     {
       "age": 19,
@@ -10776,7 +10979,8 @@
         "post": 0.019,
         "pickAndRoll": 0.169
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "age": 26,
@@ -10870,7 +11074,8 @@
         "post": 0.019,
         "pickAndRoll": 0.169
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "age": 26,
@@ -10964,9 +11169,11 @@
         "midRange": 0.126,
         "drive": 0.256,
         "post": 0.019,
-        "pickAndRoll": 0.183
+        "pickAndRoll": 0.183,
+        "fgaRate": 22.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.17
     },
     {
       "age": 26,
@@ -11060,9 +11267,11 @@
         "midRange": 0.11,
         "drive": 0.216,
         "post": 0.04,
-        "pickAndRoll": 0.116
+        "pickAndRoll": 0.116,
+        "fgaRate": 20.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.82
     },
     {
       "age": 32,
@@ -11156,9 +11365,11 @@
         "midRange": 0.145,
         "drive": 0.212,
         "post": 0.192,
-        "pickAndRoll": 0.186
+        "pickAndRoll": 0.186,
+        "fgaRate": 30.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.23
     },
     {
       "age": 29,
@@ -11250,9 +11461,11 @@
         "midRange": 0.071,
         "drive": 0.194,
         "post": 0.503,
-        "pickAndRoll": 0.209
+        "pickAndRoll": 0.209,
+        "fgaRate": 19
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.71
     },
     {
       "age": 34,
@@ -11344,9 +11557,11 @@
         "midRange": 0.175,
         "drive": 0.342,
         "post": 0.028,
-        "pickAndRoll": 0.24
+        "pickAndRoll": 0.24,
+        "fgaRate": 25.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.3
     },
     {
       "age": 25,
@@ -11440,9 +11655,11 @@
         "midRange": 0.105,
         "drive": 0.183,
         "post": 0.023,
-        "pickAndRoll": 0.12
+        "pickAndRoll": 0.12,
+        "fgaRate": 15.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.5
     },
     {
       "age": 30,
@@ -11536,9 +11753,11 @@
         "midRange": 0.129,
         "drive": 0.248,
         "post": 0.048,
-        "pickAndRoll": 0.133
+        "pickAndRoll": 0.133,
+        "fgaRate": 18.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1
     },
     {
       "age": 23,
@@ -11632,9 +11851,11 @@
         "midRange": 0.104,
         "drive": 0.154,
         "post": 0.144,
-        "pickAndRoll": 0.142
+        "pickAndRoll": 0.142,
+        "fgaRate": 20.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.94
     },
     {
       "age": 28,
@@ -11728,9 +11949,11 @@
         "midRange": 0.115,
         "drive": 0.165,
         "post": 0.156,
-        "pickAndRoll": 0.147
+        "pickAndRoll": 0.147,
+        "fgaRate": 25.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.86
     },
     {
       "age": 28,
@@ -11824,9 +12047,11 @@
         "midRange": 0.039,
         "drive": 0.111,
         "post": 0.271,
-        "pickAndRoll": 0.119
+        "pickAndRoll": 0.119,
+        "fgaRate": 19.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.6
     },
     {
       "age": 33,
@@ -11920,9 +12145,11 @@
         "midRange": 0.12,
         "drive": 0.177,
         "post": 0.166,
-        "pickAndRoll": 0.161
+        "pickAndRoll": 0.161,
+        "fgaRate": 14.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.43
     },
     {
       "age": 21,
@@ -12016,9 +12243,11 @@
         "midRange": 0.132,
         "drive": 0.225,
         "post": 0.03,
-        "pickAndRoll": 0.147
+        "pickAndRoll": 0.147,
+        "fgaRate": 12.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.87
     },
     {
       "age": 28,
@@ -12112,9 +12341,11 @@
         "midRange": 0.131,
         "drive": 0.26,
         "post": 0.021,
-        "pickAndRoll": 0.183
+        "pickAndRoll": 0.183,
+        "fgaRate": 19.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.35
     },
     {
       "age": 26,
@@ -12208,9 +12439,11 @@
         "midRange": 0.117,
         "drive": 0.171,
         "post": 0.163,
-        "pickAndRoll": 0.155
+        "pickAndRoll": 0.155,
+        "fgaRate": 23.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.65
     },
     {
       "age": 29,
@@ -12304,9 +12537,11 @@
         "midRange": 0.051,
         "drive": 0.148,
         "post": 0.342,
-        "pickAndRoll": 0.156
+        "pickAndRoll": 0.156,
+        "fgaRate": 26.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.39
     },
     {
       "age": 31,
@@ -12400,9 +12635,11 @@
         "midRange": 0.18,
         "drive": 0.244,
         "post": 0.227,
-        "pickAndRoll": 0.211
+        "pickAndRoll": 0.211,
+        "fgaRate": 31
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 2.24
     },
     {
       "age": 31,
@@ -12496,9 +12733,11 @@
         "midRange": 0.135,
         "drive": 0.261,
         "post": 0.05,
-        "pickAndRoll": 0.14
+        "pickAndRoll": 0.14,
+        "fgaRate": 21.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.75
     },
     {
       "age": 31,
@@ -12592,9 +12831,11 @@
         "midRange": 0.121,
         "drive": 0.173,
         "post": 0.166,
-        "pickAndRoll": 0.156
+        "pickAndRoll": 0.156,
+        "fgaRate": 25
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.34
     },
     {
       "age": 36,
@@ -12688,9 +12929,11 @@
         "midRange": 0.079,
         "drive": 0.141,
         "post": 0.017,
-        "pickAndRoll": 0.09
+        "pickAndRoll": 0.09,
+        "fgaRate": 26.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.3
     },
     {
       "age": 28,
@@ -12782,9 +13025,11 @@
         "midRange": 0.119,
         "drive": 0.236,
         "post": 0.019,
-        "pickAndRoll": 0.174
+        "pickAndRoll": 0.174,
+        "fgaRate": 14.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.45
     },
     {
       "age": 23,
@@ -12878,9 +13123,11 @@
         "midRange": 0.109,
         "drive": 0.162,
         "post": 0.149,
-        "pickAndRoll": 0.151
+        "pickAndRoll": 0.151,
+        "fgaRate": 21.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.18
     },
     {
       "age": 25,
@@ -12974,9 +13221,11 @@
         "midRange": 0.152,
         "drive": 0.264,
         "post": 0.035,
-        "pickAndRoll": 0.174
+        "pickAndRoll": 0.174,
+        "fgaRate": 16.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.55
     },
     {
       "age": 30,
@@ -13070,9 +13319,11 @@
         "midRange": 0.086,
         "drive": 0.168,
         "post": 0.031,
-        "pickAndRoll": 0.09
+        "pickAndRoll": 0.09,
+        "fgaRate": 21.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.84
     },
     {
       "age": 34,
@@ -13166,9 +13417,11 @@
         "midRange": 0.081,
         "drive": 0.141,
         "post": 0.018,
-        "pickAndRoll": 0.09
+        "pickAndRoll": 0.09,
+        "fgaRate": 19.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.97
     },
     {
       "age": 28,
@@ -13260,9 +13513,11 @@
         "midRange": 0.067,
         "drive": 0.187,
         "post": 0.473,
-        "pickAndRoll": 0.201
+        "pickAndRoll": 0.201,
+        "fgaRate": 24.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 2.14
     },
     {
       "age": 25,
@@ -13356,9 +13611,11 @@
         "midRange": 0.122,
         "drive": 0.23,
         "post": 0.046,
-        "pickAndRoll": 0.126
+        "pickAndRoll": 0.126,
+        "fgaRate": 16
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.84
     },
     {
       "age": 28,
@@ -13452,9 +13709,11 @@
         "midRange": 0.142,
         "drive": 0.249,
         "post": 0.032,
-        "pickAndRoll": 0.166
+        "pickAndRoll": 0.166,
+        "fgaRate": 15.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.23
     },
     {
       "age": 22,
@@ -13548,7 +13807,8 @@
         "post": 0.029,
         "pickAndRoll": 0.145
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "age": 25,
@@ -13642,9 +13902,11 @@
         "midRange": 0.141,
         "drive": 0.266,
         "post": 0.052,
-        "pickAndRoll": 0.142
+        "pickAndRoll": 0.142,
+        "fgaRate": 20.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.03
     },
     {
       "id": "MIL-tyler-herro",
@@ -13738,9 +14000,11 @@
         "midRange": 0.134,
         "drive": 0.237,
         "post": 0.029,
-        "pickAndRoll": 0.148
+        "pickAndRoll": 0.148,
+        "fgaRate": 26.9
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.8
     },
     {
       "id": "MIL-myles-turner",
@@ -13834,9 +14098,11 @@
         "midRange": 0.039,
         "drive": 0.112,
         "post": 0.267,
-        "pickAndRoll": 0.121
+        "pickAndRoll": 0.121,
+        "fgaRate": 18.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.03
     },
     {
       "id": "MIL-kyle-kuzma",
@@ -13930,9 +14196,11 @@
         "midRange": 0.128,
         "drive": 0.184,
         "post": 0.177,
-        "pickAndRoll": 0.169
+        "pickAndRoll": 0.169,
+        "fgaRate": 20.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.02
     },
     {
       "id": "MIL-gary-trent-jr",
@@ -14024,9 +14292,11 @@
         "midRange": 0.081,
         "drive": 0.145,
         "post": 0.017,
-        "pickAndRoll": 0.095
+        "pickAndRoll": 0.095,
+        "fgaRate": 18.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.41
     },
     {
       "id": "MIL-caris-levert",
@@ -14120,9 +14390,11 @@
         "midRange": 0.129,
         "drive": 0.226,
         "post": 0.028,
-        "pickAndRoll": 0.149
+        "pickAndRoll": 0.149,
+        "fgaRate": 18.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.81
     },
     {
       "id": "MIL-aj-green",
@@ -14214,9 +14486,11 @@
         "midRange": 0.047,
         "drive": 0.084,
         "post": 0.011,
-        "pickAndRoll": 0.055
+        "pickAndRoll": 0.055,
+        "fgaRate": 14.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.38
     },
     {
       "id": "MIL-brayden-burries",
@@ -14312,7 +14586,8 @@
         "post": 0.029,
         "pickAndRoll": 0.145
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "MIL-jaime-jaquez-jr",
@@ -14406,9 +14681,11 @@
         "midRange": 0.178,
         "drive": 0.338,
         "post": 0.066,
-        "pickAndRoll": 0.183
+        "pickAndRoll": 0.183,
+        "fgaRate": 23.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.89
     },
     {
       "id": "MIL-ousmane-dieng",
@@ -14502,9 +14779,11 @@
         "midRange": 0.118,
         "drive": 0.174,
         "post": 0.163,
-        "pickAndRoll": 0.161
+        "pickAndRoll": 0.161,
+        "fgaRate": 20.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.48
     },
     {
       "id": "MIL-nate-ament",
@@ -14600,7 +14879,8 @@
         "post": 0.051,
         "pickAndRoll": 0.142
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "MIL-kelel-ware",
@@ -14694,9 +14974,11 @@
         "midRange": 0.052,
         "drive": 0.146,
         "post": 0.367,
-        "pickAndRoll": 0.154
+        "pickAndRoll": 0.154,
+        "fgaRate": 20.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.54
     },
     {
       "id": "MIL-ryan-rollins",
@@ -14790,9 +15072,11 @@
         "midRange": 0.12,
         "drive": 0.242,
         "post": 0.019,
-        "pickAndRoll": 0.17
+        "pickAndRoll": 0.17,
+        "fgaRate": 23.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.57
     },
     {
       "id": "MIL-kasparas-jakucionis",
@@ -14886,9 +15170,11 @@
         "midRange": 0.101,
         "drive": 0.177,
         "post": 0.022,
-        "pickAndRoll": 0.117
+        "pickAndRoll": 0.117,
+        "fgaRate": 13.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1
     },
     {
       "id": "MIL-jericho-sims",
@@ -14980,9 +15266,11 @@
         "midRange": 0.074,
         "drive": 0.188,
         "post": 0.516,
-        "pickAndRoll": 0.207
+        "pickAndRoll": 0.207,
+        "fgaRate": 7.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.48
     },
     {
       "id": "MIL-bogoljub-markovic",
@@ -15076,7 +15364,8 @@
         "post": 0.191,
         "pickAndRoll": 0.181
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "NYK-karl-anthony-towns",
@@ -15170,9 +15459,11 @@
         "midRange": 0.055,
         "drive": 0.156,
         "post": 0.372,
-        "pickAndRoll": 0.163
+        "pickAndRoll": 0.163,
+        "fgaRate": 24.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.5
     },
     {
       "id": "NYK-og-anunoby",
@@ -15266,9 +15557,11 @@
         "midRange": 0.101,
         "drive": 0.149,
         "post": 0.14,
-        "pickAndRoll": 0.134
+        "pickAndRoll": 0.134,
+        "fgaRate": 19.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.03
     },
     {
       "id": "NYK-jalen-brunson",
@@ -15360,9 +15653,11 @@
         "midRange": 0.136,
         "drive": 0.282,
         "post": 0.02,
-        "pickAndRoll": 0.188
+        "pickAndRoll": 0.188,
+        "fgaRate": 30.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.08
     },
     {
       "id": "NYK-mikal-bridges",
@@ -15456,9 +15751,11 @@
         "midRange": 0.129,
         "drive": 0.248,
         "post": 0.049,
-        "pickAndRoll": 0.136
+        "pickAndRoll": 0.136,
+        "fgaRate": 19.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.39
     },
     {
       "id": "NYK-josh-hart",
@@ -15552,9 +15849,11 @@
         "midRange": 0.133,
         "drive": 0.252,
         "post": 0.052,
-        "pickAndRoll": 0.142
+        "pickAndRoll": 0.142,
+        "fgaRate": 16.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.79
     },
     {
       "id": "NYK-landry-shamet",
@@ -15646,9 +15945,11 @@
         "midRange": 0.085,
         "drive": 0.147,
         "post": 0.019,
-        "pickAndRoll": 0.096
+        "pickAndRoll": 0.096,
+        "fgaRate": 16.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.79
     },
     {
       "id": "NYK-jose-alvarado",
@@ -15740,9 +16041,11 @@
         "midRange": 0.105,
         "drive": 0.21,
         "post": 0.016,
-        "pickAndRoll": 0.152
+        "pickAndRoll": 0.152,
+        "fgaRate": 16.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.5
     },
     {
       "id": "NYK-miles-mcbride",
@@ -15836,9 +16139,11 @@
         "midRange": 0.094,
         "drive": 0.164,
         "post": 0.02,
-        "pickAndRoll": 0.107
+        "pickAndRoll": 0.107,
+        "fgaRate": 20.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.42
     },
     {
       "id": "NYK-jordan-clarkson",
@@ -15930,9 +16235,11 @@
         "midRange": 0.14,
         "drive": 0.244,
         "post": 0.031,
-        "pickAndRoll": 0.157
+        "pickAndRoll": 0.157,
+        "fgaRate": 22.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.67
     },
     {
       "id": "NYK-andre-drummond",
@@ -16024,9 +16331,11 @@
         "midRange": 0.058,
         "drive": 0.166,
         "post": 0.419,
-        "pickAndRoll": 0.18
+        "pickAndRoll": 0.18,
+        "fgaRate": 14.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.92
     },
     {
       "id": "NYK-james-wiseman",
@@ -16118,9 +16427,11 @@
         "midRange": 0.072,
         "drive": 0.197,
         "post": 0.495,
-        "pickAndRoll": 0.209
+        "pickAndRoll": 0.209,
+        "fgaRate": 9.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.75
     },
     {
       "id": "NYK-pacome-dadiet",
@@ -16214,9 +16525,11 @@
         "midRange": 0.136,
         "drive": 0.239,
         "post": 0.028,
-        "pickAndRoll": 0.153
+        "pickAndRoll": 0.153,
+        "fgaRate": 19.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.88
     },
     {
       "id": "NYK-tyler-kolek",
@@ -16308,9 +16621,11 @@
         "midRange": 0.117,
         "drive": 0.232,
         "post": 0.018,
-        "pickAndRoll": 0.166
+        "pickAndRoll": 0.166,
+        "fgaRate": 18.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.3
     },
     {
       "id": "NYK-mohamed-diawara",
@@ -16404,9 +16719,11 @@
         "midRange": 0.11,
         "drive": 0.211,
         "post": 0.041,
-        "pickAndRoll": 0.114
+        "pickAndRoll": 0.114,
+        "fgaRate": 18.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.36
     },
     {
       "id": "NYK-dalton-knecht",
@@ -16500,9 +16817,11 @@
         "midRange": 0.116,
         "drive": 0.219,
         "post": 0.043,
-        "pickAndRoll": 0.119
+        "pickAndRoll": 0.119,
+        "fgaRate": 18.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.43
     },
     {
       "id": "ORL-franz-wagner",
@@ -16596,9 +16915,11 @@
         "midRange": 0.157,
         "drive": 0.305,
         "post": 0.057,
-        "pickAndRoll": 0.159
+        "pickAndRoll": 0.159,
+        "fgaRate": 26.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.46
     },
     {
       "id": "ORL-paolo-banchero",
@@ -16692,9 +17013,11 @@
         "midRange": 0.147,
         "drive": 0.217,
         "post": 0.197,
-        "pickAndRoll": 0.194
+        "pickAndRoll": 0.194,
+        "fgaRate": 24.9
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.93
     },
     {
       "id": "ORL-desmond-bane",
@@ -16786,9 +17109,11 @@
         "midRange": 0.153,
         "drive": 0.267,
         "post": 0.034,
-        "pickAndRoll": 0.17
+        "pickAndRoll": 0.17,
+        "fgaRate": 23.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.07
     },
     {
       "id": "ORL-jalen-suggs",
@@ -16882,9 +17207,11 @@
         "midRange": 0.101,
         "drive": 0.204,
         "post": 0.016,
-        "pickAndRoll": 0.146
+        "pickAndRoll": 0.146,
+        "fgaRate": 22.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.69
     },
     {
       "id": "ORL-wendell-carter-jr",
@@ -16978,9 +17305,11 @@
         "midRange": 0.052,
         "drive": 0.145,
         "post": 0.369,
-        "pickAndRoll": 0.158
+        "pickAndRoll": 0.158,
+        "fgaRate": 15.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.47
     },
     {
       "id": "ORL-anthony-black",
@@ -17074,9 +17403,11 @@
         "midRange": 0.129,
         "drive": 0.263,
         "post": 0.02,
-        "pickAndRoll": 0.183
+        "pickAndRoll": 0.183,
+        "fgaRate": 21.9
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.12
     },
     {
       "id": "ORL-goga-bitadze",
@@ -17168,9 +17499,11 @@
         "midRange": 0.07,
         "drive": 0.185,
         "post": 0.5,
-        "pickAndRoll": 0.202
+        "pickAndRoll": 0.202,
+        "fgaRate": 12.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.61
     },
     {
       "id": "ORL-tristan-da-silva",
@@ -17264,9 +17597,11 @@
         "midRange": 0.114,
         "drive": 0.22,
         "post": 0.043,
-        "pickAndRoll": 0.121
+        "pickAndRoll": 0.121,
+        "fgaRate": 17.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.56
     },
     {
       "id": "ORL-jase-richardson",
@@ -17360,9 +17695,11 @@
         "midRange": 0.134,
         "drive": 0.229,
         "post": 0.03,
-        "pickAndRoll": 0.149
+        "pickAndRoll": 0.149,
+        "fgaRate": 17.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.97
     },
     {
       "id": "ORL-jamal-cain",
@@ -17454,9 +17791,11 @@
         "midRange": 0.126,
         "drive": 0.238,
         "post": 0.047,
-        "pickAndRoll": 0.129
+        "pickAndRoll": 0.129,
+        "fgaRate": 16.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.19
     },
     {
       "id": "ORL-jevon-carter",
@@ -17548,9 +17887,11 @@
         "midRange": 0.093,
         "drive": 0.189,
         "post": 0.014,
-        "pickAndRoll": 0.136
+        "pickAndRoll": 0.136,
+        "fgaRate": 18
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.3
     },
     {
       "id": "ORL-nikola-vucevic",
@@ -17644,9 +17985,11 @@
         "midRange": 0.059,
         "drive": 0.169,
         "post": 0.414,
-        "pickAndRoll": 0.183
+        "pickAndRoll": 0.183,
+        "fgaRate": 16.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.52
     },
     {
       "id": "ORL-jonathan-isaac",
@@ -17740,9 +18083,11 @@
         "midRange": 0.14,
         "drive": 0.205,
         "post": 0.193,
-        "pickAndRoll": 0.186
+        "pickAndRoll": 0.186,
+        "fgaRate": 11.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.97
     },
     {
       "id": "ORL-kevin-porter-jr",
@@ -17836,9 +18181,11 @@
         "midRange": 0.159,
         "drive": 0.28,
         "post": 0.036,
-        "pickAndRoll": 0.186
+        "pickAndRoll": 0.186,
+        "fgaRate": 22
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.14
     },
     {
       "id": "ORL-noah-penda",
@@ -17932,9 +18279,11 @@
         "midRange": 0.129,
         "drive": 0.25,
         "post": 0.048,
-        "pickAndRoll": 0.137
+        "pickAndRoll": 0.137,
+        "fgaRate": 14.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.88
     },
     {
       "age": 32,
@@ -18026,9 +18375,11 @@
         "midRange": 0.063,
         "drive": 0.177,
         "post": 0.394,
-        "pickAndRoll": 0.181
+        "pickAndRoll": 0.181,
+        "fgaRate": 31.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.81
     },
     {
       "age": 29,
@@ -18122,9 +18473,11 @@
         "midRange": 0.167,
         "drive": 0.325,
         "post": 0.058,
-        "pickAndRoll": 0.166
+        "pickAndRoll": 0.166,
+        "fgaRate": 34.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.3
     },
     {
       "age": 25,
@@ -18218,9 +18571,11 @@
         "midRange": 0.127,
         "drive": 0.265,
         "post": 0.019,
-        "pickAndRoll": 0.176
+        "pickAndRoll": 0.176,
+        "fgaRate": 30.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.05
     },
     {
       "age": 21,
@@ -18314,9 +18669,11 @@
         "midRange": 0.137,
         "drive": 0.246,
         "post": 0.031,
-        "pickAndRoll": 0.161
+        "pickAndRoll": 0.161,
+        "fgaRate": 21.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.66
     },
     {
       "age": 29,
@@ -18410,9 +18767,11 @@
         "midRange": 0.089,
         "drive": 0.129,
         "post": 0.124,
-        "pickAndRoll": 0.119
+        "pickAndRoll": 0.119,
+        "fgaRate": 11.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.48
     },
     {
       "age": 27,
@@ -18506,9 +18865,11 @@
         "midRange": 0.112,
         "drive": 0.197,
         "post": 0.024,
-        "pickAndRoll": 0.124
+        "pickAndRoll": 0.124,
+        "fgaRate": 29.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.3
     },
     {
       "age": 41,
@@ -18602,9 +18963,11 @@
         "midRange": 0.142,
         "drive": 0.205,
         "post": 0.191,
-        "pickAndRoll": 0.188
+        "pickAndRoll": 0.188,
+        "fgaRate": 24.9
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.3
     },
     {
       "age": 20,
@@ -18698,7 +19061,8 @@
         "post": 0.019,
         "pickAndRoll": 0.169
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "age": 23,
@@ -18792,9 +19156,11 @@
         "midRange": 0.15,
         "drive": 0.213,
         "post": 0.217,
-        "pickAndRoll": 0.195
+        "pickAndRoll": 0.195,
+        "fgaRate": 12.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.21
     },
     {
       "age": 24,
@@ -18886,9 +19252,11 @@
         "midRange": 0.07,
         "drive": 0.192,
         "post": 0.491,
-        "pickAndRoll": 0.208
+        "pickAndRoll": 0.208,
+        "fgaRate": 8.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.5
     },
     {
       "age": 24,
@@ -18982,9 +19350,11 @@
         "midRange": 0.122,
         "drive": 0.175,
         "post": 0.169,
-        "pickAndRoll": 0.159
+        "pickAndRoll": 0.159,
+        "fgaRate": 15
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.25
     },
     {
       "age": 33,
@@ -19078,9 +19448,11 @@
         "midRange": 0.128,
         "drive": 0.226,
         "post": 0.028,
-        "pickAndRoll": 0.148
+        "pickAndRoll": 0.148,
+        "fgaRate": 18.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.84
     },
     {
       "age": 22,
@@ -19174,9 +19546,11 @@
         "midRange": 0.113,
         "drive": 0.214,
         "post": 0.042,
-        "pickAndRoll": 0.117
+        "pickAndRoll": 0.117,
+        "fgaRate": 17.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.45
     },
     {
       "age": 23,
@@ -19270,9 +19644,11 @@
         "midRange": 0.071,
         "drive": 0.191,
         "post": 0.501,
-        "pickAndRoll": 0.207
+        "pickAndRoll": 0.207,
+        "fgaRate": 9.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.94
     },
     {
       "age": 35,
@@ -19366,9 +19742,11 @@
         "midRange": 0.151,
         "drive": 0.288,
         "post": 0.052,
-        "pickAndRoll": 0.145
+        "pickAndRoll": 0.145,
+        "fgaRate": 32.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.24
     },
     {
       "age": 25,
@@ -19462,9 +19840,11 @@
         "midRange": 0.152,
         "drive": 0.22,
         "post": 0.211,
-        "pickAndRoll": 0.204
+        "pickAndRoll": 0.204,
+        "fgaRate": 22.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.99
     },
     {
       "age": 27,
@@ -19556,9 +19936,11 @@
         "midRange": 0.103,
         "drive": 0.21,
         "post": 0.016,
-        "pickAndRoll": 0.149
+        "pickAndRoll": 0.149,
+        "fgaRate": 21.9
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.87
     },
     {
       "age": 26,
@@ -19652,9 +20034,11 @@
         "midRange": 0.148,
         "drive": 0.283,
         "post": 0.054,
-        "pickAndRoll": 0.149
+        "pickAndRoll": 0.149,
+        "fgaRate": 25.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.29
     },
     {
       "age": 30,
@@ -19746,9 +20130,11 @@
         "midRange": 0.073,
         "drive": 0.192,
         "post": 0.515,
-        "pickAndRoll": 0.209
+        "pickAndRoll": 0.209,
+        "fgaRate": 14.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.18
     },
     {
       "age": 21,
@@ -19842,9 +20228,11 @@
         "midRange": 0.155,
         "drive": 0.218,
         "post": 0.222,
-        "pickAndRoll": 0.2
+        "pickAndRoll": 0.2,
+        "fgaRate": 14.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.19
     },
     {
       "age": 20,
@@ -19938,7 +20326,8 @@
         "post": 0.191,
         "pickAndRoll": 0.181
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "age": 22,
@@ -20032,9 +20421,11 @@
         "midRange": 0.095,
         "drive": 0.165,
         "post": 0.021,
-        "pickAndRoll": 0.108
+        "pickAndRoll": 0.108,
+        "fgaRate": 14.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.87
     },
     {
       "age": 33,
@@ -20128,9 +20519,11 @@
         "midRange": 0.155,
         "drive": 0.289,
         "post": 0.059,
-        "pickAndRoll": 0.16
+        "pickAndRoll": 0.16,
+        "fgaRate": 10.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.16
     },
     {
       "age": 26,
@@ -20224,9 +20617,11 @@
         "midRange": 0.07,
         "drive": 0.193,
         "post": 0.493,
-        "pickAndRoll": 0.208
+        "pickAndRoll": 0.208,
+        "fgaRate": 7.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 2.5
     },
     {
       "age": 25,
@@ -20318,9 +20713,11 @@
         "midRange": 0.115,
         "drive": 0.217,
         "post": 0.044,
-        "pickAndRoll": 0.118
+        "pickAndRoll": 0.118,
+        "fgaRate": 15.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.31
     },
     {
       "age": 24,
@@ -20412,9 +20809,11 @@
         "midRange": 0.104,
         "drive": 0.216,
         "post": 0.016,
-        "pickAndRoll": 0.162
+        "pickAndRoll": 0.162,
+        "fgaRate": 14.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.86
     },
     {
       "age": 24,
@@ -20508,9 +20907,11 @@
         "midRange": 0.149,
         "drive": 0.267,
         "post": 0.031,
-        "pickAndRoll": 0.171
+        "pickAndRoll": 0.171,
+        "fgaRate": 18.9
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.37
     },
     {
       "age": 23,
@@ -20606,7 +21007,8 @@
         "post": 0.019,
         "pickAndRoll": 0.169
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "age": 33,
@@ -20700,9 +21102,11 @@
         "midRange": 0.162,
         "drive": 0.235,
         "post": 0.224,
-        "pickAndRoll": 0.208
+        "pickAndRoll": 0.208,
+        "fgaRate": 28.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.92
     },
     {
       "age": 28,
@@ -20794,9 +21198,11 @@
         "midRange": 0.112,
         "drive": 0.229,
         "post": 0.017,
-        "pickAndRoll": 0.162
+        "pickAndRoll": 0.162,
+        "fgaRate": 17.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 2.15
     },
     {
       "age": 19,
@@ -20892,7 +21298,8 @@
         "post": 0.051,
         "pickAndRoll": 0.142
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "age": 21,
@@ -20986,9 +21393,11 @@
         "midRange": 0.06,
         "drive": 0.172,
         "post": 0.407,
-        "pickAndRoll": 0.181
+        "pickAndRoll": 0.181,
+        "fgaRate": 27.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.82
     },
     {
       "age": 22,
@@ -21082,9 +21491,11 @@
         "midRange": 0.142,
         "drive": 0.275,
         "post": 0.052,
-        "pickAndRoll": 0.15
+        "pickAndRoll": 0.15,
+        "fgaRate": 20
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.24
     },
     {
       "age": 20,
@@ -21176,9 +21587,11 @@
         "midRange": 0.12,
         "drive": 0.215,
         "post": 0.026,
-        "pickAndRoll": 0.137
+        "pickAndRoll": 0.137,
+        "fgaRate": 24.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.52
     },
     {
       "age": 28,
@@ -21270,9 +21683,11 @@
         "midRange": 0.075,
         "drive": 0.195,
         "post": 0.514,
-        "pickAndRoll": 0.209
+        "pickAndRoll": 0.209,
+        "fgaRate": 16.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.91
     },
     {
       "age": 25,
@@ -21366,9 +21781,11 @@
         "midRange": 0.111,
         "drive": 0.226,
         "post": 0.017,
-        "pickAndRoll": 0.162
+        "pickAndRoll": 0.162,
+        "fgaRate": 24.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.33
     },
     {
       "age": 35,
@@ -21462,9 +21879,11 @@
         "midRange": 0.14,
         "drive": 0.274,
         "post": 0.052,
-        "pickAndRoll": 0.15
+        "pickAndRoll": 0.15,
+        "fgaRate": 18.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.04
     },
     {
       "age": 21,
@@ -21558,9 +21977,11 @@
         "midRange": 0.097,
         "drive": 0.198,
         "post": 0.015,
-        "pickAndRoll": 0.146
+        "pickAndRoll": 0.146,
+        "fgaRate": 17.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.59
     },
     {
       "age": 20,
@@ -21652,9 +22073,11 @@
         "midRange": 0.138,
         "drive": 0.269,
         "post": 0.051,
-        "pickAndRoll": 0.147
+        "pickAndRoll": 0.147,
+        "fgaRate": 20.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.07
     },
     {
       "age": 22,
@@ -21748,9 +22171,11 @@
         "midRange": 0.13,
         "drive": 0.229,
         "post": 0.028,
-        "pickAndRoll": 0.148
+        "pickAndRoll": 0.148,
+        "fgaRate": 22.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.85
     },
     {
       "age": 25,
@@ -21844,9 +22269,11 @@
         "midRange": 0.147,
         "drive": 0.276,
         "post": 0.056,
-        "pickAndRoll": 0.15
+        "pickAndRoll": 0.15,
+        "fgaRate": 18.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.84
     },
     {
       "age": 33,
@@ -21940,9 +22367,11 @@
         "midRange": 0.144,
         "drive": 0.198,
         "post": 0.208,
-        "pickAndRoll": 0.182
+        "pickAndRoll": 0.182,
+        "fgaRate": 12.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.77
     },
     {
       "id": "DAL-kyrie-irving",
@@ -22036,7 +22465,8 @@
         "post": 0.019,
         "pickAndRoll": 0.169
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "DAL-pj-washington",
@@ -22128,9 +22558,11 @@
         "midRange": 0.126,
         "drive": 0.187,
         "post": 0.176,
-        "pickAndRoll": 0.169
+        "pickAndRoll": 0.169,
+        "fgaRate": 20.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.05
     },
     {
       "id": "DAL-daniel-gafford",
@@ -22222,9 +22654,11 @@
         "midRange": 0.073,
         "drive": 0.194,
         "post": 0.512,
-        "pickAndRoll": 0.21
+        "pickAndRoll": 0.21,
+        "fgaRate": 14.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.91
     },
     {
       "id": "DAL-santi-aldama",
@@ -22318,9 +22752,11 @@
         "midRange": 0.119,
         "drive": 0.172,
         "post": 0.163,
-        "pickAndRoll": 0.155
+        "pickAndRoll": 0.155,
+        "fgaRate": 21.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.91
     },
     {
       "id": "DAL-cooper-flagg",
@@ -22414,9 +22850,11 @@
         "midRange": 0.177,
         "drive": 0.343,
         "post": 0.065,
-        "pickAndRoll": 0.183
+        "pickAndRoll": 0.183,
+        "fgaRate": 27.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.08
     },
     {
       "id": "DAL-zaccharie-risacher",
@@ -22508,9 +22946,11 @@
         "midRange": 0.12,
         "drive": 0.232,
         "post": 0.045,
-        "pickAndRoll": 0.126
+        "pickAndRoll": 0.126,
+        "fgaRate": 19.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.61
     },
     {
       "id": "DAL-caleb-martin",
@@ -22604,9 +23044,11 @@
         "midRange": 0.147,
         "drive": 0.28,
         "post": 0.055,
-        "pickAndRoll": 0.154
+        "pickAndRoll": 0.154,
+        "fgaRate": 12.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.25
     },
     {
       "id": "DAL-naji-marshall",
@@ -22700,9 +23142,11 @@
         "midRange": 0.166,
         "drive": 0.315,
         "post": 0.062,
-        "pickAndRoll": 0.171
+        "pickAndRoll": 0.171,
+        "fgaRate": 20.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.39
     },
     {
       "id": "DAL-max-christie",
@@ -22794,9 +23238,11 @@
         "midRange": 0.098,
         "drive": 0.173,
         "post": 0.022,
-        "pickAndRoll": 0.113
+        "pickAndRoll": 0.113,
+        "fgaRate": 17.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.72
     },
     {
       "id": "DAL-dereck-lively-ii",
@@ -22888,9 +23334,11 @@
         "midRange": 0.072,
         "drive": 0.196,
         "post": 0.496,
-        "pickAndRoll": 0.21
+        "pickAndRoll": 0.21,
+        "fgaRate": 8.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 2.03
     },
     {
       "id": "DAL-morez-johnson-jr",
@@ -22986,7 +23434,8 @@
         "post": 0.191,
         "pickAndRoll": 0.181
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "DAL-marcus-sasser",
@@ -23078,9 +23527,11 @@
         "midRange": 0.099,
         "drive": 0.198,
         "post": 0.015,
-        "pickAndRoll": 0.143
+        "pickAndRoll": 0.143,
+        "fgaRate": 21.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.4
     },
     {
       "id": "DAL-sergio-de-larrea",
@@ -23176,7 +23627,8 @@
         "post": 0.019,
         "pickAndRoll": 0.169
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "DAL-tarik-biberovic",
@@ -23272,7 +23724,8 @@
         "post": 0.051,
         "pickAndRoll": 0.142
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "DAL-moussa-cisse",
@@ -23364,9 +23817,11 @@
         "midRange": 0.071,
         "drive": 0.194,
         "post": 0.508,
-        "pickAndRoll": 0.209
+        "pickAndRoll": 0.209,
+        "fgaRate": 11.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 2.5
     },
     {
       "id": "DEN-nikola-jokic",
@@ -23458,9 +23913,11 @@
         "midRange": 0.061,
         "drive": 0.163,
         "post": 0.374,
-        "pickAndRoll": 0.177
+        "pickAndRoll": 0.177,
+        "fgaRate": 27
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.6
     },
     {
       "id": "DEN-jamal-murray",
@@ -23554,9 +24011,11 @@
         "midRange": 0.125,
         "drive": 0.258,
         "post": 0.019,
-        "pickAndRoll": 0.173
+        "pickAndRoll": 0.173,
+        "fgaRate": 27.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.08
     },
     {
       "id": "DEN-aaron-gordon",
@@ -23648,9 +24107,11 @@
         "midRange": 0.122,
         "drive": 0.177,
         "post": 0.166,
-        "pickAndRoll": 0.158
+        "pickAndRoll": 0.158,
+        "fgaRate": 21.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.52
     },
     {
       "id": "DEN-cameron-johnson",
@@ -23744,9 +24205,11 @@
         "midRange": 0.113,
         "drive": 0.216,
         "post": 0.043,
-        "pickAndRoll": 0.119
+        "pickAndRoll": 0.119,
+        "fgaRate": 15.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.9
     },
     {
       "id": "DEN-christian-braun",
@@ -23840,9 +24303,11 @@
         "midRange": 0.147,
         "drive": 0.253,
         "post": 0.034,
-        "pickAndRoll": 0.164
+        "pickAndRoll": 0.164,
+        "fgaRate": 15
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.98
     },
     {
       "id": "DEN-zeke-nnaji",
@@ -23936,9 +24401,11 @@
         "midRange": 0.137,
         "drive": 0.198,
         "post": 0.193,
-        "pickAndRoll": 0.182
+        "pickAndRoll": 0.182,
+        "fgaRate": 13.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.04
     },
     {
       "id": "DEN-spencer-jones",
@@ -24030,9 +24497,11 @@
         "midRange": 0.114,
         "drive": 0.213,
         "post": 0.044,
-        "pickAndRoll": 0.116
+        "pickAndRoll": 0.116,
+        "fgaRate": 10
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.73
     },
     {
       "id": "DEN-julian-strawther",
@@ -24126,9 +24595,11 @@
         "midRange": 0.128,
         "drive": 0.22,
         "post": 0.028,
-        "pickAndRoll": 0.142
+        "pickAndRoll": 0.142,
+        "fgaRate": 20
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.81
     },
     {
       "id": "DEN-daron-holmes-ii",
@@ -24220,9 +24691,11 @@
         "midRange": 0.111,
         "drive": 0.159,
         "post": 0.152,
-        "pickAndRoll": 0.142
+        "pickAndRoll": 0.142,
+        "fgaRate": 15.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.94
     },
     {
       "id": "DEN-demar-derozan",
@@ -24316,9 +24789,11 @@
         "midRange": 0.188,
         "drive": 0.36,
         "post": 0.069,
-        "pickAndRoll": 0.193
+        "pickAndRoll": 0.193,
+        "fgaRate": 22.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.61
     },
     {
       "id": "DEN-tyus-jones",
@@ -24410,9 +24885,11 @@
         "midRange": 0.111,
         "drive": 0.223,
         "post": 0.016,
-        "pickAndRoll": 0.157
+        "pickAndRoll": 0.157,
+        "fgaRate": 15.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.3
     },
     {
       "id": "DEN-marvin-bagley-iii",
@@ -24506,9 +24983,11 @@
         "midRange": 0.143,
         "drive": 0.195,
         "post": 0.204,
-        "pickAndRoll": 0.176
+        "pickAndRoll": 0.176,
+        "fgaRate": 20.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.05
     },
     {
       "id": "DEN-alpha-diallo",
@@ -24602,7 +25081,8 @@
         "post": 0.051,
         "pickAndRoll": 0.142
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "DEN-trevon-brazile",
@@ -24696,7 +25176,8 @@
         "post": 0.191,
         "pickAndRoll": 0.181
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "DEN-cam-whitmore",
@@ -24788,9 +25269,11 @@
         "midRange": 0.148,
         "drive": 0.284,
         "post": 0.054,
-        "pickAndRoll": 0.151
+        "pickAndRoll": 0.151,
+        "fgaRate": 25.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.71
     },
     {
       "id": "GSW-stephen-curry",
@@ -24882,9 +25365,11 @@
         "midRange": 0.091,
         "drive": 0.187,
         "post": 0.014,
-        "pickAndRoll": 0.122
+        "pickAndRoll": 0.122,
+        "fgaRate": 32.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.03
     },
     {
       "id": "GSW-jimmy-butler",
@@ -24978,9 +25463,11 @@
         "midRange": 0.172,
         "drive": 0.329,
         "post": 0.063,
-        "pickAndRoll": 0.174
+        "pickAndRoll": 0.174,
+        "fgaRate": 21.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 2.34
     },
     {
       "id": "GSW-draymond-green",
@@ -25074,9 +25561,11 @@
         "midRange": 0.087,
         "drive": 0.129,
         "post": 0.123,
-        "pickAndRoll": 0.123
+        "pickAndRoll": 0.123,
+        "fgaRate": 14.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.63
     },
     {
       "id": "GSW-kristaps-porzingis",
@@ -25170,9 +25659,11 @@
         "midRange": 0.058,
         "drive": 0.168,
         "post": 0.387,
-        "pickAndRoll": 0.178
+        "pickAndRoll": 0.178,
+        "fgaRate": 27.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.61
     },
     {
       "id": "GSW-moses-moody",
@@ -25266,9 +25757,11 @@
         "midRange": 0.089,
         "drive": 0.157,
         "post": 0.02,
-        "pickAndRoll": 0.101
+        "pickAndRoll": 0.101,
+        "fgaRate": 19.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.77
     },
     {
       "id": "GSW-al-horford",
@@ -25362,9 +25855,11 @@
         "midRange": 0.042,
         "drive": 0.123,
         "post": 0.294,
-        "pickAndRoll": 0.134
+        "pickAndRoll": 0.134,
+        "fgaRate": 18.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.31
     },
     {
       "id": "GSW-yaxel-lendeborg",
@@ -25460,7 +25955,8 @@
         "post": 0.051,
         "pickAndRoll": 0.142
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GSW-brandin-podziemski",
@@ -25552,9 +26048,11 @@
         "midRange": 0.127,
         "drive": 0.221,
         "post": 0.028,
-        "pickAndRoll": 0.145
+        "pickAndRoll": 0.145,
+        "fgaRate": 20.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.03
     },
     {
       "id": "GSW-deanthony-melton",
@@ -25648,9 +26146,11 @@
         "midRange": 0.131,
         "drive": 0.233,
         "post": 0.028,
-        "pickAndRoll": 0.149
+        "pickAndRoll": 0.149,
+        "fgaRate": 25.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.87
     },
     {
       "id": "GSW-gui-santos",
@@ -25744,9 +26244,11 @@
         "midRange": 0.123,
         "drive": 0.233,
         "post": 0.047,
-        "pickAndRoll": 0.127
+        "pickAndRoll": 0.127,
+        "fgaRate": 17.9
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1
     },
     {
       "id": "GSW-charles-bassey",
@@ -25838,9 +26340,11 @@
         "midRange": 0.073,
         "drive": 0.193,
         "post": 0.504,
-        "pickAndRoll": 0.205
+        "pickAndRoll": 0.205,
+        "fgaRate": 16.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.58
     },
     {
       "id": "GSW-georges-niang",
@@ -25934,7 +26438,8 @@
         "post": 0.191,
         "pickAndRoll": 0.181
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GSW-gary-payton-ii",
@@ -26026,9 +26531,11 @@
         "midRange": 0.164,
         "drive": 0.275,
         "post": 0.038,
-        "pickAndRoll": 0.178
+        "pickAndRoll": 0.178,
+        "fgaRate": 19.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.33
     },
     {
       "id": "GSW-brandon-williams",
@@ -26120,9 +26627,11 @@
         "midRange": 0.159,
         "drive": 0.32,
         "post": 0.025,
-        "pickAndRoll": 0.221
+        "pickAndRoll": 0.221,
+        "fgaRate": 22.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.86
     },
     {
       "id": "GSW-will-richard",
@@ -26214,9 +26723,11 @@
         "midRange": 0.105,
         "drive": 0.181,
         "post": 0.024,
-        "pickAndRoll": 0.119
+        "pickAndRoll": 0.119,
+        "fgaRate": 13.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.6
     },
     {
       "age": 38,
@@ -26310,9 +26821,11 @@
         "midRange": 0.153,
         "drive": 0.294,
         "post": 0.055,
-        "pickAndRoll": 0.153
+        "pickAndRoll": 0.153,
+        "fgaRate": 26.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.28
     },
     {
       "age": 24,
@@ -26406,9 +26919,11 @@
         "midRange": 0.066,
         "drive": 0.185,
         "post": 0.445,
-        "pickAndRoll": 0.202
+        "pickAndRoll": 0.202,
+        "fgaRate": 25.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.25
     },
     {
       "age": 32,
@@ -26502,7 +27017,8 @@
         "post": 0.019,
         "pickAndRoll": 0.169
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "age": 23,
@@ -26596,9 +27112,11 @@
         "midRange": 0.101,
         "drive": 0.15,
         "post": 0.142,
-        "pickAndRoll": 0.136
+        "pickAndRoll": 0.136,
+        "fgaRate": 19.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.81
     },
     {
       "age": 25,
@@ -26692,9 +27210,11 @@
         "midRange": 0.111,
         "drive": 0.167,
         "post": 0.157,
-        "pickAndRoll": 0.153
+        "pickAndRoll": 0.153,
+        "fgaRate": 20.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.43
     },
     {
       "age": 33,
@@ -26786,9 +27306,11 @@
         "midRange": 0.07,
         "drive": 0.197,
         "post": 0.503,
-        "pickAndRoll": 0.213
+        "pickAndRoll": 0.213,
+        "fgaRate": 10.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 2.19
     },
     {
       "age": 23,
@@ -26883,9 +27405,11 @@
         "midRange": 0.197,
         "drive": 0.375,
         "post": 0.076,
-        "pickAndRoll": 0.206
+        "pickAndRoll": 0.206,
+        "fgaRate": 19.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.4
     },
     {
       "age": 22,
@@ -26979,9 +27503,11 @@
         "midRange": 0.089,
         "drive": 0.18,
         "post": 0.014,
-        "pickAndRoll": 0.127
+        "pickAndRoll": 0.127,
+        "fgaRate": 23.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.33
     },
     {
       "age": 32,
@@ -27073,9 +27599,11 @@
         "midRange": 0.07,
         "drive": 0.198,
         "post": 0.505,
-        "pickAndRoll": 0.214
+        "pickAndRoll": 0.214,
+        "fgaRate": 13.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.25
     },
     {
       "age": 32,
@@ -27169,9 +27697,11 @@
         "midRange": 0.092,
         "drive": 0.19,
         "post": 0.014,
-        "pickAndRoll": 0.137
+        "pickAndRoll": 0.137,
+        "fgaRate": 14.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.03
     },
     {
       "age": 24,
@@ -27265,9 +27795,11 @@
         "midRange": 0.147,
         "drive": 0.282,
         "post": 0.053,
-        "pickAndRoll": 0.151
+        "pickAndRoll": 0.151,
+        "fgaRate": 13.9
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.88
     },
     {
       "age": 34,
@@ -27361,9 +27893,11 @@
         "midRange": 0.11,
         "drive": 0.195,
         "post": 0.024,
-        "pickAndRoll": 0.127
+        "pickAndRoll": 0.127,
+        "fgaRate": 18.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.63
     },
     {
       "age": 30,
@@ -27457,9 +27991,11 @@
         "midRange": 0.15,
         "drive": 0.281,
         "post": 0.057,
-        "pickAndRoll": 0.153
+        "pickAndRoll": 0.153,
+        "fgaRate": 14.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.31
     },
     {
       "age": 23,
@@ -27553,7 +28089,8 @@
         "post": 0.019,
         "pickAndRoll": 0.169
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "age": 26,
@@ -27647,9 +28184,11 @@
         "midRange": 0.073,
         "drive": 0.197,
         "post": 0.504,
-        "pickAndRoll": 0.21
+        "pickAndRoll": 0.21,
+        "fgaRate": 20.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.25
     },
     {
       "age": 26,
@@ -27741,9 +28280,11 @@
         "midRange": 0.11,
         "drive": 0.223,
         "post": 0.017,
-        "pickAndRoll": 0.156
+        "pickAndRoll": 0.156,
+        "fgaRate": 28
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.56
     },
     {
       "age": 29,
@@ -27837,9 +28378,11 @@
         "midRange": 0.163,
         "drive": 0.314,
         "post": 0.059,
-        "pickAndRoll": 0.165
+        "pickAndRoll": 0.165,
+        "fgaRate": 26.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.04
     },
     {
       "age": 30,
@@ -27933,9 +28476,11 @@
         "midRange": 0.101,
         "drive": 0.195,
         "post": 0.037,
-        "pickAndRoll": 0.105
+        "pickAndRoll": 0.105,
+        "fgaRate": 19.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.34
     },
     {
       "age": 28,
@@ -28029,9 +28574,11 @@
         "midRange": 0.113,
         "drive": 0.161,
         "post": 0.159,
-        "pickAndRoll": 0.147
+        "pickAndRoll": 0.147,
+        "fgaRate": 16.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.47
     },
     {
       "age": 29,
@@ -28125,9 +28672,11 @@
         "midRange": 0.135,
         "drive": 0.258,
         "post": 0.051,
-        "pickAndRoll": 0.139
+        "pickAndRoll": 0.139,
+        "fgaRate": 15.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.94
     },
     {
       "age": 19,
@@ -28223,7 +28772,8 @@
         "post": 0.029,
         "pickAndRoll": 0.145
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "age": 38,
@@ -28315,9 +28865,11 @@
         "midRange": 0.04,
         "drive": 0.117,
         "post": 0.282,
-        "pickAndRoll": 0.127
+        "pickAndRoll": 0.127,
+        "fgaRate": 17.9
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.52
     },
     {
       "age": 22,
@@ -28411,9 +28963,11 @@
         "midRange": 0.131,
         "drive": 0.229,
         "post": 0.029,
-        "pickAndRoll": 0.148
+        "pickAndRoll": 0.148,
+        "fgaRate": 19.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.88
     },
     {
       "age": 24,
@@ -28507,9 +29061,11 @@
         "midRange": 0.071,
         "drive": 0.189,
         "post": 0.507,
-        "pickAndRoll": 0.206
+        "pickAndRoll": 0.206,
+        "fgaRate": 13.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.61
     },
     {
       "age": 33,
@@ -28601,9 +29157,11 @@
         "midRange": 0.124,
         "drive": 0.22,
         "post": 0.026,
-        "pickAndRoll": 0.141
+        "pickAndRoll": 0.141,
+        "fgaRate": 21.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.61
     },
     {
       "age": 37,
@@ -28697,9 +29255,11 @@
         "midRange": 0.062,
         "drive": 0.091,
         "post": 0.085,
-        "pickAndRoll": 0.084
+        "pickAndRoll": 0.084,
+        "fgaRate": 9.9
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.3
     },
     {
       "age": 32,
@@ -28793,9 +29353,11 @@
         "midRange": 0.13,
         "drive": 0.223,
         "post": 0.03,
-        "pickAndRoll": 0.15
+        "pickAndRoll": 0.15,
+        "fgaRate": 11.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.65
     },
     {
       "age": 26,
@@ -28889,9 +29451,11 @@
         "midRange": 0.158,
         "drive": 0.296,
         "post": 0.061,
-        "pickAndRoll": 0.163
+        "pickAndRoll": 0.163,
+        "fgaRate": 16.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.63
     },
     {
       "age": 23,
@@ -28983,9 +29547,11 @@
         "midRange": 0.071,
         "drive": 0.191,
         "post": 0.499,
-        "pickAndRoll": 0.206
+        "pickAndRoll": 0.206,
+        "fgaRate": 12.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 2.35
     },
     {
       "age": 24,
@@ -29079,9 +29645,11 @@
         "midRange": 0.119,
         "drive": 0.205,
         "post": 0.027,
-        "pickAndRoll": 0.134
+        "pickAndRoll": 0.134,
+        "fgaRate": 15.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.67
     },
     {
       "age": 27,
@@ -29176,9 +29744,11 @@
         "midRange": 0.114,
         "drive": 0.237,
         "post": 0.017,
-        "pickAndRoll": 0.155
+        "pickAndRoll": 0.155,
+        "fgaRate": 34.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.67
     },
     {
       "age": 28,
@@ -29272,9 +29842,11 @@
         "midRange": 0.136,
         "drive": 0.238,
         "post": 0.03,
-        "pickAndRoll": 0.15
+        "pickAndRoll": 0.15,
+        "fgaRate": 23.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.84
     },
     {
       "age": 25,
@@ -29366,9 +29938,11 @@
         "midRange": 0.071,
         "drive": 0.185,
         "post": 0.477,
-        "pickAndRoll": 0.199
+        "pickAndRoll": 0.199,
+        "fgaRate": 13
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 2.03
     },
     {
       "age": 26,
@@ -29462,9 +30036,11 @@
         "midRange": 0.12,
         "drive": 0.212,
         "post": 0.027,
-        "pickAndRoll": 0.139
+        "pickAndRoll": 0.139,
+        "fgaRate": 18.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.19
     },
     {
       "age": 27,
@@ -29558,9 +30134,11 @@
         "midRange": 0.046,
         "drive": 0.13,
         "post": 0.321,
-        "pickAndRoll": 0.139
+        "pickAndRoll": 0.139,
+        "fgaRate": 19.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.95
     },
     {
       "age": 27,
@@ -29654,9 +30232,11 @@
         "midRange": 0.127,
         "drive": 0.182,
         "post": 0.179,
-        "pickAndRoll": 0.168
+        "pickAndRoll": 0.168,
+        "fgaRate": 11.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.91
     },
     {
       "age": 27,
@@ -29750,9 +30330,11 @@
         "midRange": 0.123,
         "drive": 0.245,
         "post": 0.019,
-        "pickAndRoll": 0.167
+        "pickAndRoll": 0.167,
+        "fgaRate": 28.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.16
     },
     {
       "age": 24,
@@ -29844,9 +30426,11 @@
         "midRange": 0.11,
         "drive": 0.193,
         "post": 0.024,
-        "pickAndRoll": 0.121
+        "pickAndRoll": 0.121,
+        "fgaRate": 34.9
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.55
     },
     {
       "age": 24,
@@ -29940,9 +30524,11 @@
         "midRange": 0.111,
         "drive": 0.162,
         "post": 0.158,
-        "pickAndRoll": 0.15
+        "pickAndRoll": 0.15,
+        "fgaRate": 13.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.12
     },
     {
       "age": 21,
@@ -30038,7 +30624,8 @@
         "post": 0.029,
         "pickAndRoll": 0.145
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "age": 30,
@@ -30132,9 +30719,11 @@
         "midRange": 0.067,
         "drive": 0.193,
         "post": 0.464,
-        "pickAndRoll": 0.206
+        "pickAndRoll": 0.206,
+        "fgaRate": 10.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.65
     },
     {
       "age": 25,
@@ -30228,9 +30817,11 @@
         "midRange": 0.107,
         "drive": 0.208,
         "post": 0.039,
-        "pickAndRoll": 0.113
+        "pickAndRoll": 0.113,
+        "fgaRate": 18.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.22
     },
     {
       "age": 29,
@@ -30324,9 +30915,11 @@
         "midRange": 0.105,
         "drive": 0.2,
         "post": 0.039,
-        "pickAndRoll": 0.11
+        "pickAndRoll": 0.11,
+        "fgaRate": 15.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.67
     },
     {
       "age": 21,
@@ -30420,9 +31013,11 @@
         "midRange": 0.121,
         "drive": 0.209,
         "post": 0.026,
-        "pickAndRoll": 0.135
+        "pickAndRoll": 0.135,
+        "fgaRate": 16.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.3
     },
     {
       "age": 22,
@@ -30516,9 +31111,11 @@
         "midRange": 0.15,
         "drive": 0.28,
         "post": 0.055,
-        "pickAndRoll": 0.15
+        "pickAndRoll": 0.15,
+        "fgaRate": 10.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 2.5
     },
     {
       "id": "MEM-jerami-grant",
@@ -30612,9 +31209,11 @@
         "midRange": 0.109,
         "drive": 0.16,
         "post": 0.143,
-        "pickAndRoll": 0.14
+        "pickAndRoll": 0.14,
+        "fgaRate": 23.9
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.65
     },
     {
       "id": "MEM-isaiah-stewart",
@@ -30710,7 +31309,8 @@
         "post": 0.187,
         "pickAndRoll": 0.177
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.25
     },
     {
       "id": "MEM-cameron-boozer",
@@ -30804,7 +31404,8 @@
         "post": 0.191,
         "pickAndRoll": 0.181
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "MEM-ty-jerome",
@@ -30898,9 +31499,11 @@
         "midRange": 0.113,
         "drive": 0.226,
         "post": 0.018,
-        "pickAndRoll": 0.159
+        "pickAndRoll": 0.159,
+        "fgaRate": 34.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.97
     },
     {
       "id": "MEM-quinten-post",
@@ -30994,7 +31597,8 @@
         "post": 0.281,
         "pickAndRoll": 0.124
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.34
     },
     {
       "id": "MEM-taylor-hendricks",
@@ -31086,9 +31690,11 @@
         "midRange": 0.114,
         "drive": 0.166,
         "post": 0.159,
-        "pickAndRoll": 0.15
+        "pickAndRoll": 0.15,
+        "fgaRate": 19.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.65
     },
     {
       "id": "MEM-zach-edey",
@@ -31180,9 +31786,11 @@
         "midRange": 0.071,
         "drive": 0.192,
         "post": 0.497,
-        "pickAndRoll": 0.203
+        "pickAndRoll": 0.203,
+        "fgaRate": 18.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.23
     },
     {
       "id": "MEM-cedric-coward",
@@ -31276,9 +31884,11 @@
         "midRange": 0.137,
         "drive": 0.239,
         "post": 0.031,
-        "pickAndRoll": 0.155
+        "pickAndRoll": 0.155,
+        "fgaRate": 22
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.97
     },
     {
       "id": "MEM-kris-murray",
@@ -31374,7 +31984,8 @@
         "post": 0.049,
         "pickAndRoll": 0.137
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.78
     },
     {
       "id": "MEM-karim-lopez",
@@ -31470,7 +32081,8 @@
         "post": 0.051,
         "pickAndRoll": 0.142
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "MEM-olivier-maxence-prosper",
@@ -31564,7 +32176,8 @@
         "post": 0.167,
         "pickAndRoll": 0.159
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.25
     },
     {
       "id": "MEM-scotty-pippen-jr",
@@ -31658,7 +32271,8 @@
         "post": 0.02,
         "pickAndRoll": 0.182
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.9
     },
     {
       "id": "MEM-cam-spencer",
@@ -31752,9 +32366,11 @@
         "midRange": 0.105,
         "drive": 0.183,
         "post": 0.024,
-        "pickAndRoll": 0.123
+        "pickAndRoll": 0.123,
+        "fgaRate": 17.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.93
     },
     {
       "id": "MEM-gg-jackson",
@@ -31846,9 +32462,11 @@
         "midRange": 0.126,
         "drive": 0.185,
         "post": 0.17,
-        "pickAndRoll": 0.164
+        "pickAndRoll": 0.164,
+        "fgaRate": 23.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.09
     },
     {
       "id": "MEM-jaylen-wells",
@@ -31942,9 +32560,11 @@
         "midRange": 0.116,
         "drive": 0.206,
         "post": 0.026,
-        "pickAndRoll": 0.131
+        "pickAndRoll": 0.131,
+        "fgaRate": 20.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.93
     },
     {
       "id": "MIN-anthony-edwards",
@@ -32038,9 +32658,11 @@
         "midRange": 0.141,
         "drive": 0.249,
         "post": 0.03,
-        "pickAndRoll": 0.151
+        "pickAndRoll": 0.151,
+        "fgaRate": 31.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.34
     },
     {
       "id": "MIN-lamelo-ball",
@@ -32132,9 +32754,11 @@
         "midRange": 0.09,
         "drive": 0.187,
         "post": 0.013,
-        "pickAndRoll": 0.128
+        "pickAndRoll": 0.128,
+        "fgaRate": 33.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.54
     },
     {
       "id": "MIN-rudy-gobert",
@@ -32226,9 +32850,11 @@
         "midRange": 0.072,
         "drive": 0.189,
         "post": 0.513,
-        "pickAndRoll": 0.207
+        "pickAndRoll": 0.207,
+        "fgaRate": 11.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 2.31
     },
     {
       "id": "MIN-jaden-mcdaniels",
@@ -32322,9 +32948,11 @@
         "midRange": 0.154,
         "drive": 0.294,
         "post": 0.058,
-        "pickAndRoll": 0.159
+        "pickAndRoll": 0.159,
+        "fgaRate": 18.9
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.81
     },
     {
       "id": "MIN-ayo-dosunmu",
@@ -32418,9 +33046,11 @@
         "midRange": 0.132,
         "drive": 0.262,
         "post": 0.021,
-        "pickAndRoll": 0.181
+        "pickAndRoll": 0.181,
+        "fgaRate": 21.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.59
     },
     {
       "id": "MIN-donte-divincenzo",
@@ -32512,9 +33142,11 @@
         "midRange": 0.066,
         "drive": 0.118,
         "post": 0.014,
-        "pickAndRoll": 0.079
+        "pickAndRoll": 0.079,
+        "fgaRate": 18.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.48
     },
     {
       "id": "MIN-jonathan-kuminga",
@@ -32610,7 +33242,8 @@
         "post": 0.18,
         "pickAndRoll": 0.173
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.49
     },
     {
       "id": "MIN-cody-williams",
@@ -32704,7 +33337,8 @@
         "post": 0.059,
         "pickAndRoll": 0.166
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.89
     },
     {
       "id": "MIN-joan-beringer",
@@ -32800,7 +33434,8 @@
         "post": 0.489,
         "pickAndRoll": 0.216
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.35
     },
     {
       "id": "MIN-jaylen-clark",
@@ -32892,9 +33527,11 @@
         "midRange": 0.134,
         "drive": 0.232,
         "post": 0.03,
-        "pickAndRoll": 0.151
+        "pickAndRoll": 0.151,
+        "fgaRate": 14
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.11
     },
     {
       "id": "MIN-bones-hyland",
@@ -32988,9 +33625,11 @@
         "midRange": 0.089,
         "drive": 0.176,
         "post": 0.014,
-        "pickAndRoll": 0.125
+        "pickAndRoll": 0.125,
+        "fgaRate": 21.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.68
     },
     {
       "id": "MIN-terrence-shannon-jr",
@@ -33084,9 +33723,11 @@
         "midRange": 0.127,
         "drive": 0.22,
         "post": 0.028,
-        "pickAndRoll": 0.143
+        "pickAndRoll": 0.143,
+        "fgaRate": 17.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.5
     },
     {
       "id": "MIN-trey-lyles",
@@ -33180,7 +33821,8 @@
         "post": 0.191,
         "pickAndRoll": 0.181
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "MIN-isaiah-evans",
@@ -33276,7 +33918,8 @@
         "post": 0.051,
         "pickAndRoll": 0.142
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "MIN-johni-broome",
@@ -33372,7 +34015,8 @@
         "post": 0.192,
         "pickAndRoll": 0.182
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.85
     },
     {
       "id": "NOP-zion-williamson",
@@ -33464,9 +34108,11 @@
         "midRange": 0.192,
         "drive": 0.267,
         "post": 0.252,
-        "pickAndRoll": 0.233
+        "pickAndRoll": 0.233,
+        "fgaRate": 23.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 2.17
     },
     {
       "id": "NOP-jalen-green",
@@ -33558,9 +34204,11 @@
         "midRange": 0.134,
         "drive": 0.238,
         "post": 0.028,
-        "pickAndRoll": 0.148
+        "pickAndRoll": 0.148,
+        "fgaRate": 33.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.63
     },
     {
       "id": "NOP-jordan-poole",
@@ -33654,9 +34302,11 @@
         "midRange": 0.097,
         "drive": 0.174,
         "post": 0.02,
-        "pickAndRoll": 0.111
+        "pickAndRoll": 0.111,
+        "fgaRate": 25.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.96
     },
     {
       "id": "NOP-trey-murphy-iii",
@@ -33750,9 +34400,11 @@
         "midRange": 0.109,
         "drive": 0.212,
         "post": 0.04,
-        "pickAndRoll": 0.113
+        "pickAndRoll": 0.113,
+        "fgaRate": 24.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.88
     },
     {
       "id": "NOP-herbert-jones",
@@ -33846,9 +34498,11 @@
         "midRange": 0.114,
         "drive": 0.223,
         "post": 0.042,
-        "pickAndRoll": 0.123
+        "pickAndRoll": 0.123,
+        "fgaRate": 16.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.49
     },
     {
       "id": "NOP-jeremiah-fears",
@@ -33940,9 +34594,11 @@
         "midRange": 0.144,
         "drive": 0.299,
         "post": 0.022,
-        "pickAndRoll": 0.206
+        "pickAndRoll": 0.206,
+        "fgaRate": 25.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.92
     },
     {
       "id": "NOP-bennedict-mathurin",
@@ -34036,9 +34692,11 @@
         "midRange": 0.159,
         "drive": 0.281,
         "post": 0.034,
-        "pickAndRoll": 0.177
+        "pickAndRoll": 0.177,
+        "fgaRate": 22.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 2.23
     },
     {
       "id": "NOP-saddiq-bey",
@@ -34132,9 +34790,11 @@
         "midRange": 0.131,
         "drive": 0.256,
         "post": 0.048,
-        "pickAndRoll": 0.135
+        "pickAndRoll": 0.135,
+        "fgaRate": 23.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.15
     },
     {
       "id": "NOP-derik-queen",
@@ -34228,9 +34888,11 @@
         "midRange": 0.065,
         "drive": 0.184,
         "post": 0.45,
-        "pickAndRoll": 0.201
+        "pickAndRoll": 0.201,
+        "fgaRate": 19.9
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.39
     },
     {
       "id": "NOP-deandre-jordan",
@@ -34322,9 +34984,11 @@
         "midRange": 0.072,
         "drive": 0.195,
         "post": 0.5,
-        "pickAndRoll": 0.208
+        "pickAndRoll": 0.208,
+        "fgaRate": 8.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.95
     },
     {
       "id": "NOP-yves-missi",
@@ -34416,9 +35080,11 @@
         "midRange": 0.072,
         "drive": 0.198,
         "post": 0.504,
-        "pickAndRoll": 0.215
+        "pickAndRoll": 0.215,
+        "fgaRate": 12.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.25
     },
     {
       "id": "NOP-aj-johnson",
@@ -34512,7 +35178,8 @@
         "post": 0.031,
         "pickAndRoll": 0.155
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.13
     },
     {
       "id": "NOP-bryce-mcgowens",
@@ -34604,9 +35271,11 @@
         "midRange": 0.135,
         "drive": 0.234,
         "post": 0.031,
-        "pickAndRoll": 0.153
+        "pickAndRoll": 0.153,
+        "fgaRate": 14.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.54
     },
     {
       "id": "NOP-trendon-watford",
@@ -34698,9 +35367,11 @@
         "midRange": 0.154,
         "drive": 0.219,
         "post": 0.218,
-        "pickAndRoll": 0.203
+        "pickAndRoll": 0.203,
+        "fgaRate": 16.9
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.11
     },
     {
       "id": "NOP-karlo-matkovic",
@@ -34794,9 +35465,11 @@
         "midRange": 0.123,
         "drive": 0.171,
         "post": 0.178,
-        "pickAndRoll": 0.156
+        "pickAndRoll": 0.156,
+        "fgaRate": 14
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.69
     },
     {
       "id": "OKC-shai-gilgeous-alexander",
@@ -34890,9 +35563,11 @@
         "midRange": 0.169,
         "drive": 0.329,
         "post": 0.025,
-        "pickAndRoll": 0.214
+        "pickAndRoll": 0.214,
+        "fgaRate": 31.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.74
     },
     {
       "id": "OKC-jalen-williams",
@@ -34987,9 +35662,11 @@
         "midRange": 0.175,
         "drive": 0.338,
         "post": 0.064,
-        "pickAndRoll": 0.183
+        "pickAndRoll": 0.183,
+        "fgaRate": 25.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.09
     },
     {
       "id": "OKC-chet-holmgren",
@@ -35083,9 +35760,11 @@
         "midRange": 0.135,
         "drive": 0.191,
         "post": 0.19,
-        "pickAndRoll": 0.17
+        "pickAndRoll": 0.17,
+        "fgaRate": 21.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.36
     },
     {
       "id": "OKC-isaiah-hartenstein",
@@ -35179,9 +35858,11 @@
         "midRange": 0.071,
         "drive": 0.191,
         "post": 0.506,
-        "pickAndRoll": 0.211
+        "pickAndRoll": 0.211,
+        "fgaRate": 14.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.31
     },
     {
       "id": "OKC-alex-caruso",
@@ -35275,9 +35956,11 @@
         "midRange": 0.113,
         "drive": 0.199,
         "post": 0.025,
-        "pickAndRoll": 0.13
+        "pickAndRoll": 0.13,
+        "fgaRate": 16
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.63
     },
     {
       "id": "OKC-jaylin-williams",
@@ -35371,9 +36054,11 @@
         "midRange": 0.037,
         "drive": 0.109,
         "post": 0.263,
-        "pickAndRoll": 0.119
+        "pickAndRoll": 0.119,
+        "fgaRate": 14.9
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.98
     },
     {
       "id": "OKC-cason-wallace",
@@ -35467,9 +36152,11 @@
         "midRange": 0.122,
         "drive": 0.217,
         "post": 0.027,
-        "pickAndRoll": 0.143
+        "pickAndRoll": 0.143,
+        "fgaRate": 15.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.45
     },
     {
       "id": "OKC-aday-mara",
@@ -35563,7 +36250,8 @@
         "post": 0.494,
         "pickAndRoll": 0.218
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "OKC-nikola-topic",
@@ -35657,9 +36345,11 @@
         "midRange": 0.12,
         "drive": 0.24,
         "post": 0.018,
-        "pickAndRoll": 0.169
+        "pickAndRoll": 0.169,
+        "fgaRate": 17.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.37
     },
     {
       "id": "OKC-kenrich-williams",
@@ -35753,9 +36443,11 @@
         "midRange": 0.117,
         "drive": 0.17,
         "post": 0.166,
-        "pickAndRoll": 0.155
+        "pickAndRoll": 0.155,
+        "fgaRate": 18.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.64
     },
     {
       "id": "OKC-thomas-sorber",
@@ -35849,7 +36541,8 @@
         "post": 0.494,
         "pickAndRoll": 0.218
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "OKC-bennett-stirtz",
@@ -35945,7 +36638,8 @@
         "post": 0.019,
         "pickAndRoll": 0.169
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "OKC-jared-mccain",
@@ -36039,9 +36733,11 @@
         "midRange": 0.113,
         "drive": 0.198,
         "post": 0.025,
-        "pickAndRoll": 0.129
+        "pickAndRoll": 0.129,
+        "fgaRate": 25.9
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.5
     },
     {
       "id": "OKC-nique-clifford",
@@ -36135,9 +36831,11 @@
         "midRange": 0.141,
         "drive": 0.248,
         "post": 0.031,
-        "pickAndRoll": 0.164
+        "pickAndRoll": 0.164,
+        "fgaRate": 17
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.62
     },
     {
       "id": "OKC-ajay-mitchell",
@@ -36231,9 +36929,11 @@
         "midRange": 0.16,
         "drive": 0.277,
         "post": 0.036,
-        "pickAndRoll": 0.179
+        "pickAndRoll": 0.179,
+        "fgaRate": 21.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.01
     },
     {
       "id": "PHX-devin-booker",
@@ -36327,9 +37027,11 @@
         "midRange": 0.161,
         "drive": 0.288,
         "post": 0.034,
-        "pickAndRoll": 0.178
+        "pickAndRoll": 0.178,
+        "fgaRate": 30.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.63
     },
     {
       "id": "PHX-dejounte-murray",
@@ -36423,9 +37125,11 @@
         "midRange": 0.133,
         "drive": 0.265,
         "post": 0.021,
-        "pickAndRoll": 0.186
+        "pickAndRoll": 0.186,
+        "fgaRate": 25.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.93
     },
     {
       "id": "PHX-miles-bridges",
@@ -36519,9 +37223,11 @@
         "midRange": 0.114,
         "drive": 0.169,
         "post": 0.156,
-        "pickAndRoll": 0.151
+        "pickAndRoll": 0.151,
+        "fgaRate": 23.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.92
     },
     {
       "id": "PHX-dillon-brooks",
@@ -36615,9 +37321,11 @@
         "midRange": 0.14,
         "drive": 0.274,
         "post": 0.049,
-        "pickAndRoll": 0.142
+        "pickAndRoll": 0.142,
+        "fgaRate": 30.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.79
     },
     {
       "id": "PHX-mark-williams",
@@ -36709,9 +37417,11 @@
         "midRange": 0.073,
         "drive": 0.195,
         "post": 0.514,
-        "pickAndRoll": 0.209
+        "pickAndRoll": 0.209,
+        "fgaRate": 16.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.49
     },
     {
       "id": "PHX-collin-gillespie",
@@ -36805,9 +37515,11 @@
         "midRange": 0.075,
         "drive": 0.153,
         "post": 0.012,
-        "pickAndRoll": 0.11
+        "pickAndRoll": 0.11,
+        "fgaRate": 19.9
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.39
     },
     {
       "id": "PHX-khaman-maluach",
@@ -36899,9 +37611,11 @@
         "midRange": 0.065,
         "drive": 0.183,
         "post": 0.462,
-        "pickAndRoll": 0.196
+        "pickAndRoll": 0.196,
+        "fgaRate": 14
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.14
     },
     {
       "id": "PHX-luke-kennard",
@@ -36995,9 +37709,11 @@
         "midRange": 0.125,
         "drive": 0.213,
         "post": 0.029,
-        "pickAndRoll": 0.14
+        "pickAndRoll": 0.14,
+        "fgaRate": 15.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.66
     },
     {
       "id": "PHX-jordan-goodwin",
@@ -37091,9 +37807,11 @@
         "midRange": 0.101,
         "drive": 0.203,
         "post": 0.016,
-        "pickAndRoll": 0.147
+        "pickAndRoll": 0.147,
+        "fgaRate": 19
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.38
     },
     {
       "id": "PHX-koa-peat",
@@ -37189,7 +37907,8 @@
         "post": 0.191,
         "pickAndRoll": 0.181
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "PHX-ryan-dunn",
@@ -37283,9 +38002,11 @@
         "midRange": 0.129,
         "drive": 0.246,
         "post": 0.049,
-        "pickAndRoll": 0.134
+        "pickAndRoll": 0.134,
+        "fgaRate": 14.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.51
     },
     {
       "id": "PHX-jamaree-bouyea",
@@ -37377,9 +38098,11 @@
         "midRange": 0.137,
         "drive": 0.272,
         "post": 0.022,
-        "pickAndRoll": 0.195
+        "pickAndRoll": 0.195,
+        "fgaRate": 19.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.59
     },
     {
       "id": "PHX-oso-ighodaro",
@@ -37473,9 +38196,11 @@
         "midRange": 0.072,
         "drive": 0.19,
         "post": 0.517,
-        "pickAndRoll": 0.211
+        "pickAndRoll": 0.211,
+        "fgaRate": 11.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.17
     },
     {
       "id": "PHX-rasheer-fleming",
@@ -37569,9 +38294,11 @@
         "midRange": 0.103,
         "drive": 0.153,
         "post": 0.142,
-        "pickAndRoll": 0.139
+        "pickAndRoll": 0.139,
+        "fgaRate": 17.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.58
     },
     {
       "id": "PHX-pat-spencer",
@@ -37663,9 +38390,11 @@
         "midRange": 0.129,
         "drive": 0.256,
         "post": 0.02,
-        "pickAndRoll": 0.186
+        "pickAndRoll": 0.186,
+        "fgaRate": 19.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.51
     },
     {
       "id": "POR-ja-morant",
@@ -37757,9 +38486,11 @@
         "midRange": 0.148,
         "drive": 0.307,
         "post": 0.022,
-        "pickAndRoll": 0.213
+        "pickAndRoll": 0.213,
+        "fgaRate": 30.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.38
     },
     {
       "id": "POR-jrue-holiday",
@@ -37853,9 +38584,11 @@
         "midRange": 0.107,
         "drive": 0.217,
         "post": 0.017,
-        "pickAndRoll": 0.153
+        "pickAndRoll": 0.153,
+        "fgaRate": 24.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.56
     },
     {
       "id": "POR-shaedon-sharpe",
@@ -37949,9 +38682,11 @@
         "midRange": 0.152,
         "drive": 0.27,
         "post": 0.033,
-        "pickAndRoll": 0.166
+        "pickAndRoll": 0.166,
+        "fgaRate": 32
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.84
     },
     {
       "id": "POR-toumani-camara",
@@ -38045,9 +38780,11 @@
         "midRange": 0.076,
         "drive": 0.113,
         "post": 0.106,
-        "pickAndRoll": 0.104
+        "pickAndRoll": 0.104,
+        "fgaRate": 17.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.59
     },
     {
       "id": "POR-robert-williams",
@@ -38139,9 +38876,11 @@
         "midRange": 0.068,
         "drive": 0.179,
         "post": 0.491,
-        "pickAndRoll": 0.195
+        "pickAndRoll": 0.195,
+        "fgaRate": 13.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.9
     },
     {
       "id": "POR-scoot-henderson",
@@ -38233,9 +38972,11 @@
         "midRange": 0.113,
         "drive": 0.233,
         "post": 0.017,
-        "pickAndRoll": 0.16
+        "pickAndRoll": 0.16,
+        "fgaRate": 24.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.09
     },
     {
       "id": "POR-damian-lillard",
@@ -38331,7 +39072,8 @@
         "post": 0.019,
         "pickAndRoll": 0.169
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "POR-deni-avdija",
@@ -38425,9 +39167,11 @@
         "midRange": 0.143,
         "drive": 0.278,
         "post": 0.051,
-        "pickAndRoll": 0.147
+        "pickAndRoll": 0.147,
+        "fgaRate": 26.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 2.15
     },
     {
       "id": "POR-donovan-clingan",
@@ -38519,9 +39263,11 @@
         "midRange": 0.051,
         "drive": 0.142,
         "post": 0.367,
-        "pickAndRoll": 0.155
+        "pickAndRoll": 0.155,
+        "fgaRate": 17.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.1
     },
     {
       "id": "POR-yang-hansen",
@@ -38613,9 +39359,11 @@
         "midRange": 0.06,
         "drive": 0.18,
         "post": 0.407,
-        "pickAndRoll": 0.19
+        "pickAndRoll": 0.19,
+        "fgaRate": 17.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.31
     },
     {
       "id": "POR-micah-potter",
@@ -38709,9 +39457,11 @@
         "midRange": 0.047,
         "drive": 0.131,
         "post": 0.323,
-        "pickAndRoll": 0.14
+        "pickAndRoll": 0.14,
+        "fgaRate": 17.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.27
     },
     {
       "id": "POR-vit-krejci",
@@ -38806,9 +39556,11 @@
         "midRange": 0.089,
         "drive": 0.18,
         "post": 0.014,
-        "pickAndRoll": 0.128
+        "pickAndRoll": 0.128,
+        "fgaRate": 16.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.47
     },
     {
       "id": "POR-sidy-cissoko",
@@ -38902,9 +39654,11 @@
         "midRange": 0.113,
         "drive": 0.22,
         "post": 0.042,
-        "pickAndRoll": 0.121
+        "pickAndRoll": 0.121,
+        "fgaRate": 12.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1
     },
     {
       "id": "POR-branden-carlson",
@@ -38998,9 +39752,11 @@
         "midRange": 0.056,
         "drive": 0.156,
         "post": 0.387,
-        "pickAndRoll": 0.167
+        "pickAndRoll": 0.167,
+        "fgaRate": 20.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.51
     },
     {
       "id": "POR-john-tonje",
@@ -39094,9 +39850,11 @@
         "midRange": 0.128,
         "drive": 0.227,
         "post": 0.027,
-        "pickAndRoll": 0.145
+        "pickAndRoll": 0.145,
+        "fgaRate": 17.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.14
     },
     {
       "id": "SAC-zach-lavine",
@@ -39188,9 +39946,11 @@
         "midRange": 0.129,
         "drive": 0.225,
         "post": 0.028,
-        "pickAndRoll": 0.141
+        "pickAndRoll": 0.141,
+        "fgaRate": 24.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.97
     },
     {
       "id": "SAC-domantas-sabonis",
@@ -39284,9 +40044,11 @@
         "midRange": 0.066,
         "drive": 0.187,
         "post": 0.468,
-        "pickAndRoll": 0.202
+        "pickAndRoll": 0.202,
+        "fgaRate": 21.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.33
     },
     {
       "id": "SAC-deandre-hunter",
@@ -39380,9 +40142,11 @@
         "midRange": 0.136,
         "drive": 0.268,
         "post": 0.05,
-        "pickAndRoll": 0.143
+        "pickAndRoll": 0.143,
+        "fgaRate": 19.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.19
     },
     {
       "id": "SAC-keegan-murray",
@@ -39476,9 +40240,11 @@
         "midRange": 0.127,
         "drive": 0.191,
         "post": 0.177,
-        "pickAndRoll": 0.173
+        "pickAndRoll": 0.173,
+        "fgaRate": 20.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.61
     },
     {
       "id": "SAC-malik-monk",
@@ -39572,9 +40338,11 @@
         "midRange": 0.121,
         "drive": 0.214,
         "post": 0.026,
-        "pickAndRoll": 0.137
+        "pickAndRoll": 0.137,
+        "fgaRate": 25.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.63
     },
     {
       "id": "SAC-darius-acuff-jr",
@@ -39668,7 +40436,8 @@
         "post": 0.019,
         "pickAndRoll": 0.169
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "SAC-precious-achiuwa",
@@ -39762,9 +40531,11 @@
         "midRange": 0.063,
         "drive": 0.175,
         "post": 0.446,
-        "pickAndRoll": 0.19
+        "pickAndRoll": 0.19,
+        "fgaRate": 18.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.87
     },
     {
       "id": "SAC-maxime-raynaud",
@@ -39856,9 +40627,11 @@
         "midRange": 0.067,
         "drive": 0.182,
         "post": 0.466,
-        "pickAndRoll": 0.194
+        "pickAndRoll": 0.194,
+        "fgaRate": 18.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.95
     },
     {
       "id": "SAC-alex-karaban",
@@ -39954,7 +40727,8 @@
         "post": 0.051,
         "pickAndRoll": 0.142
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "SAC-emanuel-sharp",
@@ -40050,7 +40824,8 @@
         "post": 0.029,
         "pickAndRoll": 0.145
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "SAC-daeqwon-plowden",
@@ -40144,9 +40919,11 @@
         "midRange": 0.099,
         "drive": 0.175,
         "post": 0.022,
-        "pickAndRoll": 0.113
+        "pickAndRoll": 0.113,
+        "fgaRate": 17.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.65
     },
     {
       "id": "SAC-mason-plumlee",
@@ -40238,9 +41015,11 @@
         "midRange": 0.075,
         "drive": 0.189,
         "post": 0.505,
-        "pickAndRoll": 0.203
+        "pickAndRoll": 0.203,
+        "fgaRate": 2.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 2.5
     },
     {
       "id": "SAC-gabe-vincent",
@@ -40334,9 +41113,11 @@
         "midRange": 0.093,
         "drive": 0.191,
         "post": 0.015,
-        "pickAndRoll": 0.138
+        "pickAndRoll": 0.138,
+        "fgaRate": 11.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.52
     },
     {
       "id": "SAC-ben-simmons",
@@ -40432,7 +41213,8 @@
         "post": 0.019,
         "pickAndRoll": 0.169
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "SAC-dylan-cardwell",
@@ -40524,9 +41306,11 @@
         "midRange": 0.07,
         "drive": 0.19,
         "post": 0.5,
-        "pickAndRoll": 0.207
+        "pickAndRoll": 0.207,
+        "fgaRate": 10.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.1
     },
     {
       "id": "SAS-deaaron-fox",
@@ -40618,9 +41402,11 @@
         "midRange": 0.132,
         "drive": 0.266,
         "post": 0.021,
-        "pickAndRoll": 0.186
+        "pickAndRoll": 0.186,
+        "fgaRate": 25.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.88
     },
     {
       "id": "SAS-devin-vassell",
@@ -40714,9 +41500,11 @@
         "midRange": 0.108,
         "drive": 0.189,
         "post": 0.024,
-        "pickAndRoll": 0.124
+        "pickAndRoll": 0.124,
+        "fgaRate": 20
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.63
     },
     {
       "id": "SAS-keldon-johnson",
@@ -40810,9 +41598,11 @@
         "midRange": 0.149,
         "drive": 0.283,
         "post": 0.057,
-        "pickAndRoll": 0.149
+        "pickAndRoll": 0.149,
+        "fgaRate": 22.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.93
     },
     {
       "id": "SAS-victor-wembanyama",
@@ -40906,9 +41696,11 @@
         "midRange": 0.056,
         "drive": 0.156,
         "post": 0.35,
-        "pickAndRoll": 0.158
+        "pickAndRoll": 0.158,
+        "fgaRate": 31.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.56
     },
     {
       "id": "SAS-tobias-harris",
@@ -41000,9 +41792,11 @@
         "midRange": 0.129,
         "drive": 0.188,
         "post": 0.179,
-        "pickAndRoll": 0.172
+        "pickAndRoll": 0.172,
+        "fgaRate": 20.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.9
     },
     {
       "id": "SAS-julian-champagnie",
@@ -41096,9 +41890,11 @@
         "midRange": 0.074,
         "drive": 0.146,
         "post": 0.028,
-        "pickAndRoll": 0.079
+        "pickAndRoll": 0.079,
+        "fgaRate": 16.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.72
     },
     {
       "id": "SAS-dylan-harper",
@@ -41192,9 +41988,11 @@
         "midRange": 0.166,
         "drive": 0.284,
         "post": 0.038,
-        "pickAndRoll": 0.186
+        "pickAndRoll": 0.186,
+        "fgaRate": 22.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.67
     },
     {
       "id": "SAS-luke-kornet",
@@ -41286,9 +42084,11 @@
         "midRange": 0.072,
         "drive": 0.19,
         "post": 0.517,
-        "pickAndRoll": 0.209
+        "pickAndRoll": 0.209,
+        "fgaRate": 10.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.6
     },
     {
       "id": "SAS-stephon-castle",
@@ -41382,9 +42182,11 @@
         "midRange": 0.159,
         "drive": 0.28,
         "post": 0.036,
-        "pickAndRoll": 0.186
+        "pickAndRoll": 0.186,
+        "fgaRate": 21.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.76
     },
     {
       "id": "SAS-harrison-barnes",
@@ -41478,9 +42280,11 @@
         "midRange": 0.087,
         "drive": 0.13,
         "post": 0.122,
-        "pickAndRoll": 0.118
+        "pickAndRoll": 0.118,
+        "fgaRate": 15.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.8
     },
     {
       "id": "SAS-carter-bryant",
@@ -41574,9 +42378,11 @@
         "midRange": 0.104,
         "drive": 0.153,
         "post": 0.143,
-        "pickAndRoll": 0.137
+        "pickAndRoll": 0.137,
+        "fgaRate": 17.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.61
     },
     {
       "id": "SAS-jayden-quaintance",
@@ -41672,7 +42478,8 @@
         "post": 0.191,
         "pickAndRoll": 0.181
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "SAS-tarris-reed-jr",
@@ -41766,7 +42573,8 @@
         "post": 0.494,
         "pickAndRoll": 0.218
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "SAS-jordan-mclaughlin",
@@ -41858,9 +42666,11 @@
         "midRange": 0.11,
         "drive": 0.22,
         "post": 0.017,
-        "pickAndRoll": 0.153
+        "pickAndRoll": 0.153,
+        "fgaRate": 15.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.42
     },
     {
       "id": "SAS-david-jones-garcia",
@@ -41954,9 +42764,11 @@
         "midRange": 0.136,
         "drive": 0.253,
         "post": 0.05,
-        "pickAndRoll": 0.137
+        "pickAndRoll": 0.137,
+        "fgaRate": 20.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.82
     },
     {
       "id": "UTA-jaren-jackson-jr",
@@ -42050,9 +42862,11 @@
         "midRange": 0.134,
         "drive": 0.196,
         "post": 0.178,
-        "pickAndRoll": 0.171
+        "pickAndRoll": 0.171,
+        "fgaRate": 29.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.22
     },
     {
       "id": "UTA-lauri-markkanen",
@@ -42146,9 +42960,11 @@
         "midRange": 0.122,
         "drive": 0.18,
         "post": 0.158,
-        "pickAndRoll": 0.153
+        "pickAndRoll": 0.153,
+        "fgaRate": 30.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.25
     },
     {
       "id": "UTA-josh-green",
@@ -42242,9 +43058,11 @@
         "midRange": 0.09,
         "drive": 0.154,
         "post": 0.02,
-        "pickAndRoll": 0.101
+        "pickAndRoll": 0.101,
+        "fgaRate": 10.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.61
     },
     {
       "id": "UTA-darryn-peterson",
@@ -42340,7 +43158,8 @@
         "post": 0.029,
         "pickAndRoll": 0.145
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "UTA-jusuf-nurkic",
@@ -42432,9 +43251,11 @@
         "midRange": 0.062,
         "drive": 0.173,
         "post": 0.437,
-        "pickAndRoll": 0.192
+        "pickAndRoll": 0.192,
+        "fgaRate": 17.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.21
     },
     {
       "id": "UTA-ace-bailey",
@@ -42528,9 +43349,11 @@
         "midRange": 0.128,
         "drive": 0.249,
         "post": 0.047,
-        "pickAndRoll": 0.134
+        "pickAndRoll": 0.134,
+        "fgaRate": 24.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.36
     },
     {
       "id": "UTA-keyonte-george",
@@ -42624,9 +43447,11 @@
         "midRange": 0.124,
         "drive": 0.256,
         "post": 0.019,
-        "pickAndRoll": 0.173
+        "pickAndRoll": 0.173,
+        "fgaRate": 26.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.62
     },
     {
       "id": "UTA-josh-okogie",
@@ -42720,9 +43545,11 @@
         "midRange": 0.114,
         "drive": 0.197,
         "post": 0.025,
-        "pickAndRoll": 0.129
+        "pickAndRoll": 0.129,
+        "fgaRate": 11.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.89
     },
     {
       "id": "UTA-jaxson-hayes",
@@ -42814,9 +43641,11 @@
         "midRange": 0.074,
         "drive": 0.189,
         "post": 0.514,
-        "pickAndRoll": 0.206
+        "pickAndRoll": 0.206,
+        "fgaRate": 11.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 2.16
     },
     {
       "id": "UTA-brice-sensabaugh",
@@ -42910,9 +43739,11 @@
         "midRange": 0.116,
         "drive": 0.222,
         "post": 0.041,
-        "pickAndRoll": 0.116
+        "pickAndRoll": 0.116,
+        "fgaRate": 26.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.89
     },
     {
       "id": "UTA-svi-mykhailiuk",
@@ -43006,9 +43837,11 @@
         "midRange": 0.095,
         "drive": 0.181,
         "post": 0.036,
-        "pickAndRoll": 0.099
+        "pickAndRoll": 0.099,
+        "fgaRate": 16.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.31
     },
     {
       "id": "UTA-mo-bamba",
@@ -43100,9 +43933,11 @@
         "midRange": 0.071,
         "drive": 0.198,
         "post": 0.495,
-        "pickAndRoll": 0.209
+        "pickAndRoll": 0.209,
+        "fgaRate": 12.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.3
     },
     {
       "id": "UTA-kyle-filipowski",
@@ -43196,9 +44031,11 @@
         "midRange": 0.052,
         "drive": 0.147,
         "post": 0.364,
-        "pickAndRoll": 0.16
+        "pickAndRoll": 0.16,
+        "fgaRate": 19.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.24
     },
     {
       "id": "UTA-isaiah-collier",
@@ -43290,9 +44127,11 @@
         "midRange": 0.162,
         "drive": 0.322,
         "post": 0.026,
-        "pickAndRoll": 0.234
+        "pickAndRoll": 0.234,
+        "fgaRate": 18.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.51
     },
     {
       "id": "UTA-cam-thomas",
@@ -43384,9 +44223,11 @@
         "midRange": 0.144,
         "drive": 0.256,
         "post": 0.031,
-        "pickAndRoll": 0.162
+        "pickAndRoll": 0.162,
+        "fgaRate": 21.9
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.5
     },
     {
       "id": "FA-dariq-whitehead",
@@ -43473,9 +44314,11 @@
         "midRange": 0.117,
         "drive": 0.232,
         "post": 0.042,
-        "pickAndRoll": 0.123
+        "pickAndRoll": 0.123,
+        "fgaRate": 27.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.3
     },
     {
       "id": "FA-jaden-ivey",
@@ -43562,9 +44405,11 @@
         "midRange": 0.118,
         "drive": 0.203,
         "post": 0.026,
-        "pickAndRoll": 0.131
+        "pickAndRoll": 0.131,
+        "fgaRate": 26.9
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.96
     },
     {
       "id": "FA-bruce-brown",
@@ -43651,9 +44496,11 @@
         "midRange": 0.16,
         "drive": 0.277,
         "post": 0.037,
-        "pickAndRoll": 0.182
+        "pickAndRoll": 0.182,
+        "fgaRate": 14.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.88
     },
     {
       "id": "FA-vince-williams-jr",
@@ -43740,9 +44587,11 @@
         "midRange": 0.123,
         "drive": 0.22,
         "post": 0.027,
-        "pickAndRoll": 0.147
+        "pickAndRoll": 0.147,
+        "fgaRate": 12.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.56
     },
     {
       "id": "FA-seth-curry",
@@ -43829,9 +44678,11 @@
         "midRange": 0.122,
         "drive": 0.208,
         "post": 0.027,
-        "pickAndRoll": 0.133
+        "pickAndRoll": 0.133,
+        "fgaRate": 19.9
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.92
     },
     {
       "id": "FA-kevin-love",
@@ -43918,9 +44769,11 @@
         "midRange": 0.093,
         "drive": 0.138,
         "post": 0.13,
-        "pickAndRoll": 0.127
+        "pickAndRoll": 0.127,
+        "fgaRate": 17.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.84
     },
     {
       "id": "FA-rob-dillingham",
@@ -44007,9 +44860,11 @@
         "midRange": 0.13,
         "drive": 0.263,
         "post": 0.02,
-        "pickAndRoll": 0.189
+        "pickAndRoll": 0.189,
+        "fgaRate": 32.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.5
     },
     {
       "id": "FA-doug-mcdermott",
@@ -44096,9 +44951,11 @@
         "midRange": 0.087,
         "drive": 0.171,
         "post": 0.032,
-        "pickAndRoll": 0.092
+        "pickAndRoll": 0.092,
+        "fgaRate": 17.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.3
     },
     {
       "id": "FA-aaron-holiday",
@@ -44185,9 +45042,11 @@
         "midRange": 0.087,
         "drive": 0.174,
         "post": 0.013,
-        "pickAndRoll": 0.125
+        "pickAndRoll": 0.125,
+        "fgaRate": 17.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.6
     },
     {
       "id": "FA-haywood-highsmith",
@@ -44274,9 +45133,11 @@
         "midRange": 0.125,
         "drive": 0.237,
         "post": 0.046,
-        "pickAndRoll": 0.126
+        "pickAndRoll": 0.126,
+        "fgaRate": 13.7
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.14
     },
     {
       "id": "FA-drew-eubanks",
@@ -44363,9 +45224,11 @@
         "midRange": 0.07,
         "drive": 0.19,
         "post": 0.495,
-        "pickAndRoll": 0.206
+        "pickAndRoll": 0.206,
+        "fgaRate": 15.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.42
     },
     {
       "id": "FA-trey-alexander",
@@ -44452,9 +45315,11 @@
         "midRange": 0.129,
         "drive": 0.222,
         "post": 0.028,
-        "pickAndRoll": 0.141
+        "pickAndRoll": 0.141,
+        "fgaRate": 18
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.55
     },
     {
       "id": "FA-ochai-agbaji",
@@ -44541,9 +45406,11 @@
         "midRange": 0.129,
         "drive": 0.222,
         "post": 0.028,
-        "pickAndRoll": 0.145
+        "pickAndRoll": 0.145,
+        "fgaRate": 18.9
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.48
     },
     {
       "id": "FA-tyler-smith",
@@ -44630,9 +45497,11 @@
         "midRange": 0.126,
         "drive": 0.184,
         "post": 0.171,
-        "pickAndRoll": 0.164
+        "pickAndRoll": 0.164,
+        "fgaRate": 16.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.45
     },
     {
       "id": "FA-lonzo-ball",
@@ -44719,9 +45588,11 @@
         "midRange": 0.082,
         "drive": 0.172,
         "post": 0.013,
-        "pickAndRoll": 0.126
+        "pickAndRoll": 0.126,
+        "fgaRate": 13
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.45
     },
     {
       "id": "FA-malaki-branham",
@@ -44808,9 +45679,11 @@
         "midRange": 0.131,
         "drive": 0.226,
         "post": 0.029,
-        "pickAndRoll": 0.145
+        "pickAndRoll": 0.145,
+        "fgaRate": 18.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.37
     },
     {
       "id": "FA-kj-simpson",
@@ -44897,9 +45770,11 @@
         "midRange": 0.127,
         "drive": 0.259,
         "post": 0.019,
-        "pickAndRoll": 0.182
+        "pickAndRoll": 0.182,
+        "fgaRate": 7.1
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.66
     },
     {
       "id": "FA-john-konchar",
@@ -44986,9 +45861,11 @@
         "midRange": 0.137,
         "drive": 0.232,
         "post": 0.031,
-        "pickAndRoll": 0.154
+        "pickAndRoll": 0.154,
+        "fgaRate": 13.3
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.92
     },
     {
       "id": "FA-tristan-enaruna",
@@ -45075,9 +45952,11 @@
         "midRange": 0.144,
         "drive": 0.272,
         "post": 0.053,
-        "pickAndRoll": 0.145
+        "pickAndRoll": 0.145,
+        "fgaRate": 17.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.09
     },
     {
       "id": "FA-tony-bradley",
@@ -45164,9 +46043,11 @@
         "midRange": 0.069,
         "drive": 0.192,
         "post": 0.487,
-        "pickAndRoll": 0.207
+        "pickAndRoll": 0.207,
+        "fgaRate": 18.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.3
     },
     {
       "id": "FA-koby-brea",
@@ -45253,9 +46134,11 @@
         "midRange": 0.108,
         "drive": 0.189,
         "post": 0.024,
-        "pickAndRoll": 0.12
+        "pickAndRoll": 0.12,
+        "fgaRate": 23.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.3
     },
     {
       "id": "FA-dalen-terry",
@@ -45342,9 +46225,11 @@
         "midRange": 0.131,
         "drive": 0.226,
         "post": 0.029,
-        "pickAndRoll": 0.148
+        "pickAndRoll": 0.148,
+        "fgaRate": 17.9
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.89
     },
     {
       "id": "FA-jeremy-sochan",
@@ -45431,9 +46316,11 @@
         "midRange": 0.145,
         "drive": 0.207,
         "post": 0.202,
-        "pickAndRoll": 0.188
+        "pickAndRoll": 0.188,
+        "fgaRate": 9.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.19
     },
     {
       "id": "FA-yuki-kawamura",
@@ -45520,9 +46407,11 @@
         "midRange": 0.11,
         "drive": 0.226,
         "post": 0.016,
-        "pickAndRoll": 0.159
+        "pickAndRoll": 0.159,
+        "fgaRate": 13.5
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.43
     },
     {
       "id": "FA-enrique-freeman",
@@ -45609,9 +46498,11 @@
         "midRange": 0.127,
         "drive": 0.181,
         "post": 0.174,
-        "pickAndRoll": 0.162
+        "pickAndRoll": 0.162,
+        "fgaRate": 11.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.88
     },
     {
       "id": "FA-gary-harris",
@@ -45698,9 +46589,11 @@
         "midRange": 0.109,
         "drive": 0.189,
         "post": 0.024,
-        "pickAndRoll": 0.124
+        "pickAndRoll": 0.124,
+        "fgaRate": 8.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.34
     },
     {
       "id": "FA-pat-connaughton",
@@ -45787,9 +46680,11 @@
         "midRange": 0.114,
         "drive": 0.198,
         "post": 0.025,
-        "pickAndRoll": 0.126
+        "pickAndRoll": 0.126,
+        "fgaRate": 15.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.94
     },
     {
       "id": "FA-jd-davison",
@@ -45876,9 +46771,11 @@
         "midRange": 0.128,
         "drive": 0.255,
         "post": 0.019,
-        "pickAndRoll": 0.18
+        "pickAndRoll": 0.18,
+        "fgaRate": 15.9
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.14
     },
     {
       "id": "FA-andre-jackson-jr",
@@ -45965,9 +46862,11 @@
         "midRange": 0.131,
         "drive": 0.233,
         "post": 0.028,
-        "pickAndRoll": 0.152
+        "pickAndRoll": 0.152,
+        "fgaRate": 15.9
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.05
     },
     {
       "id": "FA-hunter-dickinson",
@@ -46054,9 +46953,11 @@
         "midRange": 0.07,
         "drive": 0.203,
         "post": 0.468,
-        "pickAndRoll": 0.214
+        "pickAndRoll": 0.214,
+        "fgaRate": 18
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.54
     },
     {
       "id": "FA-caleb-houstan",
@@ -46143,9 +47044,11 @@
         "midRange": 0.119,
         "drive": 0.222,
         "post": 0.044,
-        "pickAndRoll": 0.119
+        "pickAndRoll": 0.119,
+        "fgaRate": 18
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.54
     },
     {
       "id": "FA-jeff-green",
@@ -46232,9 +47135,11 @@
         "midRange": 0.125,
         "drive": 0.183,
         "post": 0.166,
-        "pickAndRoll": 0.164
+        "pickAndRoll": 0.164,
+        "fgaRate": 21.4
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.33
     },
     {
       "id": "FA-maxi-kleber",
@@ -46321,9 +47226,11 @@
         "midRange": 0.141,
         "drive": 0.203,
         "post": 0.196,
-        "pickAndRoll": 0.186
+        "pickAndRoll": 0.186,
+        "fgaRate": 8.6
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.33
     },
     {
       "id": "FA-orlando-robinson",
@@ -46410,9 +47317,11 @@
         "midRange": 0.07,
         "drive": 0.194,
         "post": 0.484,
-        "pickAndRoll": 0.207
+        "pickAndRoll": 0.207,
+        "fgaRate": 11.2
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.3
     },
     {
       "id": "FA-trey-jemison",
@@ -46499,9 +47408,11 @@
         "midRange": 0.072,
         "drive": 0.195,
         "post": 0.497,
-        "pickAndRoll": 0.209
+        "pickAndRoll": 0.209,
+        "fgaRate": 6.9
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.47
     },
     {
       "id": "FA-bismack-biyombo",
@@ -46588,9 +47499,11 @@
         "midRange": 0.072,
         "drive": 0.196,
         "post": 0.498,
-        "pickAndRoll": 0.208
+        "pickAndRoll": 0.208,
+        "fgaRate": 5.8
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.88
     },
     {
       "id": "GL-mac-mcclung",
@@ -46679,7 +47592,8 @@
         "post": 0.018,
         "pickAndRoll": 0.154
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GL-tyreke-key",
@@ -46768,7 +47682,8 @@
         "post": 0.02,
         "pickAndRoll": 0.166
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GL-jaylin-sellers",
@@ -46856,7 +47771,8 @@
         "post": 0.017,
         "pickAndRoll": 0.155
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GL-jahmir-young",
@@ -46945,7 +47861,8 @@
         "post": 0.017,
         "pickAndRoll": 0.157
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GL-tristen-newton",
@@ -47034,7 +47951,8 @@
         "post": 0.027,
         "pickAndRoll": 0.136
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GL-zyon-pullin",
@@ -47122,7 +48040,8 @@
         "post": 0.019,
         "pickAndRoll": 0.153
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GL-marjon-beauchamp",
@@ -47211,7 +48130,8 @@
         "post": 0.049,
         "pickAndRoll": 0.136
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GL-dalano-banton",
@@ -47300,7 +48220,8 @@
         "post": 0.019,
         "pickAndRoll": 0.178
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GL-kobe-bufkin",
@@ -47388,7 +48309,8 @@
         "post": 0.018,
         "pickAndRoll": 0.154
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GL-caleb-love",
@@ -47476,7 +48398,8 @@
         "post": 0.021,
         "pickAndRoll": 0.194
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GL-drew-timme",
@@ -47564,7 +48487,8 @@
         "post": 0.209,
         "pickAndRoll": 0.191
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GL-daquan-jeffries",
@@ -47653,7 +48577,8 @@
         "post": 0.049,
         "pickAndRoll": 0.131
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GL-lester-quinones",
@@ -47742,7 +48667,8 @@
         "post": 0.027,
         "pickAndRoll": 0.134
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GL-mark-sears",
@@ -47831,7 +48757,8 @@
         "post": 0.018,
         "pickAndRoll": 0.153
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GL-killian-hayes",
@@ -47920,7 +48847,8 @@
         "post": 0.019,
         "pickAndRoll": 0.172
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GL-daishen-nix",
@@ -48009,7 +48937,8 @@
         "post": 0.019,
         "pickAndRoll": 0.18
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GL-lj-cryer",
@@ -48097,7 +49026,8 @@
         "post": 0.017,
         "pickAndRoll": 0.156
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GL-cormac-ryan",
@@ -48185,7 +49115,8 @@
         "post": 0.027,
         "pickAndRoll": 0.135
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GL-chris-youngblood",
@@ -48273,7 +49204,8 @@
         "post": 0.027,
         "pickAndRoll": 0.141
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GL-pete-nance",
@@ -48361,7 +49293,8 @@
         "post": 0.181,
         "pickAndRoll": 0.164
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GL-aj-lawson",
@@ -48450,7 +49383,8 @@
         "post": 0.048,
         "pickAndRoll": 0.134
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GL-isaac-jones",
@@ -48538,7 +49472,8 @@
         "post": 0.208,
         "pickAndRoll": 0.182
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GL-sean-pedulla",
@@ -48626,7 +49561,8 @@
         "post": 0.017,
         "pickAndRoll": 0.158
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GL-wendell-moore-jr",
@@ -48715,7 +49651,8 @@
         "post": 0.028,
         "pickAndRoll": 0.133
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GL-skal-labissiere",
@@ -48804,7 +49741,8 @@
         "post": 0.503,
         "pickAndRoll": 0.215
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GL-james-bouknight",
@@ -48893,7 +49831,8 @@
         "post": 0.027,
         "pickAndRoll": 0.135
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GL-pj-hall",
@@ -48981,7 +49920,8 @@
         "post": 0.2,
         "pickAndRoll": 0.175
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GL-colin-castleton",
@@ -49069,7 +50009,8 @@
         "post": 0.509,
         "pickAndRoll": 0.213
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GL-norchad-omier",
@@ -49157,7 +50098,8 @@
         "post": 0.207,
         "pickAndRoll": 0.182
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GL-ej-liddell",
@@ -49246,7 +50188,8 @@
         "post": 0.19,
         "pickAndRoll": 0.176
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GL-harrison-ingram",
@@ -49334,7 +50277,8 @@
         "post": 0.051,
         "pickAndRoll": 0.138
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GL-kennedy-chandler",
@@ -49423,7 +50367,8 @@
         "post": 0.02,
         "pickAndRoll": 0.183
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GL-darius-brown-ii",
@@ -49512,7 +50457,8 @@
         "post": 0.017,
         "pickAndRoll": 0.159
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GL-markelle-fultz",
@@ -49601,7 +50547,8 @@
         "post": 0.019,
         "pickAndRoll": 0.166
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GL-reece-beekman",
@@ -49689,7 +50636,8 @@
         "post": 0.021,
         "pickAndRoll": 0.19
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GL-kylor-kelley",
@@ -49778,7 +50726,8 @@
         "post": 0.522,
         "pickAndRoll": 0.206
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GL-dennis-smith-jr",
@@ -49867,7 +50816,8 @@
         "post": 0.02,
         "pickAndRoll": 0.189
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "DAL-walter-clayton-jr",
@@ -49942,7 +50892,8 @@
         "post": 0.019,
         "pickAndRoll": 0.169
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "MEM-javon-small",
@@ -50017,7 +50968,8 @@
         "post": 0.018,
         "pickAndRoll": 0.159
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.07
     },
     {
       "id": "DEN-ryan-nembhard",
@@ -50092,7 +51044,8 @@
         "post": 0.021,
         "pickAndRoll": 0.188
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.3
     },
     {
       "id": "IND-braden-smith",
@@ -50167,7 +51120,8 @@
         "post": 0.019,
         "pickAndRoll": 0.169
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "IND-jalen-slawson",
@@ -50242,7 +51196,8 @@
         "post": 0.048,
         "pickAndRoll": 0.134
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.83
     },
     {
       "id": "MIL-kam-jones",
@@ -50317,7 +51272,8 @@
         "post": 0.03,
         "pickAndRoll": 0.149
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.3
     },
     {
       "id": "OKC-micah-peavy",
@@ -50392,7 +51348,8 @@
         "post": 0.031,
         "pickAndRoll": 0.156
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.42
     },
     {
       "id": "SAC-leaky-black",
@@ -50467,7 +51424,8 @@
         "post": 0.047,
         "pickAndRoll": 0.131
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.3
     },
     {
       "id": "DAL-jett-howard",
@@ -50542,7 +51500,8 @@
         "post": 0.043,
         "pickAndRoll": 0.12
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.57
     },
     {
       "id": "GSW-graham-ike",
@@ -50617,7 +51576,8 @@
         "post": 0.494,
         "pickAndRoll": 0.218
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "HOU-julian-phillips",
@@ -50692,7 +51652,8 @@
         "post": 0.05,
         "pickAndRoll": 0.139
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.35
     },
     {
       "id": "PHI-tacko-fall",
@@ -50767,7 +51728,8 @@
         "post": 0.494,
         "pickAndRoll": 0.218
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "PHX-duop-reath",
@@ -50842,7 +51804,8 @@
         "post": 0.39,
         "pickAndRoll": 0.172
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.33
     },
     {
       "id": "SAC-jonathan-mogbo",
@@ -50917,7 +51880,8 @@
         "post": 0.204,
         "pickAndRoll": 0.194
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.37
     },
     {
       "id": "WAS-tristan-vukcevic",
@@ -50992,7 +51956,8 @@
         "post": 0.357,
         "pickAndRoll": 0.157
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.33
     },
     {
       "id": "MEM-jahmai-mashack",
@@ -51067,7 +52032,8 @@
         "post": 0.031,
         "pickAndRoll": 0.157
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.66
     },
     {
       "id": "DEN-bryce-hopkins",
@@ -51142,7 +52108,8 @@
         "post": 0.051,
         "pickAndRoll": 0.142
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "DET-elijah-harkless",
@@ -51217,7 +52184,8 @@
         "post": 0.027,
         "pickAndRoll": 0.135
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.52
     },
     {
       "id": "LAC-cam-christie",
@@ -51292,7 +52260,8 @@
         "post": 0.031,
         "pickAndRoll": 0.157
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.35
     },
     {
       "id": "MEM-richie-saunders",
@@ -51367,7 +52336,8 @@
         "post": 0.029,
         "pickAndRoll": 0.145
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "TOR-kevin-mccullar-jr",
@@ -51442,7 +52412,8 @@
         "post": 0.049,
         "pickAndRoll": 0.138
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.34
     },
     {
       "id": "TOR-malachi-smith",
@@ -51517,7 +52488,8 @@
         "post": 0.029,
         "pickAndRoll": 0.145
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.3
     },
     {
       "id": "DAL-tobi-lawal",
@@ -51592,7 +52564,8 @@
         "post": 0.191,
         "pickAndRoll": 0.181
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "DET-ugonna-onyenso",
@@ -51667,7 +52640,8 @@
         "post": 0.494,
         "pickAndRoll": 0.218
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "GSW-malevy-leons",
@@ -51742,7 +52716,8 @@
         "post": 0.055,
         "pickAndRoll": 0.154
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.04
     },
     {
       "id": "OKC-brooks-barnhizer",
@@ -51817,7 +52792,8 @@
         "post": 0.031,
         "pickAndRoll": 0.155
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.63
     },
     {
       "id": "ORL-izaiyah-nelson",
@@ -51892,7 +52868,8 @@
         "post": 0.191,
         "pickAndRoll": 0.181
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "WAS-felix-okpara",
@@ -51967,7 +52944,8 @@
         "post": 0.494,
         "pickAndRoll": 0.218
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "SAS-jakobi-gillespie",
@@ -52042,7 +53020,8 @@
         "post": 0.019,
         "pickAndRoll": 0.169
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "SAS-maliq-brown",
@@ -52117,7 +53096,8 @@
         "post": 0.191,
         "pickAndRoll": 0.181
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "CHA-kylan-boswell",
@@ -52192,7 +53172,8 @@
         "post": 0.019,
         "pickAndRoll": 0.169
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "CHA-michael-ajayi",
@@ -52267,7 +53248,8 @@
         "post": 0.051,
         "pickAndRoll": 0.142
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "CHI-tobe-awaka",
@@ -52342,7 +53324,8 @@
         "post": 0.191,
         "pickAndRoll": 0.181
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "CHI-jordan-hawkins",
@@ -52417,7 +53400,8 @@
         "post": 0.027,
         "pickAndRoll": 0.137
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.38
     },
     {
       "id": "CLE-ernest-udeh-jr",
@@ -52492,7 +53476,8 @@
         "post": 0.494,
         "pickAndRoll": 0.218
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "CLE-zack-austin",
@@ -52567,7 +53552,8 @@
         "post": 0.029,
         "pickAndRoll": 0.145
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "HOU-quadir-copeland",
@@ -52642,7 +53628,8 @@
         "post": 0.019,
         "pickAndRoll": 0.169
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "LAC-baba-miller",
@@ -52717,7 +53704,8 @@
         "post": 0.051,
         "pickAndRoll": 0.142
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "LAC-jalen-pickett",
@@ -52792,7 +53780,8 @@
         "post": 0.027,
         "pickAndRoll": 0.134
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.33
     },
     {
       "id": "LAC-nick-martinelli",
@@ -52867,7 +53856,8 @@
         "post": 0.051,
         "pickAndRoll": 0.142
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "LAL-arthur-kaluma",
@@ -52942,7 +53932,8 @@
         "post": 0.191,
         "pickAndRoll": 0.181
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "LAL-carson-cooper",
@@ -53017,7 +54008,8 @@
         "post": 0.191,
         "pickAndRoll": 0.181
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "LAL-chris-manon",
@@ -53092,7 +54084,8 @@
         "post": 0.029,
         "pickAndRoll": 0.145
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 2.15
     },
     {
       "id": "MEM-lawson-lovering",
@@ -53167,7 +54160,8 @@
         "post": 0.486,
         "pickAndRoll": 0.214
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.88
     },
     {
       "id": "MIA-tre-donaldson",
@@ -53242,7 +54236,8 @@
         "post": 0.019,
         "pickAndRoll": 0.169
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "MIA-vladislav-goldin",
@@ -53317,7 +54312,8 @@
         "post": 0.485,
         "pickAndRoll": 0.214
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.94
     },
     {
       "id": "MIN-rocco-zikarsky",
@@ -53392,7 +54388,8 @@
         "post": 0.486,
         "pickAndRoll": 0.214
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.88
     },
     {
       "id": "NOP-julian-reese",
@@ -53467,7 +54464,8 @@
         "post": 0.49,
         "pickAndRoll": 0.216
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.39
     },
     {
       "id": "NOP-jaron-pierre-jr",
@@ -53542,7 +54540,8 @@
         "post": 0.029,
         "pickAndRoll": 0.145
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "NOP-malik-dia",
@@ -53617,7 +54616,8 @@
         "post": 0.191,
         "pickAndRoll": 0.181
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "NYK-jaden-akins",
@@ -53692,7 +54692,8 @@
         "post": 0.029,
         "pickAndRoll": 0.145
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "NYK-tyler-nickel",
@@ -53767,7 +54768,8 @@
         "post": 0.051,
         "pickAndRoll": 0.142
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "OKC-josh-dix",
@@ -53842,7 +54844,8 @@
         "post": 0.029,
         "pickAndRoll": 0.145
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "ORL-alex-morales",
@@ -53917,7 +54920,8 @@
         "post": 0.019,
         "pickAndRoll": 0.172
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.04
     },
     {
       "id": "PHI-rayan-rupert",
@@ -53992,7 +54996,8 @@
         "post": 0.051,
         "pickAndRoll": 0.143
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.9
     },
     {
       "id": "POR-jayson-kent",
@@ -54067,7 +55072,8 @@
         "post": 0.051,
         "pickAndRoll": 0.141
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 0.54
     },
     {
       "id": "TOR-nate-bittle",
@@ -54142,7 +55148,8 @@
         "post": 0.494,
         "pickAndRoll": 0.218
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "UTA-jonas-aidoo",
@@ -54217,7 +55224,8 @@
         "post": 0.494,
         "pickAndRoll": 0.218
       },
-      "tendencySource": "estimated"
+      "tendencySource": "estimated",
+      "foulDraw": 1
     },
     {
       "id": "WAS-jamir-watkins",
@@ -54292,7 +55300,8 @@
         "post": 0.026,
         "pickAndRoll": 0.133
       },
-      "tendencySource": "measured"
+      "tendencySource": "measured",
+      "foulDraw": 1.02
     }
   ]
 }

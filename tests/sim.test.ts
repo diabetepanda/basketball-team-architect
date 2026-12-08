@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRng } from '../src/lib/rng.ts';
-import { simulateGame, canSimulate, type RotationPlan, type SimGameInput } from '../src/lib/sim.ts';
+import { simulateGame, canSimulate, drawPlayType, shootingFoulProbability, type RotationPlan, type SimGameInput } from '../src/lib/sim.ts';
 import { BALANCE } from '../src/config.ts';
 import type { Player } from '../src/types.ts';
 
@@ -185,10 +185,12 @@ test('逐回合文字轉播：開啟時第一行固定、事件齊全且型別�
 });
 
 test('延長賽：平手會打延長賽，分鐘總和為 240＋25×節數、狀態為 final', () => {
-  // 固定對戰組合、換種子找一場打到延長賽的比賽（實測約 5–7% 機率）
+  // 固定對戰組合、換種子找一場打到延長賽的比賽（聯盟延長賽率約 1.5–2.5%，
+  // LAL–BOS 此組合在種子 7000–7199 僅 0–2 場；2026-12-08 由 200 個種子放寬為 500 個，
+  // 實測 5 場，見設計文件 §9.8 續）
   let otGame: ReturnType<typeof simulateGame>['game'] | null = null;
   let otInput: SimGameInput | null = null;
-  for (let seed = 7000; seed < 7200; seed++) {
+  for (let seed = 7000; seed < 7500; seed++) {
     const input = makeGame('LAL', 'BOS', seed);
     const { game } = simulateGame(input, createRng(seed));
     if (game.quarterScores!.home.length > 4) {
@@ -197,7 +199,7 @@ test('延長賽：平手會打延長賽，分鐘總和為 240＋25×節數、狀
       break;
     }
   }
-  assert.ok(otGame, '200 個種子內應至少有一場打到延長賽');
+  assert.ok(otGame, '500 個種子內應至少有一場打到延長賽');
   assert.equal(otGame!.status, 'final');
   assert.notEqual(otGame!.homeScore, otGame!.awayScore, '延長賽後應分出勝負');
   assertBoxScoreSums(otGame!, otInput!);
@@ -236,6 +238,60 @@ test('輪替契約：先發不是 5 人或輪替有未知球員時拋錯', () =>
   const badId = makeGame('LAL', 'BOS', 42);
   badId.home.rotation = { ...badId.home.rotation, benchOrder: ['不存在的球員'] };
   assert.throws(() => simulateGame(badId, createRng(42)), /未知球員/);
+});
+
+test('drawPlayType 邊際：2 萬次抽樣的四種出手佔比應貼近傾向值（誤差 ±0.015）', () => {
+  // 2026-12-08 模擬端修正第 4 步：擋拆分流不再重正規化，邊際佔比精確等於傾向值。
+  // 舊版 Doncic 有效三分佔比 0.538 vs 傾向 0.477（擋拆分流把 0.477 放大成 0.576＋能力微調）。
+  // 抽樣誤差：2 萬次的標準差約 0.0035，容忍 ±0.015 綽綽有餘；若機制退化（如重正規化回來）會立刻超標。
+  // 注意：只有「三分」邊際等於傾向值本身（它是唯一有實測數據的量）；切入／中距離邊際為
+  // 傾向值＋擋拆質量（擋拆未外彈的出手本來就是切入／中距離，見 drawPlayType 註解），
+  // 低位邊際等於傾向值；四者加總為 1。舊版測試若直接拿四項對傾向值，會因數學上
+  // 不可能（四項傾向加總為 1−pickAndRoll＜1）而誤判，此處改驗推導值。
+  const profiles: Array<{ label: string; t: import('../src/types.ts').PlayerTendencies }> = [
+    { label: 'Doncic', t: { usage: 37, three: 0.477, midRange: 0.114, drive: 0.237, post: 0.017, pickAndRoll: 0.155 } },
+    { label: 'Curry', t: { usage: 30.8, three: 0.586, midRange: 0.091, drive: 0.187, post: 0.014, pickAndRoll: 0.122 } },
+    { label: 'SGA', t: { usage: 32.8, three: 0.263, midRange: 0.169, drive: 0.329, post: 0.025, pickAndRoll: 0.214 } },
+    { label: 'Kessler', t: { usage: 15.9, three: 0.068, midRange: 0.071, drive: 0.185, post: 0.477, pickAndRoll: 0.199 } },
+    { label: 'Lopez', t: { usage: 16.2, three: 0.434, midRange: 0.04, drive: 0.117, post: 0.282, pickAndRoll: 0.127 } },
+    { label: 'Duren', t: { usage: 22.8, three: 0.006, midRange: 0.079, drive: 0.203, post: 0.501, pickAndRoll: 0.211 } },
+    { label: '零三分長人', t: { usage: 12, three: 0, midRange: 0.05, drive: 0.2, post: 0.55, pickAndRoll: 0.2 } },
+    { label: '純射手', t: { usage: 20, three: 0.7, midRange: 0.1, drive: 0.1, post: 0, pickAndRoll: 0.1 } },
+  ];
+  const N = 20000;
+  for (const { label, t } of profiles) {
+    const counts = { three: 0, midRange: 0, drive: 0, post: 0 };
+    const rng = createRng(987654321);
+    for (let i = 0; i < N; i++) counts[drawPlayType(t, rng)] += 1;
+    // 推導邊際：三分＝傾向值；切入／中距離＝傾向值＋擋拆質量（按兩者傾向比例分配）；低位＝傾向值。
+    const dm = t.drive + t.midRange;
+    const expected: Record<'three' | 'midRange' | 'drive' | 'post', number> = {
+      three: t.three,
+      midRange: t.midRange + (dm > 0 ? t.pickAndRoll * t.midRange / dm : 0),
+      drive: t.drive + (dm > 0 ? t.pickAndRoll * t.drive / dm : t.pickAndRoll),
+      post: t.post,
+    };
+    for (const k of ['three', 'midRange', 'drive', 'post'] as const) {
+      const share = counts[k] / N;
+      assert.ok(
+        Math.abs(share - expected[k]) <= 0.015,
+        `${label} ${k} 邊際 ${share.toFixed(3)} 應貼近推導值 ${expected[k].toFixed(3)}（±0.015）`,
+      );
+    }
+  }
+  // 擋拆外彈不能把三分佔比放大超過傾向值：上述邊際已覆蓋；此處另驗分流本身——
+  // drawPlayType 的三分邊際等於傾向值，代表分流未放大（舊版分流會讓 Doncic 邊際衝到約 0.556）。
+});
+
+test('shootingFoulProbability：基準 × foulDraw、夾取、缺值預設 1', () => {
+  const base = BALANCE.sim.shootingFoulRateByType.drive;
+  assert.equal(shootingFoulProbability('drive', 1), base);
+  assert.equal(shootingFoulProbability('drive', undefined), base, '無 foulDraw（舊存檔）視為 1');
+  assert.equal(shootingFoulProbability('drive', null), base);
+  assert.ok(Math.abs(shootingFoulProbability('drive', 1.67) - base * 1.67) < 1e-12, 'Doncic 1.67 倍');
+  assert.equal(shootingFoulProbability('drive', 4.09), base * BALANCE.sim.foulDrawMax, '超過上限夾到 2.5');
+  assert.equal(shootingFoulProbability('drive', 0), base * BALANCE.sim.foulDrawMin, '低於下限夾到 0.3');
+  assert.ok(shootingFoulProbability('three', 2) < shootingFoulProbability('drive', 2), '三分犯規率應低於切入');
 });
 
 test('原始碼檢查：sim.ts 不使用 Math.random（決定性要求）', () => {

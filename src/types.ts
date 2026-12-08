@@ -61,6 +61,16 @@ export interface SeasonStats {
 export interface PlayerTendencies {
   usage: number;
   three: number; midRange: number; drive: number; post: number; pickAndRoll: number;
+  /**
+   * FGA 佔比（2026-12-08 模擬端修正第 4 步）：出手挑選用的權重，與 usage（USG%）區分。
+   * usage 是持球終結進攻的比重（含 FTA 與失誤），用於挑持球者；fgaRate 是每分鐘出手
+   * 次數歸一到 usage 尺度（聯盟平均 FGA／分鐘 0.37 → 平均 20），用於挑出手者。
+   * 數學上 FGA 佔比 ∝ FGA／MP（USG% 公式裡的 FTA／失誤項與分母約掉，只剩全隊常數），
+   * 故直接以 FGA／MP 計算，不必另補失誤數據；Doncic 約 34（佔比尺度；任務書的 28
+   * 是每百回合尺度，兩者相對權重相同）。僅實測路徑有此值；無數據者為 undefined，
+   * 模擬端 fallback 用 usage（原行為）。
+   */
+  fgaRate?: number;
 }
 
 export interface Injury {
@@ -120,6 +130,14 @@ export interface Player {
   tendencies?: PlayerTendencies;
   /** 出手傾向來源：目前全部都是估算（由 2025-26 數據＋位置先驗推算） */
   tendencySource?: 'measured' | 'estimated'; /** measured = 三分佔比與使用率以 2025-26 真實出手數據（BRef FGA／3PA／USG%）計算；estimated = 推算 */
+  /**
+   * 造犯規能力（2026-12-08 模擬端修正第 4 步）：真實 FTA／FGA 除以聯盟平均 FTA／FGA
+   * （BRef 2025-26，FGA 加權聯盟平均 0.2659；見 scripts/assemble.ts），夾在 [0.3, 2.5]。
+   * 1.0 = 聯盟平均造犯規率；Doncic 1.67、SGA 1.74、Duren 1.99、Lopez 0.52。
+   * 模擬端投籃犯規機率 × 此值：無此欄位（舊存檔／估算路徑）時視為 1.0。
+   * 注意：這不是傾向數據，是獨立的真實數據欄位；傾向（tendencies）本身未動。
+   */
+  foulDraw?: number;
   // 來源與可信度（階段 1 誠實標示用）
   dataSource: 'verified' | 'estimated' | 'unknown';
   dataNotes: string | null;

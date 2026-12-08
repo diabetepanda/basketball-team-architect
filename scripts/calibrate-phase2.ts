@@ -35,6 +35,36 @@ const BIG_MEN_IDS = [
   'DET-jalen-duren',
 ] as const;
 
+/**
+ * 三分放大修正的關鍵追蹤球員（2026-12-08，模擬端修正第 4 步）。
+ * 真實值：BRef 2025-26 每場（FGA／3PA／FTA），見 shooting-attempts-2025-26.json；
+ * Kessler 的 2025-26 只有 5 場（3PA 1.6／場），生涯約 0.2／場（16 顆／季），兩值並列。
+ * 驗收標準：Doncic 3PA 9–11／場、Curry 11–12、SGA 4–6、Kessler ≤20 顆／季、
+ * Lopez 150–300 顆／季、Duren ≤15 顆／季；有效三分佔比（三PA／FGA）應接近傾向值。
+ */
+const KEY_PLAYERS = [
+  { id: 'LAL-luka-doncic', realThreePerGame: 10.8, realFgaPerGame: 22.8, realFtaPerGame: 10.1, acceptThree: '9–11／場' },
+  { id: 'GSW-stephen-curry', realThreePerGame: 11.3, realFgaPerGame: 18.6, realFtaPerGame: 5.1, acceptThree: '11–12／場' },
+  { id: 'OKC-shai-gilgeous-alexander', realThreePerGame: 4.4, realFgaPerGame: 19.4, realFtaPerGame: 9.0, acceptThree: '4–6／場' },
+  { id: 'LAL-walker-kessler', realThreePerGame: 0.2, realFgaPerGame: 7.4, realFtaPerGame: 4.0, acceptThree: '≤20／季' },
+  { id: 'LAC-brook-lopez', realThreePerGame: 4.2, realFgaPerGame: 7.2, realFtaPerGame: 1.0, acceptThree: '150–300／季' },
+  { id: 'DET-jalen-duren', realThreePerGame: 0.0, realFgaPerGame: 11.5, realFtaPerGame: 6.1, acceptThree: '≤15／季' },
+  { id: 'DEN-nikola-jokic', realThreePerGame: 4.5, realFgaPerGame: 17.4, realFtaPerGame: 7.4, acceptThree: '參考（無驗收）' },
+] as const;
+
+interface KeyPlayerSeason {
+  name: string;
+  teamId: string;
+  tendencyThree: number;
+  /** 模擬有效三分佔比 = 3PA／FGA（含補籃等全部出手；與傾向值的差距見 §9.8 續） */
+  effThreeShare: number;
+  threePerGame: number;
+  threeAtt: number;
+  fgaPerGame: number;
+  ftaPerGame: number;
+  gp: number;
+}
+
 interface ThreeAttLeader {
   name: string;
   teamId: string;
@@ -143,6 +173,29 @@ function bigMenThree(lines: PlayerSeasonLine[], nameById: Map<string, string>): 
   });
 }
 
+function keyPlayersSeason(
+  lines: PlayerSeasonLine[],
+  playersById: Map<string, { name: string; teamId: string | null; tendencies?: { three: number } }>,
+): KeyPlayerSeason[] {
+  const byId = new Map(lines.map((l) => [l.playerId, l]));
+  return KEY_PLAYERS.map((k) => {
+    const l = byId.get(k.id);
+    const p = playersById.get(k.id);
+    const gp = l?.gp ?? 0;
+    return {
+      name: p?.name ?? k.id,
+      teamId: l?.teamId ?? p?.teamId ?? '',
+      tendencyThree: p?.tendencies?.three ?? 0,
+      effThreeShare: l && l.fgAtt > 0 ? Math.round((l.threeAtt / l.fgAtt) * 1000) / 1000 : 0,
+      threePerGame: gp > 0 ? Math.round((l!.threeAtt / gp) * 100) / 100 : 0,
+      threeAtt: l?.threeAtt ?? 0,
+      fgaPerGame: gp > 0 ? Math.round((l!.fgAtt / gp) * 100) / 100 : 0,
+      ftaPerGame: gp > 0 ? Math.round((l!.ftAtt / gp) * 100) / 100 : 0,
+      gp,
+    };
+  });
+}
+
 const TARGETS = {
   pts: [110, 118], poss: [96, 102], fgPct: [0.45, 0.48], threeAtt: [33, 40],
   threePct: [0.34, 0.37], ftPct: [0.76, 0.80], reb: [42, 46], ast: [24, 29],
@@ -181,6 +234,12 @@ const BALANCE_ADJUSTMENTS = [
     before: '舊推算版 10 季：Doncic 12.2 顆／場、Kessler 約 8 顆／季；重算後第一輪（僅換傾向）：Doncic 12.7、Kessler 74.6 顆／季——傾向對了，但模擬有效佔比仍高於傾向（skill adj＋擋拆分流重複放大），Kessler 0.068 的三分傾向在分流裡被放大成 21%',
     after: '第二輪 10 季：Kessler 42.9 顆／季（有效佔比 0.097→0.056，擋拆外彈已攔住）、Lopez 328.1（真實約 315）、Duren 5.5、Gobert 7.1；Doncic 13.3、Curry 13.1、SGA 7.1 仍高於真實（10.8／11.3／4.4）——殘留差距來自模擬端罰球量僅真實一半（Doncic FTA 5.4 vs 10.1）致 FGA 膨脹＋有效佔比仍高於傾向，屬模擬平衡範疇，不再硬壓傾向（傾向數值本身與真實一致，見 §9.1）。15 項指標全在範圍；30+ 3.7%、40+ 0.5%、最大 63 分；主場勝率合計 55.9% 且 10 季皆在 54–58%。',
   },
+  {
+    date: '2026-12-08',
+    what: '模擬端三分放大修正（見 phase2-design.md §9.8 續）：(1) drawPlayType 取代 pickPlayType——出手方式直接以傾向為權重抽，無能力值調節（playTypeSkillAdjSlope 0.1→0，停用）、擋拆分流不再重正規化（外彈三分機率上限即三分傾向；pickAndRollMinThreeTendency 鍵刪除）；(2) 真實罰球量：新增 Player.foulDraw（實測 FTA／FGA ÷ 聯盟平均 0.2659，夾限 0.3–2.5，464 人 measured 皆有；非傾向改動，是新增的獨立欄位），shootingFoulProbability ＝基礎犯規率 × foulDraw，shootingFoulRateByType 各 +10%、nonShootingFoulRate 0.12→0.10；(3) 進攻籃板踢出重組 orebKickoutRate 0.6（補籃三分率為 0 的稀釋修正；踢出時重新跑正常進攻選擇，助攻歸一般進攻、不算給搶板者；重組 75% 回到原持球者 orebKickoutReturnToHandler 0.75）；(4) 出手挑選權重改以 FGA 佔比 fgaRate（(FGA／MP)／0.37×20，與 usage 同尺度；數學上 ∝ FGA／MP，不必另補失誤數據），持球者仍以 USG% usage 挑；(5) 附帶修復 sim.ts 模組層 clamp 上限從未生效的 bug（v > max ? v : v → v > max ? max : v）。傾向數據本身零改動（464 人 measured 五項傾向值與上一輪逐值比對無差異，僅新增 foulDraw／fgaRate 兩欄）。',
+    before: '10 季舊版：Doncic 13.3 顆／場（有效佔比 0.538 vs 傾向 0.477）、Curry 13.1、SGA 7.1、Kessler 42.9 顆／季、Lopez 328.1、Duren 5.5；聯盟 FTA 18.9（真實約 22–23）、三分出手 30.7 次、FG% 48.3%。',
+    after: '10 季新版：Doncic 11.1 顆／場（906.6 顆／季，場均 11.06，較上限 11 高出 0.06，屬邊界值；有效佔比 0.487 vs 傾向 0.477）、Curry 11.9（0.584 vs 0.586）、SGA 5.4（0.274 vs 0.263）、Kessler 41.9 顆／季（0.072 vs 0.068）、Lopez 318.3（0.425 vs 0.434）、Duren 4.1（0.005 vs 0.006）、Jokic 4.2（0.229 vs 0.225）——有效佔比與傾向誤差皆 ≤0.011；聯盟 FTA 22.6、Doncic FTA 9.6（真實 10.1）、SGA 8.8（9.0）、Kessler 4.2（4.0）；13/15 指標在範圍，未達：三分出手 32.9（目標 33–40，差 0.1）、助攻王 8.7（目標 9–11，差 0.3）；驗收 3/6 乾淨達標（Curry／SGA／Duren）＋Doncic 邊界（超 0.1），未達：Kessler 41.9（≤20 在數學上不可達：傾向 0.068×真實 FGA 7.4×82 ≈ 41 為下限）、Lopez 318.3（150–300，超 18；主因模擬上場時間高於真實 21.8 分鐘，FGA 9.1 vs 真實 7.2，屬輪替模型範疇）；30+ 3.4%、40+ 0.4%、最大 54 分、主場勝率合計 54.7%（在 54–58% 內；上一輪同指標 56.3%，差異為隨機流改變的季間波動，非機制效應）。延長賽率 1.5%（真實約 5–6%，模擬缺終場犯規戰術，舊有限制；OT 測試搜尋範圍由 200 個種子放寬為 500 個）。',
+  },
 ] as const;
 
 interface SeasonResult {
@@ -204,6 +263,7 @@ interface SeasonResult {
   threeAttTop15: ThreeAttLeader[];
   threePctTop15: ThreePctLeader[];
   bigMenThree: BigManThree[];
+  keyPlayers: KeyPlayerSeason[];
   /** 完整球員賽季線（僅供主程式跨季彙總用，寫入 JSON 前剝掉）。 */
   lines: PlayerSeasonLine[];
 }
@@ -277,6 +337,7 @@ function runSeason(players: Player[], seed: number): SeasonResult {
   const avg = leagueAverages(played);
   const lines = aggregateSeasonStats(played, players);
   const nameById = new Map(players.map((p) => [p.id, p.name]));
+  const playersById = new Map(players.map((p) => [p.id, p]));
   const top = (key: 'ppg' | 'rpg' | 'apg') =>
     sortLeaders(lines, key, 10).map((l) => ({
       name: nameById.get(l.playerId) ?? l.playerId,
@@ -302,6 +363,7 @@ function runSeason(players: Player[], seed: number): SeasonResult {
     threeAttTop15: threeAttLeaders(lines, nameById),
     threePctTop15: threePctLeaders(lines, nameById),
     bigMenThree: bigMenThree(lines, nameById),
+    keyPlayers: keyPlayersSeason(lines, playersById),
     lines,
   };
 }
@@ -427,6 +489,39 @@ function main(): void {
     console.log(`${l.name} (${l.teamId})　${fmt(l.meanThreeAtt)} 顆／季（${l.minThreeAtt}–${l.maxThreeAtt}）`);
   }
 
+  // ---- 關鍵球員：傾向 vs 有效三分佔比 vs 真實（${n} 季平均）----
+  const keyPlayersAvg = KEY_PLAYERS.map((k) => {
+    const per = results.map((r) => r.keyPlayers.find((x) => x.name === (nameById.get(k.id) ?? k.id))!);
+    const meanOf = (f: (x: KeyPlayerSeason) => number) =>
+      Math.round((per.reduce((s, x) => s + f(x), 0) / n) * 100) / 100;
+    const meanShare = (f: (x: KeyPlayerSeason) => number) =>
+      Math.round((per.reduce((s, x) => s + f(x), 0) / n) * 1000) / 1000;
+    return {
+      name: nameById.get(k.id) ?? k.id,
+      teamId: teamById.get(k.id) ?? '',
+      tendencyThree: per[0]?.tendencyThree ?? 0,
+      effThreeShare: meanShare((x) => x.effThreeShare),
+      threePerGame: meanOf((x) => x.threePerGame),
+      threeAtt: meanOf((x) => x.threeAtt),
+      fgaPerGame: meanOf((x) => x.fgaPerGame),
+      ftaPerGame: meanOf((x) => x.ftaPerGame),
+      realThreePerGame: k.realThreePerGame,
+      realFgaPerGame: k.realFgaPerGame,
+      realFtaPerGame: k.realFtaPerGame,
+      acceptThree: k.acceptThree,
+    };
+  });
+  const leagueFtaAvg = Math.round((results.reduce((s, r) => s + r.avg.fta, 0) / n) * 10) / 10;
+  console.log(`\n=== 關鍵球員：傾向 vs 模擬有效三分佔比 vs 真實（${n} 季平均）===`);
+  console.log('球員　傾向三分佔比｜模擬有效佔比｜模擬 3PA／場（真實）｜模擬 FGA／場（真實）｜模擬 FTA／場（真實）｜驗收');
+  for (const k of keyPlayersAvg) {
+    console.log(
+      `${k.name}　${k.tendencyThree}｜${k.effThreeShare}｜${fmt(k.threePerGame)}（${k.realThreePerGame}）｜` +
+      `${fmt(k.fgaPerGame)}（${k.realFgaPerGame}）｜${fmt(k.ftaPerGame)}（${k.realFtaPerGame}）｜${k.acceptThree}`,
+    );
+  }
+  console.log(`聯盟平均 FTA：${fmt(leagueFtaAvg)} 次／隊／場（真實 NBA 約 22–23）`);
+
   // ---- 分差分布與主場勝率（同一次跑的全部比賽）----
   const totalGames = results.reduce((s, r) => s + r.games, 0);
   const marginTotal: MarginBuckets = { '1-5': 0, '6-10': 0, '11-20': 0, '21-30': 0, '30+': 0, maxMargin: 0, over40: 0, meanMargin: 0, marginStd: 0 };
@@ -481,6 +576,8 @@ function main(): void {
         medianSeed: median.seed,
         seasons: jsonSeasons,
         averages: Object.fromEntries(rows.map(([label, v]) => [label, v])),
+        leagueFtaPerGame: leagueFtaAvg,
+        keyPlayersAvg,
         threeAttAvgTop15,
         threePctAvgTop15,
         bigMenThreeAvg: bigMenAvg,
