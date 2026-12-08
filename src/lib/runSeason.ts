@@ -1,0 +1,408 @@
+/**
+ * 完整賽季驅動（階段 3 整合層）
+ * ============================================================
+ * - runFullSeason(league, rng, opts?)：從 league.season.currentDate 一路跑完
+ *   例行賽 → 明星賽（明星賽週內）→ 附加賽 → 季後賽（逐輪）→ 頒獎 →
+ *   休賽期 → 換季，回傳每季摘要。供 scripts/run-ten-seasons.ts 使用，
+ *   也是階段 3 各模組接起來的證明（例行賽／附加賽／季後賽／明星賽／
+ *   獎項／歷史／換季／歸檔全走同一條路）。
+ *   流程細節：
+ *   - 例行賽用 season.ts 的 simulateUntil＋applySimulatedGames（純函式＋寫回），
+ *     明星賽週前停一次、打明星賽（allstar.ts），再打完例行賽。
+ *   - 附加賽與季後賽走 playoffs.ts（simulatePlayIn／createBracket＋
+ *     runBracketRound 逐輪）；每輪比賽經 applySimulatedGames 寫回。
+ *   - 頒獎：例行賽數據（aggregateSeasonStats，只餵例行賽比賽）＋排名
+ *     （computeStandings＋rankConference）＋球員／球隊／職員 → selectAwards；
+ *     ballotsToAwards 寫入 season.awards，season.championTeamId 寫入冠軍；
+ *     再以 toPlayoffBracketResult 轉接後呼叫 recordSeason＋appendSeasonHistory。
+ *   - MIP 的上季 ppg：有上一季 SeasonHistory 時取上一季例行賽 ppg，
+ *     否則取 player.stats2025_26.ppg（第一季）。
+ *   - 最後呼叫 rolloverSeason 換季（歸檔舊賽季比賽、新賽程、新賽季游標）。
+ *     回傳的摘要是換季「前」的賽季結果。
+ * - playoffsRunner：seasonFlow.ts 的 PlayoffRunner adapter（約 10 行概念，
+ *   見各方法的註解）：把 playoffs.ts 的函式包成 seasonFlow 注入介面，
+ *   並把 bracket.east／west／finals 的 games 以 flattenBracketGames 攤平成
+ *   games 陣列。附加賽結果除了 seasonFlow 的形狀外，另帶 playoffs.ts 的
+ *   seeds（供 createBracket 決定第 7／8 種子）。
+ * - toPlayoffBracketResult(bracket, playInResult?)：把 playoffs.ts 的
+ *   PlayoffBracket 轉成 history.ts 要的 PlayoffBracketResult：
+ *   由 bracket.series 逐輪推導每隊 PlayoffResult（冠軍／亞軍／分區決賽／
+ *   準決賽／首輪；附加賽淘汰者為 'playIn'；其餘未列出者 recordSeason
+ *   視為 'missedPlayoffs'）。
+ * - buildLeagueFromRoster(players, opts?)：由名單 JSON 建 League
+ *   （與 scripts/calibrate-phase2.ts 的 buildLeague 同結構，外加
+ *   league.contracts——由 contractsFromRoster 從球員合約快照建出——
+ *   與 seasonHistory／archivedGames／expiredContracts 空陣列）。
+ * - 決定性：亂數只用傳入的 Rng；同一種子、同一聯盟 → 完全同一結果
+ *   （見 tests/determinism.test.ts）。
+ */
+import { BALANCE, TEAMS_META } from '../config.ts';
+import type { AwardBallot, Game, League, PlayoffBracketResult, PlayoffResult, Player, Team } from '../types.ts';
+import { createRng } from './rng.ts';
+import type { Rng } from './rng.ts';
+import { generateSchedule, scheduleDatesForYear } from './schedule.ts';
+import { addDays, applySimulatedGames, simulateUntil } from './season.ts';
+import { aggregateSeasonStats, leagueAverages } from './seasonStats.ts';
+import { computeStandings, rankConference, type StandingRow } from './standings.ts';
+import {
+  createBracket,
+  flattenBracketGames,
+  runBracketRound,
+  simulatePlayIn,
+  simulateSeries,
+  simulatePlayoffs,
+  aggregatePlayoffStats,
+  type PlayoffBracket,
+  type PlayoffBracketState,
+  type PlayoffRound,
+  type PlayInResult as PlayoffsPlayInResult,
+  type PlayoffSeries as PlayoffsSeries,
+} from './playoffs.ts';
+import { simulateAllStarGame, type AllStarResult } from './allstar.ts';
+import { ballotsToAwards, selectAwards } from './awards.ts';
+import { appendSeasonHistory, recordSeason } from './history.ts';
+import { contractsFromRoster, rolloverSeason, type RolloverResult } from './rollover.ts';
+import type { PlayoffRunner, PlayInResult as FlowPlayInResult, PlayoffSeries as FlowPlayoffSeries, PlayoffBracket as FlowPlayoffBracket } from './seasonFlow.ts';
+import type { RotationPlan } from './sim.ts';
+
+// ------------------------------------------------------------------ 完整賽季摘要
+
+export interface SeasonSummary {
+  season: number;
+  champion: string | null;
+  runnerUp: string | null;
+  fmvp: string | null;
+  mvp: string | null;
+  roy: string | null;
+  awards: AwardBallot[];
+  /** 例行賽最終排名（rankConference 輸出，含 seed） */
+  standings: StandingRow[];
+  /** 冠軍的例行賽種子（1–8；供各種子奪冠次數統計） */
+  championSeed: number | null;
+  /** 聯盟平均：例行賽 vs 季後賽（leagueAverages 輸出） */
+  regularAvg: ReturnType<typeof leagueAverages>;
+  playoffAvg: ReturnType<typeof leagueAverages>;
+  /** 明星賽摘要（skipAllStar 時為 null） */
+  allStar: { date: string; mvpPlayerId: string; homeScore: number; awayScore: number } | null;
+  /** 本季打完的比賽場數（例行賽 1230＋附加賽 6＋季後賽，不含明星賽） */
+  gamesPlayed: number;
+  /** 換季結果（歸檔場數、新到期合約、新賽季開幕日） */
+  rollover: RolloverResult;
+}
+
+export interface RunFullSeasonOptions {
+  /** 每輪前手動改輪替：key = teamId（附加賽與季後賽皆用） */
+  rotationOverrides?: Record<string, RotationPlan>;
+  /** 跳過明星賽（預設 false：明星賽週內打一場） */
+  skipAllStar?: boolean;
+  /** 每打完一輪季後賽呼叫一次（供腳本／UI 在輪間暫停或記錄） */
+  onRound?: (round: PlayoffRound, series: PlayoffsSeries[]) => void;
+}
+
+// ------------------------------------------------------------------ PlayoffRunner adapter（供 seasonFlow.ts 注入）
+
+/**
+ * playoffs.ts → seasonFlow.ts 的 adapter。
+ * seasonFlow 不直接 import playoffs.ts，改由此物件注入；本 adapter 是兩者之間
+ * 唯一的轉接點（約 10 行概念：形狀轉換＋games 攤平）。
+ * 注意：runPlayIn 的回傳值除了 seasonFlow 的 PlayInResult 形狀外，另帶
+ * playoffs.ts 的 seeds；createBracket 收到 seasonFlow 傳回的附加賽結果時，
+ * 從該 seeds 欄位還原季後賽模組要的形狀（seasonFlow 本身不解讀它）。
+ */
+export const playoffsRunner: PlayoffRunner = {
+  runPlayIn(league, rng) {
+    const result = simulatePlayIn(league, rng);
+    const out: FlowPlayInResult & { seeds: PlayoffsPlayInResult['seeds'] } = {
+      qualifiedTeamIds: [...Object.values(result.seeds.east), ...Object.values(result.seeds.west)],
+      eliminatedTeamIds: result.eliminated,
+      games: result.games,
+      seeds: result.seeds,
+    };
+    return out;
+  },
+  runSeries(league, homeTeamId, awayTeamId, round, rng, opts) {
+    const s = simulateSeries(league, homeTeamId, awayTeamId, round as PlayoffRound, rng, {
+      rotationOverrides: opts?.rotationOverrides as Record<string, RotationPlan> | undefined,
+    });
+    return toFlowSeries(s);
+  },
+  runPlayoffs(league, rng) {
+    const bracket = simulatePlayoffs(league, rng);
+    const out: FlowPlayoffBracket = {
+      championTeamId: bracket.championTeamId,
+      series: [...bracket.east, ...bracket.west, ...(bracket.finals ? [bracket.finals] : [])].map(toFlowSeries),
+      games: flattenBracketGames(bracket),
+    };
+    return out;
+  },
+  createBracket(league, playInResult, rng) {
+    const seeds = (playInResult as unknown as { seeds?: PlayoffsPlayInResult['seeds'] } | undefined)?.seeds;
+    const playIn: PlayoffsPlayInResult | undefined = seeds
+      ? { games: playInResult?.games ?? [], seeds, eliminated: playInResult?.eliminatedTeamIds ?? [] }
+      : undefined;
+    return createBracket(league, playIn, rng);
+  },
+  runBracketRound(league, bracketState, round, rng, opts) {
+    const series = runBracketRound(league, bracketState as PlayoffBracketState, round as PlayoffRound, rng, {
+      rotationOverrides: opts?.rotationOverrides as Record<string, RotationPlan> | undefined,
+    });
+    return series.map(toFlowSeries);
+  },
+};
+
+function toFlowSeries(s: PlayoffsSeries): FlowPlayoffSeries {
+  return {
+    round: s.round,
+    homeTeamId: s.homeTeamId,
+    awayTeamId: s.awayTeamId,
+    winnerTeamId: s.winnerTeamId,
+    homeWins: s.homeWins,
+    awayWins: s.awayWins,
+    games: s.games,
+  };
+}
+
+// ------------------------------------------------------------------ 轉接器：PlayoffBracket → PlayoffBracketResult
+
+const RESULT_BY_ROUND: Record<PlayoffRound, PlayoffResult> = {
+  firstRound: 'firstRound',
+  conferenceSemis: 'semifinals',
+  conferenceFinals: 'conferenceFinals',
+  finals: 'runnerUp', // 總冠軍賽敗者為亞軍（勝者隨後覆寫為 champion）
+};
+
+export function toPlayoffBracketResult(
+  bracket: PlayoffBracket,
+  playInResult?: PlayoffsPlayInResult,
+): PlayoffBracketResult {
+  const results: Record<string, PlayoffResult> = {};
+  const allSeries = [...bracket.east, ...bracket.west, ...(bracket.finals ? [bracket.finals] : [])];
+  for (const s of allSeries) {
+    const loser = s.winnerTeamId === s.homeTeamId ? s.awayTeamId : s.homeTeamId;
+    results[loser] = RESULT_BY_ROUND[s.round];
+  }
+  if (bracket.championTeamId) results[bracket.championTeamId] = 'champion';
+  if (bracket.runnerUpTeamId) results[bracket.runnerUpTeamId] = 'runnerUp';
+  for (const teamId of playInResult?.eliminated ?? []) {
+    if (!results[teamId]) results[teamId] = 'playIn';
+  }
+  return {
+    championTeamId: bracket.championTeamId,
+    runnerUpTeamId: bracket.runnerUpTeamId,
+    fmvpPlayerId: bracket.fmvpPlayerId,
+    results,
+  };
+}
+
+// ------------------------------------------------------------------ 建聯盟
+
+export function buildLeagueFromRoster(
+  players: Player[],
+  opts: { id?: string; name?: string; userTeamId?: string; seed?: number } = {},
+): League {
+  const teams: Team[] = TEAMS_META.map((t) => ({
+    id: t.id,
+    name: t.name,
+    nameZh: t.nameZh,
+    abbreviation: t.abbreviation,
+    conference: t.conference,
+    division: t.division,
+    city: t.city,
+    colors: { primary: '#000000', secondary: '#ffffff' },
+    rosterIds: players.filter((p) => p.teamId === t.id).map((p) => p.id),
+    twoWayIds: [],
+    gLeagueIds: [],
+    tactics: {
+      pace: 50,
+      threePointTendency: 50,
+      playMix: { pickAndRoll: 25, post: 25, drive: 25, motion: 25 },
+      defense: { scheme: 'man', switchRate: 50, doubleTeam: 0, protectPaint: 50, contestThree: 50 },
+      roles: {},
+    },
+    rotation: { starters: [], benchOrder: [], targetMinutes: {}, auto: true },
+    staffIds: [],
+    draftPickIds: [],
+    phase: 'competitive',
+    aiPersonality: 'balanced',
+    wins: 0,
+    losses: 0,
+  }));
+  const dates = scheduleDatesForYear(BALANCE.season.startYear);
+  return {
+    id: opts.id ?? 'league',
+    name: opts.name ?? 'League',
+    currentSeason: BALANCE.season.startYear,
+    season: {
+      id: '2026-27',
+      year: BALANCE.season.startYear,
+      currentDate: addDays(dates.seasonStart, -1),
+      phase: 'regular',
+      standings: {},
+      championTeamId: null,
+      awards: [],
+    },
+    teams,
+    players,
+    prospects: [],
+    picks: [],
+    staff: [],
+    games: [],
+    transactions: [],
+    history: [],
+    seasonHistory: [],
+    contracts: contractsFromRoster(players as unknown as Parameters<typeof contractsFromRoster>[0]),
+    expiredContracts: [],
+    archivedGames: [],
+    userTeamId: opts.userTeamId ?? 'LAL',
+    seed: opts.seed ?? 0,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    version: 1,
+  };
+}
+
+// ------------------------------------------------------------------ 完整賽季
+
+/** 例行賽比賽（明星賽／附加賽／季後賽除外） */
+function regularGamesOf(league: League): Game[] {
+  return league.games.filter((g) => !g.isPlayoff && !g.isPlayIn && !g.isAllStar);
+}
+
+/** 上季場均得分（MIP 用）：有上一季 SeasonHistory 時取上一季例行賽 ppg，否則 undefined（selectAwards 退回 stats2025_26） */
+function prevSeasonPpgOf(league: League): Record<string, number> {
+  const prev = (league.seasonHistory ?? []).at(-1);
+  if (!prev) return {};
+  const out: Record<string, number> = {};
+  for (const row of prev.playerSeasons) out[row.playerId] = row.regular.ppg;
+  return out;
+}
+
+export function runFullSeason(league: League, rng: Rng, opts: RunFullSeasonOptions = {}): SeasonSummary {
+  const season = league.currentSeason;
+  const dates = scheduleDatesForYear(season);
+  const teamIds = league.teams.map((t) => t.id);
+  const meta = league.teams.map((t) => ({ id: t.id, conference: t.conference, division: t.division }));
+
+  // ---- 例行賽（明星賽週前停一次、打明星賽、再打完）----
+  if (league.games.length === 0) {
+    league.games = generateSchedule(season, rng);
+  }
+  let { played } = simulateUntil(league, addDays(dates.allStarBreakStart, -1), rng);
+  applySimulatedGames(league, played, addDays(dates.allStarBreakStart, -1));
+
+  let allStarSummary: SeasonSummary['allStar'] = null;
+  if (!opts.skipAllStar) {
+    const allStar: AllStarResult = simulateAllStarGame(league, rng);
+    applySimulatedGames(league, [allStar.game], allStar.date);
+    allStarSummary = {
+      date: allStar.date,
+      mvpPlayerId: allStar.mvpPlayerId,
+      homeScore: allStar.game.homeScore ?? 0,
+      awayScore: allStar.game.awayScore ?? 0,
+    };
+  }
+
+  ({ played } = simulateUntil(league, dates.seasonEnd, rng));
+  applySimulatedGames(league, played, dates.seasonEnd);
+  const regularGames = regularGamesOf(league);
+  if (regularGames.filter((g) => g.status === 'final').length !== 1230) {
+    throw new Error(
+      `完整賽季失敗：例行賽只打了 ${regularGames.filter((g) => g.status === 'final').length} 場，應為 1230 場`,
+    );
+  }
+
+  // ---- 附加賽 ----
+  const playIn = simulatePlayIn(league, rng, { rotationOverrides: opts.rotationOverrides });
+  applySimulatedGames(
+    league,
+    playIn.games,
+    playIn.games.map((g) => g.date).sort().at(-1)!,
+  );
+
+  // ---- 季後賽（逐輪）----
+  const bracketState = createBracket(league, playIn, rng);
+  const rounds: PlayoffRound[] = ['firstRound', 'conferenceSemis', 'conferenceFinals', 'finals'];
+  for (const round of rounds) {
+    const series = runBracketRound(league, bracketState, round, rng, {
+      rotationOverrides: opts.rotationOverrides,
+    });
+    const games = series.flatMap((s) => s.games);
+    applySimulatedGames(
+      league,
+      games,
+      games.map((g) => g.date).sort().at(-1)!,
+    );
+    opts.onRound?.(round, series);
+  }
+  const bracket: PlayoffBracket = {
+    season: bracketState.season,
+    east: bracketState.east,
+    west: bracketState.west,
+    finals: bracketState.finals,
+    championTeamId: bracketState.championTeamId ?? '',
+    runnerUpTeamId: bracketState.runnerUpTeamId ?? '',
+    fmvpPlayerId: bracketState.fmvpPlayerId ?? '',
+    seeds: bracketState.seeds,
+  };
+  league.season.championTeamId = bracket.championTeamId;
+
+  // ---- 頒獎＋歷史 ----
+  const lines = aggregateSeasonStats(regularGames, league.players);
+  const standingsRows = rankConference(
+    computeStandings(regularGames, teamIds),
+    regularGames,
+    meta,
+  );
+  const ballots = selectAwards({
+    season,
+    lines,
+    standings: standingsRows,
+    players: league.players,
+    teams: league.teams,
+    staff: league.staff,
+    prevSeasonPpg: prevSeasonPpgOf(league),
+  });
+  league.season.awards = ballotsToAwards(ballots, season);
+  league.season.phase = 'awards';
+  const playoffLines = aggregatePlayoffStats(league.games, league.players);
+  const history = recordSeason(league, toPlayoffBracketResult(bracket, playIn), ballots, lines, playoffLines);
+  appendSeasonHistory(league, history);
+  league.season.phase = 'offseason';
+
+  const regularAvg = leagueAverages(regularGames);
+  const playoffAvg = leagueAverages(league.games.filter((g) => g.isPlayoff));
+  const championSeed =
+    standingsRows.find((r) => r.teamId === bracket.championTeamId)?.seed ?? null;
+  const ballotWinner = (type: string): string | null =>
+    ballots.find((b) => b.type === type)?.winnerPlayerId ?? null;
+  const gamesPlayed =
+    regularGames.length + playIn.games.length + flattenBracketGames(bracket).length;
+
+  const summary: SeasonSummary = {
+    season,
+    champion: bracket.championTeamId,
+    runnerUp: bracket.runnerUpTeamId,
+    fmvp: bracket.fmvpPlayerId,
+    mvp: ballotWinner('MVP'),
+    roy: ballotWinner('ROY'),
+    awards: ballots,
+    standings: standingsRows,
+    championSeed,
+    regularAvg,
+    playoffAvg,
+    allStar: allStarSummary,
+    gamesPlayed,
+    rollover: { fromSeason: season, toSeason: season, archivedGames: 0, expiredContracts: [], newSeasonStart: '' },
+  };
+
+  // ---- 換季（歸檔舊賽季、新賽程、新賽季游標）----
+  summary.rollover = rolloverSeason(league, rng);
+  return summary;
+}
+
+/** 供腳本使用的預設入口：由名單 JSON 建聯盟、跑一季（與 runFullSeason 相同，僅多做建聯盟一步） */
+export function runSeasonFromRoster(players: Player[], seed: number): { league: League; summary: SeasonSummary } {
+  const league = buildLeagueFromRoster(players, { seed });
+  const summary = runFullSeason(league, createRng(seed));
+  return { league, summary };
+}

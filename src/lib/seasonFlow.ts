@@ -1,0 +1,982 @@
+/**
+ * 賽季流程狀態機（階段 3：賽季流程＋日期推進）
+ * ============================================================
+ * 寫回風格：與 season.ts 的純函式風格不同，本模組的推進函式
+ * （advanceDay／advanceWeek／advanceToDate／advanceToNextEvent／
+ * advanceToSeasonEnd）直接在 league 上寫回：currentDate、phase、
+ * games（打完的比賽）、season.standings 與各隊 wins／losses 快取。
+ * 原因是流程推進本身就是狀態轉換，呼叫端（UI／存檔層）推進後直接存檔即可；
+ * 需要純函式行為時，先 structuredClone(league) 再推進。
+ * 例行賽比賽本身仍由 season.ts 的 simulateDay 產生（不直接改 league，
+ * 由本模組經 applySimulatedGames 寫回）；附加賽／季後賽比賽只由
+ * 季後賽模組（經 PlayoffRunner 注入）產生，本模組絕不自行模擬。
+ *
+ * 階段（phase）判定：derivePhase(league) 以 currentDate＋賽程＋已存 phase
+ * 推導，推進函式每走一天就同步一次 league.season.phase。例行賽期間
+ * 完全由日期決定（開幕／交易截止日／明星賽週／季末）；例行賽結束後
+ * 依附加賽／季後賽比賽的存在與狀態判斷（見 derivePhase 註解）。
+ *
+ * 季後賽接線（階段 3 已整合）：src/lib/playoffs.ts 由另一位同事平行撰寫，
+ * 本模組不直接 import 它，改接受 PlayoffRunner 注入（見下方介面，
+ * 對應 playoffs.ts 約定的 simulatePlayIn／simulateSeries／simulatePlayoffs，
+ * 外加逐輪執行的 createBracket／runBracketRound）。
+ * runner 為 null 時，推進到附加賽／季後賽階段即暫停並回報
+ * waitingForPlayoffs，不會假裝打完。runPostseasonStage 在季後賽階段
+ * 逐輪執行（每呼叫一次打一輪，輪間暫停 pauseReason='playoffRound'，
+ * 讓玩家調輪替後再呼叫下一輪；runner 未提供逐輪介面時退回一次跑完整個 bracket）。
+ *
+ * 尚未實作的流程點（只做標記，不擋流程）：
+ * - 交易截止日：只標記日期；交易系統本身是階段 5，全階段顯示為鎖定。
+ * - 頒獎典禮：獎項名單計算尚未實作；總冠軍出爐後 phase 進到 awards，
+ *   由呼叫端在玩家確認後呼叫 enterOffseason 進入休賽期。
+ * - 休賽期步驟（offseasonSteps）：位置先留好，全部 locked，實作階段到了再改 status。
+ * - 下一季：須由整合層建立新 Season，本模組不開新季。
+ */
+import type { Game, League, Season } from '../types.ts';
+import { addDays, applySimulatedGames, simulateDay } from './season.ts';
+import { scheduleDatesForYear } from './schedule.ts';
+import type { RotationPlan } from './sim.ts';
+import type { Rng } from './rng.ts';
+
+export type SeasonPhase = Season['phase'];
+
+// ------------------------------------------------------------------ 流程階段
+
+export type FlowStageId =
+  | 'preseason' | 'regular' | 'tradeDeadline' | 'allStar' | 'regularLate'
+  | 'playIn' | 'playoffs' | 'finals' | 'awards' | 'offseason' | 'nextSeason';
+
+export interface FlowStageDef {
+  id: FlowStageId;
+  /** 對應存檔的 Season.phase；regularLate／nextSeason 無專屬 phase，分別對 regular／preseason */
+  phase: SeasonPhase;
+  labelZh: string;
+  description: string;
+}
+
+/** 流程依序：季前賽 → 例行賽 → 交易截止日 → 明星賽週末 → 例行賽後段 → 附加賽 → 季後賽 → 總冠軍賽 → 頒獎 → 休賽期 → 下一季 */
+export const FLOW_STAGES: FlowStageDef[] = [
+  { id: 'preseason', phase: 'preseason', labelZh: '季前賽', description: '開幕前準備期，只做標記，可略過。' },
+  { id: 'regular', phase: 'regular', labelZh: '例行賽', description: '82 場例行賽上半季（開幕至明星賽週末前）。' },
+  { id: 'tradeDeadline', phase: 'tradeDeadline', labelZh: '交易截止日', description: '交易截止日當天；交易系統（階段 5）尚未開放，只做標記。' },
+  { id: 'allStar', phase: 'allStar', labelZh: '明星賽週末', description: '明星賽週空檔，無例行賽。' },
+  { id: 'regularLate', phase: 'regular', labelZh: '例行賽後段', description: '明星賽週末之後的例行賽。' },
+  { id: 'playIn', phase: 'playIn', labelZh: '附加賽', description: '例行賽結束後，各聯盟第 7–10 名打附加賽。' },
+  { id: 'playoffs', phase: 'playoffs', labelZh: '季後賽', description: '分區季後賽（第一輪、分區準決賽、分區決賽）。' },
+  { id: 'finals', phase: 'finals', labelZh: '總冠軍賽', description: '東西區冠軍爭總冠軍。' },
+  { id: 'awards', phase: 'awards', labelZh: '頒獎典禮', description: '總冠軍出爐後頒發獎項；獎項名單計算尚未實作，本階段只做流程標記。' },
+  { id: 'offseason', phase: 'offseason', labelZh: '休賽期', description: '合約到期、選秀、自由球員等步驟皆為後續階段，現階段只列出位置（見 offseasonSteps）。' },
+  { id: 'nextSeason', phase: 'preseason', labelZh: '下一季', description: '開新一季（新賽程、新賽季資料），階段 3 不實作，需由整合層建立新 Season。' },
+];
+
+const PHASE_TO_STAGE: Record<SeasonPhase, FlowStageId> = {
+  preseason: 'preseason',
+  regular: 'regular',
+  tradeDeadline: 'tradeDeadline',
+  allStar: 'allStar',
+  playIn: 'playIn',
+  playoffs: 'playoffs',
+  finals: 'finals',
+  awards: 'awards',
+  offseason: 'offseason',
+  // 休賽期子階段（draft／freeAgency／summerLeague）在流程上都屬於休賽期
+  draft: 'offseason',
+  freeAgency: 'offseason',
+  summerLeague: 'offseason',
+};
+
+// ------------------------------------------------------------------ 輪次標籤
+
+/** 季後賽輪次字串 → 繁體中文標籤；未知字串原樣回傳（季後賽模組的輪次命名以整合時為準） */
+export function roundLabelZh(round: string | null): string {
+  if (!round) return '季後賽';
+  const key = round.toLowerCase().replace(/[\s_-]/g, '');
+  switch (key) {
+    case 'firstround': case 'round1': case 'r1': return '季後賽第一輪';
+    case 'semifinals': case 'conferencesemifinals': case 'conferencesemis': case 'round2': case 'r2': return '分區準決賽';
+    case 'conferencefinals': case 'round3': case 'r3': return '分區決賽';
+    case 'finals': case 'final': case 'nbafinals': return '總冠軍賽';
+    default: return round;
+  }
+}
+
+function isFinalsRound(round: string | null): boolean {
+  if (!round) return false;
+  const key = round.toLowerCase().replace(/[\s_-]/g, '');
+  return key === 'finals' || key === 'final' || key === 'nbafinals';
+}
+
+// ------------------------------------------------------------------ 階段推導
+
+/**
+ * 由 currentDate＋賽程＋已存 phase 推導目前階段。
+ * 例行賽期間完全由日期決定；例行賽結束後：
+ * - 有未打的附加賽 → playIn；有未打的季後賽 → playoffs（全為總冠軍賽則 finals）
+ * - 季後賽全打完 → awards（已存 offseason 優先，代表玩家已看完頒獎進入休賽期）
+ * - 附加賽打完、季後賽尚未產生 → playoffs（等季後賽模組）
+ * - 附加賽／季後賽一場都還沒有 → playIn（下一站就是附加賽）
+ */
+export function derivePhase(league: League): SeasonPhase {
+  const s = scheduleDatesForYear(league.currentSeason);
+  const date = league.season.currentDate;
+  const games = league.games;
+  if (date < s.seasonStart) return 'preseason';
+  if (date === s.tradeDeadline) return 'tradeDeadline';
+  if (date >= s.allStarBreakStart && date <= s.allStarBreakEnd) return 'allStar';
+  if (date <= s.seasonEnd) return 'regular';
+  // 例行賽結束後
+  const unplayedPlayIn = games.filter((g) => g.isPlayIn && g.status !== 'final');
+  if (unplayedPlayIn.length > 0) return 'playIn';
+  const unplayedPlayoff = games.filter((g) => g.isPlayoff && g.status !== 'final');
+  if (unplayedPlayoff.length > 0) {
+    return unplayedPlayoff.every((g) => isFinalsRound(g.playoffRound)) ? 'finals' : 'playoffs';
+  }
+  // 逐輪執行中（下一輪比賽尚未產生）：仍在季後賽，不可誤判為頒獎
+  // （見 runPostseasonStage 的 inProgressBrackets；總冠軍賽打完後 complete=true，即走下方頒獎分支）
+  const prog = inProgressBrackets.get(league);
+  if (prog && !prog.complete) {
+    return prog.roundIndex >= PLAYOFF_ROUNDS.length - 1 ? 'finals' : 'playoffs';
+  }
+  const stored = league.season.phase;
+  if (stored === 'offseason' || stored === 'draft' || stored === 'freeAgency' || stored === 'summerLeague') return 'offseason';
+  if (stored === 'awards') return 'awards';
+  if (games.some((g) => g.isPlayoff)) return 'awards'; // 季後賽全打完
+  if (games.some((g) => g.isPlayIn)) return 'playoffs'; // 附加賽打完，等季後賽
+  return 'playIn'; // 季後賽程尚未產生，下一站是附加賽
+}
+
+/** 目前所在的流程階段（regular 依日期拆為例行賽／例行賽後段） */
+export function currentStageId(league: League): FlowStageId {
+  const phase = derivePhase(league);
+  if (phase === 'regular') {
+    return league.season.currentDate > scheduleDatesForYear(league.currentSeason).allStarBreakEnd ? 'regularLate' : 'regular';
+  }
+  return PHASE_TO_STAGE[phase];
+}
+
+function syncPhase(league: League): void {
+  league.season.phase = derivePhase(league);
+}
+
+export interface FlowStageStatus {
+  id: FlowStageId;
+  labelZh: string;
+  status: 'done' | 'current' | 'upcoming';
+}
+
+/** 全部流程階段＋狀態（done／current／upcoming），依 FLOW_STAGES 順序 */
+export function getFlowStages(league: League): FlowStageStatus[] {
+  const cur = currentStageId(league);
+  const curIdx = FLOW_STAGES.findIndex((s) => s.id === cur);
+  return FLOW_STAGES.map((s, i) => ({
+    id: s.id,
+    labelZh: s.labelZh,
+    status: i < curIdx ? 'done' : i === curIdx ? 'current' : 'upcoming',
+  }));
+}
+
+// ------------------------------------------------------------------ 下一個事件
+
+export interface NextEvent {
+  date: string; /** YYYY-MM-DD */
+  name: string; /** 例：「明星賽週末 2027-02-12」中的事件名（不含日期） */
+}
+
+/**
+ * 下一個事件（取日期最早者）。
+ * strictlyAfter 為 true 時只取今天之後的事件（advanceToNextEvent 用）；
+ * 為 false 時今天的事件也算（getPhaseInfo 用：今天就是交易截止日，下一件事就是它）。
+ * 頒獎／休賽期沒有固定日期事件 → 回傳 null。
+ */
+export function getNextEvent(league: League, strictlyAfter = false): NextEvent | null {
+  const s = scheduleDatesForYear(league.currentSeason);
+  const date = league.season.currentDate;
+  const after = (d: string): boolean => (strictlyAfter ? d > date : d >= date);
+  const cands: NextEvent[] = [];
+  if (after(s.seasonStart)) cands.push({ date: s.seasonStart, name: '例行賽開幕' });
+  if (after(s.tradeDeadline)) cands.push({ date: s.tradeDeadline, name: '交易截止日' });
+  if (after(s.allStarBreakStart)) cands.push({ date: s.allStarBreakStart, name: '明星賽週末' });
+  if (after(s.seasonEnd)) cands.push({ date: s.seasonEnd, name: '例行賽最後一天' });
+  const firstUnplayed = (pred: (g: Game) => boolean): Game | null => {
+    const list = league.games.filter((g) => g.status !== 'final' && pred(g));
+    if (list.length === 0) return null;
+    list.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+    return list[0];
+  };
+  const pi = firstUnplayed((g) => g.isPlayIn);
+  if (pi && after(pi.date)) cands.push({ date: pi.date, name: '附加賽開打' });
+  const po = firstUnplayed((g) => g.isPlayoff);
+  if (po && after(po.date)) cands.push({ date: po.date, name: `${roundLabelZh(po.playoffRound)}開打` });
+  if (cands.length === 0) return null;
+  cands.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+  return cands[0];
+}
+
+/** 指定日期當天是否有里程碑事件（advance 函式用來填 reachedEvent） */
+function milestoneOnDate(league: League, date: string): NextEvent | null {
+  const s = scheduleDatesForYear(league.currentSeason);
+  if (date === s.seasonStart) return { date, name: '例行賽開幕' };
+  if (date === s.tradeDeadline) return { date, name: '交易截止日' };
+  if (date === s.allStarBreakStart) return { date, name: '明星賽週末' };
+  if (date === s.seasonEnd) return { date, name: '例行賽最後一天' };
+  const pi = league.games.find((g) => g.isPlayIn && g.status !== 'final' && g.date === date);
+  if (pi) return { date, name: '附加賽開打' };
+  const po = league.games.find((g) => g.isPlayoff && g.status !== 'final' && g.date === date);
+  if (po) return { date, name: `${roundLabelZh(po.playoffRound)}開打` };
+  return null;
+}
+
+// ------------------------------------------------------------------ 各階段可做／不可做
+
+export type FlowActionId =
+  | 'editRegularRotation' | 'editPlayoffRotation' | 'editTactics'
+  | 'signFreeAgent' | 'trade' | 'simulate'
+  | 'viewStandings' | 'viewAwards' | 'viewOffseasonSteps';
+
+export interface FlowAction {
+  id: FlowActionId;
+  labelZh: string;
+  /** 不可做時的原因；可做時為 undefined */
+  reason?: string;
+}
+
+const ACTION_LABELS: Record<FlowActionId, string> = {
+  editRegularRotation: '調整例行賽輪替',
+  editPlayoffRotation: '調整季後賽輪替',
+  editTactics: '調整戰術',
+  signFreeAgent: '簽自由球員（簡化版）',
+  trade: '交易',
+  simulate: '推進模擬',
+  viewStandings: '查看排名',
+  viewAwards: '查看頒獎',
+  viewOffseasonSteps: '查看休賽期步驟',
+};
+
+function action(id: FlowActionId, reason?: string): FlowAction {
+  return reason ? { id, labelZh: ACTION_LABELS[id], reason } : { id, labelZh: ACTION_LABELS[id] };
+}
+
+const TRADE_LOCKED = '交易系統（階段 5）尚未開放';
+const AWARDS_NOT_READY = '賽季尚未結束，獎項未定';
+const OFFSEASON_NOT_STARTED = '休賽期尚未開始';
+
+/**
+ * 各階段可做／不可做操作（階段 3 流程規則）：
+ * - 例行賽輪替只在季前賽～例行賽後段可改；附加賽起鎖定。
+ * - 季後賽輪替只在附加賽～總冠軍賽可改；其餘階段（例行賽尚未結束／季後賽已結束）不可改。
+ * - 交易全階段鎖定（階段 5 才開）；戰術、推進模擬、查看排名全階段可做。
+ * - 簡化版簽約只在季前賽～例行賽後段開放；季後賽期間暫停，休賽期改走自由球員市場（階段 4）。
+ * - 頒獎、休賽期步驟分別在頒獎／休賽期階段才可查看。
+ */
+export function actionsForStage(stage: FlowStageId): { allowed: FlowAction[]; blocked: FlowAction[] } {
+  switch (stage) {
+    case 'preseason':
+    case 'regular':
+    case 'tradeDeadline':
+    case 'allStar':
+    case 'regularLate':
+      return {
+        allowed: [
+          action('editRegularRotation'),
+          action('editTactics'),
+          action('signFreeAgent'),
+          action('simulate'),
+          action('viewStandings'),
+        ],
+        blocked: [
+          action('editPlayoffRotation', '季後賽尚未開打'),
+          action('trade', TRADE_LOCKED),
+          action('viewAwards', AWARDS_NOT_READY),
+          action('viewOffseasonSteps', OFFSEASON_NOT_STARTED),
+        ],
+      };
+    case 'playIn':
+    case 'playoffs':
+    case 'finals':
+      return {
+        allowed: [
+          action('editPlayoffRotation'),
+          action('editTactics'),
+          action('simulate'),
+          action('viewStandings'),
+        ],
+        blocked: [
+          action('editRegularRotation', '例行賽已結束，例行賽輪替已鎖定'),
+          action('signFreeAgent', '季後賽期間暫停簽約；自由球員市場於休賽期開放（階段 4）'),
+          action('trade', TRADE_LOCKED),
+          action('viewAwards', AWARDS_NOT_READY),
+          action('viewOffseasonSteps', OFFSEASON_NOT_STARTED),
+        ],
+      };
+    case 'awards':
+    case 'offseason':
+    case 'nextSeason':
+      return {
+        allowed: [
+          action('editTactics'),
+          action('simulate'),
+          action('viewStandings'),
+          action('viewAwards'),
+          action('viewOffseasonSteps'),
+        ],
+        blocked: [
+          action('editRegularRotation', '例行賽已結束，例行賽輪替已鎖定'),
+          action('editPlayoffRotation', '季後賽已結束，季後賽輪替已鎖定'),
+          action('signFreeAgent', '自由球員市場（階段 4）尚未開放'),
+          action('trade', TRADE_LOCKED),
+        ],
+      };
+  }
+}
+
+export interface PhaseInfo {
+  date: string;
+  phase: SeasonPhase;
+  stageId: FlowStageId;
+  labelZh: string;
+  nextEvent: NextEvent | null;
+  allowedActions: FlowAction[];
+  blockedActions: FlowAction[];
+}
+
+/** 狀態查詢：目前日期、所在階段（繁中標籤）、下一個事件、可做／不可做操作 */
+export function getPhaseInfo(league: League): PhaseInfo {
+  const stageId = currentStageId(league);
+  const { allowed, blocked } = actionsForStage(stageId);
+  return {
+    date: league.season.currentDate,
+    phase: derivePhase(league),
+    stageId,
+    labelZh: FLOW_STAGES.find((s) => s.id === stageId)!.labelZh,
+    nextEvent: getNextEvent(league),
+    allowedActions: allowed,
+    blockedActions: blocked,
+  };
+}
+
+// ------------------------------------------------------------------ 休賽期步驟
+
+export interface OffseasonStep {
+  id: string;
+  name: string;
+  /** 所屬實作階段（階段 4／6／7） */
+  stage: number;
+  status: 'done' | 'current' | 'locked';
+  note: string;
+}
+
+/**
+ * 休賽期步驟（依序）：合約到期 → 選秀前 → 選秀大會 → 自由球員 →
+ * 夏季聯賽／訓練營 → 成長老化結算。現階段全部尚未開放，流程位置先留好，
+ * 一律 locked；實作階段到了再把對應步驟改為 current／done。
+ */
+export function offseasonSteps(_league: League): OffseasonStep[] {
+  const steps: Array<{ id: string; name: string; stage: number }> = [
+    { id: 'contractsExpire', name: '合約到期', stage: 4 },
+    { id: 'preDraft', name: '選秀前', stage: 6 },
+    { id: 'draft', name: '選秀大會', stage: 6 },
+    { id: 'freeAgency', name: '自由球員', stage: 4 },
+    { id: 'summerLeague', name: '夏季聯賽／訓練營', stage: 7 },
+    { id: 'growthAging', name: '成長老化結算', stage: 7 },
+  ];
+  return steps.map((s) => ({
+    ...s,
+    status: 'locked' as const,
+    note: `尚未開放（階段 ${s.stage}）`,
+  }));
+}
+
+// ------------------------------------------------------------------ 日期推進
+
+export type PauseReason =
+  | 'playIn' // 附加賽開打前暫停（讓玩家調輪替）
+  | 'playoffRound' // 季後賽每輪開打前暫停（讓玩家調輪替）
+  | 'tradeDeadlineReminder' // 交易截止日前一天（僅 stopOnTradeDeadlineReminder 時才暫停）
+  | 'seasonEnd' // 例行賽結束
+  | 'waitingForPlayoffs' // 例行賽結束、季後賽程尚未產生（等待季後賽模組接線）
+  | 'awards' // 頒獎階段：等待玩家確認後呼叫 enterOffseason 進入休賽期
+  | 'offseasonLocked'; // 已進入休賽期，步驟尚未開放
+
+export interface AdvanceOptions {
+  /** 推進中呼叫；回傳 true 即停止（stoppedEarly），每天推進前檢查一次 */
+  shouldStop?: () => boolean;
+  /**
+   * 預設 false：交易截止日前一天只提醒（reminder）、不暫停，比賽照打；
+   * 設為 true 時，推進到截止日前一天即暫停（pauseReason='tradeDeadlineReminder'）。
+   */
+  stopOnTradeDeadlineReminder?: boolean;
+}
+
+export interface AdvanceResult {
+  /** 本次推進打完的比賽（已寫回 league.games） */
+  played: Game[];
+  /** 是否因 shouldStop 回呼而提早停止 */
+  stoppedEarly: boolean;
+  /** 推進結束時所在的日期（YYYY-MM-DD；正常完成時＝推進到的日期，暫停時＝停下的日期） */
+  pausedAt: string;
+  /** 暫停原因；null＝正常完成請求的推進範圍、未暫停 */
+  pauseReason: PauseReason | null;
+  /** 暫停原因的中文說明；未暫停時為 null */
+  pauseDetail: string | null;
+  /** 交易截止日提醒：推進到截止日前一天時為 'tradeDeadlineTomorrow'，其餘為 null（提醒不暫停比賽） */
+  reminder: 'tradeDeadlineTomorrow' | null;
+  /** 本次推進到達（或剛停在其前）的里程碑事件；沒有時為 null */
+  reachedEvent: NextEvent | null;
+  /** 推進後的階段 */
+  phase: SeasonPhase;
+}
+
+interface BoundaryHit {
+  pauseReason: PauseReason;
+  pauseDetail: string;
+}
+
+/**
+ * 附加賽／季後賽開打前的暫停檢查。
+ * - 有未打的附加賽／季後賽比賽且日期已到（<= currentDate）：直接暫停（請先執行季後賽步驟）。
+ * - 下一天（nextDate）就是某輪第一場，且該輪尚無已打比賽：暫停，讓玩家先調輪替。
+ * 回傳 null＝沒有暫停點，可繼續推進。
+ */
+function checkPostseasonBoundary(league: League, currentDate: string, nextDate: string): BoundaryHit | null {
+  const unplayed = (pred: (g: Game) => boolean): Game[] =>
+    league.games.filter((g) => g.status !== 'final' && pred(g));
+  const overduePlayIn = unplayed((g) => g.isPlayIn).filter((g) => g.date <= currentDate);
+  if (overduePlayIn.length > 0) {
+    return {
+      pauseReason: 'playIn',
+      pauseDetail: `附加賽有 ${overduePlayIn.length} 場未打（日期已到 ${overduePlayIn[0].date}），請先執行季後賽步驟`,
+    };
+  }
+  const overduePlayoff = unplayed((g) => g.isPlayoff).filter((g) => g.date <= currentDate);
+  if (overduePlayoff.length > 0) {
+    return {
+      pauseReason: 'playoffRound',
+      pauseDetail: `${roundLabelZh(overduePlayoff[0].playoffRound)}有 ${overduePlayoff.length} 場未打（日期已到 ${overduePlayoff[0].date}），請先執行季後賽步驟`,
+    };
+  }
+  const piNext = unplayed((g) => g.isPlayIn).filter((g) => g.date === nextDate);
+  if (piNext.length > 0) {
+    return {
+      pauseReason: 'playIn',
+      pauseDetail: `附加賽將於 ${nextDate} 開打（${piNext.length} 場），先暫停讓玩家調整季後賽輪替`,
+    };
+  }
+  const poNext = unplayed((g) => g.isPlayoff).filter((g) => g.date === nextDate);
+  const rounds = [...new Set(poNext.map((g) => g.playoffRound))];
+  for (const round of rounds) {
+    const started = league.games.some(
+      (g) => g.isPlayoff && g.playoffRound === round && g.status === 'final',
+    );
+    if (!started) {
+      return {
+        pauseReason: 'playoffRound',
+        pauseDetail: `${roundLabelZh(round)}將於 ${nextDate} 開打，先暫停讓玩家調整季後賽輪替`,
+      };
+    }
+  }
+  return null;
+}
+
+/**
+ * 推進一天。直接在 league 上寫回（見檔案開頭說明）。
+ * 暫停點（依序檢查）：shouldStop → 休賽期 → 頒獎階段 → 季後賽程未產生 →
+ * 附加賽／季後賽輪次開打前 →（交易截止日提醒，預設不暫停）→ 例行賽最後一天。
+ */
+export function advanceDay(league: League, rng: Rng, opts: AdvanceOptions = {}): AdvanceResult {
+  const finish = (over: Partial<AdvanceResult>): AdvanceResult => ({
+    played: [],
+    stoppedEarly: false,
+    pausedAt: league.season.currentDate,
+    pauseReason: null,
+    pauseDetail: null,
+    reminder: null,
+    reachedEvent: null,
+    phase: derivePhase(league),
+    ...over,
+  });
+
+  // 1. 停止回呼（每天推進前檢查）
+  if (opts.shouldStop?.()) {
+    return finish({ stoppedEarly: true });
+  }
+
+  const s = scheduleDatesForYear(league.currentSeason);
+  const currentDate = league.season.currentDate;
+  const phase = derivePhase(league);
+
+  // 2. 休賽期：不再推進
+  if (phase === 'offseason') {
+    return finish({
+      pauseReason: 'offseasonLocked',
+      pauseDetail: '已進入休賽期；休賽期步驟尚未開放（見 offseasonSteps），下一季須由整合層建立新賽季',
+    });
+  }
+
+  // 3. 頒獎階段：等待玩家確認後呼叫 enterOffseason，不再自動推進
+  if (phase === 'awards') {
+    return finish({
+      pauseReason: 'awards',
+      pauseDetail: '頒獎階段：請玩家確認獎項後呼叫 enterOffseason 進入休賽期',
+    });
+  }
+
+  // 4. 例行賽結束後、季後賽程尚未產生：等季後賽模組接線（不推進空日子）
+  if (currentDate > s.seasonEnd) {
+    const unplayedPost = league.games.filter(
+      (g) => (g.isPlayIn || g.isPlayoff) && g.status !== 'final',
+    );
+    const anyPlayoff = league.games.some((g) => g.isPlayoff);
+    // 逐輪執行中、下一輪尚未產生比賽：暫停在輪間，等季後賽步驟（不是等待接線）。
+    // 注意：輪間已有打完的季後賽（anyPlayoff 為 true），故此檢查必須在
+    // waitingForPlayoffs 之前、且不以 !anyPlayoff 為條件。
+    const prog = inProgressBrackets.get(league);
+    if (prog && !prog.complete && unplayedPost.length === 0) {
+      return finish({
+        pauseReason: 'playoffRound',
+        pauseDetail: `${roundLabelZh(PLAYOFF_ROUNDS[prog.roundIndex])}尚未開打，請先執行季後賽步驟`,
+      });
+    }
+    if (unplayedPost.length === 0 && !anyPlayoff) {
+      return finish({
+        pauseReason: 'waitingForPlayoffs',
+        pauseDetail: '例行賽已結束，附加賽／季後賽賽程尚未產生，等待季後賽模組接線',
+      });
+    }
+  }
+
+  const nextDate = addDays(currentDate, 1);
+
+  // 5. 附加賽／季後賽輪次開打前：暫停，讓玩家調整季後賽輪替（不推進、不打比賽）
+  const boundary = checkPostseasonBoundary(league, currentDate, nextDate);
+  if (boundary) {
+    return finish({ pauseReason: boundary.pauseReason, pauseDetail: boundary.pauseDetail });
+  }
+
+  // 6. 交易截止日提醒：推進到截止日前一天時提醒（預設不暫停，比賽照打）
+  let reminder: AdvanceResult['reminder'] = null;
+  if (nextDate === addDays(s.tradeDeadline, -1)) {
+    reminder = 'tradeDeadlineTomorrow';
+  }
+
+  // 7. 推進一天：例行賽期間打當日比賽並寫回；季前賽／空檔日只移動日期
+  let played: Game[] = [];
+  if (nextDate >= s.seasonStart && nextDate <= s.seasonEnd) {
+    played = simulateDay(league, nextDate, rng);
+  }
+  applySimulatedGames(league, played, nextDate);
+  syncPhase(league);
+
+  const result = finish({
+    played,
+    reminder,
+    reachedEvent: milestoneOnDate(league, nextDate),
+  });
+
+  // 8. 交易截止日提醒（硬暫停選項）：比賽照打，但推進到此為止
+  if (reminder && opts.stopOnTradeDeadlineReminder) {
+    return {
+      ...result,
+      pauseReason: 'tradeDeadlineReminder',
+      pauseDetail: `明天（${s.tradeDeadline}）是交易截止日`,
+    };
+  }
+
+  // 9. 賽季結束：例行賽最後一天打完即暫停
+  if (nextDate === s.seasonEnd) {
+    return {
+      ...result,
+      pauseReason: 'seasonEnd',
+      pauseDetail: '例行賽結束（82 場打完），下一站是附加賽',
+    };
+  }
+
+  return result;
+}
+
+interface LoopOutcome {
+  played: Game[];
+  stoppedEarly: boolean;
+  pauseReason: PauseReason | null;
+  pauseDetail: string | null;
+  reminder: AdvanceResult['reminder'];
+}
+
+/** 共用推進迴圈：每天呼叫 advanceDay，直到 shouldContinue 為 false、shouldStop 或暫停點 */
+function advanceLoop(
+  league: League,
+  rng: Rng,
+  opts: AdvanceOptions,
+  shouldContinue: () => boolean,
+): LoopOutcome {
+  const played: Game[] = [];
+  let stoppedEarly = false;
+  let pauseReason: PauseReason | null = null;
+  let pauseDetail: string | null = null;
+  let reminder: AdvanceResult['reminder'] = null;
+  while (shouldContinue()) {
+    const r = advanceDay(league, rng, opts);
+    played.push(...r.played);
+    if (r.reminder) reminder = r.reminder;
+    if (r.stoppedEarly) {
+      stoppedEarly = true;
+      break;
+    }
+    if (r.pauseReason) {
+      pauseReason = r.pauseReason;
+      pauseDetail = r.pauseDetail;
+      break;
+    }
+  }
+  return { played, stoppedEarly, pauseReason, pauseDetail, reminder };
+}
+
+function packResult(league: League, outcome: LoopOutcome, reachedEvent: NextEvent | null): AdvanceResult {
+  return {
+    played: outcome.played,
+    stoppedEarly: outcome.stoppedEarly,
+    pausedAt: league.season.currentDate,
+    pauseReason: outcome.pauseReason,
+    pauseDetail: outcome.pauseDetail,
+    reminder: outcome.reminder,
+    reachedEvent,
+    phase: derivePhase(league),
+  };
+}
+
+/** 推進一週（最多 7 天，遇到暫停點或 shouldStop 即停） */
+export function advanceWeek(league: League, rng: Rng, opts: AdvanceOptions = {}): AdvanceResult {
+  let days = 0;
+  const outcome = advanceLoop(league, rng, opts, () => days++ < 7);
+  return packResult(league, outcome, milestoneOnDate(league, league.season.currentDate));
+}
+
+/** 推進到指定日期（含當天比賽；目標日期已過則不推進） */
+export function advanceToDate(
+  league: League,
+  targetDate: string,
+  rng: Rng,
+  opts: AdvanceOptions = {},
+): AdvanceResult {
+  const outcome = advanceLoop(league, rng, opts, () => league.season.currentDate < targetDate);
+  return packResult(league, outcome, milestoneOnDate(league, league.season.currentDate));
+}
+
+/**
+ * 推進到下一個事件（開幕／交易截止日／明星賽週末／例行賽最後一天／
+ * 附加賽開打／季後賽輪次開打）。停在事件當天，或停在事件前的暫停點
+ * （例行賽結束、附加賽／季後賽輪次開打前）。沒有下一個事件時
+ * （頒獎／休賽期／季後賽程未產生）直接回報對應的暫停原因。
+ */
+export function advanceToNextEvent(league: League, rng: Rng, opts: AdvanceOptions = {}): AdvanceResult {
+  const target = getNextEvent(league, true); // 嚴格在今天之後的下一個事件
+  if (!target) {
+    const phase = derivePhase(league);
+    if (phase === 'offseason') {
+      return packResult(
+        league,
+        { played: [], stoppedEarly: false, pauseReason: 'offseasonLocked', pauseDetail: '已進入休賽期；休賽期步驟尚未開放（見 offseasonSteps）', reminder: null },
+        null,
+      );
+    }
+    if (phase === 'awards') {
+      return packResult(
+        league,
+        { played: [], stoppedEarly: false, pauseReason: 'awards', pauseDetail: '頒獎階段：請玩家確認獎項後呼叫 enterOffseason 進入休賽期', reminder: null },
+        null,
+      );
+    }
+    return packResult(
+      league,
+      { played: [], stoppedEarly: false, pauseReason: 'waitingForPlayoffs', pauseDetail: '沒有下一個事件：季後賽賽程尚未產生，等待季後賽模組接線', reminder: null },
+      null,
+    );
+  }
+  const outcome = advanceLoop(league, rng, opts, () => league.season.currentDate < target.date);
+  // reachedEvent＝本次推進瞄準的事件（停在其當天，或停在它前一個暫停點時亦回報該事件）
+  return packResult(league, outcome, outcome.stoppedEarly ? null : target);
+}
+
+/** 推進到例行賽最後一天並打完當天比賽，停下回報 seasonEnd（已過季末則直接回報） */
+export function advanceToSeasonEnd(league: League, rng: Rng, opts: AdvanceOptions = {}): AdvanceResult {
+  const end = scheduleDatesForYear(league.currentSeason).seasonEnd;
+  const outcome = advanceLoop(league, rng, opts, () => league.season.currentDate < end);
+  if (!outcome.stoppedEarly && !outcome.pauseReason && league.season.currentDate >= end) {
+    outcome.pauseReason = 'seasonEnd';
+    outcome.pauseDetail = '例行賽結束（82 場打完），下一站是附加賽';
+  }
+  const reachedEvent =
+    league.season.currentDate >= end ? { date: end, name: '例行賽最後一天' } : null;
+  return packResult(league, outcome, reachedEvent);
+}
+
+/** 頒獎 → 休賽期：由呼叫端在玩家確認獎項後呼叫（獎項名單計算尚未實作）。只能在頒獎階段呼叫。 */
+export function enterOffseason(league: League): void {
+  if (derivePhase(league) !== 'awards') {
+    throw new Error(`只能在頒獎階段進入休賽期，目前階段為「${getPhaseInfo(league).labelZh}」`);
+  }
+  league.season.phase = 'offseason';
+}
+
+// ------------------------------------------------------------------ 季後賽執行介面（PlayoffRunner 注入）
+
+/**
+ * 季後賽模組接線介面（any-safe 最小介面，對應 playoffs.ts 約定的 export）：
+ * - simulatePlayIn(league, rng) → runPlayIn
+ * - simulateSeries(league, homeTeamId, awayTeamId, round, rng, opts?) → runSeries
+ * - simulatePlayoffs(league, rng) → runPlayoffs
+ * 本模組不直接 import playoffs.ts；整合時由呼叫端把 playoffs.ts 的三個
+ * 函式包成 PlayoffRunner 傳進來（adapter 約 10 行）。runner 為 null 時，
+ * runPostseasonStage 回報 waitingForRunner，不執行任何比賽。
+ */
+export interface PlayInResult {
+  qualifiedTeamIds?: string[];
+  eliminatedTeamIds?: string[];
+  /** 本步產生的比賽（已打完，status='final'） */
+  games?: Game[];
+}
+
+export interface PlayoffSeries {
+  round: string;
+  homeTeamId: string;
+  awayTeamId: string;
+  winnerTeamId?: string | null;
+  homeWins?: number;
+  awayWins?: number;
+  /** 本系列產生的比賽（已打完，status='final'） */
+  games?: Game[];
+}
+
+export interface PlayoffBracket {
+  championTeamId?: string | null;
+  series?: PlayoffSeries[];
+  /** 整個季後賽產生的比賽（已打完，status='final'） */
+  games?: Game[];
+}
+
+/** 季後賽輪次順序（逐輪執行用；與 playoffs.ts 的 PLAYOFF_ROUNDS 一致） */
+export const PLAYOFF_ROUNDS = ['firstRound', 'conferenceSemis', 'conferenceFinals', 'finals'] as const;
+
+/**
+ * 進行中的季後賽狀態（逐輪執行用，見 runPostseasonStage）：
+ * - playInResult：附加賽結果（runPlayIn 的回傳值原樣保存，供 createBracket
+ *   決定第 7／8 種子；直接打季後賽、未經附加賽步驟時為 undefined）。
+ * - bracketState：runner.createBracket 回傳的不透明狀態（本模組不解讀，
+ *   只負責在輪次之間保存並傳回 runner.runBracketRound）。
+ * - roundIndex：下一輪在 PLAYOFF_ROUNDS 中的下標；complete：總冠軍賽是否打完。
+ * 狀態存在模組層 WeakMap（以 league 物件為 key），不進 league 存檔：
+ * 存檔／讀檔中途跨季後賽輪次時狀態會遺失（讀檔後須重建對戰表），
+ * 列為已知限制，階段 4 存檔持久化時再把狀態寫進 league。
+ */
+interface InProgressBracket {
+  playInResult?: PlayInResult;
+  bracketState: unknown;
+  roundIndex: number;
+  complete: boolean;
+}
+
+const inProgressBrackets = new WeakMap<League, InProgressBracket>();
+
+export interface PlayoffRunner {
+  runPlayIn(league: League, rng: Rng): PlayInResult;
+  runSeries(
+    league: League,
+    homeTeamId: string,
+    awayTeamId: string,
+    round: string,
+    rng: Rng,
+    opts?: Record<string, unknown>,
+  ): PlayoffSeries;
+  runPlayoffs(league: League, rng: Rng): PlayoffBracket;
+  /**
+   * 逐輪執行（可選，見 playoffs.ts createBracket／runBracketRound）：
+   * createBracket 只排種子、不打比賽；runBracketRound 打一輪（回傳本輪系列賽）。
+   * 兩者皆提供時，runPostseasonStage 每呼叫一次只打一輪，輪間暫停
+   * （pauseReason='playoffRound'），讓玩家調輪替後再呼叫下一輪；
+   * 只提供 runPlayoffs 時退回舊行為：一次跑完整個 bracket。
+   * createBracket 的第二個參數為本模組保存的附加賽結果（PlayInResult 原樣），
+   * 真正的 adapter（見 runSeason.ts playoffsRunner）負責把它轉成季後賽模組的形狀。
+   */
+  createBracket?(league: League, playInResult: PlayInResult | undefined, rng: Rng): unknown;
+  runBracketRound?(
+    league: League,
+    bracketState: unknown,
+    round: string,
+    rng: Rng,
+    opts?: Record<string, unknown>,
+  ): PlayoffSeries[];
+}
+
+export interface PostseasonStepResult {
+  executed: boolean;
+  /** 執行前的流程階段 */
+  stage: FlowStageId;
+  /** runner 為 null、等待季後賽模組接線 */
+  waitingForRunner: boolean;
+  detail: string;
+  /** 本步產生的比賽（已寫回 league.games） */
+  games: Game[];
+  /** 執行後的階段 */
+  phase: SeasonPhase;
+  /** 逐輪執行時：非最後一輪打完後為 'playoffRound'（輪間暫停，等玩家調輪替）；
+   * 最後一輪打完或整包執行時為 null */
+  pauseReason?: PauseReason | null;
+  /** 逐輪執行時：本步打完的輪次（'firstRound' 等）；整包執行時為 undefined */
+  round?: string | null;
+  /** 逐輪執行時：總冠軍賽是否已打完 */
+  bracketComplete?: boolean;
+}
+
+/** 季後賽步驟選項：每輪前玩家手動改的輪替（key = teamId），傳給 runner */
+export interface PostseasonStepOptions {
+  rotationOverrides?: Record<string, RotationPlan>;
+}
+
+/**
+ * 執行目前階段的季後賽步驟（由 UI 在暫停點讓玩家調完輪替後呼叫）：
+ * - 附加賽階段 → runner.runPlayIn（附加賽結果保存起來，供季後賽建表用）。
+ * - 季後賽／總冠軍賽階段：
+ *   - runner 提供 createBracket＋runBracketRound 時逐輪執行：每呼叫一次只打一輪，
+ *     寫回本輪比賽後回報 pauseReason='playoffRound'（非最後一輪），
+ *     玩家調完輪替（以 opts.rotationOverrides 傳入）再呼叫下一輪；
+ *     總冠軍賽打完後寫入 season.championTeamId、phase 進到 awards。
+ *   - 只提供 runPlayoffs 時退回舊行為：一次跑完整個 bracket。
+ * - runner 為 null → 不執行，回報 waitingForRunner。
+ * - 其他階段 → 不執行（例行賽期間不需要季後賽步驟）。
+ * 產生的比賽經 applySimulatedGames 寫回（currentDate 推到最後一場比賽日，
+ * standings 以例行賽重算），phase 同步。
+ */
+export function runPostseasonStage(
+  league: League,
+  rng: Rng,
+  runner: PlayoffRunner | null,
+  opts: PostseasonStepOptions = {},
+): PostseasonStepResult {
+  const stage = currentStageId(league);
+  const base = {
+    stage,
+    waitingForRunner: false,
+    games: [] as Game[],
+    phase: derivePhase(league),
+  };
+
+  if (stage === 'playIn') {
+    if (!runner) {
+      return {
+        ...base,
+        executed: false,
+        waitingForRunner: true,
+        detail: '等待季後賽模組接線：附加賽尚未執行（PlayoffRunner 為 null）',
+      };
+    }
+    const result = runner.runPlayIn(league, rng);
+    const games = result.games ?? [];
+    // 保存附加賽結果：季後賽建表時以此決定第 7／8 種子（見 inProgressBrackets）
+    inProgressBrackets.set(league, {
+      playInResult: result,
+      bracketState: null,
+      roundIndex: 0,
+      complete: false,
+    });
+    const lastDate =
+      games.length > 0
+        ? games.map((g) => g.date).sort().at(-1)!
+        : league.season.currentDate;
+    applySimulatedGames(league, games, lastDate);
+    syncPhase(league);
+    return {
+      ...base,
+      executed: true,
+      detail: `附加賽已執行（${games.length} 場）`,
+      games,
+      phase: derivePhase(league),
+    };
+  }
+
+  if (stage === 'playoffs' || stage === 'finals') {
+    if (!runner) {
+      return {
+        ...base,
+        executed: false,
+        waitingForRunner: true,
+        detail: '等待季後賽模組接線：季後賽尚未執行（PlayoffRunner 為 null）',
+      };
+    }
+
+    // ---- 逐輪執行（runner 提供 createBracket＋runBracketRound）----
+    if (runner.createBracket && runner.runBracketRound) {
+      let prog = inProgressBrackets.get(league);
+      if (!prog || prog.bracketState === null) {
+        const bracketState = runner.createBracket(league, prog?.playInResult, rng);
+        prog = {
+          playInResult: prog?.playInResult,
+          bracketState,
+          roundIndex: 0,
+          complete: false,
+        };
+        inProgressBrackets.set(league, prog);
+      }
+      if (prog.complete) {
+        return {
+          ...base,
+          executed: false,
+          detail: '季後賽已打完（總冠軍已出爐），不需要再執行季後賽步驟',
+          bracketComplete: true,
+        };
+      }
+      const round = PLAYOFF_ROUNDS[prog.roundIndex];
+      const series = runner.runBracketRound(league, prog.bracketState, round, rng, {
+        rotationOverrides: opts.rotationOverrides,
+      });
+      const games = series.flatMap((s) => s.games ?? []);
+      prog.roundIndex += 1;
+      const isFinalRound = round === 'finals';
+      if (isFinalRound) {
+        prog.complete = true;
+        const finals = series[0];
+        if (finals?.winnerTeamId) league.season.championTeamId = finals.winnerTeamId;
+      }
+      const lastDate =
+        games.length > 0
+          ? games.map((g) => g.date).sort().at(-1)!
+          : league.season.currentDate;
+      applySimulatedGames(league, games, lastDate);
+      syncPhase(league);
+      return {
+        ...base,
+        executed: true,
+        detail: isFinalRound
+          ? `總冠軍賽已執行（${games.length} 場），總冠軍：${league.season.championTeamId ?? '未定'}`
+          : `${roundLabelZh(round)}已執行（${games.length} 場），下一輪開打前暫停，請調整輪替`,
+        games,
+        phase: derivePhase(league),
+        pauseReason: isFinalRound ? null : 'playoffRound',
+        round,
+        bracketComplete: prog.complete,
+      };
+    }
+
+    // ---- 整包執行（舊行為：一次跑完整個 bracket）----
+    const bracket = runner.runPlayoffs(league, rng);
+    const games = bracket.games ?? [];
+    if (bracket.championTeamId) league.season.championTeamId = bracket.championTeamId;
+    const lastDate =
+      games.length > 0
+        ? games.map((g) => g.date).sort().at(-1)!
+        : league.season.currentDate;
+    applySimulatedGames(league, games, lastDate);
+    syncPhase(league);
+    return {
+      ...base,
+      executed: true,
+      detail: `季後賽已執行（${games.length} 場），總冠軍：${bracket.championTeamId ?? '未定'}`,
+      games,
+      phase: derivePhase(league),
+    };
+  }
+
+  return {
+    ...base,
+    executed: false,
+    detail: `目前階段為「${FLOW_STAGES.find((s) => s.id === stage)!.labelZh}」，不需要執行季後賽步驟`,
+  };
+}

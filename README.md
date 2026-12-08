@@ -1,6 +1,6 @@
-# 籃球球隊架構模擬 — 階段 2（賽程＋比賽模擬＋排名）
+# 籃球球隊架構模擬 — 階段 3（賽季流程＋季後賽＋明星賽＋獎項＋歷史＋換季）
 
-狀態：階段 1 已確認，階段 2 邏輯層完成（測試 72/72 通過），未做 UI／artifact。階段 3 以後（季後賽、獎項、交易、選秀、成長、傷病）尚未開始。2026-12-08 階段 2 修正第 5 步：小樣本傾向量測修正（生涯三分佔比取代單季小樣本測得值，見下），usage／foulDraw／Overall／能力值／薪資／合約零更動，同步兩版的基礎數據已統一。
+狀態：階段 1 已確認，階段 2 邏輯層完成（測試 72/72 通過），階段 3 邏輯層完成（測試 168/168 通過），未做 UI／artifact。階段 4 以後（交易、選秀、成長、傷病）尚未開始。2026-12-08 階段 3 整合：季後賽逐輪、明星賽、頒獎接線、換季、存檔歸檔、完整賽季驅動、10 季連跑，見 `~/workspace/research_notes/basketball-sim-phase1/phase3-design.md`。
 
 ## 檔案
 - `src/types.ts` — 完整資料模型（League／Team／Player／Contract／DraftPick／DraftProspect／Staff／Game／Season／Transaction／Award／HistoryRecord／GameEvent）；階段 2 新增 Game.quarterScores／possessions、PlayerBoxScore.offReb／defReb／plusMinus
@@ -14,7 +14,16 @@
 - `src/lib/standings.ts` — 排名＋NBA Tiebreaker＋季後賽種子（1–6 直接晉級、7–10 附加賽只顯示）
 - `src/lib/seasonStats.ts` — 球員賽季數據彙總、排行榜、聯盟平均
 - `src/lib/season.ts` — 推進（simulateDay／simulateUntil，可中途停止）
-- `tests/` — 單元測試 72 項全過（`node --test tests/validate.test.ts tests/schedule.test.ts tests/rotation.test.ts tests/sim.test.ts tests/standings.test.ts tests/tendencies.test.ts`；注意：直接傳 `tests/` 目錄會失敗，是 Node CLI 問題，須明確列出檔案）
+- `src/lib/playoffs.ts` — 附加賽＋季後賽（七戰四勝、主場 2-2-1-1-1、FMVP、季後賽輪替縮到 8 人）；階段 3 新增逐輪介面 createBracket／runBracketRound（simulatePlayoffs 改用兩者實作、簽名不變），flattenBracketGames 攤平 games
+- `src/lib/seasonFlow.ts` — 賽季流程狀態機（11 階段、日期推進、自動暫停點）；階段 3 接線 PlayoffRunner：runPostseasonStage 逐輪執行（每呼叫一次打一輪，輪間暫停 pauseReason='playoffRound'，rotationOverrides 傳入），runner 未提供逐輪介面時退回整包執行；賽季日期隨年份平移（scheduleDatesForYear）
+- `src/lib/allstar.ts` — 明星賽週末（選拔／正賽／三分大賽／灌籃大賽／新秀挑戰賽；正賽 2027-02-14，isAllStar=true，不計入例行賽）
+- `src/lib/awards.ts` — 13 張獎項票選單（MVP／ROY／DPOY／第六人／MIP／最佳教練／All-NBA 1–3／防守隊 1–2／新秀隊 1–2，每張前 5 名＋100 票）
+- `src/lib/history.ts` — 單季歷史紀錄（recordSeason／appendSeasonHistory／getPlayerCareer）
+- `src/lib/rollover.ts` — 換季（年份＋1、年齡＋1、新賽程、合約−1、到期列入 expiredContracts）＋歸檔（archiveSeasonGames）＋存檔序列化（serializeLeague／deserializeLeague）
+- `src/lib/runSeason.ts` — 完整賽季驅動 runFullSeason（例行賽→明星賽→附加賽→季後賽逐輪→頒獎→換季）＋playoffsRunner adapter＋toPlayoffBracketResult 轉接器＋buildLeagueFromRoster
+- `tests/` — 單元測試 168 項全過（`node --test tests/validate.test.ts tests/schedule.test.ts tests/rotation.test.ts tests/sim.test.ts tests/standings.test.ts tests/tendencies.test.ts tests/seasonStats.test.ts tests/awards.test.ts tests/history.test.ts tests/playoffs.test.ts tests/seasonFlow.test.ts tests/allstar.test.ts tests/rollover.test.ts tests/determinism.test.ts`；注意：直接傳 `tests/` 目錄會失敗，是 Node CLI 問題，須明確列出檔案）
+- `scripts/run-ten-seasons.ts` — 10 季連跑（`node scripts/run-ten-seasons.ts [種子...]`，結果見 scripts/ten-season-results.json）
+- `scripts/measure-save.ts` — 存檔大小量測（`node scripts/measure-save.ts`，結果見 scripts/save-measure.json）
 - `scripts/assemble.ts` — 東西區 raw 名單 → 驗證 → 換算 → 輸出（`node scripts/assemble.ts`）
 - `scripts/calibrate-phase2.ts` — 10 季校準（`node scripts/calibrate-phase2.ts [種子...]`，預設種子 1–10；結果見 scripts/calibration-results.json）
 - `data/roster-2026-27.json`／`.csv` — 最終名單 585 人（30 隊 528 人：標準 434＋雙向 94；自由球員池 36 人；G League 池 21 人）
@@ -66,6 +75,14 @@
 - 已知限制：26 人無 2025-26 出賽數據（能力值以位置先驗估算，可能低估）；Giannis（36 場）、Curry（43 場）因樣本小被往下拉；wingspan 全部未知；13 名雙向球員年薪以 $636,000 估算；灰熊總薪資 $119.8M 低於最低薪資線（重建期原貌）。
 - 重磅交易皆經 Reuters／ESPN／AP 交叉確認：Giannis→熱火、Jaylen Brown＋LeBron→76 人、Trae Young＋AD→巫師、Kawhi→暴龍、Harden→騎士、Morant→拓荒者、LaMelo→灰狼。
 
+## 階段 3（2026-12-08，邏輯層完成，未做 UI）
+
+- 完整賽季驅動 `runFullSeason`：例行賽 1230 場 → 明星賽（2027-02-14）→ 附加賽 6 場 → 季後賽逐輪 → 頒獎（13 張票選單）→ 換季；每季約 5 秒。
+- 10 季連跑（種子 1–10，`node scripts/run-ten-seasons.ts`）：總冠軍 CLE(5)／PHI(2)／BOS(2)／NYK(4)／CHA(5)／NYK(8)／GSW(8)／DET(3)／PHI(6)／ORL(3)；10 季平均例行賽 112.6 分／100.9 回合／FG% 48.0%／三分 31.5 次，季後賽 114.0 分／100.9 回合／FG% 48.5%／三分 31.0 次。
+- 未達標（見 phase3-design.md §9）：(1) 第 1 種子 10 季奪冠 0 次，列為異常——20 隊次中首輪出局 9 次（45%，真實約 5%），原因為階段 2 校準壓縮強弱差距，留待以後以「系列賽勝率」為目標重校準；(2) 季後賽得分高於例行賽（114.0 vs 112.6）、回合未變慢（皆 100.9），模擬無季後賽防守加成機制，留待以後。
+- 存檔：3 季後 2.73 MB、讀檔 19.7 ms，每季成長約 470 KB（歸檔後；不歸檔一季＋6.1 MB）。
+- 測試 168/168 通過（基線 140＋新增 28：allstar 8、rollover 8、playoffs 4、seasonFlow 4、determinism 4）。
+
 ## 待做（下一階段前）
 - 網頁建好後親自開頁驗證：選隊、匯入、陣容頁、球員詳情雷達圖、薪資橫條、IndexedDB 存檔讀檔。
-- 階段 2 以後才做：賽程、比賽模擬、交易、選秀等。
+- 階段 4 以後才做：交易、選秀、成長、傷病等。

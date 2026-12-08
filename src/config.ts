@@ -342,6 +342,28 @@ export const BALANCE = {
       minGamesFraction: 0.5, // 候選人至少打滿總冠軍賽一半場次
     },
   },
+  // 明星賽週末（階段 3，見 src/lib/allstar.ts）
+  // - 正賽日：2026-27 賽季為 2027-02-14（週日），落在明星賽週
+  //   allStarBreakStart（02-12）～allStarBreakEnd（02-17）內；
+  //   之後賽季以 gameDayOffsetFromBreakStart 推算（明星賽週開始日＋2 天），
+  //   見 allstar.ts 的 allStarGameDate(year)。
+  // - 三分大賽參賽門檻：整季三分出手 ≥ threePointMinAtt（約每場 1 次）才有資格，
+  //   取三分命中率前 contestSize 名；灌籃大賽取灌籃能力前 contestSize 名；
+  //   新秀挑戰賽取新秀前 rookieChallengeSize 名，分兩隊打。
+  allStar: {
+    gameDate: '2027-02-14',
+    gameDayOffsetFromBreakStart: 2,
+    threePointMinAtt: 82,
+    contestSize: 8,
+    rookieChallengeSize: 10,
+    // 明星賽選拔評分（見 src/lib/allstar.ts selectAllStars）：
+    // score = ppg + 1.2·rpg + 1.8·apg + 2·spg + 2·bpg + 0.1·Overall；
+    // 先發為各區評分最高的 2 後衛＋2 前鋒＋1 中鋒，替補為其餘評分最高的 7 人。
+    // 無出賽紀錄者（gp=0）只有 Overall 項，幾乎不可能入選。
+    selection: { ppg: 1, rpg: 1.2, apg: 1.8, spg: 2, bpg: 2, overall: 0.1 },
+    // 明星賽 MVP 評分（見 allstar.ts）：得分＋全能＋正負值
+    mvp: { ppg: 1, rpg: 1.2, apg: 1.5, stocks: 2, plusMinus: 0.5 },
+  },
   // 交易 AI 防作弊（階段 5 用，階段 1 先定數字）
   trade: {
     aiRequiredSurplusPct: 0.12, // AI 要拿到比付出多 12% 的價值才接受（可調 10–15%）

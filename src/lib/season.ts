@@ -20,6 +20,7 @@
  */
 import { simulateGame } from './sim.ts';
 import { defaultRotation } from './rotation.ts';
+import { computeStandings } from './standings.ts';
 import type { Game, League, Player, Team } from '../types.ts';
 import type { Rng } from './rng.ts';
 import type { RotationPlan } from './sim.ts';
@@ -136,4 +137,41 @@ export function simulateUntil(
     cursor = addDays(cursor, 1);
   }
   return { played, stoppedEarly };
+}
+
+// ------------------------------------------------------------------ 寫回（階段 3 新增）
+
+/** 以「例行賽已打比賽」重算 season.standings 與各隊 wins／losses 快取（附加賽／季後賽勝場不計入例行賽排名） */
+function refreshStandings(league: League): void {
+  const regularGames = league.games.filter((g) => !g.isPlayoff && !g.isPlayIn && !g.isAllStar);
+  const rows = computeStandings(regularGames, league.teams.map((t) => t.id));
+  const standings: Record<string, { wins: number; losses: number }> = {};
+  for (const r of rows) standings[r.teamId] = { wins: r.wins, losses: r.losses };
+  league.season.standings = standings;
+  for (const team of league.teams) {
+    const rec = standings[team.id];
+    if (rec) {
+      team.wins = rec.wins;
+      team.losses = rec.losses;
+    }
+  }
+}
+
+/**
+ * 寫回輔助（階段 3 新增）：把 simulateDay／simulateUntil 打完的比賽寫回 league。
+ * - 依 id 覆蓋 league.games 中對應的排定比賽；played 中有 league.games
+ *   之外的新比賽（例如季後賽模組產生的）則補進去
+ * - currentDate 只往前推到 date，不往後
+ * - season.standings 與各隊 wins／losses 快取以例行賽重算（見 refreshStandings）
+ * seasonFlow.ts 的推進函式用它寫回；本檔案原本的 simulateDay／simulateUntil
+ * 仍保持純函式（不直接改 league），呼叫端自行決定是否寫回。
+ */
+export function applySimulatedGames(league: League, played: Game[], date: string): void {
+  const byId = new Map(played.map((g) => [g.id, g]));
+  league.games = league.games.map((g) => byId.get(g.id) ?? g);
+  for (const g of played) {
+    if (!league.games.some((x) => x.id === g.id)) league.games.push(g);
+  }
+  if (date > league.season.currentDate) league.season.currentDate = date;
+  refreshStandings(league);
 }

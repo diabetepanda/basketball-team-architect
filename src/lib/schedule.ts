@@ -42,6 +42,46 @@ function addDays(dt: Date, n: number): Date {
   return c;
 }
 
+/** 把 YYYY-MM-DD 日期平移 n 年（月／日不變；本專案的賽季日期皆不在 2/29，無閏日問題） */
+function shiftYear(dateStr: string, years: number): string {
+  const dt = parseDate(dateStr);
+  dt.setUTCFullYear(dt.getUTCFullYear() + years);
+  return formatDate(dt);
+}
+
+/** 某開季年的賽季日期（階段 3 換季用，見 src/lib/rollover.ts）：
+ * BALANCE.schedule 的日期是 2026-27 賽季的基準值，之後賽季整體平移
+ * （year − 2026）年，月／日與星期結構不變（開幕日、交易截止日、明星賽週、
+ * 例行賽最後一天皆同步平移）。2026 年回傳值與 BALANCE 完全一致。 */
+export interface ScheduleDates {
+  seasonStart: string;
+  seasonEnd: string;
+  tradeDeadline: string;
+  allStarBreakStart: string;
+  allStarBreakEnd: string;
+}
+
+export function scheduleDatesForYear(year: number): ScheduleDates {
+  const s = BALANCE.schedule;
+  const shift = year - BALANCE.season.startYear;
+  if (shift === 0) {
+    return {
+      seasonStart: s.seasonStart,
+      seasonEnd: s.seasonEnd,
+      tradeDeadline: s.tradeDeadline,
+      allStarBreakStart: s.allStarBreakStart,
+      allStarBreakEnd: s.allStarBreakEnd,
+    };
+  }
+  return {
+    seasonStart: shiftYear(s.seasonStart, shift),
+    seasonEnd: shiftYear(s.seasonEnd, shift),
+    tradeDeadline: shiftYear(s.tradeDeadline, shift),
+    allStarBreakStart: shiftYear(s.allStarBreakStart, shift),
+    allStarBreakEnd: shiftYear(s.allStarBreakEnd, shift),
+  };
+}
+
 /** 日期字串轉天數（以 UTC 午夜計），方便算連續出賽 */
 function dayNumber(dateStr: string): number {
   return Math.floor(parseDate(dateStr).getTime() / 86_400_000);
@@ -176,9 +216,9 @@ function buildMatchups(rng: Rng): Map<string, Matchup> {
   return map;
 }
 
-/** 可排比賽的日期（排除明星賽週空檔） */
-function playableDates(): Date[] {
-  const s = BALANCE.schedule;
+/** 可排比賽的日期（排除明星賽週空檔）；年份由參數決定（階段 3 換季後賽季日期隨年份平移） */
+function playableDates(year: number): Date[] {
+  const s = scheduleDatesForYear(year);
   const start = parseDate(s.seasonStart);
   const end = parseDate(s.seasonEnd);
   const out: Date[] = [];
@@ -215,7 +255,7 @@ function tryGenerate(year: number, rng: Rng): Game[] | null {
     });
   }
 
-  const dates = playableDates();
+  const dates = playableDates(year);
   const scheduled: Array<{ date: string; home: string; away: string }> = [];
   let gamesLeft = (teamIds.length * gamesPerTeam) / 2;
 
@@ -393,7 +433,9 @@ export function generateSchedule(year: number, rng: Rng): Game[] {
  */
 export function validateSchedule(games: Game[]): string[] {
   const errors: string[] = [];
-  const s = BALANCE.schedule;
+  // 日期範圍取第一場比賽的賽季年份（階段 3：換季後賽季的日期隨年份平移）；
+  // 空賽程沿用基準年，不影響總場數檢查。
+  const s = scheduleDatesForYear(games[0]?.season ?? BALANCE.season.startYear);
   const meta = new Map(TEAMS_META.map(t => [t.id, t]));
   const teamIds = TEAMS_META.map(t => t.id);
   const expectedTotal = (teamIds.length * BALANCE.season.regularSeasonGames) / 2;

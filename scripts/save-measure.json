@@ -1,0 +1,54 @@
+{
+  "generatedAt": "2026-12-08T08:35:22.916Z",
+  "rows": [
+    {
+      "afterSeason": 0,
+      "jsonBytes": 1016756,
+      "jsonKB": 993,
+      "jsonMB": 0.97,
+      "parseMsAvg": 8,
+      "gamesInLeague": 0,
+      "archivedGames": 0,
+      "seasonHistorySeasons": 0,
+      "playerSeasonRows": 0
+    },
+    {
+      "afterSeason": 2026,
+      "jsonBytes": 1898695,
+      "jsonKB": 1854,
+      "jsonMB": 1.81,
+      "parseMsAvg": 12.5,
+      "gamesInLeague": 1230,
+      "archivedGames": 1326,
+      "seasonHistorySeasons": 1,
+      "playerSeasonRows": 300
+    },
+    {
+      "afterSeason": 2027,
+      "jsonBytes": 2380277,
+      "jsonKB": 2324,
+      "jsonMB": 2.27,
+      "parseMsAvg": 16,
+      "gamesInLeague": 1230,
+      "archivedGames": 2650,
+      "seasonHistorySeasons": 2,
+      "playerSeasonRows": 600
+    },
+    {
+      "afterSeason": 2028,
+      "jsonBytes": 2866075,
+      "jsonKB": 2799,
+      "jsonMB": 2.73,
+      "parseMsAvg": 19.7,
+      "gamesInLeague": 1230,
+      "archivedGames": 3972,
+      "seasonHistorySeasons": 3,
+      "playerSeasonRows": 900
+    }
+  ],
+  "growthPerSeasonKB": 602,
+  "notes": [
+    "每季存檔成長來自 ArchivedGame（約 1326 場／季）與 SeasonHistory（每季 300 列球員數據）；當季比賽歸檔後不再保留逐人 box score，故成長趨緩、近似線性。",
+    "若不歸檔（保留完整 box score），每季約多 1230 場 × 20 列 box score，存檔會以數 MB／季成長。"
+  ]
+}

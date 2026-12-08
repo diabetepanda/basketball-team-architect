@@ -1,3 +1,7 @@
+// 階段 3：PlayerSeasonHistory 需引用 PlayerSeasonLine（定義於 lib/seasonStats.ts）。
+// 僅作型別引用（import type），執行期會被抹除，不產生循環依賴。
+import type { PlayerSeasonLine } from './lib/seasonStats.ts';
+
 /**
  * 籃球球隊架構模擬 — 階段 1 資料模型
  * ============================================================
@@ -281,10 +285,117 @@ export interface Season {
   awards: Award[];
 }
 
+/** 獎項種類（階段 3 獎項＋歷史紀錄擴充：新增年度防守隊與年度新秀隊） */
+export type AwardType =
+  | 'MVP' | 'ROY' | 'DPOY' | 'SixthMan' | 'MIP'
+  | 'AllNBA1' | 'AllNBA2' | 'AllNBA3'
+  | 'AllDefense1' | 'AllDefense2'
+  | 'AllRookie1' | 'AllRookie2'
+  | 'CoachOfYear';
+
 export interface Award {
   id: string; season: number;
-  type: 'MVP' | 'ROY' | 'DPOY' | 'SixthMan' | 'MIP' | 'AllNBA1' | 'AllNBA2' | 'AllNBA3' | 'CoachOfYear';
+  type: AwardType;
   playerId: string | null; teamId: string | null; coachId: string | null;
+}
+
+/**
+ * 獎項票選單（階段 3，見 src/lib/awards.ts）
+ * - 個人獎（MVP／ROY／DPOY／SixthMan／MIP／CoachOfYear）：candidates 為前 5 名候選，
+ *   依 score 由高到低排，votes 為 100 張模擬媒體票的分配（最大餘數法，總和恆為 100），
+ *   winnerPlayerId／winnerCoachId 為第一名。
+ * - 陣容獎（AllNBA1-3／AllDefense1-2／AllRookie1-2）：candidates 即入選的 5 人
+ *   （順序為 2 後衛＋2 前鋒＋1 中鋒），score 為入選評分，votes 同樣以 100 票按 score
+ *   比例分配（表示入選強度，非真實投票），winnerPlayerId 為評分最高者（僅作代表，
+ *   判定入選請讀 candidates 全體）。
+ * - CoachOfYear 的候選人不是球員：playerId 為 null，coachId／teamId 填教練與球隊。
+ */
+export interface AwardCandidate {
+  playerId: string | null;
+  coachId?: string | null;
+  teamId?: string | null;
+  score: number;
+  votes: number;
+}
+
+export interface AwardBallot {
+  type: AwardType;
+  winnerPlayerId: string | null;
+  winnerCoachId?: string | null;
+  winnerTeamId?: string | null;
+  candidates: AwardCandidate[];
+}
+
+/** 歸檔的舊賽季比賽（階段 3 存檔大小控制，見 src/lib/rollover.ts）：
+ * 只留比分與各節比分，不留逐人 box score 與 events；球員數據已在
+ * SeasonHistory.playerSeasons 內，歸檔不丟資訊。 */
+export interface ArchivedGame {
+  id: string;
+  season: number;
+  date: string; /** YYYY-MM-DD */
+  homeTeamId: string;
+  awayTeamId: string;
+  homeScore: number;
+  awayScore: number;
+  quarterScores: { home: number[]; away: number[] } | null;
+}
+
+/** 本次換季到期的合約（階段 3 換季標記，見 src/lib/rollover.ts）：
+ * 人暫時留在隊上，合約到期只列在這裡，階段 4 才處理續約／離隊。
+ * 只有 yearsRemaining 由 1 變 0 者列入；匯入時 yearsRemaining 為 0／null
+ * 者是資料缺口（例：Lively II、DeRozan 皆為 0，顯然仍在合約內），不遞減也不列入。 */
+export interface ExpiredContract {
+  playerId: string;
+  teamId: string;
+  contractId: string;
+}
+export type PlayoffResult =
+  | 'champion' | 'runnerUp' | 'conferenceFinals' | 'semifinals'
+  | 'firstRound' | 'playIn' | 'missedPlayoffs' | 'notPlayed';
+
+/** 季後賽 bracket 模組交給 history.recordSeason 的最小輸出（階段 3 尚未落地前由呼叫端照此形狀提供） */
+export interface PlayoffBracketResult {
+  championTeamId: string | null;
+  runnerUpTeamId: string | null;
+  fmvpPlayerId: string | null;
+  /** 每隊季後賽結果；未列出的隊伍視為 'missedPlayoffs'（bracket 為 null 時全隊為 'notPlayed'） */
+  results: Record<string, PlayoffResult>;
+}
+
+/** 單季球隊戰績紀錄（純資料） */
+export interface SeasonTeamRecord {
+  teamId: string; wins: number; losses: number; playoffResult: PlayoffResult;
+}
+
+/** 單季球員數據＋獎項（純資料） */
+export interface PlayerSeasonHistory {
+  playerId: string; teamId: string;
+  regular: PlayerSeasonLine;
+  playoff: PlayerSeasonLine | null;
+  /** 入選獎項種類，例如 ['MVP', 'AllNBA1']；教練獎不列入球員 */
+  awards: AwardType[];
+}
+
+/** 單季完整歷史（純資料，無函式，可直接 JSON 存檔） */
+export interface SeasonHistory {
+  season: number;
+  championTeamId: string | null;
+  runnerUpTeamId: string | null;
+  fmvpPlayerId: string | null;
+  /** 13 張票選單（見 AwardBallot）；採 Ballot 而非 Award[]，因需保留前 5 名與票數 */
+  awards: AwardBallot[];
+  leaders: { scoring: string | null; rebounding: string | null; assists: string | null };
+  teamRecords: SeasonTeamRecord[];
+  playerSeasons: PlayerSeasonHistory[];
+}
+
+/** 球員生涯查詢回傳（見 src/lib/history.ts getPlayerCareer） */
+export interface PlayerCareerSeason {
+  season: number;
+  teamId: string;
+  regular: PlayerSeasonLine;
+  playoff: PlayerSeasonLine | null;
+  awards: AwardType[];
 }
 
 // ------------------------------------------------------------------ 交易 / 歷史
@@ -319,6 +430,15 @@ export interface League {
   games: Game[]; /** 當季賽程，階段 2 才生成 */
   transactions: Transaction[];
   history: HistoryRecord[];
+  /** 階段 3：歷季完整紀錄（純資料，可累積多季；見 src/lib/history.ts） */
+  seasonHistory?: SeasonHistory[];
+  /** 階段 3：球員合約（見 src/lib/runSeason.ts buildLeagueFromRoster 由名單建出；
+   * 階段 4 簽約／交易才會正式接管；calibrate 腳本的舊 buildLeague 不建此欄位） */
+  contracts?: Contract[];
+  /** 階段 3：本次換季到期的合約（見 ExpiredContract；每季換季時重建，只列當季新到期者） */
+  expiredContracts?: ExpiredContract[];
+  /** 階段 3：已歸檔的舊賽季比賽（見 ArchivedGame；換季時由 rollover.ts 寫入） */
+  archivedGames?: ArchivedGame[];
   userTeamId: string;
   seed: number; /** 可設種子的亂數（階段 2 以後用） */
   createdAt: string; updatedAt: string;

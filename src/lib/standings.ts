@@ -66,8 +66,10 @@ interface TiebreakTables {
   hasMeta: boolean;
 }
 
+/** 已打完的比賽（明星賽除外：明星賽 isAllStar=true，不計入例行賽戰績與排名，
+ * 見 src/lib/allstar.ts；呼叫端傳入的比賽陣列不需先過濾） */
 function finalGames(games: Game[]): Game[] {
-  return games.filter((g) => g.status === 'final');
+  return games.filter((g) => g.status === 'final' && !g.isAllStar);
 }
 
 /** 回傳 [勝隊, 敗隊]；分數缺失（不應發生於 final）則回傳 null */
