@@ -90,16 +90,37 @@ export interface Injury {
 export interface Contract {
   id: string; playerId: string; teamId: string;
   type: ContractType;
-  /** 每年年薪（USD），陣列長度 = 年限；第 1 筆 = 當季年薪 */
+  /** 每年年薪（USD），陣列長度 = 年限；第 1 筆 = 當季年薪。
+   * 舊版欄位（階段 4 前只填已知年薪，通常只有當季 1 筆）；
+   * 新正規欄位為 salaryByYear，讀檔時 normalizeContract 會以 salaryByYear 同步此欄位。 */
   annualSalaries: number[];
+  /** 每年薪資（USD），索引 0 為當前賽季；長度 = yearsRemaining。
+   * 階段 4 正規欄位。舊存檔無此欄位時由 annualSalaries 補齊，
+   * 未知未來年薪以最後已知年薪重複填補並標 contractSource='estimated'。 */
+  salaryByYear: number[];
   yearsRemaining: number; /** 含當季 */
-  guaranteed: boolean;
+  /** 每年是否保障（與 salaryByYear 對齊）。
+   * 階段 4 前為單一 boolean；舊存檔的 boolean 會展開為每年同一值。 */
+  guaranteed: boolean[];
+  /** 保障日（YYYY-MM-DD），例如 '2027-01-10'；null = 無保障日／全季保障 */
+  guaranteeDate?: string | null;
   playerOption: boolean; teamOption: boolean;
   noTradeClause: boolean;
   /** 簽約日 / 最近交易日，用來算交易限制（階段 5） */
   signedOn: string | null; acquiredOn: string | null;
   /** 買斷 / Stretch 後剩餘要認的金額（階段 4） */
   deadMoney: number;
+  // ---- 階段 4 新增 ----
+  /** 簽約時使用的例外；null = 例外未知（舊存檔／匯入資料） */
+  signingException:
+    | 'capSpace' | 'fullMLE' | 'taxpayerMLE' | 'room' | 'minimum'
+    | 'bird' | 'earlyBird' | 'nonBird' | 'rookieScale' | 'twoWay' | 'tenDay' | null;
+  /** Bird 權利種類：full = 連續在隊 ≥3 年、early = 2 年、nonBird = 1 年、none = 無 */
+  birdRights: 'full' | 'early' | 'nonBird' | 'none';
+  /** 連續在隊年數（與 Player.yearsInTeam 同步） */
+  birdYears: number;
+  /** 合約內容來源：real = 真實／談判確定的條款；estimated = 匯入資料推估（含未來年薪補齊） */
+  contractSource: 'real' | 'estimated';
 }
 
 // ------------------------------------------------------------------ 球員
@@ -171,6 +192,14 @@ export interface Team {
   phase: TeamPhase; aiPersonality: AiPersonality;
   /** 戰績快取，階段 2 比賽模擬後更新 */
   wins: number; losses: number;
+  // ---- 階段 4 新增（舊存檔無此三欄位時 normalizeTeam 補預設值）----
+  /** 死錢：裁員／買斷／Stretch 後仍須認列的薪資。
+   * amount = 當季認列金額（USD），seasonsRemaining = 含當季的剩餘認列年數。 */
+  deadMoney?: Array<{ playerId: string; amount: number; seasonsRemaining: number }>;
+  /** 本季已使用的中產類例外（每季換季時重置）；capSpace／minimum／Bird 不列入（不限次數） */
+  exceptionsUsed?: Partial<Record<'fullMLE' | 'taxpayerMLE' | 'room', boolean>>;
+  /** 連續超過奢侈稅線的季數；≥3 季即為重複納稅隊（見 salary.ts isRepeaterTeam） */
+  repeaterTaxYears?: number;
 }
 
 export interface Tactics {

@@ -1,11 +1,16 @@
-# 籃球球隊架構模擬 — 階段 3（賽季流程＋季後賽＋明星賽＋獎項＋歷史＋換季）
+# 籃球球隊架構模擬 — 階段 4（薪資規則＋自由球員／談判／裁員／休賽期）
 
-狀態：階段 1 已確認，階段 2 邏輯層完成（測試 72/72 通過），階段 3 邏輯層完成（測試 191/191 通過），未做 UI／artifact。階段 4 以後（交易、選秀、成長、傷病）尚未開始。2026-12-08 階段 3 整合：季後賽逐輪、明星賽、頒獎接線、換季、存檔歸檔、完整賽季驅動、10 季連跑；同日追加推進控制＋小修正（停止推進、交易截止日前一天自動暫停、賽季年份標籤動態化、頒獎說明、無新秀 ROY 文案），見 `~/workspace/research_notes/basketball-sim-phase1/phase3-design.md` §11；同日強隊季後賽修正（球隊強度項接上 `strengthSlope`、季後賽 pace／defense 係數、20 季驗收），見同文件 §12；同日首輪勝率第二輪修正（兩隊共用回合數、`strengthSlope` 0.004、200 次重複季後賽＋20 季驗收），見同文件 §13。
+狀態：階段 1 已確認，階段 2 邏輯層完成（測試 72/72 通過），階段 3 邏輯層完成（測試 191/191 通過），階段 4 邏輯層完成（測試 279/279 通過），未做 UI／artifact。階段 5 以後（交易、選秀、成長、傷病）尚未開始。2026-12-08 階段 4 整合：六項裁決、合約資料套用（BRef 435 人）、數字對齊（底薪表／雙向／新秀表）、10 季連跑（含休賽期，違規 0 項）、文件合併（`src/lib/salary.md` 併入 phase4-design.md §2 後刪除），見 `~/workspace/research_notes/basketball-sim-phase1/phase4-design.md`。
 
 ## 檔案
 - `src/types.ts` — 完整資料模型（League／Team／Player／Contract／DraftPick／DraftProspect／Staff／Game／Season／Transaction／Award／HistoryRecord／GameEvent）；階段 2 新增 Game.quarterScores／possessions、PlayerBoxScore.offReb／defReb／plusMinus
 - `src/config.ts` — 平衡設定檔（2026-27 薪資帽 $164,961,000、奢侈稅線 $200,428,000、最低薪資線 $148,465,000；BALANCE.schedule 賽程日期、BALANCE.sim 全部模擬係數）
 - `src/lib/ratings.ts` — 能力值換算公式＋Overall 校準＋出手傾向推算（computeTendencies／estimateTeamPpg／enrichPlayer 補算 tendencies）
+- `src/lib/salary.ts` — 薪資規則（階段 4）：軟帽制（薪資帽／稅線／最低薪資線、頂薪、加薪上限、例外、cap hold、名單人數、stretch／死錢、重複納稅、舊存檔相容）
+- `src/lib/freeAgency.ts` — 自由球員市場（階段 4）：市場分段、期望薪資與偏好、RFA／QO／配對、生成補位自由球員
+- `src/lib/negotiation.ts` — 續約談判（階段 4）：出價、續約、7 天冷卻期、10 天與雙向合約
+- `src/lib/waivers.ts` — 裁員／買斷／讓渡（階段 4）
+- `src/lib/offseason.ts` — 休賽期流程（階段 4）：選項→QO→自由球員→補滿名單→開季前裁員→開季檢查、`runOffseasonAuto`
 - `src/lib/validate.ts` — 匯入驗證器＋薪資檢查
 - `src/lib/rng.ts` — 可設種子亂數（mulberry32；模擬全程只用它，不用 Math.random）
 - `src/lib/schedule.ts` — 82 場賽程產生（對手分配、主客各 41、無連三天、背靠背 12–16、明星賽週空檔）＋validateSchedule
@@ -21,7 +26,9 @@
 - `src/lib/history.ts` — 單季歷史紀錄（recordSeason／appendSeasonHistory／getPlayerCareer）
 - `src/lib/rollover.ts` — 換季（年份＋1、年齡＋1、新賽程、合約−1、到期列入 expiredContracts）＋歸檔（archiveSeasonGames）＋存檔序列化（serializeLeague／deserializeLeague）
 - `src/lib/runSeason.ts` — 完整賽季驅動 runFullSeason（例行賽→明星賽→附加賽→季後賽逐輪→頒獎→換季；`opts.shouldStop` 可在例行賽段中途停止，回傳 `stoppedEarly=true` 的部分摘要，再次呼叫可繼續跑完，明星賽只打一次）＋playoffsRunner adapter＋toPlayoffBracketResult 轉接器＋buildLeagueFromRoster（`season.id` 由 `seasonIdForYear` 動態產生）
-- `tests/` — 單元測試 191 項全過（`node --test tests/validate.test.ts tests/schedule.test.ts tests/rotation.test.ts tests/sim.test.ts tests/standings.test.ts tests/tendencies.test.ts tests/seasonStats.test.ts tests/awards.test.ts tests/history.test.ts tests/playoffs.test.ts tests/seasonFlow.test.ts tests/allstar.test.ts tests/rollover.test.ts tests/determinism.test.ts tests/playoffStrength.test.ts tests/seriesWinProbability.test.ts`；注意：直接傳 `tests/` 目錄會失敗，是 Node CLI 問題，須明確列出檔案）
+- `tests/` — 單元測試 279 項全過（`node --test tests/*.test.ts`；基線 191＋薪資 44＋自由球員／談判／裁員／休賽期 39＋整合 5）
+- `scripts/phase4-ten-season-run.ts` — 階段 4 的 10 季連跑（含休賽期，`node scripts/phase4-ten-season-run.ts [種子...]`，結果見 scripts/phase4-ten-season-results.json）
+- `scripts/apply-contracts.ts` — 合約資料套用（`contracts-2025-26.json` → `data/roster-2026-27.json`／`.csv`，冪等；重跑 assemble 後必須再跑一次本腳本）
 - `scripts/run-ten-seasons.ts` — 10 季連跑（`node scripts/run-ten-seasons.ts [種子...]`，結果見 scripts/ten-season-results.json）
 - `scripts/run-twenty-seasons.ts` — 20 季連跑（強隊季後賽修正驗收；`node scripts/run-twenty-seasons.ts [種子...]`，預設種子 1–20，結果見 scripts/twenty-season-results.json，含各種子奪冠次數、依種子對戰的系列賽勝率表、第 1 種子例行賽勝場與淨勝分）
 - `scripts/measure-save.ts` — 存檔大小量測（`node scripts/measure-save.ts`，結果見 scripts/save-measure.json）
@@ -86,6 +93,14 @@
 - 存檔：3 季後 2.73 MB、讀檔 19.7 ms，每季成長約 470 KB（歸檔後；不歸檔一季＋6.1 MB）。
 - 測試 191/191 通過（基線 140＋新增 28：allstar 8、rollover 8、playoffs 4、seasonFlow 4、determinism 4；再加 8：推進控制＋小修正，見 phase3-design.md §11；再加 5：強隊季後賽修正，見 phase3-design.md §12；再加 8：`seriesWinProbability` 模組與測試（另一位同事／診斷工作）；再加 2：首輪勝率第二輪修正，見 phase3-design.md §13）。
 - 推進控制（2026-12-08 追加）：長時間推進可隨時以 `shouldStop` 中斷，停在當天結束、狀態一致可存檔、之後可繼續推進（`simulateUntil`／`advanceToDate`／`runFullSeason` 皆支援）；交易截止日前一天預設自動暫停（`pauseReason='tradeDeadlineReminder'`，之後賽季隨年份平移），`stopOnTradeDeadlineReminder=false` 可改回只提醒不暫停。
+
+## 階段 4（2026-12-08，邏輯層完成，未做 UI）
+
+- 薪資規則＋自由球員／談判／裁員／休賽期流程（見上；完整設計見 phase4-design.md）。
+- 合約資料套用：435 人以 BRef 每年薪資陣列為準（`contractSource='real'`），重點修正 Harden $42,317,307→$30,647,619×3 年、Isaac 誤植底薪→$10,449,421、Klay 死錢誤當現役年薪→MIA $5,600,000、Nance／Miller 雙向改判標準；92 名雙向 $678,882；死錢 16 筆共 $49,701,705；全聯盟薪資總額 $5,836,170,532。
+- 10 季連跑（含休賽期，種子 1–10）：**名單／薪資違規 0 項**；但薪資經濟逐季通縮——超稅隊 12→0 隊、低於最低薪資線隊 1→30 隊（第 6 季起全聯盟低於底線）、薪資中位 $198.6M→$89.3M；頂級自由球員 10 季僅 12/90 簽約；明星留人 100/315（31.7%）。原因：AI 不願以高薪續約／簽下老將、補滿只簽底薪、無選秀補充年輕人——薪資經濟再平衡留待以後（規則本身正確，AI 出價行為須再調）。
+- 存檔：10 季後 7.74 MB，每季成長約 0.63 MB（對照階段 3 的 3 季 2.73 MB）。
+- 測試 279/279 通過。
 
 ## 待做（下一階段前）
 - 網頁建好後親自開頁驗證：選隊、匯入、陣容頁、球員詳情雷達圖、薪資橫條、IndexedDB 存檔讀檔。

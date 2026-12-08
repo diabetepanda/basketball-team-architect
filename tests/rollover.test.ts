@@ -53,6 +53,7 @@ function mkTeam(id: string, players: Player[]): Team {
     rotation: { starters: [], benchOrder: [], targetMinutes: {}, auto: true },
     staffIds: [], draftPickIds: [], phase: 'competitive', aiPersonality: 'balanced',
     wins: 40, losses: 42,
+    deadMoney: [], exceptionsUsed: {}, repeaterTaxYears: 0,
   };
 }
 
@@ -86,9 +87,18 @@ function mkGame(
 function mkContract(playerId: string, teamId: string, yearsRemaining: number): Contract {
   return {
     id: `contract-${playerId}`, playerId, teamId, type: 'standard',
-    annualSalaries: [10_000_000], yearsRemaining, guaranteed: true,
+    annualSalaries: [10_000_000],
+    // salaryByYear 為正規欄位：0 年缺口保留 1 筆當季薪資，其餘補到 yearsRemaining 長度。
+    salaryByYear: yearsRemaining === 0
+      ? [10_000_000]
+      : Array.from({ length: yearsRemaining }, () => 10_000_000),
+    yearsRemaining,
+    // guaranteed 長度 = yearsRemaining（0 年者為空陣列，與 normalizeContract 一致）。
+    guaranteed: Array.from({ length: yearsRemaining }, () => true),
+    guaranteeDate: null,
     playerOption: false, teamOption: false, noTradeClause: false,
     signedOn: null, acquiredOn: null, deadMoney: 0,
+    signingException: null, birdRights: 'none', birdYears: 0, contractSource: 'estimated',
   };
 }
 

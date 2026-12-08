@@ -11,24 +11,99 @@ export const BALANCE = {
     rosterMax: 15,
     activeMax: 13,
     twoWayMax: 3,
-    minRoster: 13, // 賽季中名單下限（規則檢查用，階段 4/5）
+    minRoster: 14, // 賽季中名單下限（規則檢查用，階段 4/5；任務書定 14 人，與 salary.rosterMinRegular 一致）
   },
   salary: {
-    // 2026-27 官方數字（USD）
+    // 2026-27 官方數字（USD）——增長模型的錨點年（經 Hoops Rumors / Hoopswire 等多家報導交叉確認）
+    baseSeasonYear: 2026,
     cap: 164_961_000,
     luxuryTaxLine: 200_428_000,
     minTeamSalary: 148_465_000, // = cap × 90%
     // 參考用，不進本遊戲規則：
     firstApron: 209_015_000,
     secondApron: 221_686_000,
-    // 例外（2026-27，取自聯盟公布的概數；中產數字每年微調，階段 4 簽約時再精確化）
-    nonTaxpayerMidLevel: 15_100_000,
-    taxpayerMidLevel: 6_100_000,
-    roomMidLevel: 8_800_000,
-    // 底薪：依年資 0–10 年約 $1.27M–$2.6M，階段 4 用年資表精確算
-    minimumSalaryRookie: 1_270_000,
-    // 雙向合約年薪約為新秀底薪一半（2026-27 約 $636k），研究筆記確認年薪未知者皆為雙向球員
-    twoWaySalary: 636_000,
+    // ---- 增長模型（階段 4，見 src/lib/salary.ts）----
+    // 2025-26 實際數字（任務書提供；研究員平行查核中，若回報不同以研究數字為準）：
+    cap2025: 154_647_000,
+    luxuryTaxLine2025: 187_895_000,
+    // 每年預設成長 +7%（2025→2026 實際約 +6.7%），上限 +10%；
+    // 2027 年以後以 2026 錨點年 × (1+成長率)^n 複利計算，取整到千位。
+    capGrowth: 0.07,
+    capGrowthMax: 0.10,
+    // 最低薪資線 = 薪資帽 × 90%
+    minTeamSalaryPct: 0.90,
+    // ---- 例外（中產類；數字來源見 phase4-design.md §2.2）----
+    // 2025-26 實際值（聯盟 2025-06-30 公告，經 Hoops Rumors／Daily Breeze 交叉確認）：
+    fullMLE2025: 14_104_000, // 全額中產（Non-Taxpayer MLE）
+    taxpayerMLE2025: 5_685_000, // 縮水中產（Taxpayer MLE）
+    roomMLE2025: 8_781_000, // 空間中產（Room MLE；任務書初值 8,802,000 經查核為誤值，已更正）
+    // 2026-27 實際值（Hoops Rumors 2026/27 追蹤器、SalarySwish、VAVEL 一致）：
+    // 全額 $15,044,000、縮水 $6,064,000、空間 $9,366,000。
+    // CBA 公式：全額中產＝薪資帽 ×9.12%、空間中產＝薪資帽 ×5.678%、
+    // 縮水中產與薪資帽同速成長；midLevelAmount 依此公式計算（2026-27 與實際值一致）。
+    fullMLEPct: 0.0912,
+    roomMLEPct: 0.05678,
+    taxpayerMLE2026: 6_064_000,
+    // 2026-27 官方數字（自由球員／休賽期模組的等級門檻與首年上限直接引用此三鍵；
+    // 精確額度請用 salary.ts 的 midLevelAmount，兩者一致）。
+    nonTaxpayerMidLevel: 15_044_000,
+    taxpayerMidLevel: 6_064_000,
+    roomMidLevel: 9_366_000,
+    // 底薪：依年資 0–10 年（10+ 用最後一項），2026-27 官方精確值
+    // （salary-numbers-2025-26.json，Legion Report／PayGradeCareers 交叉核對）：
+    // 2025-26 表取整到千位者已改為精確值（0 年 $1,357,763 非 $1,270,000）。
+    minimumSalaryRookie: 1_357_763,
+    minimumSalaryByService: [
+      1_357_763, // 0 年
+      2_185_116, // 1 年
+      2_449_421, // 2 年
+      2_537_526, // 3 年
+      2_625_627, // 4 年
+      2_845_883, // 5 年
+      3_066_143, // 6 年
+      3_286_399, // 7 年
+      3_506_659, // 8 年
+      3_524_115, // 9 年
+      3_876_529, // 10 年以上
+    ],
+    // 雙向合約年薪＝新秀底薪一半（2026-27 官方精確值 $678,882；2025-26 為 $636,435）
+    twoWaySalary: 678_882,
+    // 新秀薪資表（2026-27 首年年薪，順位 1–30，120% 值）：
+    // 2026 梯薪資表未單獨列表（見研究檔 caveat），本表由 2025 梯 120% 表
+    // × 薪資帽成長率（164,961,000／154,647,000 ≈ 1.0667）推算、取整到千位，
+    // 標「推算」；2025 梯逐人年薪見 contracts-2025-26.json（BRef 驗證）。
+    rookieScaleByPick: [
+      14_748_000, 13_195_000, 11_850_000, 10_684_000, 9_675_000,
+      8_787_000, 8_022_000, 7_349_000, 6_755_000, 6_417_000,
+      6_096_000, 5_792_000, 5_502_000, 5_227_000, 4_966_000,
+      4_717_000, 4_481_000, 4_258_000, 4_066_000, 3_903_000,
+      3_747_000, 3_597_000, 3_453_000, 3_315_000, 3_182_000,
+      3_077_000, 2_988_000, 2_970_000, 2_948_000, 2_927_000,
+    ],
+    // ---- 薪資規則常數（階段 4，見 src/lib/salary.ts）----
+    // 頂薪佔薪資帽比例：年資 0–6 年 25%、7–9 年 30%、10 年以上 35%
+    maxSalaryPct: { first: 0.25, second: 0.30, third: 0.35 },
+    // 加薪上限：Bird 續約 8%、其他 5%（以首年年薪為基準）
+    maxRaiseBird: 0.08,
+    maxRaiseNonBird: 0.05,
+    // Cap hold 佔上一季薪資比例：Full Bird 150%、Early Bird 130%、Non-Bird 120%
+    // （皆取與該年資底薪較大者；無 Bird 權利者無 cap hold）
+    capHoldPct: { full: 1.5, early: 1.3, nonBird: 1.2 },
+    // 合約年限上限：一般 4 年、Bird 續約 5 年
+    maxContractYears: 4,
+    maxContractYearsBird: 5,
+    // 名單人數：休賽期標準名單最多 21 人；例行賽 14–15 人標準＋最多 3 雙向
+    rosterMaxOffseason: 21,
+    rosterMinRegular: 14,
+    rosterMaxRegular: 15,
+    twoWayMax: 3,
+    // 重複奢侈稅：連續 3 季以上超過稅線即為重複納稅隊
+    repeaterThresholdYears: 3,
+    // Stretch 攤提：剩餘年數 ×2＋1 年
+    stretchMultiplier: 2,
+    stretchExtraYears: 1,
+    // 談判破裂冷卻期（天）：7 天內不得再與同一球員談判（見 negotiation.ts）
+    negotiationCooldownDays: 7,
   },
   // 能力值換算（見 src/lib/ratings.ts）：各項的權重與上下限
   ratings: {

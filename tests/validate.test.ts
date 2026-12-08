@@ -164,7 +164,12 @@ test('2K Overall 採用：Kessler／Sexton／Pritchard 對上 2K 值並標 2K；
   // 依 2K 名單移入球隊的 G League 球員：不得再留在自由池子裡
   const moved = d.players.filter((p: any) => p.teamId != null && (p.dataNotes ?? '').includes('已移入該隊名單'));
   assert.equal(moved.length, 16, `依 2K 移入球隊的應為 16 人，實際 ${moved.length}`);
-  assert.ok(moved.every((p: any) => p.contractType === 'twoWay'), '移入球隊者皆為雙向合約');
+  // 皆為雙向合約，但 Pete Nance 例外：2026-12-08 BRef 驗證證實其為標準合約
+  // （見 contracts-2025-26.json；階段 4 整合改判），其餘 15 人仍為雙向。
+  // 另一改判者 Baba Miller 本就隨東／西區名單進隊、不在這 16 名移入者內。
+  const movedStandard = moved.filter((p: any) => p.contractType === 'standard').map((p: any) => p.name).sort();
+  assert.deepEqual(movedStandard, ['Pete Nance']);
+  assert.ok(moved.filter((p: any) => p.contractType !== 'standard').every((p: any) => p.contractType === 'twoWay'), '移入球隊者除 Nance 外皆為雙向合約');
   // 全聯盟分布應貼近 2K：93+ 約 13 人、中位數約 76
   const ovrs = d.players.map((p: any) => p.overall).sort((a: number, b: number) => a - b);
   assert.equal(ovrs.filter((o: number) => o >= 93).length, 13, '93+ 應為 13 人');

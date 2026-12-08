@@ -18,6 +18,11 @@
  *   currentDate 回到新賽季開幕日前一天、phase 回 preseason、seasonHistory 保留累積。
  *   合約到期標記：採 league 層面列出（League.expiredContracts，每季換季時重建，
  *   只列當季新到期者）；人暫時留在隊上，續約／離隊是階段 4 的事。
+ *   階段 4 補充：合約遞減時 salaryByYear／guaranteed 同步移出已打完的一年
+ *   （到期者保留最後一年年薪供 QO／cap hold 讀取，guaranteed 清空，球員快照寫入
+ *   expired＋lastSalary 標記）；Bird 年數與 yearsInTeam 同步；球員快照年薪同步為
+ *   新賽季年薪；球隊死錢認列年數 −1、中產例外每季重置、重複納稅年數以上季是否
+ *   超稅更新（見 salary.ts）。
  *   yearsRemaining 為 0／null 者是匯入資料缺口（例：Lively II、DeRozan 皆為 0，
  *   顯然仍在合約內），不遞減也不列入；只有 ≥1 者遞減，1→0 者列為到期。
  *   能力值與名單不變（成長老化是階段 7）。
@@ -26,6 +31,7 @@
  */
 import { generateSchedule, scheduleDatesForYear, seasonIdForYear } from './schedule.ts';
 import { addDays } from './season.ts';
+import { normalizeContract, normalizeTeam, taxLineForSeason, teamPayrollForSeason } from './salary.ts';
 import type { ArchivedGame, Contract, ExpiredContract, League } from '../types.ts';
 import type { Rng } from './rng.ts';
 
@@ -63,7 +69,9 @@ export function serializeLeague(league: League): string {
   return JSON.stringify(league);
 }
 
-/** 反序列化並做形狀檢查；形狀不符時拋錯（不靜默修補，避免壞檔被當成好檔讀入） */
+/** 反序列化並做形狀檢查；形狀不符時拋錯（不靜默修補，避免壞檔被當成好檔讀入）。
+ * 形狀通過後，以 salary.ts 的 normalizeContract／normalizeTeam 補齊階段 4 前
+ * 舊存檔缺失的新欄位（見 salary.ts 的說明）。 */
 export function deserializeLeague(json: string): League {
   let data: unknown;
   try {
@@ -81,6 +89,12 @@ export function deserializeLeague(json: string): League {
   if (typeof rec.season !== 'object' || rec.season === null || typeof rec.version !== 'number') {
     throw new Error('讀檔失敗：存檔缺少 season／version');
   }
+  // 舊存檔相容（階段 4）：合約與球隊缺新欄位時補預設值（normalize 為冪等操作，
+  // 已是新形狀的存檔不受影響，故 JSON round-trip 仍逐字一致）。
+  if (Array.isArray(rec.contracts)) {
+    rec.contracts = (rec.contracts as unknown[]).map((c) => normalizeContract(c));
+  }
+  rec.teams = (rec.teams as unknown[]).map((t) => normalizeTeam(t));
   return data as League;
 }
 
@@ -117,13 +131,44 @@ export function rolloverSeason(league: League, rng: Rng): RolloverResult {
   const toSeason = fromSeason + 1;
   const dates = scheduleDatesForYear(toSeason);
 
-  // 合約：yearsRemaining−1；1→0 者列為本季到期（人留在隊上，階段 4 才處理）
+  // 階段 4：重複納稅年數以上季（換季前）的總薪資是否超過稅線判定，
+  // 須在合約遞減／到期標記前先算好，否則到期球員改計 cap hold 後總薪資會失真。
+  const overTaxByTeam = new Map<string, boolean>();
+  for (const t of league.teams) {
+    const payroll = teamPayrollForSeason(t, league.players, fromSeason).payroll;
+    overTaxByTeam.set(t.id, payroll > taxLineForSeason(fromSeason));
+  }
+
+  // 合約：yearsRemaining−1；1→0 者列為本季到期（人留在隊上，階段 4 才處理）。
+  // 階段 4（salaryByYear 維護）：
+  // - 遞減後仍 ≥1 年：salaryByYear／guaranteed 移出已打完的一年（索引 0 永遠是當季），
+  //   annualSalaries 同步；球員快照年薪同步更新為新賽季年薪。
+  // - 遞減到 0（到期）：salaryByYear 保留最後一年年薪（offseason 顯示「上季年薪」、
+  //   QO 與 cap hold 皆由此讀取，不可清空），guaranteed 清空；球員快照寫入
+  //   expired 標記與 lastSalary（teamPayroll／capHoldAmount 據此判定到期）。
   const expired: ExpiredContract[] = [];
+  const playerById = new Map(league.players.map((p) => [p.id, p]));
   for (const c of league.contracts ?? []) {
     if (typeof c.yearsRemaining === 'number' && c.yearsRemaining >= 1) {
       c.yearsRemaining -= 1;
-      if (c.yearsRemaining === 0) {
+      const player = playerById.get(c.playerId);
+      const snap = player
+        ? ((player as unknown as Record<string, unknown>).contract as Record<string, unknown> | undefined)
+        : undefined;
+      if (c.yearsRemaining >= 1) {
+        if (Array.isArray(c.salaryByYear) && c.salaryByYear.length > 0) c.salaryByYear.shift();
+        if (Array.isArray(c.guaranteed) && c.guaranteed.length > 0) c.guaranteed.shift();
+        c.annualSalaries = [...(c.salaryByYear ?? [])];
+        if (snap && typeof snap === 'object' && c.salaryByYear.length > 0) {
+          snap.salary2026_27 = c.salaryByYear[0];
+        }
+      } else {
         expired.push({ playerId: c.playerId, teamId: c.teamId, contractId: c.id });
+        c.guaranteed = [];
+        if (snap && typeof snap === 'object') {
+          snap.expired = true;
+          if (c.salaryByYear.length > 0) snap.lastSalary = c.salaryByYear[0];
+        }
       }
     }
   }
@@ -136,10 +181,29 @@ export function rolloverSeason(league: League, rng: Rng): RolloverResult {
     decrementPlayerContractSnapshot(p);
   }
 
+  // 階段 4：合約的 Bird 年數與球員 yearsInTeam 同步（連續在隊年數）。
+  for (const c of league.contracts ?? []) {
+    const p = playerById.get(c.playerId);
+    if (p && p.teamId === c.teamId) {
+      c.birdYears = p.yearsInTeam;
+      c.birdRights = p.yearsInTeam >= 3 ? 'full' : p.yearsInTeam === 2 ? 'early' : p.yearsInTeam === 1 ? 'nonBird' : 'none';
+    }
+  }
+
   // 戰績歸零（舊戰績已在 SeasonHistory.teamRecords 內）
   for (const t of league.teams) {
     t.wins = 0;
     t.losses = 0;
+    // 階段 4：死錢認列年數 −1（到期者移除）；中產例外每季重置；
+    // 重複納稅年數以上季是否超稅更新（換季前已算好，見本函式開頭）。
+    if (Array.isArray(t.deadMoney)) {
+      t.deadMoney = t.deadMoney
+        .map((e) => ({ ...e, seasonsRemaining: e.seasonsRemaining - 1 }))
+        .filter((e) => e.seasonsRemaining >= 1);
+    }
+    t.exceptionsUsed = {};
+    const prevRepeater = typeof t.repeaterTaxYears === 'number' ? t.repeaterTaxYears : 0;
+    t.repeaterTaxYears = overTaxByTeam.get(t.id) === true ? prevRepeater + 1 : 0;
   }
 
   // 新賽季：開幕日前一天、preseason、新賽程；seasonHistory 保留累積
@@ -167,7 +231,13 @@ export function rolloverSeason(league: League, rng: Rng): RolloverResult {
 
 /** 由球員名單的合約快照建出 League.contracts（見 runSeason.ts buildLeagueFromRoster 的說明）：
  * 只有 teamId 非 null 且合約年數已知（yearsRemaining 為數字）的球員才建；
- * annualSalaries 只有當季年薪（匯入資料無未來年薪，階段 4 補）。 */
+ * annualSalaries 只填已知年薪（通常只有當季 1 筆，沿用舊行為）；
+ * salaryByYear 為階段 4 正規欄位，補到 yearsRemaining 長度（未知未來年薪以
+ * 當季年薪重複填補；0 年缺口保留 1 筆當季薪資；年薪未知者留空，讀檔時 normalize 補底薪）。
+ * Bird 權利由 yearsInTeam 推斷；匯入資料的例外與未來年薪皆未知，故 contractSource 為 'estimated'。
+ * 階段 4 整合：快照若帶有階段 4 欄位（contract.salaryByYear／playerOption／
+ * teamOption／noTradeClause／guaranteed／contractSource，見 scripts/apply-contracts.ts），
+ * 直接採用，不再以預設值覆蓋；舊快照無此等欄位時維持舊行為。 */
 export function contractsFromRoster(
   players: Array<{
     id: string;
@@ -175,7 +245,17 @@ export function contractsFromRoster(
     contractYearsRemaining?: number | null;
     salary2026_27?: number | null;
     contractType?: string;
-    contract?: { yearsRemaining?: number | null; salary2026_27?: number | null } | null;
+    yearsInTeam?: number;
+    contract?: {
+      yearsRemaining?: number | null;
+      salary2026_27?: number | null;
+      salaryByYear?: number[] | null;
+      playerOption?: boolean | null;
+      teamOption?: boolean | null;
+      noTradeClause?: boolean | null;
+      guaranteed?: boolean | boolean[] | null;
+      contractSource?: 'real' | 'estimated' | null;
+    } | null;
   }>,
 ): Contract[] {
   const out: Contract[] = [];
@@ -184,20 +264,49 @@ export function contractsFromRoster(
     const years = p.contract?.yearsRemaining ?? p.contractYearsRemaining ?? null;
     if (typeof years !== 'number') continue;
     const salary = p.contract?.salary2026_27 ?? p.salary2026_27 ?? null;
+    const isTwoWay = p.contractType === 'twoWay';
+    const birdYears = typeof p.yearsInTeam === 'number' ? Math.max(0, p.yearsInTeam) : 0;
+    // 階段 4 快照欄位（有才用，無則退回舊預設）：
+    const snapByYear = Array.isArray(p.contract?.salaryByYear)
+      ? (p.contract.salaryByYear as number[]).filter((n) => typeof n === 'number' && Number.isFinite(n))
+      : [];
+    const salaryByYear = snapByYear.length > 0
+      ? [...snapByYear]
+      : salary === null ? [] : Array.from({ length: Math.max(years, 1) }, () => salary);
+    // salaryByYear 補到 years 長度（未知未來年薪以最後已知年薪重複填補；0 年缺口保留 1 筆）。
+    if (years === 0) {
+      salaryByYear.length = salaryByYear.length > 0 ? 1 : 0;
+    } else {
+      const last = salaryByYear[salaryByYear.length - 1];
+      while (salaryByYear.length < years && typeof last === 'number') salaryByYear.push(last);
+      if (salaryByYear.length > years) salaryByYear.length = years;
+    }
+    const snapGuaranteed = p.contract?.guaranteed;
+    const guaranteed = Array.isArray(snapGuaranteed)
+      ? Array.from({ length: Math.max(years, 0) }, (_, i) => snapGuaranteed[i] ?? snapGuaranteed[snapGuaranteed.length - 1] ?? true)
+      : typeof snapGuaranteed === 'boolean'
+        ? Array.from({ length: Math.max(years, 0) }, () => snapGuaranteed)
+        : Array.from({ length: Math.max(years, 0) }, () => true);
     out.push({
       id: `contract-${p.id}`,
       playerId: p.id,
       teamId: p.teamId,
-      type: (p.contractType === 'twoWay' ? 'twoWay' : 'standard') as Contract['type'],
+      type: (isTwoWay ? 'twoWay' : 'standard') as Contract['type'],
       annualSalaries: salary === null ? [] : [salary],
+      salaryByYear,
       yearsRemaining: years,
-      guaranteed: true,
-      playerOption: false,
-      teamOption: false,
-      noTradeClause: false,
+      guaranteed,
+      guaranteeDate: null,
+      playerOption: p.contract?.playerOption === true,
+      teamOption: p.contract?.teamOption === true,
+      noTradeClause: p.contract?.noTradeClause === true,
       signedOn: null,
       acquiredOn: null,
       deadMoney: 0,
+      signingException: isTwoWay ? 'twoWay' : null,
+      birdRights: birdYears >= 3 ? 'full' : birdYears === 2 ? 'early' : birdYears === 1 ? 'nonBird' : 'none',
+      birdYears,
+      contractSource: p.contract?.contractSource === 'real' ? 'real' : 'estimated',
     });
   }
   return out;

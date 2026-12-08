@@ -207,8 +207,23 @@ export function toPlayoffBracketResult(
 
 export function buildLeagueFromRoster(
   players: Player[],
-  opts: { id?: string; name?: string; userTeamId?: string; seed?: number } = {},
+  opts: {
+    id?: string;
+    name?: string;
+    userTeamId?: string;
+    seed?: number;
+    /** 開季死錢（階段 4 整合：contracts-2025-26.json 的 lastKnownDeadCap2026_27，
+     * 見 data/roster-2026-27.json 頂層 deadMoney；未傳時各隊死錢為空）。
+     * 寫入 Team.deadMoney，換季時認列年數 −1（見 rollover.ts）。 */
+    deadMoney?: Array<{ teamId: string; playerId: string; amount: number; seasonsRemaining: number }>;
+  } = {},
 ): League {
+  const deadByTeam = new Map<string, Array<{ playerId: string; amount: number; seasonsRemaining: number }>>();
+  for (const e of opts.deadMoney ?? []) {
+    const list = deadByTeam.get(e.teamId) ?? [];
+    list.push({ playerId: e.playerId, amount: e.amount, seasonsRemaining: e.seasonsRemaining });
+    deadByTeam.set(e.teamId, list);
+  }
   const teams: Team[] = TEAMS_META.map((t) => ({
     id: t.id,
     name: t.name,
@@ -218,8 +233,14 @@ export function buildLeagueFromRoster(
     division: t.division,
     city: t.city,
     colors: { primary: '#000000', secondary: '#ffffff' },
-    rosterIds: players.filter((p) => p.teamId === t.id).map((p) => p.id),
-    twoWayIds: [],
+    // 標準名單與雙向名單分開：contractType === 'twoWay' 者進 twoWayIds，
+    // 其餘進 rosterIds。舊版把全部球員塞進 rosterIds，導致 standardCountOf
+    // 把雙向球員也算成標準名單（17–19 人），開季檢查永遠過不了
+    // （階段 4 整合修正；比賽輪替仍以 teamId 選人，不受影響）。
+    rosterIds: players.filter((p) => p.teamId === t.id && (p as { contractType?: string }).contractType !== 'twoWay').map((p) => p.id),
+    twoWayIds: players.filter((p) => p.teamId === t.id && (p as { contractType?: string }).contractType === 'twoWay').map((p) => p.id),
+    gLeagueIds: [],
+    deadMoney: deadByTeam.get(t.id) ?? [],
     gLeagueIds: [],
     tactics: {
       pace: 50,

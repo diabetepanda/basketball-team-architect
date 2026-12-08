@@ -1,0 +1,233 @@
+{
+  "generatedAt": "2026-12-08T13:32:27.988Z",
+  "players": 585,
+  "real": 435,
+  "twoWayEstimated": 92,
+  "estimatedStandard": 1,
+  "freeAgentUntouched": 57,
+  "reclassifiedToStandard": 0,
+  "changedSalary": 0,
+  "changedYears": 0,
+  "csvChanged": 0,
+  "deadMoneyEntries": 16,
+  "deadMoney": [
+    {
+      "teamId": "ATL",
+      "playerId": "BOS-devin-carter",
+      "amount": 5158080,
+      "seasonsRemaining": 1
+    },
+    {
+      "teamId": "CHA",
+      "playerId": "DEN-ryan-nembhard",
+      "amount": 2150917,
+      "seasonsRemaining": 1
+    },
+    {
+      "teamId": "CHA",
+      "playerId": "FA-pat-connaughton",
+      "amount": 3815861,
+      "seasonsRemaining": 1
+    },
+    {
+      "teamId": "CHA",
+      "playerId": "FA-rob-dillingham",
+      "amount": 6889320,
+      "seasonsRemaining": 1
+    },
+    {
+      "teamId": "CLE",
+      "playerId": "DEN-cam-whitmore",
+      "amount": 1819437,
+      "seasonsRemaining": 3
+    },
+    {
+      "teamId": "DET",
+      "playerId": "FA-gary-harris",
+      "amount": 3815861,
+      "seasonsRemaining": 1
+    },
+    {
+      "teamId": "LAC",
+      "playerId": "MIN-johni-broome",
+      "amount": 2150917,
+      "seasonsRemaining": 1
+    },
+    {
+      "teamId": "LAL",
+      "playerId": "NYK-dalton-knecht",
+      "amount": 4201080,
+      "seasonsRemaining": 1
+    },
+    {
+      "teamId": "MEM",
+      "playerId": "CHI-jordan-hawkins",
+      "amount": 7021895,
+      "seasonsRemaining": 1
+    },
+    {
+      "teamId": "MEM",
+      "playerId": "DAL-walter-clayton-jr",
+      "amount": 4190520,
+      "seasonsRemaining": 1
+    },
+    {
+      "teamId": "MEM",
+      "playerId": "MEM-lawson-lovering",
+      "amount": 125581,
+      "seasonsRemaining": 1
+    },
+    {
+      "teamId": "MEM",
+      "playerId": "OKC-micah-peavy",
+      "amount": 2150917,
+      "seasonsRemaining": 1
+    },
+    {
+      "teamId": "MIN",
+      "playerId": "FA-john-konchar",
+      "amount": 2055000,
+      "seasonsRemaining": 3
+    },
+    {
+      "teamId": "PHX",
+      "playerId": "FA-haywood-highsmith",
+      "amount": 1000000,
+      "seasonsRemaining": 1
+    },
+    {
+      "teamId": "PHX",
+      "playerId": "GL-ej-liddell",
+      "amount": 706898,
+      "seasonsRemaining": 1
+    },
+    {
+      "teamId": "UTA",
+      "playerId": "FA-tony-bradley",
+      "amount": 2449421,
+      "seasonsRemaining": 1
+    }
+  ],
+  "overStandardRoster": [
+    [
+      "MIL",
+      16
+    ],
+    [
+      "LAC",
+      16
+    ]
+  ],
+  "overTwoWay": [
+    [
+      "SAC",
+      4
+    ],
+    [
+      "WAS",
+      4
+    ],
+    [
+      "MEM",
+      4
+    ]
+  ],
+  "standardCount": {
+    "ATL": 15,
+    "BOS": 14,
+    "BKN": 15,
+    "CHA": 15,
+    "CHI": 14,
+    "CLE": 14,
+    "DET": 15,
+    "IND": 14,
+    "MIA": 14,
+    "MIL": 16,
+    "NYK": 14,
+    "ORL": 15,
+    "PHI": 14,
+    "TOR": 14,
+    "WAS": 14,
+    "DAL": 15,
+    "DEN": 14,
+    "GSW": 15,
+    "HOU": 14,
+    "LAC": 16,
+    "LAL": 15,
+    "MEM": 15,
+    "MIN": 14,
+    "NOP": 15,
+    "OKC": 15,
+    "PHX": 14,
+    "POR": 14,
+    "SAC": 14,
+    "SAS": 14,
+    "UTA": 15
+  },
+  "twoWayCount": {
+    "ATL": 3,
+    "BOS": 3,
+    "BKN": 3,
+    "IND": 3,
+    "MIA": 3,
+    "NYK": 3,
+    "DEN": 3,
+    "HOU": 3,
+    "MIN": 3,
+    "PHX": 3,
+    "POR": 3,
+    "SAC": 4,
+    "SAS": 3,
+    "CHI": 3,
+    "UTA": 3,
+    "PHI": 3,
+    "GSW": 3,
+    "MIL": 2,
+    "DET": 3,
+    "CHA": 3,
+    "ORL": 3,
+    "CLE": 3,
+    "WAS": 4,
+    "DAL": 3,
+    "MEM": 4,
+    "OKC": 3,
+    "LAC": 3,
+    "TOR": 3,
+    "LAL": 3,
+    "NOP": 3
+  },
+  "payrollByTeam": {
+    "ATL": 198503800,
+    "BOS": 198722406,
+    "BKN": 160105139,
+    "CHA": 170575884,
+    "CHI": 164314296,
+    "CLE": 208545283,
+    "DET": 193324469,
+    "IND": 206299934,
+    "MIA": 206935956,
+    "MIL": 162784896,
+    "NYK": 220398177,
+    "ORL": 220556840,
+    "PHI": 206643098,
+    "TOR": 201188888,
+    "WAS": 191462525,
+    "DAL": 177194561,
+    "DEN": 219140512,
+    "GSW": 219763627,
+    "HOU": 200412291,
+    "LAC": 188948233,
+    "LAL": 201332759,
+    "MEM": 133325679,
+    "MIN": 215327417,
+    "NOP": 199875620,
+    "OKC": 218062392,
+    "PHX": 187819837,
+    "POR": 191793695,
+    "SAC": 192643030,
+    "SAS": 196130556,
+    "UTA": 184038732
+  },
+  "totalPayroll": 5836170532,
+  "discrepanciesFixed": 21
+}
