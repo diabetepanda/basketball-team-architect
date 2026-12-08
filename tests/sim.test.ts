@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRng } from '../src/lib/rng.ts';
-import { simulateGame, type RotationPlan, type SimGameInput } from '../src/lib/sim.ts';
+import { simulateGame, canSimulate, type RotationPlan, type SimGameInput } from '../src/lib/sim.ts';
 import { BALANCE } from '../src/config.ts';
 import type { Player } from '../src/types.ts';
 
@@ -146,7 +146,9 @@ test('回合數：20 場每隊落在 90–108（延長賽每多一節放寬 12�
 });
 
 test('單場煙霧測試：一場完整比賽能跑完、四節比分加總等於總分、兩隊各 10 人', () => {
-  const { game } = simulateGame(makeGame('LAL', 'BOS', 42), createRng(42));
+  // 種子 43（原 42）：傾向改版後同一種子會打出不同比賽，種子 42 的 LAL–BOS 改為打延長賽；
+  // 煙霧測試只驗「一場完整比賽跑完」，改用 4 節結束的種子 43，斷言本身不變。
+  const { game } = simulateGame(makeGame('LAL', 'BOS', 43), createRng(43));
   assert.equal(game.status, 'final');
   assert.ok(game.homeScore! > 0 && game.awayScore! > 0);
   assert.equal(game.quarterScores!.home.length, 4, '例行賽應為四節（此場無延長賽）');
@@ -203,6 +205,26 @@ test('背靠背：第二場能正常跑完、不影響 box score 結構', () => 
   const { game } = simulateGame(makeGame('LAL', 'BOS', 42, true), createRng(42));
   assert.equal(game.status, 'final');
   assert.ok(game.homeScore! > 0 && game.awayScore! > 0);
+});
+
+test('輪替硬性把關：目標分鐘總和 ≠ 240 時拒絕執行，240 通過（canSimulate 供 UI 接按鈕）', () => {
+  // canSimulate：UI 接法——按鈕 disabled 用 ok，提示文字用 issues.join('；')
+  const good = makeGame('LAL', 'BOS', 42).home.rotation;
+  assert.deepEqual(canSimulate(good), { ok: true, issues: [] });
+  for (const badSum of [239, 241, 245]) {
+    const plan = { ...good, targetMinutes: { ...good.targetMinutes } };
+    const firstId = plan.starters[0];
+    plan.targetMinutes[firstId] = good.targetMinutes[firstId] + (badSum - 240);
+    const check = canSimulate(plan);
+    assert.equal(check.ok, false, `總和 ${badSum} 應不通過`);
+    assert.ok(check.issues.some((m) => m.includes(`${badSum}`)), `issues 應指出總和 ${badSum}，實際 ${check.issues.join('；')}`);
+    const input = makeGame('LAL', 'BOS', 42);
+    input.home.rotation = plan;
+    assert.throws(() => simulateGame(input, createRng(42)), /輪替目標分鐘不合法/, `總和 ${badSum} 的比賽應拒絕執行`);
+  }
+  // 240 通過：正常開打
+  const ok = simulateGame(makeGame('LAL', 'BOS', 42), createRng(42));
+  assert.equal(ok.game.status, 'final');
 });
 
 test('輪替契約：先發不是 5 人或輪替有未知球員時拋錯', () => {

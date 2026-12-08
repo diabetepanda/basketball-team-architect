@@ -6,7 +6,13 @@
  *   再逐回合模擬（持球 → 傳球／失誤 → 出手 → 籃板 → 犯規罰球 → 換人）。
  * - 亂數只用傳入的 Rng（createRng），絕不用 Math.random，
  *   同一種子、同一輸入 → 完全同一結果。
- * - 能力值一律用 32 項細項 ratings；Overall 只用於持球權重與換人優先順序。
+ * - 能力值一律用 32 項細項 ratings；Overall 只用於持球權重次要調節與換人優先順序。
+ * - 出手權重改用 Player.tendencies（usage＋五種出手比例，見 ratings.ts computeTendencies）：
+ *   持球／出手以 usage 為主加權，出手方式以傾向比例為主抽，能力值只作輕微調節。
+ *   舊版直接拿 threePct 換算的能力值當出手權重，中鋒會因三分命中率高就亂投三分（已修正）。
+ *   無 tendencies 的舊存檔／舊匯入，開場時以 computeTendencies 即時補算，不壞檔。
+ * - 輪替硬性把關：任一隊目標分鐘總和 ≠ 240 時拒絕執行（見 canSimulate）。
+ *   UI 接法：按鈕 disabled 用 canSimulate(plan).ok，提示文字用 issues.join('；')。
  * - 主場優勢以主隊命中率微幅加成實現，不直接加分。
  * - 所有平衡係數皆在 BALANCE.sim（src/config.ts），本檔不留散落常數；
  *   僅 QUARTER_MINUTES（NBA 規則 12 分鐘）與 MIN_QUARTER_REMAINING_FOR_SUB_SEC
@@ -14,7 +20,9 @@
  */
 
 import { BALANCE } from '../config.ts';
-import type { Game, GameEvent, Player, PlayerBoxScore, Position, Ratings } from '../types.ts';
+import type { Game, GameEvent, Player, PlayerBoxScore, PlayerTendencies, Position, Ratings } from '../types.ts';
+import { computeTendencies, estimateTeamPpg } from './ratings.ts';
+import { validateTargetMinutes } from './rotation.ts';
 import type { Rng } from './rng.ts';
 
 // ------------------------------------------------------------------ 規則／實作常數（非調校係數，留在本檔）
@@ -83,6 +91,8 @@ interface TeamState {
   input: SimTeamInput;
   isHome: boolean;
   byId: Map<string, Player>;
+  /** 每人出手傾向（開場解析一次：有 tendencies 就用，沒有就以 computeTendencies 補算） */
+  tendencies: Map<string, PlayerTendencies>;
   onCourt: string[];
   minutes: Map<string, number>; // 浮點分鐘（比賽中累計）
   box: Map<string, PlayerBoxScore>;
@@ -151,9 +161,32 @@ function toIntMinutes(floats: Map<string, number>, total: number): Map<string, n
   return base;
 }
 
+// ------------------------------------------------------------------ 輪替硬性把關
+/**
+ * 檢查輪替計畫能否模擬：目標分鐘總和必須為 240（另含 validateTargetMinutes 的
+ * 整數／0–48／無未知球員檢查）。UI 接法：按鈕 disabled 用 canSimulate(plan).ok，
+ * 提示文字用 issues.join('；')。
+ */
+export function canSimulate(plan: RotationPlan): { ok: boolean; issues: string[] } {
+  const issues: string[] = [];
+  if (plan.starters.length !== 5) {
+    issues.push(`先發必須為 5 人，實際為 ${plan.starters.length} 人`);
+  }
+  issues.push(...validateTargetMinutes(plan.targetMinutes, [...plan.starters, ...plan.benchOrder]));
+  return { ok: issues.length === 0, issues };
+}
+
 // ------------------------------------------------------------------ 主函式
 export function simulateGame(input: SimGameInput, rng: Rng, opts?: { includePlayByPlay?: boolean }): SimResult {
   const includePbp = opts?.includePlayByPlay ?? false;
+
+  // 輪替硬性把關：任一隊目標分鐘總和 ≠ 240 就拒絕執行（不靜默湊數、不開打才發現）
+  for (const side of [input.home, input.away]) {
+    const check = canSimulate(side.rotation);
+    if (!check.ok) {
+      throw new Error(`無法模擬：${side.teamId} 輪替目標分鐘不合法——${check.issues.join('；')}`);
+    }
+  }
 
   const home = makeTeamState(input.home, true);
   const away = makeTeamState(input.away, false);
@@ -232,26 +265,39 @@ export function simulateGame(input: SimGameInput, rng: Rng, opts?: { includePlay
   // ---------------------------------------------------------- 選人小工具
   const onCourtPlayers = (team: TeamState): Player[] => team.onCourt.map(id => team.byId.get(id)!);
 
+  /** 持球者：以 usage 為主加權抽（usage 是持球終結進攻的比重）；
+   * 權重公式 = usage × exp(0.5×usageSlope×(passingVision−75)) × exp(0.25×usageSlope×(overall−75))，
+   * 組織能力與 Overall 只作次要調節。舊版以 Overall 指數加權，會讓高 Overall 的長人
+   * （如 Jokic）持球比重過高、低 usage 的弱隊頭號得分手拿不到球。 */
+  const pickBallHandler = (team: TeamState): Player =>
+    weightedPick(rng, onCourtPlayers(team), p => {
+      const t = team.tendencies.get(p.id)!;
+      return t.usage
+        * Math.exp(BALANCE.sim.usageSlope * 0.5 * (p.ratings.passingVision - 75))
+        * Math.exp(BALANCE.sim.usageSlope * 0.25 * (p.overall - 75));
+    });
+
+  /** 傳球後的出手者：以 usage 為主加權抽；
+   * 權重公式 = usage × exp(0.5×usageSlope×(overall−75))，Overall 只作次要調節。
+   * 舊版以 Overall 指數加權再乘最高得分能力／75，會讓高 Overall 球員包辦出手，
+   * 弱隊頭號得分手（Overall 絕對值低但隊內 usage 高）分不到球。 */
+  const pickShooter = (team: TeamState, excludeId: string): Player => {
+    const pool = onCourtPlayers(team).filter(p => p.id !== excludeId);
+    const list = pool.length ? pool : onCourtPlayers(team);
+    return weightedPick(rng, list, p => {
+      const t = team.tendencies.get(p.id)!;
+      return t.usage * Math.exp(BALANCE.sim.usageSlope * 0.5 * (p.overall - 75));
+    });
+  };
+
   /**
    * 集中度權重：exp(usageSlope × (能力 − 75))，拉開球星與角色球員的差距。
    * 線性權重下球星只比角色球員多拿約 3 成球權，得分王僅約 21 分；
    * 指數權重讓高 Overall／高組織能力的球員真正主導進攻。
+   * （持球／出手已改用 usage 加權，此函式只留給助攻者挑選用。）
    */
   const usageWeight = (rating: number): number =>
     Math.exp(BALANCE.sim.usageSlope * (rating - 75));
-
-  /** 持球者：Overall 高、組織能力（passingVision）高者多持球。
-   * 組織能力以 usageSlope 一半的指數加權（線性 vision/75 會讓側翼分走太多球權，
-   * 主控助攻上不去；全斜率又會讓主控包辦六成以上球權）。 */
-  const pickBallHandler = (team: TeamState): Player =>
-    weightedPick(rng, onCourtPlayers(team), p => usageWeight(p.overall) * Math.exp(BALANCE.sim.usageSlope * 0.5 * (p.ratings.passingVision - 75)));
-
-  /** 傳球後的出手者：得分能力高者優先 */
-  const pickShooter = (team: TeamState, excludeId: string): Player => {
-    const pool = onCourtPlayers(team).filter(p => p.id !== excludeId);
-    const list = pool.length ? pool : onCourtPlayers(team);
-    return weightedPick(rng, list, p => usageWeight(p.overall) * (Math.max(p.ratings.threePoint, p.ratings.midRange, p.ratings.closeShot, p.ratings.layup) / 75));
-  };
 
   /** 助攻者：組織能力高者優先 */
   const pickAssister = (team: TeamState, shooterId: string): Player => {
@@ -281,23 +327,30 @@ export function simulateGame(input: SimGameInput, rng: Rng, opts?: { includePlay
     weightedPick(rng, onCourtPlayers(team), p => Math.exp(BALANCE.sim.reboundSlope * (effRating(p, key, team.minutes.get(p.id)!, team.input.isBackToBack) - 75)));
 
   /**
-   * 進攻方式：BALANCE.sim.playTypeWeights 為先驗，再依出手者各項得分能力加權，
-   * 讓射手多投三分、禁區球員多打低位，而不是中鋒亂投三分。
-   * 擋拆後出手再依切入／外線能力分流為切入／三分／中距離。
+   * 進攻方式：以該球員的傾向比例（tendencies）為主抽，能力值只作輕微調節
+   * （adj = clamp(1 + 0.2×(skill−75)/25, 0.8, 1.2)，見 BALANCE.sim.playTypeSkillAdj*）。
+   * 舊版以 BALANCE.sim.playTypeWeights × (能力值/75)，三分能力值 99 的中鋒
+   * （Kessler）會拿到與射手相近的三分權重，整季投 420 顆三分；新版傾向本身
+   * 已把長人三分壓到 ≤ 0.02，輕微調節翻不了盤。
+   * 擋拆後出手：以該球員切入／三分／中距離的傾向比例分流（同樣輕微調節）；
+   * 三分傾向 < 0.05 的球員擋拆後不外彈投三分（只切入／中距離），
+   * 避免不會投三分的長人靠擋拆分流偷到三分出手。
    */
-  const pickPlayType = (shooter: Player): PlayType => {
-    const w = BALANCE.sim.playTypeWeights;
-    const s = (v: number): number => v / 75;
+  const pickPlayType = (shooter: Player, team: TeamState): PlayType => {
+    const t = team.tendencies.get(shooter.id)!;
+    const adj = (v: number): number =>
+      clamp(1 + BALANCE.sim.playTypeSkillAdjSlope * (v - 75) / 25, BALANCE.sim.playTypeSkillAdjLow, BALANCE.sim.playTypeSkillAdjHigh);
     const skillThree = shooter.ratings.threePoint;
     const skillMid = shooter.ratings.midRange;
     const skillDrive = (shooter.ratings.layup + shooter.ratings.drivingDunk) / 2;
     const skillPost = (shooter.ratings.postControl + shooter.ratings.closeShot) / 2;
+    const skillPnr = (shooter.ratings.layup + shooter.ratings.ballHandle) / 2;
     const weights: Array<[PlayType | 'pickAndRoll', number]> = [
-      ['three', w.three * s(skillThree)],
-      ['midRange', w.midRange * s(skillMid)],
-      ['drive', w.drive * s(skillDrive)],
-      ['post', w.post * s(skillPost)],
-      ['pickAndRoll', w.pickAndRoll * s((skillDrive + skillThree) / 2)],
+      ['three', t.three * adj(skillThree)],
+      ['midRange', t.midRange * adj(skillMid)],
+      ['drive', t.drive * adj(skillDrive)],
+      ['post', t.post * adj(skillPost)],
+      ['pickAndRoll', t.pickAndRoll * adj(skillPnr)],
     ];
     const total = weights.reduce((a, [, x]) => a + x, 0);
     let roll = rng.next() * total;
@@ -306,15 +359,15 @@ export function simulateGame(input: SimGameInput, rng: Rng, opts?: { includePlay
       if (roll <= 0) {
         if (type === 'pickAndRoll') {
           const sub: Array<[PlayType, number]> = [
-            ['drive', 0.55 * s(skillDrive)],
-            ['three', 0.25 * s(skillThree)],
-            ['midRange', 0.2 * s(skillMid)],
+            ['drive', t.drive * adj(skillDrive)],
+            ['three', t.three < BALANCE.sim.pickAndRollMinThreeTendency ? 0 : t.three * adj(skillThree)],
+            ['midRange', t.midRange * adj(skillMid)],
           ];
           const subTotal = sub.reduce((a, [, x]) => a + x, 0);
           let r2 = rng.next() * subTotal;
-          for (const [t, wt] of sub) {
+          for (const [st, wt] of sub) {
             r2 -= wt;
-            if (r2 <= 0) return t;
+            if (r2 <= 0) return st;
           }
           return 'drive';
         }
@@ -429,7 +482,7 @@ export function simulateGame(input: SimGameInput, rng: Rng, opts?: { includePlay
     let chain = 0;
     let currentShooter = shooter;
     while (true) {
-      const playType = chain === 0 ? pickPlayType(currentShooter) : rng.chance(0.7) ? 'drive' : 'post';
+      const playType = chain === 0 ? pickPlayType(currentShooter, off) : rng.chance(0.7) ? 'drive' : 'post';
       const defender = pickDefender(off, def, currentShooter, playType);
       const shooterBox = off.box.get(currentShooter.id)!;
 
@@ -682,6 +735,26 @@ export function simulateGame(input: SimGameInput, rng: Rng, opts?: { includePlay
 }
 
 // ------------------------------------------------------------------ 內部建構
+/**
+ * 出手傾向解析：球員自帶 tendencies 就直接用（assemble.ts 產出或新存檔）；
+ * 舊存檔／舊匯入沒有時，以 computeTendencies 即時補算（不壞檔）。
+ * teamPpg 以輪替球員 2025-26 ppg 依目標分鐘加權估算（ppg × targetMinutes/mpg，
+ * 比率夾在 [0.3, 1.2]；無 mpg 者取 0.7）；全隊無數據時用聯盟平均 112。
+ */
+function resolveTeamTendencies(input: SimTeamInput): { tendencies: Map<string, PlayerTendencies>; teamPpg: number } {
+  const byId = new Map<string, Player>();
+  for (const p of input.players) byId.set(p.id, p);
+  const teamPpg = estimateTeamPpg(byId, input.rotation);
+  const tendencies = new Map<string, PlayerTendencies>();
+  for (const p of input.players) {
+    tendencies.set(
+      p.id,
+      p.tendencies ?? computeTendencies(p.position, p.stats2025_26 ?? {}, p.ratings, { teamPpg }),
+    );
+  }
+  return { tendencies, teamPpg };
+}
+
 function makeTeamState(input: SimTeamInput, isHome: boolean): TeamState {
   const byId = new Map<string, Player>();
   for (const p of input.players) byId.set(p.id, p);
@@ -691,13 +764,14 @@ function makeTeamState(input: SimTeamInput, isHome: boolean): TeamState {
   for (const id of [...input.rotation.starters, ...input.rotation.benchOrder]) {
     if (!byId.has(id)) throw new Error(`輪替中有未知球員 ${id}（${input.teamId}）`);
   }
+  const { tendencies } = resolveTeamTendencies(input);
   const minutes = new Map<string, number>();
   for (const id of [...input.rotation.starters, ...input.rotation.benchOrder]) minutes.set(id, 0);
   for (const id of Object.keys(input.rotation.targetMinutes)) {
     if (!minutes.has(id)) minutes.set(id, 0);
   }
   return {
-    input, isHome, byId, onCourt: [...input.rotation.starters],
+    input, isHome, byId, tendencies, onCourt: [...input.rotation.starters],
     minutes, box: new Map(), score: 0, possessions: 0, quarterStartScore: 0,
   };
 }

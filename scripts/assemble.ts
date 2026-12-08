@@ -4,7 +4,8 @@
  */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { validateRosterImport } from '../src/lib/validate.ts';
-import { enrichPlayer, estimatePotential } from '../src/lib/ratings.ts';
+import { enrichPlayer, estimatePotential, computeTendencies, estimateTeamPpg } from '../src/lib/ratings.ts';
+import { defaultRotation } from '../src/lib/rotation.ts';
 import { BALANCE, TEAMS_META } from '../src/config.ts';
 
 /** 雙向合約球員（研究筆記點名，不佔 15 人名單） */
@@ -202,6 +203,28 @@ const enriched = [...rawPlayers, ...poolPlayers, ...missingPlayers].map((p: any)
     salary2026_27: salaryKnown ? p.salary2026_27 : BALANCE.salary.twoWaySalary,
   };
 });
+
+// ---- 出手傾向（2026-12-08，階段 2 修正）：usage 需要同隊輪替得分上下文，故第二遍才算 ----
+// 每隊：以 defaultRotation 排輪替 → estimateTeamPpg 算同隊預期總得分 → 逐人算 tendencies；
+// 自由球員池／G League 池無球隊，以聯盟平均 112 估算。全部標「估算」，dataNotes 註明推算方式。
+const TENDENCY_NOTE = '出手傾向以 2025-26 數據＋位置先驗估算（usage／出手比例皆為估算，見 src/lib/ratings.ts computeTendencies）';
+for (const t of TEAMS_META) {
+  const teamPlayers = enriched.filter((p: any) => p.teamId === t.id);
+  if (teamPlayers.length === 0) continue;
+  const rotation = defaultRotation(teamPlayers);
+  const teamPpg = estimateTeamPpg(new Map(teamPlayers.map((p: any) => [p.id, p])), rotation);
+  for (const p of teamPlayers) {
+    p.tendencies = computeTendencies(p.position, p.stats2025_26 ?? {}, p.ratings, { teamPpg });
+    p.tendencySource = 'estimated';
+    p.dataNotes = p.dataNotes ? `${p.dataNotes}；${TENDENCY_NOTE}` : TENDENCY_NOTE;
+  }
+}
+for (const p of enriched.filter((p: any) => !p.teamId)) {
+  p.tendencies = computeTendencies(p.position, p.stats2025_26 ?? {}, p.ratings);
+  p.tendencySource = 'estimated';
+  p.dataNotes = p.dataNotes ? `${p.dataNotes}；${TENDENCY_NOTE}` : TENDENCY_NOTE;
+}
+console.log(`出手傾向：${enriched.filter((p: any) => p.tendencies).length} 人已算（全部標 estimated）`);
 
 // 每隊薪資統計
 const lines: string[] = ['# 名單品質報告（階段 1）', '', `產生時間：${new Date().toISOString()}`, `球員總數：${enriched.length}`, ''];

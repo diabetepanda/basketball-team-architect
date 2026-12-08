@@ -43,7 +43,56 @@ export const BALANCE = {
       C:  { scoring: 0.26, playmaking: 0.06, defense: 0.22, rebounding: 0.22, physical: 0.14, mental: 0.10 },
     } as Record<string, Record<'scoring' | 'playmaking' | 'defense' | 'rebounding' | 'physical' | 'mental', number>>,
   },
-  // 賽程（階段 2）：2026-27 例行賽，10 月下旬到 4 月中
+  // 出手傾向（階段 2 修正，見 src/lib/ratings.ts computeTendencies）
+  // 全部是「估算」：2025-26 真實數據只有場均得分／命中率，沒有 FGA／3PA／失誤等原始次數，
+  // 所以 usage 與出手比例只能推算，不能假裝是實測。
+  tendencies: {
+    defaultTeamPpg: 112, // 無同隊上下文時 usage 的分母（聯盟平均每隊每場得分）
+    // usage 公式：usage = clamp(usageBase + usagePerShare × (ppg / teamPpg), usageMin, usageMax)。
+    // 30 分得分手約 6＋85×30/112 ≈ 29；15 分約 17；8 分約 12；0 分取下限 8。
+    // 係數 85（而非 100）是因為高命中率的終結型長人（如 Kessler）得分效率高、
+    // 實際持球比重低於得分佔比，ppg 直接換算會高估他們的 usage。
+    usageBase: 6,
+    usagePerShare: 85,
+    usageMin: 8,
+    usageMax: 35,
+    // 無出賽數據者：usage 以 Overall 估算（usage = clamp(8 + (overall−60) × 0.35, 8, 28)），
+    // 75 分球員約 13、90 分約 19。
+    usageNoStatsPerOverall: 0.35,
+    usageNoStatsMax: 28,
+    // 位置先驗：五種出手方式佔比（加總為 1）。C 的三分不用先驗，改用下面的命中率訊號＋硬上限。
+    // 2026-12-08 校準：初版先驗（PG 三分 0.43）實測整季三分出手僅 32.0（目標 33–40）、
+    // FG% 49.1%（目標 45–48%）——三分太少、兩分太多；兩輪提高外線先驗
+    // （第二輪：PG／SG／SF／PF 三分再各 ＋0.02，改從切入扣）後 10 季平均回到全部目標內。
+    prior: {
+      PG: { three: 0.50, midRange: 0.11, drive: 0.23, post: 0.02, pickAndRoll: 0.14 },
+      SG: { three: 0.51, midRange: 0.12, drive: 0.21, post: 0.03, pickAndRoll: 0.13 },
+      SF: { three: 0.45, midRange: 0.13, drive: 0.24, post: 0.05, pickAndRoll: 0.13 },
+      PF: { three: 0.35, midRange: 0.13, drive: 0.18, post: 0.17, pickAndRoll: 0.17 },
+      C: { three: 0.04, midRange: 0.08, drive: 0.20, post: 0.45, pickAndRoll: 0.23 },
+    },
+    // 細項能力值微調：factor = clamp(0.7 + 0.6 × (skill−50)/50, 0.7, 1.3)。
+    // 能力值只作輕微調節，不可主導出手比例（舊 bug 就是拿 threePct 換算的能力值直接決定出手量）。
+    skillAdjLow: 0.7,
+    skillAdjHigh: 1.3,
+    // 長人三分（只用於 C）：three = threeBase + max(0, threePoint−40) × threePerRating，
+    // 再依 ppg 硬上限。命中率是「準不準」，不是「投多少」——
+    // Kessler 三分命中率 75%（5 場小樣本，任務背景為 48.1%）絕不能推出高三分佔比。
+    threeBase: 0.005,
+    threePerRating: 0.011,
+    threeRatingFloor: 40,
+    // C 三分硬上限：ppg < 15 → 0.01；15–18 → 0.10；≥ 18 → 0.30。
+    // 上限取 0.01（而非任務容許的 0.03）：實測 cap 0.02 時 Kessler 整季仍投 16 顆三分
+    // （傾向 0.017 × 約 850 次出手，含輕微能力調節），達不到「15 顆以下」的自查目標；
+    // 0.01 實測約 8 顆。真實 Kessler 約 0.2 顆／場（16 顆／季），0.01 是略低估的保守估算，
+    // 換取硬上限的可信度——小樣本命中率絕不能當出手量。
+    // 只有高得分長人（ppg ≥ 18 且 threePoint 高，如 Towns 類型）才放寬到約 0.25–0.30。
+    bigThreeCapLowPpg: 15,
+    bigThreeCapLow: 0.01,
+    bigThreeCapMidPpg: 18,
+    bigThreeCapMid: 0.10,
+    bigThreeCapHigh: 0.30,
+  },
   schedule: {
     seasonStart: '2026-10-21', // 2026-27 開幕日（週三）
     seasonEnd: '2027-04-11', // 例行賽最後一天（週日）
@@ -61,8 +110,8 @@ export const BALANCE = {
     possessionsBase: 101, // 每隊每場基準回合數（再依兩隊節奏微調）
     possessionsPaceRange: 3, // 節奏造成的回合數浮動 ±N
     homeAdvantagePts: 2.5, // 主場優勢（約 +2 至 +3 分，以命中率微調實現）
-    // 各進攻方式佔比（加總 1；擋拆後出手併入三種出手類型計算）
-    playTypeWeights: { three: 0.43, midRange: 0.14, drive: 0.24, post: 0.09, pickAndRoll: 0.10 },
+    // （2026-12-08 移除 playTypeWeights：各進攻方式佔比不再用全聯盟統一先驗，
+    //  改以每位球員的 tendencies（見 BALANCE.tendencies）為主抽，見 sim.ts pickPlayType。）
     // 命中率基準（再依出手者能力、防守者能力、疲勞調整）
     baseFgPct: { three: 0.37, midRange: 0.46, drive: 0.635, post: 0.575 },
     // 罰球對照：ratings.ts 換算為 freeThrow = 45 + ftPct × 55，
@@ -130,6 +179,15 @@ export const BALANCE = {
     blockRatingBase: 40,
     // 各進攻方式被阻攻的相對機率（切入／低位較易被蓋，三分較難）
     blockTypeMult: { three: 0.4, midRange: 0.7, drive: 1.3, post: 1.2 },
+    // 出手傾向 → 實際出手：能力值只作輕微調節（見 sim.ts pickPlayType）。
+    // adj = clamp(1 + playTypeSkillAdjSlope × (skill−75)/25, 0.8, 1.2)，
+    // 能力值 99 的球員該項權重最多 ×1.2，絕不能再像舊版那樣讓中鋒因三分能力值高就亂投三分。
+    playTypeSkillAdjSlope: 0.2,
+    playTypeSkillAdjLow: 0.8,
+    playTypeSkillAdjHigh: 1.2,
+    // 擋拆後分流：三分傾向低於此值的球員，擋拆後不外彈投三分（只切入／中距離），
+    // 避免不會投三分的長人靠擋拆分流偷到三分出手。
+    pickAndRollMinThreeTendency: 0.05,
   },
   // 交易 AI 防作弊（階段 5 用，階段 1 先定數字）
   trade: {

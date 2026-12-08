@@ -17,12 +17,7 @@
  *   再夾在 [Overall, 99]。這是「球探眼中的上限估計」，不是真值。
  */
 import { BALANCE } from '../config.ts';
-import type { Player, Position, Ratings } from '../types.ts';
-
-export interface SeasonStats {
-  gp?: number; mpg?: number; ppg?: number; rpg?: number; apg?: number;
-  spg?: number; bpg?: number; fgPct?: number; threePct?: number; ftPct?: number;
-}
+import type { Player, PlayerTendencies, Position, Ratings, SeasonStats } from '../types.ts';
 
 const clamp = (v: number, lo = 25, hi = 99) => Math.max(lo, Math.min(hi, Math.round(v)));
 /**
@@ -185,17 +180,149 @@ export function buildPlayerRatings(pos: Position, stats: SeasonStats, age: numbe
   return { ratings, overall, potential: estimatePotential(overall, age) };
 }
 
+// ------------------------------------------------------------------ 出手傾向（階段 2 修正）
+/**
+ * 出手傾向推算（全部標「估算」，見 Player.tendencySource）
+ * ============================================================
+ * 背景：2025-26 真實數據只有場均（ppg／命中率等），沒有 FGA／3PA／失誤等原始次數，
+ * 所以 usage 與出手比例只能推算。舊版 sim.ts 直接拿 threePct 換算的 threePoint 能力值
+ * 當出手權重，導致 Walker Kessler（三分命中率高達 75%，5 場小樣本）整季投 420 顆三分——
+ * 命中率是「準不準」，不是「投多少」，絕不能拿命中率當出手量。
+ *
+ * usage 公式：usage = clamp(6 + 85 × (ppg / teamPpg), 8, 35)。
+ * - 分母 teamPpg 是「同隊輪替球員依目標分鐘加權的預期總得分」（assemble.ts 算出），
+ *   無同隊上下文時用聯盟平均 112（BALANCE.tendencies.defaultTeamPpg）。
+ * - 係數 85（而非 100）：高命中率的終結型長人得分效率高，實際持球比重低於得分佔比，
+ *   ppg 直接換算會高估他們的 usage；85 是讓明星約 29–32、主力約 17–24、角色球員約 12–15
+ *   的經驗係數，可對照真實 NBA usage% 區間驗證。
+ * - 無出賽數據者：usage = clamp(8 + (overall−60) × 0.35, 8, 28)，以 Overall 估算。
+ *
+ * 出手比例：位置先驗（BALANCE.tendencies.prior）為底，細項能力值輕微調節
+ * （factor = clamp(0.7 + 0.6 × (skill−50)/50, 0.7, 1.3)，再正規化加總為 1）。
+ * 長人三分另有硬上限（見下）：C 且 ppg < 15 者三分佔比 ≤ 0.02，不管 threePct 多高；
+ * 只有高得分長人（ppg ≥ 18 且 threePoint 高，如 Towns 類型）才放寬到約 0.25–0.30。
+ */
+export interface TendencyTeamContext {
+  /** 同隊輪替球員依目標分鐘加權的預期總得分；未提供時以聯盟平均 112 估算 */
+  teamPpg?: number;
+}
+
+const clamp01 = (v: number): number => Math.max(0, Math.min(1, v));
+
+/** 能力值微調因子：50 分 → 0.7、75 分 → 1.0、99 分 → 1.3（見 BALANCE.tendencies） */
+function skillAdj(skill: number): number {
+  const t = BALANCE.tendencies;
+  return Math.max(t.skillAdjLow, Math.min(t.skillAdjHigh, 0.7 + 0.6 * (skill - 50) / 50));
+}
+
+export function computeTendencies(
+  position: Position,
+  stats: SeasonStats,
+  ratings: Ratings,
+  teamContext?: TendencyTeamContext,
+): PlayerTendencies {
+  const t = BALANCE.tendencies;
+  const ppg = stats.ppg ?? 0;
+  const hasStats = (stats.gp ?? 0) > 0 || ppg > 0 || (stats.mpg ?? 0) > 0;
+
+  // ---- usage ----
+  let usage: number;
+  if (hasStats && ppg > 0) {
+    const teamPpg = teamContext?.teamPpg && teamContext.teamPpg > 0 ? teamContext.teamPpg : t.defaultTeamPpg;
+    usage = t.usageBase + t.usagePerShare * (ppg / teamPpg);
+  } else {
+    // 無數據：以 Overall 估算（ratings 是位置先驗換算的，Overall 亦同）
+    const overall = computeOverall(position, ratings);
+    usage = 8 + (overall - 60) * t.usageNoStatsPerOverall;
+  }
+  usage = Math.max(t.usageMin, Math.min(t.usageMax, usage));
+  if (!hasStats) usage = Math.min(usage, t.usageNoStatsMax);
+  usage = Math.round(usage * 10) / 10;
+
+  // ---- 出手比例 ----
+  const prior = t.prior[position];
+  const driveSkill = (ratings.layup + ratings.drivingDunk) / 2;
+  const postSkill = (ratings.postControl + ratings.closeShot) / 2;
+  const pnrSkill = (ratings.layup + ratings.ballHandle) / 2;
+  let three = prior.three * skillAdj(ratings.threePoint);
+  const midRange = prior.midRange * skillAdj(ratings.midRange);
+  const drive = prior.drive * skillAdj(driveSkill);
+  const post = prior.post * skillAdj(postSkill);
+  const pickAndRoll = prior.pickAndRoll * skillAdj(pnrSkill);
+
+  if (position === 'C') {
+    // 長人三分不用先驗×能力（先驗 0.04 × 99 分能力仍會衝到 0.05，且小樣本命中率不可信），
+    // 改用命中率訊號＋硬上限：threePoint 40 分以下視為不會投（0.005），每高 1 分加 0.011，
+    // 再依 ppg 硬上限——低得分長人不管多準都 ≤ 0.02。
+    three = t.threeBase + Math.max(0, ratings.threePoint - t.threeRatingFloor) * t.threePerRating;
+    const cap = ppg < t.bigThreeCapLowPpg ? t.bigThreeCapLow
+      : ppg < t.bigThreeCapMidPpg ? t.bigThreeCapMid
+      : t.bigThreeCapHigh;
+    three = Math.min(three, cap);
+  }
+
+  // 正規化（加總為 1；四捨五入後把餘差補進最大項，保證精確為 1）
+  const raw = { three, midRange, drive, post, pickAndRoll };
+  const total = raw.three + raw.midRange + raw.drive + raw.post + raw.pickAndRoll;
+  const keys = ['three', 'midRange', 'drive', 'post', 'pickAndRoll'] as const;
+  const out = {} as Record<(typeof keys)[number], number>;
+  let sum = 0;
+  let maxKey: (typeof keys)[number] = 'drive';
+  for (const k of keys) {
+    out[k] = Math.round(clamp01(raw[k] / total) * 1000) / 1000;
+    sum += out[k];
+    if (out[k] > out[maxKey]) maxKey = k;
+  }
+  out[maxKey] = Math.round((out[maxKey] + (1 - sum)) * 1000) / 1000;
+  return { usage, ...out };
+}
+
+/**
+ * 同隊輪替預期總得分（usage 的分母）：輪替球員 2025-26 ppg 依目標分鐘加權，
+ * ppg × targetMinutes/mpg，比率夾在 [0.3, 1.2]（無 mpg 者取 0.7）；
+ * 全隊無數據時回傳聯盟平均 112。sim.ts 與 assemble.ts 共用，避免兩邊公式分叉。
+ */
+export function estimateTeamPpg(
+  playersById: Map<string, { stats2025_26?: SeasonStats | null }>,
+  rotation: { starters: string[]; benchOrder: string[]; targetMinutes: Record<string, number> },
+): number {
+  let teamPpg = 0;
+  for (const id of [...rotation.starters, ...rotation.benchOrder]) {
+    const p = playersById.get(id);
+    if (!p) continue;
+    const s = p.stats2025_26 ?? {};
+    const ppg = s.ppg ?? 0;
+    if (ppg <= 0) continue;
+    const mpg = s.mpg ?? 0;
+    const ratio = mpg > 0
+      ? Math.max(0.3, Math.min(1.2, (rotation.targetMinutes[id] ?? 0) / mpg))
+      : 0.7;
+    teamPpg += ppg * ratio;
+  }
+  return teamPpg < 60 ? BALANCE.tendencies.defaultTeamPpg : teamPpg;
+}
+
 // 匯入時用：把 raw 球員補齊 ratings/overall/potential（有手填 ratings 就直接用手填的）
+// 2026-12-08：同時補算出手傾向（舊資料無 tendencies 時的相容路徑；teamContext 有同隊
+// 輪替得分時 usage 更準，沒給就用聯盟平均 112 估算）
 export function enrichPlayer(raw: {
   position: Position; age: number;
   stats2025_26?: SeasonStats | null; ratings?: Partial<Ratings> | null;
-}): { ratings: Ratings; overall: number; potential: number } {
-  if (raw.ratings && Object.keys(raw.ratings).length >= 1) {
-    const base = ratingsFromStats(raw.position, raw.stats2025_26 ?? {}, raw.age);
-    const merged = { ...base, ...raw.ratings } as Ratings;
-    const overall = computeOverall(raw.position, merged);
-    return { ratings: merged, overall, potential: estimatePotential(overall, raw.age) };
-  }
-  return buildPlayerRatings(raw.position, raw.stats2025_26 ?? {}, raw.age);
+  teamContext?: TendencyTeamContext;
+}): { ratings: Ratings; overall: number; potential: number; tendencies: PlayerTendencies; tendencySource: 'estimated' } {
+  const base = (() => {
+    if (raw.ratings && Object.keys(raw.ratings).length >= 1) {
+      const baseRatings = ratingsFromStats(raw.position, raw.stats2025_26 ?? {}, raw.age);
+      const merged = { ...baseRatings, ...raw.ratings } as Ratings;
+      const overall = computeOverall(raw.position, merged);
+      return { ratings: merged, overall, potential: estimatePotential(overall, raw.age) };
+    }
+    return buildPlayerRatings(raw.position, raw.stats2025_26 ?? {}, raw.age);
+  })();
+  return {
+    ...base,
+    tendencies: computeTendencies(raw.position, raw.stats2025_26 ?? {}, base.ratings, raw.teamContext),
+    tendencySource: 'estimated',
+  };
 }
 export type { Player };

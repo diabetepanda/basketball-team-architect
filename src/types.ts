@@ -44,6 +44,25 @@ export type RatingKey = keyof Ratings;
 
 export interface Badge { name: string; tier: BadgeTier; }
 
+/** 2025-26 真實場均數據（匯入／名單用；只供能力值與出手傾向推算，遊戲內不直接用） */
+export interface SeasonStats {
+  gp?: number; mpg?: number; ppg?: number; rpg?: number; apg?: number;
+  spg?: number; bpg?: number; fgPct?: number; threePct?: number; ftPct?: number;
+}
+
+/**
+ * 出手傾向（階段 2 修正，全部標「估算」）
+ * - usage：使用率（約 8–35），代表該球員持球終結進攻的比重（出手＋失誤＋造罰球），
+ *   用 2025-26 ppg 佔同隊輪替得分的比重推算（見 ratings.ts computeTendencies）。
+ * - three／midRange／drive／post／pickAndRoll：五種出手方式佔比，加總為 1；
+ *   以位置先驗為底，再以細項能力值微調；長人三分有硬上限（小樣本命中率絕不能當出手量）。
+ * - 舊存檔／舊匯入若無此欄位，模擬端會以 computeTendencies 即時補算（見 sim.ts），不壞檔。
+ */
+export interface PlayerTendencies {
+  usage: number;
+  three: number; midRange: number; drive: number; post: number; pickAndRoll: number;
+}
+
 export interface Injury {
   id: string; playerId: string;
   description: string; severity: InjurySeverity;
@@ -95,6 +114,12 @@ export interface Player {
   trainingFocus: RatingKey | 'balanced' | null;
   targetMinutes: number; /** 目標上場時間 */
   isUntouchable: boolean; /** 玩家標記「不可觸碰」（階段 5 交易用） */
+  /** 2025-26 真實場均數據（名單匯入時帶入；遊戲內只供傾向推算等參考用） */
+  stats2025_26?: SeasonStats | null;
+  /** 出手傾向（見 PlayerTendencies）；無此欄位時模擬端即時補算 */
+  tendencies?: PlayerTendencies;
+  /** 出手傾向來源：目前全部都是估算（由 2025-26 數據＋位置先驗推算） */
+  tendencySource?: 'estimated';
   // 來源與可信度（階段 1 誠實標示用）
   dataSource: 'verified' | 'estimated' | 'unknown';
   dataNotes: string | null;
