@@ -310,7 +310,10 @@ export function simulateGame(input: SimGameInput, rng: Rng, opts?: { includePlay
   const pickDefender = (off: TeamState, def: TeamState, shooter: Player, playType: PlayType): Player => {
     const defKey: keyof Ratings = playType === 'three' || playType === 'midRange' ? 'perimeterDefense' : 'interiorDefense';
     const shootPosIdx = POSITION_ORDER.indexOf(shooter.position);
-    const candidates = onCourtPlayers(def);
+    // 已 6 犯者不應再防守（換人會在回合後處理）；有其他人選時先排除
+    const allDef = onCourtPlayers(def);
+    const eligible = allDef.filter(p => (def.box.get(p.id)?.fouls ?? 0) < 6);
+    const candidates = eligible.length ? eligible : allDef;
     candidates.sort((a, b) => {
       const da = Math.abs(POSITION_ORDER.indexOf(a.position) - shootPosIdx);
       const db = Math.abs(POSITION_ORDER.indexOf(b.position) - shootPosIdx);
@@ -443,7 +446,9 @@ export function simulateGame(input: SimGameInput, rng: Rng, opts?: { includePlay
 
     // 一般犯規（不中斷回合，只記在犯規者身上）
     if (rng.chance(BALANCE.sim.nonShootingFoulRate)) {
-      const fouler = rng.pick(onCourtPlayers(def));
+      const defPool = onCourtPlayers(def);
+      const foulPool = defPool.filter(p => (def.box.get(p.id)?.fouls ?? 0) < 6);
+      const fouler = rng.pick(foulPool.length ? foulPool : defPool);
       def.box.get(fouler.id)!.fouls += 1;
       logEvent('foul', q, clockSec, `${fouler.name} 犯規`, fouler.id, def.input.teamId, 0);
     }
@@ -579,17 +584,31 @@ export function simulateGame(input: SimGameInput, rng: Rng, opts?: { includePlay
    * 場上超前最多者與板凳落後最多者差距超過門檻就換人。
    */
   const rotationCheck = (team: TeamState, elapsedMin: number, gameLengthMin: number, q: number, quarterRemainingSec: number): void => {
-    if (quarterRemainingSec < MIN_QUARTER_REMAINING_FOR_SUB_SEC) return;
     // 候選上場者 = 所有不在場上的輪替球員（含先前被換下的先發，不只 benchOrder）
     const allRotation = [...team.input.rotation.starters, ...team.input.rotation.benchOrder];
-    const offCourt = allRotation.filter(id => !team.onCourt.includes(id));
+    const foulsOf = (id: string): number => team.box.get(id)?.fouls ?? 0;
+    // 6 犯離場：強制換人（不受本節剩餘時間限制），換上未犯滿且目標分鐘最高者
+    for (let i = 0; i < team.onCourt.length; i++) {
+      if (foulsOf(team.onCourt[i]) < 6) continue;
+      const cands = allRotation.filter(id => !team.onCourt.includes(id) && foulsOf(id) < 6)
+        .sort((a, b) => (team.input.rotation.targetMinutes[b] ?? 0) - (team.input.rotation.targetMinutes[a] ?? 0));
+      if (cands.length === 0) break;
+      const outPlayer = team.byId.get(team.onCourt[i])!;
+      team.onCourt[i] = cands[0];
+      const inPlayer = team.byId.get(cands[0])!;
+      logEvent('substitution', q, quarterRemainingSec, `換人：${outPlayer.name} 六犯離場，${inPlayer.name} 上場`, cands[0], team.input.teamId, 0);
+    }
+    if (quarterRemainingSec < MIN_QUARTER_REMAINING_FOR_SUB_SEC) return;
+    const offCourt = allRotation.filter(id => !team.onCourt.includes(id) && foulsOf(id) < 6);
     if (offCourt.length === 0) return;
     const scale = gameLengthMin / 48;
     const expected = (id: string): number => (team.input.rotation.targetMinutes[id] ?? 0) * scale * (elapsedMin / gameLengthMin);
     let outId: string | null = null;
     let outAhead = 0;
     for (const id of team.onCourt) {
-      const ahead = team.minutes.get(id)! - expected(id);
+      // 犯規麻煩：犯規越多越早被換下（前三節尤其明顯）
+      const foulTrouble = elapsedMin < 36 ? Math.max(0, foulsOf(id) - 3) * 0.5 : 0;
+      const ahead = team.minutes.get(id)! - expected(id) + foulTrouble;
       if (ahead > outAhead) {
         outAhead = ahead;
         outId = id;

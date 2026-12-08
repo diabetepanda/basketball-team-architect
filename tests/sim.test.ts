@@ -82,9 +82,11 @@ function assertBoxScoreSums(game: ReturnType<typeof simulateGame>['game'], input
     for (const r of rows) {
       assert.equal(r.offReb + r.defReb, r.rebounds, `${game.id} ${r.playerId} 進攻＋防守籃板應等於總籃板`);
       assert.ok(r.minutes > 0, `${game.id} ${r.playerId} 有上場就應有分鐘數`);
+      assert.ok(r.fouls <= 6, `${game.id} ${r.playerId} 犯規 ${r.fouls} 超過 6 次上限`);
     }
     // 例行賽：每人實際分鐘應接近目標分鐘（容忍 ±rotationMinutesTolerance）
-    if (otCount === 0) {
+    // 整隊有人六犯離場時，分鐘會重新分配（離場者少打、替補多打），豁免容忍檢查
+    if (otCount === 0 && !rows.some(r => r.fouls >= 6)) {
       const rotation = side === 'home' ? input.home.rotation : input.away.rotation;
       for (const r of rows) {
         const dev = Math.abs(r.minutes - rotation.targetMinutes[r.playerId]);
