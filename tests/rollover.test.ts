@@ -96,7 +96,7 @@ function mkContract(playerId: string, teamId: string, yearsRemaining: number): C
     // guaranteed 長度 = yearsRemaining（0 年者為空陣列，與 normalizeContract 一致）。
     guaranteed: Array.from({ length: yearsRemaining }, () => true),
     guaranteeDate: null,
-    playerOption: false, teamOption: false, noTradeClause: false,
+    playerOption: false, teamOption: false, optionYear: null, noTradeClause: false,
     signedOn: null, acquiredOn: null, deadMoney: 0,
     signingException: null, birdRights: 'none', birdYears: 0, contractSource: 'estimated',
   };

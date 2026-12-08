@@ -9,8 +9,9 @@
  *
  * 已知資料狀態（套用後、開季前，見 scripts/apply-contracts-report.json）：
  * - LAC、MIL 標準名單 16 人（Nance／Miller 依 BRef 改判為標準合約所致），
- *   其餘 28 隊 14–15 人；MEM、SAC、WAS 雙向 4 人，其餘 3 人。
- *   開季第一季的 gate 會列出這 5 隊；第一季打完、合約到期釋出後，
+ *   SAC、WAS 標準名單 15 人（Cardwell／Vukcevic 依 2026-12-08 選項稽核
+ *   改判為標準合約所致），其餘 26 隊 14–15 人；僅 MEM 雙向 4 人，其餘 3 人。
+ *   開季第一季的 gate 會列出這 3 隊；第一季打完、合約到期釋出後，
  *   休賽期補滿流程會把名單帶回 14–15 人（見本檔第 2 項斷言）。
  */
 import assert from 'node:assert/strict';
@@ -85,6 +86,31 @@ test('整合：合約套用——重點球員年薪／年限／來源正確', ()
   assert.equal(verified, 435);
 });
 
+test('整合：被拒選項年陣列截斷——六名 2024 梯球員 2027-28 年不應留在合約內', () => {
+  // 2026-12-08 階段 4 修正回合裁決 1：六人的 2027-28 球隊選項皆於 2026-11-02
+  // 被拒絕（Hoops Rumors 總整理 2026-11-03；RealGM／NBC Sports 一致），
+  // 合約至 2026-27 季末到期；只改旗標會讓該年變保障年，故陣列截斷為 1 年。
+  // 研究檔 contracts-2025-26.json 的 salaries 亦同步截斷（Topic 早已是此寫法）。
+  const league = buildLeague();
+  const byId = new Map(league.contracts.map((c) => [c.playerId, c]));
+  const cases: Array<[string, number]> = [
+    ['CHA-tidjane-salaun', 8_237_880],
+    ['NYK-pacome-dadiet', 2_983_680],
+    ['DEN-daron-holmes-ii', 3_372_120],
+    ['MIN-cody-williams', 6_015_600],
+    ['NOP-aj-johnson', 3_237_120],
+    ['UTA-isaiah-collier', 2_763_960],
+  ];
+  for (const [id, firstYear] of cases) {
+    const c = byId.get(id)!;
+    assert.deepEqual(c.salaryByYear, [firstYear], id);
+    assert.equal(c.yearsRemaining, 1, id);
+    assert.equal(c.playerOption, false, id);
+    assert.equal(c.teamOption, false, id);
+    assert.equal(c.optionYear, null, id);
+  }
+});
+
 test('整合：合約套用——各隊薪資總額與獨立重算一致、死錢正確', () => {
   const league = buildLeague();
   // 獨立重算：研究檔 2026-27 年薪（標準合約者）＋死錢，按遊戲隊伍歸屬加總。
@@ -130,11 +156,12 @@ test('整合：聯盟建構——雙向球員進 twoWayIds、不佔標準名單'
       (p) => p.teamId === team.id && (p as { contractType?: string }).contractType !== 'twoWay',
     ).length, team.id);
   }
-  // 已知資料狀態：LAC、MIL 標準 16 人；MEM、SAC、WAS 雙向 4 人
+  // 已知資料狀態：LAC、MIL 標準 16 人；僅 MEM 雙向 4 人
+  // （SAC、WAS 雙向 4→3：Cardwell／Vukcevic 依 2026-12-08 選項稽核改判標準約）
   const overStd = league.teams.filter((t) => standardCountOf(t) > 15).map((t) => t.id).sort();
   assert.deepEqual(overStd, ['LAC', 'MIL']);
   const overTw = league.teams.filter((t) => t.twoWayIds.length > 3).map((t) => t.id).sort();
-  assert.deepEqual(overTw, ['MEM', 'SAC', 'WAS']);
+  assert.deepEqual(overTw, ['MEM']);
   // 其餘隊伍皆在規則內
   for (const team of league.teams) {
     if (overStd.includes(team.id)) continue;
@@ -152,7 +179,7 @@ test('整合：休賽期完整走完一輪——選項→QO→自由球員→補
   assert.equal(off.waitingForUser, false, '自動流程跑完不應停等');
   assert.ok(off.freeAgency.signed > 0, `自由球員市場應有成交，實際 ${off.freeAgency.signed}`);
   assert.ok(off.expiring.decisions.length > 0, '應有到期合約決定');
-  // 開季檢查：名單人數與雙向人數皆合法（第一季的 5 隊資料超編應已被到期釋出消化）
+  // 開季檢查：名單人數與雙向人數皆合法（第一季的 3 隊資料超編應已被到期釋出消化）
   const gate = canAdvanceToNextSeason(league);
   assert.equal(gate.ok, true, `開季檢查未通過：${gate.issues.join('；')}`);
   // 自由球員成交皆有合法合約：每張新合約皆通過 validateOffer 的年限／頂薪規則

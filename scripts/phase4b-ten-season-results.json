@@ -1,0 +1,5949 @@
+{
+  "generatedAt": "2026-12-08T15:30:02.190Z",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "seasons": [
+    {
+      "season": 2026,
+      "seed": 1,
+      "champion": "LAL",
+      "seconds": 11.4,
+      "cap": 164961000,
+      "taxLine": 200428000,
+      "minLine": 148465000,
+      "overTaxTeams": [
+        "CLE",
+        "IND",
+        "MIA",
+        "NYK",
+        "ORL",
+        "PHI",
+        "TOR",
+        "DEN",
+        "GSW",
+        "LAL",
+        "MIN",
+        "OKC"
+      ],
+      "belowFloorTeams": [
+        "MEM"
+      ],
+      "payrolls": [
+        {
+          "teamId": "ATL",
+          "payroll": 198503800,
+          "deadMoney": 5158080,
+          "capSpace": -33542800
+        },
+        {
+          "teamId": "BOS",
+          "payroll": 198722406,
+          "deadMoney": 0,
+          "capSpace": -33761406
+        },
+        {
+          "teamId": "BKN",
+          "payroll": 160105139,
+          "deadMoney": 0,
+          "capSpace": 4855861
+        },
+        {
+          "teamId": "CHA",
+          "payroll": 170575884,
+          "deadMoney": 12856098,
+          "capSpace": -5614884
+        },
+        {
+          "teamId": "CHI",
+          "payroll": 164314296,
+          "deadMoney": 0,
+          "capSpace": 646704
+        },
+        {
+          "teamId": "CLE",
+          "payroll": 208545283,
+          "deadMoney": 1819437,
+          "capSpace": -43584283
+        },
+        {
+          "teamId": "DET",
+          "payroll": 193324469,
+          "deadMoney": 3815861,
+          "capSpace": -28363469
+        },
+        {
+          "teamId": "IND",
+          "payroll": 206299934,
+          "deadMoney": 0,
+          "capSpace": -41338934
+        },
+        {
+          "teamId": "MIA",
+          "payroll": 206935956,
+          "deadMoney": 0,
+          "capSpace": -41974956
+        },
+        {
+          "teamId": "MIL",
+          "payroll": 162784896,
+          "deadMoney": 0,
+          "capSpace": 2176104
+        },
+        {
+          "teamId": "NYK",
+          "payroll": 220398177,
+          "deadMoney": 0,
+          "capSpace": -55437177
+        },
+        {
+          "teamId": "ORL",
+          "payroll": 220556840,
+          "deadMoney": 0,
+          "capSpace": -55595840
+        },
+        {
+          "teamId": "PHI",
+          "payroll": 206643098,
+          "deadMoney": 0,
+          "capSpace": -41682098
+        },
+        {
+          "teamId": "TOR",
+          "payroll": 201188888,
+          "deadMoney": 0,
+          "capSpace": -36227888
+        },
+        {
+          "teamId": "WAS",
+          "payroll": 194462525,
+          "deadMoney": 0,
+          "capSpace": -29501525
+        },
+        {
+          "teamId": "DAL",
+          "payroll": 177194561,
+          "deadMoney": 0,
+          "capSpace": -12233561
+        },
+        {
+          "teamId": "DEN",
+          "payroll": 219140512,
+          "deadMoney": 0,
+          "capSpace": -54179512
+        },
+        {
+          "teamId": "GSW",
+          "payroll": 219763627,
+          "deadMoney": 0,
+          "capSpace": -54802627
+        },
+        {
+          "teamId": "HOU",
+          "payroll": 200412291,
+          "deadMoney": 0,
+          "capSpace": -35451291
+        },
+        {
+          "teamId": "LAC",
+          "payroll": 188948233,
+          "deadMoney": 2150917,
+          "capSpace": -23987233
+        },
+        {
+          "teamId": "LAL",
+          "payroll": 201332759,
+          "deadMoney": 4201080,
+          "capSpace": -36371759
+        },
+        {
+          "teamId": "MEM",
+          "payroll": 133325679,
+          "deadMoney": 13488913,
+          "capSpace": 31635321
+        },
+        {
+          "teamId": "MIN",
+          "payroll": 215327417,
+          "deadMoney": 2055000,
+          "capSpace": -50366417
+        },
+        {
+          "teamId": "NOP",
+          "payroll": 199875620,
+          "deadMoney": 0,
+          "capSpace": -34914620
+        },
+        {
+          "teamId": "OKC",
+          "payroll": 218062392,
+          "deadMoney": 0,
+          "capSpace": -53101392
+        },
+        {
+          "teamId": "PHX",
+          "payroll": 187819837,
+          "deadMoney": 1706898,
+          "capSpace": -22858837
+        },
+        {
+          "teamId": "POR",
+          "payroll": 191793695,
+          "deadMoney": 0,
+          "capSpace": -26832695
+        },
+        {
+          "teamId": "SAC",
+          "payroll": 194793947,
+          "deadMoney": 0,
+          "capSpace": -29832947
+        },
+        {
+          "teamId": "SAS",
+          "payroll": 196130556,
+          "deadMoney": 0,
+          "capSpace": -31169556
+        },
+        {
+          "teamId": "UTA",
+          "payroll": 184038732,
+          "deadMoney": 2449421,
+          "capSpace": -19077732
+        }
+      ],
+      "payrollMedian": 198613103,
+      "payrollMin": 133325679,
+      "payrollMax": 220556840,
+      "salaryBands": [
+        {
+          "band": "93+",
+          "n": 13,
+          "mean": 48532832,
+          "median": 50105628
+        },
+        {
+          "band": "85-92",
+          "n": 45,
+          "mean": 34025341,
+          "median": 41240250
+        },
+        {
+          "band": "76-84",
+          "n": 217,
+          "mean": 13110742,
+          "median": 9523080
+        },
+        {
+          "band": "68-75",
+          "n": 163,
+          "mean": 4813016,
+          "median": 3086420
+        },
+        {
+          "band": "60-67",
+          "n": 0,
+          "mean": 0,
+          "median": 0
+        }
+      ],
+      "realBandComparison": [
+        {
+          "band": "90-99",
+          "n": 25,
+          "median": 50105628,
+          "realMedian2026_27": 50105628
+        },
+        {
+          "band": "85-89",
+          "n": 33,
+          "median": 39491282,
+          "realMedian2026_27": 40160643
+        },
+        {
+          "band": "80-84",
+          "n": 78,
+          "median": 19506098,
+          "realMedian2026_27": 19506097
+        },
+        {
+          "band": "76-79",
+          "n": 139,
+          "median": 6822000,
+          "realMedian2026_27": 6822000
+        },
+        {
+          "band": "72-75",
+          "n": 122,
+          "median": 3599580,
+          "realMedian2026_27": 3688320
+        },
+        {
+          "band": "68-71",
+          "n": 41,
+          "median": 2537526,
+          "realMedian2026_27": 2743309
+        }
+      ],
+      "offseason": {
+        "signed": 160,
+        "marketSigned": 160,
+        "fillSigned": 40,
+        "generatedCount": 60,
+        "shortfallDistributed": [
+          {
+            "teamId": "BKN",
+            "total": 22445040
+          },
+          {
+            "teamId": "LAC",
+            "total": 33382766
+          }
+        ],
+        "shortfallStillBelow": [],
+        "topFaFirstWaveSigned": 10,
+        "rfaDecisions": [],
+        "topFreeAgents": [
+          {
+            "playerId": "MIA-giannis-antetokounmpo",
+            "overall": 97,
+            "age": 32,
+            "fromTeamId": "MIA",
+            "expectedSalary": 46223929,
+            "signedTeamId": "MIA",
+            "firstYearSalary": 46223929,
+            "years": 4,
+            "firstWave": true,
+            "renewed": false,
+            "destination": "contender"
+          },
+          {
+            "playerId": "DEN-nikola-jokic",
+            "overall": 95,
+            "age": 32,
+            "fromTeamId": "DEN",
+            "expectedSalary": 46223929,
+            "signedTeamId": "DEN",
+            "firstYearSalary": 46223929,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "NYK-karl-anthony-towns",
+            "overall": 93,
+            "age": 31,
+            "fromTeamId": "NYK",
+            "expectedSalary": 46223929,
+            "signedTeamId": "NYK",
+            "firstYearSalary": 46223929,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "WAS-anthony-davis",
+            "overall": 92,
+            "age": 34,
+            "fromTeamId": "WAS",
+            "expectedSalary": 33383949,
+            "signedTeamId": "WAS",
+            "firstYearSalary": 33383949,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "other"
+          },
+          {
+            "playerId": "HOU-kevin-durant",
+            "overall": 92,
+            "age": 39,
+            "fromTeamId": "HOU",
+            "expectedSalary": 27819957,
+            "signedTeamId": "HOU",
+            "firstYearSalary": 27819957,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "other"
+          },
+          {
+            "playerId": "PHI-lebron-james",
+            "overall": 90,
+            "age": 42,
+            "fromTeamId": "PHI",
+            "expectedSalary": 27819957,
+            "signedTeamId": "MIL",
+            "firstYearSalary": 25595923,
+            "years": 4,
+            "firstWave": true,
+            "renewed": false,
+            "destination": "other"
+          },
+          {
+            "playerId": "POR-deni-avdija",
+            "overall": 89,
+            "age": 26,
+            "fromTeamId": "POR",
+            "expectedSalary": 35951945,
+            "signedTeamId": "POR",
+            "firstYearSalary": 35951945,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "IND-pascal-siakam",
+            "overall": 88,
+            "age": 33,
+            "fromTeamId": "IND",
+            "expectedSalary": 26707159,
+            "signedTeamId": "PHX",
+            "firstYearSalary": 26707159,
+            "years": 4,
+            "firstWave": true,
+            "renewed": false,
+            "destination": "contender"
+          },
+          {
+            "playerId": "SAS-stephon-castle",
+            "overall": 88,
+            "age": 22,
+            "fromTeamId": "SAS",
+            "expectedSalary": 37663942,
+            "signedTeamId": "SAS",
+            "firstYearSalary": 37663942,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "DAL-kyrie-irving",
+            "overall": 87,
+            "age": 35,
+            "fromTeamId": "DAL",
+            "expectedSalary": 22255966,
+            "signedTeamId": "SAC",
+            "firstYearSalary": 22255966,
+            "years": 4,
+            "firstWave": true,
+            "renewed": false,
+            "destination": "other"
+          }
+        ],
+        "starRetention": {
+          "expiring": 17,
+          "retained": 10,
+          "left": 7,
+          "details": [
+            {
+              "playerId": "IND-pascal-siakam",
+              "overall": 88,
+              "from": "IND",
+              "to": "PHX",
+              "retained": false
+            },
+            {
+              "playerId": "MIA-giannis-antetokounmpo",
+              "overall": 97,
+              "from": "MIA",
+              "to": "MIA",
+              "retained": true
+            },
+            {
+              "playerId": "MIL-tyler-herro",
+              "overall": 85,
+              "from": "MIL",
+              "to": "LAC",
+              "retained": false
+            },
+            {
+              "playerId": "NYK-karl-anthony-towns",
+              "overall": 93,
+              "from": "NYK",
+              "to": "NYK",
+              "retained": true
+            },
+            {
+              "playerId": "PHI-lebron-james",
+              "overall": 90,
+              "from": "PHI",
+              "to": "MIL",
+              "retained": false
+            },
+            {
+              "playerId": "WAS-anthony-davis",
+              "overall": 92,
+              "from": "WAS",
+              "to": "WAS",
+              "retained": true
+            },
+            {
+              "playerId": "DAL-kyrie-irving",
+              "overall": 87,
+              "from": "DAL",
+              "to": "SAC",
+              "retained": false
+            },
+            {
+              "playerId": "DEN-nikola-jokic",
+              "overall": 95,
+              "from": "DEN",
+              "to": "DEN",
+              "retained": true
+            },
+            {
+              "playerId": "GSW-jimmy-butler",
+              "overall": 85,
+              "from": "GSW",
+              "to": "GSW",
+              "retained": true
+            },
+            {
+              "playerId": "HOU-kevin-durant",
+              "overall": 92,
+              "from": "HOU",
+              "to": "HOU",
+              "retained": true
+            },
+            {
+              "playerId": "MEM-ty-jerome",
+              "overall": 86,
+              "from": "MEM",
+              "to": "SAC",
+              "retained": false
+            },
+            {
+              "playerId": "NOP-zion-williamson",
+              "overall": 87,
+              "from": "NOP",
+              "to": "NOP",
+              "retained": true
+            },
+            {
+              "playerId": "POR-damian-lillard",
+              "overall": 87,
+              "from": "POR",
+              "to": "SAC",
+              "retained": false
+            },
+            {
+              "playerId": "POR-deni-avdija",
+              "overall": 89,
+              "from": "POR",
+              "to": "POR",
+              "retained": true
+            },
+            {
+              "playerId": "POR-donovan-clingan",
+              "overall": 85,
+              "from": "POR",
+              "to": "POR",
+              "retained": true
+            },
+            {
+              "playerId": "SAC-domantas-sabonis",
+              "overall": 86,
+              "from": "SAC",
+              "to": "BKN",
+              "retained": false
+            },
+            {
+              "playerId": "SAS-stephon-castle",
+              "overall": 88,
+              "from": "SAS",
+              "to": "SAS",
+              "retained": true
+            }
+          ]
+        },
+        "violations": [],
+        "gateOk": true
+      },
+      "saveMB": 2.16
+    },
+    {
+      "season": 2027,
+      "seed": 2,
+      "champion": "GSW",
+      "seconds": 10.2,
+      "cap": 176508000,
+      "taxLine": 214458000,
+      "minLine": 158857000,
+      "overTaxTeams": [
+        "CLE",
+        "NYK",
+        "ORL",
+        "PHI",
+        "TOR",
+        "MIN",
+        "OKC",
+        "SAS"
+      ],
+      "belowFloorTeams": [],
+      "payrolls": [
+        {
+          "teamId": "ATL",
+          "payroll": 176436031,
+          "deadMoney": 0,
+          "capSpace": 71969
+        },
+        {
+          "teamId": "BOS",
+          "payroll": 179919951,
+          "deadMoney": 0,
+          "capSpace": -3411951
+        },
+        {
+          "teamId": "BKN",
+          "payroll": 158857000,
+          "deadMoney": 0,
+          "capSpace": 17651000
+        },
+        {
+          "teamId": "CHA",
+          "payroll": 167017885,
+          "deadMoney": 0,
+          "capSpace": 9490115
+        },
+        {
+          "teamId": "CHI",
+          "payroll": 174279608,
+          "deadMoney": 0,
+          "capSpace": 2228392
+        },
+        {
+          "teamId": "CLE",
+          "payroll": 238001791,
+          "deadMoney": 1819437,
+          "capSpace": -61493791
+        },
+        {
+          "teamId": "DET",
+          "payroll": 212988282,
+          "deadMoney": 0,
+          "capSpace": -36480282
+        },
+        {
+          "teamId": "IND",
+          "payroll": 176751880,
+          "deadMoney": 0,
+          "capSpace": -243880
+        },
+        {
+          "teamId": "MIA",
+          "payroll": 188231738,
+          "deadMoney": 0,
+          "capSpace": -11723738
+        },
+        {
+          "teamId": "MIL",
+          "payroll": 162612629,
+          "deadMoney": 0,
+          "capSpace": 13895371
+        },
+        {
+          "teamId": "NYK",
+          "payroll": 240711607,
+          "deadMoney": 0,
+          "capSpace": -64203607
+        },
+        {
+          "teamId": "ORL",
+          "payroll": 232104152,
+          "deadMoney": 0,
+          "capSpace": -55596152
+        },
+        {
+          "teamId": "PHI",
+          "payroll": 234167459,
+          "deadMoney": 0,
+          "capSpace": -57659459
+        },
+        {
+          "teamId": "TOR",
+          "payroll": 235145427,
+          "deadMoney": 1737507,
+          "capSpace": -58637427
+        },
+        {
+          "teamId": "WAS",
+          "payroll": 179934307,
+          "deadMoney": 0,
+          "capSpace": -3426307
+        },
+        {
+          "teamId": "DAL",
+          "payroll": 169780588,
+          "deadMoney": 0,
+          "capSpace": 6727412
+        },
+        {
+          "teamId": "DEN",
+          "payroll": 209164436,
+          "deadMoney": 0,
+          "capSpace": -32656436
+        },
+        {
+          "teamId": "GSW",
+          "payroll": 180781971,
+          "deadMoney": 0,
+          "capSpace": -4273971
+        },
+        {
+          "teamId": "HOU",
+          "payroll": 183388400,
+          "deadMoney": 0,
+          "capSpace": -6880400
+        },
+        {
+          "teamId": "LAC",
+          "payroll": 158857000,
+          "deadMoney": 0,
+          "capSpace": 17651000
+        },
+        {
+          "teamId": "LAL",
+          "payroll": 203900167,
+          "deadMoney": 0,
+          "capSpace": -27392167
+        },
+        {
+          "teamId": "MEM",
+          "payroll": 171564608,
+          "deadMoney": 0,
+          "capSpace": 4943392
+        },
+        {
+          "teamId": "MIN",
+          "payroll": 231994784,
+          "deadMoney": 2055000,
+          "capSpace": -55486784
+        },
+        {
+          "teamId": "NOP",
+          "payroll": 169853196,
+          "deadMoney": 0,
+          "capSpace": 6654804
+        },
+        {
+          "teamId": "OKC",
+          "payroll": 286489490,
+          "deadMoney": 0,
+          "capSpace": -109981490
+        },
+        {
+          "teamId": "PHX",
+          "payroll": 181953250,
+          "deadMoney": 0,
+          "capSpace": -5445250
+        },
+        {
+          "teamId": "POR",
+          "payroll": 187293642,
+          "deadMoney": 0,
+          "capSpace": -10785642
+        },
+        {
+          "teamId": "SAC",
+          "payroll": 169767010,
+          "deadMoney": 0,
+          "capSpace": 6740990
+        },
+        {
+          "teamId": "SAS",
+          "payroll": 238936386,
+          "deadMoney": 0,
+          "capSpace": -62428386
+        },
+        {
+          "teamId": "UTA",
+          "payroll": 205058342,
+          "deadMoney": 0,
+          "capSpace": -28550342
+        }
+      ],
+      "payrollMedian": 182670825,
+      "payrollMin": 158857000,
+      "payrollMax": 286489490,
+      "salaryBands": [
+        {
+          "band": "93+",
+          "n": 13,
+          "mean": 51343625,
+          "median": 52298736
+        },
+        {
+          "band": "85-92",
+          "n": 45,
+          "mean": 36308106,
+          "median": 35951945
+        },
+        {
+          "band": "76-84",
+          "n": 223,
+          "mean": 13362104,
+          "median": 12441840
+        },
+        {
+          "band": "68-75",
+          "n": 137,
+          "mean": 4165308,
+          "median": 3282000
+        },
+        {
+          "band": "60-67",
+          "n": 11,
+          "mean": 2569455,
+          "median": 2621000
+        }
+      ],
+      "realBandComparison": [
+        {
+          "band": "90-99",
+          "n": 25,
+          "median": 52298736,
+          "realMedian2026_27": 50105628
+        },
+        {
+          "band": "85-89",
+          "n": 33,
+          "median": 32180000,
+          "realMedian2026_27": 40160643
+        },
+        {
+          "band": "80-84",
+          "n": 78,
+          "median": 18425793,
+          "realMedian2026_27": 19506097
+        },
+        {
+          "band": "76-79",
+          "n": 145,
+          "median": 8134459,
+          "realMedian2026_27": 6822000
+        },
+        {
+          "band": "72-75",
+          "n": 102,
+          "median": 3752000,
+          "realMedian2026_27": 3688320
+        },
+        {
+          "band": "68-71",
+          "n": 35,
+          "median": 2809000,
+          "realMedian2026_27": 2743309
+        }
+      ],
+      "offseason": {
+        "signed": 173,
+        "marketSigned": 173,
+        "fillSigned": 38,
+        "generatedCount": 60,
+        "shortfallDistributed": [
+          {
+            "teamId": "BKN",
+            "total": 15833697
+          },
+          {
+            "teamId": "MIL",
+            "total": 1923969
+          },
+          {
+            "teamId": "LAC",
+            "total": 11757174
+          }
+        ],
+        "shortfallStillBelow": [],
+        "topFaFirstWaveSigned": 10,
+        "rfaDecisions": [],
+        "topFreeAgents": [
+          {
+            "playerId": "LAL-luka-doncic",
+            "overall": 97,
+            "age": 29,
+            "fromTeamId": "LAL",
+            "expectedSalary": 54955244,
+            "signedTeamId": "LAL",
+            "firstYearSalary": 54955244,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "GSW-stephen-curry",
+            "overall": 95,
+            "age": 40,
+            "fromTeamId": "GSW",
+            "expectedSalary": 35720909,
+            "signedTeamId": "GSW",
+            "firstYearSalary": 35720909,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "MIN-anthony-edwards",
+            "overall": 95,
+            "age": 27,
+            "fromTeamId": "MIN",
+            "expectedSalary": 56659200,
+            "signedTeamId": "MIN",
+            "firstYearSalary": 56659200,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "PHI-tyrese-maxey",
+            "overall": 93,
+            "age": 27,
+            "fromTeamId": "PHI",
+            "expectedSalary": 56659200,
+            "signedTeamId": "PHI",
+            "firstYearSalary": 56659200,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "TOR-kawhi-leonard",
+            "overall": 93,
+            "age": 37,
+            "fromTeamId": "TOR",
+            "expectedSalary": 35720909,
+            "signedTeamId": "TOR",
+            "firstYearSalary": 35720909,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "PHI-jaylen-brown",
+            "overall": 91,
+            "age": 31,
+            "fromTeamId": "PHI",
+            "expectedSalary": 41216433,
+            "signedTeamId": "PHI",
+            "firstYearSalary": 41216433,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "DAL-cooper-flagg",
+            "overall": 91,
+            "age": 21,
+            "fromTeamId": "DAL",
+            "expectedSalary": 47216000,
+            "signedTeamId": "DAL",
+            "firstYearSalary": 47216000,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "DEN-jamal-murray",
+            "overall": 91,
+            "age": 31,
+            "fromTeamId": "DEN",
+            "expectedSalary": 41216433,
+            "signedTeamId": "DEN",
+            "firstYearSalary": 41216433,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "IND-tyrese-haliburton",
+            "overall": 90,
+            "age": 28,
+            "fromTeamId": "IND",
+            "expectedSalary": 45796037,
+            "signedTeamId": "IND",
+            "firstYearSalary": 45796037,
+            "years": 4,
+            "firstWave": true,
+            "renewed": false,
+            "destination": "other"
+          },
+          {
+            "playerId": "PHI-joel-embiid",
+            "overall": 90,
+            "age": 34,
+            "fromTeamId": "PHI",
+            "expectedSalary": 35720909,
+            "signedTeamId": "PHI",
+            "firstYearSalary": 35720909,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          }
+        ],
+        "starRetention": {
+          "expiring": 16,
+          "retained": 15,
+          "left": 1,
+          "details": [
+            {
+              "playerId": "CLE-james-harden",
+              "overall": 85,
+              "from": "CLE",
+              "to": "CLE",
+              "retained": true
+            },
+            {
+              "playerId": "IND-tyrese-haliburton",
+              "overall": 90,
+              "from": "IND",
+              "to": "IND",
+              "retained": true
+            },
+            {
+              "playerId": "MIA-bam-adebayo",
+              "overall": 88,
+              "from": "MIA",
+              "to": "MIL",
+              "retained": false
+            },
+            {
+              "playerId": "NYK-og-anunoby",
+              "overall": 87,
+              "from": "NYK",
+              "to": "NYK",
+              "retained": true
+            },
+            {
+              "playerId": "PHI-joel-embiid",
+              "overall": 90,
+              "from": "PHI",
+              "to": "PHI",
+              "retained": true
+            },
+            {
+              "playerId": "PHI-jaylen-brown",
+              "overall": 91,
+              "from": "PHI",
+              "to": "PHI",
+              "retained": true
+            },
+            {
+              "playerId": "PHI-tyrese-maxey",
+              "overall": 93,
+              "from": "PHI",
+              "to": "PHI",
+              "retained": true
+            },
+            {
+              "playerId": "TOR-kawhi-leonard",
+              "overall": 93,
+              "from": "TOR",
+              "to": "TOR",
+              "retained": true
+            },
+            {
+              "playerId": "DAL-cooper-flagg",
+              "overall": 91,
+              "from": "DAL",
+              "to": "DAL",
+              "retained": true
+            },
+            {
+              "playerId": "DEN-jamal-murray",
+              "overall": 91,
+              "from": "DEN",
+              "to": "DEN",
+              "retained": true
+            },
+            {
+              "playerId": "GSW-stephen-curry",
+              "overall": 95,
+              "from": "GSW",
+              "to": "GSW",
+              "retained": true
+            },
+            {
+              "playerId": "LAL-luka-doncic",
+              "overall": 97,
+              "from": "LAL",
+              "to": "LAL",
+              "retained": true
+            },
+            {
+              "playerId": "MEM-cedric-coward",
+              "overall": 85,
+              "from": "MEM",
+              "to": "MEM",
+              "retained": true
+            },
+            {
+              "playerId": "MIN-anthony-edwards",
+              "overall": 95,
+              "from": "MIN",
+              "to": "MIN",
+              "retained": true
+            },
+            {
+              "playerId": "MIN-lamelo-ball",
+              "overall": 86,
+              "from": "MIN",
+              "to": "MIN",
+              "retained": true
+            },
+            {
+              "playerId": "SAS-dylan-harper",
+              "overall": 86,
+              "from": "SAS",
+              "to": "SAS",
+              "retained": true
+            }
+          ]
+        },
+        "violations": [],
+        "gateOk": true
+      },
+      "saveMB": 2.78
+    },
+    {
+      "season": 2028,
+      "seed": 3,
+      "champion": "DEN",
+      "seconds": 11.2,
+      "cap": 188864000,
+      "taxLine": 229470000,
+      "minLine": 169978000,
+      "overTaxTeams": [
+        "NYK",
+        "TOR",
+        "MIN",
+        "OKC",
+        "SAS"
+      ],
+      "belowFloorTeams": [],
+      "payrolls": [
+        {
+          "teamId": "ATL",
+          "payroll": 186593212,
+          "deadMoney": 0,
+          "capSpace": 2270788
+        },
+        {
+          "teamId": "BOS",
+          "payroll": 173050570,
+          "deadMoney": 0,
+          "capSpace": 15813430
+        },
+        {
+          "teamId": "BKN",
+          "payroll": 169978000,
+          "deadMoney": 0,
+          "capSpace": 18886000
+        },
+        {
+          "teamId": "CHA",
+          "payroll": 213588069,
+          "deadMoney": 0,
+          "capSpace": -24724069
+        },
+        {
+          "teamId": "CHI",
+          "payroll": 177420069,
+          "deadMoney": 2977625,
+          "capSpace": 11443931
+        },
+        {
+          "teamId": "CLE",
+          "payroll": 214382490,
+          "deadMoney": 1819437,
+          "capSpace": -25518490
+        },
+        {
+          "teamId": "DET",
+          "payroll": 226048552,
+          "deadMoney": 3081150,
+          "capSpace": -37184552
+        },
+        {
+          "teamId": "IND",
+          "payroll": 173276476,
+          "deadMoney": 0,
+          "capSpace": 15587524
+        },
+        {
+          "teamId": "MIA",
+          "payroll": 169978000,
+          "deadMoney": 0,
+          "capSpace": 18886000
+        },
+        {
+          "teamId": "MIL",
+          "payroll": 169978000,
+          "deadMoney": 0,
+          "capSpace": 18886000
+        },
+        {
+          "teamId": "NYK",
+          "payroll": 246259945,
+          "deadMoney": 0,
+          "capSpace": -57395945
+        },
+        {
+          "teamId": "ORL",
+          "payroll": 220265116,
+          "deadMoney": 0,
+          "capSpace": -31401116
+        },
+        {
+          "teamId": "PHI",
+          "payroll": 203527284,
+          "deadMoney": 0,
+          "capSpace": -14663284
+        },
+        {
+          "teamId": "TOR",
+          "payroll": 236586995,
+          "deadMoney": 1737507,
+          "capSpace": -47722995
+        },
+        {
+          "teamId": "WAS",
+          "payroll": 190993272,
+          "deadMoney": 0,
+          "capSpace": -2129272
+        },
+        {
+          "teamId": "DAL",
+          "payroll": 209391551,
+          "deadMoney": 0,
+          "capSpace": -20527551
+        },
+        {
+          "teamId": "DEN",
+          "payroll": 204426643,
+          "deadMoney": 0,
+          "capSpace": -15562643
+        },
+        {
+          "teamId": "GSW",
+          "payroll": 190873794,
+          "deadMoney": 0,
+          "capSpace": -2009794
+        },
+        {
+          "teamId": "HOU",
+          "payroll": 211433789,
+          "deadMoney": 0,
+          "capSpace": -22569789
+        },
+        {
+          "teamId": "LAC",
+          "payroll": 169978000,
+          "deadMoney": 2806257,
+          "capSpace": 18886000
+        },
+        {
+          "teamId": "LAL",
+          "payroll": 221071753,
+          "deadMoney": 0,
+          "capSpace": -32207753
+        },
+        {
+          "teamId": "MEM",
+          "payroll": 202113811,
+          "deadMoney": 0,
+          "capSpace": -13249811
+        },
+        {
+          "teamId": "MIN",
+          "payroll": 250407311,
+          "deadMoney": 2055000,
+          "capSpace": -61543311
+        },
+        {
+          "teamId": "NOP",
+          "payroll": 192570429,
+          "deadMoney": 0,
+          "capSpace": -3706429
+        },
+        {
+          "teamId": "OKC",
+          "payroll": 297442923,
+          "deadMoney": 0,
+          "capSpace": -108578923
+        },
+        {
+          "teamId": "PHX",
+          "payroll": 194070463,
+          "deadMoney": 0,
+          "capSpace": -5206463
+        },
+        {
+          "teamId": "POR",
+          "payroll": 222309899,
+          "deadMoney": 0,
+          "capSpace": -33445899
+        },
+        {
+          "teamId": "SAC",
+          "payroll": 175877730,
+          "deadMoney": 0,
+          "capSpace": 12986270
+        },
+        {
+          "teamId": "SAS",
+          "payroll": 260580638,
+          "deadMoney": 0,
+          "capSpace": -71716638
+        },
+        {
+          "teamId": "UTA",
+          "payroll": 208466290,
+          "deadMoney": 0,
+          "capSpace": -19602290
+        }
+      ],
+      "payrollMedian": 203976964,
+      "payrollMin": 169978000,
+      "payrollMax": 297442923,
+      "salaryBands": [
+        {
+          "band": "93+",
+          "n": 13,
+          "mean": 51643603,
+          "median": 48535125
+        },
+        {
+          "band": "85-92",
+          "n": 45,
+          "mean": 36828056,
+          "median": 35053146
+        },
+        {
+          "band": "76-84",
+          "n": 226,
+          "mean": 13980586,
+          "median": 14015641
+        },
+        {
+          "band": "68-75",
+          "n": 127,
+          "mean": 4889804,
+          "median": 4438000
+        },
+        {
+          "band": "60-67",
+          "n": 14,
+          "mean": 2825786,
+          "median": 2905000
+        }
+      ],
+      "realBandComparison": [
+        {
+          "band": "90-99",
+          "n": 25,
+          "median": 48085838,
+          "realMedian2026_27": 50105628
+        },
+        {
+          "band": "85-89",
+          "n": 33,
+          "median": 30053649,
+          "realMedian2026_27": 40160643
+        },
+        {
+          "band": "80-84",
+          "n": 78,
+          "median": 19394621,
+          "realMedian2026_27": 19506097
+        },
+        {
+          "band": "76-79",
+          "n": 148,
+          "median": 9555493,
+          "realMedian2026_27": 6822000
+        },
+        {
+          "band": "72-75",
+          "n": 101,
+          "median": 4937670,
+          "realMedian2026_27": 3688320
+        },
+        {
+          "band": "68-71",
+          "n": 26,
+          "median": 2905000,
+          "realMedian2026_27": 2743309
+        }
+      ],
+      "offseason": {
+        "signed": 162,
+        "marketSigned": 162,
+        "fillSigned": 95,
+        "generatedCount": 60,
+        "shortfallDistributed": [
+          {
+            "teamId": "BKN",
+            "total": 9881400
+          },
+          {
+            "teamId": "IND",
+            "total": 30671464
+          },
+          {
+            "teamId": "WAS",
+            "total": 45367
+          },
+          {
+            "teamId": "LAC",
+            "total": 3369861
+          }
+        ],
+        "shortfallStillBelow": [],
+        "topFaFirstWaveSigned": 10,
+        "rfaDecisions": [],
+        "topFreeAgents": [
+          {
+            "playerId": "DET-cade-cunningham",
+            "overall": 95,
+            "age": 28,
+            "fromTeamId": "DET",
+            "expectedSalary": 58801971,
+            "signedTeamId": "BOS",
+            "firstYearSalary": 58801971,
+            "years": 4,
+            "firstWave": true,
+            "renewed": false,
+            "destination": "contender"
+          },
+          {
+            "playerId": "BOS-jayson-tatum",
+            "overall": 94,
+            "age": 31,
+            "fromTeamId": "BOS",
+            "expectedSalary": 52921774,
+            "signedTeamId": "BOS",
+            "firstYearSalary": 52921774,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "PHX-devin-booker",
+            "overall": 92,
+            "age": 32,
+            "fromTeamId": "PHX",
+            "expectedSalary": 44101479,
+            "signedTeamId": "PHX",
+            "firstYearSalary": 44101479,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "TOR-scottie-barnes",
+            "overall": 91,
+            "age": 28,
+            "fromTeamId": "TOR",
+            "expectedSalary": 49001643,
+            "signedTeamId": "TOR",
+            "firstYearSalary": 49001643,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "ORL-franz-wagner",
+            "overall": 89,
+            "age": 28,
+            "fromTeamId": "ORL",
+            "expectedSalary": 39201314,
+            "signedTeamId": "ORL",
+            "firstYearSalary": 39201314,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "other"
+          },
+          {
+            "playerId": "LAL-austin-reaves",
+            "overall": 89,
+            "age": 31,
+            "fromTeamId": "LAL",
+            "expectedSalary": 35281183,
+            "signedTeamId": "LAL",
+            "firstYearSalary": 35281183,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "ATL-jalen-johnson",
+            "overall": 87,
+            "age": 27,
+            "fromTeamId": "ATL",
+            "expectedSalary": 41161380,
+            "signedTeamId": "ATL",
+            "firstYearSalary": 41161380,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "CLE-evan-mobley",
+            "overall": 87,
+            "age": 28,
+            "fromTeamId": "CLE",
+            "expectedSalary": 39201314,
+            "signedTeamId": "CLE",
+            "firstYearSalary": 39201314,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "MIN-jaden-mcdaniels",
+            "overall": 86,
+            "age": 29,
+            "fromTeamId": "MIN",
+            "expectedSalary": 30626027,
+            "signedTeamId": "MIN",
+            "firstYearSalary": 30626027,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "UTA-jaren-jackson-jr",
+            "overall": 86,
+            "age": 30,
+            "fromTeamId": "UTA",
+            "expectedSalary": 30626027,
+            "signedTeamId": "LAL",
+            "firstYearSalary": 30626027,
+            "years": 4,
+            "firstWave": true,
+            "renewed": false,
+            "destination": "contender"
+          }
+        ],
+        "starRetention": {
+          "expiring": 12,
+          "retained": 9,
+          "left": 3,
+          "details": [
+            {
+              "playerId": "ATL-jalen-johnson",
+              "overall": 87,
+              "from": "ATL",
+              "to": "ATL",
+              "retained": true
+            },
+            {
+              "playerId": "BOS-jayson-tatum",
+              "overall": 94,
+              "from": "BOS",
+              "to": "BOS",
+              "retained": true
+            },
+            {
+              "playerId": "CLE-evan-mobley",
+              "overall": 87,
+              "from": "CLE",
+              "to": "CLE",
+              "retained": true
+            },
+            {
+              "playerId": "DET-cade-cunningham",
+              "overall": 95,
+              "from": "DET",
+              "to": "BOS",
+              "retained": false
+            },
+            {
+              "playerId": "ORL-franz-wagner",
+              "overall": 89,
+              "from": "ORL",
+              "to": "ORL",
+              "retained": true
+            },
+            {
+              "playerId": "TOR-scottie-barnes",
+              "overall": 91,
+              "from": "TOR",
+              "to": "TOR",
+              "retained": true
+            },
+            {
+              "playerId": "WAS-trae-young",
+              "overall": 85,
+              "from": "WAS",
+              "to": "IND",
+              "retained": false
+            },
+            {
+              "playerId": "LAL-austin-reaves",
+              "overall": 89,
+              "from": "LAL",
+              "to": "LAL",
+              "retained": true
+            },
+            {
+              "playerId": "MIN-jaden-mcdaniels",
+              "overall": 86,
+              "from": "MIN",
+              "to": "MIN",
+              "retained": true
+            },
+            {
+              "playerId": "PHX-devin-booker",
+              "overall": 92,
+              "from": "PHX",
+              "to": "PHX",
+              "retained": true
+            },
+            {
+              "playerId": "SAC-darius-acuff-jr",
+              "overall": 85,
+              "from": "SAC",
+              "to": "SAC",
+              "retained": true
+            },
+            {
+              "playerId": "UTA-jaren-jackson-jr",
+              "overall": 86,
+              "from": "UTA",
+              "to": "LAL",
+              "retained": false
+            }
+          ]
+        },
+        "violations": [],
+        "gateOk": true
+      },
+      "saveMB": 3.44
+    },
+    {
+      "season": 2029,
+      "seed": 4,
+      "champion": "CLE",
+      "seconds": 11.4,
+      "cap": 202084000,
+      "taxLine": 245533000,
+      "minLine": 181876000,
+      "overTaxTeams": [
+        "MIN",
+        "OKC"
+      ],
+      "belowFloorTeams": [],
+      "payrolls": [
+        {
+          "teamId": "ATL",
+          "payroll": 195954728,
+          "deadMoney": 0,
+          "capSpace": 6129272
+        },
+        {
+          "teamId": "BOS",
+          "payroll": 218019572,
+          "deadMoney": 0,
+          "capSpace": -15935572
+        },
+        {
+          "teamId": "BKN",
+          "payroll": 181876000,
+          "deadMoney": 0,
+          "capSpace": 20208000
+        },
+        {
+          "teamId": "CHA",
+          "payroll": 200224781,
+          "deadMoney": 0,
+          "capSpace": 1859219
+        },
+        {
+          "teamId": "CHI",
+          "payroll": 199516412,
+          "deadMoney": 2977625,
+          "capSpace": 2567588
+        },
+        {
+          "teamId": "CLE",
+          "payroll": 223789964,
+          "deadMoney": 0,
+          "capSpace": -21705964
+        },
+        {
+          "teamId": "DET",
+          "payroll": 183716425,
+          "deadMoney": 3081150,
+          "capSpace": 18367575
+        },
+        {
+          "teamId": "IND",
+          "payroll": 181876000,
+          "deadMoney": 0,
+          "capSpace": 20208000
+        },
+        {
+          "teamId": "MIA",
+          "payroll": 200039819,
+          "deadMoney": 0,
+          "capSpace": 2044181
+        },
+        {
+          "teamId": "MIL",
+          "payroll": 191119383,
+          "deadMoney": 0,
+          "capSpace": 10964617
+        },
+        {
+          "teamId": "NYK",
+          "payroll": 216268000,
+          "deadMoney": 0,
+          "capSpace": -14184000
+        },
+        {
+          "teamId": "ORL",
+          "payroll": 214656361,
+          "deadMoney": 0,
+          "capSpace": -12572361
+        },
+        {
+          "teamId": "PHI",
+          "payroll": 200112893,
+          "deadMoney": 0,
+          "capSpace": 1971107
+        },
+        {
+          "teamId": "TOR",
+          "payroll": 216420346,
+          "deadMoney": 1737507,
+          "capSpace": -14336346
+        },
+        {
+          "teamId": "WAS",
+          "payroll": 181876000,
+          "deadMoney": 0,
+          "capSpace": 20208000
+        },
+        {
+          "teamId": "DAL",
+          "payroll": 201653549,
+          "deadMoney": 0,
+          "capSpace": 430451
+        },
+        {
+          "teamId": "DEN",
+          "payroll": 228810771,
+          "deadMoney": 0,
+          "capSpace": -26726771
+        },
+        {
+          "teamId": "GSW",
+          "payroll": 207112606,
+          "deadMoney": 0,
+          "capSpace": -5028606
+        },
+        {
+          "teamId": "HOU",
+          "payroll": 221091464,
+          "deadMoney": 0,
+          "capSpace": -19007464
+        },
+        {
+          "teamId": "LAC",
+          "payroll": 181876000,
+          "deadMoney": 8822380,
+          "capSpace": 20208000
+        },
+        {
+          "teamId": "LAL",
+          "payroll": 231672818,
+          "deadMoney": 0,
+          "capSpace": -29588818
+        },
+        {
+          "teamId": "MEM",
+          "payroll": 198556310,
+          "deadMoney": 0,
+          "capSpace": 3527690
+        },
+        {
+          "teamId": "MIN",
+          "payroll": 267204787,
+          "deadMoney": 0,
+          "capSpace": -65120787
+        },
+        {
+          "teamId": "NOP",
+          "payroll": 193104259,
+          "deadMoney": 0,
+          "capSpace": 8979741
+        },
+        {
+          "teamId": "OKC",
+          "payroll": 324653087,
+          "deadMoney": 0,
+          "capSpace": -122569087
+        },
+        {
+          "teamId": "PHX",
+          "payroll": 193677690,
+          "deadMoney": 0,
+          "capSpace": 8406310
+        },
+        {
+          "teamId": "POR",
+          "payroll": 236891135,
+          "deadMoney": 0,
+          "capSpace": -34807135
+        },
+        {
+          "teamId": "SAC",
+          "payroll": 194319738,
+          "deadMoney": 0,
+          "capSpace": 7764262
+        },
+        {
+          "teamId": "SAS",
+          "payroll": 223445816,
+          "deadMoney": 0,
+          "capSpace": -21361816
+        },
+        {
+          "teamId": "UTA",
+          "payroll": 198511273,
+          "deadMoney": 0,
+          "capSpace": 3572727
+        }
+      ],
+      "payrollMedian": 200168837,
+      "payrollMin": 181876000,
+      "payrollMax": 324653087,
+      "salaryBands": [
+        {
+          "band": "93+",
+          "n": 13,
+          "mean": 52925851,
+          "median": 50846322
+        },
+        {
+          "band": "85-92",
+          "n": 45,
+          "mean": 36963714,
+          "median": 35281183
+        },
+        {
+          "band": "76-84",
+          "n": 227,
+          "mean": 14542477,
+          "median": 15147039
+        },
+        {
+          "band": "68-75",
+          "n": 99,
+          "mean": 4967331,
+          "median": 3486000
+        },
+        {
+          "band": "60-67",
+          "n": 26,
+          "mean": 3129769,
+          "median": 3217000
+        }
+      ],
+      "realBandComparison": [
+        {
+          "band": "90-99",
+          "n": 25,
+          "median": 50460000,
+          "realMedian2026_27": 50105628
+        },
+        {
+          "band": "85-89",
+          "n": 33,
+          "median": 31556331,
+          "realMedian2026_27": 40160643
+        },
+        {
+          "band": "80-84",
+          "n": 78,
+          "median": 20135635,
+          "realMedian2026_27": 19506097
+        },
+        {
+          "band": "76-79",
+          "n": 149,
+          "median": 9666667,
+          "realMedian2026_27": 6822000
+        },
+        {
+          "band": "72-75",
+          "n": 79,
+          "median": 4777660,
+          "realMedian2026_27": 3688320
+        },
+        {
+          "band": "68-71",
+          "n": 20,
+          "median": 3109000,
+          "realMedian2026_27": 2743309
+        }
+      ],
+      "offseason": {
+        "signed": 158,
+        "marketSigned": 158,
+        "fillSigned": 99,
+        "generatedCount": 60,
+        "shortfallDistributed": [
+          {
+            "teamId": "DET",
+            "total": 9040522
+          },
+          {
+            "teamId": "IND",
+            "total": 53531446
+          },
+          {
+            "teamId": "WAS",
+            "total": 61705342
+          },
+          {
+            "teamId": "SAC",
+            "total": 57702136
+          }
+        ],
+        "shortfallStillBelow": [],
+        "topFaFirstWaveSigned": 10,
+        "rfaDecisions": [],
+        "topFreeAgents": [
+          {
+            "playerId": "MIA-giannis-antetokounmpo",
+            "overall": 97,
+            "age": 35,
+            "fromTeamId": "MIA",
+            "expectedSalary": 40896794,
+            "signedTeamId": "MIA",
+            "firstYearSalary": 40896794,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "other"
+          },
+          {
+            "playerId": "OKC-shai-gilgeous-alexander",
+            "overall": 97,
+            "age": 32,
+            "fromTeamId": "OKC",
+            "expectedSalary": 56626330,
+            "signedTeamId": "OKC",
+            "firstYearSalary": 56626330,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "other"
+          },
+          {
+            "playerId": "NYK-jalen-brunson",
+            "overall": 95,
+            "age": 34,
+            "fromTeamId": "NYK",
+            "expectedSalary": 49076153,
+            "signedTeamId": "NYK",
+            "firstYearSalary": 49076153,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "DEN-nikola-jokic",
+            "overall": 95,
+            "age": 35,
+            "fromTeamId": "DEN",
+            "expectedSalary": 40896794,
+            "signedTeamId": "DEN",
+            "firstYearSalary": 40896794,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "NYK-karl-anthony-towns",
+            "overall": 93,
+            "age": 34,
+            "fromTeamId": "NYK",
+            "expectedSalary": 49076153,
+            "signedTeamId": "NYK",
+            "firstYearSalary": 49076153,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "CLE-donovan-mitchell",
+            "overall": 92,
+            "age": 34,
+            "fromTeamId": "CLE",
+            "expectedSalary": 40896794,
+            "signedTeamId": "CLE",
+            "firstYearSalary": 40896794,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "WAS-anthony-davis",
+            "overall": 92,
+            "age": 37,
+            "fromTeamId": "WAS",
+            "expectedSalary": 34080661,
+            "signedTeamId": "MIL",
+            "firstYearSalary": 34080661,
+            "years": 4,
+            "firstWave": true,
+            "renewed": false,
+            "destination": "capSpace"
+          },
+          {
+            "playerId": "HOU-kevin-durant",
+            "overall": 92,
+            "age": 42,
+            "fromTeamId": "HOU",
+            "expectedSalary": 34080661,
+            "signedTeamId": "HOU",
+            "firstYearSalary": 34080661,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "PHI-lebron-james",
+            "overall": 90,
+            "age": 45,
+            "fromTeamId": "MIL",
+            "expectedSalary": 34080661,
+            "signedTeamId": "LAC",
+            "firstYearSalary": 34080661,
+            "years": 4,
+            "firstWave": true,
+            "renewed": false,
+            "destination": "capSpace"
+          },
+          {
+            "playerId": "POR-deni-avdija",
+            "overall": 89,
+            "age": 29,
+            "fromTeamId": "POR",
+            "expectedSalary": 41945430,
+            "signedTeamId": "POR",
+            "firstYearSalary": 41945430,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          }
+        ],
+        "starRetention": {
+          "expiring": 24,
+          "retained": 17,
+          "left": 7,
+          "details": [
+            {
+              "playerId": "CLE-donovan-mitchell",
+              "overall": 92,
+              "from": "CLE",
+              "to": "CLE",
+              "retained": true
+            },
+            {
+              "playerId": "DET-jalen-duren",
+              "overall": 85,
+              "from": "DET",
+              "to": "DET",
+              "retained": true
+            },
+            {
+              "playerId": "IND-pascal-siakam",
+              "overall": 88,
+              "from": "PHX",
+              "to": "PHX",
+              "retained": true
+            },
+            {
+              "playerId": "MIA-giannis-antetokounmpo",
+              "overall": 97,
+              "from": "MIA",
+              "to": "MIA",
+              "retained": true
+            },
+            {
+              "playerId": "MIL-tyler-herro",
+              "overall": 85,
+              "from": "LAC",
+              "to": "DEN",
+              "retained": false
+            },
+            {
+              "playerId": "NYK-karl-anthony-towns",
+              "overall": 93,
+              "from": "NYK",
+              "to": "NYK",
+              "retained": true
+            },
+            {
+              "playerId": "NYK-jalen-brunson",
+              "overall": 95,
+              "from": "NYK",
+              "to": "NYK",
+              "retained": true
+            },
+            {
+              "playerId": "ORL-paolo-banchero",
+              "overall": 87,
+              "from": "ORL",
+              "to": "ORL",
+              "retained": true
+            },
+            {
+              "playerId": "PHI-lebron-james",
+              "overall": 90,
+              "from": "MIL",
+              "to": "LAC",
+              "retained": false
+            },
+            {
+              "playerId": "WAS-anthony-davis",
+              "overall": 92,
+              "from": "WAS",
+              "to": "MIL",
+              "retained": false
+            },
+            {
+              "playerId": "DAL-kyrie-irving",
+              "overall": 87,
+              "from": "SAC",
+              "to": "CLE",
+              "retained": false
+            },
+            {
+              "playerId": "DEN-nikola-jokic",
+              "overall": 95,
+              "from": "DEN",
+              "to": "DEN",
+              "retained": true
+            },
+            {
+              "playerId": "GSW-jimmy-butler",
+              "overall": 85,
+              "from": "GSW",
+              "to": "GSW",
+              "retained": true
+            },
+            {
+              "playerId": "HOU-kevin-durant",
+              "overall": 92,
+              "from": "HOU",
+              "to": "HOU",
+              "retained": true
+            },
+            {
+              "playerId": "MEM-ty-jerome",
+              "overall": 86,
+              "from": "SAC",
+              "to": "BKN",
+              "retained": false
+            },
+            {
+              "playerId": "NOP-zion-williamson",
+              "overall": 87,
+              "from": "NOP",
+              "to": "LAC",
+              "retained": false
+            },
+            {
+              "playerId": "OKC-shai-gilgeous-alexander",
+              "overall": 97,
+              "from": "OKC",
+              "to": "OKC",
+              "retained": true
+            },
+            {
+              "playerId": "OKC-jalen-williams",
+              "overall": 85,
+              "from": "OKC",
+              "to": "OKC",
+              "retained": true
+            },
+            {
+              "playerId": "OKC-chet-holmgren",
+              "overall": 86,
+              "from": "OKC",
+              "to": "OKC",
+              "retained": true
+            },
+            {
+              "playerId": "POR-damian-lillard",
+              "overall": 87,
+              "from": "SAC",
+              "to": "DAL",
+              "retained": false
+            },
+            {
+              "playerId": "POR-deni-avdija",
+              "overall": 89,
+              "from": "POR",
+              "to": "POR",
+              "retained": true
+            },
+            {
+              "playerId": "POR-donovan-clingan",
+              "overall": 85,
+              "from": "POR",
+              "to": "POR",
+              "retained": true
+            },
+            {
+              "playerId": "SAC-domantas-sabonis",
+              "overall": 86,
+              "from": "BKN",
+              "to": "BKN",
+              "retained": true
+            },
+            {
+              "playerId": "SAS-stephon-castle",
+              "overall": 88,
+              "from": "SAS",
+              "to": "SAS",
+              "retained": true
+            }
+          ]
+        },
+        "violations": [],
+        "gateOk": true
+      },
+      "saveMB": 4.12
+    },
+    {
+      "season": 2030,
+      "seed": 5,
+      "champion": "BOS",
+      "seconds": 11.7,
+      "cap": 216230000,
+      "taxLine": 262720000,
+      "minLine": 194607000,
+      "overTaxTeams": [
+        "MIN",
+        "OKC"
+      ],
+      "belowFloorTeams": [],
+      "payrolls": [
+        {
+          "teamId": "ATL",
+          "payroll": 214480024,
+          "deadMoney": 0,
+          "capSpace": 1749976
+        },
+        {
+          "teamId": "BOS",
+          "payroll": 227038162,
+          "deadMoney": 0,
+          "capSpace": -10808162
+        },
+        {
+          "teamId": "BKN",
+          "payroll": 200107226,
+          "deadMoney": 0,
+          "capSpace": 16122774
+        },
+        {
+          "teamId": "CHA",
+          "payroll": 214720227,
+          "deadMoney": 0,
+          "capSpace": 1509773
+        },
+        {
+          "teamId": "CHI",
+          "payroll": 210462545,
+          "deadMoney": 0,
+          "capSpace": 5767455
+        },
+        {
+          "teamId": "CLE",
+          "payroll": 231101581,
+          "deadMoney": 0,
+          "capSpace": -14871581
+        },
+        {
+          "teamId": "DET",
+          "payroll": 194607000,
+          "deadMoney": 0,
+          "capSpace": 21623000
+        },
+        {
+          "teamId": "IND",
+          "payroll": 194607000,
+          "deadMoney": 0,
+          "capSpace": 21623000
+        },
+        {
+          "teamId": "MIA",
+          "payroll": 202127907,
+          "deadMoney": 0,
+          "capSpace": 14102093
+        },
+        {
+          "teamId": "MIL",
+          "payroll": 212688307,
+          "deadMoney": 0,
+          "capSpace": 3541693
+        },
+        {
+          "teamId": "NYK",
+          "payroll": 225881129,
+          "deadMoney": 0,
+          "capSpace": -9651129
+        },
+        {
+          "teamId": "ORL",
+          "payroll": 225285005,
+          "deadMoney": 0,
+          "capSpace": -9055005
+        },
+        {
+          "teamId": "PHI",
+          "payroll": 219622668,
+          "deadMoney": 0,
+          "capSpace": -3392668
+        },
+        {
+          "teamId": "TOR",
+          "payroll": 226974086,
+          "deadMoney": 0,
+          "capSpace": -10744086
+        },
+        {
+          "teamId": "WAS",
+          "payroll": 194607000,
+          "deadMoney": 0,
+          "capSpace": 21623000
+        },
+        {
+          "teamId": "DAL",
+          "payroll": 247465860,
+          "deadMoney": 0,
+          "capSpace": -31235860
+        },
+        {
+          "teamId": "DEN",
+          "payroll": 248155033,
+          "deadMoney": 0,
+          "capSpace": -31925033
+        },
+        {
+          "teamId": "GSW",
+          "payroll": 221315070,
+          "deadMoney": 0,
+          "capSpace": -5085070
+        },
+        {
+          "teamId": "HOU",
+          "payroll": 239692379,
+          "deadMoney": 0,
+          "capSpace": -23462379
+        },
+        {
+          "teamId": "LAC",
+          "payroll": 194607000,
+          "deadMoney": 6016123,
+          "capSpace": 21623000
+        },
+        {
+          "teamId": "LAL",
+          "payroll": 243369989,
+          "deadMoney": 0,
+          "capSpace": -27139989
+        },
+        {
+          "teamId": "MEM",
+          "payroll": 217538086,
+          "deadMoney": 0,
+          "capSpace": -1308086
+        },
+        {
+          "teamId": "MIN",
+          "payroll": 273061766,
+          "deadMoney": 0,
+          "capSpace": -56831766
+        },
+        {
+          "teamId": "NOP",
+          "payroll": 201549082,
+          "deadMoney": 0,
+          "capSpace": 14680918
+        },
+        {
+          "teamId": "OKC",
+          "payroll": 269578603,
+          "deadMoney": 0,
+          "capSpace": -53348603
+        },
+        {
+          "teamId": "PHX",
+          "payroll": 212803323,
+          "deadMoney": 0,
+          "capSpace": 3426677
+        },
+        {
+          "teamId": "POR",
+          "payroll": 236858891,
+          "deadMoney": 0,
+          "capSpace": -20628891
+        },
+        {
+          "teamId": "SAC",
+          "payroll": 194607000,
+          "deadMoney": 0,
+          "capSpace": 21623000
+        },
+        {
+          "teamId": "SAS",
+          "payroll": 260222310,
+          "deadMoney": 0,
+          "capSpace": -43992310
+        },
+        {
+          "teamId": "UTA",
+          "payroll": 194607000,
+          "deadMoney": 0,
+          "capSpace": 21623000
+        }
+      ],
+      "payrollMedian": 218580377,
+      "payrollMin": 194607000,
+      "payrollMax": 273061766,
+      "salaryBands": [
+        {
+          "band": "93+",
+          "n": 13,
+          "mean": 52495243,
+          "median": 55567863
+        },
+        {
+          "band": "85-92",
+          "n": 45,
+          "mean": 36275241,
+          "median": 34408360
+        },
+        {
+          "band": "76-84",
+          "n": 230,
+          "mean": 15175525,
+          "median": 15712818
+        },
+        {
+          "band": "68-75",
+          "n": 97,
+          "mean": 5540285,
+          "median": 3730000
+        },
+        {
+          "band": "60-67",
+          "n": 25,
+          "mean": 3266200,
+          "median": 3326000
+        }
+      ],
+      "realBandComparison": [
+        {
+          "band": "90-99",
+          "n": 25,
+          "median": 49076153,
+          "realMedian2026_27": 50105628
+        },
+        {
+          "band": "85-89",
+          "n": 33,
+          "median": 33059014,
+          "realMedian2026_27": 40160643
+        },
+        {
+          "band": "80-84",
+          "n": 78,
+          "median": 19997576,
+          "realMedian2026_27": 19506097
+        },
+        {
+          "band": "76-79",
+          "n": 152,
+          "median": 10590997,
+          "realMedian2026_27": 6822000
+        },
+        {
+          "band": "72-75",
+          "n": 76,
+          "median": 7078291,
+          "realMedian2026_27": 3688320
+        },
+        {
+          "band": "68-71",
+          "n": 21,
+          "median": 3442000,
+          "realMedian2026_27": 2743309
+        }
+      ],
+      "offseason": {
+        "signed": 158,
+        "marketSigned": 158,
+        "fillSigned": 107,
+        "generatedCount": 60,
+        "shortfallDistributed": [
+          {
+            "teamId": "BKN",
+            "total": 16371927
+          },
+          {
+            "teamId": "DET",
+            "total": 8432773
+          },
+          {
+            "teamId": "IND",
+            "total": 20536321
+          },
+          {
+            "teamId": "WAS",
+            "total": 76423433
+          },
+          {
+            "teamId": "DAL",
+            "total": 33009210
+          },
+          {
+            "teamId": "LAC",
+            "total": 57843103
+          },
+          {
+            "teamId": "MEM",
+            "total": 65178970
+          },
+          {
+            "teamId": "NOP",
+            "total": 3191592
+          },
+          {
+            "teamId": "SAC",
+            "total": 65333119
+          },
+          {
+            "teamId": "UTA",
+            "total": 4601195
+          }
+        ],
+        "shortfallStillBelow": [],
+        "topFaFirstWaveSigned": 10,
+        "rfaDecisions": [],
+        "topFreeAgents": [
+          {
+            "playerId": "LAL-luka-doncic",
+            "overall": 97,
+            "age": 32,
+            "fromTeamId": "LAL",
+            "expectedSalary": 60590147,
+            "signedTeamId": "LAL",
+            "firstYearSalary": 60590147,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "GSW-stephen-curry",
+            "overall": 95,
+            "age": 43,
+            "fromTeamId": "GSW",
+            "expectedSalary": 43759550,
+            "signedTeamId": "GSW",
+            "firstYearSalary": 43759550,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "MIN-anthony-edwards",
+            "overall": 95,
+            "age": 30,
+            "fromTeamId": "MIN",
+            "expectedSalary": 67322385,
+            "signedTeamId": "MIN",
+            "firstYearSalary": 67322385,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "PHI-tyrese-maxey",
+            "overall": 93,
+            "age": 30,
+            "fromTeamId": "PHI",
+            "expectedSalary": 67322385,
+            "signedTeamId": "PHI",
+            "firstYearSalary": 67322385,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "other"
+          },
+          {
+            "playerId": "TOR-kawhi-leonard",
+            "overall": 93,
+            "age": 40,
+            "fromTeamId": "TOR",
+            "expectedSalary": 43759550,
+            "signedTeamId": "TOR",
+            "firstYearSalary": 43759550,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "PHI-jaylen-brown",
+            "overall": 91,
+            "age": 34,
+            "fromTeamId": "PHI",
+            "expectedSalary": 43759550,
+            "signedTeamId": "PHI",
+            "firstYearSalary": 43759550,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "other"
+          },
+          {
+            "playerId": "DAL-cooper-flagg",
+            "overall": 91,
+            "age": 24,
+            "fromTeamId": "DAL",
+            "expectedSalary": 57841500,
+            "signedTeamId": "PHX",
+            "firstYearSalary": 57841500,
+            "years": 4,
+            "firstWave": true,
+            "renewed": false,
+            "destination": "contender"
+          },
+          {
+            "playerId": "DEN-jamal-murray",
+            "overall": 91,
+            "age": 34,
+            "fromTeamId": "DEN",
+            "expectedSalary": 43759550,
+            "signedTeamId": "DEN",
+            "firstYearSalary": 43759550,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "HOU-alperen-sengun",
+            "overall": 91,
+            "age": 29,
+            "fromTeamId": "HOU",
+            "expectedSalary": 56101988,
+            "signedTeamId": "HOU",
+            "firstYearSalary": 56101988,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "IND-tyrese-haliburton",
+            "overall": 90,
+            "age": 31,
+            "fromTeamId": "IND",
+            "expectedSalary": 50491789,
+            "signedTeamId": "DET",
+            "firstYearSalary": 50491789,
+            "years": 4,
+            "firstWave": true,
+            "renewed": false,
+            "destination": "capSpace"
+          }
+        ],
+        "starRetention": {
+          "expiring": 20,
+          "retained": 17,
+          "left": 3,
+          "details": [
+            {
+              "playerId": "CLE-james-harden",
+              "overall": 85,
+              "from": "CLE",
+              "to": "CLE",
+              "retained": true
+            },
+            {
+              "playerId": "DET-ausar-thompson",
+              "overall": 86,
+              "from": "DET",
+              "to": "DET",
+              "retained": true
+            },
+            {
+              "playerId": "IND-tyrese-haliburton",
+              "overall": 90,
+              "from": "IND",
+              "to": "DET",
+              "retained": false
+            },
+            {
+              "playerId": "MIA-bam-adebayo",
+              "overall": 88,
+              "from": "MIL",
+              "to": "MIL",
+              "retained": true
+            },
+            {
+              "playerId": "NYK-og-anunoby",
+              "overall": 87,
+              "from": "NYK",
+              "to": "NYK",
+              "retained": true
+            },
+            {
+              "playerId": "PHI-joel-embiid",
+              "overall": 90,
+              "from": "PHI",
+              "to": "PHI",
+              "retained": true
+            },
+            {
+              "playerId": "PHI-jaylen-brown",
+              "overall": 91,
+              "from": "PHI",
+              "to": "PHI",
+              "retained": true
+            },
+            {
+              "playerId": "PHI-tyrese-maxey",
+              "overall": 93,
+              "from": "PHI",
+              "to": "PHI",
+              "retained": true
+            },
+            {
+              "playerId": "TOR-kawhi-leonard",
+              "overall": 93,
+              "from": "TOR",
+              "to": "TOR",
+              "retained": true
+            },
+            {
+              "playerId": "DAL-cooper-flagg",
+              "overall": 91,
+              "from": "DAL",
+              "to": "PHX",
+              "retained": false
+            },
+            {
+              "playerId": "DEN-jamal-murray",
+              "overall": 91,
+              "from": "DEN",
+              "to": "DEN",
+              "retained": true
+            },
+            {
+              "playerId": "GSW-stephen-curry",
+              "overall": 95,
+              "from": "GSW",
+              "to": "GSW",
+              "retained": true
+            },
+            {
+              "playerId": "HOU-alperen-sengun",
+              "overall": 91,
+              "from": "HOU",
+              "to": "HOU",
+              "retained": true
+            },
+            {
+              "playerId": "HOU-amen-thompson",
+              "overall": 87,
+              "from": "HOU",
+              "to": "HOU",
+              "retained": true
+            },
+            {
+              "playerId": "LAL-luka-doncic",
+              "overall": 97,
+              "from": "LAL",
+              "to": "LAL",
+              "retained": true
+            },
+            {
+              "playerId": "MEM-cedric-coward",
+              "overall": 85,
+              "from": "MEM",
+              "to": "DET",
+              "retained": false
+            },
+            {
+              "playerId": "MIN-anthony-edwards",
+              "overall": 95,
+              "from": "MIN",
+              "to": "MIN",
+              "retained": true
+            },
+            {
+              "playerId": "MIN-lamelo-ball",
+              "overall": 86,
+              "from": "MIN",
+              "to": "MIN",
+              "retained": true
+            },
+            {
+              "playerId": "SAS-dylan-harper",
+              "overall": 86,
+              "from": "SAS",
+              "to": "SAS",
+              "retained": true
+            },
+            {
+              "playerId": "UTA-keyonte-george",
+              "overall": 85,
+              "from": "UTA",
+              "to": "UTA",
+              "retained": true
+            }
+          ]
+        },
+        "violations": [],
+        "gateOk": true
+      },
+      "saveMB": 4.81
+    },
+    {
+      "season": 2031,
+      "seed": 6,
+      "champion": "LAL",
+      "seconds": 12.2,
+      "cap": 231366000,
+      "taxLine": 281111000,
+      "minLine": 208229000,
+      "overTaxTeams": [
+        "LAL",
+        "MIN",
+        "OKC"
+      ],
+      "belowFloorTeams": [],
+      "payrolls": [
+        {
+          "teamId": "ATL",
+          "payroll": 238051396,
+          "deadMoney": 0,
+          "capSpace": -6685396
+        },
+        {
+          "teamId": "BOS",
+          "payroll": 237239015,
+          "deadMoney": 0,
+          "capSpace": -5873015
+        },
+        {
+          "teamId": "BKN",
+          "payroll": 208229000,
+          "deadMoney": 0,
+          "capSpace": 23137000
+        },
+        {
+          "teamId": "CHA",
+          "payroll": 226884472,
+          "deadMoney": 0,
+          "capSpace": 4481528
+        },
+        {
+          "teamId": "CHI",
+          "payroll": 219290501,
+          "deadMoney": 0,
+          "capSpace": 12075499
+        },
+        {
+          "teamId": "CLE",
+          "payroll": 265544044,
+          "deadMoney": 0,
+          "capSpace": -34178044
+        },
+        {
+          "teamId": "DET",
+          "payroll": 208229000,
+          "deadMoney": 0,
+          "capSpace": 23137000
+        },
+        {
+          "teamId": "IND",
+          "payroll": 208229000,
+          "deadMoney": 0,
+          "capSpace": 23137000
+        },
+        {
+          "teamId": "MIA",
+          "payroll": 226586181,
+          "deadMoney": 0,
+          "capSpace": 4779819
+        },
+        {
+          "teamId": "MIL",
+          "payroll": 220948867,
+          "deadMoney": 0,
+          "capSpace": 10417133
+        },
+        {
+          "teamId": "NYK",
+          "payroll": 263641830,
+          "deadMoney": 0,
+          "capSpace": -32275830
+        },
+        {
+          "teamId": "ORL",
+          "payroll": 241671000,
+          "deadMoney": 0,
+          "capSpace": -10305000
+        },
+        {
+          "teamId": "PHI",
+          "payroll": 237065182,
+          "deadMoney": 0,
+          "capSpace": -5699182
+        },
+        {
+          "teamId": "TOR",
+          "payroll": 245062900,
+          "deadMoney": 0,
+          "capSpace": -13696900
+        },
+        {
+          "teamId": "WAS",
+          "payroll": 208229000,
+          "deadMoney": 0,
+          "capSpace": 23137000
+        },
+        {
+          "teamId": "DAL",
+          "payroll": 208229000,
+          "deadMoney": 0,
+          "capSpace": 23137000
+        },
+        {
+          "teamId": "DEN",
+          "payroll": 240418081,
+          "deadMoney": 0,
+          "capSpace": -9052081
+        },
+        {
+          "teamId": "GSW",
+          "payroll": 233551657,
+          "deadMoney": 0,
+          "capSpace": -2185657
+        },
+        {
+          "teamId": "HOU",
+          "payroll": 261774150,
+          "deadMoney": 0,
+          "capSpace": -30408150
+        },
+        {
+          "teamId": "LAC",
+          "payroll": 208229000,
+          "deadMoney": 0,
+          "capSpace": 23137000
+        },
+        {
+          "teamId": "LAL",
+          "payroll": 284232880,
+          "deadMoney": 0,
+          "capSpace": -52866880
+        },
+        {
+          "teamId": "MEM",
+          "payroll": 208229000,
+          "deadMoney": 0,
+          "capSpace": 23137000
+        },
+        {
+          "teamId": "MIN",
+          "payroll": 286233721,
+          "deadMoney": 0,
+          "capSpace": -54867721
+        },
+        {
+          "teamId": "NOP",
+          "payroll": 208229000,
+          "deadMoney": 0,
+          "capSpace": 23137000
+        },
+        {
+          "teamId": "OKC",
+          "payroll": 289270622,
+          "deadMoney": 0,
+          "capSpace": -57904622
+        },
+        {
+          "teamId": "PHX",
+          "payroll": 272086132,
+          "deadMoney": 0,
+          "capSpace": -40720132
+        },
+        {
+          "teamId": "POR",
+          "payroll": 236927754,
+          "deadMoney": 0,
+          "capSpace": -5561754
+        },
+        {
+          "teamId": "SAC",
+          "payroll": 208229000,
+          "deadMoney": 0,
+          "capSpace": 23137000
+        },
+        {
+          "teamId": "SAS",
+          "payroll": 273817774,
+          "deadMoney": 0,
+          "capSpace": -42451774
+        },
+        {
+          "teamId": "UTA",
+          "payroll": 208229000,
+          "deadMoney": 0,
+          "capSpace": 23137000
+        }
+      ],
+      "payrollMedian": 235239706,
+      "payrollMin": 208229000,
+      "payrollMax": 289270622,
+      "salaryBands": [
+        {
+          "band": "93+",
+          "n": 13,
+          "mean": 55551032,
+          "median": 58213951
+        },
+        {
+          "band": "85-92",
+          "n": 45,
+          "mean": 37927391,
+          "median": 36128778
+        },
+        {
+          "band": "76-84",
+          "n": 234,
+          "mean": 15471333,
+          "median": 15645006
+        },
+        {
+          "band": "68-75",
+          "n": 84,
+          "mean": 6006933,
+          "median": 3991000
+        },
+        {
+          "band": "60-67",
+          "n": 32,
+          "mean": 3543688,
+          "median": 3559000
+        }
+      ],
+      "realBandComparison": [
+        {
+          "band": "90-99",
+          "n": 25,
+          "median": 50491789,
+          "realMedian2026_27": 50105628
+        },
+        {
+          "band": "85-89",
+          "n": 33,
+          "median": 35063742,
+          "realMedian2026_27": 40160643
+        },
+        {
+          "band": "80-84",
+          "n": 78,
+          "median": 20859240,
+          "realMedian2026_27": 19506097
+        },
+        {
+          "band": "76-79",
+          "n": 156,
+          "median": 10704634,
+          "realMedian2026_27": 6822000
+        },
+        {
+          "band": "72-75",
+          "n": 63,
+          "median": 8415298,
+          "realMedian2026_27": 3688320
+        },
+        {
+          "band": "68-71",
+          "n": 21,
+          "median": 3683000,
+          "realMedian2026_27": 2743309
+        }
+      ],
+      "offseason": {
+        "signed": 153,
+        "marketSigned": 153,
+        "fillSigned": 95,
+        "generatedCount": 60,
+        "shortfallDistributed": [
+          {
+            "teamId": "BKN",
+            "total": 13706211
+          },
+          {
+            "teamId": "DET",
+            "total": 11135229
+          },
+          {
+            "teamId": "IND",
+            "total": 81585431
+          },
+          {
+            "teamId": "MIL",
+            "total": 9523592
+          },
+          {
+            "teamId": "WAS",
+            "total": 18868886
+          },
+          {
+            "teamId": "DAL",
+            "total": 18882688
+          },
+          {
+            "teamId": "MEM",
+            "total": 80194100
+          },
+          {
+            "teamId": "NOP",
+            "total": 32837756
+          },
+          {
+            "teamId": "SAC",
+            "total": 87684912
+          },
+          {
+            "teamId": "UTA",
+            "total": 15561223
+          }
+        ],
+        "shortfallStillBelow": [],
+        "topFaFirstWaveSigned": 10,
+        "rfaDecisions": [],
+        "topFreeAgents": [
+          {
+            "playerId": "DET-cade-cunningham",
+            "overall": 95,
+            "age": 31,
+            "fromTeamId": "BOS",
+            "expectedSalary": 64831557,
+            "signedTeamId": "BOS",
+            "firstYearSalary": 64831557,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "BOS-jayson-tatum",
+            "overall": 94,
+            "age": 34,
+            "fromTeamId": "BOS",
+            "expectedSalary": 56187349,
+            "signedTeamId": "BOS",
+            "firstYearSalary": 56187349,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "PHX-devin-booker",
+            "overall": 92,
+            "age": 35,
+            "fromTeamId": "PHX",
+            "expectedSalary": 39018992,
+            "signedTeamId": "PHX",
+            "firstYearSalary": 39018992,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "TOR-scottie-barnes",
+            "overall": 91,
+            "age": 31,
+            "fromTeamId": "TOR",
+            "expectedSalary": 54026297,
+            "signedTeamId": "TOR",
+            "firstYearSalary": 54026297,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "ORL-franz-wagner",
+            "overall": 89,
+            "age": 31,
+            "fromTeamId": "ORL",
+            "expectedSalary": 43221038,
+            "signedTeamId": "ORL",
+            "firstYearSalary": 43221038,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "LAL-austin-reaves",
+            "overall": 89,
+            "age": 34,
+            "fromTeamId": "LAL",
+            "expectedSalary": 37458233,
+            "signedTeamId": "LAL",
+            "firstYearSalary": 37458233,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "ATL-jalen-johnson",
+            "overall": 87,
+            "age": 30,
+            "fromTeamId": "ATL",
+            "expectedSalary": 48023375,
+            "signedTeamId": "ATL",
+            "firstYearSalary": 48023375,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "CLE-evan-mobley",
+            "overall": 87,
+            "age": 31,
+            "fromTeamId": "CLE",
+            "expectedSalary": 43221038,
+            "signedTeamId": "CLE",
+            "firstYearSalary": 43221038,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "MIN-jaden-mcdaniels",
+            "overall": 86,
+            "age": 32,
+            "fromTeamId": "MIN",
+            "expectedSalary": 33766436,
+            "signedTeamId": "MIN",
+            "firstYearSalary": 33766436,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "UTA-jaren-jackson-jr",
+            "overall": 86,
+            "age": 33,
+            "fromTeamId": "LAL",
+            "expectedSalary": 29264244,
+            "signedTeamId": "LAL",
+            "firstYearSalary": 29264244,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          }
+        ],
+        "starRetention": {
+          "expiring": 13,
+          "retained": 12,
+          "left": 1,
+          "details": [
+            {
+              "playerId": "ATL-jalen-johnson",
+              "overall": 87,
+              "from": "ATL",
+              "to": "ATL",
+              "retained": true
+            },
+            {
+              "playerId": "BOS-jayson-tatum",
+              "overall": 94,
+              "from": "BOS",
+              "to": "BOS",
+              "retained": true
+            },
+            {
+              "playerId": "CLE-evan-mobley",
+              "overall": 87,
+              "from": "CLE",
+              "to": "CLE",
+              "retained": true
+            },
+            {
+              "playerId": "DET-cade-cunningham",
+              "overall": 95,
+              "from": "BOS",
+              "to": "BOS",
+              "retained": true
+            },
+            {
+              "playerId": "ORL-franz-wagner",
+              "overall": 89,
+              "from": "ORL",
+              "to": "ORL",
+              "retained": true
+            },
+            {
+              "playerId": "TOR-scottie-barnes",
+              "overall": 91,
+              "from": "TOR",
+              "to": "TOR",
+              "retained": true
+            },
+            {
+              "playerId": "WAS-trae-young",
+              "overall": 85,
+              "from": "IND",
+              "to": "BOS",
+              "retained": false
+            },
+            {
+              "playerId": "LAL-austin-reaves",
+              "overall": 89,
+              "from": "LAL",
+              "to": "LAL",
+              "retained": true
+            },
+            {
+              "playerId": "MIN-jaden-mcdaniels",
+              "overall": 86,
+              "from": "MIN",
+              "to": "MIN",
+              "retained": true
+            },
+            {
+              "playerId": "MIN-ayo-dosunmu",
+              "overall": 85,
+              "from": "MIN",
+              "to": "MIN",
+              "retained": true
+            },
+            {
+              "playerId": "PHX-devin-booker",
+              "overall": 92,
+              "from": "PHX",
+              "to": "PHX",
+              "retained": true
+            },
+            {
+              "playerId": "SAC-darius-acuff-jr",
+              "overall": 85,
+              "from": "SAC",
+              "to": "SAC",
+              "retained": true
+            },
+            {
+              "playerId": "UTA-jaren-jackson-jr",
+              "overall": 86,
+              "from": "LAL",
+              "to": "LAL",
+              "retained": true
+            }
+          ]
+        },
+        "violations": [],
+        "gateOk": true
+      },
+      "saveMB": 5.48
+    },
+    {
+      "season": 2032,
+      "seed": 7,
+      "champion": "LAL",
+      "seconds": 12.6,
+      "cap": 247562000,
+      "taxLine": 300788000,
+      "minLine": 222806000,
+      "overTaxTeams": [
+        "OKC"
+      ],
+      "belowFloorTeams": [],
+      "payrolls": [
+        {
+          "teamId": "ATL",
+          "payroll": 250841000,
+          "deadMoney": 0,
+          "capSpace": -3279000
+        },
+        {
+          "teamId": "BOS",
+          "payroll": 285449712,
+          "deadMoney": 0,
+          "capSpace": -37887712
+        },
+        {
+          "teamId": "BKN",
+          "payroll": 222806000,
+          "deadMoney": 7601259,
+          "capSpace": 24756000
+        },
+        {
+          "teamId": "CHA",
+          "payroll": 259696721,
+          "deadMoney": 0,
+          "capSpace": -12134721
+        },
+        {
+          "teamId": "CHI",
+          "payroll": 232340165,
+          "deadMoney": 0,
+          "capSpace": 15221835
+        },
+        {
+          "teamId": "CLE",
+          "payroll": 276091584,
+          "deadMoney": 0,
+          "capSpace": -28529584
+        },
+        {
+          "teamId": "DET",
+          "payroll": 222806000,
+          "deadMoney": 0,
+          "capSpace": 24756000
+        },
+        {
+          "teamId": "IND",
+          "payroll": 222806000,
+          "deadMoney": 0,
+          "capSpace": 24756000
+        },
+        {
+          "teamId": "MIA",
+          "payroll": 235708733,
+          "deadMoney": 0,
+          "capSpace": 11853267
+        },
+        {
+          "teamId": "MIL",
+          "payroll": 222806000,
+          "deadMoney": 0,
+          "capSpace": 24756000
+        },
+        {
+          "teamId": "NYK",
+          "payroll": 270218317,
+          "deadMoney": 0,
+          "capSpace": -22656317
+        },
+        {
+          "teamId": "ORL",
+          "payroll": 245752370,
+          "deadMoney": 0,
+          "capSpace": 1809630
+        },
+        {
+          "teamId": "PHI",
+          "payroll": 248927127,
+          "deadMoney": 0,
+          "capSpace": -1365127
+        },
+        {
+          "teamId": "TOR",
+          "payroll": 268111145,
+          "deadMoney": 0,
+          "capSpace": -20549145
+        },
+        {
+          "teamId": "WAS",
+          "payroll": 222806000,
+          "deadMoney": 0,
+          "capSpace": 24756000
+        },
+        {
+          "teamId": "DAL",
+          "payroll": 222806000,
+          "deadMoney": 0,
+          "capSpace": 24756000
+        },
+        {
+          "teamId": "DEN",
+          "payroll": 254423545,
+          "deadMoney": 0,
+          "capSpace": -6861545
+        },
+        {
+          "teamId": "GSW",
+          "payroll": 241018514,
+          "deadMoney": 0,
+          "capSpace": 6543486
+        },
+        {
+          "teamId": "HOU",
+          "payroll": 266602000,
+          "deadMoney": 0,
+          "capSpace": -19040000
+        },
+        {
+          "teamId": "LAC",
+          "payroll": 247655941,
+          "deadMoney": 0,
+          "capSpace": -93941
+        },
+        {
+          "teamId": "LAL",
+          "payroll": 296030693,
+          "deadMoney": 0,
+          "capSpace": -48468693
+        },
+        {
+          "teamId": "MEM",
+          "payroll": 222806000,
+          "deadMoney": 0,
+          "capSpace": 24756000
+        },
+        {
+          "teamId": "MIN",
+          "payroll": 299604810,
+          "deadMoney": 0,
+          "capSpace": -52042810
+        },
+        {
+          "teamId": "NOP",
+          "payroll": 222806000,
+          "deadMoney": 0,
+          "capSpace": 24756000
+        },
+        {
+          "teamId": "OKC",
+          "payroll": 302757743,
+          "deadMoney": 0,
+          "capSpace": -55195743
+        },
+        {
+          "teamId": "PHX",
+          "payroll": 263714118,
+          "deadMoney": 0,
+          "capSpace": -16152118
+        },
+        {
+          "teamId": "POR",
+          "payroll": 265016000,
+          "deadMoney": 0,
+          "capSpace": -17454000
+        },
+        {
+          "teamId": "SAC",
+          "payroll": 222806000,
+          "deadMoney": 0,
+          "capSpace": 24756000
+        },
+        {
+          "teamId": "SAS",
+          "payroll": 288123253,
+          "deadMoney": 0,
+          "capSpace": -40561253
+        },
+        {
+          "teamId": "UTA",
+          "payroll": 222806000,
+          "deadMoney": 0,
+          "capSpace": 24756000
+        }
+      ],
+      "payrollMedian": 248291534,
+      "payrollMin": 222806000,
+      "payrollMax": 302757743,
+      "salaryBands": [
+        {
+          "band": "93+",
+          "n": 13,
+          "mean": 57653536,
+          "median": 56187349
+        },
+        {
+          "band": "85-92",
+          "n": 45,
+          "mean": 39060915,
+          "median": 37488727
+        },
+        {
+          "band": "76-84",
+          "n": 234,
+          "mean": 16581161,
+          "median": 16387977
+        },
+        {
+          "band": "68-75",
+          "n": 88,
+          "mean": 6715492,
+          "median": 7023419
+        },
+        {
+          "band": "60-67",
+          "n": 27,
+          "mean": 3778593,
+          "median": 3808000
+        }
+      ],
+      "realBandComparison": [
+        {
+          "band": "90-99",
+          "n": 25,
+          "median": 53016378,
+          "realMedian2026_27": 50105628
+        },
+        {
+          "band": "85-89",
+          "n": 33,
+          "median": 36816929,
+          "realMedian2026_27": 40160643
+        },
+        {
+          "band": "80-84",
+          "n": 78,
+          "median": 22198438,
+          "realMedian2026_27": 19506097
+        },
+        {
+          "band": "76-79",
+          "n": 156,
+          "median": 12887283,
+          "realMedian2026_27": 6822000
+        },
+        {
+          "band": "72-75",
+          "n": 67,
+          "median": 9004383,
+          "realMedian2026_27": 3688320
+        },
+        {
+          "band": "68-71",
+          "n": 21,
+          "median": 3940000,
+          "realMedian2026_27": 2743309
+        }
+      ],
+      "offseason": {
+        "signed": 157,
+        "marketSigned": 157,
+        "fillSigned": 125,
+        "generatedCount": 60,
+        "shortfallDistributed": [
+          {
+            "teamId": "BKN",
+            "total": 70995671
+          },
+          {
+            "teamId": "IND",
+            "total": 163729028
+          },
+          {
+            "teamId": "MIA",
+            "total": 1154173
+          },
+          {
+            "teamId": "MIL",
+            "total": 43212652
+          },
+          {
+            "teamId": "WAS",
+            "total": 140553491
+          },
+          {
+            "teamId": "DAL",
+            "total": 171717323
+          },
+          {
+            "teamId": "MEM",
+            "total": 127592439
+          },
+          {
+            "teamId": "SAC",
+            "total": 103141391
+          },
+          {
+            "teamId": "UTA",
+            "total": 82503231
+          }
+        ],
+        "shortfallStillBelow": [],
+        "topFaFirstWaveSigned": 10,
+        "rfaDecisions": [],
+        "topFreeAgents": [
+          {
+            "playerId": "SAS-victor-wembanyama",
+            "overall": 98,
+            "age": 29,
+            "fromTeamId": "SAS",
+            "expectedSalary": 77077418,
+            "signedTeamId": "SAS",
+            "firstYearSalary": 77077418,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "MIA-giannis-antetokounmpo",
+            "overall": 97,
+            "age": 38,
+            "fromTeamId": "MIA",
+            "expectedSalary": 50100322,
+            "signedTeamId": "PHX",
+            "firstYearSalary": 50100322,
+            "years": 4,
+            "firstWave": true,
+            "renewed": false,
+            "destination": "contender"
+          },
+          {
+            "playerId": "OKC-shai-gilgeous-alexander",
+            "overall": 97,
+            "age": 35,
+            "fromTeamId": "OKC",
+            "expectedSalary": 50100322,
+            "signedTeamId": "OKC",
+            "firstYearSalary": 50100322,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "other"
+          },
+          {
+            "playerId": "NYK-jalen-brunson",
+            "overall": 95,
+            "age": 37,
+            "fromTeamId": "NYK",
+            "expectedSalary": 50100322,
+            "signedTeamId": "NYK",
+            "firstYearSalary": 50100322,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "DEN-nikola-jokic",
+            "overall": 95,
+            "age": 38,
+            "fromTeamId": "DEN",
+            "expectedSalary": 50100322,
+            "signedTeamId": "DEN",
+            "firstYearSalary": 50100322,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "NYK-karl-anthony-towns",
+            "overall": 93,
+            "age": 37,
+            "fromTeamId": "NYK",
+            "expectedSalary": 50100322,
+            "signedTeamId": "NYK",
+            "firstYearSalary": 50100322,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "CLE-donovan-mitchell",
+            "overall": 92,
+            "age": 37,
+            "fromTeamId": "CLE",
+            "expectedSalary": 41750268,
+            "signedTeamId": "CLE",
+            "firstYearSalary": 41750268,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "WAS-anthony-davis",
+            "overall": 92,
+            "age": 40,
+            "fromTeamId": "MIL",
+            "expectedSalary": 41750268,
+            "signedTeamId": "NOP",
+            "firstYearSalary": 41750268,
+            "years": 4,
+            "firstWave": true,
+            "renewed": false,
+            "destination": "capSpace"
+          },
+          {
+            "playerId": "HOU-kevin-durant",
+            "overall": 92,
+            "age": 45,
+            "fromTeamId": "HOU",
+            "expectedSalary": 41750268,
+            "signedTeamId": "HOU",
+            "firstYearSalary": 41750268,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "PHI-lebron-james",
+            "overall": 90,
+            "age": 48,
+            "fromTeamId": "LAC",
+            "expectedSalary": 41750268,
+            "signedTeamId": "LAC",
+            "firstYearSalary": 41750268,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          }
+        ],
+        "starRetention": {
+          "expiring": 25,
+          "retained": 19,
+          "left": 6,
+          "details": [
+            {
+              "playerId": "CLE-donovan-mitchell",
+              "overall": 92,
+              "from": "CLE",
+              "to": "CLE",
+              "retained": true
+            },
+            {
+              "playerId": "DET-jalen-duren",
+              "overall": 85,
+              "from": "DET",
+              "to": "DET",
+              "retained": true
+            },
+            {
+              "playerId": "IND-pascal-siakam",
+              "overall": 88,
+              "from": "PHX",
+              "to": "PHX",
+              "retained": true
+            },
+            {
+              "playerId": "MIA-giannis-antetokounmpo",
+              "overall": 97,
+              "from": "MIA",
+              "to": "PHX",
+              "retained": false
+            },
+            {
+              "playerId": "MIL-tyler-herro",
+              "overall": 85,
+              "from": "DEN",
+              "to": "DEN",
+              "retained": true
+            },
+            {
+              "playerId": "NYK-karl-anthony-towns",
+              "overall": 93,
+              "from": "NYK",
+              "to": "NYK",
+              "retained": true
+            },
+            {
+              "playerId": "NYK-jalen-brunson",
+              "overall": 95,
+              "from": "NYK",
+              "to": "NYK",
+              "retained": true
+            },
+            {
+              "playerId": "ORL-paolo-banchero",
+              "overall": 87,
+              "from": "ORL",
+              "to": "ORL",
+              "retained": true
+            },
+            {
+              "playerId": "PHI-lebron-james",
+              "overall": 90,
+              "from": "LAC",
+              "to": "LAC",
+              "retained": true
+            },
+            {
+              "playerId": "WAS-anthony-davis",
+              "overall": 92,
+              "from": "MIL",
+              "to": "NOP",
+              "retained": false
+            },
+            {
+              "playerId": "DAL-kyrie-irving",
+              "overall": 87,
+              "from": "CLE",
+              "to": "CLE",
+              "retained": true
+            },
+            {
+              "playerId": "DEN-nikola-jokic",
+              "overall": 95,
+              "from": "DEN",
+              "to": "DEN",
+              "retained": true
+            },
+            {
+              "playerId": "GSW-jimmy-butler",
+              "overall": 85,
+              "from": "GSW",
+              "to": "PHI",
+              "retained": false
+            },
+            {
+              "playerId": "HOU-kevin-durant",
+              "overall": 92,
+              "from": "HOU",
+              "to": "HOU",
+              "retained": true
+            },
+            {
+              "playerId": "MEM-ty-jerome",
+              "overall": 86,
+              "from": "BKN",
+              "to": "DEN",
+              "retained": false
+            },
+            {
+              "playerId": "NOP-zion-williamson",
+              "overall": 87,
+              "from": "LAC",
+              "to": "LAC",
+              "retained": true
+            },
+            {
+              "playerId": "OKC-shai-gilgeous-alexander",
+              "overall": 97,
+              "from": "OKC",
+              "to": "OKC",
+              "retained": true
+            },
+            {
+              "playerId": "OKC-jalen-williams",
+              "overall": 85,
+              "from": "OKC",
+              "to": "OKC",
+              "retained": true
+            },
+            {
+              "playerId": "OKC-chet-holmgren",
+              "overall": 86,
+              "from": "OKC",
+              "to": "OKC",
+              "retained": true
+            },
+            {
+              "playerId": "POR-damian-lillard",
+              "overall": 87,
+              "from": "DAL",
+              "to": "DEN",
+              "retained": false
+            },
+            {
+              "playerId": "POR-deni-avdija",
+              "overall": 89,
+              "from": "POR",
+              "to": "POR",
+              "retained": true
+            },
+            {
+              "playerId": "POR-donovan-clingan",
+              "overall": 85,
+              "from": "POR",
+              "to": "POR",
+              "retained": true
+            },
+            {
+              "playerId": "SAC-domantas-sabonis",
+              "overall": 86,
+              "from": "BKN",
+              "to": "GSW",
+              "retained": false
+            },
+            {
+              "playerId": "SAS-victor-wembanyama",
+              "overall": 98,
+              "from": "SAS",
+              "to": "SAS",
+              "retained": true
+            },
+            {
+              "playerId": "SAS-stephon-castle",
+              "overall": 88,
+              "from": "SAS",
+              "to": "SAS",
+              "retained": true
+            }
+          ]
+        },
+        "violations": [],
+        "gateOk": true
+      },
+      "saveMB": 6.17
+    },
+    {
+      "season": 2033,
+      "seed": 8,
+      "champion": "PHX",
+      "seconds": 13.6,
+      "cap": 264891000,
+      "taxLine": 321844000,
+      "minLine": 238402000,
+      "overTaxTeams": [],
+      "belowFloorTeams": [],
+      "payrolls": [
+        {
+          "teamId": "ATL",
+          "payroll": 261548147,
+          "deadMoney": 0,
+          "capSpace": 3342853
+        },
+        {
+          "teamId": "BOS",
+          "payroll": 279067061,
+          "deadMoney": 0,
+          "capSpace": -14176061
+        },
+        {
+          "teamId": "BKN",
+          "payroll": 238402000,
+          "deadMoney": 7601259,
+          "capSpace": 26489000
+        },
+        {
+          "teamId": "CHA",
+          "payroll": 250531110,
+          "deadMoney": 0,
+          "capSpace": 14359890
+        },
+        {
+          "teamId": "CHI",
+          "payroll": 238402000,
+          "deadMoney": 0,
+          "capSpace": 26489000
+        },
+        {
+          "teamId": "CLE",
+          "payroll": 307819183,
+          "deadMoney": 0,
+          "capSpace": -42928183
+        },
+        {
+          "teamId": "DET",
+          "payroll": 238501768,
+          "deadMoney": 0,
+          "capSpace": 26389232
+        },
+        {
+          "teamId": "IND",
+          "payroll": 238402000,
+          "deadMoney": 0,
+          "capSpace": 26489000
+        },
+        {
+          "teamId": "MIA",
+          "payroll": 238402000,
+          "deadMoney": 0,
+          "capSpace": 26489000
+        },
+        {
+          "teamId": "MIL",
+          "payroll": 238402000,
+          "deadMoney": 8887990,
+          "capSpace": 26489000
+        },
+        {
+          "teamId": "NYK",
+          "payroll": 271614802,
+          "deadMoney": 0,
+          "capSpace": -6723802
+        },
+        {
+          "teamId": "ORL",
+          "payroll": 264219932,
+          "deadMoney": 0,
+          "capSpace": 671068
+        },
+        {
+          "teamId": "PHI",
+          "payroll": 307555866,
+          "deadMoney": 0,
+          "capSpace": -42664866
+        },
+        {
+          "teamId": "TOR",
+          "payroll": 293884560,
+          "deadMoney": 0,
+          "capSpace": -28993560
+        },
+        {
+          "teamId": "WAS",
+          "payroll": 238402000,
+          "deadMoney": 0,
+          "capSpace": 26489000
+        },
+        {
+          "teamId": "DAL",
+          "payroll": 238402000,
+          "deadMoney": 0,
+          "capSpace": 26489000
+        },
+        {
+          "teamId": "DEN",
+          "payroll": 301556000,
+          "deadMoney": 0,
+          "capSpace": -36665000
+        },
+        {
+          "teamId": "GSW",
+          "payroll": 267521383,
+          "deadMoney": 0,
+          "capSpace": -2630383
+        },
+        {
+          "teamId": "HOU",
+          "payroll": 283168457,
+          "deadMoney": 0,
+          "capSpace": -18277457
+        },
+        {
+          "teamId": "LAC",
+          "payroll": 273323000,
+          "deadMoney": 0,
+          "capSpace": -8432000
+        },
+        {
+          "teamId": "LAL",
+          "payroll": 319815976,
+          "deadMoney": 0,
+          "capSpace": -54924976
+        },
+        {
+          "teamId": "MEM",
+          "payroll": 238402000,
+          "deadMoney": 0,
+          "capSpace": 26489000
+        },
+        {
+          "teamId": "MIN",
+          "payroll": 310919316,
+          "deadMoney": 0,
+          "capSpace": -46028316
+        },
+        {
+          "teamId": "NOP",
+          "payroll": 262117442,
+          "deadMoney": 0,
+          "capSpace": 2773558
+        },
+        {
+          "teamId": "OKC",
+          "payroll": 301627594,
+          "deadMoney": 0,
+          "capSpace": -36736594
+        },
+        {
+          "teamId": "PHX",
+          "payroll": 319702191,
+          "deadMoney": 0,
+          "capSpace": -54811191
+        },
+        {
+          "teamId": "POR",
+          "payroll": 297556846,
+          "deadMoney": 0,
+          "capSpace": -32665846
+        },
+        {
+          "teamId": "SAC",
+          "payroll": 238402000,
+          "deadMoney": 0,
+          "capSpace": 26489000
+        },
+        {
+          "teamId": "SAS",
+          "payroll": 312493572,
+          "deadMoney": 0,
+          "capSpace": -47602572
+        },
+        {
+          "teamId": "UTA",
+          "payroll": 238402000,
+          "deadMoney": 0,
+          "capSpace": 26489000
+        }
+      ],
+      "payrollMedian": 265870658,
+      "payrollMin": 238402000,
+      "payrollMax": 319815976,
+      "salaryBands": [
+        {
+          "band": "93+",
+          "n": 13,
+          "mean": 58898331,
+          "median": 50100322
+        },
+        {
+          "band": "85-92",
+          "n": 45,
+          "mean": 40891445,
+          "median": 40144489
+        },
+        {
+          "band": "76-84",
+          "n": 237,
+          "mean": 16385548,
+          "median": 15523709
+        },
+        {
+          "band": "68-75",
+          "n": 69,
+          "mean": 5976342,
+          "median": 4216000
+        },
+        {
+          "band": "60-67",
+          "n": 41,
+          "mean": 4193780,
+          "median": 4216000
+        }
+      ],
+      "realBandComparison": [
+        {
+          "band": "90-99",
+          "n": 25,
+          "median": 50100322,
+          "realMedian2026_27": 50105628
+        },
+        {
+          "band": "85-89",
+          "n": 33,
+          "median": 38570116,
+          "realMedian2026_27": 40160643
+        },
+        {
+          "band": "80-84",
+          "n": 78,
+          "median": 23258321,
+          "realMedian2026_27": 19506097
+        },
+        {
+          "band": "76-79",
+          "n": 159,
+          "median": 11841405,
+          "realMedian2026_27": 6822000
+        },
+        {
+          "band": "72-75",
+          "n": 44,
+          "median": 5482217,
+          "realMedian2026_27": 3688320
+        },
+        {
+          "band": "68-71",
+          "n": 25,
+          "median": 4216000,
+          "realMedian2026_27": 2743309
+        }
+      ],
+      "offseason": {
+        "signed": 155,
+        "marketSigned": 155,
+        "fillSigned": 100,
+        "generatedCount": 60,
+        "shortfallDistributed": [
+          {
+            "teamId": "BKN",
+            "total": 41646348
+          },
+          {
+            "teamId": "CHI",
+            "total": 12301907
+          },
+          {
+            "teamId": "DET",
+            "total": 52096553
+          },
+          {
+            "teamId": "IND",
+            "total": 188706785
+          },
+          {
+            "teamId": "MIA",
+            "total": 1357755
+          },
+          {
+            "teamId": "MIL",
+            "total": 3765949
+          },
+          {
+            "teamId": "WAS",
+            "total": 122632352
+          },
+          {
+            "teamId": "DAL",
+            "total": 175203435
+          },
+          {
+            "teamId": "MEM",
+            "total": 140023652
+          },
+          {
+            "teamId": "NOP",
+            "total": 9747119
+          },
+          {
+            "teamId": "SAC",
+            "total": 31029769
+          },
+          {
+            "teamId": "UTA",
+            "total": 148430643
+          }
+        ],
+        "shortfallStillBelow": [],
+        "topFaFirstWaveSigned": 10,
+        "rfaDecisions": [],
+        "topFreeAgents": [
+          {
+            "playerId": "LAL-luka-doncic",
+            "overall": 97,
+            "age": 35,
+            "fromTeamId": "LAL",
+            "expectedSalary": 53607464,
+            "signedTeamId": "LAL",
+            "firstYearSalary": 53607464,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "GSW-stephen-curry",
+            "overall": 95,
+            "age": 46,
+            "fromTeamId": "GSW",
+            "expectedSalary": 53607464,
+            "signedTeamId": "GSW",
+            "firstYearSalary": 53607464,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "MIN-anthony-edwards",
+            "overall": 95,
+            "age": 33,
+            "fromTeamId": "MIN",
+            "expectedSalary": 64328956,
+            "signedTeamId": "MIN",
+            "firstYearSalary": 64328956,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "PHI-tyrese-maxey",
+            "overall": 93,
+            "age": 33,
+            "fromTeamId": "PHI",
+            "expectedSalary": 64328956,
+            "signedTeamId": "PHI",
+            "firstYearSalary": 64328956,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "TOR-kawhi-leonard",
+            "overall": 93,
+            "age": 43,
+            "fromTeamId": "TOR",
+            "expectedSalary": 53607464,
+            "signedTeamId": "TOR",
+            "firstYearSalary": 53607464,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "PHI-jaylen-brown",
+            "overall": 91,
+            "age": 37,
+            "fromTeamId": "PHI",
+            "expectedSalary": 44672886,
+            "signedTeamId": "PHI",
+            "firstYearSalary": 44672886,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "DAL-cooper-flagg",
+            "overall": 91,
+            "age": 27,
+            "fromTeamId": "PHX",
+            "expectedSalary": 72163893,
+            "signedTeamId": "PHX",
+            "firstYearSalary": 72163893,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "DEN-jamal-murray",
+            "overall": 91,
+            "age": 37,
+            "fromTeamId": "DEN",
+            "expectedSalary": 44672886,
+            "signedTeamId": "DEN",
+            "firstYearSalary": 44672886,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "other"
+          },
+          {
+            "playerId": "HOU-alperen-sengun",
+            "overall": 91,
+            "age": 32,
+            "fromTeamId": "HOU",
+            "expectedSalary": 61854766,
+            "signedTeamId": "HOU",
+            "firstYearSalary": 61854766,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "IND-tyrese-haliburton",
+            "overall": 90,
+            "age": 34,
+            "fromTeamId": "DET",
+            "expectedSalary": 53607464,
+            "signedTeamId": "ATL",
+            "firstYearSalary": 53607464,
+            "years": 4,
+            "firstWave": true,
+            "renewed": false,
+            "destination": "contender"
+          }
+        ],
+        "starRetention": {
+          "expiring": 20,
+          "retained": 16,
+          "left": 4,
+          "details": [
+            {
+              "playerId": "CLE-james-harden",
+              "overall": 85,
+              "from": "CLE",
+              "to": "CLE",
+              "retained": true
+            },
+            {
+              "playerId": "DET-ausar-thompson",
+              "overall": 86,
+              "from": "DET",
+              "to": "CHA",
+              "retained": false
+            },
+            {
+              "playerId": "IND-tyrese-haliburton",
+              "overall": 90,
+              "from": "DET",
+              "to": "ATL",
+              "retained": false
+            },
+            {
+              "playerId": "MIA-bam-adebayo",
+              "overall": 88,
+              "from": "MIL",
+              "to": "MIL",
+              "retained": true
+            },
+            {
+              "playerId": "NYK-og-anunoby",
+              "overall": 87,
+              "from": "NYK",
+              "to": "NYK",
+              "retained": true
+            },
+            {
+              "playerId": "PHI-joel-embiid",
+              "overall": 90,
+              "from": "PHI",
+              "to": "PHI",
+              "retained": true
+            },
+            {
+              "playerId": "PHI-jaylen-brown",
+              "overall": 91,
+              "from": "PHI",
+              "to": "PHI",
+              "retained": true
+            },
+            {
+              "playerId": "PHI-tyrese-maxey",
+              "overall": 93,
+              "from": "PHI",
+              "to": "PHI",
+              "retained": true
+            },
+            {
+              "playerId": "TOR-kawhi-leonard",
+              "overall": 93,
+              "from": "TOR",
+              "to": "TOR",
+              "retained": true
+            },
+            {
+              "playerId": "DAL-cooper-flagg",
+              "overall": 91,
+              "from": "PHX",
+              "to": "PHX",
+              "retained": true
+            },
+            {
+              "playerId": "DEN-jamal-murray",
+              "overall": 91,
+              "from": "DEN",
+              "to": "DEN",
+              "retained": true
+            },
+            {
+              "playerId": "GSW-stephen-curry",
+              "overall": 95,
+              "from": "GSW",
+              "to": "GSW",
+              "retained": true
+            },
+            {
+              "playerId": "HOU-alperen-sengun",
+              "overall": 91,
+              "from": "HOU",
+              "to": "HOU",
+              "retained": true
+            },
+            {
+              "playerId": "HOU-amen-thompson",
+              "overall": 87,
+              "from": "HOU",
+              "to": "HOU",
+              "retained": true
+            },
+            {
+              "playerId": "LAL-luka-doncic",
+              "overall": 97,
+              "from": "LAL",
+              "to": "LAL",
+              "retained": true
+            },
+            {
+              "playerId": "MEM-cedric-coward",
+              "overall": 85,
+              "from": "DET",
+              "to": "MIL",
+              "retained": false
+            },
+            {
+              "playerId": "MIN-anthony-edwards",
+              "overall": 95,
+              "from": "MIN",
+              "to": "MIN",
+              "retained": true
+            },
+            {
+              "playerId": "MIN-lamelo-ball",
+              "overall": 86,
+              "from": "MIN",
+              "to": "MIN",
+              "retained": true
+            },
+            {
+              "playerId": "SAS-dylan-harper",
+              "overall": 86,
+              "from": "SAS",
+              "to": "SAS",
+              "retained": true
+            },
+            {
+              "playerId": "UTA-keyonte-george",
+              "overall": 85,
+              "from": "UTA",
+              "to": "GSW",
+              "retained": false
+            }
+          ]
+        },
+        "violations": [],
+        "gateOk": true
+      },
+      "saveMB": 6.84
+    },
+    {
+      "season": 2034,
+      "seed": 9,
+      "champion": "LAL",
+      "seconds": 13.8,
+      "cap": 283434000,
+      "taxLine": 344373000,
+      "minLine": 255091000,
+      "overTaxTeams": [],
+      "belowFloorTeams": [],
+      "payrolls": [
+        {
+          "teamId": "ATL",
+          "payroll": 303853853,
+          "deadMoney": 0,
+          "capSpace": -20419853
+        },
+        {
+          "teamId": "BOS",
+          "payroll": 291127092,
+          "deadMoney": 0,
+          "capSpace": -7693092
+        },
+        {
+          "teamId": "BKN",
+          "payroll": 255091000,
+          "deadMoney": 0,
+          "capSpace": 28343000
+        },
+        {
+          "teamId": "CHA",
+          "payroll": 272027592,
+          "deadMoney": 0,
+          "capSpace": 11406408
+        },
+        {
+          "teamId": "CHI",
+          "payroll": 255091000,
+          "deadMoney": 0,
+          "capSpace": 28343000
+        },
+        {
+          "teamId": "CLE",
+          "payroll": 323336340,
+          "deadMoney": 0,
+          "capSpace": -39902340
+        },
+        {
+          "teamId": "DET",
+          "payroll": 255091000,
+          "deadMoney": 9510170,
+          "capSpace": 28343000
+        },
+        {
+          "teamId": "IND",
+          "payroll": 255091000,
+          "deadMoney": 0,
+          "capSpace": 28343000
+        },
+        {
+          "teamId": "MIA",
+          "payroll": 255091000,
+          "deadMoney": 0,
+          "capSpace": 28343000
+        },
+        {
+          "teamId": "MIL",
+          "payroll": 255091000,
+          "deadMoney": 17325939,
+          "capSpace": 28343000
+        },
+        {
+          "teamId": "NYK",
+          "payroll": 280145330,
+          "deadMoney": 0,
+          "capSpace": 3288670
+        },
+        {
+          "teamId": "ORL",
+          "payroll": 285976647,
+          "deadMoney": 0,
+          "capSpace": -2542647
+        },
+        {
+          "teamId": "PHI",
+          "payroll": 335282076,
+          "deadMoney": 0,
+          "capSpace": -51848076
+        },
+        {
+          "teamId": "TOR",
+          "payroll": 316187434,
+          "deadMoney": 0,
+          "capSpace": -32753434
+        },
+        {
+          "teamId": "WAS",
+          "payroll": 255091000,
+          "deadMoney": 0,
+          "capSpace": 28343000
+        },
+        {
+          "teamId": "DAL",
+          "payroll": 255091000,
+          "deadMoney": 0,
+          "capSpace": 28343000
+        },
+        {
+          "teamId": "DEN",
+          "payroll": 304308599,
+          "deadMoney": 0,
+          "capSpace": -20874599
+        },
+        {
+          "teamId": "GSW",
+          "payroll": 313668913,
+          "deadMoney": 0,
+          "capSpace": -30234913
+        },
+        {
+          "teamId": "HOU",
+          "payroll": 327143085,
+          "deadMoney": 0,
+          "capSpace": -43709085
+        },
+        {
+          "teamId": "LAC",
+          "payroll": 272567861,
+          "deadMoney": 0,
+          "capSpace": 10866139
+        },
+        {
+          "teamId": "LAL",
+          "payroll": 312778416,
+          "deadMoney": 0,
+          "capSpace": -29344416
+        },
+        {
+          "teamId": "MEM",
+          "payroll": 255091000,
+          "deadMoney": 0,
+          "capSpace": 28343000
+        },
+        {
+          "teamId": "MIN",
+          "payroll": 306578465,
+          "deadMoney": 0,
+          "capSpace": -23144465
+        },
+        {
+          "teamId": "NOP",
+          "payroll": 255091000,
+          "deadMoney": 0,
+          "capSpace": 28343000
+        },
+        {
+          "teamId": "OKC",
+          "payroll": 309558946,
+          "deadMoney": 0,
+          "capSpace": -26124946
+        },
+        {
+          "teamId": "PHX",
+          "payroll": 342010035,
+          "deadMoney": 0,
+          "capSpace": -58576035
+        },
+        {
+          "teamId": "POR",
+          "payroll": 289233558,
+          "deadMoney": 0,
+          "capSpace": -5799558
+        },
+        {
+          "teamId": "SAC",
+          "payroll": 255091000,
+          "deadMoney": 0,
+          "capSpace": 28343000
+        },
+        {
+          "teamId": "SAS",
+          "payroll": 313069363,
+          "deadMoney": 0,
+          "capSpace": -29635363
+        },
+        {
+          "teamId": "UTA",
+          "payroll": 255091000,
+          "deadMoney": 0,
+          "capSpace": 28343000
+        }
+      ],
+      "payrollMedian": 283060989,
+      "payrollMin": 255091000,
+      "payrollMax": 342010035,
+      "salaryBands": [
+        {
+          "band": "93+",
+          "n": 13,
+          "mean": 58966083,
+          "median": 53607464
+        },
+        {
+          "band": "85-92",
+          "n": 45,
+          "mean": 42089325,
+          "median": 42151713
+        },
+        {
+          "band": "76-84",
+          "n": 241,
+          "mean": 17163098,
+          "median": 15635510
+        },
+        {
+          "band": "68-75",
+          "n": 76,
+          "mean": 7345404,
+          "median": 8041120
+        },
+        {
+          "band": "60-67",
+          "n": 30,
+          "mean": 4390133,
+          "median": 4435500
+        }
+      ],
+      "realBandComparison": [
+        {
+          "band": "90-99",
+          "n": 25,
+          "median": 52605338,
+          "realMedian2026_27": 50105628
+        },
+        {
+          "band": "85-89",
+          "n": 33,
+          "median": 37936542,
+          "realMedian2026_27": 40160643
+        },
+        {
+          "band": "80-84",
+          "n": 78,
+          "median": 21232042,
+          "realMedian2026_27": 19506097
+        },
+        {
+          "band": "76-79",
+          "n": 163,
+          "median": 13519244,
+          "realMedian2026_27": 6822000
+        },
+        {
+          "band": "72-75",
+          "n": 57,
+          "median": 9278215,
+          "realMedian2026_27": 3688320
+        },
+        {
+          "band": "68-71",
+          "n": 19,
+          "median": 4360000,
+          "realMedian2026_27": 2743309
+        }
+      ],
+      "offseason": {
+        "signed": 157,
+        "marketSigned": 157,
+        "fillSigned": 121,
+        "generatedCount": 60,
+        "shortfallDistributed": [
+          {
+            "teamId": "BKN",
+            "total": 138146462
+          },
+          {
+            "teamId": "CHI",
+            "total": 163845328
+          },
+          {
+            "teamId": "DET",
+            "total": 129535513
+          },
+          {
+            "teamId": "IND",
+            "total": 71991338
+          },
+          {
+            "teamId": "MIA",
+            "total": 99078579
+          },
+          {
+            "teamId": "WAS",
+            "total": 162404106
+          },
+          {
+            "teamId": "DAL",
+            "total": 170847760
+          },
+          {
+            "teamId": "NOP",
+            "total": 102515690
+          },
+          {
+            "teamId": "SAC",
+            "total": 154858201
+          },
+          {
+            "teamId": "UTA",
+            "total": 176113843
+          }
+        ],
+        "shortfallStillBelow": [],
+        "topFaFirstWaveSigned": 10,
+        "rfaDecisions": [],
+        "topFreeAgents": [
+          {
+            "playerId": "DET-cade-cunningham",
+            "overall": 95,
+            "age": 34,
+            "fromTeamId": "BOS",
+            "expectedSalary": 68831897,
+            "signedTeamId": "BOS",
+            "firstYearSalary": 68831897,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "BOS-jayson-tatum",
+            "overall": 94,
+            "age": 37,
+            "fromTeamId": "BOS",
+            "expectedSalary": 57359914,
+            "signedTeamId": "BOS",
+            "firstYearSalary": 57359914,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "PHX-devin-booker",
+            "overall": 92,
+            "age": 38,
+            "fromTeamId": "PHX",
+            "expectedSalary": 47799928,
+            "signedTeamId": "PHX",
+            "firstYearSalary": 47799928,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "TOR-scottie-barnes",
+            "overall": 91,
+            "age": 34,
+            "fromTeamId": "TOR",
+            "expectedSalary": 57359914,
+            "signedTeamId": "TOR",
+            "firstYearSalary": 57359914,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "ORL-franz-wagner",
+            "overall": 89,
+            "age": 34,
+            "fromTeamId": "ORL",
+            "expectedSalary": 45887931,
+            "signedTeamId": "ORL",
+            "firstYearSalary": 45887931,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "other"
+          },
+          {
+            "playerId": "LAL-austin-reaves",
+            "overall": 89,
+            "age": 37,
+            "fromTeamId": "LAL",
+            "expectedSalary": 38239943,
+            "signedTeamId": "LAL",
+            "firstYearSalary": 38239943,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "ATL-jalen-johnson",
+            "overall": 87,
+            "age": 33,
+            "fromTeamId": "ATL",
+            "expectedSalary": 45887931,
+            "signedTeamId": "ATL",
+            "firstYearSalary": 45887931,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "CLE-evan-mobley",
+            "overall": 87,
+            "age": 34,
+            "fromTeamId": "CLE",
+            "expectedSalary": 45887931,
+            "signedTeamId": "CLE",
+            "firstYearSalary": 45887931,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "MIN-jaden-mcdaniels",
+            "overall": 86,
+            "age": 35,
+            "fromTeamId": "MIN",
+            "expectedSalary": 29874955,
+            "signedTeamId": "MIN",
+            "firstYearSalary": 29874955,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "other"
+          },
+          {
+            "playerId": "UTA-jaren-jackson-jr",
+            "overall": 86,
+            "age": 36,
+            "fromTeamId": "LAL",
+            "expectedSalary": 29874955,
+            "signedTeamId": "LAL",
+            "firstYearSalary": 29874955,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          }
+        ],
+        "starRetention": {
+          "expiring": 13,
+          "retained": 12,
+          "left": 1,
+          "details": [
+            {
+              "playerId": "ATL-jalen-johnson",
+              "overall": 87,
+              "from": "ATL",
+              "to": "ATL",
+              "retained": true
+            },
+            {
+              "playerId": "BOS-jayson-tatum",
+              "overall": 94,
+              "from": "BOS",
+              "to": "BOS",
+              "retained": true
+            },
+            {
+              "playerId": "CLE-evan-mobley",
+              "overall": 87,
+              "from": "CLE",
+              "to": "CLE",
+              "retained": true
+            },
+            {
+              "playerId": "DET-cade-cunningham",
+              "overall": 95,
+              "from": "BOS",
+              "to": "BOS",
+              "retained": true
+            },
+            {
+              "playerId": "ORL-franz-wagner",
+              "overall": 89,
+              "from": "ORL",
+              "to": "ORL",
+              "retained": true
+            },
+            {
+              "playerId": "TOR-scottie-barnes",
+              "overall": 91,
+              "from": "TOR",
+              "to": "TOR",
+              "retained": true
+            },
+            {
+              "playerId": "WAS-trae-young",
+              "overall": 85,
+              "from": "BOS",
+              "to": "BOS",
+              "retained": true
+            },
+            {
+              "playerId": "LAL-austin-reaves",
+              "overall": 89,
+              "from": "LAL",
+              "to": "LAL",
+              "retained": true
+            },
+            {
+              "playerId": "MIN-jaden-mcdaniels",
+              "overall": 86,
+              "from": "MIN",
+              "to": "MIN",
+              "retained": true
+            },
+            {
+              "playerId": "MIN-ayo-dosunmu",
+              "overall": 85,
+              "from": "MIN",
+              "to": "MIN",
+              "retained": true
+            },
+            {
+              "playerId": "PHX-devin-booker",
+              "overall": 92,
+              "from": "PHX",
+              "to": "PHX",
+              "retained": true
+            },
+            {
+              "playerId": "SAC-darius-acuff-jr",
+              "overall": 85,
+              "from": "SAC",
+              "to": "LAL",
+              "retained": false
+            },
+            {
+              "playerId": "UTA-jaren-jackson-jr",
+              "overall": 86,
+              "from": "LAL",
+              "to": "LAL",
+              "retained": true
+            }
+          ]
+        },
+        "violations": [],
+        "gateOk": true
+      },
+      "saveMB": 7.53
+    },
+    {
+      "season": 2035,
+      "seed": 10,
+      "champion": "PHI",
+      "seconds": 13.4,
+      "cap": 303274000,
+      "taxLine": 368479000,
+      "minLine": 272947000,
+      "overTaxTeams": [
+        "PHI"
+      ],
+      "belowFloorTeams": [],
+      "payrolls": [
+        {
+          "teamId": "ATL",
+          "payroll": 322825768,
+          "deadMoney": 0,
+          "capSpace": -19551768
+        },
+        {
+          "teamId": "BOS",
+          "payroll": 304717010,
+          "deadMoney": 0,
+          "capSpace": -1443010
+        },
+        {
+          "teamId": "BKN",
+          "payroll": 272947000,
+          "deadMoney": 0,
+          "capSpace": 30327000
+        },
+        {
+          "teamId": "CHA",
+          "payroll": 309613011,
+          "deadMoney": 0,
+          "capSpace": -6339011
+        },
+        {
+          "teamId": "CHI",
+          "payroll": 272947000,
+          "deadMoney": 0,
+          "capSpace": 30327000
+        },
+        {
+          "teamId": "CLE",
+          "payroll": 310378363,
+          "deadMoney": 0,
+          "capSpace": -7104363
+        },
+        {
+          "teamId": "DET",
+          "payroll": 272947000,
+          "deadMoney": 9510170,
+          "capSpace": 30327000
+        },
+        {
+          "teamId": "IND",
+          "payroll": 272947000,
+          "deadMoney": 0,
+          "capSpace": 30327000
+        },
+        {
+          "teamId": "MIA",
+          "payroll": 272947000,
+          "deadMoney": 0,
+          "capSpace": 30327000
+        },
+        {
+          "teamId": "MIL",
+          "payroll": 312203738,
+          "deadMoney": 8437949,
+          "capSpace": -8929738
+        },
+        {
+          "teamId": "NYK",
+          "payroll": 302502400,
+          "deadMoney": 0,
+          "capSpace": 771600
+        },
+        {
+          "teamId": "ORL",
+          "payroll": 288512614,
+          "deadMoney": 0,
+          "capSpace": 14761386
+        },
+        {
+          "teamId": "PHI",
+          "payroll": 374379217,
+          "deadMoney": 0,
+          "capSpace": -71105217
+        },
+        {
+          "teamId": "TOR",
+          "payroll": 348625681,
+          "deadMoney": 0,
+          "capSpace": -45351681
+        },
+        {
+          "teamId": "WAS",
+          "payroll": 272947000,
+          "deadMoney": 0,
+          "capSpace": 30327000
+        },
+        {
+          "teamId": "DAL",
+          "payroll": 272947000,
+          "deadMoney": 0,
+          "capSpace": 30327000
+        },
+        {
+          "teamId": "DEN",
+          "payroll": 335487438,
+          "deadMoney": 0,
+          "capSpace": -32213438
+        },
+        {
+          "teamId": "GSW",
+          "payroll": 280874377,
+          "deadMoney": 20351736,
+          "capSpace": 22399623
+        },
+        {
+          "teamId": "HOU",
+          "payroll": 351655873,
+          "deadMoney": 0,
+          "capSpace": -48381873
+        },
+        {
+          "teamId": "LAC",
+          "payroll": 287052482,
+          "deadMoney": 0,
+          "capSpace": 16221518
+        },
+        {
+          "teamId": "LAL",
+          "payroll": 345436499,
+          "deadMoney": 0,
+          "capSpace": -42162499
+        },
+        {
+          "teamId": "MEM",
+          "payroll": 291949706,
+          "deadMoney": 0,
+          "capSpace": 11324294
+        },
+        {
+          "teamId": "MIN",
+          "payroll": 312928000,
+          "deadMoney": 0,
+          "capSpace": -9654000
+        },
+        {
+          "teamId": "NOP",
+          "payroll": 272947000,
+          "deadMoney": 0,
+          "capSpace": 30327000
+        },
+        {
+          "teamId": "OKC",
+          "payroll": 336116363,
+          "deadMoney": 0,
+          "capSpace": -32842363
+        },
+        {
+          "teamId": "PHX",
+          "payroll": 358326682,
+          "deadMoney": 0,
+          "capSpace": -55052682
+        },
+        {
+          "teamId": "POR",
+          "payroll": 316464335,
+          "deadMoney": 0,
+          "capSpace": -13190335
+        },
+        {
+          "teamId": "SAC",
+          "payroll": 272947000,
+          "deadMoney": 0,
+          "capSpace": 30327000
+        },
+        {
+          "teamId": "SAS",
+          "payroll": 351468904,
+          "deadMoney": 0,
+          "capSpace": -48194904
+        },
+        {
+          "teamId": "UTA",
+          "payroll": 272947000,
+          "deadMoney": 0,
+          "capSpace": 30327000
+        }
+      ],
+      "payrollMedian": 303609705,
+      "payrollMin": 272947000,
+      "payrollMax": 374379217,
+      "salaryBands": [
+        {
+          "band": "93+",
+          "n": 13,
+          "mean": 60806389,
+          "median": 56287837
+        },
+        {
+          "band": "85-92",
+          "n": 45,
+          "mean": 42928195,
+          "median": 44158938
+        },
+        {
+          "band": "76-84",
+          "n": 243,
+          "mean": 17342236,
+          "median": 16729975
+        },
+        {
+          "band": "68-75",
+          "n": 69,
+          "mean": 7335956,
+          "median": 5232000
+        },
+        {
+          "band": "60-67",
+          "n": 38,
+          "mean": 4916526,
+          "median": 4827000
+        }
+      ],
+      "realBandComparison": [
+        {
+          "band": "90-99",
+          "n": 25,
+          "median": 55110354,
+          "realMedian2026_27": 50105628
+        },
+        {
+          "band": "85-89",
+          "n": 33,
+          "median": 39743044,
+          "realMedian2026_27": 40160643
+        },
+        {
+          "band": "80-84",
+          "n": 78,
+          "median": 22704966,
+          "realMedian2026_27": 19506097
+        },
+        {
+          "band": "76-79",
+          "n": 165,
+          "median": 13517533,
+          "realMedian2026_27": 6822000
+        },
+        {
+          "band": "72-75",
+          "n": 43,
+          "median": 11030753,
+          "realMedian2026_27": 3688320
+        },
+        {
+          "band": "68-71",
+          "n": 26,
+          "median": 4827000,
+          "realMedian2026_27": 2743309
+        }
+      ],
+      "offseason": {
+        "signed": 155,
+        "marketSigned": 155,
+        "fillSigned": 97,
+        "generatedCount": 60,
+        "shortfallDistributed": [
+          {
+            "teamId": "BKN",
+            "total": 121124075
+          },
+          {
+            "teamId": "CHI",
+            "total": 179994475
+          },
+          {
+            "teamId": "DET",
+            "total": 213480739
+          },
+          {
+            "teamId": "IND",
+            "total": 19058966
+          },
+          {
+            "teamId": "MIA",
+            "total": 188735789
+          },
+          {
+            "teamId": "DAL",
+            "total": 196462804
+          },
+          {
+            "teamId": "LAC",
+            "total": 54705343
+          },
+          {
+            "teamId": "NOP",
+            "total": 206180507
+          },
+          {
+            "teamId": "SAC",
+            "total": 82123125
+          },
+          {
+            "teamId": "UTA",
+            "total": 191773162
+          }
+        ],
+        "shortfallStillBelow": [],
+        "topFaFirstWaveSigned": 10,
+        "rfaDecisions": [],
+        "topFreeAgents": [
+          {
+            "playerId": "SAS-victor-wembanyama",
+            "overall": 98,
+            "age": 32,
+            "fromTeamId": "SAS",
+            "expectedSalary": 84980872,
+            "signedTeamId": "SAS",
+            "firstYearSalary": 84980872,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "MIA-giannis-antetokounmpo",
+            "overall": 97,
+            "age": 41,
+            "fromTeamId": "PHX",
+            "expectedSalary": 61375074,
+            "signedTeamId": "PHX",
+            "firstYearSalary": 61375074,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "OKC-shai-gilgeous-alexander",
+            "overall": 97,
+            "age": 38,
+            "fromTeamId": "OKC",
+            "expectedSalary": 61375074,
+            "signedTeamId": "OKC",
+            "firstYearSalary": 61375074,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "NYK-jalen-brunson",
+            "overall": 95,
+            "age": 40,
+            "fromTeamId": "NYK",
+            "expectedSalary": 61375074,
+            "signedTeamId": "NYK",
+            "firstYearSalary": 61375074,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "DEN-nikola-jokic",
+            "overall": 95,
+            "age": 41,
+            "fromTeamId": "DEN",
+            "expectedSalary": 61375074,
+            "signedTeamId": "DEN",
+            "firstYearSalary": 61375074,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "NYK-karl-anthony-towns",
+            "overall": 93,
+            "age": 40,
+            "fromTeamId": "NYK",
+            "expectedSalary": 61375074,
+            "signedTeamId": "NYK",
+            "firstYearSalary": 61375074,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "CLE-donovan-mitchell",
+            "overall": 92,
+            "age": 40,
+            "fromTeamId": "CLE",
+            "expectedSalary": 51145895,
+            "signedTeamId": "CLE",
+            "firstYearSalary": 51145895,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "contender"
+          },
+          {
+            "playerId": "WAS-anthony-davis",
+            "overall": 92,
+            "age": 43,
+            "fromTeamId": "NOP",
+            "expectedSalary": 51145895,
+            "signedTeamId": "WAS",
+            "firstYearSalary": 51145895,
+            "years": 4,
+            "firstWave": true,
+            "renewed": false,
+            "destination": "contender"
+          },
+          {
+            "playerId": "HOU-kevin-durant",
+            "overall": 92,
+            "age": 48,
+            "fromTeamId": "HOU",
+            "expectedSalary": 51145895,
+            "signedTeamId": "HOU",
+            "firstYearSalary": 51145895,
+            "years": 4,
+            "firstWave": false,
+            "renewed": true,
+            "destination": "other"
+          },
+          {
+            "playerId": "PHI-lebron-james",
+            "overall": 90,
+            "age": 51,
+            "fromTeamId": "LAC",
+            "expectedSalary": 51145895,
+            "signedTeamId": "WAS",
+            "firstYearSalary": 51145895,
+            "years": 4,
+            "firstWave": true,
+            "renewed": false,
+            "destination": "contender"
+          }
+        ],
+        "starRetention": {
+          "expiring": 25,
+          "retained": 21,
+          "left": 4,
+          "details": [
+            {
+              "playerId": "CLE-donovan-mitchell",
+              "overall": 92,
+              "from": "CLE",
+              "to": "CLE",
+              "retained": true
+            },
+            {
+              "playerId": "DET-jalen-duren",
+              "overall": 85,
+              "from": "DET",
+              "to": "WAS",
+              "retained": false
+            },
+            {
+              "playerId": "IND-pascal-siakam",
+              "overall": 88,
+              "from": "PHX",
+              "to": "PHX",
+              "retained": true
+            },
+            {
+              "playerId": "MIA-giannis-antetokounmpo",
+              "overall": 97,
+              "from": "PHX",
+              "to": "PHX",
+              "retained": true
+            },
+            {
+              "playerId": "MIL-tyler-herro",
+              "overall": 85,
+              "from": "DEN",
+              "to": "DEN",
+              "retained": true
+            },
+            {
+              "playerId": "NYK-karl-anthony-towns",
+              "overall": 93,
+              "from": "NYK",
+              "to": "NYK",
+              "retained": true
+            },
+            {
+              "playerId": "NYK-jalen-brunson",
+              "overall": 95,
+              "from": "NYK",
+              "to": "NYK",
+              "retained": true
+            },
+            {
+              "playerId": "ORL-paolo-banchero",
+              "overall": 87,
+              "from": "ORL",
+              "to": "ORL",
+              "retained": true
+            },
+            {
+              "playerId": "PHI-lebron-james",
+              "overall": 90,
+              "from": "LAC",
+              "to": "WAS",
+              "retained": false
+            },
+            {
+              "playerId": "WAS-anthony-davis",
+              "overall": 92,
+              "from": "NOP",
+              "to": "WAS",
+              "retained": false
+            },
+            {
+              "playerId": "DAL-kyrie-irving",
+              "overall": 87,
+              "from": "CLE",
+              "to": "CLE",
+              "retained": true
+            },
+            {
+              "playerId": "DEN-nikola-jokic",
+              "overall": 95,
+              "from": "DEN",
+              "to": "DEN",
+              "retained": true
+            },
+            {
+              "playerId": "GSW-jimmy-butler",
+              "overall": 85,
+              "from": "PHI",
+              "to": "PHI",
+              "retained": true
+            },
+            {
+              "playerId": "HOU-kevin-durant",
+              "overall": 92,
+              "from": "HOU",
+              "to": "HOU",
+              "retained": true
+            },
+            {
+              "playerId": "MEM-ty-jerome",
+              "overall": 86,
+              "from": "DEN",
+              "to": "DEN",
+              "retained": true
+            },
+            {
+              "playerId": "NOP-zion-williamson",
+              "overall": 87,
+              "from": "LAC",
+              "to": "WAS",
+              "retained": false
+            },
+            {
+              "playerId": "OKC-shai-gilgeous-alexander",
+              "overall": 97,
+              "from": "OKC",
+              "to": "OKC",
+              "retained": true
+            },
+            {
+              "playerId": "OKC-jalen-williams",
+              "overall": 85,
+              "from": "OKC",
+              "to": "OKC",
+              "retained": true
+            },
+            {
+              "playerId": "OKC-chet-holmgren",
+              "overall": 86,
+              "from": "OKC",
+              "to": "OKC",
+              "retained": true
+            },
+            {
+              "playerId": "POR-damian-lillard",
+              "overall": 87,
+              "from": "DEN",
+              "to": "DEN",
+              "retained": true
+            },
+            {
+              "playerId": "POR-deni-avdija",
+              "overall": 89,
+              "from": "POR",
+              "to": "POR",
+              "retained": true
+            },
+            {
+              "playerId": "POR-donovan-clingan",
+              "overall": 85,
+              "from": "POR",
+              "to": "POR",
+              "retained": true
+            },
+            {
+              "playerId": "SAC-domantas-sabonis",
+              "overall": 86,
+              "from": "GSW",
+              "to": "GSW",
+              "retained": true
+            },
+            {
+              "playerId": "SAS-victor-wembanyama",
+              "overall": 98,
+              "from": "SAS",
+              "to": "SAS",
+              "retained": true
+            },
+            {
+              "playerId": "SAS-stephon-castle",
+              "overall": 88,
+              "from": "SAS",
+              "to": "SAS",
+              "retained": true
+            }
+          ]
+        },
+        "violations": [],
+        "gateOk": true
+      },
+      "saveMB": 8.2
+    }
+  ],
+  "aggregate": {
+    "avgOverTaxTeams": 3.4,
+    "avgBelowFloorTeams": 0.1,
+    "totalViolations": 0,
+    "topFreeAgentDestinations10Seasons": {
+      "contender": 81,
+      "other": 15,
+      "capSpace": 4
+    },
+    "topFreeAgentsSigned": 100,
+    "topFreeAgentsTotal": 100,
+    "topFreeAgentsFirstWaveSigned": 100,
+    "topFreeAgentsFirstWaveSignedPerSeason": [
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10
+    ],
+    "topFreeAgentsSignedPerSeason": [
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10
+    ],
+    "topFreeAgentsAvgActualVsExpectedPct": 100,
+    "shortfallDistributedTeams10Seasons": 74,
+    "shortfallDistributedTotalUsd": 5686709326,
+    "shortfallStillBelowTeams10Seasons": 0,
+    "generatedPerSeason": [
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60
+    ],
+    "starRetention10Seasons": {
+      "expiring": 185,
+      "retained": 148,
+      "rate": 80
+    },
+    "saveSizeMB": {
+      "afterSeason1": 2.16,
+      "afterSeason10": 8.2,
+      "growthPerSeasonMB": 0.67,
+      "phase3ReferenceMB": {
+        "afterSeason0": 0.97,
+        "afterSeason3": 2.73
+      }
+    },
+    "avgSalaryBandMedian10Seasons": [
+      {
+        "band": "90-99",
+        "simulatedMedian": 50475895,
+        "realMedian2026_27": 50105628
+      },
+      {
+        "band": "85-89",
+        "simulatedMedian": 35940336,
+        "realMedian2026_27": 40160643
+      },
+      {
+        "band": "80-84",
+        "simulatedMedian": 20497438,
+        "realMedian2026_27": 19506097
+      },
+      {
+        "band": "76-79",
+        "simulatedMedian": 10647816,
+        "realMedian2026_27": 6822000
+      },
+      {
+        "band": "72-75",
+        "simulatedMedian": 6280254,
+        "realMedian2026_27": 3688320
+      },
+      {
+        "band": "68-71",
+        "simulatedMedian": 3562500,
+        "realMedian2026_27": 2743309
+      }
+    ]
+  },
+  "notes": [
+    "超稅／低於最低薪資線是開季前名單的狀態（超稅不違規、只計數；違規以 validate／checkRosterLimits／開季檢查實際檢查為準）。低於最低薪資線為開季前（上季休賽期補發後）的狀態。",
+    "頂級自由球員＝本季真正進入市場的前 10 名（到期合約＋池中剩餘，休賽期前快照）；目的地 contender＝上季打進季後賽（種子 1–8）的球隊，capSpace＝休賽期開始時薪資空間 ≥ $15M 的球隊。第一波＝成交報價 dayIndex ≤6；renewed＝母隊續約、未進市場——續約發生在市場開市前，計入第一波簽約（同樣是立刻以期望薪資簽下）。",
+    "明星留人＝Overall ≥85 且合約到期（yearsRemaining ≤1 或已到期）的球員，休賽期後仍在原隊的比例（含續約與自由球員重簽）。",
+    "第 2 季起沒有新秀加入（選秀是階段 6），名單逐季老化、到期球員由生成補位自由球員（標 generated，每年約 60 人）與既有自由球員補充。",
+    "存檔大小以 serializeLeague 的 JSON 字串長度計；階段 3 對照值見 scripts/save-measure.json（0 季 0.97 MB、3 季 2.73 MB）。",
+    "最低薪資線補發（shortfall distribution）：開季前仍低於底線的球隊，差額按年薪比例補發給自家球員，計入總薪資；shortfallStillBelow 應為 0。"
+  ]
+}

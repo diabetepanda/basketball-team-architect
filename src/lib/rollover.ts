@@ -202,6 +202,9 @@ export function rolloverSeason(league: League, rng: Rng): RolloverResult {
         .filter((e) => e.seasonsRemaining >= 1);
     }
     t.exceptionsUsed = {};
+    // 階段 4b：上季的最低薪資線差額補發只對該季有效，換季時清除，
+    // 新賽季的補發由休賽期 distributeShortfall 重新計算。
+    t.shortfallDistribution = null;
     const prevRepeater = typeof t.repeaterTaxYears === 'number' ? t.repeaterTaxYears : 0;
     t.repeaterTaxYears = overTaxByTeam.get(t.id) === true ? prevRepeater + 1 : 0;
   }
@@ -236,7 +239,7 @@ export function rolloverSeason(league: League, rng: Rng): RolloverResult {
  * 當季年薪重複填補；0 年缺口保留 1 筆當季薪資；年薪未知者留空，讀檔時 normalize 補底薪）。
  * Bird 權利由 yearsInTeam 推斷；匯入資料的例外與未來年薪皆未知，故 contractSource 為 'estimated'。
  * 階段 4 整合：快照若帶有階段 4 欄位（contract.salaryByYear／playerOption／
- * teamOption／noTradeClause／guaranteed／contractSource，見 scripts/apply-contracts.ts），
+ * teamOption／optionYear／noTradeClause／guaranteed／contractSource，見 scripts/apply-contracts.ts），
  * 直接採用，不再以預設值覆蓋；舊快照無此等欄位時維持舊行為。 */
 export function contractsFromRoster(
   players: Array<{
@@ -252,6 +255,7 @@ export function contractsFromRoster(
       salaryByYear?: number[] | null;
       playerOption?: boolean | null;
       teamOption?: boolean | null;
+      optionYear?: string | null;
       noTradeClause?: boolean | null;
       guaranteed?: boolean | boolean[] | null;
       contractSource?: 'real' | 'estimated' | null;
@@ -299,6 +303,7 @@ export function contractsFromRoster(
       guaranteeDate: null,
       playerOption: p.contract?.playerOption === true,
       teamOption: p.contract?.teamOption === true,
+      optionYear: p.contract?.optionYear ?? null,
       noTradeClause: p.contract?.noTradeClause === true,
       signedOn: null,
       acquiredOn: null,

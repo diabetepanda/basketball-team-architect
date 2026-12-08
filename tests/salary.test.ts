@@ -105,7 +105,7 @@ function mkContract(playerId: string, teamId: string, over: Partial<Contract> = 
     id: `contract-${playerId}`, playerId, teamId, type: 'standard',
     annualSalaries: [10_000_000], salaryByYear: [10_000_000], yearsRemaining: 1,
     guaranteed: [true], guaranteeDate: null,
-    playerOption: false, teamOption: false, noTradeClause: false,
+    playerOption: false, teamOption: false, optionYear: null, noTradeClause: false,
     signedOn: null, acquiredOn: null, deadMoney: 0,
     signingException: null, birdRights: 'none', birdYears: 0, contractSource: 'real',
     ...over,
@@ -671,6 +671,9 @@ test('stretchDeadMoney：剩餘年數 ×2＋1 年攤提', () => {
 });
 
 test('isRepeaterTeam：連續 3 季以上超稅即為重複納稅隊', () => {
+  // 規格書（phase4-design.md §2.3）：連續 3 季超過稅線才算重複納稅隊；
+  // 門檻放設定檔 BALANCE.salary.repeaterThresholdYears，鎖定為 3（階段 4 修正回合驗證）。
+  assert.equal(BALANCE.salary.repeaterThresholdYears, 3);
   assert.equal(isRepeaterTeam(0), false);
   assert.equal(isRepeaterTeam(2), false);
   assert.equal(isRepeaterTeam(3), true);

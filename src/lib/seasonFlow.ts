@@ -76,8 +76,8 @@ export const FLOW_STAGES: FlowStageDef[] = [
   { id: 'playoffs', phase: 'playoffs', labelZh: '季後賽', description: '分區季後賽（第一輪、分區準決賽、分區決賽）。' },
   { id: 'finals', phase: 'finals', labelZh: '總冠軍賽', description: '東西區冠軍爭總冠軍。' },
   { id: 'awards', phase: 'awards', labelZh: '頒獎典禮', description: '總冠軍出爐後頒發獎項；獎項由 awards.ts 依本季數據評選（MVP／ROY／DPOY 等 13 張票選單），等玩家確認後呼叫 enterOffseason 進入休賽期。' },
-  { id: 'offseason', phase: 'offseason', labelZh: '休賽期', description: '合約到期、選秀、自由球員等步驟皆為後續階段，現階段只列出位置（見 offseasonSteps）。' },
-  { id: 'nextSeason', phase: 'preseason', labelZh: '下一季', description: '開新一季（新賽程、新賽季資料），階段 3 不實作，需由整合層建立新 Season。' },
+  { id: 'offseason', phase: 'offseason', labelZh: '休賽期', description: '合約到期與自由球員市場已開放（階段 4：正式合約＋自由球員談判，非簡化版簽約）；選秀（階段 6）與夏季聯賽／成長老化（階段 7）尚未開放，見休賽期步驟。' },
+  { id: 'nextSeason', phase: 'preseason', labelZh: '下一季', description: '開新一季：休賽期完成、開季檢查通過後換季（completeOffseasonAndRollover），由整合層建立新賽季。' },
 ];
 
 const PHASE_TO_STAGE: Record<SeasonPhase, FlowStageId> = {
@@ -276,7 +276,8 @@ const OFFSEASON_NOT_STARTED = '休賽期尚未開始';
  * - 例行賽輪替只在季前賽～例行賽後段可改；附加賽起鎖定。
  * - 季後賽輪替只在附加賽～總冠軍賽可改；其餘階段（例行賽尚未結束／季後賽已結束）不可改。
  * - 交易全階段鎖定（階段 5 才開）；戰術、推進模擬、查看排名全階段可做。
- * - 簡化版簽約只在季前賽～例行賽後段開放；季後賽期間暫停，休賽期改走自由球員市場（階段 4）。
+ * - 自由球員簽約走階段 4 正式流程（freeAgency.ts）：季前賽～例行賽後段可簽約；
+ *   季後賽期間暫停，休賽期改走自由球員市場。
  * - 頒獎、休賽期步驟分別在頒獎／休賽期階段才可查看。
  */
 export function actionsForStage(stage: FlowStageId): { allowed: FlowAction[]; blocked: FlowAction[] } {
@@ -415,7 +416,7 @@ export function offseasonSteps(league: League): OffseasonStep[] {
       return { ...s, status: 'locked' as const, note: `尚未開放（階段 ${s.stage}）` };
     }
     if (!progress.started) {
-      return { ...s, status: 'locked' as const, note: `尚未開放（階段 ${s.stage}）` };
+      return { ...s, status: 'locked' as const, note: '尚未開始（階段 4 已開放）' };
     }
     if (s.id === 'contractsExpire') {
       return progress.contractsDone
@@ -443,7 +444,7 @@ export type PauseReason =
   | 'awards' // 頒獎階段：等待玩家確認後呼叫 enterOffseason 進入休賽期
   | 'offseasonExpiring' // 休賽期：玩家球隊有未決定的到期球員事項
   | 'rfaMatch' // 休賽期：玩家球隊的 RFA 收到別隊報價單，待決定配對與否
-  | 'offseasonLocked'; // 已進入休賽期，步驟尚未開放
+  | 'offseasonLocked'; // 已進入休賽期：自動推進在此停止，請由休賽期流程繼續（階段 4）
 
 export interface AdvanceOptions {
   /** 推進中呼叫；回傳 true 即停止（stoppedEarly），每天推進前檢查一次 */
@@ -565,7 +566,7 @@ export function advanceDay(league: League, rng: Rng, opts: AdvanceOptions = {}):
     }
     return finish({
       pauseReason: 'offseasonLocked',
-      pauseDetail: '已進入休賽期；休賽期步驟尚未開放（見 offseasonSteps），下一季須由整合層建立新賽季',
+      pauseDetail: '已進入休賽期；請由休賽期流程繼續（合約到期 → 自由球員市場 → 補滿名單 → 開季檢查），完成後即可換季',
     });
   }
 
@@ -732,7 +733,7 @@ export function advanceToNextEvent(league: League, rng: Rng, opts: AdvanceOption
     if (phase === 'offseason') {
       return packResult(
         league,
-        { played: [], stoppedEarly: false, pauseReason: 'offseasonLocked', pauseDetail: '已進入休賽期；休賽期步驟尚未開放（見 offseasonSteps）', reminder: null },
+        { played: [], stoppedEarly: false, pauseReason: 'offseasonLocked', pauseDetail: '已進入休賽期；請由休賽期流程繼續（合約到期 → 自由球員市場 → 補滿名單 → 開季檢查），完成後即可換季', reminder: null },
         null,
       );
     }

@@ -19,10 +19,14 @@ import {
 import {
   createFreeAgencyState,
   getFreeAgencyState,
+  renounceBirdRights,
   resolveRfaMatch,
+  signPlayerFromOffer,
   submitOffer,
+  teamCapHoldsTotal,
   __clearFreeAgencyStateForTests,
 } from '../src/lib/freeAgency.ts';
+import { payrollBelowFloor } from '../src/lib/waivers.ts';
 import { validateOffer } from '../src/lib/salary.ts';
 import { teamPlayers, standardCountOf } from '../src/lib/personnelUtil.ts';
 import { advanceDay, enterOffseason, offseasonSteps } from '../src/lib/seasonFlow.ts';
@@ -312,4 +316,121 @@ test('開季前裁員：超編球隊裁到 15 人，先裁剩餘保障最少／O
   const remaining = teamPlayers(league, 'T1');
   assert.equal(remaining.filter((p) => p.overall === 74).length, 14);
   assert.equal(remaining.filter((p) => p.overall === 60).length, 1);
+});
+
+test('cap hold 清除：放棄 Bird 權利後 hold 立刻歸零', () => {
+  const { league } = buildLeague();
+  // 前年薪 20M、連續在隊 4 年（Full Bird）：hold 應為 30M
+  const fa = mkPlayer('fa-hold', null, { overall: 84, age: 27, yearsInTeam: 4, pool: 'freeAgent' });
+  league.players.push(fa);
+  const state = createFreeAgencyState(league, {
+    rng: createRng(11),
+    extraFreeAgents: [{ playerId: fa.id, prevTeamId: 'T1', prevSalary: 20_000_000 }],
+  });
+  assert.equal(teamCapHoldsTotal(state, league, 'T1'), 30_000_000);
+  const r = renounceBirdRights(state, league, fa.id);
+  assert.equal(r.ok, true);
+  assert.equal(r.freedHold, 30_000_000);
+  assert.equal(teamCapHoldsTotal(state, league, 'T1'), 0, '放棄權利後 hold 應立刻歸零');
+  assert.equal(state.players[fa.id].prevTeamId, null);
+  __clearFreeAgencyStateForTests(league);
+});
+
+test('cap hold 清除：球員簽到別隊後，原球隊的 hold 立刻移除', () => {
+  const { league, t2 } = buildLeague();
+  const fa = mkPlayer('fa-hold2', null, { overall: 78, age: 26, yearsInTeam: 4, pool: 'freeAgent' });
+  league.players.push(fa);
+  const state = createFreeAgencyState(league, {
+    rng: createRng(11),
+    extraFreeAgents: [{ playerId: fa.id, prevTeamId: 'T1', prevSalary: 20_000_000 }],
+  });
+  assert.equal(teamCapHoldsTotal(state, league, 'T1'), 30_000_000);
+  // T2 以空間報價簽下（T2 薪資 17.78M，空間充足）
+  const o = submitOffer(state, league, {
+    playerId: fa.id, teamId: 'T2', years: 2,
+    annualSalaries: [15_000_000, 15_750_000], exception: 'capSpace',
+  });
+  assert.equal(o.ok, true, o.violations.join('；'));
+  const s = signPlayerFromOffer(state, league, fa.id, o.offer!);
+  assert.equal(s.ok, true, s.violations.join('；'));
+  assert.equal(fa.teamId, 'T2');
+  assert.equal(teamCapHoldsTotal(state, league, 'T1'), 0, '簽到別隊後原球隊 hold 應立刻移除');
+  assert.equal(state.players[fa.id].signedTeamId, 'T2');
+  __clearFreeAgencyStateForTests(league);
+});
+
+test('cap hold 清除：玩家放棄到期球員後，resume 建市場時不再計 hold（noteReleased 放棄標記）', () => {
+  const { league, t1 } = buildLeague();
+  const userExp = mkPlayer('t1-exp-hold', 'T1', { overall: 78, age: 28, yearsInTeam: 4 });
+  league.players.push(userExp);
+  t1.rosterIds.push(userExp.id);
+  const userContract = mkContract(league, userExp, 'T1', [12_000_000], { yearsRemaining: 1 });
+  // 真實名單的 Bird 權利由 yearsInTeam 推斷（見 contractsFromRoster）；測試 helper
+  // 預設 birdRights 為 'none'，須手動設為 full，否則放棄前的 hold 本來就是 0、測不到清除
+  (userContract as unknown as Record<string, unknown>).birdRights = 'full';
+  const started = startOffseason(league, createRng(12), { generateCount: 2 });
+  assert.equal(started.waitingForUser, true);
+  const pending = getOffseasonPendingDecisions(league).find((d) => d.playerId === 't1-exp-hold');
+  assert.ok(pending);
+  const resolved = resolveUserExpiringDecision(league, pending, 'renounce', { rng: createRng(12) });
+  assert.equal(resolved.ok, true, resolved.violations.join('；'));
+  // 真實路徑：resumeOffseason 從 state.released 建市場——放棄標記須帶入，
+  // 否則登記仍帶前東家 T1、hold（12M×150%＝18M）殘留。
+  // 注意：此處斷言 prevTeamId 而非僅 hold 總額——球員若在市場中被簽走，
+  // hold 也會因 decided 歸零，無法區分是放棄清除還是簽約清除。
+  const resumed = resumeOffseason(league, createRng(12), { freeAgencyDays: 5 });
+  assert.ok(resumed.freeAgency.daysRun > 0);
+  const fa = getFreeAgencyState(league);
+  assert.ok(fa, 'resume 後應有自由球員市場狀態');
+  assert.equal(fa.players[userExp.id].prevTeamId, null, '放棄權利者建市場時 prevTeamId 應為 null');
+  assert.equal(teamCapHoldsTotal(fa, league, 'T1'), 0, '放棄後建市場不應再計 hold');
+  __clearOffseasonStateForTests(league);
+  __clearFreeAgencyStateForTests(league);
+});
+
+test('cap hold 清除：市場已建立時玩家放棄，到期球員的 hold 立刻清掉', () => {
+  const { league, t1 } = buildLeague();
+  const userExp = mkPlayer('t1-exp-hold2', 'T1', { overall: 78, age: 28, yearsInTeam: 4 });
+  league.players.push(userExp);
+  t1.rosterIds.push(userExp.id);
+  const userContract2 = mkContract(league, userExp, 'T1', [12_000_000], { yearsRemaining: 1 });
+  (userContract2 as unknown as Record<string, unknown>).birdRights = 'full';
+  const started = startOffseason(league, createRng(13), { generateCount: 2 });
+  assert.equal(started.waitingForUser, true);
+  // 市場先建立（登記仍帶前東家 T1，hold 18M）
+  const fa = createFreeAgencyState(league, {
+    rng: createRng(13),
+    extraFreeAgents: [{ playerId: userExp.id, prevTeamId: 'T1', prevSalary: 12_000_000 }],
+  });
+  assert.equal(teamCapHoldsTotal(fa, league, 'T1'), 18_000_000);
+  const pending = getOffseasonPendingDecisions(league).find((d) => d.playerId === 't1-exp-hold2');
+  assert.ok(pending);
+  const resolved = resolveUserExpiringDecision(league, pending, 'renounce', { rng: createRng(13) });
+  assert.equal(resolved.ok, true, resolved.violations.join('；'));
+  assert.equal(teamCapHoldsTotal(fa, league, 'T1'), 0, '市場已建立時放棄，hold 應立刻清掉');
+  assert.equal(fa.players[userExp.id].prevTeamId, null);
+  __clearOffseasonStateForTests(league);
+  __clearFreeAgencyStateForTests(league);
+});
+
+test('結束市場補滿：全部球隊補到 14 人以上、最低薪資線以上（補發後），開季檢查通過', () => {
+  // 玩家球隊設為不存在的 T9，全部球隊皆由 AI 自動處理（無待決）
+  const { league } = buildLeague({ userTeamId: 'T9' });
+  const result = beginOffseason(league, createRng(14), { generateCount: 6, freeAgencyDays: 10 });
+  assert.equal(result.waitingForUser, false);
+  assert.ok(result.freeAgency.daysRun > 0, '自由球員市場應有推進天數');
+  // 全部球隊標準名單 14–15 人
+  for (const team of league.teams) {
+    const count = standardCountOf(team);
+    assert.ok(count >= 14 && count <= 15, `${team.id} 標準名單應為 14–15 人，收到 ${count} 人`);
+  }
+  // 全部球隊薪資（含死錢與最低薪資線差額補發）皆在最低薪資線以上
+  for (const team of league.teams) {
+    const floor = payrollBelowFloor(league, team.id);
+    assert.equal(floor.below, false, `${team.id} 總薪資 $${floor.payroll.toLocaleString('en-US')} 仍低於最低薪資線 $${floor.floor.toLocaleString('en-US')}`);
+  }
+  assert.equal(result.shortfall.stillBelow.length, 0, '差額補發後不應有球隊仍低於底線');
+  assert.equal(result.gate.ok, true, `開季檢查應通過：${result.gate.issues.join('；')}`);
+  __clearOffseasonStateForTests(league);
+  __clearFreeAgencyStateForTests(league);
 });

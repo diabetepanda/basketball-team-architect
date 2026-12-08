@@ -20,7 +20,7 @@ import {
   teamCapHoldsTotal,
   __clearFreeAgencyStateForTests,
 } from '../src/lib/freeAgency.ts';
-import { validateOffer, minimumSalary } from '../src/lib/salary.ts';
+import { validateOffer, minimumSalary, minimumSalaryForSeason } from '../src/lib/salary.ts';
 import { teamPayroll } from '../src/lib/salary.ts';
 import { teamPlayers } from '../src/lib/personnelUtil.ts';
 import { fillRoster, mkContract, mkLeague, mkPlayer, mkTeam } from './phase4-helpers.ts';
@@ -47,7 +47,7 @@ test('expectedSalary：球星遠高於角色球員，邊緣球員接近底薪；
   const fringeAsk = expectedSalary(fringe, 2026);
   assert.ok(starAsk > 30_000_000, `球星要價應 >30M，收到 ${starAsk}`);
   assert.ok(roleAsk > fringeAsk && roleAsk < starAsk);
-  assert.equal(fringeAsk, minimumSalary(8)); // 年齡 27、無 draftYear → 年資 8，底薪表第 8 年
+  assert.equal(fringeAsk, minimumSalaryForSeason(8, 2026)); // 年齡 27、無 draftYear → 年資 8，底薪表第 8 年（賽季值取整到千位，見 salary.test.ts）
   assert.ok(expectedSalary(star, 2026, { difficulty: 'hard' }) > starAsk);
 });
 
@@ -296,4 +296,70 @@ test('薪資數字 sanity：BALANCE 帽線與 stub 一致', () => {
   assert.equal(BALANCE.salary.cap, 164_961_000);
   assert.equal(BALANCE.salary.luxuryTaxLine, 200_428_000);
   assert.equal(BALANCE.salary.minTeamSalary, 148_465_000);
+});
+
+test('決定原因：接受報價回傳 decisionReason，不含滿意度分數等確切數字', () => {
+  const { league, fa } = buildLeague();
+  const state = createFreeAgencyState(league, { rng: createRng(5) });
+  state.players[fa.id].decisionDay = 1;
+  const o1 = submitOffer(state, league, {
+    playerId: fa.id, teamId: 'T1', years: 3,
+    annualSalaries: [24_000_000, 25_200_000, 26_400_000], exception: 'capSpace',
+  });
+  const o2 = submitOffer(state, league, {
+    playerId: fa.id, teamId: 'T2', years: 3,
+    annualSalaries: [18_000_000, 18_900_000, 19_800_000], exception: 'capSpace',
+  });
+  assert.equal(o1.ok, true, o1.violations.join('；'));
+  assert.equal(o2.ok, true, o2.violations.join('；'));
+  const day = advanceFreeAgencyDay(state, league, createRng(5));
+  const d = day.decisions.find((x) => x.playerId === fa.id);
+  assert.ok(d && d.signed && d.teamId === 'T1', JSON.stringify(day.decisions));
+  assert.equal(d.decisionReason.code, 'acceptedBestOffer');
+  assert.ok(d.decisionReason.text.includes('T1'), d.decisionReason.text);
+  assert.ok(d.reason.includes('T1'), d.reason);
+  // 原因文案不得含滿意度分數或報價金額（不洩漏 AI 的確切數字；隊名 T1 的數字不在此限）
+  assert.ok(!d.reason.includes('滿意度'), d.reason);
+  assert.ok(!/\$/.test(d.decisionReason.text), `原因不得含金額：${d.decisionReason.text}`);
+  assert.ok(!/\$/.test(d.reason), `原因不得含金額：${d.reason}`);
+  // 2026-12-08 階段 4 修正回合裁決 2：決定結果不得帶滿意度分數欄位
+  // （舊版 bestScore 會把 AI 的確切數字交給 UI）；介面只讀 decisionReason。
+  assert.ok(!('bestScore' in d), 'DayDecision 不得含 bestScore 欄位');
+  assert.ok(!('score' in d), 'DayDecision 不得含 score 欄位');
+  __clearFreeAgencyStateForTests(league);
+});
+
+test('決定原因：最佳報價未達門檻時回傳拒絕原因（薪水／爭冠／上場時間）', () => {
+  const { league, faRole } = buildLeague();
+  const state = createFreeAgencyState(league, { rng: createRng(5) });
+  state.players[faRole.id].decisionDay = 1;
+  // T2（20 勝）只開底薪：薪水遠低於要價、爭冠分數也低，必未達門檻
+  const o = submitOffer(state, league, {
+    playerId: faRole.id, teamId: 'T2', years: 1,
+    annualSalaries: [minimumSalaryForSeason(7, 2026)], exception: 'minimum',
+  });
+  assert.equal(o.ok, true, o.violations.join('；'));
+  const day = advanceFreeAgencyDay(state, league, createRng(5));
+  const d = day.decisions.find((x) => x.playerId === faRole.id);
+  assert.ok(d && !d.signed, JSON.stringify(day.decisions));
+  assert.equal(d.decisionReason.code, 'belowThreshold');
+  assert.ok(
+    ['報價薪水低於他的要價', '想去更有爭冠機會的球隊', '在這裡上場時間不夠', '想換個環境試試'].includes(d.decisionReason.text),
+    d.decisionReason.text,
+  );
+  assert.ok(!/\$/.test(d.decisionReason.text), `原因不得含金額：${d.decisionReason.text}`);
+  assert.ok(!d.reason.includes('滿意度'), d.reason);
+  __clearFreeAgencyStateForTests(league);
+});
+
+test('決定原因：尚無報價時回傳 noOffers，繼續等待', () => {
+  const { league, fa } = buildLeague();
+  const state = createFreeAgencyState(league, { rng: createRng(5) });
+  state.players[fa.id].decisionDay = 1;
+  const day = advanceFreeAgencyDay(state, league, createRng(5));
+  const d = day.decisions.find((x) => x.playerId === fa.id);
+  assert.ok(d && !d.signed, JSON.stringify(day.decisions));
+  assert.equal(d.decisionReason.code, 'noOffers');
+  assert.equal(d.decisionReason.text, '尚無報價，繼續等待');
+  __clearFreeAgencyStateForTests(league);
 });

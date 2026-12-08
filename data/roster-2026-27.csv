@@ -4,16 +4,16 @@ ATL-dyson-daniels,ATL,"Dyson Daniels",戴森·丹尼爾斯,SF,,5,23,201,90,,,AUS
 ATL-cj-mccollum,ATL,"CJ McCollum",C·J·麥凱倫,PG,,3,35,191,86,,,USA,2013,10,2,21000000,1,false,false,false,true,41,28.8,18.7,3.1,4.1,1,0.6,0.456,0.357,0.748,82,2K,,82
 ATL-luguentz-dort,ATL,"Luguentz Dort",盧·多特,PF,,0,27,193,100,,,CAN,2019,,1,18222222,1,false,false,false,true,69,26.8,8.3,3.6,1.2,0.9,0.4,0.385,0.344,0.759,77,2K,,80
 ATL-onyeka-okongwu,ATL,"Onyeka Okongwu",奧尼卡·歐孔古,C,,17,25,208,109,,,USA,2020,6,7,16120000,2,false,false,false,true,74,31,15.2,7.6,3.1,1.1,1.1,0.48,0.376,0.757,81,2K,,84
-ATL-nickeil-alexander-walker,ATL,"Nickeil Alexander-Walker",尼克爾·亞歷山大-沃克,SG,,7,28,196,93,,,CAN,2019,17,2,14403710,3,false,false,false,true,78,33.4,20.8,3.4,3.7,1.3,0.5,0.459,0.399,0.902,84,2K,,87
-ATL-dorian-finney-smith,ATL,"Dorian Finney-Smith",多里安·芬尼-史密斯,PF,,8,33,201,100,,,USA,2016,,1,13335000,3,false,false,false,true,37,16.8,3.3,2.5,1,0.4,0.2,0.333,0.27,0.889,73,2K,,73
+ATL-nickeil-alexander-walker,ATL,"Nickeil Alexander-Walker",尼克爾·亞歷山大-沃克,SG,,7,28,196,93,,,CAN,2019,17,2,14403710,3,true,false,false,true,78,33.4,20.8,3.4,3.7,1.3,0.5,0.459,0.399,0.902,84,2K,,87
+ATL-dorian-finney-smith,ATL,"Dorian Finney-Smith",多里安·芬尼-史密斯,PF,,8,33,201,100,,,USA,2016,,1,13335000,3,true,false,false,true,37,16.8,3.3,2.5,1,0.4,0.2,0.333,0.27,0.889,73,2K,,73
 ATL-jock-landale,ATL,"Jock Landale",喬克·蘭代爾,C,,31,30,211,116,,,AUS,2018,,2,14100000,1,false,false,false,true,23,19.4,9.1,4.1,1.7,0.4,0.6,0.516,0.391,0.541,76,2K,,76
-ATL-corey-kispert,ATL,"Corey Kispert",柯瑞·基斯珀特,SF,,24,27,198,102,,,USA,2021,15,2,13975000,3,false,false,false,true,39,18.2,9.2,2.3,1.5,0.2,0.2,0.455,0.354,0.81,75,2K,,78
-ATL-aaron-wiggins,ATL,"Aaron Wiggins",亞倫·威金斯,SG,,2,27,196,86,,,USA,2021,55,1,9224300,3,false,false,false,true,65,21.8,9.4,3.1,1.7,0.9,0.4,0.431,0.356,0.736,78,2K,,81
+ATL-corey-kispert,ATL,"Corey Kispert",柯瑞·基斯珀特,SF,,24,27,198,102,,,USA,2021,15,2,13975000,3,false,true,false,true,39,18.2,9.2,2.3,1.5,0.2,0.2,0.455,0.354,0.81,75,2K,,78
+ATL-aaron-wiggins,ATL,"Aaron Wiggins",亞倫·威金斯,SG,,2,27,196,86,,,USA,2021,55,1,9224300,3,false,true,false,true,65,21.8,9.4,3.1,1.7,0.9,0.4,0.431,0.356,0.736,78,2K,,81
 ATL-kingston-flemings,ATL,"Kingston Flemings",金斯頓·弗萊明斯,PG,,4,19,193,86,,,USA,2026,8,1,7348680,4,false,true,false,true,,,,,,,,,,,75,2K,,87
 ATL-zuby-ejiofor,ATL,"Zuby Ejiofor",祖比·艾吉奧福,PF,,20,22,206,109,,,USA,2026,23,1,3453360,4,false,true,false,true,,,,,,,,,,,74,2K,,81
 ATL-asa-newell,ATL,"Asa Newell",阿薩·紐維爾,PF,,14,20,208,100,,,USA,2025,23,2,3399480,3,false,true,false,true,44,11.4,5.2,2.2,0.6,0.4,0.3,0.538,0.387,0.552,73,2K,,85
 ATL-mouhamed-gueye,ATL,"Mouhamed Gueye",穆罕默德·蓋耶,PF,,,23,211,95,,,SEN,2023,39,4,2406205,1,false,false,false,true,77,15.3,4.4,3.6,0.9,0.8,0.5,0.452,0.308,0.645,72,2K,,79
-ATL-henri-veesaar,ATL,"Henri Veesaar",亨利·維薩爾,C,,,22,213,103,,,EST,2026,52,1,1357763,4,false,false,false,true,,,,,,,,,,,70,2K,,77
+ATL-henri-veesaar,ATL,"Henri Veesaar",亨利·維薩爾,C,,,22,213,103,,,EST,2026,52,1,1357763,4,false,true,false,true,,,,,,,,,,,70,2K,,77
 ATL-rayj-dennis,ATL,"RayJ Dennis",雷傑·丹尼斯,PG,,10,25,185,82,,,USA,2023,,2,678882,1,false,false,false,false,3,11.3,3.3,1,2.3,0.3,0,0.364,0.286,,69,2K,,72
 ATL-jalen-wilson,ATL,"Jalen Wilson",傑倫·威爾森,PF,,,25,198,100,,,USA,2023,51,1,678882,1,false,false,false,false,54,15.9,6.4,2.1,0.9,0.4,0,0.396,0.355,0.719,71,2K,,74
 ATL-rafael-castro,ATL,"Rafael Castro",拉斐爾·卡斯楚,C,,,23,211,102,,,USA,2025,,1,678882,1,false,false,false,false,,,,,,,,,,,68,2K,,75
@@ -23,14 +23,14 @@ BOS-derrick-white,BOS,"Derrick White",德瑞克·懷特,PG,,9,32,193,86,,,USA,20
 BOS-mitchell-robinson,BOS,"Mitchell Robinson",米契爾·羅賓森,C,,4,28,213,109,,,USA,2018,36,1,15044000,3,true,false,false,true,60,19.6,5.7,8.8,0.9,0.9,1.2,0.723,,0.408,79,2K,,82
 BOS-sam-hauser,BOS,"Sam Hauser",山姆·豪瑟,PF,,30,28,201,98,,,USA,2021,,6,10848215,3,false,false,false,true,78,24.8,9.2,3.8,1.5,0.5,0.3,0.419,0.393,0.85,76,2K,,79
 BOS-payton-pritchard,BOS,"Payton Pritchard",培頓·普理查,PG,,11,28,185,88,,,USA,2020,26,7,7767857,4,false,false,false,true,79,32.4,17,3.9,5.2,0.7,0.1,0.464,0.377,0.89,80,2K,,83
-BOS-ron-harper-jr,BOS,"Ron Harper Jr.",小羅恩·哈珀,SF,,8,26,196,106,,,USA,2022,,2,3150752,4,false,false,false,true,29,11,4.2,1.7,0.8,0.3,0.3,0.418,0.35,0.75,71,2K,,74
+BOS-ron-harper-jr,BOS,"Ron Harper Jr.",小羅恩·哈珀,SF,,8,26,196,106,,,USA,2022,,2,3150752,4,false,true,false,true,29,11,4.2,1.7,0.8,0.3,0.3,0.418,0.35,0.75,71,2K,,74
 BOS-chris-cenac-jr,BOS,"Chris Cenac Jr.",小克里斯·塞納克,PF,,12,19,211,109,,,USA,2026,27,1,2988120,4,false,true,false,true,,,,,,,,,,,71,2K,,83
 BOS-hugo-gonzalez,BOS,"Hugo Gonzalez",雨果·岡薩雷斯,SG,,28,20,198,91,,,ESP,2025,28,2,2923560,3,false,true,false,true,74,14.6,3.9,3.3,0.5,0.6,0.3,0.476,0.362,0.5,75,2K,,87
 BOS-luka-garza,BOS,"Luka Garza",盧卡·加爾薩,C,,52,27,208,110,,,USA,2021,52,2,2801346,1,false,false,false,true,69,16.2,8.1,4.1,1,0.4,0.4,0.577,0.433,0.769,76,2K,,79
-BOS-baylor-scheierman,BOS,"Baylor Scheierman",貝勒·謝爾曼,SF,,55,26,198,93,,,USA,2024,30,3,2744040,2,false,true,false,true,77,18.6,5.5,3.5,1.5,0.5,0.1,0.453,0.399,0.903,76,2K,,79
+BOS-baylor-scheierman,BOS,"Baylor Scheierman",貝勒·謝爾曼,SF,,55,26,198,93,,,USA,2024,30,3,2744040,2,false,false,false,true,77,18.6,5.5,3.5,1.5,0.5,0.1,0.453,0.399,0.903,76,2K,,79
 BOS-neemias-queta,BOS,"Neemias Queta",尼米亞斯·奎塔,C,,88,27,213,112,,,PRT,2021,39,4,2667944,5,false,false,false,true,76,25.3,10.2,8.4,1.7,0.8,1.3,0.653,0.125,0.703,80,2K,,83
 BOS-mike-conley,BOS,"Mike Conley",麥克·康利,PG,,45,38,185,79,,,USA,2007,4,1,2449421,1,false,false,false,true,54,18.4,4.5,1.7,2.9,0.6,0.3,0.335,0.337,0.9,76,2K,,76
-BOS-jordan-walsh,BOS,"Jordan Walsh",喬丹·華許,PF,,27,22,198,93,,,USA,2023,38,4,2406205,4,false,false,false,true,68,17.8,5.4,4,0.8,0.7,0.5,0.509,0.384,0.772,77,2K,,84
+BOS-jordan-walsh,BOS,"Jordan Walsh",喬丹·華許,PF,,27,22,198,93,,,USA,2023,38,4,2406205,4,false,true,false,true,68,17.8,5.4,4,0.8,0.7,0.5,0.509,0.384,0.772,77,2K,,84
 BOS-devin-carter,BOS,"Devin Carter",德文·卡特,PG,,99,24,188,88,,,USA,2024,13,1,678882,1,false,false,false,false,38,18.4,8.9,3.3,2.7,0.9,0.2,0.414,0.263,0.713,75,2K,,82
 BOS-dillon-mitchell,BOS,"Dillon Mitchell",狄倫·米契爾,SF,,20,22,203,93,,,USA,2024,46,1,678882,1,false,false,false,false,,,,,,,,,,,68,2K,,75
 BOS-amari-williams,BOS,"Amari Williams",阿馬里·威廉斯,PF,,,24,211,113,,,GBR,2025,,2,678882,1,false,false,false,false,22,6.6,1.4,1.8,0.5,0.1,0.5,0.5,,0.714,69,2K,,76
@@ -43,7 +43,7 @@ BKN-keon-ellis,BKN,"Keon Ellis",基昂·艾利斯,SG,,1,26,193,79,,,USA,2022,,1,
 BKN-mikel-brown-jr,BKN,"Mikel Brown Jr.",麥克爾·布朗,PG,,0,20,196,86,,,USA,2026,6,1,8787000,4,false,true,false,true,,,,,,,,,,,78,2K,,90
 BKN-egor-demin,BKN,"Egor Demin",葉戈爾·德明,PG,,8,20,203,91,,,RUS,2025,8,2,7233720,3,false,true,false,true,52,25.2,10.3,3.2,3.3,0.8,0.3,0.399,0.385,0.831,77,2K,,89
 BKN-noah-clowney,BKN,"Noah Clowney",諾亞·克洛尼,PF,,21,22,208,95,,,USA,2023,21,4,5414034,1,false,false,false,true,66,27,12.3,4.1,1.6,0.8,0.7,0.396,0.329,0.804,75,2K,,82
-BKN-josh-minott,BKN,"Josh Minott",喬許·米諾特,SF,,0,23,203,93,,,USA,2022,45,2,4500000,2,false,false,false,true,16,19.3,10.8,2.5,0.8,1.3,0.8,0.491,0.395,0.8,74,2K,,81
+BKN-josh-minott,BKN,"Josh Minott",喬許·米諾特,SF,,0,23,203,93,,,USA,2022,45,2,4500000,2,false,true,false,true,16,19.3,10.8,2.5,0.8,1.3,0.8,0.491,0.395,0.8,74,2K,,81
 BKN-nolan-traore,BKN,"Nolan Traore",諾蘭·特拉奧雷,PG,,10,20,191,84,,,FRA,2025,19,2,4002000,3,false,true,false,true,56,22.2,8.9,1.8,3.8,0.8,0.4,0.38,0.318,0.787,78,2K,,90
 BKN-drake-powell,BKN,"Drake Powell",德瑞克·鮑威爾,SG,,4,21,196,88,,,USA,2025,22,2,3540600,3,false,true,false,true,63,21,6.5,1.8,1.4,0.6,0.2,0.402,0.28,0.896,72,2K,,84
 BKN-ben-saraf,BKN,"Ben Saraf",班·薩拉夫,SG,,77,20,198,91,,,ZAF,2025,26,2,3028560,3,false,true,false,true,44,20.8,7.5,2.1,3.3,0.9,0.2,0.396,0.211,0.83,73,2K,,85
@@ -60,7 +60,7 @@ CHA-dennis-schroder,CHA,"Dennis Schröder",丹尼斯·施洛德,PG,,17,33,185,79
 CHA-grant-williams,CHA,"Grant Williams",格蘭特·威廉斯,PF,SF,2,27,201,107,,R,USA,2019,22,4,14265750,1,false,false,false,true,36,19.8,7,3.9,1.6,0.5,0.5,0.426,0.388,0.815,75,2K,,78
 CHA-royce-oneale,CHA,"Royce O'Neale",羅伊斯·歐尼爾,SF,PF,0,33,198,103,,R,USA,,,1,10875000,2,false,false,false,true,78,28.4,9.8,4.8,2.7,1.1,0.4,0.421,0.408,0.711,73,2K,,73
 CHA-kon-knueppel,CHA,"Kon Knueppel",康·克努佩爾,SF,SG,7,21,198,98,,R,USA,2025,4,2,10516560,3,false,true,false,true,81,31.5,18.5,5.3,3.4,0.7,0.2,0.475,0.425,0.863,84,2K,,96
-CHA-tidjane-salaun,CHA,"Tidjane Salaün",蒂賈尼·薩勞恩,PF,,31,21,208,94,,R,France,2024,6,3,8237880,2,false,true,false,true,37,15.5,6,4,0.7,0.4,0.2,0.503,0.434,0.65,74,2K,,86
+CHA-tidjane-salaun,CHA,"Tidjane Salaün",蒂賈尼·薩勞恩,PF,,31,21,208,94,,R,France,2024,6,3,8237880,1,false,false,false,true,37,15.5,6,4,0.7,0.4,0.2,0.503,0.434,0.65,74,2K,,86
 CHA-hannes-steinbach,CHA,"Hannes Steinbach",漢尼斯·史坦巴赫,PF,C,22,20,208,112,,R,Germany,2026,14,1,5227200,4,false,true,false,true,,,,,,,,,,,73,2K,,85
 CHA-christian-anderson,CHA,"Christian Anderson Jr.",小克里斯蒂安·安德森,PG,,5,20,185,75,,R,USA,2026,18,1,4257480,4,false,true,false,true,,,,,,,,,,,75,2K,,87
 CHA-liam-mcneeley,CHA,"Liam McNeeley",連恩·麥克尼利,SF,,33,20,203,95,,R,USA,2025,29,2,2902080,3,false,true,false,true,31,11.9,4.3,2.4,0.8,0.2,0.1,0.4,0.4,0.821,71,2K,,83
@@ -77,20 +77,20 @@ CHI-buddy-hield,CHI,"Buddy Hield",巴迪·希爾德,SG,,7,33,193,100,,R,Bahamas,
 CHI-jalen-smith,CHI,"Jalen Smith",傑倫·史密斯,C,PF,25,26,203,111,,R,USA,2020,10,3,9428571,1,false,false,false,true,53,20.7,10.2,6.7,1.2,0.5,0.8,0.483,0.373,0.742,80,2K,,83
 CHI-zach-collins,CHI,"Zach Collins",札克·柯林斯,C,PF,12,28,206,109,,R,USA,2017,10,3,8292683,2,false,true,false,true,10,18.4,9.7,5.6,1.5,0.2,0.4,0.578,0.429,0.7,75,2K,,78
 CHI-tre-jones,CHI,"Tre Jones",特雷·瓊斯,PG,,30,26,185,86,,R,USA,2020,41,3,8000000,2,false,true,false,true,65,27,14.1,3.1,5.4,1.2,0.2,0.553,0.315,0.841,79,2K,,82
-CHI-matas-buzelis,CHI,"Matas Buzelis",馬塔斯·布澤利斯,SF,PF,14,21,203,89,,R,USA,2024,11,3,5715360,2,false,true,false,true,77,29.2,16.3,5.8,2.1,0.7,1.5,0.463,0.349,0.786,82,2K,,94
+CHI-matas-buzelis,CHI,"Matas Buzelis",馬塔斯·布澤利斯,SF,PF,14,21,203,89,,R,USA,2024,11,3,5715360,2,false,false,false,true,77,29.2,16.3,5.8,2.1,0.7,1.5,0.463,0.349,0.786,82,2K,,94
 CHI-noa-essengue,CHI,"Noa Essengue",諾亞·艾森格,PF,,2,19,203,88,,R,France,2025,12,2,5701200,3,false,true,false,true,2,3,0,0,0,0.5,0,0,0,,74,2K,,86
-CHI-dailyn-swain,CHI,"Dailyn Swain",戴林·史威恩,SG,SF,5,21,201,100,,R,USA,2026,15,1,4965480,4,false,false,false,true,,,,,,,,,,,71,2K,,83
+CHI-dailyn-swain,CHI,"Dailyn Swain",戴林·史威恩,SG,SF,5,21,201,100,,R,USA,2026,15,1,4965480,4,false,true,false,true,,,,,,,,,,,71,2K,,83
 CHI-leonard-miller,CHI,"Leonard Miller",倫納德·米勒,PF,,11,22,208,100,,R,Canada,2023,33,2,2406205,1,false,false,false,false,46,15.6,7.8,3.9,0.9,0.4,0.4,0.55,0.323,0.733,74,2K,,81
 CLE-donovan-mitchell,CLE,"Donovan Mitchell",唐諾文·米契爾,SG,,45,30,188,98,,R,USA,2017,13,5,50105628,5,true,false,false,true,70,33.5,27.9,4.5,5.7,1.5,0.3,0.483,0.364,0.865,92,2K,,92
-CLE-evan-mobley,CLE,"Evan Mobley",艾文·莫布里,PF,C,4,25,211,98,,R,USA,2021,3,6,50105628,4,true,false,false,true,65,31.9,18.2,9,3.6,0.7,1.7,0.546,0.297,0.606,87,2K,,90
+CLE-evan-mobley,CLE,"Evan Mobley",艾文·莫布里,PF,C,4,25,211,98,,R,USA,2021,3,6,50105628,4,false,false,false,true,65,31.9,18.2,9,3.6,0.7,1.7,0.546,0.297,0.606,87,2K,,90
 CLE-james-harden,CLE,"James Harden",詹姆斯·哈登,PG,SG,1,37,196,100,,L,USA,2009,3,2,30647619,3,true,false,false,true,70,34.8,23.6,4.8,8,1.1,0.4,0.433,0.38,0.883,85,2K,,85
 CLE-jarrett-allen,CLE,"Jarrett Allen",賈勒特·艾倫,C,,31,28,206,110,,R,USA,2017,22,6,28000000,3,false,false,false,true,56,27.1,15.4,8.5,1.8,1,0.8,0.638,0.1,0.709,84,2K,,87
-CLE-peyton-watson,CLE,"Peyton Watson",培頓·華生,SF,PF,8,24,201,98,,R,USA,2022,30,1,20465116,4,false,false,false,true,54,29.6,14.6,4.9,2.1,0.9,1.1,0.491,0.411,0.73,78,2K,,85
+CLE-peyton-watson,CLE,"Peyton Watson",培頓·華生,SF,PF,8,24,201,98,,R,USA,2022,30,1,20465116,4,true,false,false,true,54,29.6,14.6,4.9,2.1,0.9,1.1,0.491,0.411,0.73,78,2K,,85
 CLE-sam-merrill,CLE,"Sam Merrill",山姆·梅里爾,SG,,5,30,193,88,,R,USA,2020,60,4,9160715,3,false,false,false,true,52,26.5,12.8,2.6,2.4,0.6,0.1,0.461,0.421,0.855,76,2K,,76
-CLE-jaylon-tyson,CLE,"Jaylon Tyson",傑倫·泰森,SF,SG,20,23,198,98,,R,USA,2024,20,3,3658560,2,false,true,false,true,66,26.9,13.2,5.1,2.2,0.8,0.4,0.493,0.446,0.738,75,2K,,82
+CLE-jaylon-tyson,CLE,"Jaylon Tyson",傑倫·泰森,SF,SG,20,23,198,98,,R,USA,2024,20,3,3658560,2,false,false,false,true,66,26.9,13.2,5.1,2.2,0.8,0.4,0.493,0.446,0.738,75,2K,,82
 CLE-thomas-bryant,CLE,"Thomas Bryant",湯瑪斯·布萊恩,C,,3,29,206,112,,R,USA,2017,42,2,2449421,1,false,false,false,true,60,12.2,6.2,3.4,0.6,0.3,0.4,0.506,0.359,0.803,75,2K,,78
 CLE-naeqwan-tomlin,CLE,"Nae'Qwan Tomlin",奈奎恩·湯林,PF,,35,25,203,95,,R,USA,,,3,2411090,1,false,false,false,true,64,15.7,5.8,2.9,0.8,0.6,0.5,0.478,0.235,0.77,71,2K,,74
-CLE-craig-porter-jr,CLE,"Craig Porter Jr.",小克雷格·波特,PG,,9,26,185,82,,R,USA,,,4,2406205,1,false,true,false,true,64,17.9,4.5,3.4,3.2,0.9,0.6,0.45,0.355,0.6,72,2K,,75
+CLE-craig-porter-jr,CLE,"Craig Porter Jr.",小克雷格·波特,PG,,9,26,185,82,,R,USA,,,4,2406205,1,false,false,false,true,64,17.9,4.5,3.4,3.2,0.9,0.6,0.45,0.355,0.6,72,2K,,75
 CLE-tyrese-proctor,CLE,"Tyrese Proctor",泰瑞斯·普羅克特,PG,SG,24,22,193,84,,R,Australia,2025,49,2,2150917,3,false,true,false,true,50,10.9,5.4,1.3,1.5,0.5,0,0.413,0.351,0.889,76,2K,,83
 CLE-meleek-thomas,CLE,"Meleek Thomas",米利克·湯瑪斯,SG,,15,20,196,84,,R,USA,,,1,1357763,4,false,true,false,true,,,,,,,,,,,78,2K,,90
 CLE-khalifa-diop,CLE,"Khalifa Diop",哈里發·迪奧普,C,,18,24,211,105,,R,Senegal,2022,39,1,1357763,4,false,true,false,true,,,,,,,,,,,68,2K,,75
@@ -101,7 +101,7 @@ DET-john-collins,DET,"John Collins",約翰·柯林斯,PF,C,20,29,206,103,,R,USA,
 DET-duncan-robinson,DET,"Duncan Robinson",鄧肯·羅賓森,SF,SG,55,32,201,98,,R,USA,,,1,15992957,2,false,false,false,false,77,27.4,12.2,2.7,2.1,0.6,0.3,0.456,0.41,0.755,81,2K,,81
 DET-isaiah-joe,DET,"Isaiah Joe",以賽亞·喬,SG,PG,17,27,193,75,,R,USA,2020,49,0,11323006,2,false,true,false,true,71,21.2,11.1,2.5,1.3,0.7,0.2,0.455,0.423,0.894,79,2K,,82
 DET-ausar-thompson,DET,"Ausar Thompson",奧薩爾·湯普森,SF,SG,9,23,201,93,,R,USA,2023,5,3,11117925,6,false,false,false,true,73,26,9.9,5.7,3.1,2,0.9,0.525,0.25,0.571,86,2K,,93
-DET-ron-holland-ii,DET,"Ron Holland II",羅恩·霍蘭德,SF,PF,5,21,203,93,,R,USA,2024,5,2,9069600,2,false,true,false,true,78,19.9,8.2,4,1.2,1.2,0.3,0.432,0.253,0.805,75,2K,,87
+DET-ron-holland-ii,DET,"Ron Holland II",羅恩·霍蘭德,SF,PF,5,21,203,93,,R,USA,2024,5,2,9069600,2,false,false,false,true,78,19.9,8.2,4,1.2,1.2,0.3,0.432,0.253,0.805,75,2K,,87
 DET-kevin-huerter,DET,"Kevin Huerter",凱文·赫爾特,SG,SF,27,28,198,86,,R,USA,2018,19,2,8333333,3,false,true,false,true,69,22.4,10,3.5,2.6,0.9,0.5,0.451,0.308,0.775,78,2K,,81
 DET-paul-reed,DET,"Paul Reed",保羅·李德,C,PF,7,27,206,95,,R,USA,2020,58,2,5602689,1,false,false,false,true,65,13.9,7.8,4.5,1.2,0.9,0.9,0.617,0.325,0.664,79,2K,,82
 DET-daniss-jenkins,DET,"Daniss Jenkins",丹尼斯·詹寧斯,PG,,24,25,193,75,,R,USA,,,2,4000000,1,false,false,false,true,72,20.2,9.3,2.3,3.9,0.9,0.2,0.408,0.374,0.832,80,2K,,83
@@ -113,9 +113,9 @@ DET-ebuka-okorie,DET,"Ebuka Okorie",埃布卡·奧科里,PG,,23,19,188,84,,R,USA
 IND-tyrese-haliburton,IND,"Tyrese Haliburton",泰瑞斯·哈利伯頓,PG,,0,26,196,84,,R,USA,2020,12,4,48924624,3,false,false,false,true,0,,,,,,,,,,90,2K,,93
 IND-andrew-nembhard,IND,"Andrew Nembhard",安德魯·內姆哈德,PG,SG,2,26,193,87,,R,CAN,2022,31,4,19550160,2,false,false,false,true,57,31.3,16.9,2.8,7.7,0.9,0.1,0.442,0.361,0.825,80,2K,,83
 IND-aaron-nesmith,IND,"Aaron Nesmith",亞倫·奈史密斯,SF,SG,23,26,196,98,,R,USA,2020,14,4,11000000,3,false,false,false,true,45,29.7,13.8,4.2,1.9,0.6,0.5,0.414,0.379,0.829,77,2K,,80
-IND-pascal-siakam,IND,"Pascal Siakam",帕斯卡·席亞康,PF,C,43,32,203,111,,R,CMR,2016,27,3,48924624,2,true,false,false,true,62,33.2,24,6.6,3.8,1.1,0.4,0.484,0.358,0.693,88,2K,,88
+IND-pascal-siakam,IND,"Pascal Siakam",帕斯卡·席亞康,PF,C,43,32,203,111,,R,CMR,2016,27,3,48924624,2,false,false,false,true,62,33.2,24,6.6,3.8,1.1,0.4,0.484,0.358,0.693,88,2K,,88
 IND-ivica-zubac,IND,"Ivica Zubac",伊維察·祖巴茨,C,,40,29,213,109,,R,CRO,2016,32,1,20342140,2,false,false,false,true,48,30.1,14.1,10.6,2.2,0.4,0.8,0.598,,0.711,84,2K,,87
-IND-tj-mcconnell,IND,"T.J. McConnell",T·J·麥康諾,PG,,9,34,185,86,,R,USA,,,7,11000000,3,false,false,false,true,56,17.2,9.4,2.2,5.1,1,0.2,0.538,0.32,0.862,79,2K,,79
+IND-tj-mcconnell,IND,"T.J. McConnell",T·J·麥康諾,PG,,9,34,185,86,,R,USA,,,7,11000000,3,false,true,false,true,56,17.2,9.4,2.2,5.1,1,0.2,0.538,0.32,0.862,79,2K,,79
 IND-ben-sheppard,IND,"Ben Sheppard",班·謝潑德,SG,SF,26,25,198,86,,R,USA,2023,26,3,5031669,1,false,false,false,true,65,21.4,7.1,3,1.8,0.6,0.1,0.434,0.362,0.765,73,2K,,76
 IND-kelly-oubre-jr,IND,"Kelly Oubre Jr.",小凱利·烏布雷,SF,SG,10,30,201,92,,R,USA,2015,15,0,8050000,2,false,false,false,true,50,31.5,14.1,5,1.6,1.4,0.5,0.467,0.36,0.766,78,2K,,78
 IND-jarace-walker,IND,"Jarace Walker",賈雷斯·沃克,PF,SF,5,23,201,107,,R,USA,2023,8,3,8478542,1,false,false,false,true,76,25.7,11.6,5.1,2.5,0.8,0.3,0.419,0.374,0.749,77,2K,,84
@@ -132,7 +132,7 @@ MIA-bobby-portis,MIA,"Bobby Portis",巴比·波提斯,PF,C,95,31,206,113,,R,USA,
 MIA-klay-thompson,MIA,"Klay Thompson",克雷·湯普森,SG,SF,11,36,198,100,,R,USA,2011,11,0,5600000,2,true,false,false,true,69,21.7,11.7,2.1,1.4,0.5,0.3,0.393,0.383,0.766,80,2K,,80
 MIA-davion-mitchell,MIA,"Davion Mitchell",戴維昂·米契爾,PG,,2,28,183,91,,R,USA,2021,9,2,12400000,1,false,false,false,true,70,28.6,9.3,2.7,6.5,1,0.2,0.49,0.395,0.646,83,2K,,86
 MIA-nikola-jovic,MIA,"Nikola Jović",尼古拉·約維奇,PF,SF,5,23,208,111,,R,SRB,2022,27,4,16200000,4,false,false,false,true,47,17.2,7.3,3.3,2.2,0.6,0.4,0.366,0.269,0.683,73,2K,,80
-MIA-pelle-larsson,MIA,"Pelle Larsson",佩勒·拉森,SG,SF,9,25,196,98,,R,SWE,2024,44,2,2296271,5,true,true,false,true,70,26.4,11.4,3.5,3.4,0.7,0.2,0.496,0.323,0.797,78,2K,,81
+MIA-pelle-larsson,MIA,"Pelle Larsson",佩勒·拉森,SG,SF,9,25,196,98,,R,SWE,2024,44,2,2296271,5,false,false,false,true,70,26.4,11.4,3.5,3.4,0.7,0.2,0.496,0.323,0.797,78,2K,,81
 MIA-simone-fontecchio,MIA,"Simone Fontecchio",西蒙尼·馮泰奇奧,SF,PF,0,30,201,100,,R,ITA,,,1,2449421,1,false,false,false,true,70,16.8,8.5,3,1.4,0.5,0.1,0.412,0.375,0.843,73,2K,,73
 MIA-tim-hardaway-jr,MIA,"Tim Hardaway Jr.",小提姆·哈德威,SG,SF,10,34,196,93,,R,USA,2013,24,0,6500000,1,false,false,false,true,80,26.6,13.5,2.6,1.4,0.5,0.1,0.447,0.407,0.811,75,2K,,75
 MIA-nick-richards,MIA,"Nick Richards",尼克·理查茲,C,,8,28,211,116,,R,JAM,2020,42,0,2449421,1,false,false,false,false,48,14.6,5.8,5.1,0.3,0.2,0.7,0.512,0.278,0.644,73,2K,,76
@@ -150,7 +150,7 @@ MIL-brayden-burries,MIL,"Brayden Burries",布雷登·伯里斯,SG,PG,0,21,193,93
 MIL-jaime-jaquez-jr,MIL,"Jaime Jaquez Jr.",小海梅·哈克茲,SF,SG,24,25,201,102,,,United States,2023,18,1,5939141,1,false,false,false,true,75,28.3,15.4,5,4.7,0.7,0.3,0.507,0.317,0.769,80,2K,,83
 MIL-ousmane-dieng,MIL,"Ousmane Dieng",烏斯曼·迪昂,PF,SF,21,23,206,84,,,France,2022,11,2,5750000,3,false,true,false,true,30,26.8,11,4.6,3.6,0.8,0.3,0.423,0.331,0.667,73,2K,,80
 MIL-nate-ament,MIL,"Nate Ament",奈特·阿門特,SF,PF,15,19,208,94,,,United States,2026,13,1,5502000,4,false,true,false,true,,,,,,,,,,,75,2K,,87
-MIL-kelel-ware,MIL,"Kel'el Ware",凱爾·威爾,C,PF,9,22,213,104,,,United States,2024,15,1,4654920,2,false,true,false,true,77,22.1,11.1,9,0.7,0.8,1.1,0.53,0.395,0.74,79,2K,,86
+MIL-kelel-ware,MIL,"Kel'el Ware",凱爾·威爾,C,PF,9,22,213,104,,,United States,2024,15,1,4654920,2,false,false,false,true,77,22.1,11.1,9,0.7,0.8,1.1,0.53,0.395,0.74,79,2K,,86
 MIL-ryan-rollins,MIL,"Ryan Rollins",萊恩·羅林斯,PG,SG,13,24,191,82,,,United States,2022,44,3,4000000,2,true,false,false,true,74,32.1,17.3,4.6,5.6,1.5,0.4,0.472,0.406,0.796,79,2K,,86
 MIL-kasparas-jakucionis,MIL,"Kasparas Jakucionis",卡斯帕拉斯·亞庫喬尼斯,SG,PG,25,20,196,91,,,Lithuania,2025,20,1,3841680,3,false,true,false,true,53,17.8,6.2,2.6,2.6,0.6,0.1,0.429,0.423,0.879,76,2K,,88
 MIL-jericho-sims,MIL,"Jericho Sims",傑里科·西姆斯,C,,0,27,208,113,,,United States,2021,58,3,2801346,1,false,false,false,true,67,19.7,5,5.5,1.6,0.3,0.3,0.784,,0.62,72,2K,,75
@@ -160,13 +160,13 @@ NYK-og-anunoby,NYK,"OG Anunoby",O·G·阿努諾比,PF,SF,8,29,201,109,,,United K
 NYK-jalen-brunson,NYK,"Jalen Brunson",傑倫·布朗森,PG,,11,30,188,86,,,United States,2018,33,5,37739521,3,true,false,false,true,74,35,26,3.3,6.8,0.8,0.1,0.467,0.369,0.841,95,2K,,95
 NYK-mikal-bridges,NYK,"Mikal Bridges",米卡爾·布里吉斯,SF,SG,25,30,198,95,,,United States,2018,10,2,33482145,4,true,false,false,true,82,32.8,14.4,3.8,3.7,1.3,0.8,0.49,0.371,0.827,78,2K,,78
 NYK-josh-hart,NYK,"Josh Hart",喬許·哈特,SF,SG,3,31,196,98,,,United States,2017,30,5,20923760,2,false,true,false,true,66,30.2,12,7.4,4.8,1.1,0.3,0.508,0.413,0.72,80,2K,,80
-NYK-landry-shamet,NYK,"Landry Shamet",藍德里·沙梅特,SG,,44,29,196,86,,,United States,2018,26,3,5357143,4,false,false,false,true,51,23,9.3,1.8,1.4,0.6,0.2,0.437,0.392,0.711,79,2K,,82
+NYK-landry-shamet,NYK,"Landry Shamet",藍德里·沙梅特,SG,,44,29,196,86,,,United States,2018,26,3,5357143,4,true,false,false,true,51,23,9.3,1.8,1.4,0.6,0.2,0.437,0.392,0.711,79,2K,,82
 NYK-jose-alvarado,NYK,"Jose Alvarado",何塞·阿瓦拉多,PG,,5,28,183,81,,,United States,2021,,2,4500000,3,false,false,false,true,69,19.9,7.4,2.5,3.4,1,0.1,0.416,0.352,0.761,77,2K,,80
 NYK-miles-mcbride,NYK,"Miles McBride",麥爾斯·麥克布萊德,SG,PG,2,26,188,88,,,United States,2021,36,6,3956523,1,false,false,false,true,41,26.3,12,2.4,2.6,0.9,0.2,0.423,0.413,0.787,77,2K,,80
 NYK-jordan-clarkson,NYK,"Jordan Clarkson",喬丹·克拉克森,SG,,0,34,196,88,,,United States,2014,46,2,2449421,1,false,false,false,true,72,17.8,8.6,1.8,1.3,0.4,0.1,0.451,0.327,0.83,76,2K,,76
 NYK-andre-drummond,NYK,"Andre Drummond",安德烈·卓蒙德,C,,0,33,211,127,,,United States,2012,9,1,2449421,1,false,false,false,true,63,19.5,6.4,8.4,1.3,0.6,0.8,0.472,0.356,0.631,77,2K,,77
 NYK-james-wiseman,NYK,"James Wiseman",詹姆斯·懷斯曼,C,,35,25,213,109,,,United States,2020,2,1,2449421,1,false,false,false,true,4,14.5,3.3,2,0.8,0,0.3,0.6,,0.5,71,2K,,74
-NYK-pacome-dadiet,NYK,"Pacome Dadiet",帕科姆·達迪耶,SG,SF,4,21,206,95,,,France,2024,25,3,2983680,2,false,true,false,true,29,4.7,1.7,0.9,0.4,0.1,0,0.333,0.219,0.818,70,2K,,82
+NYK-pacome-dadiet,NYK,"Pacome Dadiet",帕科姆·達迪耶,SG,SF,4,21,206,95,,,France,2024,25,3,2983680,1,false,false,false,true,29,4.7,1.7,0.9,0.4,0.1,0,0.333,0.219,0.818,70,2K,,82
 NYK-tyler-kolek,NYK,"Tyler Kolek",泰勒·科萊克,PG,,13,25,188,88,,,United States,2024,34,3,2296271,2,false,true,false,true,62,11.7,4.4,1.6,2.7,0.4,0.1,0.435,0.386,0.7,76,2K,,79
 NYK-mohamed-diawara,NYK,"Mohamed Diawara",穆罕默德·迪亞瓦拉,SF,PF,51,21,206,102,,,France,2025,51,2,2232143,4,false,true,false,true,69,9.2,3.6,1.4,0.8,0.2,0.1,0.423,0.369,0.75,72,2K,,84
 NYK-dalton-knecht,NYK,"Dalton Knecht",道爾頓·克內克特,SF,SG,1,25,198,98,,,United States,2024,17,1,678882,1,false,false,false,false,54,10.2,4.2,1.4,0.4,0.2,0.2,0.455,0.342,0.727,74,2K,,77
@@ -183,14 +183,14 @@ ORL-jamal-cain,ORL,"Jamal Cain",賈邁爾·凱恩,SF,,8,27,201,94,,,United State
 ORL-jevon-carter,ORL,"Jevon Carter",傑馮·卡特,PG,,2,31,185,86,,,United States,2018,32,2,2449421,1,false,false,false,true,30,20.4,7.2,2.1,2.3,0.9,0.3,0.402,0.336,0.556,74,2K,,74
 ORL-nikola-vucevic,ORL,"Nikola Vucevic",尼古拉·武切維奇,C,PF,9,35,211,120,,,Montenegro,2011,16,1,2449421,1,false,false,false,true,64,28.4,15.1,8.4,3.3,0.6,0.6,0.493,0.369,0.828,77,2K,,77
 ORL-jonathan-isaac,ORL,"Jonathan Isaac",強納森·艾薩克,PF,SF,1,28,208,109,,,United States,2017,6,10,10449421,1,false,false,false,true,52,10,2.6,2.5,0.4,0.4,0.6,0.422,0.184,0.603,72,2K,,75
-ORL-kevin-porter-jr,ORL,"Kevin Porter Jr.",小凱文·波特,SG,PG,7,26,196,92,,,United States,2019,30,1,2431769,2,false,false,false,true,38,33.2,17.4,5.2,7.4,2.2,0.5,0.465,0.322,0.878,79,2K,,82
+ORL-kevin-porter-jr,ORL,"Kevin Porter Jr.",小凱文·波特,SG,PG,7,26,196,92,,,United States,2019,30,1,2431769,2,false,true,false,true,38,33.2,17.4,5.2,7.4,2.2,0.5,0.465,0.322,0.878,79,2K,,82
 ORL-noah-penda,ORL,"Noah Penda",諾亞·潘達,SF,PF,93,21,201,110,,,France,2025,32,2,2150917,3,false,true,false,true,59,12.8,3.8,3.2,1.2,0.5,0.3,0.404,0.323,0.688,73,2K,,85
 PHI-joel-embiid,PHI,"Joel Embiid",喬爾·恩比德,C,,21,32,213,122,,,Cameroon,2014,3,13,58100000,3,true,false,false,true,38,31.6,26.9,7.7,3.9,0.6,1.2,0.489,0.333,0.854,90,2K,,90
 PHI-jaylen-brown,PHI,"Jaylen Brown",傑倫·布朗,SF,SG,7,29,198,101,,,United States,2016,3,1,57078728,3,false,false,false,true,71,34.4,28.7,6.9,5.1,1,0.4,0.477,0.347,0.795,91,2K,,94
 PHI-tyrese-maxey,PHI,"Tyrese Maxey",泰瑞斯·馬克西,PG,SG,0,25,188,91,,,United States,2020,21,7,40770520,3,false,false,false,true,70,38,28.3,4.1,6.6,1.9,0.8,0.462,0.367,0.892,93,2K,,96
 PHI-vj-edgecombe,PHI,"VJ Edgecombe",V·J·艾吉康比,SG,SF,77,21,193,86,,,Bahamas,2025,3,2,11663880,3,false,true,false,true,75,35,16,5.6,4.2,1.4,0.5,0.438,0.354,0.818,83,2K,,95
 PHI-dean-wade,PHI,"Dean Wade",迪恩·韋德,PF,C,45,29,206,103,,,United States,,,1,9000000,4,false,false,false,true,59,22.3,5.8,4.2,1.5,0.7,0.4,0.439,0.362,0.711,77,2K,,80
-PHI-anfernee-simons,PHI,"Anfernee Simons",安芬尼·西蒙斯,SG,PG,5,27,193,91,,,United States,2018,24,1,6000000,2,false,false,false,true,49,24.5,14.2,2.4,2.4,0.6,0.1,0.44,0.395,0.889,79,2K,,82
+PHI-anfernee-simons,PHI,"Anfernee Simons",安芬尼·西蒙斯,SG,PG,5,27,193,91,,,United States,2018,24,1,6000000,2,true,false,false,true,49,24.5,14.2,2.4,2.4,0.6,0.1,0.44,0.395,0.889,79,2K,,82
 PHI-lebron-james,PHI,"LeBron James",雷霸龍·詹姆斯,PF,SF,23,41,206,113,,,United States,2003,1,1,3876529,2,true,false,false,true,60,33.2,20.9,6.1,7.2,1.2,0.6,0.515,0.317,0.737,90,2K,,90
 PHI-labaron-philon-jr,PHI,"Labaron Philon Jr.",小拉巴隆·菲隆,PG,,0,20,191,80,,,United States,2026,22,1,3597120,4,false,true,false,true,,,,,,,,,,,71,2K,,83
 PHI-dominick-barlow,PHI,"Dominick Barlow",多明尼克·巴洛,PF,C,25,23,206,102,,,United States,,,2,3415000,1,false,false,false,true,71,23.8,7.7,4.8,1.2,0.9,0.7,0.539,0.256,0.718,76,2K,,83
@@ -206,25 +206,25 @@ TOR-rj-barrett,TOR,"RJ Barrett",R·J·巴瑞特,SF,SG,9,26,198,97,,,Canada,2019,
 TOR-jakob-poeltl,TOR,"Jakob Poeltl",雅各·波特爾,C,,19,30,213,115,,,Austria,2016,9,5,19500000,4,false,false,false,true,46,25,10.7,7,2,0.9,0.7,0.7,,0.602,80,2K,,80
 TOR-collin-murray-boyles,TOR,"Collin Murray-Boyles",柯林·莫瑞-博伊爾斯,PF,C,30,21,201,111,,,United States,2025,9,2,6649560,3,false,true,false,true,57,21.9,8.5,5,1.9,0.9,0.9,0.579,0.34,0.657,80,2K,,92
 TOR-allen-graves,TOR,"Allen Graves",艾倫·葛瑞夫斯,PF,,22,20,203,102,,,United States,2026,19,1,4065720,4,false,true,false,true,,,,,,,,,,,77,2K,,89
-TOR-jakobe-walter,TOR,"Ja'Kobe Walter",傑寇比·沃爾特,SG,SF,14,22,193,82,,,United States,2024,19,3,3811800,2,false,true,false,true,72,20.5,7.5,2.6,1.2,1,0.2,0.446,0.409,0.789,78,2K,,85
+TOR-jakobe-walter,TOR,"Ja'Kobe Walter",傑寇比·沃爾特,SG,SF,14,22,193,82,,,United States,2024,19,3,3811800,2,false,false,false,true,72,20.5,7.5,2.6,1.2,1,0.2,0.446,0.409,0.789,78,2K,,85
 TOR-kyle-anderson,TOR,"Kyle Anderson",凱爾·安德森,SF,PF,13,33,203,104,,,United States,2014,30,1,2449421,1,false,false,false,true,43,19.8,6.2,3.5,2.9,1,0.6,0.53,0.364,0.706,73,2K,,73
 TOR-trayce-jackson-davis,TOR,"Trayce Jackson-Davis",崔斯·傑克森-戴維斯,C,PF,32,26,206,111,,,United States,2023,57,2,2406205,1,false,false,false,true,53,9.4,3.4,2.7,0.7,0.3,0.5,0.573,1,0.514,73,2K,,76
 TOR-jamison-battle,TOR,"Jamison Battle",賈米森·巴特爾,SF,,77,25,201,100,,,United States,,,3,2296271,1,false,false,false,false,61,8.5,3.1,1.5,0.4,0.1,0,0.51,0.412,0.643,75,2K,,78
-TOR-jamal-shead,TOR,"Jamal Shead",賈邁爾·謝德,PG,,1,24,185,91,,,United States,2024,45,3,2296271,4,false,false,false,true,82,22.6,6.6,1.7,5.4,0.9,0.2,0.367,0.321,0.784,77,2K,,84
-TOR-alijah-martin,TOR,"Alijah Martin",阿利賈·馬丁,SG,PG,55,24,188,95,,,United States,2025,39,2,2185116,2,false,false,false,true,23,6.3,2.2,0.9,0.5,0.3,0.2,0.32,0.19,0.789,73,2K,,80
+TOR-jamal-shead,TOR,"Jamal Shead",賈邁爾·謝德,PG,,1,24,185,91,,,United States,2024,45,3,2296271,4,false,true,false,true,82,22.6,6.6,1.7,5.4,0.9,0.2,0.367,0.321,0.784,77,2K,,84
+TOR-alijah-martin,TOR,"Alijah Martin",阿利賈·馬丁,SG,PG,55,24,188,95,,,United States,2025,39,2,2185116,2,true,false,false,true,23,6.3,2.2,0.9,0.5,0.3,0.2,0.32,0.19,0.789,73,2K,,80
 TOR-jaden-bradley,TOR,"Jaden Bradley",傑登·布萊德利,PG,SG,8,23,191,91,,,United States,2026,50,1,1357763,4,false,true,false,true,,,,,,,,,,,69,2K,,76
 WAS-anthony-davis,WAS,"Anthony Davis",安東尼·戴維斯,PF,C,23,33,208,115,,,United States,2012,1,2,58456566,2,true,false,false,true,20,31.3,20.4,11.1,2.8,1.1,1.7,0.506,0.27,0.728,92,2K,,92
 WAS-trae-young,WAS,"Trae Young",崔·楊,PG,,3,28,188,74,,,United States,2018,5,2,49488300,4,true,false,false,true,15,25.6,17.9,2,8,0.9,0.1,0.458,0.338,0.825,85,2K,,88
 WAS-aj-dybantsa,WAS,"AJ Dybantsa",A·J·迪班薩,SF,PF,4,19,206,95,,,United States,2026,1,1,14748000,4,false,true,false,true,,,,,,,,,,,81,2K,,93
-WAS-alex-sarr,WAS,"Alex Sarr",亞歷山大·薩爾,C,PF,20,21,213,93,,,France,2024,2,3,12370680,2,false,true,false,true,48,27.2,16.3,7.4,2.7,0.8,2,0.482,0.333,0.692,80,2K,,92
+WAS-alex-sarr,WAS,"Alex Sarr",亞歷山大·薩爾,C,PF,20,21,213,93,,,France,2024,2,3,12370680,2,false,false,false,true,48,27.2,16.3,7.4,2.7,0.8,2,0.482,0.333,0.692,80,2K,,92
 WAS-bilal-coulibaly,WAS,"Bilal Coulibaly",比拉爾·庫利巴利,SF,SG,0,22,201,88,,,France,2023,7,4,9240012,1,false,false,false,true,56,26.2,11.7,4.3,2.6,1.3,1,0.425,0.319,0.746,76,2K,,83
 WAS-tre-johnson,WAS,"Tre Johnson",崔·強森,SG,,12,20,196,86,,,United States,2025,6,2,8649600,3,false,true,false,true,60,24.1,12.2,2.8,2,0.6,0.3,0.419,0.358,0.874,76,2K,,88
 WAS-deandre-ayton,WAS,"Deandre Ayton",迪安德烈·艾頓,C,,8,28,213,114,,,Bahamas,2018,1,1,8104000,1,false,false,false,true,72,27.2,12.5,8,0.8,0.6,1,0.671,,0.645,76,2K,,79
 WAS-tre-mann,WAS,"Tre Mann",崔·曼恩,PG,SG,1,25,193,81,,,United States,2021,18,1,8000000,2,false,true,false,true,53,12.6,5.5,1.7,1.6,0.5,0.1,0.36,0.323,0.852,73,2K,,76
 WAS-khris-middleton,WAS,"Khris Middleton",克里斯·米道頓,SF,PF,22,35,201,101,,,United States,2012,39,3,5591122,3,false,false,false,true,34,24.3,10.3,3.9,3.3,0.8,0.3,0.433,0.333,0.841,74,2K,,74
-WAS-bub-carrington,WAS,"Bub Carrington",巴布·卡林頓,PG,SG,7,21,193,86,,,United States,2024,14,3,4900560,2,false,true,false,true,82,27.7,10.7,3.4,4.6,0.6,0.2,0.424,0.408,0.73,74,2K,,86
+WAS-bub-carrington,WAS,"Bub Carrington",巴布·卡林頓,PG,SG,7,21,193,86,,,United States,2024,14,3,4900560,2,false,false,false,true,82,27.7,10.7,3.4,4.6,0.6,0.2,0.424,0.408,0.73,74,2K,,86
 WAS-will-riley,WAS,"Will Riley",威爾·萊利,SF,,27,20,206,82,,,Canada,2025,21,2,3688320,3,false,true,false,true,74,22.1,10.3,2.9,2,0.7,0.1,0.439,0.316,0.8,74,2K,,86
-WAS-kyshawn-george,WAS,"Kyshawn George",凱肖恩·喬治,SG,SF,18,22,203,91,,,Switzerland,2024,24,3,3108000,2,false,true,false,true,48,29,14.8,5.1,4.5,1,0.9,0.438,0.381,0.802,81,2K,,88
+WAS-kyshawn-george,WAS,"Kyshawn George",凱肖恩·喬治,SG,SF,18,22,203,91,,,Switzerland,2024,24,3,3108000,2,false,false,false,true,48,29,14.8,5.1,4.5,1,0.9,0.438,0.381,0.802,81,2K,,88
 WAS-justin-champagnie,WAS,"Justin Champagnie",賈斯汀·尚帕尼,SF,PF,9,25,198,93,,,United States,,,3,2667944,2,false,true,false,true,69,20,8.7,5.6,1.2,0.9,0.6,0.502,0.319,0.784,76,2K,,79
 WAS-anthony-gill,WAS,"Anthony Gill",安東尼·吉爾,PF,C,16,33,201,104,,,United States,,,7,2449421,1,false,false,false,true,55,17.3,5.8,2.9,1.3,0.6,0.4,0.628,0.354,0.739,72,2K,,72
 DAL-kyrie-irving,DAL,"Kyrie Irving",凱里·厄文,PG,,11,34,188,88,,,Australia,2011,1,5,39491282,2,true,false,false,true,,,,,,,,,,,87,2K,,87
@@ -232,7 +232,7 @@ DAL-pj-washington,DAL,"P.J. Washington",P·J·華盛頓,PF,,25,28,201,104,,,Unit
 DAL-daniel-gafford,DAL,"Daniel Gafford",丹尼爾·蓋福德,C,,21,28,208,120,,,United States,2019,38,4,17263584,3,false,false,false,true,55,21.7,9.5,6.9,1.1,0.8,1.3,0.655,,0.683,79,2K,,82
 DAL-santi-aldama,DAL,"Santi Aldama",桑提·阿爾達馬,PF,C,34,25,213,98,,,Spain,2021,30,1,17007043,2,false,true,false,true,43,27.9,14,6.7,2.9,0.9,0.7,0.479,0.35,0.667,78,2K,,81
 DAL-cooper-flagg,DAL,"Cooper Flagg",庫珀·弗拉格,SF,PF,32,19,208,93,,,United States,2025,1,2,14517480,3,false,true,false,true,70,33.5,21,6.7,4.5,1.2,0.9,0.468,0.295,0.827,91,2K,,99
-DAL-zaccharie-risacher,DAL,"Zaccharie Risacher",札卡里·里薩謝,SF,,10,21,203,91,,,France,2024,1,1,13826040,2,false,true,false,true,67,22.4,9.6,3.8,1.1,0.9,0.5,0.455,0.368,0.644,78,2K,,90
+DAL-zaccharie-risacher,DAL,"Zaccharie Risacher",札卡里·里薩謝,SF,,10,21,203,91,,,France,2024,1,1,13826040,2,false,false,false,true,67,22.4,9.6,3.8,1.1,0.9,0.5,0.455,0.368,0.644,78,2K,,90
 DAL-caleb-martin,DAL,"Caleb Martin",凱勒布·馬丁,SF,SG,16,31,196,93,,,United States,2019,,3,10001493,2,true,false,false,true,58,14.8,3.9,2.5,1.4,0.7,0.3,0.45,0.351,0.607,75,2K,,75
 DAL-naji-marshall,DAL,"Naji Marshall",納吉·馬歇爾,SF,PF,3,28,198,100,,,United States,2020,,3,9428571,4,false,false,false,true,74,29.5,15.2,4.7,3.3,1.1,0.1,0.51,0.291,0.76,79,2K,,82
 DAL-max-christie,DAL,"Max Christie",麥克斯·克里斯蒂,SG,,0,23,196,86,,,United States,2022,35,3,8285714,2,true,false,false,true,77,29.1,12.3,3.2,2,0.6,0.4,0.441,0.404,0.899,75,2K,,82
@@ -250,12 +250,12 @@ DEN-christian-braun,DEN,"Christian Braun",克里斯汀·布朗,SG,SF,0,25,198,10
 DEN-zeke-nnaji,DEN,"Zeke Nnaji",席克·恩納吉,PF,C,22,25,208,109,,,United States,2020,22,7,7466667,2,true,false,false,true,52,12,3.7,2.6,0.6,0.3,0.5,0.47,0.259,0.773,71,2K,,74
 DEN-spencer-jones,DEN,"Spencer Jones",史賓塞·瓊斯,SF,,21,25,201,102,,,United States,2024,,3,6000000,2,false,false,false,true,64,22.1,5.5,3.3,0.8,0.8,0.5,0.504,0.396,0.608,72,2K,,75
 DEN-julian-strawther,DEN,"Julian Strawther",朱利安·史卓瑟,SG,SF,1,24,198,93,,,United States,2023,29,4,4826931,1,false,false,false,true,57,15.1,7.2,2,1.1,0.4,0.1,0.467,0.387,0.814,75,2K,,82
-DEN-daron-holmes-ii,DEN,"DaRon Holmes II",達隆·霍姆斯二世,PF,,14,24,206,102,,,United States,2024,22,3,3372120,2,false,true,false,true,25,8.4,3.7,1.4,0.6,0,0.2,0.508,0.444,0.786,71,2K,,78
+DEN-daron-holmes-ii,DEN,"DaRon Holmes II",達隆·霍姆斯二世,PF,,14,24,206,102,,,United States,2024,22,3,3372120,1,false,false,false,true,25,8.4,3.7,1.4,0.6,0,0.2,0.508,0.444,0.786,71,2K,,78
 DEN-demar-derozan,DEN,"DeMar DeRozan",德瑪爾·迪羅臣,SF,SG,10,37,198,100,,,United States,2009,9,1,2449421,1,false,false,false,true,77,31.2,18.4,2.9,4.1,1,0.3,0.497,0.32,0.868,77,2K,,77
 DEN-tyus-jones,DEN,"Tyus Jones",泰厄斯·瓊斯,PG,,5,30,185,89,,,United States,2015,24,2,2449421,1,false,false,false,true,11,8.4,2.2,1.3,1.2,0.1,0,0.346,0.375,0,73,2K,,73
 DEN-marvin-bagley-iii,DEN,"Marvin Bagley III",馬文·貝格利三世,PF,C,3,27,208,107,,,United States,2018,2,1,2449421,1,false,false,false,true,60,20,10.5,6.1,1.4,0.5,0.7,0.618,0.462,0.66,76,2K,,79
 DEN-alpha-diallo,DEN,"Alpha Diallo",阿爾法·迪亞洛,SF,,11,29,201,95,,,United States,2020,,1,1357763,1,false,false,false,false,,,,,,,,,,,71,2K,,74
-DEN-trevon-brazile,DEN,"Trevon Brazile",特雷馮·布拉澤爾,PF,,7,23,208,100,,,United States,2026,35,1,1357763,1,false,true,false,true,,,,,,,,,,,76,2K,,83
+DEN-trevon-brazile,DEN,"Trevon Brazile",特雷馮·布拉澤爾,PF,,7,23,208,100,,,United States,2026,35,1,1357763,4,false,true,false,true,,,,,,,,,,,76,2K,,83
 DEN-cam-whitmore,DEN,"Cam Whitmore",卡姆·惠特摩爾,SF,,0,22,198,104,,,United States,2023,20,1,678882,1,false,false,false,false,21,16.9,9.2,2.8,0.7,0.7,0.4,0.456,0.286,0.742,73,2K,,80
 GSW-stephen-curry,GSW,"Stephen Curry",史蒂芬·柯瑞,PG,,30,38,188,93,,,United States,2009,7,18,62587158,3,true,false,false,true,43,30.9,26.6,3.6,4.7,1.1,0.4,0.468,0.393,0.923,95,2K,,95
 GSW-jimmy-butler,GSW,"Jimmy Butler",吉米·巴特勒,SF,SG,10,37,198,104,,,United States,2011,30,3,56832773,1,false,false,false,true,38,31.1,20,5.6,4.9,1.4,0.2,0.519,0.376,0.864,85,2K,,85
@@ -265,13 +265,13 @@ GSW-moses-moody,GSW,"Moses Moody",摩西·穆迪,SG,SF,4,24,196,98,,,United Stat
 GSW-al-horford,GSW,"Al Horford",艾爾·霍弗德,C,PF,20,40,203,118,,,Dominican Republic,2007,3,2,6822000,2,true,false,false,true,45,21.5,8.3,4.9,2.6,0.7,1.1,0.426,0.361,0.846,76,2K,,76
 GSW-yaxel-lendeborg,GSW,"Yaxel Lendeborg",亞克塞爾·倫德博格,SF,PF,1,24,206,112,,,Dominican Republic,2026,11,1,6096240,4,false,true,false,true,,,,,,,,,,,83,2K,,90
 GSW-brandin-podziemski,GSW,"Brandin Podziemski",布蘭丁·波傑姆斯基,SG,,2,23,193,94,,,United States,2023,19,4,5679459,6,false,false,false,true,82,28.5,13.8,5.1,3.7,1.1,0.2,0.455,0.371,0.797,81,2K,,88
-GSW-deanthony-melton,GSW,"De'Anthony Melton",迪安東尼·梅爾頓,SG,PG,8,28,188,90,,,United States,2018,46,3,5477000,2,false,false,false,true,49,23,12.3,3.2,2.6,1.6,0.4,0.407,0.294,0.826,77,2K,,80
+GSW-deanthony-melton,GSW,"De'Anthony Melton",迪安東尼·梅爾頓,SG,PG,8,28,188,90,,,United States,2018,46,3,5477000,2,true,false,false,true,49,23,12.3,3.2,2.6,1.6,0.4,0.407,0.294,0.826,77,2K,,80
 GSW-gui-santos,GSW,"Gui Santos",蓋伊·桑托斯,SF,PF,15,24,201,102,,,Brazil,2022,55,5,4629630,3,true,false,false,true,68,20.5,9.2,3.9,2.3,0.9,0.3,0.5,0.351,0.725,75,2K,,82
 GSW-charles-bassey,GSW,"Charles Bassey",查爾斯·巴塞,C,,28,25,206,111,,,Nigeria,2021,53,2,2449421,1,false,false,false,true,5,20,10.6,7.2,1,0.4,1.4,0.677,,0.846,76,2K,,79
 GSW-georges-niang,GSW,"Georges Niang",喬治·尼昂,PF,,32,33,201,111,,,United States,2016,50,1,2449421,1,false,false,false,false,,,,,,,,,,,71,2K,,71
 GSW-gary-payton-ii,GSW,"Gary Payton II",蓋瑞·裴頓二世,SG,,0,33,188,87,,,United States,2016,,5,2449421,1,false,false,false,true,73,15.6,7.5,3.6,1.7,0.9,0.3,0.583,0.291,0.65,74,2K,,74
 GSW-brandon-williams,GSW,"Brandon Williams",布蘭登·威廉斯,PG,,12,26,185,84,,,United States,2021,,1,2449421,1,false,false,false,false,66,22.2,13,2.9,3.9,0.9,0.3,0.472,0.232,0.793,78,2K,,81
-GSW-will-richard,GSW,"Will Richard",威爾·理查,SG,,3,23,191,94,,,United States,2025,56,2,2150917,3,false,false,false,true,69,20,6.4,2.5,1.3,1.2,0.1,0.468,0.335,0.852,75,2K,,82
+GSW-will-richard,GSW,"Will Richard",威爾·理查,SG,,3,23,191,94,,,United States,2025,56,2,2150917,3,false,true,false,true,69,20,6.4,2.5,1.3,1.2,0.1,0.468,0.335,0.852,75,2K,,82
 HOU-kevin-durant,HOU,"Kevin Durant",凱文·杜蘭特,SF,PF,7,38,211,109,,R,United States,2007,2,2,43902439,2,true,false,false,true,78,36.4,26,5.5,4.8,0.8,0.9,0.52,0.413,0.874,92,2K,,92
 HOU-alperen-sengun,HOU,"Alperen Sengun",艾爾佩倫·森根,C,PF,28,24,211,110,,R,Turkey,2021,16,6,35642202,4,true,false,false,true,72,33.3,20.4,8.9,6.2,1.2,1.1,0.519,0.305,0.691,91,2K,,98
 HOU-fred-vanvleet,HOU,"Fred VanVleet",佛雷德·范弗利特,PG,,5,32,183,89,,R,United States,2016,,4,25000000,1,false,false,false,true,,,,,,,,,,,81,2K,,81
@@ -279,10 +279,10 @@ HOU-jabari-smith-jr,HOU,"Jabari Smith Jr.",賈巴里·史密斯,PF,SF,10,23,211,
 HOU-tari-eason,HOU,"Tari Eason",塔里·伊森,PF,SF,17,25,203,98,,R,United States,2022,17,5,14051724,5,true,false,false,true,60,25.8,10.5,6.3,1.5,1.2,0.5,0.416,0.358,0.776,79,2K,,82
 HOU-steven-adams,HOU,"Steven Adams",史蒂芬·亞當斯,C,,12,33,211,120,,R,New Zealand,2013,12,4,13000000,2,false,false,false,true,32,22.8,5.8,8.6,1.5,0.7,0.6,0.504,,0.58,74,2K,,74
 HOU-amen-thompson,HOU,"Amen Thompson",阿門·湯普森,SF,PG|SG,1,23,201,91,,R,United States,2023,4,4,12258609,6,false,false,false,true,79,37.4,18.3,7.8,5.3,1.5,0.6,0.534,0.216,0.779,87,2K,,94
-HOU-reed-sheppard,HOU,"Reed Sheppard",里德·謝普得,PG,SG,15,22,188,84,,R,United States,2024,3,3,11108880,2,false,true,false,true,82,26.2,13.5,2.9,3.4,1.5,0.7,0.43,0.394,0.802,78,2K,,85
+HOU-reed-sheppard,HOU,"Reed Sheppard",里德·謝普得,PG,SG,15,22,188,84,,R,United States,2024,3,3,11108880,2,false,false,false,true,82,26.2,13.5,2.9,3.4,1.5,0.7,0.43,0.394,0.802,78,2K,,85
 HOU-clint-capela,HOU,"Clint Capela",克林特·卡佩拉,C,,30,32,208,116,,R,Switzerland,2014,25,2,7035000,2,false,false,false,true,75,12.3,3.8,4.6,0.7,0.5,0.8,0.52,,0.577,74,2K,,74
 HOU-marcus-smart,HOU,"Marcus Smart",馬可仕·史瑪特,PG,SG,36,32,191,100,,R,United States,2014,6,1,6064000,2,true,false,false,true,62,28.5,9.3,2.8,3,1.4,0.4,0.395,0.331,0.822,77,2K,,77
-HOU-isaiah-crawford,HOU,"Isaiah Crawford",以賽亞·克勞福德,SF,SG,27,24,198,100,,,United States,2024,,3,2449421,2,false,false,false,true,14,6.6,2,1.1,0.4,0.1,0.2,0.417,0.231,0.833,68,2K,,75
+HOU-isaiah-crawford,HOU,"Isaiah Crawford",以賽亞·克勞福德,SF,SG,27,24,198,100,,,United States,2024,,3,2449421,4,false,true,false,true,14,6.6,2,1.1,0.4,0.1,0.2,0.417,0.231,0.833,68,2K,,75
 HOU-bogdan-bogdanovic,HOU,"Bogdan Bogdanovic",波格丹·波格達諾維奇,SG,SF,31,34,196,102,,R,Serbia,2014,27,1,2449421,1,false,false,false,true,23,19.7,7.4,2.6,2.2,0.4,0.1,0.388,0.347,0.8,76,2K,,76
 HOU-jaesean-tate,HOU,"Jae'Sean Tate",傑肖恩·泰特,SF,PF,8,30,193,104,,R,United States,2018,,7,2449421,1,false,false,false,true,46,8.8,2.8,1.6,0.5,0.2,0.1,0.514,0.313,0.636,72,2K,,72
 HOU-bruce-thornton,HOU,"Bruce Thornton",布魯斯·桑頓,PG,,2,23,188,98,,,United States,2026,31,1,1357763,4,false,true,false,true,,,,,,,,,,,70,2K,,77
@@ -299,14 +299,14 @@ LAC-isaiah-jackson,LAC,"Isaiah Jackson",以賽亞·傑克森,C,PF,23,24,203,93,,
 LAC-bradley-beal,LAC,"Bradley Beal",布萊德利·畢爾,SG,,3,33,193,94,,R,United States,2012,3,2,6424800,2,true,false,false,true,6,20.2,8.2,0.8,1.7,0.5,0,0.375,0.368,0.75,76,2K,,76
 LAC-nicolas-batum,LAC,"Nicolas Batum",尼可拉·巴頓,PF,SF,,37,201,104,,R,France,2008,25,3,5881680,1,false,false,false,true,74,17.5,4,2.5,0.9,0.6,0.3,0.403,0.404,0.818,73,estimated,,73
 LAC-kris-dunn,LAC,"Kris Dunn",克里斯·鄧恩,SG,PG,8,32,191,93,,R,United States,2016,5,3,5684800,1,false,false,false,false,82,27.2,7.3,3.3,3.6,1.6,0.2,0.476,0.374,0.765,77,2K,,77
-LAC-jordan-miller,LAC,"Jordan Miller",喬丹·米勒,SF,SG,,26,196,88,,R,United States,2023,48,4,5300000,3,false,false,false,true,60,22.1,10,3,2.3,0.8,0.2,0.531,0.345,0.777,74,2K,,77
+LAC-jordan-miller,LAC,"Jordan Miller",喬丹·米勒,SF,SG,,26,196,88,,R,United States,2023,48,4,5300000,3,false,true,false,true,60,22.1,10,3,2.3,0.8,0.2,0.531,0.345,0.777,74,2K,,77
 LAC-yanic-konan-niederhauser,LAC,"Yanic Konan Niederhauser",亞尼克·科南·尼德豪澤,C,,14,23,211,110,,,Switzerland,2025,30,2,2880960,3,false,true,false,true,41,10.3,4.3,2.9,0.3,0.1,0.7,0.64,0.2,0.758,73,2K,,80
 LAC-kobe-sanders,LAC,"Kobe Sanders",柯比·桑德斯,SG,SF,4,24,203,94,,,United States,2025,50,2,2622139,4,false,true,false,true,68,19.9,7.3,2.3,1.6,0.7,0.1,0.466,0.408,0.826,75,2K,,82
 LAL-luka-doncic,LAL,"Luka Doncic",盧卡·唐西奇,PG,SG|SF,77,27,203,104,,R,Slovenia,2018,3,3,49800000,3,true,false,false,true,64,35.8,33.5,7.7,8.3,1.6,0.5,0.476,0.366,0.78,97,2K,,99
 LAL-austin-reaves,LAL,"Austin Reaves",奧斯汀·里夫斯,SG,PG,15,28,196,89,,R,United States,2021,,6,41240250,4,true,false,false,true,51,34.5,23.3,4.7,5.5,1.1,0.4,0.49,0.36,0.871,89,2K,,92
 LAL-walker-kessler,LAL,"Walker Kessler",沃克·凱斯勒,C,,14,25,218,111,,R,United States,2022,22,1,30232558,4,true,false,false,true,5,30.8,14.4,10.8,3,1.4,1.8,0.703,0.75,0.7,84,2K,,87
 LAL-quentin-grimes,LAL,"Quentin Grimes",昆汀·葛萊姆斯,SG,SF,5,26,196,94,,R,United States,2021,25,1,13953489,4,true,false,false,true,75,29.4,13.4,3.6,3.3,0.9,0.4,0.45,0.334,0.84,78,2K,,81
-LAL-sandro-mamukelashvili,LAL,"Sandro Mamukelashvili",桑德羅·馬穆凱拉什維利,C,PF,54,27,206,109,,L,Georgia,2021,54,1,13000000,4,false,false,false,true,80,21.9,11.2,4.9,1.9,0.8,0.5,0.523,0.389,0.747,77,2K,,80
+LAL-sandro-mamukelashvili,LAL,"Sandro Mamukelashvili",桑德羅·馬穆凱拉什維利,C,PF,54,27,206,109,,L,Georgia,2021,54,1,13000000,4,true,false,false,true,80,21.9,11.2,4.9,1.9,0.8,0.5,0.523,0.389,0.747,77,2K,,80
 LAL-jarred-vanderbilt,LAL,"Jarred Vanderbilt",賈瑞德·范德比爾特,PF,C,2,27,203,97,,,United States,2018,41,5,12428571,2,true,false,false,true,65,17.4,4.4,4.5,1.3,0.8,0.3,0.471,0.293,0.589,75,2K,,78
 LAL-collin-sexton,LAL,"Collin Sexton",柯林·塞克斯頓,PG,SG,10,27,191,86,,R,United States,2018,8,1,9366000,2,true,false,false,true,68,23.7,15.4,2.3,3.3,1.1,0.1,0.485,0.401,0.855,77,2K,,80
 LAL-jaden-hardy,LAL,"Jaden Hardy",傑登·哈迪,SG,,7,24,191,90,,R,United States,2022,37,1,6000000,2,false,true,false,true,57,15.8,9.2,1.5,1,0.3,0.1,0.424,0.397,0.733,73,2K,,80
@@ -321,51 +321,51 @@ MEM-jerami-grant,MEM,"Jerami Grant",傑拉米·葛蘭特,PF,SF,9,32,201,97,,R,Un
 MEM-isaiah-stewart,MEM,"Isaiah Stewart",以賽亞·史都華,PF,C,28,25,203,113,,R,United States,2020,16,1,15000000,2,false,true,false,true,79,,8.1,4.1,0.9,,,,,,79,2K,,82
 MEM-cameron-boozer,MEM,"Cameron Boozer",卡麥隆·布瑟,PF,,27,19,203,113,,R,United States,2026,3,1,11849760,4,false,true,false,true,,,,,,,,,,,84,2K,,96
 MEM-ty-jerome,MEM,"Ty Jerome",泰·傑洛姆,PG,SG,2,29,196,88,,R,United States,2019,24,2,9220050,2,true,false,false,true,15,22.6,19.7,2.8,5.7,1.1,0.3,0.474,0.42,0.875,86,2K,,89
-MEM-quinten-post,MEM,"Quinten Post",昆頓·波斯特,C,,21,26,213,108,,R,Netherlands,2024,52,1,8285714,3,false,false,false,true,,,7.7,4,1.4,,,,0.336,,75,2K,,78
+MEM-quinten-post,MEM,"Quinten Post",昆頓·波斯特,C,,21,26,213,108,,R,Netherlands,2024,52,1,8285714,3,false,true,false,true,,,7.7,4,1.4,,,,0.336,,75,2K,,78
 MEM-taylor-hendricks,MEM,"Taylor Hendricks",泰勒·亨德里克斯,PF,,22,22,206,98,,R,United States,2023,9,2,7805900,1,false,false,false,true,26,24.1,10.6,4.7,1.2,1.4,0.8,0.463,0.342,0.65,75,2K,,82
-MEM-zach-edey,MEM,"Zach Edey",札克·艾迪,C,,14,24,221,138,,R,Canada,2024,9,3,6332760,2,false,true,false,true,11,25.8,13.6,11.1,1.1,0.6,1.9,0.633,0.2,0.781,80,2K,,87
+MEM-zach-edey,MEM,"Zach Edey",札克·艾迪,C,,14,24,221,138,,R,Canada,2024,9,3,6332760,2,false,false,false,true,11,25.8,13.6,11.1,1.1,0.6,1.9,0.633,0.2,0.781,80,2K,,87
 MEM-cedric-coward,MEM,"Cedric Coward",塞德里克·考沃德,SG,SF,23,23,198,93,,R,United States,2025,11,2,6001080,3,false,true,false,true,62,25.8,13.6,5.9,2.8,0.6,0.4,0.471,0.338,0.843,85,2K,,92
 MEM-kris-murray,MEM,"Kris Murray",克里斯·莫瑞,SF,PF,,26,203,99,,R,United States,2023,23,1,5315004,1,false,false,false,true,,,,,,,,,,,75,2K,,78
 MEM-karim-lopez,MEM,"Karim Lopez",卡里姆·羅培茲,SF,PF,35,19,203,95,,R,Mexico,2026,21,1,3746760,4,false,true,false,true,,,,,,,,,,,72,2K,,84
 MEM-olivier-maxence-prosper,MEM,"Olivier-Maxence Prosper",奧利維耶-馬克桑斯·普羅斯珀,PF,,18,24,201,104,,R,Canada,2023,24,2,2497812,1,false,false,false,true,,,,,,,,,,,75,2K,,82
-MEM-scotty-pippen-jr,MEM,"Scotty Pippen Jr.",史考蒂·皮朋二世,PG,,1,25,185,77,,R,United States,2022,,3,2461462,2,false,false,false,false,,,11.4,2.2,4.7,,,,0.313,,76,2K,,79
-MEM-cam-spencer,MEM,"Cam Spencer",卡姆·史賓塞,SG,PG,24,26,191,93,,R,United States,2024,53,3,2411090,3,false,false,false,true,72,23.8,11.1,2.5,5.6,0.7,0.2,0.473,0.448,0.94,80,2K,,83
+MEM-scotty-pippen-jr,MEM,"Scotty Pippen Jr.",史考蒂·皮朋二世,PG,,1,25,185,77,,R,United States,2022,,3,2461462,2,false,true,false,false,,,11.4,2.2,4.7,,,,0.313,,76,2K,,79
+MEM-cam-spencer,MEM,"Cam Spencer",卡姆·史賓塞,SG,PG,24,26,191,93,,R,United States,2024,53,3,2411090,3,false,true,false,true,72,23.8,11.1,2.5,5.6,0.7,0.2,0.473,0.448,0.94,80,2K,,83
 MEM-gg-jackson,MEM,"GG Jackson",GG·傑克森,PF,,45,21,206,95,,R,United States,2023,45,4,2406205,1,false,false,false,true,55,21.4,12.5,4.3,1.5,0.6,0.8,,,,77,2K,,89
-MEM-jaylen-wells,MEM,"Jaylen Wells",傑倫·威爾斯,SG,SF,0,23,201,,,R,United States,2024,39,3,2296271,2,false,false,false,false,69,26.4,12.5,3.2,1.6,0.9,0.1,0.431,0.353,0.784,79,2K,,86
+MEM-jaylen-wells,MEM,"Jaylen Wells",傑倫·威爾斯,SG,SF,0,23,201,,,R,United States,2024,39,3,2296271,2,false,true,false,false,69,26.4,12.5,3.2,1.6,0.9,0.1,0.431,0.353,0.784,79,2K,,86
 MIN-anthony-edwards,MIN,"Anthony Edwards",安東尼·愛德華茲,SG,SF,5,25,193,102,,R,United States,2020,1,7,48924624,3,false,false,false,true,61,35,28.8,5,3.7,1.4,0.8,0.489,0.399,0.796,95,2K,,98
 MIN-lamelo-ball,MIN,"LaMelo Ball",拉梅洛·鮑爾,PG,,1,25,201,82,,R,United States,2020,3,1,40770520,3,false,false,false,true,72,28,20.1,4.8,7.1,1.2,0.3,0.407,0.368,0.899,86,2K,,89
-MIN-rudy-gobert,MIN,"Rudy Gobert",魯迪·戈貝爾,C,,27,34,216,117,,R,France,2013,27,5,36500000,2,false,false,false,true,76,31.3,10.9,11.5,1.7,0.8,1.6,0.682,0,0.526,84,2K,,84
+MIN-rudy-gobert,MIN,"Rudy Gobert",魯迪·戈貝爾,C,,27,34,216,117,,R,France,2013,27,5,36500000,2,true,false,false,true,76,31.3,10.9,11.5,1.7,0.8,1.6,0.682,0,0.526,84,2K,,84
 MIN-jaden-mcdaniels,MIN,"Jaden McDaniels",傑登·麥克丹尼爾斯,SF,PF,3,26,206,84,,R,United States,2020,28,7,26200001,4,false,false,false,true,73,31.7,14.8,4.2,2.7,1.1,1,0.515,0.412,0.835,86,2K,,89
-MIN-ayo-dosunmu,MIN,"Ayo Dosunmu",阿約·多森穆,PG,SG,13,26,193,91,,R,United States,2021,38,1,19310345,5,false,false,false,true,69,27.3,14.8,3.4,3.6,,,0.517,0.439,0.876,85,2K,,88
+MIN-ayo-dosunmu,MIN,"Ayo Dosunmu",阿約·多森穆,PG,SG,13,26,193,91,,R,United States,2021,38,1,19310345,5,true,false,false,true,69,27.3,14.8,3.4,3.6,,,0.517,0.439,0.876,85,2K,,88
 MIN-donte-divincenzo,MIN,"Donte DiVincenzo",唐特·迪文森佐,SG,,0,29,193,92,,R,United States,2018,17,3,12535000,1,false,false,false,true,82,30.4,12.2,4.1,3.8,1.3,0.4,0.406,0.379,0.743,78,2K,,81
-MIN-jonathan-kuminga,MIN,"Jonathan Kuminga",強納森·庫明加,PF,SF,24,23,201,102,,R,DR Congo,2021,7,1,6064000,2,false,false,false,true,,,12.2,5.6,2.3,,,,,,79,2K,,86
-MIN-cody-williams,MIN,"Cody Williams",柯迪·威廉斯,SF,,9,21,201,86,,R,United States,2024,10,1,6015600,2,false,false,false,true,,,8.8,3,2,,,,,,73,2K,,85
+MIN-jonathan-kuminga,MIN,"Jonathan Kuminga",強納森·庫明加,PF,SF,24,23,201,102,,R,DR Congo,2021,7,1,6064000,2,true,false,false,true,,,12.2,5.6,2.3,,,,,,79,2K,,86
+MIN-cody-williams,MIN,"Cody Williams",柯迪·威廉斯,SF,,9,21,201,86,,R,United States,2024,10,1,6015600,1,false,false,false,true,,,8.8,3,2,,,,,,73,2K,,85
 MIN-joan-beringer,MIN,"Joan Beringer",瓊恩·貝林格,C,PF,19,19,213,104,,R,France,2026,17,1,4411200,3,false,true,false,true,,,,,,,,,,,79,2K,,91
 MIN-jaylen-clark,MIN,"Jaylen Clark",傑倫·克拉克,SG,,7,24,196,93,,R,United States,2023,,4,3086420,3,false,false,false,true,68,13.1,4,1.8,0.6,0.7,0.1,0.434,0.327,0.657,74,2K,,81
 MIN-bones-hyland,MIN,"Bones Hyland",邦斯·海蘭德,PG,SG,8,26,188,77,,R,United States,2021,26,3,2845883,1,false,false,false,true,71,16.6,8.5,1.8,2.6,0.6,0.2,0.453,0.388,0.78,79,2K,,82
 MIN-terrence-shannon-jr,MIN,"Terrence Shannon Jr.",泰倫斯·香農二世,SG,SF,4,26,198,98,,R,United States,2024,27,3,2801640,2,false,false,false,true,43,12.5,5.6,1.1,0.9,0.3,0,0.45,0.408,0.8,79,2K,,82
 MIN-trey-lyles,MIN,"Trey Lyles",特雷·萊爾斯,PF,,41,30,206,106,,R,Canada,2015,12,1,2449421,1,false,false,false,true,,,,,,,,,,,76,2K,,76
-MIN-isaiah-evans,MIN,"Isaiah Evans",以賽亞·艾文斯,SF,SG,33,21,198,79,,R,United States,2026,33,1,1357763,4,false,false,false,true,,,,,,,,,,,70,2K,,82
+MIN-isaiah-evans,MIN,"Isaiah Evans",以賽亞·艾文斯,SF,SG,33,21,198,79,,R,United States,2026,33,1,1357763,4,false,true,false,true,,,,,,,,,,,70,2K,,82
 MIN-johni-broome,MIN,"Johni Broome",約翰尼·布魯姆,PF,C,22,24,206,111,,R,United States,2026,35,1,678882,1,false,false,false,false,,,,,,,,,,,70,2K,,77
 NOP-zion-williamson,NOP,"Zion Williamson",錫安·威廉森,PF,,1,26,198,126,,L,United States,2019,1,8,42166510,2,false,false,false,true,62,29.7,21,5.7,3.2,1,0.5,0.6,0.25,0.716,87,2K,,90
 NOP-jalen-green,NOP,"Jalen Green",傑倫·格林,SG,,4,24,193,84,,R,United States,2021,2,1,36251166,2,true,false,false,true,32,25.9,17.8,3.6,2.8,1.1,0.3,0.422,0.313,0.747,79,2K,,86
 NOP-jordan-poole,NOP,"Jordan Poole",喬丹·普爾,SG,PG,3,27,193,91,,R,United States,2019,28,2,34044642,1,false,false,false,true,39,23.9,13.4,2,3.1,0.6,0.4,0.372,0.333,0.86,74,2K,,77
 NOP-trey-murphy-iii,NOP,"Trey Murphy III",特雷·墨菲三世,SF,PF,25,26,206,100,,R,United States,2021,17,6,27000000,3,false,false,false,true,66,35.5,21.5,5.7,3.8,1.5,0.4,0.47,0.379,0.886,82,2K,,85
-NOP-herbert-jones,NOP,"Herbert Jones",赫伯特·瓊斯,SF,PF,2,27,201,95,,R,United States,2021,35,6,14898786,4,false,false,false,true,56,28.4,8.9,3.4,2.8,1.6,0.5,0.383,0.309,0.806,76,2K,,79
+NOP-herbert-jones,NOP,"Herbert Jones",赫伯特·瓊斯,SF,PF,2,27,201,95,,R,United States,2021,35,6,14898786,4,true,false,false,true,56,28.4,8.9,3.4,2.8,1.6,0.5,0.383,0.309,0.806,76,2K,,79
 NOP-jeremiah-fears,NOP,"Jeremiah Fears",傑里邁亞·菲爾斯,PG,,0,20,191,85,,R,United States,2025,7,2,7896240,3,false,true,false,true,82,25.8,14.3,3.7,3.4,,,0.434,0.33,,80,2K,,92
-NOP-bennedict-mathurin,NOP,"Bennedict Mathurin",班尼迪克特·馬圖林,SG,SF,9,24,196,101,,R,Canada,2022,6,1,7804878,2,false,false,false,true,54,30,17.6,5.4,2.4,0.8,0.2,0.43,,0.869,74,2K,,81
+NOP-bennedict-mathurin,NOP,"Bennedict Mathurin",班尼迪克特·馬圖林,SG,SF,9,24,196,101,,R,Canada,2022,6,1,7804878,2,true,false,false,true,54,30,17.6,5.4,2.4,0.8,0.2,0.43,,0.869,74,2K,,81
 NOP-saddiq-bey,NOP,"Saddiq Bey",薩迪克·貝,SF,PF,41,27,203,109,,R,United States,2020,19,2,6440678,4,false,false,false,true,72,31.2,17.7,5.6,2.5,0.9,0.1,0.451,0.367,0.841,80,2K,,83
 NOP-derik-queen,NOP,"Derik Queen",德瑞克·奎因,C,PF,22,21,211,102,,R,United States,2025,13,2,5416080,3,false,true,false,true,81,25,11.7,7.1,3.7,,,0.473,0.261,,80,2K,,92
 NOP-deandre-jordan,NOP,"DeAndre Jordan",迪安德瑞·喬丹,C,,6,38,211,127,,R,United States,2008,35,2,3876529,2,false,false,false,true,12,16.6,4.4,6.3,0.9,0.3,0.8,0.656,,0.647,74,2K,,74
 NOP-yves-missi,NOP,"Yves Missi",伊夫·米西,C,,21,21,211,107,,R,Cameroon,2024,21,3,3512760,2,false,false,false,true,66,19.7,5.7,5.8,1.3,,,0.544,,,75,2K,,87
-NOP-aj-johnson,NOP,"AJ Johnson",AJ·強森,SG,,8,21,198,79,,R,United States,2024,23,1,3237120,2,false,false,false,true,,,,,,,,,,,70,2K,,82
-NOP-bryce-mcgowens,NOP,"Bryce McGowens",布萊斯·麥高文斯,SG,,11,23,198,92,,R,United States,2022,40,2,2584539,2,false,false,false,true,42,21,8.1,2.1,1.5,,,0.481,0.409,,74,2K,,81
+NOP-aj-johnson,NOP,"AJ Johnson",AJ·強森,SG,,8,21,198,79,,R,United States,2024,23,1,3237120,1,false,false,false,true,,,,,,,,,,,70,2K,,82
+NOP-bryce-mcgowens,NOP,"Bryce McGowens",布萊斯·麥高文斯,SG,,11,23,198,92,,R,United States,2022,40,2,2584539,2,false,true,false,true,42,21,8.1,2.1,1.5,,,0.481,0.409,,74,2K,,81
 NOP-trendon-watford,NOP,"Trendon Watford",特倫登·沃特福德,PF,,12,25,206,111,,R,United States,2021,,1,2449421,1,false,false,false,false,53,16.3,6.5,3.3,2.5,,,0.515,0.2,,74,2K,,77
 NOP-karlo-matkovic,NOP,"Karlo Matkovic",卡爾洛·馬特科維奇,PF,C,17,25,211,116,,R,Croatia,2022,52,3,2296271,1,false,false,false,true,62,14.7,5.7,3.7,0.8,,,0.604,0.422,,74,2K,,77
 OKC-shai-gilgeous-alexander,OKC,"Shai Gilgeous-Alexander",謝伊·吉爾吉斯-亞歷山大,PG,SG,2,28,198,88,,R,Canada,2018,11,8,40806150,5,true,false,false,true,68,33.2,31.1,4.3,6.6,1.4,0.8,0.553,0.386,0.879,97,2K,,99
 OKC-jalen-williams,OKC,"Jalen Williams",傑倫·威廉斯,SF,SG|PF,8,25,196,96,,R,United States,2022,12,5,41500000,5,false,false,false,true,33,28.4,17.1,4.6,5.5,1.2,0.3,0.484,0.299,0.837,85,2K,,88
 OKC-chet-holmgren,OKC,"Chet Holmgren",切特·霍姆葛倫,PF,C,7,24,216,94,,R,United States,2022,2,5,41500000,5,false,false,false,true,69,28.9,17.1,8.9,1.7,0.6,1.9,0.557,0.362,0.792,86,2K,,93
-OKC-isaiah-hartenstein,OKC,"Isaiah Hartenstein",以賽亞·哈爾滕施泰因,C,PF,55,28,213,113,,R,Germany,2017,43,3,23148148,3,false,true,false,true,47,24.2,9.2,9.4,3.5,1,0.8,0.622,0,0.61,82,2K,,85
+OKC-isaiah-hartenstein,OKC,"Isaiah Hartenstein",以賽亞·哈爾滕施泰因,C,PF,55,28,213,113,,R,Germany,2017,43,3,23148148,3,false,false,false,true,47,24.2,9.2,9.4,3.5,1,0.8,0.622,0,0.61,82,2K,,85
 OKC-alex-caruso,OKC,"Alex Caruso",亞歷克斯·卡盧索,SG,PG,9,32,196,84,,R,United States,,,3,19550160,3,false,false,false,true,56,18.2,6.2,2.8,2,1.3,0.3,0.423,0.293,0.804,81,2K,,81
 OKC-jaylin-williams,OKC,"Jaylin Williams",傑林·威廉斯,C,PF,6,24,206,109,,R,United States,2022,34,5,7774648,2,false,true,false,true,65,19.6,7.2,5.5,2.4,0.5,0.6,0.423,0.383,0.793,75,2K,,82
 OKC-cason-wallace,OKC,"Cason Wallace",卡森·華勒斯,SG,PG,22,22,190,88,,R,United States,2023,10,4,7420806,6,false,false,false,true,77,26.6,8.6,3.1,2.6,1.9,0.4,0.432,0.351,0.809,81,2K,,88
@@ -384,13 +384,13 @@ PHX-dillon-brooks,PHX,"Dillon Brooks",狄倫·布魯克斯,SF,PF,3,30,201,102,,R
 PHX-mark-williams,PHX,"Mark Williams",馬克·威廉斯,C,,25,24,216,109,,R,United States,2022,15,2,11728395,3,false,false,false,true,60,23.6,11.7,8,1,0.9,0.9,0.644,,0.771,78,2K,,85
 PHX-collin-gillespie,PHX,"Collin Gillespie",柯林·吉萊斯皮,PG,SG,12,27,185,88,,R,United States,,,3,10714286,4,false,false,false,true,80,28.5,12.7,4.1,4.6,1.2,0.2,0.418,0.401,0.874,78,2K,,81
 PHX-khaman-maluach,PHX,"Khaman Maluach",卡曼·馬魯阿奇,C,,10,20,216,113,,R,South Sudan,2025,10,2,6316680,3,false,true,false,true,46,8.9,3,2.9,0.1,0.1,0.7,0.533,0.238,0.71,76,2K,,88
-PHX-luke-kennard,PHX,"Luke Kennard",盧克·肯納德,SG,SF,8,30,196,93,,L,United States,2017,12,1,6064000,2,false,false,false,true,78,21.6,8.4,2.3,2.2,0.7,0.1,0.533,0.478,0.913,75,2K,,75
-PHX-jordan-goodwin,PHX,"Jordan Goodwin",喬丹·古德溫,PG,SG,23,27,190,98,,R,United States,,,2,5864198,3,false,false,false,true,70,22.5,8.7,4.9,2.2,1.5,0.2,0.413,0.371,0.696,77,2K,,80
+PHX-luke-kennard,PHX,"Luke Kennard",盧克·肯納德,SG,SF,8,30,196,93,,L,United States,2017,12,1,6064000,2,true,false,false,true,78,21.6,8.4,2.3,2.2,0.7,0.1,0.533,0.478,0.913,75,2K,,75
+PHX-jordan-goodwin,PHX,"Jordan Goodwin",喬丹·古德溫,PG,SG,23,27,190,98,,R,United States,,,2,5864198,3,true,false,false,true,70,22.5,8.7,4.9,2.2,1.5,0.2,0.413,0.371,0.696,77,2K,,80
 PHX-koa-peat,PHX,"Koa Peat",柯阿·皮特,PF,SF,18,19,203,107,,R,United States,2026,30,1,2926800,4,false,true,false,true,,,,,,,,,,,71,2K,,83
-PHX-ryan-dunn,PHX,"Ryan Dunn",瑞安·鄧恩,SF,PF,0,23,201,98,,R,United States,2024,28,3,2784240,2,false,true,false,true,70,19.4,5.8,4.2,1.5,0.9,0.4,0.453,0.331,0.489,75,2K,,82
+PHX-ryan-dunn,PHX,"Ryan Dunn",瑞安·鄧恩,SF,PF,0,23,201,98,,R,United States,2024,28,3,2784240,2,false,false,false,true,70,19.4,5.8,4.2,1.5,0.9,0.4,0.453,0.331,0.489,75,2K,,82
 PHX-jamaree-bouyea,PHX,"Jamaree Bouyea",賈馬里·布耶亞,PG,,17,27,188,82,,R,United States,,,2,2584539,1,false,false,false,true,46,14,5.7,1.8,1.8,0.6,0.3,0.458,0.295,0.686,71,2K,,74
-PHX-oso-ighodaro,PHX,"Oso Ighodaro",奧索·伊戈達羅,C,PF,11,24,211,107,,R,United States,2024,40,3,2296271,5,false,true,false,true,82,22,6.5,5.1,2.3,0.9,0.7,0.653,0,0.453,77,2K,,84
-PHX-rasheer-fleming,PHX,"Rasheer Fleming",拉希爾·弗萊明,PF,C,20,22,206,109,,R,United States,2025,31,2,2150917,3,false,false,false,true,55,12.2,4.3,2.3,0.3,0.4,0.4,0.405,0.346,0.559,73,2K,,80
+PHX-oso-ighodaro,PHX,"Oso Ighodaro",奧索·伊戈達羅,C,PF,11,24,211,107,,R,United States,2024,40,3,2296271,5,false,false,false,true,82,22,6.5,5.1,2.3,0.9,0.7,0.653,0,0.453,77,2K,,84
+PHX-rasheer-fleming,PHX,"Rasheer Fleming",拉希爾·弗萊明,PF,C,20,22,206,109,,R,United States,2025,31,2,2150917,3,false,true,false,true,55,12.2,4.3,2.3,0.3,0.4,0.4,0.405,0.346,0.559,73,2K,,80
 PHX-pat-spencer,PHX,"Pat Spencer",派特·史賓塞,PG,,61,30,188,93,,R,United States,,,1,678882,1,false,false,false,false,66,18.6,7.2,2.4,3.5,0.7,0.1,0.427,0.357,0.772,75,2K,,75
 POR-ja-morant,POR,"Ja Morant",賈·莫蘭特,PG,,1,27,188,79,,R,United States,2019,2,1,42166510,2,false,false,false,true,20,28.5,19.5,3.3,8.1,1,0.3,0.41,0.235,0.897,84,2K,,87
 POR-jrue-holiday,POR,"Jrue Holiday",朱·哈勒戴,PG,SG,5,36,193,100,,R,United States,2009,17,2,34800000,2,true,false,false,true,53,29.4,16.3,4.6,6.1,1,0.1,0.451,0.378,0.838,82,2K,,82
@@ -400,10 +400,10 @@ POR-robert-williams,POR,"Robert Williams",羅伯特·威廉斯三世,C,,35,28,20
 POR-scoot-henderson,POR,"Scoot Henderson",史庫特·韓德森,PG,,0,22,190,94,,R,United States,2023,3,4,13585523,1,false,false,false,true,30,24.9,14.2,2.7,3.7,0.9,0.3,0.418,0.352,0.84,75,2K,,82
 POR-damian-lillard,POR,"Damian Lillard",達米安·里拉德,PG,SG,0,36,188,91,,R,United States,2012,6,1,13398800,2,true,false,false,true,,,,,,,,,,,87,2K,,87
 POR-deni-avdija,POR,"Deni Avdija",丹尼·阿夫迪亞,SF,PF,8,25,203,103,,R,Israel,2020,9,3,13125000,2,false,false,false,true,66,33.3,24.2,6.9,6.7,0.8,0.6,0.462,0.318,0.802,89,2K,,92
-POR-donovan-clingan,POR,"Donovan Clingan",多諾萬·克林根,C,,23,22,218,127,,R,United States,2024,7,3,7519920,2,false,true,false,true,77,27.2,12.1,11.6,2.1,0.6,1.7,0.52,0.341,0.68,85,2K,,92
+POR-donovan-clingan,POR,"Donovan Clingan",多諾萬·克林根,C,,23,22,218,127,,R,United States,2024,7,3,7519920,2,false,false,false,true,77,27.2,12.1,11.6,2.1,0.6,1.7,0.52,0.341,0.68,85,2K,,92
 POR-yang-hansen,POR,"Yang Hansen",楊瀚森,C,,16,21,216,122,,R,China,2025,16,2,4643520,3,false,true,false,true,43,7,2.2,1.5,0.5,0.1,0.2,0.31,0.119,0.824,70,2K,,82
 POR-micah-potter,POR,"Micah Potter",邁卡·波特,C,PF,9,28,206,112,,R,United States,,,1,2801346,1,false,false,false,true,47,19.3,9.7,5,1.5,0.5,0.3,0.515,0.423,0.842,72,2K,,75
-POR-vit-krejci,POR,"Vit Krejci",維特·克雷伊奇,PG,SG|SF,27,26,203,88,,R,Czechia,2020,37,2,2667944,2,false,false,false,false,65,21.4,8.5,2.3,1.5,0.7,0.3,0.448,0.39,0.745,73,2K,,76
+POR-vit-krejci,POR,"Vit Krejci",維特·克雷伊奇,PG,SG|SF,27,26,203,88,,R,Czechia,2020,37,2,2667944,2,false,true,false,false,65,21.4,8.5,2.3,1.5,0.7,0.3,0.448,0.39,0.745,73,2K,,76
 POR-sidy-cissoko,POR,"Sidy Cissoko",西迪·西索科,SF,SG,91,22,198,100,,R,France,2023,44,2,2497812,1,false,false,false,false,75,19.1,5.1,2.2,1.5,0.7,0.3,0.398,0.298,0.659,75,2K,,82
 POR-branden-carlson,POR,"Branden Carlson",布蘭登·卡爾森,C,PF,10,27,213,100,,R,United States,,,1,2449421,1,false,false,false,true,42,11.6,5.8,3,0.7,0.2,0.6,0.527,0.36,0.577,71,2K,,74
 POR-john-tonje,POR,"John Tonje",約翰·湯傑,SG,SF,2,25,193,99,,R,United States,2025,53,1,678882,1,false,false,false,false,6,7,2.5,1,0.3,0.3,0,0.286,0.3,1,69,2K,,72
@@ -417,11 +417,11 @@ SAC-precious-achiuwa,SAC,"Precious Achiuwa",普雷舍斯·阿丘瓦,C,PF,9,27,20
 SAC-maxime-raynaud,SAC,"Maxime Raynaud",馬克西姆·雷諾,C,,42,23,216,122,,R,France,2025,42,2,2150917,2,false,true,false,true,74,26.5,12.5,7.5,1.4,0.5,0.5,0.571,0.324,0.786,79,2K,,86
 SAC-alex-karaban,SAC,"Alex Karaban",艾力克斯·卡拉班,SF,PF,33,23,201,100,,R,United States,2026,29,1,2948280,4,false,true,false,true,,,,,,,,,,,71,2K,,78
 SAC-emanuel-sharp,SAC,"Emanuel Sharp",伊曼紐爾·夏普,SG,PG,34,22,191,96,,R,United States,2026,45,1,1357763,3,false,true,false,true,,,,,,,,,,,72,2K,,79
-SAC-daeqwon-plowden,SAC,"Daeqwon Plowden",戴昆·普勞登,SG,SF,29,28,193,98,,R,United States,2022,,2,2449421,2,false,false,false,true,32,26.4,10.8,3,1.3,0.7,0.2,0.43,0.333,0.857,71,2K,,74
+SAC-daeqwon-plowden,SAC,"Daeqwon Plowden",戴昆·普勞登,SG,SF,29,28,193,98,,R,United States,2022,,2,2449421,2,false,true,false,true,32,26.4,10.8,3,1.3,0.7,0.2,0.43,0.333,0.857,71,2K,,74
 SAC-mason-plumlee,SAC,"Mason Plumlee",梅森·普朗利,C,,24,36,213,115,,R,United States,2013,22,1,2139724,1,false,false,false,true,6,7.8,0.8,2.2,0.7,0.7,0,1,,0.5,72,2K,,72
 SAC-gabe-vincent,SAC,"Gabe Vincent",蓋比·文森,PG,SG,10,30,188,91,,R,United States,2018,,1,1970799,1,false,false,false,false,53,16.6,4.4,1,1.4,0.5,0.1,0.352,0.341,0.87,72,2K,,72
 SAC-ben-simmons,SAC,"Ben Simmons",班·西蒙斯,PG,PF,25,30,208,111,,L,Australia,2016,1,1,2449421,1,false,false,false,false,,,,,,,,,,,74,2K,,74
-SAC-dylan-cardwell,SAC,"Dylan Cardwell",迪倫·卡德威爾,C,,32,24,208,116,,R,United States,2025,,2,678882,1,false,true,false,true,44,20.6,5.4,7.5,1.4,0.7,1.5,0.587,0.5,0.51,75,2K,,82
+SAC-dylan-cardwell,SAC,"Dylan Cardwell",迪倫·卡德威爾,C,,32,24,208,116,,R,United States,2025,,2,2150917,3,false,true,false,true,44,20.6,5.4,7.5,1.4,0.7,1.5,0.587,0.5,0.51,75,2K,,82
 SAS-deaaron-fox,SAS,"De'Aaron Fox",迪艾隆·福克斯,PG,,4,28,191,84,,R,United States,2017,5,3,49800000,4,false,false,false,true,72,31,18.6,3.8,6.2,1.2,0.3,0.486,0.332,0.76,80,2K,,83
 SAS-devin-vassell,SAS,"Devin Vassell",德文·瓦塞爾,SG,SF,24,26,196,91,,R,United States,2020,11,7,27000000,3,false,false,false,true,67,30.5,13.9,4,2.5,0.9,0.4,0.437,0.384,0.815,81,2K,,84
 SAS-keldon-johnson,SAS,"Keldon Johnson",凱爾登·強森,SF,PF,3,26,198,100,,R,United States,2019,29,8,17500000,1,false,false,false,true,82,23.3,13.2,5.4,1.4,0.6,0.1,0.519,0.363,0.794,77,2K,,80
@@ -430,7 +430,7 @@ SAS-tobias-harris,SAS,"Tobias Harris",托拜亞斯·哈里斯,PF,,23,34,203,103,
 SAS-julian-champagnie,SAS,"Julian Champagnie",朱利安·香檳尼,SF,PF,30,25,201,98,,R,United States,2022,,5,13888889,3,false,false,false,true,82,27.6,11.1,5.8,1.5,0.8,0.5,0.437,0.381,0.844,80,2K,,83
 SAS-dylan-harper,SAS,"Dylan Harper",迪倫·哈珀,SG,PG,2,20,196,98,,R,United States,2025,2,2,12989040,3,false,true,false,true,69,22.6,11.8,3.4,3.9,0.8,0.3,0.505,0.343,0.756,86,2K,,98
 SAS-luke-kornet,SAS,"Luke Kornet",盧克·柯奈特,C,,7,31,216,113,,R,United States,2017,,2,10450000,3,false,true,false,true,68,21,6.5,6.1,1.9,0.5,1,0.643,,0.825,76,2K,,76
-SAS-stephon-castle,SAS,"Stephon Castle",史蒂芬·卡斯爾,SG,PG,5,21,198,98,,R,United States,2024,4,3,10015920,2,false,true,false,true,68,30,16.7,5.3,7.4,1.1,0.3,0.471,0.332,0.734,88,2K,,99
+SAS-stephon-castle,SAS,"Stephon Castle",史蒂芬·卡斯爾,SG,PG,5,21,198,98,,R,United States,2024,4,3,10015920,2,false,false,false,true,68,30,16.7,5.3,7.4,1.1,0.3,0.471,0.332,0.734,88,2K,,99
 SAS-harrison-barnes,SAS,"Harrison Barnes",哈里森·巴恩斯,PF,SF,40,34,201,102,,R,United States,2012,7,3,8000000,1,false,false,false,true,77,25.8,9.9,2.8,1.9,0.6,0.2,0.456,0.388,0.829,76,2K,,76
 SAS-carter-bryant,SAS,"Carter Bryant",卡特·布萊恩,PF,SF,11,20,198,100,,R,United States,2025,14,2,5145360,3,false,true,false,true,71,11.5,4.2,2.5,0.7,0.2,0.3,0.408,0.335,0.714,75,2K,,87
 SAS-jayden-quaintance,SAS,"Jayden Quaintance",傑登·奎恩坦斯,PF,C,,19,208,116,,R,United States,2026,20,1,3902760,4,false,true,false,true,,,,,,,,,,,70,2K,,82
@@ -450,8 +450,8 @@ UTA-brice-sensabaugh,UTA,"Brice Sensabaugh",布萊斯·森薩博,SF,SG,28,22,198
 UTA-svi-mykhailiuk,UTA,"Svi Mykhailiuk",斯維亞托斯拉夫·米哈伊柳克,SF,SG,10,29,201,93,,R,Ukraine,2018,47,3,3850000,2,false,true,false,false,50,23.1,9.4,2.5,1.9,0.5,0.1,0.478,0.408,0.893,72,2K,,75
 UTA-mo-bamba,UTA,"Mo Bamba",莫·班巴,C,,44,28,213,105,,R,United States,2018,6,2,3286399,2,false,true,false,true,2,19,5,10,0.5,0,1,0.556,,,75,2K,,78
 UTA-kyle-filipowski,UTA,"Kyle Filipowski",凱爾·菲利波夫斯基,C,PF,2,22,211,113,,R,United States,2024,32,3,3000000,2,false,true,false,false,77,23.4,11.4,7.2,2.6,0.9,0.5,0.492,0.325,0.75,75,2K,,82
-UTA-isaiah-collier,UTA,"Isaiah Collier",以賽亞·柯利爾,PG,,8,21,193,95,,R,United States,2024,29,3,2763960,2,false,true,false,true,59,25.7,11.7,2.5,7.2,1.1,0.3,0.495,0.27,0.722,78,2K,,90
-UTA-cam-thomas,UTA,"Cam Thomas",卡姆·湯瑪斯,SG,,24,24,191,95,,R,United States,2021,27,1,2175301,2,false,false,false,false,42,21,13.5,1.7,2.6,0.2,0.1,0.41,0.31,0.811,74,2K,,81
+UTA-isaiah-collier,UTA,"Isaiah Collier",以賽亞·柯利爾,PG,,8,21,193,95,,R,United States,2024,29,3,2763960,1,false,false,false,true,59,25.7,11.7,2.5,7.2,1.1,0.3,0.495,0.27,0.722,78,2K,,90
+UTA-cam-thomas,UTA,"Cam Thomas",卡姆·湯瑪斯,SG,,24,24,191,95,,R,United States,2021,27,1,2175301,2,false,true,false,false,42,21,13.5,1.7,2.6,0.2,0.1,0.41,0.31,0.811,74,2K,,81
 FA-dariq-whitehead,,"Dariq Whitehead",達里克·懷特海德,SF,,,22,198,96,,,unknown,,,0,,,false,false,false,false,6,30.5,16.3,4,1.5,0.7,0,0.398,0.317,0.714,77,estimated,freeAgent,84
 FA-jaden-ivey,,"Jaden Ivey",傑登·艾維,SG,,,24,193,91,,,unknown,,,0,,,false,false,false,false,37,18.1,8.5,2.5,1.8,0.6,0.4,0.445,0.373,0.809,77,estimated,freeAgent,84
 FA-bruce-brown,,"Bruce Brown",布魯斯·布朗,SG,,,30,193,91,,,unknown,,,0,,,false,false,false,false,82,24.4,7.9,3.9,2.1,1,0.2,0.475,0.385,0.762,79,estimated,freeAgent,79
@@ -539,7 +539,7 @@ HOU-julian-phillips,HOU,"Julian Phillips",朱利安·菲利普斯,SF,,,23,198,96
 PHI-tacko-fall,PHI,"Tacko Fall",塔科·佛爾,C,,,30,229,139,,,unknown,,,0,678882,1,false,false,false,false,,,,,,,,,,,71,2K,,71
 PHX-duop-reath,PHX,"Duop Reath",杜普·里斯,C,,,30,206,112,,,unknown,,,0,678882,1,false,false,false,false,,,,,,,,,,,71,2K,,71
 SAC-jonathan-mogbo,SAC,"Jonathan Mogbo",喬納森·莫格博,PF,,,25,206,108,,,unknown,,,0,678882,1,false,false,false,false,,,,,,,,,,,71,2K,,74
-WAS-tristan-vukcevic,WAS,"Tristan Vukcevic",特里斯坦·武克切維奇,C,,,23,213,120,,,unknown,,,0,678882,1,false,false,false,false,,,,,,,,,,,72,2K,,79
+WAS-tristan-vukcevic,WAS,"Tristan Vukcevic",特里斯坦·武克切維奇,C,,,23,213,120,,,unknown,,,0,3000000,2,false,true,false,false,,,,,,,,,,,72,2K,,79
 MEM-jahmai-mashack,MEM,"Jahmai Mashack",賈邁·梅沙克,SG,,,24,193,91,,,unknown,,,0,678882,1,false,false,false,false,,,,,,,,,,,72,2K,,79
 DEN-bryce-hopkins,DEN,"Bryce Hopkins",布萊斯·霍普金斯,SF,,,24,201,99,,,unknown,,,0,678882,1,false,false,false,false,,,,,,,,,,,70,2K,,77
 DET-elijah-harkless,DET,"Elijah Harkless",以利亞·哈克利斯,SG,,,26,191,89,,,unknown,,,0,678882,1,false,false,false,false,,,,,,,,,,,70,2K,,73
@@ -562,7 +562,7 @@ CHI-jordan-hawkins,CHI,"Jordan Hawkins",喬丹·霍金斯,SG,,,24,196,94,,,unkno
 CLE-ernest-udeh-jr,CLE,"Ernest Udeh Jr.",歐內斯特·烏德,C,,,22,211,118,,,unknown,,,0,678882,1,false,false,false,false,,,,,,,,,,,68,2K,,75
 CLE-zack-austin,CLE,"Zack Austin",扎克·奧斯汀,SG,,,25,196,94,,,unknown,,,0,678882,1,false,false,false,false,,,,,,,,,,,68,2K,,71
 HOU-quadir-copeland,HOU,"Quadir Copeland",誇迪爾·科普蘭,PG,,,23,198,94,,,unknown,,,0,678882,1,false,false,false,false,,,,,,,,,,,68,2K,,75
-LAC-baba-miller,LAC,"Baba Miller",巴巴·米勒,SF,,,22,211,109,,,unknown,,,0,1705630,4,false,false,false,false,,,,,,,,,,,73,2K,,80
+LAC-baba-miller,LAC,"Baba Miller",巴巴·米勒,SF,,,22,211,109,,,unknown,,,0,1705630,4,false,true,false,false,,,,,,,,,,,73,2K,,80
 LAC-jalen-pickett,LAC,"Jalen Pickett",傑倫·皮克特,SG,,,27,188,87,,,unknown,,,0,678882,1,false,false,false,false,,,,,,,,,,,73,2K,,76
 LAC-nick-martinelli,LAC,"Nick Martinelli",尼克·馬丁內利,SF,,,22,201,99,,,unknown,,,0,678882,1,false,false,false,false,,,,,,,,,,,68,2K,,75
 LAL-arthur-kaluma,LAL,"Arthur Kaluma",亞瑟·卡盧馬,PF,,,24,201,103,,,unknown,,,0,678882,1,false,false,false,false,,,,,,,,,,,68,2K,,75

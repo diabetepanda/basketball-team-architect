@@ -77,6 +77,7 @@ export interface MkContractOpts {
   guaranteed?: boolean[];
   playerOption?: boolean;
   teamOption?: boolean;
+  optionYear?: string | null;
   type?: Contract['type'];
   exception?: string | null;
 }
@@ -98,6 +99,7 @@ export function mkContract(
     guaranteed: opts.guaranteed,
     playerOption: opts.playerOption ?? false,
     teamOption: opts.teamOption ?? false,
+    optionYear: opts.optionYear ?? null,
     exception: (opts.exception ?? null) as never,
   });
   (c as unknown as Record<string, unknown>).yearsRemaining = opts.yearsRemaining ?? annualSalaries.length;

@@ -1,5 +1,22 @@
 {
   "generatedAt": "2026-12-08T12:07:34.556Z",
+  "page": {
+    "title": "階段 4 校準",
+    "subtitle": "模擬數據校準（階段 2 基準）＋自由球員／薪資／休賽期十季驗收（階段 4）",
+    "stage": 4,
+    "statusLines": [
+      "合約已是正式版（真實薪資＋Bird 權利＋中產／底薪例外），不再是簡化版簽約",
+      "自由球員市場已開放（休賽期 30 天市場＋續約談判＋讓渡認領）",
+      "十季連跑違規 0 項；頂級自由球員 100/100 簽約；明星留人 80%"
+    ],
+    "stage4Validation": {
+      "source": "scripts/phase4b-ten-season-results.json",
+      "topFreeAgentsSigned": "100/100",
+      "starRetention": "80%（148/185）",
+      "totalViolations": 0,
+      "shortfallStillBelowTeams": 0
+    }
+  },
   "seeds": [
     1,
     2,

@@ -105,6 +105,10 @@ export interface Contract {
   /** 保障日（YYYY-MM-DD），例如 '2027-01-10'；null = 無保障日／全季保障 */
   guaranteeDate?: string | null;
   playerOption: boolean; teamOption: boolean;
+  /** 尚未決定的選項年（例如 '2027-28'），即 salaryByYear 陣列末年；無選項為 null。
+   * 2026-12-08 逐人查核後寫入（見 options-audit-2026-12-08.md）；休賽期選項邏輯
+   * 仍以 yearsRemaining===2 認定選項年，本欄位供顯示與稽核。 */
+  optionYear?: string | null;
   noTradeClause: boolean;
   /** 簽約日 / 最近交易日，用來算交易限制（階段 5） */
   signedOn: string | null; acquiredOn: string | null;
@@ -168,6 +172,8 @@ export interface Player {
   dataNotes: string | null;
   /** 自由球員池／G League 池（teamId 為 null 的球員才有；名單內球員無此欄位） */
   pool?: 'freeAgent' | 'gLeague';
+  /** 生成球員（階段 4 補位自由球員，階段 6 選秀開放前的替代來源）：true＝系統生成，須標示。 */
+  generated?: boolean;
   gleagueTeam?: string | null; /** G League 所屬球隊（僅 G League 池） */
   nbaRights?: string | null; /** 持有 NBA 權利的球隊縮寫，如雙向合約所屬隊（僅 G League 池） */
   createdAt: string; updatedAt: string;
@@ -200,6 +206,15 @@ export interface Team {
   exceptionsUsed?: Partial<Record<'fullMLE' | 'taxpayerMLE' | 'room', boolean>>;
   /** 連續超過奢侈稅線的季數；≥3 季即為重複納稅隊（見 salary.ts isRepeaterTeam） */
   repeaterTaxYears?: number;
+  /** 最低薪資線差額補發（階段 4b，見 offseason.distributeShortfall）：
+   * 開季前仍低於最低薪資線時，差額按現有球員年薪比例補發給自家球員
+   * （真實 NBA 規則：差額發給隊上球員，不是憑空消失）；
+   * 只對 seasonYear 指定的賽季有效，計入 teamPayroll 的總薪資。 */
+  shortfallDistribution?: {
+    seasonYear: number;
+    total: number;
+    entries: Array<{ playerId: string; amount: number }>;
+  } | null;
 }
 
 export interface Tactics {

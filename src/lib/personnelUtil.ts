@@ -100,6 +100,7 @@ export function buildContract(opts: {
   guaranteed?: boolean[];
   playerOption?: boolean;
   teamOption?: boolean;
+  optionYear?: string | null;
   noTradeClause?: boolean;
   exception?: ExceptionKind | null;
   birdRights?: BirdRights;
@@ -121,6 +122,7 @@ export function buildContract(opts: {
     guaranteeDate: null,
     playerOption: opts.playerOption ?? false,
     teamOption: opts.teamOption ?? false,
+    optionYear: opts.optionYear ?? null,
     noTradeClause: opts.noTradeClause ?? false,
     signedOn: opts.signedOn ?? null,
     acquiredOn: null,
@@ -245,6 +247,33 @@ export function yearsOfService(player: Player, seasonYear: number): number {
   return Math.max(0, Math.min(15, player.age - 19));
 }
 
+/**
+ * 球員目標上場時間（階段 4b 缺失值預設）：
+ * 名單匯入的真實球員沒有 targetMinutes 欄位（585 人皆無），舊版 scoreOffer
+ * 直接以 undefined 運算出 NaN，導致自由球員市場上所有真實球員永遠簽不下來。
+ * 預設值依 Overall 分層（與 projectedMinutes 的先發／輪替／板凳分層一致）；
+ * 有值者沿用原值。
+ */
+export function targetMinutesOf(player: Player): number {
+  const v = (player as unknown as Record<string, unknown>).targetMinutes;
+  if (typeof v === 'number' && Number.isFinite(v)) return v;
+  if (player.overall >= 85) return 32;
+  if (player.overall >= 78) return 26;
+  if (player.overall >= 70) return 18;
+  return 10;
+}
+
+/**
+ * 球員滿意度（階段 4b 缺失值預設）：名單匯入的真實球員沒有 satisfaction 欄位；
+ * 缺失時視為 70（中性偏正向），避免 `undefined < 50` 這類比較靜默失效、
+ * 也避免日後有算式直接拿它運算出 NaN。
+ */
+export function satisfactionOf(player: Player): number {
+  const v = (player as unknown as Record<string, unknown>).satisfaction;
+  if (typeof v === 'number' && Number.isFinite(v)) return v;
+  return 70;
+}
+
 export function findPlayer(league: League, playerId: string): Player | undefined {
   return league.players.find((p) => p.id === playerId);
 }
@@ -262,6 +291,22 @@ export function teamPlayers(league: League, teamId: string): Player[] {
   if (!team) return [];
   const ids = new Set(team.rosterIds);
   return league.players.filter((p) => ids.has(p.id));
+}
+
+/**
+ * 上季戰績（階段 4b 第二輪）：rollover 換季時會把 Team.wins／losses 歸零，
+ * 腳本流程（runFullSeason 內部先換季）跑休賽期時現值已是 0；此時改讀
+ * 最近一季 SeasonHistory 的戰績。UI 流程（休賽期在換季前跑）現值仍在，
+ * 優先用現值。無戰績資料時回傳 null，呼叫端退回 Overall 推算。
+ */
+export function lastSeasonRecord(
+  league: League,
+  teamId: string,
+): { wins: number; losses: number } | null {
+  const last = (league.seasonHistory ?? []).at(-1);
+  const rec = last?.teamRecords.find((r) => r.teamId === teamId);
+  if (!rec || rec.wins + rec.losses < 20) return null;
+  return { wins: rec.wins, losses: rec.losses };
 }
 
 export function teamTwoWayPlayers(league: League, teamId: string): Player[] {

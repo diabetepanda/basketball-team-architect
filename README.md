@@ -1,6 +1,6 @@
 # 籃球球隊架構模擬 — 階段 4（薪資規則＋自由球員／談判／裁員／休賽期）
 
-狀態：階段 1 已確認，階段 2 邏輯層完成（測試 72/72 通過），階段 3 邏輯層完成（測試 191/191 通過），階段 4 邏輯層完成（測試 279/279 通過），未做 UI／artifact。階段 5 以後（交易、選秀、成長、傷病）尚未開始。2026-12-08 階段 4 整合：六項裁決、合約資料套用（BRef 435 人）、數字對齊（底薪表／雙向／新秀表）、10 季連跑（含休賽期，違規 0 項）、文件合併（`src/lib/salary.md` 併入 phase4-design.md §2 後刪除），見 `~/workspace/research_notes/basketball-sim-phase1/phase4-design.md`。
+狀態：階段 1 已確認，階段 2 邏輯層完成（測試 72/72 通過），階段 3 邏輯層完成（測試 191/191 通過），階段 4 邏輯層完成（測試 279/279 通過），階段 4 修正回合完成（測試 316/316 通過：通縮修復＋選項稽核＋三項整合裁決＋完整流程實跑驗證），未做 UI／artifact。階段 5 以後（交易、選秀、成長、傷病）尚未開始。2026-12-08 階段 4 整合：六項裁決、合約資料套用（BRef 435 人）、數字對齊（底薪表／雙向／新秀表）、10 季連跑（含休賽期，違規 0 項）、文件合併（`src/lib/salary.md` 併入 phase4-design.md §2 後刪除），見 `~/workspace/research_notes/basketball-sim-phase1/phase4-design.md`。修正回合見同文件 §12.4／§14 與 `phase4b-diagnosis.md`、`options-audit-2026-12-08.md`。
 
 ## 檔案
 - `src/types.ts` — 完整資料模型（League／Team／Player／Contract／DraftPick／DraftProspect／Staff／Game／Season／Transaction／Award／HistoryRecord／GameEvent）；階段 2 新增 Game.quarterScores／possessions、PlayerBoxScore.offReb／defReb／plusMinus
@@ -26,8 +26,10 @@
 - `src/lib/history.ts` — 單季歷史紀錄（recordSeason／appendSeasonHistory／getPlayerCareer）
 - `src/lib/rollover.ts` — 換季（年份＋1、年齡＋1、新賽程、合約−1、到期列入 expiredContracts）＋歸檔（archiveSeasonGames）＋存檔序列化（serializeLeague／deserializeLeague）
 - `src/lib/runSeason.ts` — 完整賽季驅動 runFullSeason（例行賽→明星賽→附加賽→季後賽逐輪→頒獎→換季；`opts.shouldStop` 可在例行賽段中途停止，回傳 `stoppedEarly=true` 的部分摘要，再次呼叫可繼續跑完，明星賽只打一次）＋playoffsRunner adapter＋toPlayoffBracketResult 轉接器＋buildLeagueFromRoster（`season.id` 由 `seasonIdForYear` 動態產生）
-- `tests/` — 單元測試 279 項全過（`node --test tests/*.test.ts`；基線 191＋薪資 44＋自由球員／談判／裁員／休賽期 39＋整合 5）
-- `scripts/phase4-ten-season-run.ts` — 階段 4 的 10 季連跑（含休賽期，`node scripts/phase4-ten-season-run.ts [種子...]`，結果見 scripts/phase4-ten-season-results.json）
+- `tests/` — 單元測試 316 項全過（`node --test tests/*.test.ts`；基線 279＋經濟線 21＋規則線 13＋整合者新增 3：薪資 44、自由球員 15、談判 8、裁員 15、休賽期 16、經濟 21、整合 6、其餘 191）
+- `scripts/phase4-ten-season-run.ts` — 階段 4 的 10 季連跑（含休賽期，`node scripts/phase4-ten-season-run.ts [種子...]`，結果見 scripts/phase4-ten-season-results.json——修復前通縮版，僅供對照）
+- `scripts/phase4b-ten-season-run.ts` — 階段 4 修正回合（通縮修復後）的 10 季連跑（`node scripts/phase4b-ten-season-run.ts [種子...]`，結果見 scripts/phase4b-ten-season-results.json——**最新 10 季結果**：違規 0 項、薪資中位 $198.6M→$303.6M、明星留人 148/185、前 10 自由球員 100/100 第一波簽約；診斷見 `~/workspace/research_notes/basketball-sim-phase1/phase4b-diagnosis.md`）
+- `scripts/phase4-verify-flow.ts` — 完整流程實跑驗證（`node scripts/phase4-verify-flow.ts`，約 21 秒：2026-27 賽季→2027 休賽期→2027-28 賽季→存檔→重新讀檔，結果見 scripts/phase4-verify-flow-results.json）
 - `scripts/apply-contracts.ts` — 合約資料套用（`contracts-2025-26.json` → `data/roster-2026-27.json`／`.csv`，冪等；重跑 assemble 後必須再跑一次本腳本）
 - `scripts/run-ten-seasons.ts` — 10 季連跑（`node scripts/run-ten-seasons.ts [種子...]`，結果見 scripts/ten-season-results.json）
 - `scripts/run-twenty-seasons.ts` — 20 季連跑（強隊季後賽修正驗收；`node scripts/run-twenty-seasons.ts [種子...]`，預設種子 1–20，結果見 scripts/twenty-season-results.json，含各種子奪冠次數、依種子對戰的系列賽勝率表、第 1 種子例行賽勝場與淨勝分）
@@ -101,6 +103,15 @@
 - 10 季連跑（含休賽期，種子 1–10）：**名單／薪資違規 0 項**；但薪資經濟逐季通縮——超稅隊 12→0 隊、低於最低薪資線隊 1→30 隊（第 6 季起全聯盟低於底線）、薪資中位 $198.6M→$89.3M；頂級自由球員 10 季僅 12/90 簽約；明星留人 100/315（31.7%）。原因：AI 不願以高薪續約／簽下老將、補滿只簽底薪、無選秀補充年輕人——薪資經濟再平衡留待以後（規則本身正確，AI 出價行為須再調）。
 - 存檔：10 季後 7.74 MB，每季成長約 0.63 MB（對照階段 3 的 3 季 2.73 MB）。
 - 測試 279/279 通過。
+
+## 階段 4 修正回合（2026-12-08，邏輯層完成，未做 UI）
+
+- 通縮的真正原因（五個機制疊加，規則本身無問題；見 `phase4b-diagnosis.md`）：(1) `scoreOffer` 對所有真實球員算出 NaN（名單無 `targetMinutes`／`satisfaction`），市場永遠不成交；(2) 續約只認 `yearsRemaining === 1`，真正到期者續約必敗；(3) AI 出價階梯錯（有空間但不夠要價時開底薪、重建隊拒簽 25 歲以上）；(4) 有報價者要價永不下降；(5) 補滿守線一人就停、生成球員每年僅 12 人。修復：預設值補 NaN、續約認 `expired` 標記、出價階梯重寫、要價下降到底線 60%、補滿簽到線上＋補發差額、放棄者 Bird 權利一併放棄、期望薪資隨薪資帽成長、生成球員每年 60 人、報價佔用額度與加價升級、重試間隔 2 天、每天出價上限 5 張。
+- 修復後 10 季連跑（種子 1–10，`scripts/phase4b-ten-season-results.json` 為最新結果）：**違規 0 項**；超稅隊平均 3.4 隊、低於最低薪資線隊開季前 0 隊、薪資中位 $198.6M→$303.6M、明星留人 148/185（80%）、前 10 自由球員 100/100 第一波簽約；分級年薪 10 季平均：93+ $50.5M、85–89 $35.9M、80–84 $20.5M、76–79 $10.6M、72–75 $6.3M、68–71 $3.6M。殘留：補發後期大（2035 年 10 隊 $1,453.6M）、超稅隊後期 0–1 隊、頂薪帶成長慢於薪資帽——期望薪資刻度偏低（約真實 0.82）未調。
+- 選項稽核（見 `options-audit-2026-12-08.md`）：PO 64→**76** 人、TO 129→**131** 人、無選項 **378** 人；Curry 確實有 2028-29 球員選項 $60,156,000；全聯盟總薪資 $5,841,321,449。
+- 三項整合裁決（見 phase4-design.md §14）：(1) 被拒選項年陣列**截斷**（Holmes／AJ Johnson／Salaun／Collier／Cody Williams／Dadiet 六人 2027-28 年移除，合約變 1 年）；(2) `DayDecision.bestScore` **移除**（無呼叫端讀取、防數字外洩）；(3) 讓渡球員 cap hold **清除**（被裁者登記不帶前東家，前東家只剩死錢）。
+- 完整流程實跑（`node scripts/phase4-verify-flow.ts`）：2026-27 賽季（冠軍 LAL）→2027 休賽期（市場成交 160 人、補滿 38 人）→2027-28 賽季（冠軍 POR）→存檔→重新讀檔；合約／死錢／異動／歷史讀檔後皆一致（首次 round-trip 逐字不一致為 normalize 補齊所致，第二次起穩定）。
+- 測試 316/316 通過。
 
 ## 待做（下一階段前）
 - 網頁建好後親自開頁驗證：選隊、匯入、陣容頁、球員詳情雷達圖、薪資橫條、IndexedDB 存檔讀檔。

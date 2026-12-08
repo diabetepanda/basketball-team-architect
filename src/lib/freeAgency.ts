@@ -8,7 +8,11 @@
  * - 期望薪資：依 Overall 分層＋年齡係數（見 expectedSalary），最高難度要價 ×1.15。
  * - 偏好權重：薪水／爭冠機會／上場時間／在隊忠誠度（年輕球員重上場時間，
  *   老將球星重爭冠；最高難度爭冠與上場時間權重再提高）。
- * - 沒人要的球員：第 3 天起每天要價 −3%，下限為底薪或原要價 50% 取高者。
+ * - 沒人要的球員：第 3 天起每天要價下降（第 20 天起加速），
+ *   下限為底薪或原要價 60% 取高者（見 BALANCE.salary.askingFloorPct）。
+ * - 球員接受或拒絕報價時，決定原因以結構化欄位回傳（見 DayDecision.decisionReason）：
+ *   只描述大概原因（別隊出價較高／想去爭冠隊／上場時間不夠等），
+ *   不揭露 AI 的確切數字（滿意度分數、報價金額皆不進原因文案）。
  * - 報價提示：只回傳「目前領先的報價大概是什麼等級」與「他在意什麼」，
  *   不揭露 AI 的確切數字（見 leadingOfferHint）。
  * - RFA 與資格報價（QO）：QO ＝ 前一年薪 ×125%（不低於底薪）；別隊可開
@@ -22,6 +26,7 @@
  * - 狀態存在模組層 WeakMap（以 league 為 key），不進 league 存檔——
  *   與 seasonFlow.ts 的季後賽進行中狀態同樣的已知限制。
  */
+import { BALANCE } from '../config.ts';
 import type { Contract, League, Player, Team } from '../types.ts';
 import type { Rng } from './rng.ts';
 import {
@@ -30,6 +35,7 @@ import {
   maxSalary,
   midLevelAmount,
   minimumSalary,
+  minimumSalaryForSeason,
   salaryCapForSeason,
   teamPayroll,
   validateOffer,
@@ -44,10 +50,12 @@ import {
   findContract,
   findPlayer,
   findTeam,
+  lastSeasonRecord,
   markExceptionUsed,
   recordPersonnelMove,
   standardCountOf,
   syncPlayerContractSnapshot,
+  targetMinutesOf,
   teamDeadMoneyList,
   teamExceptionsUsed,
   teamPlayers,
@@ -93,6 +101,9 @@ export interface FreeAgencyState {
   seasonYear: number;
   startDate: string;
   dayIndex: number;
+  /** 市場總天數（階段 4b 第三輪：重試的決定日不得超過此天，否則球員在滿意度
+   * 剛跨過門檻時市場已結束；預設 30 天，runFreeAgency 可覆寫）。 */
+  maxDays: number;
   difficulty: 'normal' | 'hard';
   players: Record<string, FAPlayerEntry>;
   offers: Record<string, OfferRecord[]>;
@@ -145,8 +156,12 @@ function ageFactor(age: number): number {
 }
 
 /**
- * 期望年薪：Overall 分層 × 年齡係數，夾在 [底薪，頂薪] 之間；
+ * 期望年薪：Overall 分層 × 年齡係數 × 薪資帽成長比，夾在 [底薪，頂薪] 之間；
  * 最高難度（hard）要價 ×1.15。
+ * 階段 4b：基礎年薪以 2026-27 概數為錨，按薪資帽成長等比調整——舊版基礎是
+ * 固定名目數字，薪資帽每年 +7%，價值尺度每年相對縮水 7%，每重簽一次就向下
+ * 棘輪一格，是頂薪帶十年下滑的主因之一（頂薪本身 maxSalary 已隨薪資帽成長，
+ * 但基礎不動時期望薪資永遠追不上頂薪）。底薪亦用賽季值（隨薪資帽成長）。
  */
 export function expectedSalary(
   player: Player,
@@ -155,10 +170,11 @@ export function expectedSalary(
 ): number {
   const cap = salaryCapForSeason(seasonYear);
   const yos = yearsOfService(player, seasonYear);
-  const raw = baseSalaryByOverall(player.overall) * ageFactor(player.age);
+  const capRatio = cap / salaryCapForSeason(BALANCE.salary.baseSeasonYear);
+  const raw = baseSalaryByOverall(player.overall) * ageFactor(player.age) * capRatio;
   const hard = opts.difficulty === 'hard' ? 1.15 : 1;
   return Math.round(
-    Math.max(minimumSalary(yos), Math.min(maxSalary(yos, cap), raw * hard)),
+    Math.max(minimumSalaryForSeason(yos, seasonYear), Math.min(maxSalary(yos, cap), raw * hard)),
   );
 }
 
@@ -200,10 +216,14 @@ const PREFERENCE_LABELS: Record<keyof PreferenceWeights, string> = {
 };
 
 /** 球隊爭冠分數（0–100）：上季勝場優先（休賽期處理時勝場仍是上季的），
- * 無勝場資料時以輪替前 8 人平均 Overall 推算。 */
+ * 無勝場資料時以輪替前 8 人平均 Overall 推算。
+ * 階段 4b 第二輪：腳本流程先換季（戰績歸零）再跑休賽期，現值歸零時
+ * 改讀最近一季 SeasonHistory（見 personnelUtil.lastSeasonRecord）。 */
 export function teamContentionScore(league: League, team: Team): number {
   const played = team.wins + team.losses;
   if (played >= 20) return Math.round((team.wins / played) * 100);
+  const last = lastSeasonRecord(league, team.id);
+  if (last) return Math.round((last.wins / (last.wins + last.losses)) * 100);
   const players = teamPlayers(league, team.id).sort((a, b) => b.overall - a.overall).slice(0, 8);
   if (players.length === 0) return 40;
   const avg = players.reduce((s, p) => s + p.overall, 0) / players.length;
@@ -246,7 +266,10 @@ export function scoreOffer(
   let minutes = 35;
   if (team) {
     const projected = projectedMinutes(league, team, player);
-    minutes = Math.min(100, Math.max(0, 100 - Math.abs(player.targetMinutes - projected) * 2));
+    // 階段 4b：真實球員沒有 targetMinutes 欄位時以 Overall 分層預設值計算；
+    // 舊版直接以 undefined 運算，minutes＝NaN、total＝NaN，自由球員市場上
+    // 所有真實球員的報價滿意度永遠是 NaN、永遠簽不下來（見 phase4b-diagnosis.md）。
+    minutes = Math.min(100, Math.max(0, 100 - Math.abs(targetMinutesOf(player) - projected) * 2));
   }
   const loyalty =
     entry && offer.teamId === entry.prevTeamId
@@ -269,6 +292,10 @@ export interface NewFreeAgentInfo {
   prevSalary?: number | null;
   isRfa?: boolean;
   qualifyingOffer?: number | null;
+  /** 階段 4b：母隊已放棄 Bird 權利（到期不續／球隊選項未執行）——市場登記時
+   * prevTeamId 視為 null，cap hold 歸零，母隊也不再能以 Bird 簽回；
+   * 跳出球員選項者與 RFA 不放棄（母隊仍想留人）。 */
+  renounced?: boolean;
 }
 
 function decisionDayFor(player: Player, rng: Rng): number {
@@ -291,7 +318,7 @@ function entryFor(
   const asking = expectedSalary(player, seasonYear, { difficulty });
   return {
     playerId: player.id,
-    prevTeamId: extra?.prevTeamId ?? player.teamId,
+    prevTeamId: extra?.renounced ? null : (extra?.prevTeamId ?? player.teamId),
     prevSalary,
     askingSalary: asking,
     askingYears: expectedYears(player),
@@ -314,6 +341,7 @@ export function createFreeAgencyState(
     rng: Rng;
     difficulty?: 'normal' | 'hard';
     startDate?: string;
+    days?: number;
     extraFreeAgents?: NewFreeAgentInfo[];
   },
 ): FreeAgencyState {
@@ -331,6 +359,7 @@ export function createFreeAgencyState(
     seasonYear,
     startDate: opts.startDate ?? league.season.currentDate,
     dayIndex: 0,
+    maxDays: opts.days ?? 30,
     difficulty,
     players: {},
     offers: {},
@@ -383,7 +412,10 @@ export function listUnsignedFreeAgents(
     .filter((e) => !e.decided)
     .map((e) => ({ player: findPlayer(league, e.playerId)!, entry: e }))
     .filter((r) => r.player)
-    .sort((a, b) => b.entry.askingSalary - a.entry.askingSalary);
+    // 階段 4b 第三輪：按 Overall（再按要價）排序，而非只按要價——要價會隨市場
+    // 下降，只按要價排序會讓降價求售的優質球員（例：OVR 79 要價降到 $8M）
+    // 沉到隊尾、永遠輪不到出價；按 Overall 排序，降價的優質球員反而更搶手。
+    .sort((a, b) => b.player.overall - a.player.overall || b.entry.askingSalary - a.entry.askingSalary);
 }
 
 // ------------------------------------------------------------------ cap hold
@@ -407,7 +439,7 @@ export function capHoldForPlayer(
   }
   const factor = rights === 'full' ? 1.5 : rights === 'early' ? 1.3 : rights === 'nonBird' ? 1.2 : 0;
   if (factor === 0) return { amount: 0, rights };
-  return { amount: Math.max(Math.round(prev * factor), minimumSalary(0)), rights };
+  return { amount: Math.max(Math.round(prev * factor), minimumSalaryForSeason(0, state.seasonYear)), rights };
 }
 
 /** 該隊所有未簽回自家自由球員的 cap hold 總額（簽外人時要先扣掉）。
@@ -477,6 +509,20 @@ export interface SubmitOfferResult {
 
 function avgAnnualOf(offer: Offer): number {
   return Math.round(offer.annualSalaries.reduce((s, v) => s + v, 0) / offer.annualSalaries.length);
+}
+
+/**
+ * 簽標準合約時的名單檢查（階段 4b）：
+ * 只認「標準名單」超編／不足的問題。雙向名額超編是球隊既有狀態、
+ * 不是這張標準簽約造成的——舊版把雙向超編也算進來，導致雙向 4 人的球隊
+ * （MEM／SAC／WAS 開季資料現況）整個休賽期一張標準合約都簽不下來、
+ * 補滿流程空轉（見 phase4b-diagnosis.md D8b）。雙向超編仍由
+ * checkRosterLimits／canAdvanceToNextSeason 在開季檢查時擋下，
+ * 不是在每一張標準報價上重複擋。
+ */
+function standardRosterIssues(team: Team): string[] {
+  const check = checkRosterLimits(standardCountOf(team) + 1, team.twoWayIds.length, 'offseason');
+  return check.issues.filter((issue) => issue.includes('標準名單'));
 }
 
 /**
@@ -573,14 +619,12 @@ export function submitOffer(
     }
   }
 
-  // 薪資規則＋名單上限
+  // 薪資規則＋名單上限（標準名單部分；雙向超編不擋標準簽約，見 standardRosterIssues）
   const validation = validateOffer(
     { team, players: teamPlayers(league, team.id), seasonYear: state.seasonYear },
     offer,
   );
-  const rosterCheck = checkRosterLimits(standardCountOf(team) + 1, team.twoWayIds.length, 'offseason');
-  const violations = [...validation.violations];
-  if (!rosterCheck.ok) violations.push(...rosterCheck.issues);
+  const violations = [...validation.violations, ...standardRosterIssues(team)];
   if (violations.length > 0) return { ok: false, violations };
 
   const record: OfferRecord = { ...offer, dayIndex: state.dayIndex, date: league.season.currentDate, avgAnnual: avgAnnualOf(offer) };
@@ -644,8 +688,7 @@ export function signPlayerFromOffer(
     { team, players: teamPlayers(league, team.id), seasonYear: state.seasonYear },
     offer,
   );
-  const rosterCheck = checkRosterLimits(standardCountOf(team) + 1, team.twoWayIds.length, 'offseason');
-  const violations = [...validation.violations, ...(!rosterCheck.ok ? rosterCheck.issues : [])];
+  const violations = [...validation.violations, ...standardRosterIssues(team)];
   if (violations.length > 0) return { ok: false, violations };
 
   const rights: ReturnType<typeof contractBirdRights> =
@@ -696,8 +739,81 @@ export interface DayDecision {
   playerId: string;
   signed: boolean;
   teamId: string | null;
-  bestScore: number | null;
+  // 注意：本介面刻意不回傳滿意度分數（2026-12-08 階段 4 修正回合裁決，
+  // 見 phase4-design.md §14 裁決 2）：舊版 bestScore 欄位會把 AI 的確切
+  // 滿意度數字交給 UI，UI 若直接顯示即洩漏。內部排名仍用 scoreOffer 的
+  // 分數（見 advanceFreeAgencyDay 的區域變數 bestScore），只不對外暴露；
+  // 介面一律讀 decisionReason（結構化原因，不含數字）。
+  /** 人類可讀的原因（不含 AI 確切數字；與 decisionReason.text 一致）。 */
   reason: string;
+  /**
+   * 結構化決定原因（階段 4 修正回合）：
+   * 介面應讀此欄位而非自行拼裝文案。text 只做大概描述
+   * （別隊出價較高／想去爭冠隊／上場時間不夠等），
+   * 絕不含滿意度分數、報價金額等 AI 確切數字。
+   */
+  decisionReason: DecisionReason;
+}
+
+/** 球員接受／拒絕報價的結構化原因代碼。 */
+export type DecisionReasonCode =
+  | 'acceptedBestOffer' // 接受綜合條件最好的報價
+  | 'noOffers' // 尚無任何報價，繼續等待
+  | 'belowThreshold' // 最佳報價未達接受門檻
+  | 'signingFailed'; // 最佳報價成交驗證失敗
+
+export interface DecisionReason {
+  code: DecisionReasonCode;
+  /** 大概原因（繁體中文，不含確切數字）。 */
+  text: string;
+}
+
+const DECISION_FACTOR_TEXT: Record<
+  keyof PreferenceWeights,
+  { reject: string; accept: string }
+> = {
+  salary: { reject: '報價薪水低於他的要價', accept: '薪水最接近他的要價' },
+  contention: { reject: '想去更有爭冠機會的球隊', accept: '爭冠機會最吸引他' },
+  minutes: { reject: '在這裡上場時間不夠', accept: '上場時間最符合他的期待' },
+  loyalty: { reject: '想換個環境試試', accept: '想留在原隊' },
+};
+
+/**
+ * 由最佳報價的滿意度分項推算決定原因：
+ * - 接受：權重×分項最高者為最吸引他的因素；
+ * - 拒絕（未達門檻）：權重×（100−分項）最大者為最主要的落差。
+ * 只回傳因素名稱對應的文案，不回傳任何分數或金額。
+ */
+export function describeDecisionReason(
+  state: FreeAgencyState,
+  league: League,
+  player: Player,
+  bestOffer: Offer | null,
+  accepted: boolean,
+): DecisionReason {
+  if (!bestOffer) {
+    return { code: 'noOffers', text: '尚無報價，繼續等待' };
+  }
+  const score = scoreOffer(state, league, player, bestOffer);
+  const w = preferenceWeights(player, { difficulty: state.difficulty });
+  const keys = Object.keys(w) as Array<keyof PreferenceWeights>;
+  let topKey: keyof PreferenceWeights = 'salary';
+  let topValue = -Infinity;
+  for (const k of keys) {
+    const v = accepted ? w[k] * score.parts[k] : w[k] * (100 - score.parts[k]);
+    if (v > topValue) {
+      topValue = v;
+      topKey = k;
+    }
+  }
+  const teamId = bestOffer.teamId;
+  if (accepted) {
+    return {
+      code: 'acceptedBestOffer',
+      text: `接受 ${teamId} 的報價（${DECISION_FACTOR_TEXT[topKey].accept}）`,
+    };
+  }
+  return { code: 'belowThreshold', text: DECISION_FACTOR_TEXT[topKey].reject };
 }
 
 export interface AdvanceDayResult {
@@ -710,10 +826,12 @@ export interface AdvanceDayResult {
 
 /**
  * 推進自由球員市場一天：
- * - 沒人要的球員（零報價且第 3 天起）要價每天 −3%，下限為底薪或原要價 50% 取高者。
+ * - 未簽約者第 3 天起要價每天下降（第 20 天起加速），向「最佳報價與底線取高者」靠攏。
  * - 決定日到的球員：取綜合滿意度最高的報價，達門檻即成交；未達門檻則留市，
- *   4 天後再決定一次（最多重試 2 次，第 2 次起門檻降 5 分）。
+ *   2 天後再決定一次（門檻每次重試降 5 分，最低 50 分）。
  * - RFA 報價單逾期未決：原球隊視為放棄配對，球員與報價球隊成交。
+ * - 每次決定皆回傳結構化原因（DayDecision.decisionReason），只描述大概原因，
+ *   不含滿意度分數等 AI 確切數字。
  */
 export function advanceFreeAgencyDay(
   state: FreeAgencyState,
@@ -725,17 +843,29 @@ export function advanceFreeAgencyDay(
   const askingDrops: AdvanceDayResult['askingDrops'] = [];
   const rfaAutoDeclined: string[] = [];
 
-  // 要價下降（零報價者）
+  // 要價下降（階段 4b 重寫）：
+  // - 舊版只有「零報價者」才降：收到中產報價的球星要價永遠卡死，
+  //   報價滿意度永遠低於門檻，最後只能領底薪。現改為：未簽約者第 3 天起
+  //   每天下降，要價向「最佳報價與底線取高者」靠攏（有報價者亦降）。
+  // - 底線＝原要價 × BALANCE.salary.askingFloorPct（預設 60%，不低於底薪）：
+  //   球員不會降到明顯低於自己價值的程度；真的沒人要的，市場結束後才由
+  //   補滿流程以底薪簽下。
+  // - 市場尾段（第 askingLateMarketDay 天起）下降加速，確保市場結束前找到球隊。
   for (const entry of Object.values(state.players)) {
     if (entry.decided) continue;
+    if (state.dayIndex < 3) continue;
     const offers = state.offers[entry.playerId] ?? [];
-    if (offers.length === 0 && state.dayIndex >= 3) {
-      const floor = Math.max(minimumSalary(0), Math.round(entry.originalAsking * 0.5));
-      const next = Math.max(floor, Math.round(entry.askingSalary * 0.97));
-      if (next < entry.askingSalary) {
-        askingDrops.push({ playerId: entry.playerId, from: entry.askingSalary, to: next });
-        entry.askingSalary = next;
-      }
+    const bestAvg = offers.length > 0 ? Math.max(...offers.map((o) => o.avgAnnual)) : 0;
+    const floor = Math.max(minimumSalaryForSeason(0, state.seasonYear), Math.round(entry.originalAsking * BALANCE.salary.askingFloorPct));
+    const target = bestAvg > 0 ? Math.max(bestAvg, floor) : floor;
+    if (entry.askingSalary <= target) continue;
+    const rate = state.dayIndex >= BALANCE.salary.askingLateMarketDay
+      ? BALANCE.salary.askingLateDropPerDay
+      : BALANCE.salary.askingDropPerDay;
+    const next = Math.max(target, Math.round(entry.askingSalary * (1 - rate)));
+    if (next < entry.askingSalary) {
+      askingDrops.push({ playerId: entry.playerId, from: entry.askingSalary, to: next });
+      entry.askingSalary = next;
     }
   }
 
@@ -763,8 +893,13 @@ export function advanceFreeAgencyDay(
     }
     if (offers.length === 0) {
       entry.retries += 1;
-      entry.decisionDay = state.dayIndex + 4;
-      decisions.push({ playerId: entry.playerId, signed: false, teamId: null, bestScore: null, reason: '尚無報價，繼續等待' });
+      // 階段 4b 第三輪：重試間隔 4 天 → 2 天。舊版球員每 4 天才有一次決定機會，
+      // 要價每天降、門檻每重試降 5 分，6 次重試就把決定日推到第 31 天、超出
+      // 30 天市場——滿意度剛跨過門檻時市場已結束（追蹤：OVR 75–79 未簽者
+      // 決定日皆為 31、重試 6–7 次）。重試日亦不得超過市場總天數（maxDays），
+      // 確保球員在市場最後一天仍有一次決定機會。
+      entry.decisionDay = Math.min(state.dayIndex + 2, state.maxDays);
+      decisions.push({ playerId: entry.playerId, signed: false, teamId: null, reason: '尚無報價，繼續等待', decisionReason: { code: 'noOffers', text: '尚無報價，繼續等待' } });
       continue;
     }
     let best: Offer | null = null;
@@ -778,35 +913,47 @@ export function advanceFreeAgencyDay(
     }
     const threshold = Math.max(50, acceptanceThreshold(player) - entry.retries * 5);
     if (best && bestScore >= threshold) {
-      const signed = signPlayerFromOffer(state, league, entry.playerId, best);
-      if (signed.ok) {
-        decisions.push({ playerId: entry.playerId, signed: true, teamId: best.teamId, bestScore, reason: `接受 ${best.teamId} 的報價（滿意度 ${bestScore}）` });
+      // 階段 4b 第三輪：舊版最佳報價成交失敗時只試一張次佳報價，失敗就重試——
+      // 市場上各隊報價多半在決定日前已被別人佔用，只試一張幾乎等於放棄。
+      // 現改為依滿意度逐一試所有達標報價，試到成交為止。
+      const ranked = offers
+        .map((o) => ({ offer: o, score: scoreOffer(state, league, player, o).total }))
+        .filter((x) => x.score >= threshold)
+        .sort((a, b) => b.score - a.score);
+      let signedOne: { offer: Offer; score: number } | null = null;
+      for (const cand of ranked) {
+        const s = signPlayerFromOffer(state, league, entry.playerId, cand.offer);
+        if (s.ok) { signedOne = cand; break; }
+      }
+      if (signedOne) {
+        const reason = describeDecisionReason(state, league, player, signedOne.offer, true);
+        // 有多張報價且勝出者的均薪明顯高於次佳者時，補一句「別隊出價不如這份」
+        // （只比較高低、不揭露金額）。
+        const others = ranked.filter((x) => x.offer !== signedOne.offer);
+        const bestAvg = avgAnnualOf(signedOne.offer);
+        const nextAvg = others.length > 0 ? Math.max(...others.map((x) => avgAnnualOf(x.offer))) : 0;
+        const finalReason: DecisionReason =
+          others.length > 0 && bestAvg > nextAvg
+            ? { code: reason.code, text: `${reason.text}，其他球隊的報價不如這份` }
+            : reason;
+        decisions.push({
+          playerId: entry.playerId,
+          signed: true,
+          teamId: signedOne.offer.teamId,
+          reason: finalReason.text,
+          decisionReason: finalReason,
+        });
       } else {
-        // 最佳報價成交時驗證失敗（例：例外已被他隊成交佔用）→ 改試次佳報價
-        const fallback = offers
-          .filter((o) => o !== best)
-          .map((o) => ({ offer: o, score: scoreOffer(state, league, player, o).total }))
-          .filter((x) => x.score >= threshold)
-          .sort((a, b) => b.score - a.score)[0];
-        if (fallback) {
-          const signed2 = signPlayerFromOffer(state, league, entry.playerId, fallback.offer);
-          decisions.push({
-            playerId: entry.playerId,
-            signed: signed2.ok,
-            teamId: signed2.ok ? fallback.offer.teamId : null,
-            bestScore: fallback.score,
-            reason: signed2.ok ? `最佳報價成交失敗，改接受 ${fallback.offer.teamId}（滿意度 ${fallback.score}）` : `報價成交失敗：${signed2.violations.join('；')}`,
-          });
-        } else {
-          entry.retries += 1;
-          entry.decisionDay = state.dayIndex + 4;
-          decisions.push({ playerId: entry.playerId, signed: false, teamId: null, bestScore, reason: `最佳報價成交失敗：${signed.violations.join('；')}` });
-        }
+        entry.retries += 1;
+        entry.decisionDay = Math.min(state.dayIndex + 2, state.maxDays);
+        const reason: DecisionReason = { code: 'signingFailed', text: '報價成交失敗，繼續等待' };
+        decisions.push({ playerId: entry.playerId, signed: false, teamId: null, reason: reason.text, decisionReason: reason });
       }
     } else {
       entry.retries += 1;
-      entry.decisionDay = state.dayIndex + 4;
-      decisions.push({ playerId: entry.playerId, signed: false, teamId: null, bestScore, reason: `最佳報價滿意度 ${bestScore} 未達門檻 ${threshold}，繼續等待` });
+      entry.decisionDay = Math.min(state.dayIndex + 2, state.maxDays);
+      const reason = describeDecisionReason(state, league, player, best, false);
+      decisions.push({ playerId: entry.playerId, signed: false, teamId: null, reason: `最佳報價未達他的期待：${reason.text}`, decisionReason: reason });
     }
   }
 
@@ -846,8 +993,8 @@ export function issueQualifyingOffer(
   }
   const yos = yearsOfService(player, state.seasonYear);
   const qo = Math.max(
-    minimumSalary(yos),
-    entry.prevSalary !== null ? Math.round(entry.prevSalary * 1.25) : minimumSalary(yos),
+    minimumSalaryForSeason(yos, state.seasonYear),
+    entry.prevSalary !== null ? Math.round(entry.prevSalary * 1.25) : minimumSalaryForSeason(yos, state.seasonYear),
   );
   entry.isRfa = true;
   state.rfa[playerId] = {
@@ -946,12 +1093,24 @@ export function renounceBirdRights(
 const GEN_FIRST_NAMES = [
   'Jaylen', 'Marcus', 'Darius', 'Chris', 'Andre', 'Devon', 'Malik', 'Terrence',
   'Jordan', 'Kevin', 'Anthony', 'Isaiah', 'Brandon', 'Caleb', 'Derek', 'Elijah',
+  'Jalen', 'Tyrese', 'Desmond', 'Austin', 'Cole', 'Jaden', 'Quentin', 'Tariq',
+  'Malachi', 'Dante', 'Rashad', 'Keon', 'Marquis', 'DeAndre', 'Xavier', 'Noah',
 ];
 const GEN_LAST_NAMES = [
   'Johnson', 'Williams', 'Brown', 'Davis', 'Miller', 'Wilson', 'Moore', 'Taylor',
   'Anderson', 'Thomas', 'Jackson', 'White', 'Harris', 'Martin', 'Thompson', 'Garcia',
+  'Robinson', 'Clark', 'Lewis', 'Walker', 'Hall', 'Allen', 'Young', 'King',
+  'Wright', 'Scott', 'Green', 'Adams', 'Baker', 'Nelson', 'Carter', 'Mitchell',
 ];
 const GEN_POSITIONS: Player['position'][] = ['PG', 'SG', 'SF', 'PF', 'C'];
+/** 依位置的身高／體重範圍（避免 213 公分的控衛這種不寫實組合）。 */
+const GEN_PHYSIQUE: Record<Player['position'], { height: [number, number]; weight: [number, number] }> = {
+  PG: { height: [183, 196], weight: [79, 95] },
+  SG: { height: [193, 201], weight: [88, 102] },
+  SF: { height: [198, 208], weight: [95, 110] },
+  PF: { height: [203, 211], weight: [102, 118] },
+  C: { height: [208, 218], weight: [108, 125] },
+};
 
 const RATING_KEYS = [
   'closeShot', 'midRange', 'threePoint', 'freeThrow', 'layup', 'standingDunk', 'drivingDunk',
@@ -964,39 +1123,79 @@ const RATING_KEYS = [
 
 /**
  * 生成補位自由球員（階段 6 選秀開放前，每年休賽期讓各隊補得滿名單用）：
- * Overall 55–72、年齡 20–27，標示 generated: true、dataNotes 註明「生成」。
- * 可設種子（經傳入的 Rng），同一種子產出同一批球員。
+ * 數量預設約一屆選秀（BALANCE.salary.replacementFreeAgentsPerSeason＝60 人）。
+ * 能力與年齡有分布——大部分偏低、少數年輕有潛力：
+ * - 60%：Overall 55–64、年齡 20–27（輪替邊緣／板凳末端）；
+ * - 25%：Overall 65–71、年齡 20–25（可用輪替）；
+ * - 10%：Overall 72–76、年齡 20–23、潛力 ＋5–12（年輕即戰力）；
+ * - 5%：Overall 73–78、年齡 19–22、潛力 ＋8–15（少數高潛力新秀，階段 6 的暫代品）。
+ * 舊版 12 人、Overall 均勻 55–72，三年就把聯盟年輕人耗盡、且沒有高潛力者。
+ * 名字與真實球員同一顯示方式（英文名＋中文名欄位皆有，displayName 走同一條路），
+ * 並以 `generated: true`（正式欄位，見 types.ts）與 dataNotes「生成」標示。
+ * 可設種子（經傳入的 Rng），同一種子產出同一批球員；同批內姓名不重複。
  */
 export function generateReplacementFreeAgents(
   league: League,
   rng: Rng,
   opts: { count?: number; seasonYear?: number } = {},
 ): Player[] {
-  const count = opts.count ?? 12;
+  const count = opts.count ?? BALANCE.salary.replacementFreeAgentsPerSeason;
   const seasonYear = opts.seasonYear ?? league.currentSeason;
   const out: Player[] = [];
   const usedIds = new Set(league.players.map((p) => p.id));
+  const usedNames = new Set(league.players.map((p) => p.name));
   for (let i = 0; i < count; i++) {
-    const overall = rng.nextInt(55, 72);
+    const roll = rng.next();
+    let overall: number;
+    let age: number;
+    let potentialBonus: number;
+    if (roll < 0.6) {
+      overall = rng.nextInt(55, 64);
+      age = rng.nextInt(20, 27);
+      potentialBonus = rng.nextInt(0, 6);
+    } else if (roll < 0.85) {
+      overall = rng.nextInt(65, 71);
+      age = rng.nextInt(20, 25);
+      potentialBonus = rng.nextInt(2, 8);
+    } else if (roll < 0.95) {
+      overall = rng.nextInt(72, 76);
+      age = rng.nextInt(20, 23);
+      potentialBonus = rng.nextInt(5, 12);
+    } else {
+      overall = rng.nextInt(73, 78);
+      age = rng.nextInt(19, 22);
+      potentialBonus = rng.nextInt(8, 15);
+    }
     const id = `gen-fa-${seasonYear}-${i + 1}`;
     if (usedIds.has(id)) continue;
     usedIds.add(id);
-    const first = rng.pick(GEN_FIRST_NAMES);
-    const last = rng.pick(GEN_LAST_NAMES);
+    // 姓名同批內不重複（組合有限時重抽，最多 200 次，之後加後綴避免死迴圈）。
+    let name = '';
+    for (let attempt = 0; attempt < 200; attempt++) {
+      const candidate = `${rng.pick(GEN_FIRST_NAMES)} ${rng.pick(GEN_LAST_NAMES)}`;
+      if (!usedNames.has(candidate)) {
+        name = candidate;
+        break;
+      }
+    }
+    if (!name) name = `${rng.pick(GEN_FIRST_NAMES)} ${rng.pick(GEN_LAST_NAMES)} Jr.`;
+    usedNames.add(name);
+    const position = GEN_POSITIONS[i % GEN_POSITIONS.length] as Player['position'];
+    const physique = GEN_PHYSIQUE[position];
     const ratings = Object.fromEntries(
       RATING_KEYS.map((k) => [k, Math.max(25, Math.min(99, overall + rng.nextInt(-8, 8)))]),
     ) as Player['ratings'];
     const player = {
       id,
       teamId: null,
-      name: `${first} ${last}`,
-      nameZh: null,
-      position: GEN_POSITIONS[i % GEN_POSITIONS.length],
+      name,
+      nameZh: name,
+      position,
       secondaryPositions: [],
       jersey: null,
-      age: rng.nextInt(20, 27),
-      heightCm: rng.nextInt(185, 213),
-      weightKg: rng.nextInt(82, 115),
+      age,
+      heightCm: rng.nextInt(physique.height[0], physique.height[1]),
+      weightKg: rng.nextInt(physique.weight[0], physique.weight[1]),
       wingspanCm: null,
       hand: 'R',
       nationality: 'USA',
@@ -1005,7 +1204,7 @@ export function generateReplacementFreeAgents(
       yearsInTeam: 0,
       ratings,
       overall,
-      potential: Math.min(99, overall + rng.nextInt(0, 8)),
+      potential: Math.min(99, overall + potentialBonus),
       badges: [],
       health: 'healthy',
       fatigue: 0,
@@ -1018,14 +1217,13 @@ export function generateReplacementFreeAgents(
       isUntouchable: false,
       dataSource: 'estimated',
       dataNotes: '生成球員（階段 4 補位自由球員，階段 6 選秀開放前的替代來源）',
+      generated: true,
       pool: 'freeAgent',
       gleagueTeam: null,
       nbaRights: null,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     } as unknown as Player;
-    // 標示為生成球員（待 types.ts 補 `generated?: boolean` 正式欄位）
-    (player as unknown as Record<string, unknown>).generated = true;
     league.players.push(player);
     out.push(player);
   }
@@ -1034,7 +1232,12 @@ export function generateReplacementFreeAgents(
 
 // ------------------------------------------------------------------ 工具（供 waivers／offseason 共用）
 
-/** 供裁員／買斷／休賽期放棄後把球員送進市場（市場已建立時登記，否則下次建市場時由 pool 掃入）。 */
+/** 供裁員／買斷／休賽期放棄後把球員送進市場（市場已建立時登記，否則下次建市場時由 pool 掃入）。
+ * renounced=true 時以前東家已放棄 Bird 權利論處（登記的 prevTeamId 為 null，
+ * 不佔前東家 cap hold）：裁員／讓渡期滿者適用——合約終止後 Bird 權利消滅，
+ * 前東家只剩死錢，不再有保留額（2026-12-08 階段 4 修正回合裁決，見
+ * phase4-design.md §14 裁決 3）。到期合約的放棄走 offseason 的 renounced
+ * 標記，不經此參數。 */
 export function addFreeAgentToMarket(
   state: FreeAgencyState | undefined,
   league: League,
@@ -1042,6 +1245,7 @@ export function addFreeAgentToMarket(
   prevTeamId: string | null,
   rng: Rng,
   prevSalary: number | null = null,
+  renounced = false,
 ): void {
   if (!state) return;
   const player = findPlayer(league, playerId);
@@ -1053,12 +1257,16 @@ export function addFreeAgentToMarket(
     // 否則 cap hold 與 QO 讀不到 prevSalary 而退回底薪估算。
     if (existing.prevTeamId == null && prevTeamId != null) existing.prevTeamId = prevTeamId;
     if (existing.prevSalary == null && prevSalary != null) existing.prevSalary = prevSalary;
+    // 已放棄 Bird 權利者（例：裁員後才建市場、登記已先由 pool 掃入）須清掉
+    // 殘留的前東家，否則 teamCapHoldsTotal 繼續扣著這名球員的 hold。
+    if (renounced) existing.prevTeamId = null;
     return;
   }
   state.players[playerId] = entryFor(league, player, rng, state.seasonYear, state.difficulty, {
     playerId,
     prevTeamId,
     prevSalary,
+    renounced,
   });
 }
 

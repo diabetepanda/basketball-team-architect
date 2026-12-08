@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-08T13:32:27.988Z",
+  "generatedAt": "2026-12-08T15:49:59.467Z",
   "players": 585,
   "real": 435,
-  "twoWayEstimated": 92,
-  "estimatedStandard": 1,
+  "twoWayEstimated": 90,
+  "estimatedStandard": 3,
   "freeAgentUntouched": 57,
   "reclassifiedToStandard": 0,
   "changedSalary": 0,
@@ -120,14 +120,6 @@
   ],
   "overTwoWay": [
     [
-      "SAC",
-      4
-    ],
-    [
-      "WAS",
-      4
-    ],
-    [
       "MEM",
       4
     ]
@@ -147,7 +139,7 @@
     "ORL": 15,
     "PHI": 14,
     "TOR": 14,
-    "WAS": 14,
+    "WAS": 15,
     "DAL": 15,
     "DEN": 14,
     "GSW": 15,
@@ -160,7 +152,7 @@
     "OKC": 15,
     "PHX": 14,
     "POR": 14,
-    "SAC": 14,
+    "SAC": 15,
     "SAS": 14,
     "UTA": 15
   },
@@ -176,7 +168,6 @@
     "MIN": 3,
     "PHX": 3,
     "POR": 3,
-    "SAC": 4,
     "SAS": 3,
     "CHI": 3,
     "UTA": 3,
@@ -184,10 +175,11 @@
     "GSW": 3,
     "MIL": 2,
     "DET": 3,
+    "SAC": 3,
     "CHA": 3,
     "ORL": 3,
     "CLE": 3,
-    "WAS": 4,
+    "WAS": 3,
     "DAL": 3,
     "MEM": 4,
     "OKC": 3,
@@ -211,7 +203,7 @@
     "ORL": 220556840,
     "PHI": 206643098,
     "TOR": 201188888,
-    "WAS": 191462525,
+    "WAS": 194462525,
     "DAL": 177194561,
     "DEN": 219140512,
     "GSW": 219763627,
@@ -224,10 +216,10 @@
     "OKC": 218062392,
     "PHX": 187819837,
     "POR": 191793695,
-    "SAC": 192643030,
+    "SAC": 194793947,
     "SAS": 196130556,
     "UTA": 184038732
   },
-  "totalPayroll": 5836170532,
+  "totalPayroll": 5841321449,
   "discrepanciesFixed": 21
 }

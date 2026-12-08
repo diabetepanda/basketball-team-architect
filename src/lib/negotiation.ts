@@ -16,6 +16,7 @@ import { BALANCE } from '../config.ts';
 import type { Contract, League, Player } from '../types.ts';
 import {
   minimumSalary,
+  playerIsExpired,
   teamPayroll,
   validateOffer,
   type ExceptionKind,
@@ -30,10 +31,13 @@ import {
   findContract,
   findPlayer,
   findTeam,
+  lastSeasonRecord,
   markExceptionUsed,
   recordPersonnelMove,
+  satisfactionOf,
   standardCountOf,
   syncPlayerContractSnapshot,
+  targetMinutesOf,
   teamPlayers,
   yearsOfService,
 } from './personnelUtil.ts';
@@ -193,21 +197,25 @@ export function extensionDemand(league: League, player: Player): ExtensionDemand
   const team = player.teamId ? findTeam(league, player.teamId) : undefined;
   if (team) {
     const played = team.wins + team.losses;
-    if (played >= 20 && team.wins / played < 0.4) {
+    // 階段 4b 第二輪：換季後現值歸零時讀最近一季 SeasonHistory（見 personnelUtil）。
+    const record = played >= 20 ? { wins: team.wins, losses: team.losses } : lastSeasonRecord(league, team.id);
+    if (record && record.wins / (record.wins + record.losses) < 0.4) {
       multiplier += 0.1;
-      factors.push(`球隊戰績不佳（勝率 ${Math.round((team.wins / played) * 100)}%），要價 ＋10%`);
+      factors.push(`球隊戰績不佳（勝率 ${Math.round((record.wins / (record.wins + record.losses)) * 100)}%），要價 ＋10%`);
     }
   }
   const roster = team ? teamPlayers(league, team.id) : [];
   const rank = roster.filter((p) => p.overall > player.overall).length + 1;
   const projected = rank <= 5 ? 32 : rank <= 8 ? 24 : rank <= 11 ? 15 : 8;
-  if (player.targetMinutes - projected >= 10) {
+  // 階段 4b：目標上場時間與滿意度缺失時用預設值（見 personnelUtil）；
+  // 舊版直接拿 undefined 比較，條件靜默失效（要價因素少算，但不報錯）。
+  if (targetMinutesOf(player) - projected >= 10) {
     multiplier += 0.05;
-    factors.push(`上場時間不足（目標 ${player.targetMinutes} 分鐘，預計僅 ${projected} 分鐘），要價 ＋5%`);
+    factors.push(`上場時間不足（目標 ${targetMinutesOf(player)} 分鐘，預計僅 ${projected} 分鐘），要價 ＋5%`);
   }
-  if (player.satisfaction < 50) {
+  if (satisfactionOf(player) < 50) {
     multiplier += 0.05;
-    factors.push(`球員滿意度低（${player.satisfaction}），要價 ＋5%`);
+    factors.push(`球員滿意度低（${satisfactionOf(player)}），要價 ＋5%`);
   }
   const failures = getState(league).extensionFailures.get(player.id) ?? 0;
   if (failures > 0) {
@@ -225,6 +233,27 @@ export interface ExtensionResult {
   demand?: ExtensionDemand;
   cooldownUntil?: string | null;
   contract?: Contract;
+  /**
+   * 結構化談判原因（階段 4 修正回合）：
+   * 接受／拒絕皆回傳。text 只做大概描述（例：報價低於要價、戰績不佳導致要價較高），
+   * 不含 AI 確切數字；要價本身的數字仍在 demand.askingAvg（供 UI 顯示要價），
+   * 不在原因文案裡重複。
+   */
+  decisionReason: DecisionReason;
+}
+
+/** 續約談判的結構化原因代碼。 */
+export type ExtensionReasonCode =
+  | 'accepted' // 報價達到要價，接受續約
+  | 'belowAsking' // 報價低於要價，談判破裂
+  | 'invalidOffer' // 報價不符合薪資規則
+  | 'cooldown' // 談判仍在冷卻期內
+  | 'notEligible'; // 合約未到最後一季／無合約可談
+
+export interface DecisionReason {
+  code: ExtensionReasonCode;
+  /** 大概原因（繁體中文，不含確切數字）。 */
+  text: string;
 }
 
 /**
@@ -232,6 +261,11 @@ export interface ExtensionResult {
  * - 報價均薪 ≥ 要價 → 接受，舊合約由新合約取代（新合約自下一季起算，
  *   yearsRemaining 設為年限＋1：本季最後一年＋延長年限；若在休賽期談，
  *   本季已結束，新合約年限即為報價年限）。
+ * - 階段 4b：換季後真正到期的合約（yearsRemaining === 0 且 rollover 已寫入
+ *   expired 標記）也可以談——舊版只認 yearsRemaining === 1，導致所有真正
+ *   到期的核心球員續約必敗、只能流進自由球員市場，是明星留人率僅 31.7%
+ *   的主因之一。匯入資料缺口的 0 年合約（無 expired 標記）仍不算到期、
+ *   照樣拒絕，避免把缺口球員誤當到期處理。
  * - 報價均薪 < 要價 → 破裂，進入 7 天冷卻期，要價下次再談時提高。
  * - 報價本身須通過 validateOffer（以延長合約的例外檢查：Bird／capSpace 等）。
  */
@@ -241,23 +275,23 @@ export function negotiateExtension(
   offer: { years: number; annualSalaries: number[]; exception: ExceptionKind; playerOption?: boolean; teamOption?: boolean },
 ): ExtensionResult {
   const player = findPlayer(league, playerId);
-  if (!player) return { accepted: false, violations: [`找不到球員 ${playerId}`] };
+  if (!player) return { accepted: false, violations: [`找不到球員 ${playerId}`], decisionReason: { code: 'notEligible', text: '找不到這名球員，無法談續約' } };
   if (!player.teamId) {
-    return { accepted: false, violations: [`${displayName(player)}目前是自由球員，沒有合約可以延長`] };
+    return { accepted: false, violations: [`${displayName(player)}目前是自由球員，沒有合約可以延長`], decisionReason: { code: 'notEligible', text: '球員目前是自由球員，沒有合約可以延長' } };
   }
   const contract = findContract(league, playerId);
   if (!contract) {
-    return { accepted: false, violations: [`${displayName(player)}沒有合約紀錄，無法談延長合約`] };
+    return { accepted: false, violations: [`${displayName(player)}沒有合約紀錄，無法談延長合約`], decisionReason: { code: 'notEligible', text: '球員沒有合約紀錄，無法談延長合約' } };
   }
-  if (contract.yearsRemaining !== 1) {
-    return { accepted: false, violations: [`延長合約只能在合約最後一季談，${displayName(player)}的合約還剩 ${contract.yearsRemaining} 年`] };
+  if (contract.yearsRemaining !== 1 && !(contract.yearsRemaining === 0 && playerIsExpired(player))) {
+    return { accepted: false, violations: [`延長合約只能在合約最後一季談，${displayName(player)}的合約還剩 ${contract.yearsRemaining} 年`], decisionReason: { code: 'notEligible', text: '合約還沒到最後一季，不能談延長合約' } };
   }
   const cooldown = negotiationCooldownUntil(league, playerId);
   if (cooldown) {
-    return { accepted: false, violations: [`與 ${displayName(player)}的談判仍在冷卻期內（至 ${cooldown}），請稍後再談`], cooldownUntil: cooldown };
+    return { accepted: false, violations: [`與 ${displayName(player)}的談判仍在冷卻期內（至 ${cooldown}），請稍後再談`], cooldownUntil: cooldown, decisionReason: { code: 'cooldown', text: '談判仍在冷卻期內，請稍後再談' } };
   }
   const team = findTeam(league, player.teamId);
-  if (!team) return { accepted: false, violations: [`找不到球隊 ${player.teamId}`] };
+  if (!team) return { accepted: false, violations: [`找不到球隊 ${player.teamId}`], decisionReason: { code: 'notEligible', text: '找不到球員的球隊，無法談續約' } };
   const fullOffer: Offer = {
     playerId, teamId: team.id, years: offer.years,
     annualSalaries: [...offer.annualSalaries], exception: offer.exception,
@@ -268,7 +302,7 @@ export function negotiateExtension(
     fullOffer,
   );
   if (!validation.ok) {
-    return { accepted: false, violations: validation.violations };
+    return { accepted: false, violations: validation.violations, decisionReason: { code: 'invalidOffer', text: '報價不符合薪資規則，無法成交' } };
   }
   const demand = extensionDemand(league, player);
   const avg = Math.round(offer.annualSalaries.reduce((s, v) => s + v, 0) / offer.annualSalaries.length);
@@ -276,11 +310,18 @@ export function negotiateExtension(
     const state = getState(league);
     state.extensionFailures.set(playerId, (state.extensionFailures.get(playerId) ?? 0) + 1);
     const until = setCooldown(league, playerId);
+    // 拒絕原因：報價低於要價；要價偏高的主因（戰績／上場時間／滿意度）取
+    // demand.factors 首項——factors 本就是供 UI 顯示的說明；括號內的數字
+    // （勝率、加價幅度）不在原因文案裡重複，只留主因名稱。
+    const mainFactor = demand.factors[0]
+      ? `（主因：${demand.factors[0].replace(/（[^）]*）/g, '').split('，')[0]}）`
+      : '';
     return {
       accepted: false,
       violations: [`報價均薪 $${avg.toLocaleString('en-US')} 低於球員要價 $${demand.askingAvg.toLocaleString('en-US')}，談判破裂`],
       demand,
       cooldownUntil: until,
+      decisionReason: { code: 'belowAsking', text: `報價低於要價，談判破裂${mainFactor}` },
     };
   }
   // 接受：舊合約由延長合約取代。新合約年薪＝延長年限的年薪；
@@ -318,7 +359,7 @@ export function negotiateExtension(
     playerIds: [playerId],
     description: `${team.id} 與 ${displayName(player)}續約 ${offer.years} 年、均薪 $${avg.toLocaleString('en-US')}`,
   });
-  return { accepted: true, violations: [], demand, contract: newContract };
+  return { accepted: true, violations: [], demand, contract: newContract, decisionReason: { code: 'accepted', text: '報價達到要價，球員接受續約' } };
 }
 
 // ------------------------------------------------------------------ 10 天合約

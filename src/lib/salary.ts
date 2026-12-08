@@ -284,7 +284,7 @@ export function capHoldAmount(player: Player): number {
 
 /** 例外使用紀錄讀取（Team.exceptionsUsed 統一為 boolean 形，見 phase4-design.md §9 裁決 1；
  * 舊存檔的 number 寫法以 truthy 判定，亦認）。 */
-function exceptionUsed(team: Team, kind: 'fullMLE' | 'taxpayerMLE' | 'room'): boolean {
+export function exceptionUsed(team: Team, kind: 'fullMLE' | 'taxpayerMLE' | 'room'): boolean {
   const used = team.exceptionsUsed ?? {};
   const v = (used as Record<string, unknown>)[kind];
   return v === true || (typeof v === 'number' && v >= 1);
@@ -338,7 +338,12 @@ export function teamPayrollForSeason(
   const deadMoney = (team.deadMoney ?? [])
     .filter((e) => e.seasonsRemaining >= 1)
     .reduce((sum, e) => sum + Math.max(0, e.amount), 0);
-  const payroll = salaries + deadMoney;
+  // 階段 4b：最低薪資線差額補發（見 offseason.distributeShortfall）計入總薪資；
+  // 只認 seasonYear 相符的補發（跨季舊紀錄不重複計入）。
+  const shortfall = team.shortfallDistribution?.seasonYear === seasonYear
+    ? Math.max(0, team.shortfallDistribution.total)
+    : 0;
+  const payroll = salaries + deadMoney + shortfall;
   const capSpace = cap - payroll - holds;
   const roomBelowTax = tax - payroll;
 
@@ -511,8 +516,9 @@ export function validateOffer(
       );
     }
   } else if (offer.exception === 'minimum') {
+    // 底薪上限用賽季值（隨薪資帽成長；2026 年取整到千位，見 minimumSalaryForSeason）。
     // 球員未知時以 10 年資底薪（最高檔）寬鬆判定。
-    const min = minimumSalary(yos ?? 10);
+    const min = minimumSalaryForSeason(yos ?? 10, seasonYear);
     if (firstYear > min) {
       violations.push(
         `底薪超過上限：報價首年 ${fmt(firstYear)}，${yos === null ? '底薪最高為' : `年資 ${yos} 年的底薪為`} ${fmt(min)}`,
@@ -707,6 +713,7 @@ export function normalizeContract(raw: unknown): Contract {
     guaranteeDate: typeof r.guaranteeDate === 'string' ? r.guaranteeDate : null,
     playerOption: r.playerOption === true,
     teamOption: r.teamOption === true,
+    optionYear: typeof r.optionYear === 'string' ? r.optionYear : null,
     noTradeClause: r.noTradeClause === true,
     signedOn: typeof r.signedOn === 'string' ? r.signedOn : null,
     acquiredOn: typeof r.acquiredOn === 'string' ? r.acquiredOn : null,

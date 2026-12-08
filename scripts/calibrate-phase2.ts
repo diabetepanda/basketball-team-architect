@@ -582,6 +582,7 @@ function main(): void {
     JSON.stringify(
       {
         generatedAt: new Date().toISOString(),
+        page: CALIBRATION_PAGE,
         seeds: runSeeds,
         balanceSim: BALANCE.sim,
         balanceTendencies: BALANCE.tendencies,
@@ -621,5 +622,33 @@ function main(): void {
   );
   console.log('結果已寫入 scripts/calibration-results.json');
 }
+
+/**
+ * 校準頁文案與階段 4 驗收摘要（供遊戲內校準頁讀取；寫入 calibration-results.json 的 page 欄位）：
+ * - 標題已改為階段 4 的內容：合約不再是簡化版、自由球員市場已開放，
+ *   校準頁除了沿用階段 2 的模擬數據校準（本腳本產出），
+ *   同時呈現階段 4 自由球員／薪資／休賽期的十季驗收數字。
+ * - stage4Validation 的數字取自 scripts/phase4b-ten-season-results.json
+ *   （aggregate；2026-12-08 經濟線第三輪實測，種子 1–10）：
+ *   頂級自由球員 10 季 100/100 簽約、明星留人 80%（148/185）、違規 0 項、
+ *   最低薪資線補發後仍低於底線 0 隊。數字有變動時以該檔為準同步更新此處。
+ */
+const CALIBRATION_PAGE = {
+  title: '階段 4 校準',
+  subtitle: '模擬數據校準（階段 2 基準）＋自由球員／薪資／休賽期十季驗收（階段 4）',
+  stage: 4,
+  statusLines: [
+    '合約已是正式版（真實薪資＋Bird 權利＋中產／底薪例外），不再是簡化版簽約',
+    '自由球員市場已開放（休賽期 30 天市場＋續約談判＋讓渡認領）',
+    '十季連跑違規 0 項；頂級自由球員 100/100 簽約；明星留人 80%',
+  ],
+  stage4Validation: {
+    source: 'scripts/phase4b-ten-season-results.json',
+    topFreeAgentsSigned: '100/100',
+    starRetention: '80%（148/185）',
+    totalViolations: 0,
+    shortfallStillBelowTeams: 0,
+  },
+} as const;
 
 main();

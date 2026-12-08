@@ -218,6 +218,22 @@ export function buildLeagueFromRoster(
     deadMoney?: Array<{ teamId: string; playerId: string; amount: number; seasonsRemaining: number }>;
   } = {},
 ): League {
+  // 階段 4b：名單匯入的真實球員沒有 targetMinutes／satisfaction／morale 欄位
+  // （585 人皆無）；不補的話 scoreOffer 會算出 NaN、自由球員市場上真實球員
+  // 永遠簽不下來（見 phase4b-diagnosis.md）。在此按 Overall 分層補預設值，
+  // 已有值者不覆寫；各模組另有 targetMinutesOf／satisfactionOf 防禦性預設值。
+  for (const p of players) {
+    const rec = p as unknown as Record<string, unknown>;
+    if (typeof rec.targetMinutes !== 'number' || !Number.isFinite(rec.targetMinutes as number)) {
+      rec.targetMinutes = p.overall >= 85 ? 32 : p.overall >= 78 ? 26 : p.overall >= 70 ? 18 : 10;
+    }
+    if (typeof rec.satisfaction !== 'number' || !Number.isFinite(rec.satisfaction as number)) {
+      rec.satisfaction = 70;
+    }
+    if (typeof rec.morale !== 'number' || !Number.isFinite(rec.morale as number)) {
+      rec.morale = 80;
+    }
+  }
   const deadByTeam = new Map<string, Array<{ playerId: string; amount: number; seasonsRemaining: number }>>();
   for (const e of opts.deadMoney ?? []) {
     const list = deadByTeam.get(e.teamId) ?? [];

@@ -6,15 +6,19 @@ import {
   buyoutPlayer,
   claimOffWaivers,
   expireTenDayContracts,
+  getWaiverOutcome,
+  listWaiverOutcomes,
   listWaiverPlayers,
   remainingGuaranteedSalary,
   resolveWaivers,
   teamDeadMoneyTotal,
   waivePlayer,
+  waiverStatus,
   __clearWaiverStateForTests,
 } from '../src/lib/waivers.ts';
 import { signTenDayContract, __clearNegotiationStateForTests } from '../src/lib/negotiation.ts';
-import { createFreeAgencyState, submitOffer, __clearFreeAgencyStateForTests } from '../src/lib/freeAgency.ts';
+import { createFreeAgencyState, getFreeAgencyState, submitOffer, teamCapHoldsTotal, __clearFreeAgencyStateForTests } from '../src/lib/freeAgency.ts';
+import { capHoldAmount } from '../src/lib/salary.ts';
 import { fillRoster, mkContract, mkLeague, mkPlayer, mkTeam } from './phase4-helpers.ts';
 
 function buildLeague() {
@@ -176,6 +180,40 @@ test('讓渡期結算：逾期無人認領者進自由球員市場', () => {
   __clearFreeAgencyStateForTests(league);
 });
 
+test('被裁球員不佔前東家 cap hold（直接進市場）：死錢仍在、hold 歸零', () => {
+  const { league } = buildLeague();
+  const state = createFreeAgencyState(league, { rng: createRng(1) });
+  // addStar 年資 4 年：修復前 capHoldAmount 會退回底薪 × Full Bird 150%、
+  // 在前東家帳上佔一筆數百萬的幽靈 hold（死錢之外另計）。
+  const { p } = addStar(league, 'T1', [10_000_000, 10_500_000, 11_000_000]);
+  waivePlayer(league, p.id, { viaWaivers: false, rng: createRng(1) });
+  const entry = getFreeAgencyState(league)!.players[p.id];
+  assert.ok(entry, '被裁者應進自由球員市場');
+  assert.equal(entry.prevTeamId, null, '被裁者登記不應帶前東家（Bird 權利已隨合約終止）');
+  assert.equal(teamCapHoldsTotal(state, league, 'T1'), 0, '前東家 cap hold 應為 0');
+  assert.ok(capHoldAmount(p) > 0, '對照：若仍帶前東家，退回估算的 hold 會大於 0（本測試須能區分修復前後）');
+  assert.equal(teamDeadMoneyTotal(league, 'T1'), 10_500_000, '死錢仍在帳上（每年認列 10.5M）');
+  __clearWaiverStateForTests(league);
+  __clearFreeAgencyStateForTests(league);
+});
+
+test('被裁球員不佔前東家 cap hold（讓渡期滿）：死錢仍在、hold 歸零', () => {
+  const { league } = buildLeague();
+  const state = createFreeAgencyState(league, { rng: createRng(1) });
+  const { p } = addStar(league, 'T1', [10_000_000, 10_500_000, 11_000_000]);
+  waivePlayer(league, p.id, { viaWaivers: true, rng: createRng(1) });
+  const cleared = resolveWaivers(league, { date: '2027-06-18', rng: createRng(1) });
+  assert.deepEqual(cleared, [p.id]);
+  assert.equal(getWaiverOutcome(league, p.id)?.outcome, 'freeAgent');
+  const entry = getFreeAgencyState(league)!.players[p.id];
+  assert.ok(entry, '讓渡期滿者應進自由球員市場');
+  assert.equal(entry.prevTeamId, null, '被裁者登記不應帶前東家');
+  assert.equal(teamCapHoldsTotal(state, league, 'T1'), 0, '前東家 cap hold 應為 0');
+  assert.equal(teamDeadMoneyTotal(league, 'T1'), 10_500_000, '死錢仍在帳上');
+  __clearWaiverStateForTests(league);
+  __clearFreeAgencyStateForTests(league);
+});
+
 test('漏洞 4：裁掉再立刻簽回同一人應被擋（30 天內不得簽回）', () => {
   const { league } = buildLeague();
   const { p } = addStar(league, 'T1', [10_000_000]);
@@ -221,4 +259,72 @@ test('10 天合約到期：合約移除、球員回池、不產生死錢', () =>
   assert.equal(teamDeadMoneyTotal(league, 'T1'), 0);
   __clearWaiverStateForTests(league);
   __clearNegotiationStateForTests(league);
+});
+
+test('讓渡查詢：waiverStatus 回傳剩幾天；listWaiverPlayers 附 daysRemaining', () => {
+  const { league } = buildLeague();
+  const { p } = addStar(league, 'T1', [10_000_000, 10_500_000, 11_000_000]);
+  const r = waivePlayer(league, p.id, { rng: createRng(1) }); // 預設 viaWaivers，裁掉日 2027-06-15
+  assert.equal(r.ok, true, r.violations.join('；'));
+  const s0 = waiverStatus(league, p.id);
+  assert.equal(s0.onWaivers, true);
+  assert.equal(s0.daysRemaining, 2, '讓渡期 2 天，裁掉當天剩 2 天');
+  assert.equal(s0.claimDeadline, '2027-06-17');
+  assert.equal(s0.waivedByTeamId, 'T1');
+  assert.equal(s0.waivedOn, '2027-06-15');
+  league.season.currentDate = '2027-06-16';
+  assert.equal(waiverStatus(league, p.id).daysRemaining, 1);
+  league.season.currentDate = '2027-06-17';
+  assert.equal(waiverStatus(league, p.id).daysRemaining, 0, '截止日當天剩 0 天');
+  assert.equal(listWaiverPlayers(league)[0].daysRemaining, 0);
+  // 不在讓渡名單上的球員：onWaivers false，其餘 null
+  const sOther = waiverStatus(league, 'nobody');
+  assert.equal(sOther.onWaivers, false);
+  assert.equal(sOther.daysRemaining, null);
+  __clearWaiverStateForTests(league);
+});
+
+test('讓渡期滿認領：結果記為 claimed（認領球隊＋日期），異動有認領紀錄', () => {
+  const { league, t2 } = buildLeague();
+  const { p } = addStar(league, 'T1', [10_000_000, 10_500_000, 11_000_000]);
+  const r = waivePlayer(league, p.id, { rng: createRng(1) });
+  assert.equal(r.ok, true, r.violations.join('；'));
+  assert.equal(waiverStatus(league, p.id).daysRemaining, 2);
+  // T2 薪資空間充足，以 capSpace 認領整張合約
+  const claim = claimOffWaivers(league, 'T2', p.id);
+  assert.equal(claim.ok, true, claim.violations.join('；'));
+  assert.ok(claim.contract);
+  assert.equal(p.teamId, 'T2');
+  assert.ok(t2.rosterIds.includes(p.id));
+  const outcome = getWaiverOutcome(league, p.id);
+  assert.ok(outcome, '認領後應有期滿結果紀錄');
+  assert.equal(outcome.outcome, 'claimed');
+  assert.equal(outcome.claimedByTeamId, 'T2');
+  assert.equal(outcome.date, '2027-06-15');
+  assert.equal(waiverStatus(league, p.id).onWaivers, false, '認領後即離開讓渡名單');
+  assert.ok(league.transactions.some((t) => t.type === 'signing' && t.playerIds.includes(p.id) && t.description.includes('讓渡名單認領')));
+  assert.ok(league.history.some((h) => h.kind === 'signing' && h.playerId === p.id));
+  assert.equal(listWaiverOutcomes(league).length, 1);
+  __clearWaiverStateForTests(league);
+});
+
+test('讓渡期滿無人認領：結果記為 freeAgent，異動有期滿紀錄，球員進自由球員市場', () => {
+  const { league } = buildLeague();
+  const { p } = addStar(league, 'T1', [10_000_000, 10_500_000, 11_000_000]);
+  const r = waivePlayer(league, p.id, { rng: createRng(1) });
+  assert.equal(r.ok, true, r.violations.join('；'));
+  assert.equal(getWaiverOutcome(league, p.id), null, '期滿前尚無結果');
+  league.season.currentDate = '2027-06-18'; // 截止日 06-17 已過
+  const cleared = resolveWaivers(league, { date: league.season.currentDate });
+  assert.ok(cleared.includes(p.id));
+  const outcome = getWaiverOutcome(league, p.id);
+  assert.ok(outcome, '期滿後應有結果紀錄');
+  assert.equal(outcome.outcome, 'freeAgent');
+  assert.equal(outcome.claimedByTeamId, null);
+  assert.equal(outcome.date, '2027-06-18');
+  assert.equal(waiverStatus(league, p.id).onWaivers, false);
+  assert.equal(p.pool, 'freeAgent');
+  assert.ok(league.history.some((h) => h.kind === 'milestone' && h.playerId === p.id && h.title.includes('讓渡期滿，無人認領')));
+  assert.equal(listWaiverOutcomes(league).length, 1);
+  __clearWaiverStateForTests(league);
 });

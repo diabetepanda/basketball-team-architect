@@ -9,6 +9,8 @@
  * - 讓渡名單（waivers）：被裁球員先進讓渡名單 2 天，期間他隊可認領；
  *   認領方須能吸收整張合約（薪資空間或例外＋名單空間，呼叫同一批
  *   validate 函式）；無人認領才進自由球員市場。
+ *   讓渡期間以 waiverStatus 查詢剩幾天；期滿結果以 getWaiverOutcome／
+ *   listWaiverOutcomes 查詢（被哪隊認領，或轉自由球員），並寫入異動紀錄。
  * - 不保障合約：在保障日（預設當季 1 月 10 日）前裁掉，該年薪資不產生死錢。
  * - 裁員登記：裁掉的球員 30 天內不得與原球隊簽回（見 personnelUtil.noteWaived）。
  * - 讓渡狀態存在模組層 WeakMap，不進 league 存檔。
@@ -80,6 +82,70 @@ function getWaiverList(league: League): Map<string, WaiverEntry> {
     waiverLists.set(league, m);
   }
   return m;
+}
+
+/** 讓渡期滿結果：被哪隊認領，或無人認領成為自由球員。 */
+export interface WaiverOutcome {
+  playerId: string;
+  outcome: 'claimed' | 'freeAgent';
+  /** 認領的球隊；無人認領時為 null。 */
+  claimedByTeamId: string | null;
+  /** 認領或期滿的日期（YYYY-MM-DD）。 */
+  date: string;
+}
+
+const waiverOutcomes = new WeakMap<League, Map<string, WaiverOutcome>>();
+
+function getOutcomeMap(league: League): Map<string, WaiverOutcome> {
+  let m = waiverOutcomes.get(league);
+  if (!m) {
+    m = new Map();
+    waiverOutcomes.set(league, m);
+  }
+  return m;
+}
+
+/** 兩日期相差天數（YYYY-MM-DD，UTC 計算；b 在 a 之後為正數）。 */
+function daysBetween(a: string, b: string): number {
+  const ms = Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`);
+  return Math.round(ms / 86_400_000);
+}
+
+/**
+ * 查詢球員的讓渡狀態：是否在讓渡名單上、剩幾天、截止日、被哪隊裁掉。
+ * 不在名單上時 onWaivers 為 false、其餘欄位為 null（例：已被認領或已期滿）。
+ */
+export function waiverStatus(
+  league: League,
+  playerId: string,
+): {
+  onWaivers: boolean;
+  daysRemaining: number | null;
+  claimDeadline: string | null;
+  waivedByTeamId: string | null;
+  waivedOn: string | null;
+} {
+  const entry = getWaiverList(league).get(playerId);
+  if (!entry) {
+    return { onWaivers: false, daysRemaining: null, claimDeadline: null, waivedByTeamId: null, waivedOn: null };
+  }
+  return {
+    onWaivers: true,
+    daysRemaining: Math.max(0, daysBetween(league.season.currentDate, entry.claimDeadline)),
+    claimDeadline: entry.claimDeadline,
+    waivedByTeamId: entry.waivedByTeamId,
+    waivedOn: entry.waivedOn,
+  };
+}
+
+/** 查詢某球員的讓渡期滿結果（認領／轉自由球員）；尚未期滿或無紀錄時回傳 null。 */
+export function getWaiverOutcome(league: League, playerId: string): WaiverOutcome | null {
+  return waiverOutcomes.get(league)?.get(playerId) ?? null;
+}
+
+/** 全部讓渡期滿結果（供 UI／測試讀取）。 */
+export function listWaiverOutcomes(league: League): WaiverOutcome[] {
+  return [...(waiverOutcomes.get(league)?.values() ?? [])];
 }
 
 /** 該年薪資是否保障（保障日前裁掉不保障年分不產生死錢）。 */
@@ -167,6 +233,10 @@ export interface WaiveResult {
  * - viaWaivers=true（預設）時球員先進讓渡名單 2 天，期間可被認領；
  *   無人認領才進自由球員市場。viaWaivers=false 時直接進自由球員市場。
  * - 死錢立即寫入球隊死錢清單（計入 teamPayroll 的總薪資）。
+ * - 被裁球員進自由球員市場時不佔前東家 cap hold（Bird 權利隨合約終止而
+ *   消滅；前東家只剩死錢。2026-12-08 階段 4 修正回合裁決，見
+ *   phase4-design.md §14 裁決 3）。買斷者同理（detach 後由 pool 掃入，
+ *   prevTeamId 本就為 null）。
  */
 export function waivePlayer(
   league: League,
@@ -231,7 +301,9 @@ export function waivePlayer(
     date,
   });
   if (!viaWaivers) {
-    addFreeAgentToMarket(getFreeAgencyState(league), league, playerId, teamId, opts.rng ?? defaultRng());
+    // 直接進市場：裁員即終止合約，前東家 Bird 權利消滅、不佔 cap hold
+    // （只剩死錢；見 phase4-design.md §14 裁決 3），故以 renounced 登記。
+    addFreeAgentToMarket(getFreeAgencyState(league), league, playerId, teamId, opts.rng ?? defaultRng(), null, true);
   }
   return { ok: true, violations: [], deadMoneyTotal, deadMoneyPerYear, deadMoneySeasons, viaWaivers };
 }
@@ -389,6 +461,9 @@ export function claimOffWaivers(
   team.rosterIds.push(playerId);
   syncPlayerContractSnapshot(player, contract);
   getWaiverList(league).delete(playerId);
+  // 讓渡結果：認領方與日期寫入期滿結果紀錄（期滿結算時可查是被誰認領），
+  // 同時寫入異動紀錄（Transaction type 'signing'、描述註明「從讓渡名單認領」）。
+  getOutcomeMap(league).set(playerId, { playerId, outcome: 'claimed', claimedByTeamId: claimingTeamId, date });
   recordPersonnelMove(league, {
     type: 'signing',
     teamIds: [claimingTeamId],
@@ -401,7 +476,9 @@ export function claimOffWaivers(
 
 /**
  * 讓渡期結算：截止日已過、無人認領的球員進自由球員市場。
- * 回傳進入市場的球員 id 清單。
+ * 每位期滿者皆記錄結果（outcome 'freeAgent'、claimedByTeamId null）並寫入
+ * 異動紀錄（HistoryRecord milestone：「讓渡期滿，無人認領，成為自由球員」），
+ * 供之後查詢是被認領或轉自由球員。回傳進入市場的球員 id 清單。
  */
 export function resolveWaivers(
   league: League,
@@ -416,15 +493,31 @@ export function resolveWaivers(
     getWaiverList(league).delete(playerId);
     const player = findPlayer(league, playerId);
     if (!player) continue;
-    addFreeAgentToMarket(faState, league, playerId, entry.waivedByTeamId, rng);
+    getOutcomeMap(league).set(playerId, { playerId, outcome: 'freeAgent', claimedByTeamId: null, date });
+    league.history.push({
+      id: `hist-${league.currentSeason}-waiver-${league.history.length + 1}`,
+      season: league.currentSeason,
+      date,
+      kind: 'milestone',
+      title: `${displayName(player)}讓渡期滿，無人認領，成為自由球員`,
+      detail: `原球隊 ${entry.waivedByTeamId} 於 ${entry.waivedOn} 裁掉，${WAIVER_PERIOD_DAYS} 天讓渡期滿無人認領`,
+      teamId: entry.waivedByTeamId,
+      playerId,
+    });
+    // 讓渡期滿無人認領：合約已終止，前東家 Bird 權利消滅、不佔 cap hold
+    // （只剩死錢；見 phase4-design.md §14 裁決 3），故以 renounced 登記。
+    addFreeAgentToMarket(faState, league, playerId, entry.waivedByTeamId, rng, null, true);
     cleared.push(playerId);
   }
   return cleared;
 }
 
-/** 讓渡名單現況（供 UI／測試讀取）。 */
-export function listWaiverPlayers(league: League): WaiverEntry[] {
-  return [...getWaiverList(league).values()];
+/** 讓渡名單現況（供 UI／測試讀取；每筆附 daysRemaining：距截止日剩幾天）。 */
+export function listWaiverPlayers(league: League): Array<WaiverEntry & { daysRemaining: number }> {
+  return [...getWaiverList(league).values()].map((e) => ({
+    ...e,
+    daysRemaining: Math.max(0, daysBetween(league.season.currentDate, e.claimDeadline)),
+  }));
 }
 
 // ------------------------------------------------------------------ 10 天合約到期
@@ -470,6 +563,7 @@ export function teamDeadMoneyTotal(league: League, teamId: string): number {
 /** 供測試：重設模組狀態（測試間隔離用）。 */
 export function __clearWaiverStateForTests(league: League): void {
   waiverLists.delete(league);
+  waiverOutcomes.delete(league);
 }
 
 // 供 freeAgency／offseason 讀取：球隊薪資（含死錢）是否低於最低薪資線。

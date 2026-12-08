@@ -104,6 +104,30 @@ export const BALANCE = {
     stretchExtraYears: 1,
     // 談判破裂冷卻期（天）：7 天內不得再與同一球員談判（見 negotiation.ts）
     negotiationCooldownDays: 7,
+    // ---- 自由球員市場經濟（階段 4b，見 src/lib/freeAgency.ts／offseason.ts）----
+    // 要價下降底線：球員要價不會降到原要價的此比例以下（除非真的沒人要，
+    // 最後由補滿流程以底薪簽下）；底線以「價值」為錨（原要價＝期望薪資），
+    // 不是無下限砍到只剩底薪。
+    askingFloorPct: 0.6,
+    // 要價下降速度：市場第 3 天起，未簽約者每天要價 −3%（有報價但低於要價者亦降，
+    // 向「最佳報價與底線取高者」靠攏；只有零報價者才降是舊版 bug——有中產報價
+    // 卡住的球星要價永遠不動，最後只能領底薪）。
+    askingDropPerDay: 0.03,
+    // 市場尾段（第 20 天起）要價下降加速到每天 −5%，讓球員在市場結束前找到球隊。
+    askingLateDropPerDay: 0.05,
+    askingLateMarketDay: 20,
+    // 每年生成的補位自由球員人數（約等於一屆選秀 60 人；階段 6 選秀開放前
+    // 的暫代來源，見 freeAgency.generateReplacementFreeAgents）。
+    replacementFreeAgentsPerSeason: 60,
+  },
+  // ---- 自由球員市場 AI（階段 4b，見 src/lib/offseason.ts）----
+  freeAgency: {
+    // AI 每隊每天最多開出的「新」報價張數（升級舊報價不計，見 offseason）。
+    // 階段 4b 第三輪：2 張／天 → 5 張／天。2 張時一隊一個月只接觸 60 人，
+    // 池子約 500 人，OVR 77 左右的中段球員 30 天 0 張報價、只能等補滿底薪；
+    // 5 張時約覆蓋前 150 人（約等於市場須成交的名額），中段球員才有機會
+    // 拿到中產／空間報價。這是市場吞吐量參數，不是薪資金額。
+    maxOffersPerTeamPerDay: 5,
   },
   // 能力值換算（見 src/lib/ratings.ts）：各項的權重與上下限
   ratings: {

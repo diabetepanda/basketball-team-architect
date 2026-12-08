@@ -179,3 +179,45 @@ test('雙向合約：年薪 678,882（2026-27 官方值）、不佔 15 人名單
 test('冷卻期常數：7 天（待移入 BALANCE.salary，見 negotiation.ts）', () => {
   assert.equal(NEGOTIATION_COOLDOWN_DAYS, 7);
 });
+
+test('續約談判原因：拒絕與接受皆回傳 decisionReason（結構化欄位，不含確切數字）', () => {
+  const { league, t2 } = buildLeague();
+  // T2 戰績差（20 勝），要價因素含「戰績不佳」，拒絕原因應點出主因
+  const star = mkPlayer('t2-star2', 'T2', { overall: 86, age: 27, yearsInTeam: 4, satisfaction: 80 });
+  league.players.push(star);
+  t2.rosterIds.push(star.id);
+  mkContract(league, star, 'T2', [20_000_000, 21_000_000], { yearsRemaining: 1 });
+  const low = negotiateExtension(league, star.id, {
+    years: 3, annualSalaries: [10_000_000, 10_500_000, 11_025_000], exception: 'bird',
+  });
+  assert.equal(low.accepted, false);
+  assert.equal(low.decisionReason.code, 'belowAsking');
+  assert.ok(low.decisionReason.text.includes('報價低於要價'), low.decisionReason.text);
+  assert.ok(low.decisionReason.text.includes('戰績不佳'), low.decisionReason.text);
+  assert.ok(!/\d/.test(low.decisionReason.text), `原因不得含數字：${low.decisionReason.text}`);
+  assert.ok(low.cooldownUntil, '破裂應進入冷卻期');
+  // 過冷卻期後高報價接受
+  league.season.currentDate = '2027-06-30';
+  const high = negotiateExtension(league, star.id, {
+    years: 3, annualSalaries: [40_000_000, 42_000_000, 44_100_000], exception: 'bird',
+  });
+  assert.equal(high.accepted, true, high.violations.join('；'));
+  assert.equal(high.decisionReason.code, 'accepted');
+  assert.ok(high.decisionReason.text.includes('接受續約'), high.decisionReason.text);
+  assert.ok(!/\d/.test(high.decisionReason.text), `原因不得含數字：${high.decisionReason.text}`);
+  __clearNegotiationStateForTests(league);
+});
+
+test('續約談判原因：未到最後一季／冷卻期內亦回傳 decisionReason', () => {
+  const { league, t1 } = buildLeague();
+  const star = mkPlayer('t1-star3', 'T1', { overall: 86, age: 27, yearsInTeam: 4, satisfaction: 80 });
+  league.players.push(star);
+  t1.rosterIds.push(star.id);
+  mkContract(league, star, 'T1', [20_000_000, 21_000_000], { yearsRemaining: 2 });
+  const tooEarly = negotiateExtension(league, star.id, {
+    years: 3, annualSalaries: [40_000_000, 42_000_000, 44_100_000], exception: 'bird',
+  });
+  assert.equal(tooEarly.accepted, false);
+  assert.equal(tooEarly.decisionReason.code, 'notEligible');
+  __clearNegotiationStateForTests(league);
+});
