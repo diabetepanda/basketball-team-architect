@@ -119,7 +119,7 @@ export interface Player {
   /** 出手傾向（見 PlayerTendencies）；無此欄位時模擬端即時補算 */
   tendencies?: PlayerTendencies;
   /** 出手傾向來源：目前全部都是估算（由 2025-26 數據＋位置先驗推算） */
-  tendencySource?: 'estimated';
+  tendencySource?: 'measured' | 'estimated'; /** measured = 三分佔比與使用率以 2025-26 真實出手數據（BRef FGA／3PA／USG%）計算；estimated = 推算 */
   // 來源與可信度（階段 1 誠實標示用）
   dataSource: 'verified' | 'estimated' | 'unknown';
   dataNotes: string | null;

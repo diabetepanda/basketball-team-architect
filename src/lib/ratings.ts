@@ -182,26 +182,45 @@ export function buildPlayerRatings(pos: Position, stats: SeasonStats, age: numbe
 
 // ------------------------------------------------------------------ 出手傾向（階段 2 修正）
 /**
- * 出手傾向推算（全部標「估算」，見 Player.tendencySource）
- * ============================================================
- * 背景：2025-26 真實數據只有場均（ppg／命中率等），沒有 FGA／3PA／失誤等原始次數，
- * 所以 usage 與出手比例只能推算。舊版 sim.ts 直接拿 threePct 換算的 threePoint 能力值
- * 當出手權重，導致 Walker Kessler（三分命中率高達 75%，5 場小樣本）整季投 420 顆三分——
- * 命中率是「準不準」，不是「投多少」，絕不能拿命中率當出手量。
+ * 出手傾向（2026-12-08 改以 2025-26 真實出手數據為主，見 shooting-attempts-2025-26.json）
+ * =================================================================================
+ * 背景：舊版 sim.ts 直接拿 threePct 換算的 threePoint 能力值當出手權重，導致
+ * Walker Kessler（三分命中率高達 75%，5 場小樣本）整季投 420 顆三分——命中率是
+ * 「準不準」，不是「投多少」，絕不能拿命中率當出手量。第一版修正改以位置先驗＋
+ * ppg 硬上限推算，Kessler 降到約 7 顆／季，但後衛頂端仍偏高（Doncic 12.2 顆／場，
+ * 真實約 10.8 顆／場），因為沒有真實出手次數。
  *
- * usage 公式：usage = clamp(6 + 85 × (ppg / teamPpg), 8, 35)。
- * - 分母 teamPpg 是「同隊輪替球員依目標分鐘加權的預期總得分」（assemble.ts 算出），
- *   無同隊上下文時用聯盟平均 112（BALANCE.tendencies.defaultTeamPpg）。
- * - 係數 85（而非 100）：高命中率的終結型長人得分效率高，實際持球比重低於得分佔比，
- *   ppg 直接換算會高估他們的 usage；85 是讓明星約 29–32、主力約 17–24、角色球員約 12–15
- *   的經驗係數，可對照真實 NBA usage% 區間驗證。
- * - 無出賽數據者：usage = clamp(8 + (overall−60) × 0.35, 8, 28)，以 Overall 估算。
+ * 實測路徑（有 BRef FGA／3PA／USG% 者，tendencySource = 'measured'）：
+ * - usage：真實 USG% 為主，夾在 [8, 40]；小樣本以總出手次數向公式估算值縮估。
+ * - 三分佔比：實測 3PA／FGA 為主，向先驗縮估：three = w×實測 + (1−w)×先驗，
+ *   w = 總出手次數／(總出手次數 + 200)，總出手次數 = FGA × 出賽場次（BRef 場次）。
+ *   例：Doncic 1459 次 → w 0.88；Kessler 37 次 → w 0.16；Duren 805 次 0 顆三分 → w 0.80。
+ *   先驗 = 位置先驗 × skillAdj，threePoint 能力值超過 75 以 75 計（小樣本 99 分不可信）。
+ *   長人 ppg 硬上限只留給估算路徑，有實測數據者不用——Lopez 實測 4.2 顆／場、
+ *   佔比 0.58，自會回到約 250 顆／季；Duren 實測 0.0，自會回到低量。
+ * - 中距離／切入／低位／擋拆：BRef 無此拆分，維持位置先驗 × 能力值微調，
+ *   再按比例縮放到加總 (1 − 三分佔比)。
  *
- * 出手比例：位置先驗（BALANCE.tendencies.prior）為底，細項能力值輕微調節
- * （factor = clamp(0.7 + 0.6 × (skill−50)/50, 0.7, 1.3)，再正規化加總為 1）。
- * 長人三分另有硬上限（見下）：C 且 ppg < 15 者三分佔比 ≤ 0.02，不管 threePct 多高；
- * 只有高得分長人（ppg ≥ 18 且 threePoint 高，如 Towns 類型）才放寬到約 0.25–0.30。
+ * 估算路徑（無數據者、新秀／整季報銷、G League 來源，tendencySource = 'estimated'）：
+ * 維持舊公式（ppg 推算 usage、位置先驗、長人 ppg 硬上限）。
+ *
+ * 注意：BRef 是真實世界的 2025-26，名單是虛構時間線的季中快照，兩邊場次／得分
+ * 會有出入（見 shooting-attempts-2025-26-notes.md）；本函式只取「率」類數據
+ * （3PA／FGA、USG%），不取水準類數據。
  */
+export interface AttemptData {
+  /** 每場平均出手次數（BRef per-game） */
+  fga: number; fg3a: number; fta: number;
+  /** 進階表 USG%（0–100），沒有為 null */
+  usgPct: number | null;
+  /** BRef 該季出賽場次（縮估權重用） */
+  gp: number | null;
+}
+
+/** 是否採用實測路徑（assemble.ts／enrichPlayer 以同一條件決定 tendencySource） */
+export function usesMeasuredAttempts(attempts: AttemptData | null | undefined, useMeasured = true): boolean {
+  return useMeasured && !!attempts && attempts.fga > 0;
+}
 export interface TendencyTeamContext {
   /** 同隊輪替球員依目標分鐘加權的預期總得分；未提供時以聯盟平均 112 估算 */
   teamPpg?: number;
@@ -220,23 +239,38 @@ export function computeTendencies(
   stats: SeasonStats,
   ratings: Ratings,
   teamContext?: TendencyTeamContext,
+  attempts?: AttemptData | null,
+  useMeasured = true,
 ): PlayerTendencies {
   const t = BALANCE.tendencies;
   const ppg = stats.ppg ?? 0;
   const hasStats = (stats.gp ?? 0) > 0 || ppg > 0 || (stats.mpg ?? 0) > 0;
+  const measured = usesMeasuredAttempts(attempts, useMeasured);
 
-  // ---- usage ----
-  let usage: number;
+  // ---- usage（公式估算值，先算出來；實測路徑再向真實 USG% 縮估） ----
+  let formulaUsage: number;
   if (hasStats && ppg > 0) {
     const teamPpg = teamContext?.teamPpg && teamContext.teamPpg > 0 ? teamContext.teamPpg : t.defaultTeamPpg;
-    usage = t.usageBase + t.usagePerShare * (ppg / teamPpg);
+    formulaUsage = t.usageBase + t.usagePerShare * (ppg / teamPpg);
   } else {
     // 無數據：以 Overall 估算（ratings 是位置先驗換算的，Overall 亦同）
     const overall = computeOverall(position, ratings);
-    usage = 8 + (overall - 60) * t.usageNoStatsPerOverall;
+    formulaUsage = 8 + (overall - 60) * t.usageNoStatsPerOverall;
   }
-  usage = Math.max(t.usageMin, Math.min(t.usageMax, usage));
-  if (!hasStats) usage = Math.min(usage, t.usageNoStatsMax);
+  formulaUsage = Math.max(t.usageMin, Math.min(t.usageMax, formulaUsage));
+  if (!hasStats) formulaUsage = Math.min(formulaUsage, t.usageNoStatsMax);
+
+  // 縮估權重（實測路徑）：總出手次數越多，實測佔比越高
+  const totalFga = measured ? (attempts!.fga * (attempts!.gp ?? stats.gp ?? 0)) : 0;
+  const w = measured ? totalFga / (totalFga + t.shrinkK) : 0;
+
+  let usage: number;
+  if (measured && attempts!.usgPct != null) {
+    usage = w * attempts!.usgPct + (1 - w) * formulaUsage;
+    usage = Math.max(t.usageMeasuredMin, Math.min(t.usageMeasuredMax, usage));
+  } else {
+    usage = formulaUsage;
+  }
   usage = Math.round(usage * 10) / 10;
 
   // ---- 出手比例 ----
@@ -244,32 +278,50 @@ export function computeTendencies(
   const driveSkill = (ratings.layup + ratings.drivingDunk) / 2;
   const postSkill = (ratings.postControl + ratings.closeShot) / 2;
   const pnrSkill = (ratings.layup + ratings.ballHandle) / 2;
-  let three = prior.three * skillAdj(ratings.threePoint);
-  const midRange = prior.midRange * skillAdj(ratings.midRange);
-  const drive = prior.drive * skillAdj(driveSkill);
-  const post = prior.post * skillAdj(postSkill);
-  const pickAndRoll = prior.pickAndRoll * skillAdj(pnrSkill);
-
-  if (position === 'C') {
-    // 長人三分不用先驗×能力（先驗 0.04 × 99 分能力仍會衝到 0.05，且小樣本命中率不可信），
-    // 改用命中率訊號＋硬上限：threePoint 40 分以下視為不會投（0.005），每高 1 分加 0.011，
-    // 再依 ppg 硬上限——低得分長人不管多準都 ≤ 0.02。
-    three = t.threeBase + Math.max(0, ratings.threePoint - t.threeRatingFloor) * t.threePerRating;
-    const cap = ppg < t.bigThreeCapLowPpg ? t.bigThreeCapLow
-      : ppg < t.bigThreeCapMidPpg ? t.bigThreeCapMid
-      : t.bigThreeCapHigh;
-    three = Math.min(three, cap);
+  // 先驗三分佔比：位置先驗 × 能力微調；threePoint 超過 75 以 75 計（小樣本 99 分不可信）
+  const priorThree = prior.three * skillAdj(Math.min(ratings.threePoint, t.threeRatingCap));
+  let three: number;
+  if (measured) {
+    // 實測路徑：三分佔比 = 實測 3PA／FGA 向先驗縮估；長人 ppg 硬上限不用
+    const measuredThree = attempts!.fg3a / attempts!.fga;
+    three = w * measuredThree + (1 - w) * priorThree;
+  } else {
+    // 估算路徑：維持舊公式（位置先驗 × 能力；C 另用命中率訊號＋ppg 硬上限）
+    three = priorThree;
+    if (position === 'C') {
+      three = t.threeBase + Math.max(0, ratings.threePoint - t.threeRatingFloor) * t.threePerRating;
+      const cap = ppg < t.bigThreeCapLowPpg ? t.bigThreeCapLow
+        : ppg < t.bigThreeCapMidPpg ? t.bigThreeCapMid
+        : t.bigThreeCapHigh;
+      three = Math.min(three, cap);
+    }
   }
+  three = clamp01(three);
 
-  // 正規化（加總為 1；四捨五入後把餘差補進最大項，保證精確為 1）
-  const raw = { three, midRange, drive, post, pickAndRoll };
-  const total = raw.three + raw.midRange + raw.drive + raw.post + raw.pickAndRoll;
+  // 其餘四項：位置先驗 × 能力微調，再按比例縮放到加總 (1 − 三分佔比)
+  const othersRaw = {
+    midRange: prior.midRange * skillAdj(ratings.midRange),
+    drive: prior.drive * skillAdj(driveSkill),
+    post: prior.post * skillAdj(postSkill),
+    pickAndRoll: prior.pickAndRoll * skillAdj(pnrSkill),
+  };
+  const othersTotal = othersRaw.midRange + othersRaw.drive + othersRaw.post + othersRaw.pickAndRoll;
+  const scale = othersTotal > 0 ? (1 - three) / othersTotal : 0;
+
+  // 四捨五入到千分位，把餘差補進最大項，保證五項精確加總為 1
   const keys = ['three', 'midRange', 'drive', 'post', 'pickAndRoll'] as const;
+  const raw: Record<(typeof keys)[number], number> = {
+    three,
+    midRange: othersRaw.midRange * scale,
+    drive: othersRaw.drive * scale,
+    post: othersRaw.post * scale,
+    pickAndRoll: othersRaw.pickAndRoll * scale,
+  };
   const out = {} as Record<(typeof keys)[number], number>;
   let sum = 0;
   let maxKey: (typeof keys)[number] = 'drive';
   for (const k of keys) {
-    out[k] = Math.round(clamp01(raw[k] / total) * 1000) / 1000;
+    out[k] = Math.round(clamp01(raw[k]) * 1000) / 1000;
     sum += out[k];
     if (out[k] > out[maxKey]) maxKey = k;
   }
@@ -309,7 +361,8 @@ export function enrichPlayer(raw: {
   position: Position; age: number;
   stats2025_26?: SeasonStats | null; ratings?: Partial<Ratings> | null;
   teamContext?: TendencyTeamContext;
-}): { ratings: Ratings; overall: number; potential: number; tendencies: PlayerTendencies; tendencySource: 'estimated' } {
+  attempts?: AttemptData | null; useMeasured?: boolean;
+}): { ratings: Ratings; overall: number; potential: number; tendencies: PlayerTendencies; tendencySource: 'measured' | 'estimated' } {
   const base = (() => {
     if (raw.ratings && Object.keys(raw.ratings).length >= 1) {
       const baseRatings = ratingsFromStats(raw.position, raw.stats2025_26 ?? {}, raw.age);
@@ -321,8 +374,8 @@ export function enrichPlayer(raw: {
   })();
   return {
     ...base,
-    tendencies: computeTendencies(raw.position, raw.stats2025_26 ?? {}, base.ratings, raw.teamContext),
-    tendencySource: 'estimated',
+    tendencies: computeTendencies(raw.position, raw.stats2025_26 ?? {}, base.ratings, raw.teamContext, raw.attempts ?? null, raw.useMeasured ?? true),
+    tendencySource: usesMeasuredAttempts(raw.attempts ?? null, raw.useMeasured ?? true) ? 'measured' : 'estimated',
   };
 }
 export type { Player };

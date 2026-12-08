@@ -3,6 +3,9 @@
  * 背景：舊版 sim.ts 直接拿 threePct 換算的 threePoint 能力值當出手權重，
  * Kessler（三分命中率 75%，5 場小樣本）整季投 420 顆三分；新版以傾向為主抽，
  * 命中率絕不能當出手量（見 src/lib/ratings.ts computeTendencies）。
+ * 2026-12-08 改以 BRef 2025-26 真實出手數據為主：有 FGA／3PA／USG% 者標 measured
+ * （三分佔比與 usage 以實測為主、小樣本向先驗縮估）；無數據者與 G League 來源者
+ * 標 estimated，維持舊推算（見 shooting-attempts-2025-26.json）。
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -22,31 +25,53 @@ function assertTendencySums(t: PlayerTendencies, who: string): void {
   for (const k of ['three', 'midRange', 'drive', 'post', 'pickAndRoll'] as const) {
     assert.ok(t[k] >= 0 && t[k] <= 1, `${who} ${k} 應在 0–1，實際 ${t[k]}`);
   }
-  assert.ok(t.usage >= 8 && t.usage <= 35, `${who} usage 應在 8–35，實際 ${t.usage}`);
+  assert.ok(t.usage >= 8 && t.usage <= 40, `${who} usage 應在 8–40，實際 ${t.usage}`);
 }
 
-test('名單傾向：585 人皆有 tendencies、五項加總為 1、usage 在 8–35、全部標 estimated', () => {
+test('名單傾向：585 人皆有 tendencies、五項加總為 1、usage 在 8–40、measured 464／estimated 121', () => {
   assert.equal(players.length, 585);
+  const measured = players.filter((p) => p.tendencySource === 'measured');
+  const estimated = players.filter((p) => p.tendencySource === 'estimated');
+  // 493 人有 BRef 真實出手數據，減去 G League 來源 29 人（傾向維持估算）= 464 measured；
+  // 其餘 121 人（無數據 92 人＋G League 來源 29 人）為 estimated
+  assert.equal(measured.length, 464, `measured 應為 464 人，實際 ${measured.length}`);
+  assert.equal(estimated.length, 121, `estimated 應為 121 人，實際 ${estimated.length}`);
   for (const p of players) {
     assert.ok(p.tendencies, `${p.name} 應有 tendencies`);
     assertTendencySums(p.tendencies!, p.name);
-    assert.equal(p.tendencySource, 'estimated', `${p.name} tendencySource 應為 estimated`);
     assert.ok((p.dataNotes ?? '').includes('出手傾向'), `${p.name} dataNotes 應註明傾向推算方式`);
+    if (p.tendencySource === 'measured') {
+      assert.ok((p.dataNotes ?? '').includes('真實出手數據'), `${p.name}（measured）dataNotes 應註明真實出手數據`);
+    }
+  }
+  // G League 池與依 2K 名單移入球隊的 16 人，傾向一律維持估算
+  for (const p of players) {
+    if (p.pool === 'gLeague' || (p.dataNotes ?? '').includes('已移入該隊名單')) {
+      assert.equal(p.tendencySource, 'estimated', `${p.name}（G League 來源）傾向應維持 estimated`);
+    }
   }
 });
 
-test('長人三分硬上限：Kessler／Gobert／Allen 三分佔比 ≤ 0.03，不管 threePct 多高', () => {
-  // Kessler：ppg 14.4、threePct 0.75（5 場小樣本）、threePoint 能力值 99——
-  // 命中率是準不準，不是投多少；低得分長人三分佔比必須接近零。
-  const kessler = byName.get('Walker Kessler')!;
-  assert.equal(kessler.stats2025_26?.ppg, 14.4);
-  assert.ok((kessler.stats2025_26?.threePct ?? 0) > 0.4, 'Kessler 三分命中率應很高（小樣本）');
-  assert.equal(kessler.ratings.threePoint, 99);
-  assert.ok(kessler.tendencies!.three <= 0.03, `Kessler 三分佔比應 ≤ 0.03，實際 ${kessler.tendencies!.three}`);
+test('長人三分：Gobert／Allen 維持低量；Kessler 實測路徑約 0.05–0.09（小樣本如實註明）', () => {
+  // Gobert（實測 3PA 0.1／FGA 6.5）與 Allen 維持低量；Duren 實測 0 顆三分 → 接近零。
   const gobert = byName.get('Rudy Gobert')!;
   assert.ok(gobert.tendencies!.three <= 0.03, `Gobert 三分佔比應 ≤ 0.03，實際 ${gobert.tendencies!.three}`);
   const allen = byName.get('Jarrett Allen')!;
   assert.ok(allen.tendencies!.three <= 0.03, `Allen 三分佔比應 ≤ 0.03，實際 ${allen.tendencies!.three}`);
+  const duren = byName.get('Jalen Duren')!;
+  assert.ok(duren.tendencies!.three <= 0.02, `Duren 三分佔比應 ≤ 0.02（實測 0 顆三分），實際 ${duren.tendencies!.three}`);
+  // Kessler：僅 5 場樣本，實測 1.6 顆／場（3PA／FGA 0.216）向先驗縮估 84% 後仍約 0.068；
+  // 這是小樣本如實呈現（整季約 39 顆，高於生涯水準約 16 顆／季），不是硬湊回 0.01——
+  // 樣本只有 5 場，縮估權重 w 僅 0.16，先驗拉不回來；報告須誠實註明，不改數字。
+  const kessler = byName.get('Walker Kessler')!;
+  assert.equal(kessler.stats2025_26?.ppg, 14.4);
+  assert.ok((kessler.stats2025_26?.threePct ?? 0) > 0.4, 'Kessler 三分命中率應很高（小樣本）');
+  assert.equal(kessler.ratings.threePoint, 99);
+  assert.equal(kessler.tendencySource, 'measured');
+  assert.ok(
+    kessler.tendencies!.three >= 0.05 && kessler.tendencies!.three <= 0.09,
+    `Kessler 三分佔比應在 0.05–0.09（5 場小樣本縮估後），實際 ${kessler.tendencies!.three}`,
+  );
 });
 
 test('射手三分佔比明顯高：Curry／Thompson ≥ 0.40，遠高於長人', () => {
@@ -55,9 +80,45 @@ test('射手三分佔比明顯高：Curry／Thompson ≥ 0.40，遠高於長人'
   assert.ok(curry.tendencies!.three >= 0.4, `Curry 三分佔比應 ≥ 0.40，實際 ${curry.tendencies!.three}`);
   assert.ok(klay.tendencies!.three >= 0.4, `Thompson 三分佔比應 ≥ 0.40，實際 ${klay.tendencies!.three}`);
   assert.ok(
-    curry.tendencies!.three > byName.get('Walker Kessler')!.tendencies!.three * 10,
-    'Curry 三分佔比應為 Kessler 的 10 倍以上',
+    curry.tendencies!.three > byName.get('Walker Kessler')!.tendencies!.three * 8,
+    'Curry 三分佔比應為 Kessler 的 8 倍以上',
   );
+});
+
+test('實測路徑關鍵球員：Doncic／SGA／Curry／Lopez 三分回到真實水準', () => {
+  // Doncic：實測 3PA 10.8／FGA 22.8（佔比 0.474），舊推算 12.2 顆／場 → 新傾向約 0.48，
+  // 模擬每場約 10–11 顆；usage 以真實 USG% 38.1 為主、縮估後約 37。
+  const doncic = byName.get('Luka Doncic')!;
+  assert.equal(doncic.tendencySource, 'measured');
+  assert.ok(doncic.tendencies!.three >= 0.44 && doncic.tendencies!.three <= 0.51, `Doncic 三分佔比應在 0.44–0.51，實際 ${doncic.tendencies!.three}`);
+  assert.ok(doncic.tendencies!.usage >= 35 && doncic.tendencies!.usage <= 38.1, `Doncic usage 應在 35–38.1，實際 ${doncic.tendencies!.usage}`);
+  // SGA：實測 3PA 4.4／FGA 19.4（佔比 0.227），舊推算 11.6 顆／場 → 新傾向約 0.26
+  const sga = byName.get('Shai Gilgeous-Alexander')!;
+  assert.ok(sga.tendencies!.three >= 0.22 && sga.tendencies!.three <= 0.3, `SGA 三分佔比應在 0.22–0.30，實際 ${sga.tendencies!.three}`);
+  // Curry：實測 11.3／18.6（佔比 0.608），usage 以 USG% 32.5 為主、縮估後約 30.8
+  const curry = byName.get('Stephen Curry')!;
+  assert.ok(curry.tendencies!.three >= 0.55 && curry.tendencies!.three <= 0.62, `Curry 三分佔比應在 0.55–0.62，實際 ${curry.tendencies!.three}`);
+  assert.ok(curry.tendencies!.usage >= 28 && curry.tendencies!.usage <= 32.5, `Curry usage 應在 28–32.5，實際 ${curry.tendencies!.usage}`);
+  // Lopez：實測 4.2／7.2（佔比 0.583），舊版 ppg 硬上限壓到 0.011 → 新傾向約 0.43（整季約 250 顆）
+  const lopez = byName.get('Brook Lopez')!;
+  assert.ok(lopez.tendencies!.three >= 0.35 && lopez.tendencies!.three <= 0.5, `Lopez 三分佔比應在 0.35–0.50，實際 ${lopez.tendencies!.three}`);
+});
+
+test('computeTendencies 實測路徑：大樣本取實測、小樣本縮估、useMeasured=false 走估算', () => {
+  // 大樣本 PG：FGA 20×70 場 → w 0.875，實測三分佔比 0.5 為主 → 約 0.49；usage 向 USG% 33 縮估 → 約 32.5
+  const starRatings = ratingsFromStats('PG', { gp: 70, mpg: 35, ppg: 30, rpg: 5, apg: 8, spg: 1.5, bpg: 0.4, fgPct: 0.48, threePct: 0.38, ftPct: 0.88 }, 26);
+  const tBig = computeTendencies('PG', { gp: 70, mpg: 35, ppg: 30, rpg: 5, apg: 8, spg: 1.5, bpg: 0.4, fgPct: 0.48, threePct: 0.38, ftPct: 0.88 }, starRatings, { teamPpg: 112 }, { fga: 20, fg3a: 10, fta: 8, usgPct: 33, gp: 70 });
+  assertTendencySums(tBig, '大樣本實測');
+  assert.ok(tBig.three >= 0.46 && tBig.three <= 0.52, `大樣本三分佔比應約 0.49，實際 ${tBig.three}`);
+  assert.ok(tBig.usage >= 31 && tBig.usage <= 34, `大樣本 usage 應約 32.5，實際 ${tBig.usage}`);
+  // 小樣本 C（Kessler 案例）：FGA 7.4×5 場 → w 0.16，先驗主導 → 約 0.068
+  const bigRatings = ratingsFromStats('C', { gp: 5, mpg: 30, ppg: 14.4, rpg: 10, apg: 2, spg: 0.8, bpg: 2, fgPct: 0.65, threePct: 0.75, ftPct: 0.7 }, 24);
+  const tSmall = computeTendencies('C', { gp: 5, mpg: 30, ppg: 14.4, rpg: 10, apg: 2, spg: 0.8, bpg: 2, fgPct: 0.65, threePct: 0.75, ftPct: 0.7 }, bigRatings, { teamPpg: 112 }, { fga: 7.4, fg3a: 1.6, fta: 4, usgPct: 16.5, gp: 5 });
+  assertTendencySums(tSmall, '小樣本實測');
+  assert.ok(tSmall.three >= 0.05 && tSmall.three <= 0.09, `小樣本三分佔比應在 0.05–0.09，實際 ${tSmall.three}`);
+  // 同一球員 useMeasured=false：走估算路徑，長人 ppg 硬上限 → ≤ 0.03
+  const tEst = computeTendencies('C', { gp: 5, mpg: 30, ppg: 14.4, rpg: 10, apg: 2, spg: 0.8, bpg: 2, fgPct: 0.65, threePct: 0.75, ftPct: 0.7 }, bigRatings, { teamPpg: 112 }, { fga: 7.4, fg3a: 1.6, fta: 4, usgPct: 16.5, gp: 5 }, false);
+  assert.ok(tEst.three <= 0.03, `估算路徑長人三分佔比應 ≤ 0.03，實際 ${tEst.three}`);
 });
 
 test('高得分長人放寬：Towns／Jokic 三分佔比約 0.15–0.30', () => {

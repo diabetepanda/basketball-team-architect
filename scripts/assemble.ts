@@ -107,6 +107,20 @@ const overall2kFor = (name: string): number | null => {
   if (alias) return twoKByName.get(normName(alias)) ?? null;
   return null;
 };
+// ---- 2025-26 真實出手數據（2026-12-08 研究，見 shooting-attempts-2025-26.json） ----
+// 用於 computeTendencies 實測路徑：FGA／3PA／FTA（每場平均）與 USG%（BRef 每場＋進階表）。
+// JSON 以我方名單姓名為鍵（研究時已對照別名）；先直接比對，找不到才試別名。
+// G League 來源 37 人即使 BRef 有數據也不採用（G League 數據已 ×0.5 折算，傾向維持估算路徑）。
+const attemptsRaw = JSON.parse(readFileSync('../research_notes/basketball-sim-phase1/shooting-attempts-2025-26.json', 'utf8'));
+const attemptsByName = new Map<string, any>();
+for (const a of attemptsRaw) attemptsByName.set(normName(a.name), a);
+const attemptsFor = (name: string): any | null => {
+  const n = normName(name);
+  if (attemptsByName.has(n)) return attemptsByName.get(n)!;
+  const alias = NAME_ALIASES[n];
+  if (alias) return attemptsByName.get(normName(alias)) ?? null;
+  return null;
+};
 // (4) G League 池中有 2K 球隊歸屬者（如雙向合約球員）移入該隊名單：
 //     依 2K 名單為準，他們是球隊的人，不可留在自由池子裡被別隊簽走。
 const twoKTeamByName = new Map<string, string>();
@@ -204,27 +218,34 @@ const enriched = [...rawPlayers, ...poolPlayers, ...missingPlayers].map((p: any)
   };
 });
 
-// ---- 出手傾向（2026-12-08，階段 2 修正）：usage 需要同隊輪替得分上下文，故第二遍才算 ----
-// 每隊：以 defaultRotation 排輪替 → estimateTeamPpg 算同隊預期總得分 → 逐人算 tendencies；
-// 自由球員池／G League 池無球隊，以聯盟平均 112 估算。全部標「估算」，dataNotes 註明推算方式。
-const TENDENCY_NOTE = '出手傾向以 2025-26 數據＋位置先驗估算（usage／出手比例皆為估算，見 src/lib/ratings.ts computeTendencies）';
+// ---- 出手傾向（2026-12-08，階段 2 修正；2026-12-08 改以真實出手數據為主） ----
+// usage 需要同隊輪替得分上下文，故第二遍才算：每隊以 defaultRotation 排輪替 →
+// estimateTeamPpg 算同隊預期總得分 → 逐人算 tendencies；自由球員池／G League 池無球隊，
+// 以聯盟平均 112 估算。有 BRef 真實出手數據者標 measured（三分佔比與 usage 以實測為主）；
+// 無數據者與 G League 來源者標 estimated（G League 數據已 ×0.5 折算，傾向維持估算路徑）。
+const TENDENCY_NOTE_MEASURED = '出手傾向：三分佔比與使用率以 2025-26 真實出手數據（BRef FGA／3PA／USG%）計算，標 measured；中距離／切入／低位／擋拆仍為估算（BRef 無此拆分），見 src/lib/ratings.ts computeTendencies';
+const TENDENCY_NOTE_ESTIMATED = '出手傾向以 2025-26 數據＋位置先驗估算（usage／出手比例皆為估算，見 src/lib/ratings.ts computeTendencies）';
+// G League 來源：仍在池內者 pool === 'gLeague'；已依 2K 名單移入球隊者 dataNotes 有「已移入該隊名單」
+const isGlOrigin = (p: any) => p.pool === 'gLeague' || (p.dataNotes ?? '').includes('已移入該隊名單');
+const setTendencies = (p: any, teamPpg?: number) => {
+  const att = attemptsFor(p.name);
+  const useMeasured = !isGlOrigin(p);
+  p.tendencies = computeTendencies(p.position, p.stats2025_26 ?? {}, p.ratings, teamPpg != null ? { teamPpg } : undefined, att, useMeasured);
+  const measured = !!(att && att.fga > 0 && useMeasured);
+  p.tendencySource = measured ? 'measured' : 'estimated';
+  const note = measured ? TENDENCY_NOTE_MEASURED : TENDENCY_NOTE_ESTIMATED;
+  p.dataNotes = p.dataNotes ? `${p.dataNotes}；${note}` : note;
+};
 for (const t of TEAMS_META) {
   const teamPlayers = enriched.filter((p: any) => p.teamId === t.id);
   if (teamPlayers.length === 0) continue;
   const rotation = defaultRotation(teamPlayers);
   const teamPpg = estimateTeamPpg(new Map(teamPlayers.map((p: any) => [p.id, p])), rotation);
-  for (const p of teamPlayers) {
-    p.tendencies = computeTendencies(p.position, p.stats2025_26 ?? {}, p.ratings, { teamPpg });
-    p.tendencySource = 'estimated';
-    p.dataNotes = p.dataNotes ? `${p.dataNotes}；${TENDENCY_NOTE}` : TENDENCY_NOTE;
-  }
+  for (const p of teamPlayers) setTendencies(p, teamPpg);
 }
-for (const p of enriched.filter((p: any) => !p.teamId)) {
-  p.tendencies = computeTendencies(p.position, p.stats2025_26 ?? {}, p.ratings);
-  p.tendencySource = 'estimated';
-  p.dataNotes = p.dataNotes ? `${p.dataNotes}；${TENDENCY_NOTE}` : TENDENCY_NOTE;
-}
-console.log(`出手傾向：${enriched.filter((p: any) => p.tendencies).length} 人已算（全部標 estimated）`);
+for (const p of enriched.filter((p: any) => !p.teamId)) setTendencies(p);
+const measuredCount = enriched.filter((p: any) => p.tendencySource === 'measured').length;
+console.log(`出手傾向：${enriched.filter((p: any) => p.tendencies).length} 人已算（measured ${measuredCount} 人、estimated ${enriched.length - measuredCount} 人）`);
 
 // 每隊薪資統計
 const lines: string[] = ['# 名單品質報告（階段 1）', '', `產生時間：${new Date().toISOString()}`, `球員總數：${enriched.length}`, ''];
@@ -264,6 +285,12 @@ lines.push(`- Overall 採用 2K 公開評分 ${adoptedCount} 人（標「2K」�
 lines.push(`- 全聯盟 Overall 分布：93+ ${bandCount('93+')} 人；85–92 ${bandCount('85–92')} 人；76–84 ${bandCount('76–84')} 人；68–75 ${bandCount('68–75')} 人；60–67 ${bandCount('60–67')} 人。`);
 lines.push(`- 前 20 名：${top20.map((p: any) => `${p.name} ${p.overall}`).join('、')}。`);
 lines.push('- 2K 名單補入 59 人（板凳末端／雙向／新秀），皆為雙向合約、年薪以雙向薪資估算；Batum 未出現在 2K 快艇名單上，依「不要更動球隊」指示保留在快艇，Overall 為估算。');
+const key3 = ['Luka Doncic', 'Stephen Curry', 'Shai Gilgeous-Alexander', 'Walker Kessler', 'Rudy Gobert', 'Brook Lopez', 'Jalen Duren'];
+const key3Str = key3.map((n) => { const pp = enriched.find((q: any) => q.name === n); return pp ? `${n} ${pp.tendencies.three}` : `${n} —`; }).join('、');
+lines.push('', '## 出手傾向（2026-12-08，真實出手數據）', '');
+lines.push(`- 三分佔比與使用率以 2025-26 真實出手數據計算者（measured）${measuredCount} 人，估算者 ${enriched.length - measuredCount} 人（無 BRef 數據的新秀／整季報銷／G League 來源）。來源：Basketball-Reference 每場＋進階表，見 shooting-attempts-2025-26.json（2026-12-08 查核）。`);
+lines.push(`- 關鍵球員三分佔比：${key3Str}。`);
+lines.push('- 中距離／切入／低位／擋拆四項 BRef 無拆分，仍以位置先驗＋能力值推算；FTA 已收集但不直接用於傾向（罰球由能力值與犯規邏輯處理）。');
 
 mkdirSync('data', { recursive: true });
 writeFileSync('data/roster-2026-27.json', JSON.stringify({ meta: importFile.meta, teams: TEAMS_META, players: enriched }, null, 2));

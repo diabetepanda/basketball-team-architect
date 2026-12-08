@@ -1,6 +1,6 @@
 # 籃球球隊架構模擬 — 階段 2（賽程＋比賽模擬＋排名）
 
-狀態：階段 1 已確認，階段 2 邏輯層完成（測試 65/65 通過），未做 UI／artifact。階段 3 以後（季後賽、獎項、交易、選秀、成長、傷病）尚未開始。2026-12-08 階段 2 修正（第 1 步）：出手傾向（usage＋五種出手比例，見下）與輪替硬性把關（目標分鐘總和 ≠ 240 拒絕執行）已上線。
+狀態：階段 1 已確認，階段 2 邏輯層完成（測試 67/67 通過），未做 UI／artifact。階段 3 以後（季後賽、獎項、交易、選秀、成長、傷病）尚未開始。2026-12-08 階段 2 修正第 3 步：出手傾向改以 BRef 2025-26 真實出手數據為主（measured 464 人／estimated 121 人，見下），同步兩版的基礎數據已統一。
 
 ## 檔案
 - `src/types.ts` — 完整資料模型（League／Team／Player／Contract／DraftPick／DraftProspect／Staff／Game／Season／Transaction／Award／HistoryRecord／GameEvent）；階段 2 新增 Game.quarterScores／possessions、PlayerBoxScore.offReb／defReb／plusMinus
@@ -14,7 +14,7 @@
 - `src/lib/standings.ts` — 排名＋NBA Tiebreaker＋季後賽種子（1–6 直接晉級、7–10 附加賽只顯示）
 - `src/lib/seasonStats.ts` — 球員賽季數據彙總、排行榜、聯盟平均
 - `src/lib/season.ts` — 推進（simulateDay／simulateUntil，可中途停止）
-- `tests/` — 單元測試 65 項全過（`node --test tests/validate.test.ts tests/schedule.test.ts tests/rotation.test.ts tests/sim.test.ts tests/standings.test.ts tests/tendencies.test.ts`；注意：直接傳 `tests/` 目錄會失敗，是 Node CLI 問題，須明確列出檔案）
+- `tests/` — 單元測試 67 項全過（`node --test tests/validate.test.ts tests/schedule.test.ts tests/rotation.test.ts tests/sim.test.ts tests/standings.test.ts tests/tendencies.test.ts`；注意：直接傳 `tests/` 目錄會失敗，是 Node CLI 問題，須明確列出檔案）
 - `scripts/assemble.ts` — 東西區 raw 名單 → 驗證 → 換算 → 輸出（`node scripts/assemble.ts`）
 - `scripts/calibrate-phase2.ts` — 10 季校準（`node scripts/calibrate-phase2.ts [種子...]`，預設種子 1–10；結果見 scripts/calibration-results.json）
 - `data/roster-2026-27.json`／`.csv` — 最終名單 585 人（30 隊 528 人：標準 434＋雙向 94；自由球員池 36 人；G League 池 21 人）
@@ -22,21 +22,23 @@
 - `data/QUALITY_REPORT.md` — 每隊薪資與品質報告
 - `data/roster-east-raw.json`、`roster-west-raw.json`、`roster-*-notes.md`、`east-part*.json` — 研究原始檔與筆記
 
-## 階段 2 校準結果（10 季，種子 1–10，Node 實測，2026-12-08 修正第 2 步重跑）
-整季模擬平均 3.9 秒（1230 場）。聯盟平均 15 項指標全部落在目標範圍內：得分 112.5（110–118）、回合 101.2（96–102）、FG% 47.2%（45–48%）、三分出手 36.9（33–40）、三分命中率 36.0%（34–37%）、罰球命中率 78.0%（76–80%）、籃板 44.9（42–46）、助攻 28.7（24–29）、失誤 13.3（12–15）、抄截 7.3（7–9）、阻攻 4.9（4–6）；得分王 30.9（30–35）、20+ 分球員 30.3 人（25–40）、籃板王 11.9（11–14）、助攻王 9.3（9–11）。完整表格、三分榜、逐季表、分差分布見 `~/workspace/research_notes/basketball-sim-phase1/phase2-design.md` §9，數字見 `scripts/calibration-results.json`。
-薄弱處：助攻 28.7 與 FG% 47.2% 距上限不到 1 個單位（assistRate 0.69 高於真實 NBA 約 0.62，是為拉助攻王而刻意調高）；修正後助攻王 9.3、20+ 球員 30.3 人已脫離下限邊緣。
+## 階段 2 校準結果（10 季，種子 1–10，Node 實測，2026-12-08 修正第 3 步重跑）
+整季模擬平均 3.9 秒（1230 場）。聯盟平均 15 項指標全部落在目標範圍內：得分 112.6（110–118）、回合 101.1（96–102）、FG% 47.4%（45–48%）、三分出手 36.6（33–40）、三分命中率 36.0%（34–37%）、罰球命中率 78.1%（76–80%）、籃板 44.8（42–46）、助攻 28.8（24–29）、失誤 13.3（12–15）、抄截 7.3（7–9）、阻攻 4.8（4–6）；得分王 32.8（30–35）、20+ 分球員 30.4 人（25–40）、籃板王 11.7（11–14）、助攻王 9.3（9–11）。完整表格、三分榜、逐季表、分差分布見 `~/workspace/research_notes/basketball-sim-phase1/phase2-design.md` §9，數字見 `scripts/calibration-results.json`。
+薄弱處：助攻 28.8 與 FG% 47.4% 距上限不到 1 個單位（assistRate 0.69 高於真實 NBA 約 0.62，是為拉助攻王而刻意調高）；修正後助攻王 9.3、20+ 球員 30.4 人已脫離下限邊緣。
 
-## 階段 2 修正第 2 步：分差分布與主場勝率（2026-12-08）
-- 分差分布（12,300 場）：1–5 分 24.7%、6–10 分 22.1%、11–20 分 34.7%、21–30 分 15.3%、30+ 分 3.2%（目標 3–5%）、40+ 分 0.5%、最大分差 64 分、平均勝分差 12.6 分。主場勝率合計 55.5%（目標 54–58%），逐季 52.6–58.1%。
-- 平衡調整：調前 30+ 8.7%、40+ 2.3%、最大 65 分。(1) `shotSkillSlope` 0.004→0.0028、`defenseSlope` 0.003→0.0021（效果有限，分差尾部主因是逐回合二項變異）；(2) 新增垃圾時間機制（第三節起領先 ≥20 分的進攻方命中率 ×0.78）；(3) `homeFgBoost` 0.012→0.015；(4) `usageSlope` 0.047→0.052（助攻王 8.8→9.3）。`strengthSlope` 未被程式讀取，是死設定。
-- 三分榜（10 季平均）：出手 Doncic 990.9、SGA 962.0、Cade 956.2 顆／季；命中率 Kennard 42.6%、Tyson 41.1%、Hachimura 40.6%（門檻每季平均 ≥200 次出手）。長人三分：Kessler 7.1、Gobert 2.7、Allen 3.3、Towns 257.0、Jokic 378.4 顆／季。已知偏差：Lopez 嚴重低估（6.5 vs 真實約 300 顆／季）、榜頂 Doncic 12.1 顆／場偏高，見設計文件 §9.7。
-- 測試 65/65 通過。平衡調整改判後一場測試賽打進延長賽，`tendencies.test.ts` 的寫死 240 分鐘斷言改為 240＋25×延長賽節數（sim 本身早已正確處理）。
+## 階段 2 修正第 3 步：傾向改以真實出手數據為主（2026-12-08）
+- 研究：Basketball-Reference 2025-26 每場表（FGA／3PA／FTA）＋進階表（USG%），見 `~/workspace/research_notes/basketball-sim-phase1/shooting-attempts-2025-26.json`。覆蓋率 493／585 人（84.3%）；查不到的 8 人標 null，絕不編造。
+- 重算：三分佔比＝`w × 實測(3PA/FGA) + (1−w) × 先驗`（`w = 總 FGA／(總 FGA＋200)`，先驗 threePoint 上限 75）；usage 以真實 USG% 為主（夾 [8, 40]）；其餘四項維持位置先驗 × 能力值微調。`tendencySource` 分 measured（464 人）／estimated（121 人：無數據 92 人＋G League 來源 29 人）。長人 ppg 硬上限只留給估算路徑。
+- 同步調整：`pickAndRollMinThreeTendency` 0.05→0.10、`playTypeSkillAdjSlope` 0.2→0.1。
+- 分差分布（12,300 場）：1–5 分 24.2%、6–10 分 21.9%、11–20 分 35.0%、21–30 分 15.1%、30+ 分 3.7%（目標 3–5%）、40+ 分 0.5%、最大分差 63 分、平均勝分差 12.8 分。主場勝率合計 55.9%（目標 54–58%），逐季 54.0–57.9%，10 季全部落在範圍內。
+- 三分榜（10 季平均）：出手 Doncic 1089.1、Curry 1071.0、LaMelo 916.1 顆／季；命中率 Tyson 42.7%、Kennard 41.9%、Spencer 41.5%（門檻每季平均 ≥200 次出手）。長人三分：Kessler 42.9、Gobert 7.1、Allen 12.7、Towns 360.3、Jokic 466.2、Lopez 328.1、Duren 5.5 顆／季。Lopez／Duren 修正完成；殘留偏差：榜頂 Doncic 13.3 顆／場仍高於真實 10.8，主因是模擬罰球量僅真實一半致 FGA 膨脹，屬模擬層問題，不硬壓傾向，見設計文件 §9.7 第 5 項與 §9.8。
+- 測試 67/67 通過（tendencies 新增 2 項：實測路徑關鍵球員、大小樣本縮估）。
 
-## 出手傾向（2026-12-08，階段 2 修正第 1 步）
-- 每位球員有 `tendencies`：usage（使用率 8–35）＋五種出手比例（三分／中距離／切入／低位／擋拆，加總為 1），全部標 `tendencySource: 'estimated'`，推算公式見 `src/lib/ratings.ts` computeTendencies，係數見 `BALANCE.tendencies`。
-- usage＝6＋85×（ppg／同隊輪替預期總得分）；出手比例以位置先驗為底、細項能力值輕微調節。2025-26 數據沒有 FGA／3PA 等原始次數，全部是估算，不假裝實測。
-- 關鍵約束：命中率絕不能當出手量。C 且 ppg＜15 者三分佔比上限 0.01（Kessler：三分命中率 75% 小樣本、threePoint 能力值 99，傾向三分僅 0.009，整季實測約 7 顆三分，舊版為 420 顆）；只有高得分長人（ppg≥18 且 threePoint 高，如 Towns 類型，傾向三分 0.19）才放寬到約 0.25–0.30。
-- 舊資料相容：無 tendencies 的舊存檔／舊匯入，`enrichPlayer` 與模擬端開場（`resolveTeamTendencies`）都會以 computeTendencies 即時補算，不壞檔。
+## 出手傾向（2026-12-08，階段 2 修正第 3 步）
+- 每位球員有 `tendencies`：usage（使用率）＋五種出手比例（三分／中距離／切入／低位／擋拆，加總為 1），分 `tendencySource: 'measured'`（464 人）／`'estimated'`（121 人），公式見 `src/lib/ratings.ts` computeTendencies，係數見 `BALANCE.tendencies`。
+- measured：三分佔比以 BRef 2025-26 真實 3PA／FGA 為主、向位置先驗縮估（`w = 總 FGA／(總 FGA＋200)`，先驗 threePoint 上限 75）；usage 以真實 USG% 為主（夾 [8, 40]）。estimated（無數據者＋G League 來源）：usage＝6＋85×（ppg／同隊輪替預期總得分），夾 [8, 35]；C 另有長人三分 ppg 硬上限。中距離／切入／低位／擋拆四項 BRef 無拆分，一律位置先驗 × 能力值微調。
+- 關鍵約束：命中率絕不能當出手量。Kessler：三分命中率 75%（5 場小樣本）、threePoint 能力值 99，傾向三分 0.068（縮估後），整季模擬約 43 顆三分（舊版 420 顆、硬上限版 7 顆）；仍高於生涯水準約 16 顆／季，原因是 5 場小樣本，如實註明，不硬湊。Lopez 傾向三分 0.434（舊版 0.011，整季約 328 顆，接近真實 315 顆）；Duren 0.006（舊版 0.130，整季約 5 顆）。
+- 舊資料相容：無 tendencies 的舊存檔／舊匯入，`enrichPlayer` 與模擬端開場（`resolveTeamTendencies`）都會以 computeTendencies 即時補算（走估算路徑），不壞檔。
 - 輪替硬性把關：任一隊目標分鐘總和 ≠ 240 時 `simulateGame` 拒絕執行（丟錯）；`canSimulate(plan)` 回傳 `{ ok, issues }` 供 UI 接按鈕 disabled＋提示文字。
 
 ## 名單快照

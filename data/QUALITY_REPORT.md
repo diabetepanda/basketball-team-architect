@@ -1,6 +1,6 @@
 # 名單品質報告（階段 1）
 
-產生時間：2026-12-08T06:05:51.851Z
+產生時間：2026-12-08T06:44:47.764Z
 球員總數：585
 
 | 球隊 | 人數 | 總薪資 | 狀態 | 年薪未知人數 | 最高 OVR |
@@ -56,3 +56,9 @@
 - 全聯盟 Overall 分布：93+ 13 人；85–92 45 人；76–84 234 人；68–75 292 人；60–67 1 人。
 - 前 20 名：Victor Wembanyama 98、Giannis Antetokounmpo 97、Luka Doncic 97、Shai Gilgeous-Alexander 97、Cade Cunningham 95、Jalen Brunson 95、Nikola Jokic 95、Stephen Curry 95、Anthony Edwards 95、Jayson Tatum 94、Karl-Anthony Towns 93、Tyrese Maxey 93、Kawhi Leonard 93、Donovan Mitchell 92、Anthony Davis 92、Kevin Durant 92、Devin Booker 92、Jaylen Brown 91、Scottie Barnes 91、Cooper Flagg 91。
 - 2K 名單補入 59 人（板凳末端／雙向／新秀），皆為雙向合約、年薪以雙向薪資估算；Batum 未出現在 2K 快艇名單上，依「不要更動球隊」指示保留在快艇，Overall 為估算。
+
+## 出手傾向（2026-12-08，真實出手數據）
+
+- 三分佔比與使用率以 2025-26 真實出手數據計算者（measured）464 人，估算者 121 人（無 BRef 數據的新秀／整季報銷／G League 來源）。來源：Basketball-Reference 每場＋進階表，見 shooting-attempts-2025-26.json（2026-12-08 查核）。
+- 關鍵球員三分佔比：Luka Doncic 0.477、Stephen Curry 0.586、Shai Gilgeous-Alexander 0.263、Walker Kessler 0.068、Rudy Gobert 0.019、Brook Lopez 0.434、Jalen Duren 0.006。
+- 中距離／切入／低位／擋拆四項 BRef 無拆分，仍以位置先驗＋能力值推算；FTA 已收集但不直接用於傾向（罰球由能力值與犯規邏輯處理）。

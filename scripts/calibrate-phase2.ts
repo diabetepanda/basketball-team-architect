@@ -175,6 +175,12 @@ const BALANCE_ADJUSTMENTS = [
     before: '0.25 版 10 季：30+ 2.9%（略低於 3% 下限）、主場勝率合計 54.7% 且 3 季 <54%、助攻王 8.8',
     after: '最終 10 季：30+ 3.2%、40+ 0.5%、最大 64 分、主場勝率合計 55.5%、助攻王 9.3、15 項指標全在範圍。',
   },
+  {
+    date: '2026-12-08',
+    what: '傾向改以 BRef 2025-26 真實出手數據為主（464 人 measured；見 phase2-design.md §9.1）：三分佔比＝實測 3PA／FGA 向先驗縮估（shrinkK 200），usage 以真實 USG% 為主；另 pickAndRollMinThreeTendency 0.05→0.10、playTypeSkillAdjSlope 0.2→0.1',
+    before: '舊推算版 10 季：Doncic 12.2 顆／場、Kessler 約 8 顆／季；重算後第一輪（僅換傾向）：Doncic 12.7、Kessler 74.6 顆／季——傾向對了，但模擬有效佔比仍高於傾向（skill adj＋擋拆分流重複放大），Kessler 0.068 的三分傾向在分流裡被放大成 21%',
+    after: '第二輪 10 季：Kessler 42.9 顆／季（有效佔比 0.097→0.056，擋拆外彈已攔住）、Lopez 328.1（真實約 315）、Duren 5.5、Gobert 7.1；Doncic 13.3、Curry 13.1、SGA 7.1 仍高於真實（10.8／11.3／4.4）——殘留差距來自模擬端罰球量僅真實一半（Doncic FTA 5.4 vs 10.1）致 FGA 膨脹＋有效佔比仍高於傾向，屬模擬平衡範疇，不再硬壓傾向（傾向數值本身與真實一致，見 §9.1）。15 項指標全在範圍；30+ 3.7%、40+ 0.5%、最大 63 分；主場勝率合計 55.9% 且 10 季皆在 54–58%。',
+  },
 ] as const;
 
 interface SeasonResult {

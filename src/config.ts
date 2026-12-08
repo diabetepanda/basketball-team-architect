@@ -43,12 +43,13 @@ export const BALANCE = {
       C:  { scoring: 0.26, playmaking: 0.06, defense: 0.22, rebounding: 0.22, physical: 0.14, mental: 0.10 },
     } as Record<string, Record<'scoring' | 'playmaking' | 'defense' | 'rebounding' | 'physical' | 'mental', number>>,
   },
-  // 出手傾向（階段 2 修正，見 src/lib/ratings.ts computeTendencies）
-  // 全部是「估算」：2025-26 真實數據只有場均得分／命中率，沒有 FGA／3PA／失誤等原始次數，
-  // 所以 usage 與出手比例只能推算，不能假裝是實測。
+  // 出手傾向（階段 2 修正，2026-12-08 改以真實出手數據為主，見 src/lib/ratings.ts computeTendencies）
+  // 有 2025-26 真實出手數據者（BRef FGA／3PA／USG%，見 shooting-attempts-2025-26.json）：
+  // 三分佔比與使用率以實測為主（標 measured）；無數據者（新秀／整季報銷／G League 來源）
+  // 維持推算（標 estimated）。中距離／切入／低位／擋拆四項 BRef 無拆分，一律推算。
   tendencies: {
     defaultTeamPpg: 112, // 無同隊上下文時 usage 的分母（聯盟平均每隊每場得分）
-    // usage 公式：usage = clamp(usageBase + usagePerShare × (ppg / teamPpg), usageMin, usageMax)。
+    // usage 公式（估算路徑）：usage = clamp(usageBase + usagePerShare × (ppg / teamPpg), usageMin, usageMax)。
     // 30 分得分手約 6＋85×30/112 ≈ 29；15 分約 17；8 分約 12；0 分取下限 8。
     // 係數 85（而非 100）是因為高命中率的終結型長人（如 Kessler）得分效率高、
     // 實際持球比重低於得分佔比，ppg 直接換算會高估他們的 usage。
@@ -56,6 +57,17 @@ export const BALANCE = {
     usagePerShare: 85,
     usageMin: 8,
     usageMax: 35,
+    // 實測路徑：usage 以真實 USG% 為主，夾在 [usageMeasuredMin, usageMeasuredMax]。
+    // 上限放寬到 40（Doncic 真實 USG% 38.1）；小樣本以總出手次數向公式估算值縮估。
+    usageMeasuredMin: 8,
+    usageMeasuredMax: 40,
+    // 縮估：w = 總出手次數 / (總出手次數 + shrinkK)，總出手次數 = FGA × 出賽場次（BRef 場次）。
+    // 例：Doncic 1459 次 → w 0.88（實測主導）；Kessler 37 次 → w 0.16（先驗主導）；
+    // Duren 805 次 0 顆三分 → w 0.80，實測 0 佔比可信。K = 200。
+    shrinkK: 200,
+    // 先驗三分佔比用的 threePoint 能力值上限：小樣本高命中率會把 threePoint 灌到 99
+    // （Kessler 5 場 75% → 99），絕不能讓它推高先驗；超過 75 一律以 75 計算 skillAdj。
+    threeRatingCap: 75,
     // 無出賽數據者：usage 以 Overall 估算（usage = clamp(8 + (overall−60) × 0.35, 8, 28)），
     // 75 分球員約 13、90 分約 19。
     usageNoStatsPerOverall: 0.35,
@@ -75,17 +87,15 @@ export const BALANCE = {
     // 能力值只作輕微調節，不可主導出手比例（舊 bug 就是拿 threePct 換算的能力值直接決定出手量）。
     skillAdjLow: 0.7,
     skillAdjHigh: 1.3,
-    // 長人三分（只用於 C）：three = threeBase + max(0, threePoint−40) × threePerRating，
-    // 再依 ppg 硬上限。命中率是「準不準」，不是「投多少」——
-    // Kessler 三分命中率 75%（5 場小樣本，任務背景為 48.1%）絕不能推出高三分佔比。
+    // 長人三分（只用於 C 的「估算」路徑，無真實出手數據者）：three = threeBase + max(0, threePoint−40) × threePerRating，
+    // 再依 ppg 硬上限。有真實數據者改走實測路徑（見 ratings.ts），不再用此上限。
+    // 命中率是「準不準」，不是「投多少」——Kessler 三分命中率 75%（5 場小樣本）絕不能推出高三分佔比。
     threeBase: 0.005,
     threePerRating: 0.011,
     threeRatingFloor: 40,
-    // C 三分硬上限：ppg < 15 → 0.01；15–18 → 0.10；≥ 18 → 0.30。
-    // 上限取 0.01（而非任務容許的 0.03）：實測 cap 0.02 時 Kessler 整季仍投 16 顆三分
-    // （傾向 0.017 × 約 850 次出手，含輕微能力調節），達不到「15 顆以下」的自查目標；
-    // 0.01 實測約 8 顆。真實 Kessler 約 0.2 顆／場（16 顆／季），0.01 是略低估的保守估算，
-    // 換取硬上限的可信度——小樣本命中率絕不能當出手量。
+    // C 三分硬上限（僅估算路徑）：ppg < 15 → 0.01；15–18 → 0.10；≥ 18 → 0.30。
+    // 上限取 0.01：實測 cap 0.02 時 Kessler 整季仍投 16 顆三分，達不到「15 顆以下」的自查目標；
+    // 0.01 實測約 8 顆。真實 Kessler 約 0.2 顆／場（16 顆／季），0.01 是略低估的保守估算。
     // 只有高得分長人（ppg ≥ 18 且 threePoint 高，如 Towns 類型）才放寬到約 0.25–0.30。
     bigThreeCapLowPpg: 15,
     bigThreeCapLow: 0.01,
@@ -197,12 +207,20 @@ export const BALANCE = {
     // 出手傾向 → 實際出手：能力值只作輕微調節（見 sim.ts pickPlayType）。
     // adj = clamp(1 + playTypeSkillAdjSlope × (skill−75)/25, 0.8, 1.2)，
     // 能力值 99 的球員該項權重最多 ×1.2，絕不能再像舊版那樣讓中鋒因三分能力值高就亂投三分。
-    playTypeSkillAdjSlope: 0.2,
+    // 2026-12-08 由 0.2 降為 0.1：傾向本身已含能力微調（computeTendencies 的 skillAdj，
+    // 0.7–1.3），模擬端再調一次是重複計算——實測有效三分佔比比傾向高 10–43%
+    // （Kessler 0.068→0.097、SGA 0.263→0.315、Doncic 0.477→0.522），
+    // 斜率減半後 adj 範圍約 0.9–1.1，更貼近「輕微調節」的設計原意。
+    playTypeSkillAdjSlope: 0.1,
     playTypeSkillAdjLow: 0.8,
     playTypeSkillAdjHigh: 1.2,
     // 擋拆後分流：三分傾向低於此值的球員，擋拆後不外彈投三分（只切入／中距離），
     // 避免不會投三分的長人靠擋拆分流偷到三分出手。
-    pickAndRollMinThreeTendency: 0.05,
+    // 2026-12-08 由 0.05 升為 0.10：分流會把三分佔比重正規化（Kessler 的 0.068
+    // 在分流裡變成 21%，等於每 5 次擋拆就外彈 1 次），0.05 的門檻攔不住 0.068 的
+    // Kessler；0.10 攔住 Maluach／Sabonis／Kessler／Zion 等非射手，Sengun（0.102）
+    // 與 Queen（0.100）剛好保留，stretch big（Lopez 0.434、Towns 0.254）不受影響。
+    pickAndRollMinThreeTendency: 0.1,
   },
   // 交易 AI 防作弊（階段 5 用，階段 1 先定數字）
   trade: {
