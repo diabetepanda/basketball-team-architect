@@ -83,6 +83,7 @@ export interface Player {
   yearsInTeam: number;
   ratings: Ratings;
   overall: number; potential: number; /** 0–99；potential 是「球探眼中的上限估計」，非真值 */
+  overallSource?: '2K' | 'estimated'; /** Overall 來源：2K = 採用 2K 公開評分；estimated = 我方公式估算 */
   badges: Badge[];
   // 狀態（階段 7/8 才會大幅變動，階段 1 先給預設值）
   health: 'healthy' | 'injured' | 'dayToDay';

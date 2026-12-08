@@ -95,11 +95,11 @@ test('小樣本修正：高上場時間的傷病球季不應被大幅打折（20
   assert.ok(computeOverall('SG', tiny) < 80, `3 場小樣本 OVR ${computeOverall('SG', tiny)} 應 < 80`);
 });
 
-test('Overall 校準：巨星數據應算出 90+，角色球員在 70 上下（2026-12-07 實測回歸）', () => {
+test('Overall 校準：巨星數據應算出 90+，角色球員在 70 上下（2026-12-08 分位數校準回歸）', () => {
   const jokic = ratingsFromStats('C', { gp: 65, mpg: 34.8, ppg: 27.7, rpg: 12.9, apg: 10.7, spg: 1.4, bpg: 0.8, fgPct: 0.569, threePct: 0.38, ftPct: 0.831 }, 31);
   const jokicOvr = computeOverall('C', jokic);
   assert.ok(jokicOvr >= 90, `Jokic OVR ${jokicOvr} 應 ≥ 90`);
-  assert.ok(jokicOvr <= 97, `Jokic OVR ${jokicOvr} 應 ≤ 97`);
+  assert.ok(jokicOvr <= 98, `Jokic OVR ${jokicOvr} 應 ≤ 98（新校準上限 98；2K 給他 95）`);
   const bench = ratingsFromStats('SG', { gp: 70, mpg: 12, ppg: 4, rpg: 1.5, apg: 1, spg: 0.4, bpg: 0.1, fgPct: 0.41, threePct: 0.31, ftPct: 0.72 }, 26);
   const benchOvr = computeOverall('SG', bench);
   assert.ok(benchOvr >= 55 && benchOvr <= 78, `板凳 OVR ${benchOvr} 應在 55–78`);
@@ -123,11 +123,11 @@ test('薪資檢查：三條線判斷正確（2026-27 官方數字）', () => {
 
 test('自由球員池／G League 池：74 人、teamId 皆 null、無重複 id、G League 折算合理（2026-12-07）', () => {
   const d = JSON.parse(readFileSync('data/roster-2026-27.json', 'utf8'));
-  assert.equal(d.players.length, 527, `總人數應為 527，實際 ${d.players.length}`);
+  assert.equal(d.players.length, 586, `總人數應為 586（527＋2K 補入 59），實際 ${d.players.length}`);
   const pool = d.players.filter((p: any) => p.teamId == null);
-  assert.equal(pool.length, 74, `池內人數應為 74，實際 ${pool.length}`);
+  assert.equal(pool.length, 58, `池內人數應為 58（74 減 16 名依 2K 名單移入球隊），實際 ${pool.length}`);
   assert.equal(pool.filter((p: any) => p.pool === 'freeAgent').length, 36, '自由球員應為 36 人（37 減 Batum）');
-  assert.equal(pool.filter((p: any) => p.pool === 'gLeague').length, 38, 'G League 應為 38 人（41 減 3 名兩池重複）');
+  assert.equal(pool.filter((p: any) => p.pool === 'gLeague').length, 22, 'G League 應為 22 人（38 減 16 名依 2K 名單移入球隊）');
   assert.equal(new Set(d.players.map((p: any) => p.id)).size, d.players.length, '全聯盟 id 不可重複');
   assert.equal(d.players.filter((p: any) => p.name === 'Nicolas Batum').length, 1, 'Batum 只應出現一次（快艇）');
   assert.ok(pool.every((p: any) => p.dataSource === 'estimated' && p.contractType === 'freeAgent'), '池內球員皆為 estimated／freeAgent');
@@ -135,6 +135,53 @@ test('自由球員池／G League 池：74 人、teamId 皆 null、無重複 id�
   assert.ok(Math.max(...gl.map((p: any) => p.overall)) < 90, `G League 折算後最高 OVR 應 < 90，實際 ${Math.max(...gl.map((p: any) => p.overall))}`);
   const whitehead = pool.find((p: any) => p.name === 'Dariq Whitehead');
   assert.ok(whitehead.overall < 85, `Whitehead 6 場小樣本 OVR ${whitehead.overall} 應 < 85`);
+});
+
+test('2K Overall 採用：Kessler／Sexton／Pritchard 對上 2K 值並標 2K；Batum 為估算（2026-12-08）', () => {
+  const d = JSON.parse(readFileSync('data/roster-2026-27.json', 'utf8'));
+  const byName = new Map(d.players.map((p: any) => [p.name, p]));
+  const kessler = byName.get('Walker Kessler');
+  assert.equal(kessler.overall, 84, `Kessler OVR 應為 2K 的 84，實際 ${kessler.overall}`);
+  assert.equal(kessler.overallSource, '2K');
+  assert.equal(byName.get('Collin Sexton').overall, 77);
+  assert.equal(byName.get('Collin Sexton').overallSource, '2K');
+  assert.equal(byName.get('Payton Pritchard').overall, 80);
+  assert.equal(byName.get('Victor Wembanyama').overall, 98);
+  assert.equal(byName.get('Victor Wembanyama').overallSource, '2K');
+  const batum = byName.get('Nicolas Batum');
+  assert.equal(batum.teamId, 'LAC', 'Batum 依指示保留在快艇');
+  assert.equal(batum.overallSource, 'estimated', 'Batum 無 2K 值，Overall 為估算');
+  const adopted = d.players.filter((p: any) => p.overallSource === '2K').length;
+  assert.equal(adopted, 527, `採用 2K 的應為 527 人（452 名單＋59 補入＋16 名 G League 移入球隊），實際 ${adopted}`);
+  const estimated = d.players.filter((p: any) => p.overallSource === 'estimated').length;
+  assert.equal(estimated, 59, `估算的應為 59 人（自由球員 36＋G League 22＋Batum），實際 ${estimated}`);
+  // 依 2K 名單移入球隊的 G League 球員：不得再留在自由池子裡
+  const moved = d.players.filter((p: any) => p.teamId != null && (p.dataNotes ?? '').includes('已移入該隊名單'));
+  assert.equal(moved.length, 16, `依 2K 移入球隊的應為 16 人，實際 ${moved.length}`);
+  assert.ok(moved.every((p: any) => p.contractType === 'twoWay'), '移入球隊者皆為雙向合約');
+  // 全聯盟分布應貼近 2K：93+ 約 13 人、中位數約 76
+  const ovrs = d.players.map((p: any) => p.overall).sort((a: number, b: number) => a - b);
+  assert.equal(ovrs.filter((o: number) => o >= 93).length, 13, '93+ 應為 13 人');
+  assert.ok(ovrs[Math.floor(ovrs.length / 2)] >= 74 && ovrs[Math.floor(ovrs.length / 2)] <= 77, `中位數應約 76，實際 ${ovrs[Math.floor(ovrs.length / 2)]}`);
+  assert.ok(Math.min(...ovrs) >= 55, '最低 Overall 不應低於 55');
+});
+
+test('中文譯名：全名單皆為繁體、無簡體專用字；隊名英文欄位正確（2026-12-08）', () => {
+  const d = JSON.parse(readFileSync('data/roster-2026-27.json', 'utf8'));
+  // 簡體專用字（繁體無此寫法）；卡、托、范為繁簡同形，不列入
+  const simpOnly = '马亚罗凯汤韦锡萨达乌兹约纳乔卢诺谢贾麦奥图尔历库东兰发龙国说语运远连这还进过认让适';
+  const bad: string[] = [];
+  for (const p of d.players) {
+    for (const ch of (p.nameZh ?? '')) if (simpOnly.includes(ch)) bad.push(`${p.name}:${p.nameZh}(${ch})`);
+  }
+  for (const t of d.teams) {
+    for (const ch of (t.nameZh ?? '')) if (simpOnly.includes(ch)) bad.push(`TEAM ${t.id}:${t.nameZh}(${ch})`);
+  }
+  assert.equal(bad.length, 0, `仍有簡體字：${bad.slice(0, 10).join('、')}`);
+  assert.ok(d.players.every((p: any) => p.nameZh), '每位球員都應有中文譯名');
+  assert.equal(d.teams.find((t: any) => t.id === 'WAS').name, 'Washington Wizards');
+  assert.equal(d.teams.find((t: any) => t.id === 'MEM').name, 'Memphis Grizzlies');
+  assert.equal(d.teams.find((t: any) => t.id === 'MEM').nameZh, '曼菲斯灰熊');
 });
 
 test('資料完整性：30 隊、東西區各 15 隊、每隊 id 唯一', () => {

@@ -4,7 +4,7 @@
  */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { validateRosterImport } from '../src/lib/validate.ts';
-import { enrichPlayer } from '../src/lib/ratings.ts';
+import { enrichPlayer, estimatePotential } from '../src/lib/ratings.ts';
 import { BALANCE, TEAMS_META } from '../src/config.ts';
 
 /** 雙向合約球員（研究筆記點名，不佔 15 人名單） */
@@ -77,35 +77,109 @@ for (const g of glRaw) {
 }
 console.log(`自由球員池 ${poolPlayers.filter((p) => p.pool === 'freeAgent').length} 人／G League 池 ${poolPlayers.filter((p) => p.pool === 'gLeague').length} 人`);
 
+// ---- 2K Overall 採用＋中文譯名（2026-12-08，使用者要求） ----
+// (1) 2K 名單（data/2k-roster-2026-27.json，527 人）：球隊與我方名單 0 差異，無人需更動球隊；
+//     Overall 有 2K 值的直接採用並標「2K」，無 2K 值的才用我方公式估算並標「估算」。
+//     細項能力值不抄 2K，仍由我方公式從真實數據換算並標「估算」。
+const normName = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/’/g, "'").replace(/\./g, '').replace(/-/g, ' ').replace(/\s+/g, ' ').trim();
+// 姓名寫法差異對照（我方寫法 → 2K 寫法，見 2k-roster-diff.md；同人不同拼寫）
+const NAME_ALIASES: Record<string, string> = {
+  'alex sarr': 'alexandre sarr', 'nic claxton': 'nicolas claxton', 'robert williams': 'robert williams iii',
+  'bobby portis': 'bobby portis jr.', 'christian anderson jr': 'christian anderson', 'ron holland ii': 'ron holland',
+  'mo bamba': 'mohamed bamba', 'bub carrington': 'carlton carrington', 'bronny james': 'bronny james jr.',
+  'svi mykhailiuk': 'sviatoslav mykhailiuk',
+};
+const twoKRaw = JSON.parse(readFileSync('data/2k-roster-2026-27.json', 'utf8'));
+const twoKByName = new Map<string, number>();
+for (const k of twoKRaw) twoKByName.set(normName(k.name), k.overall2k);
+const overall2kFor = (name: string): number | null => {
+  const n = normName(name);
+  if (twoKByName.has(n)) return twoKByName.get(n)!;
+  const alias = NAME_ALIASES[n];
+  if (alias) return twoKByName.get(normName(alias)) ?? null;
+  return null;
+};
+// (4) G League 池中有 2K 球隊歸屬者（如雙向合約球員）移入該隊名單：
+//     依 2K 名單為準，他們是球隊的人，不可留在自由池子裡被別隊簽走。
+const twoKTeamByName = new Map<string, string>();
+for (const k of twoKRaw) twoKTeamByName.set(normName(k.name), k.team);
+let movedToTeams = 0;
+for (const p of poolPlayers) {
+  if (p.pool !== 'gLeague') continue;
+  const n = normName(p.name);
+  const team = twoKTeamByName.get(n) ?? (NAME_ALIASES[n] ? twoKTeamByName.get(normName(NAME_ALIASES[n])) : undefined);
+  if (!team) continue;
+  p.teamId = team; p.contractType = 'twoWay'; p.pool = undefined;
+  p.dataNotes = `${p.dataNotes}；2K 名單顯示為 ${team} 雙向合約，已移入該隊名單`;
+  movedToTeams++;
+}
+console.log(`G League 池 ${movedToTeams} 人依 2K 名單移入球隊（雙向合約）`);
+// (2) 2K 有、我方缺的 59 名板凳末端／雙向／新秀（data/2k-missing-58.json，實為 59 人，見其 notes）：
+//     以雙向合約補入，無出賽數據故細項以位置先驗估算，Overall 採用 2K 值，年薪以雙向薪資估算。
+const missingRaw = JSON.parse(readFileSync('data/2k-missing-58.json', 'utf8'));
+const slugify = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['’.]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const missingPlayers: any[] = missingRaw.map((m: any) => ({
+  id: `${m.team}-${slugify(m.name)}`, teamId: m.team, name: m.name, nameZh: null,
+  position: m.position, secondaryPositions: [], jersey: null, age: m.age, heightCm: m.heightCm,
+  weightKg: estWeight(m.position, m.heightCm), wingspanCm: null, hand: null, nationality: 'unknown',
+  draftYear: null, draftPick: null, yearsInTeam: 0, stats2025_26: null, contract: null,
+  salary2026_27: null, contractYearsRemaining: null, playerOption: false, teamOption: false,
+  noTradeClause: false, guaranteed: false, contractType: 'twoWay',
+  dataNotes: `2K 名單補入（2026-12-08）；無 2025-26 出賽數據，細項能力值以位置先驗估算；Overall 採用 2K 公開評分；年薪未知，以雙向薪資估算；體重以位置 BMI 估算`,
+}));
+console.log(`2K 缺失補入 ${missingPlayers.length} 人（雙向合約）`);
+// (3) 台灣繁體譯名（data/namezh-tw-2026-12-08.json，527 人＋30 隊；59 名新球員譯名另見 data/2k-missing-58-namezh.json）
+const nameZhRaw = JSON.parse(readFileSync('data/namezh-tw-2026-12-08.json', 'utf8'));
+const nameZhById = new Map<string, string>(nameZhRaw.players.map((p: any) => [p.id, p.nameZh]));
+const teamZhById = new Map<string, string>(nameZhRaw.teams.map((t: any) => [t.teamId, t.nameZh]));
+let missingZh = new Map<string, string>();
+try {
+  const mz = JSON.parse(readFileSync('data/2k-missing-58-namezh.json', 'utf8'));
+  missingZh = new Map(mz.map((p: any) => [p.name, p.nameZh]));
+} catch { console.log('  2k-missing-58-namezh.json 尚未就緒，59 名新球員 nameZh 先留 null'); }
+
 const importFile = {
   meta: { leagueName: 'NBA', season: 2026, exportedAt: new Date().toISOString().slice(0, 10), source: 'Basketball-Reference / Spotrac / ESPN（見 roster-*-notes.md）' },
-  teams: TEAMS_META,
-  players: [...rawPlayers, ...poolPlayers],
+  teams: TEAMS_META.map((t) => ({ ...t, nameZh: teamZhById.get(t.id) ?? t.nameZh })),
+  players: [...rawPlayers, ...poolPlayers, ...missingPlayers],
 };
 const v = validateRosterImport(importFile);
 console.log(`驗證：ok=${v.ok}，teams=${v.teamCount}，players=${v.playerCount}，issues=${v.issues.length}`);
 for (const i of v.issues) console.log(`  [${i.level}] ${i.field}：${i.message}`);
 if (!v.ok) { console.error('驗證失敗，停止組裝（先修 raw 檔再重跑）。'); process.exit(1); }
 
-const enriched = [...rawPlayers, ...poolPlayers].map((p: any) => {
+const enriched = [...rawPlayers, ...poolPlayers, ...missingPlayers].map((p: any) => {
+  // 台灣繁體譯名：對照表為準；59 名新球員用另表；都沒有就保留原值
+  const nameZh = nameZhById.get(p.id) ?? missingZh.get(p.name) ?? p.nameZh ?? null;
+  // 2K Overall 採用：有 2K 值就直接用（標「2K」），沒有才用我方公式（標「估算」）；potential 依最終 Overall 重算
+  const adopt2k = (overall: number) => {
+    const o2k = overall2kFor(p.name);
+    return o2k != null
+      ? { overall: o2k, overallSource: '2K' as const, potential: estimatePotential(o2k, p.age) }
+      : { overall, overallSource: 'estimated' as const, potential: estimatePotential(overall, p.age) };
+  };
   // 自由球員池／G League 池：無合約、無年薪，dataSource 固定 estimated，保留研究註記
   if (p.contractType === 'freeAgent') {
-    const { ratings, overall, potential } = enrichPlayer({ position: p.position, age: p.age, stats2025_26: p.stats2025_26 ?? null, ratings: p.ratings ?? null });
-    return { ...p, ratings, overall, potential, dataSource: 'estimated', dataNotes: p.dataNotes ?? null, salary2026_27: null };
+    const { ratings, overall } = enrichPlayer({ position: p.position, age: p.age, stats2025_26: p.stats2025_26 ?? null, ratings: p.ratings ?? null });
+    const adopted = adopt2k(overall);
+    return { ...p, nameZh, ratings, ...adopted, dataSource: 'estimated', dataNotes: p.dataNotes ?? null, salary2026_27: null };
   }
-  const { ratings, overall, potential } = enrichPlayer({ position: p.position, age: p.age, stats2025_26: p.stats2025_26 ?? null, ratings: p.ratings ?? null });
+  const { ratings, overall } = enrichPlayer({ position: p.position, age: p.age, stats2025_26: p.stats2025_26 ?? null, ratings: p.ratings ?? null });
+  const adopted = adopt2k(overall);
   const salaryKnown = typeof p.salary2026_27 === 'number';
   const contractType = p.contractType ?? (salaryKnown ? 'standard' : 'twoWay');
   const stats = p.stats2025_26 ?? {};
   const noStats = ['ppg', 'rpg', 'apg'].every((k) => stats[k] == null);
   const notes = [
+    p.dataNotes ?? null,
     salaryKnown ? null : '年薪未查到，暫以底薪估算',
     noStats ? '2025-26 無出賽數據（新秀／整季報銷／海外回歸），能力值以位置先驗估算，可能低估' : null,
   ].filter(Boolean).join('；');
   return {
     ...p,
+    nameZh,
     contractType,
-    ratings, overall, potential,
+    ratings, ...adopted,
     dataSource: salaryKnown && !noStats ? 'verified' : noStats ? 'estimated' : 'unknown',
     dataNotes: notes || null,
     salary2026_27: salaryKnown ? p.salary2026_27 : BALANCE.salary.twoWaySalary,
@@ -141,14 +215,23 @@ lines.push('', '## 自由球員池／G League 池（2026-12-07）', '');
 lines.push(`- 自由球員 ${faPool.length} 人，最高 OVR ${faTop ? `${faTop.name} ${faTop.overall}` : '—'}；G League ${glPool.length} 人，最高 OVR ${glTop ? `${glTop.name} ${glTop.overall}` : '—'}。`);
 lines.push('- 自由球員以 NBA 2025-26 數據換算；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；兩池球員體重以位置 BMI 估算，皆標「估算」。');
 lines.push('- 排除：Batum 已在快艇名單內；Sochan／Orlando Robinson／Trey Alexander 兩池同名，保留自由球員版（NBA 數據）。');
+const band = (o: number) => o >= 93 ? '93+' : o >= 85 ? '85–92' : o >= 76 ? '76–84' : o >= 68 ? '68–75' : '60–67';
+const bandCount = (b: string) => enriched.filter((p: any) => band(p.overall) === b).length;
+const top20 = [...enriched].sort((a: any, b: any) => b.overall - a.overall).slice(0, 20);
+const adoptedCount = enriched.filter((p: any) => p.overallSource === '2K').length;
+lines.push('', '## 2K Overall 採用（2026-12-08）', '');
+lines.push(`- Overall 採用 2K 公開評分 ${adoptedCount} 人（標「2K」），我方估算 ${enriched.length - adoptedCount} 人（標「估算」）；細項能力值皆為我方估算。`);
+lines.push(`- 全聯盟 Overall 分布：93+ ${bandCount('93+')} 人；85–92 ${bandCount('85–92')} 人；76–84 ${bandCount('76–84')} 人；68–75 ${bandCount('68–75')} 人；60–67 ${bandCount('60–67')} 人。`);
+lines.push(`- 前 20 名：${top20.map((p: any) => `${p.name} ${p.overall}`).join('、')}。`);
+lines.push('- 2K 名單補入 59 人（板凳末端／雙向／新秀），皆為雙向合約、年薪以雙向薪資估算；Batum 未出現在 2K 快艇名單上，依「不要更動球隊」指示保留在快艇，Overall 為估算。');
 
 mkdirSync('data', { recursive: true });
 writeFileSync('data/roster-2026-27.json', JSON.stringify({ meta: importFile.meta, teams: TEAMS_META, players: enriched }, null, 2));
-const header = 'id,teamId,name,nameZh,position,secondaryPositions,jersey,age,heightCm,weightKg,wingspanCm,hand,nationality,draftYear,draftPick,yearsInTeam,salary2026_27,contractYearsRemaining,playerOption,teamOption,noTradeClause,guaranteed,gp,mpg,ppg,rpg,apg,spg,bpg,fgPct,threePct,ftPct,overall,potential';
+const header = 'id,teamId,name,nameZh,position,secondaryPositions,jersey,age,heightCm,weightKg,wingspanCm,hand,nationality,draftYear,draftPick,yearsInTeam,salary2026_27,contractYearsRemaining,playerOption,teamOption,noTradeClause,guaranteed,gp,mpg,ppg,rpg,apg,spg,bpg,fgPct,threePct,ftPct,overall,overallSource,pool,potential';
 const csv = [header, ...enriched.map((p: any) => {
   const s = p.stats2025_26 ?? {};
   const q = (v: unknown) => v == null ? '' : String(v);
-  return [p.id, p.teamId, `"${p.name}"`, q(p.nameZh), p.position, (p.secondaryPositions ?? []).join('|'), q(p.jersey), p.age, p.heightCm, p.weightKg, q(p.wingspanCm), q(p.hand), q(p.nationality), q(p.draftYear), q(p.draftPick), q(p.yearsInTeam), p.salary2026_27, q(p.contractYearsRemaining), p.playerOption ?? '', p.teamOption ?? '', p.noTradeClause ?? '', p.guaranteed ?? '', q(s.gp), q(s.mpg), q(s.ppg), q(s.rpg), q(s.apg), q(s.spg), q(s.bpg), q(s.fgPct), q(s.threePct), q(s.ftPct), p.overall, p.potential].join(',');
+  return [p.id, p.teamId, `"${p.name}"`, q(p.nameZh), p.position, (p.secondaryPositions ?? []).join('|'), q(p.jersey), p.age, p.heightCm, p.weightKg, q(p.wingspanCm), q(p.hand), q(p.nationality), q(p.draftYear), q(p.draftPick), q(p.yearsInTeam), p.salary2026_27, q(p.contractYearsRemaining), p.playerOption ?? '', p.teamOption ?? '', p.noTradeClause ?? '', p.guaranteed ?? '', q(s.gp), q(s.mpg), q(s.ppg), q(s.rpg), q(s.apg), q(s.spg), q(s.bpg), q(s.fgPct), q(s.threePct), q(s.ftPct), p.overall, q(p.overallSource), q(p.pool), p.potential].join(',');
 })].join('\n');
 writeFileSync('data/roster-2026-27.csv', csv);
 writeFileSync('data/QUALITY_REPORT.md', lines.join('\n'));

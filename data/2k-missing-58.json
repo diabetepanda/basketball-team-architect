@@ -1,0 +1,415 @@
+[
+  {
+    "name": "Walter Clayton Jr.",
+    "team": "DAL",
+    "position": "PG",
+    "age": 23,
+    "heightCm": 193
+  },
+  {
+    "name": "Javon Small",
+    "team": "MEM",
+    "position": "PG",
+    "age": 23,
+    "heightCm": 185
+  },
+  {
+    "name": "Ryan Nembhard",
+    "team": "DEN",
+    "position": "PG",
+    "age": 23,
+    "heightCm": 180
+  },
+  {
+    "name": "Braden Smith",
+    "team": "IND",
+    "position": "PG",
+    "age": 23,
+    "heightCm": 183
+  },
+  {
+    "name": "Jalen Slawson",
+    "team": "IND",
+    "position": "SF",
+    "age": 27,
+    "heightCm": 201
+  },
+  {
+    "name": "Kam Jones",
+    "team": "MIL",
+    "position": "SG",
+    "age": 24,
+    "heightCm": 193
+  },
+  {
+    "name": "Micah Peavy",
+    "team": "OKC",
+    "position": "SG",
+    "age": 25,
+    "heightCm": 201
+  },
+  {
+    "name": "Leaky Black",
+    "team": "SAC",
+    "position": "SF",
+    "age": 27,
+    "heightCm": 198
+  },
+  {
+    "name": "Jett Howard",
+    "team": "DAL",
+    "position": "SF",
+    "age": 23,
+    "heightCm": 203
+  },
+  {
+    "name": "Graham Ike",
+    "team": "GSW",
+    "position": "C",
+    "age": 24,
+    "heightCm": 206
+  },
+  {
+    "name": "Julian Phillips",
+    "team": "HOU",
+    "position": "SF",
+    "age": 23,
+    "heightCm": 198
+  },
+  {
+    "name": "Tacko Fall",
+    "team": "PHI",
+    "position": "C",
+    "age": 30,
+    "heightCm": 229
+  },
+  {
+    "name": "Duop Reath",
+    "team": "PHX",
+    "position": "C",
+    "age": 30,
+    "heightCm": 206
+  },
+  {
+    "name": "Jonathan Mogbo",
+    "team": "SAC",
+    "position": "PF",
+    "age": 25,
+    "heightCm": 206
+  },
+  {
+    "name": "Tristan Vukcevic",
+    "team": "WAS",
+    "position": "C",
+    "age": 23,
+    "heightCm": 213
+  },
+  {
+    "name": "Jahmai Mashack",
+    "team": "MEM",
+    "position": "SG",
+    "age": 24,
+    "heightCm": 193
+  },
+  {
+    "name": "Bryce Hopkins",
+    "team": "DEN",
+    "position": "SF",
+    "age": 24,
+    "heightCm": 201
+  },
+  {
+    "name": "Elijah Harkless",
+    "team": "DET",
+    "position": "SG",
+    "age": 26,
+    "heightCm": 191
+  },
+  {
+    "name": "Cam Christie",
+    "team": "LAC",
+    "position": "SG",
+    "age": 21,
+    "heightCm": 196
+  },
+  {
+    "name": "Richie Saunders",
+    "team": "MEM",
+    "position": "SG",
+    "age": 25,
+    "heightCm": 196
+  },
+  {
+    "name": "Kevin McCullar Jr.",
+    "team": "TOR",
+    "position": "SF",
+    "age": 25,
+    "heightCm": 198
+  },
+  {
+    "name": "Malachi Smith",
+    "team": "TOR",
+    "position": "SG",
+    "age": 27,
+    "heightCm": 193
+  },
+  {
+    "name": "Tobi Lawal",
+    "team": "DAL",
+    "position": "PF",
+    "age": 23,
+    "heightCm": 203
+  },
+  {
+    "name": "Ugonna Onyenso",
+    "team": "DET",
+    "position": "C",
+    "age": 23,
+    "heightCm": 211
+  },
+  {
+    "name": "Malevy Leons",
+    "team": "GSW",
+    "position": "SF",
+    "age": 27,
+    "heightCm": 206
+  },
+  {
+    "name": "Brooks Barnhizer",
+    "team": "OKC",
+    "position": "SG",
+    "age": 24,
+    "heightCm": 196
+  },
+  {
+    "name": "Izaiyah Nelson",
+    "team": "ORL",
+    "position": "PF",
+    "age": 23,
+    "heightCm": 208
+  },
+  {
+    "name": "Felix Okpara",
+    "team": "WAS",
+    "position": "C",
+    "age": 22,
+    "heightCm": 211
+  },
+  {
+    "name": "Ja'Kobi Gillespie",
+    "team": "SAS",
+    "position": "PG",
+    "age": 22,
+    "heightCm": 185
+  },
+  {
+    "name": "Maliq Brown",
+    "team": "SAS",
+    "position": "PF",
+    "age": 23,
+    "heightCm": 206
+  },
+  {
+    "name": "Kylan Boswell",
+    "team": "CHA",
+    "position": "PG",
+    "age": 21,
+    "heightCm": 188
+  },
+  {
+    "name": "Michael Ajayi",
+    "team": "CHA",
+    "position": "SF",
+    "age": 23,
+    "heightCm": 201
+  },
+  {
+    "name": "Tobe Awaka",
+    "team": "CHI",
+    "position": "PF",
+    "age": 22,
+    "heightCm": 203
+  },
+  {
+    "name": "Jordan Hawkins",
+    "team": "CHI",
+    "position": "SG",
+    "age": 24,
+    "heightCm": 196
+  },
+  {
+    "name": "Ernest Udeh Jr.",
+    "team": "CLE",
+    "position": "C",
+    "age": 22,
+    "heightCm": 211
+  },
+  {
+    "name": "Zack Austin",
+    "team": "CLE",
+    "position": "SG",
+    "age": 25,
+    "heightCm": 196
+  },
+  {
+    "name": "Quadir Copeland",
+    "team": "HOU",
+    "position": "PG",
+    "age": 23,
+    "heightCm": 198
+  },
+  {
+    "name": "Baba Miller",
+    "team": "LAC",
+    "position": "SF",
+    "age": 22,
+    "heightCm": 211
+  },
+  {
+    "name": "Jalen Pickett",
+    "team": "LAC",
+    "position": "SG",
+    "age": 27,
+    "heightCm": 188
+  },
+  {
+    "name": "Nick Martinelli",
+    "team": "LAC",
+    "position": "SF",
+    "age": 22,
+    "heightCm": 201
+  },
+  {
+    "name": "Arthur Kaluma",
+    "team": "LAL",
+    "position": "PF",
+    "age": 24,
+    "heightCm": 201
+  },
+  {
+    "name": "Carson Cooper",
+    "team": "LAL",
+    "position": "PF",
+    "age": 22,
+    "heightCm": 211
+  },
+  {
+    "name": "Chris Manon",
+    "team": "LAL",
+    "position": "SG",
+    "age": 24,
+    "heightCm": 193
+  },
+  {
+    "name": "Lawson Lovering",
+    "team": "MEM",
+    "position": "C",
+    "age": 23,
+    "heightCm": 213
+  },
+  {
+    "name": "Tre Donaldson",
+    "team": "MIA",
+    "position": "PG",
+    "age": 22,
+    "heightCm": 191
+  },
+  {
+    "name": "Vladislav Goldin",
+    "team": "MIA",
+    "position": "C",
+    "age": 25,
+    "heightCm": 213
+  },
+  {
+    "name": "Rocco Zikarsky",
+    "team": "MIN",
+    "position": "C",
+    "age": 20,
+    "heightCm": 221
+  },
+  {
+    "name": "Julian Reese",
+    "team": "NOP",
+    "position": "C",
+    "age": 23,
+    "heightCm": 206
+  },
+  {
+    "name": "Jaron Pierre Jr.",
+    "team": "NOP",
+    "position": "SG",
+    "age": 24,
+    "heightCm": 196
+  },
+  {
+    "name": "Malik Dia",
+    "team": "NOP",
+    "position": "PF",
+    "age": 22,
+    "heightCm": 206
+  },
+  {
+    "name": "Jaden Akins",
+    "team": "NYK",
+    "position": "SG",
+    "age": 23,
+    "heightCm": 193
+  },
+  {
+    "name": "Tyler Nickel",
+    "team": "NYK",
+    "position": "SF",
+    "age": 23,
+    "heightCm": 201
+  },
+  {
+    "name": "Josh Dix",
+    "team": "OKC",
+    "position": "SG",
+    "age": 22,
+    "heightCm": 198
+  },
+  {
+    "name": "Alex Morales",
+    "team": "ORL",
+    "position": "PG",
+    "age": 29,
+    "heightCm": 198
+  },
+  {
+    "name": "Rayan Rupert",
+    "team": "PHI",
+    "position": "SF",
+    "age": 22,
+    "heightCm": 201
+  },
+  {
+    "name": "Jayson Kent",
+    "team": "POR",
+    "position": "SF",
+    "age": 24,
+    "heightCm": 203
+  },
+  {
+    "name": "Nate Bittle",
+    "team": "TOR",
+    "position": "C",
+    "age": 23,
+    "heightCm": 213
+  },
+  {
+    "name": "Jonas Aidoo",
+    "team": "UTA",
+    "position": "C",
+    "age": 23,
+    "heightCm": 211
+  },
+  {
+    "name": "Jamir Watkins",
+    "team": "WAS",
+    "position": "SG",
+    "age": 25,
+    "heightCm": 198
+  }
+]

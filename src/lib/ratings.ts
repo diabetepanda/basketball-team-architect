@@ -133,8 +133,28 @@ function categoryAvg(r: Ratings, keys: (keyof Ratings)[]): number {
  * 讓分布接近真實 2K  spread（巨星 93–96、先發 80–88、輪替 70–79、板凳末端 55–68）。
  * 校準只動 Overall，不動任何單項能力值；公式與錨點寫死在這裡，可重現。
  */
+/**
+ * Overall 校準（2026-12-08 第三次校準，取代舊線性公式）：
+ * 舊公式 55 + (raw-57)*1.82 把角色球員普遍推上 85+（Kessler 92、Sexton 85、Pritchard 86），
+ * 與 2K 公開評分對不上。新公式是分位數對照：以 442 名同時有我方 raw 值與 2K Overall 的球員為錨點，
+ * 取 2K 各區間切點對應的 raw 值作轉折點，分段線性對照（見下表），使估算值的分布貼近 2K 的分布。
+ * 錨點（raw → Overall）：55→60、57→66、66.9→76、73.5→85、76.8→93、80.1→98。
+ * 注意：單調對照修不了個別球員的偏差（Kessler 的 raw 本來就高，對照後仍約 92）；
+ * 球隊名單球員的 Overall 直接採用 2K 值（標「2K」），本公式只用於無 2K 值的估算球員（自由球員／G League 池等）。
+ */
+const CALIBRATION_ANCHORS: Array<[number, number]> = [
+  [55, 60], [57, 66], [66.9, 76], [73.5, 85], [76.8, 93], [80.1, 98],
+];
 export function calibrateOverall(raw: number): number {
-  return clamp(Math.round(55 + (raw - 57) * 1.82), 55, 97);
+  const pts = CALIBRATION_ANCHORS;
+  if (raw <= pts[0][0]) return pts[0][1];
+  for (let i = 1; i < pts.length; i++) {
+    if (raw <= pts[i][0]) {
+      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+      return clamp(Math.round(y0 + ((raw - x0) / (x1 - x0)) * (y1 - y0)), 55, 98);
+    }
+  }
+  return 98;
 }
 
 export function computeOverall(pos: Position, r: Ratings): number {

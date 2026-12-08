@@ -1,0 +1,2637 @@
+[
+  {
+    "name": "Jalen Johnson",
+    "overall2k": 87,
+    "team": "ATL"
+  },
+  {
+    "name": "Dyson Daniels",
+    "overall2k": 84,
+    "team": "ATL"
+  },
+  {
+    "name": "Nickeil Alexander-Walker",
+    "overall2k": 84,
+    "team": "ATL"
+  },
+  {
+    "name": "C.J. McCollum",
+    "overall2k": 82,
+    "team": "ATL"
+  },
+  {
+    "name": "Onyeka Okongwu",
+    "overall2k": 81,
+    "team": "ATL"
+  },
+  {
+    "name": "Aaron Wiggins",
+    "overall2k": 78,
+    "team": "ATL"
+  },
+  {
+    "name": "Luguentz Dort",
+    "overall2k": 77,
+    "team": "ATL"
+  },
+  {
+    "name": "Jock Landale",
+    "overall2k": 76,
+    "team": "ATL"
+  },
+  {
+    "name": "Corey Kispert",
+    "overall2k": 75,
+    "team": "ATL"
+  },
+  {
+    "name": "Kingston Flemings",
+    "overall2k": 75,
+    "team": "ATL"
+  },
+  {
+    "name": "Zuby Ejiofor",
+    "overall2k": 74,
+    "team": "ATL"
+  },
+  {
+    "name": "Asa Newell",
+    "overall2k": 73,
+    "team": "ATL"
+  },
+  {
+    "name": "Dorian Finney-Smith",
+    "overall2k": 73,
+    "team": "ATL"
+  },
+  {
+    "name": "Mouhamed Gueye",
+    "overall2k": 72,
+    "team": "ATL"
+  },
+  {
+    "name": "Jalen Wilson",
+    "overall2k": 71,
+    "team": "ATL"
+  },
+  {
+    "name": "Henri Veesaar",
+    "overall2k": 70,
+    "team": "ATL"
+  },
+  {
+    "name": "RayJ Dennis",
+    "overall2k": 69,
+    "team": "ATL"
+  },
+  {
+    "name": "Rafael Castro",
+    "overall2k": 68,
+    "team": "ATL"
+  },
+  {
+    "name": "Julius Randle",
+    "overall2k": 84,
+    "team": "BKN"
+  },
+  {
+    "name": "Michael Porter Jr.",
+    "overall2k": 84,
+    "team": "BKN"
+  },
+  {
+    "name": "Day’Ron Sharpe",
+    "overall2k": 79,
+    "team": "BKN"
+  },
+  {
+    "name": "Mikel Brown Jr.",
+    "overall2k": 78,
+    "team": "BKN"
+  },
+  {
+    "name": "Nolan Traore",
+    "overall2k": 78,
+    "team": "BKN"
+  },
+  {
+    "name": "Egor Demin",
+    "overall2k": 77,
+    "team": "BKN"
+  },
+  {
+    "name": "Moritz Wagner",
+    "overall2k": 76,
+    "team": "BKN"
+  },
+  {
+    "name": "Danny Wolf",
+    "overall2k": 75,
+    "team": "BKN"
+  },
+  {
+    "name": "Noah Clowney",
+    "overall2k": 75,
+    "team": "BKN"
+  },
+  {
+    "name": "Terance Mann",
+    "overall2k": 75,
+    "team": "BKN"
+  },
+  {
+    "name": "Josh Minott",
+    "overall2k": 74,
+    "team": "BKN"
+  },
+  {
+    "name": "Keon Ellis",
+    "overall2k": 74,
+    "team": "BKN"
+  },
+  {
+    "name": "Ben Saraf",
+    "overall2k": 73,
+    "team": "BKN"
+  },
+  {
+    "name": "Chaney Johnson",
+    "overall2k": 72,
+    "team": "BKN"
+  },
+  {
+    "name": "Drake Powell",
+    "overall2k": 72,
+    "team": "BKN"
+  },
+  {
+    "name": "Grant Nelson",
+    "overall2k": 71,
+    "team": "BKN"
+  },
+  {
+    "name": "Joshua Jefferson",
+    "overall2k": 70,
+    "team": "BKN"
+  },
+  {
+    "name": "Tyler Bilodeau",
+    "overall2k": 69,
+    "team": "BKN"
+  },
+  {
+    "name": "Jayson Tatum",
+    "overall2k": 94,
+    "team": "BOS"
+  },
+  {
+    "name": "Paul George",
+    "overall2k": 84,
+    "team": "BOS"
+  },
+  {
+    "name": "Derrick White",
+    "overall2k": 82,
+    "team": "BOS"
+  },
+  {
+    "name": "Neemias Queta",
+    "overall2k": 80,
+    "team": "BOS"
+  },
+  {
+    "name": "Payton Pritchard",
+    "overall2k": 80,
+    "team": "BOS"
+  },
+  {
+    "name": "Mitchell Robinson",
+    "overall2k": 79,
+    "team": "BOS"
+  },
+  {
+    "name": "Jordan Walsh",
+    "overall2k": 77,
+    "team": "BOS"
+  },
+  {
+    "name": "Baylor Scheierman",
+    "overall2k": 76,
+    "team": "BOS"
+  },
+  {
+    "name": "Luka Garza",
+    "overall2k": 76,
+    "team": "BOS"
+  },
+  {
+    "name": "Mike Conley",
+    "overall2k": 76,
+    "team": "BOS"
+  },
+  {
+    "name": "Sam Hauser",
+    "overall2k": 76,
+    "team": "BOS"
+  },
+  {
+    "name": "Devin Carter",
+    "overall2k": 75,
+    "team": "BOS"
+  },
+  {
+    "name": "Hugo Gonzalez",
+    "overall2k": 75,
+    "team": "BOS"
+  },
+  {
+    "name": "Chris Cenac Jr.",
+    "overall2k": 71,
+    "team": "BOS"
+  },
+  {
+    "name": "Ron Harper Jr.",
+    "overall2k": 71,
+    "team": "BOS"
+  },
+  {
+    "name": "Amari Williams",
+    "overall2k": 69,
+    "team": "BOS"
+  },
+  {
+    "name": "Dillon Mitchell",
+    "overall2k": 68,
+    "team": "BOS"
+  },
+  {
+    "name": "Kon Knueppel",
+    "overall2k": 84,
+    "team": "CHA"
+  },
+  {
+    "name": "Brandon Miller",
+    "overall2k": 83,
+    "team": "CHA"
+  },
+  {
+    "name": "Naz Reid",
+    "overall2k": 82,
+    "team": "CHA"
+  },
+  {
+    "name": "Coby White",
+    "overall2k": 80,
+    "team": "CHA"
+  },
+  {
+    "name": "Moussa Diabate",
+    "overall2k": 80,
+    "team": "CHA"
+  },
+  {
+    "name": "Grayson Allen",
+    "overall2k": 79,
+    "team": "CHA"
+  },
+  {
+    "name": "Ryan Kalkbrenner",
+    "overall2k": 78,
+    "team": "CHA"
+  },
+  {
+    "name": "Dennis Schroder",
+    "overall2k": 76,
+    "team": "CHA"
+  },
+  {
+    "name": "Christian Anderson",
+    "overall2k": 75,
+    "team": "CHA"
+  },
+  {
+    "name": "Grant Williams",
+    "overall2k": 75,
+    "team": "CHA"
+  },
+  {
+    "name": "Tidjane Salaun",
+    "overall2k": 74,
+    "team": "CHA"
+  },
+  {
+    "name": "Hannes Steinbach",
+    "overall2k": 73,
+    "team": "CHA"
+  },
+  {
+    "name": "Royce O'Neale",
+    "overall2k": 73,
+    "team": "CHA"
+  },
+  {
+    "name": "Sion James",
+    "overall2k": 73,
+    "team": "CHA"
+  },
+  {
+    "name": "Liam McNeeley",
+    "overall2k": 71,
+    "team": "CHA"
+  },
+  {
+    "name": "P.J. Hall",
+    "overall2k": 70,
+    "team": "CHA"
+  },
+  {
+    "name": "Kylan Boswell",
+    "overall2k": 68,
+    "team": "CHA"
+  },
+  {
+    "name": "Michael Ajayi",
+    "overall2k": 68,
+    "team": "CHA"
+  },
+  {
+    "name": "Josh Giddey",
+    "overall2k": 83,
+    "team": "CHI"
+  },
+  {
+    "name": "Norman Powell",
+    "overall2k": 83,
+    "team": "CHI"
+  },
+  {
+    "name": "Caleb Wilson",
+    "overall2k": 82,
+    "team": "CHI"
+  },
+  {
+    "name": "Matas Buzelis",
+    "overall2k": 82,
+    "team": "CHI"
+  },
+  {
+    "name": "Jalen Smith",
+    "overall2k": 80,
+    "team": "CHI"
+  },
+  {
+    "name": "Nicolas Claxton",
+    "overall2k": 79,
+    "team": "CHI"
+  },
+  {
+    "name": "Tre Jones",
+    "overall2k": 79,
+    "team": "CHI"
+  },
+  {
+    "name": "Buddy Hield",
+    "overall2k": 77,
+    "team": "CHI"
+  },
+  {
+    "name": "Isaac Okoro",
+    "overall2k": 75,
+    "team": "CHI"
+  },
+  {
+    "name": "Patrick Williams",
+    "overall2k": 75,
+    "team": "CHI"
+  },
+  {
+    "name": "Zach Collins",
+    "overall2k": 75,
+    "team": "CHI"
+  },
+  {
+    "name": "Leonard Miller",
+    "overall2k": 74,
+    "team": "CHI"
+  },
+  {
+    "name": "Noa Essengue",
+    "overall2k": 74,
+    "team": "CHI"
+  },
+  {
+    "name": "Jordan Hawkins",
+    "overall2k": 73,
+    "team": "CHI"
+  },
+  {
+    "name": "Dailyn Swain",
+    "overall2k": 71,
+    "team": "CHI"
+  },
+  {
+    "name": "Jaylin Sellers",
+    "overall2k": 69,
+    "team": "CHI"
+  },
+  {
+    "name": "Tobe Awaka",
+    "overall2k": 68,
+    "team": "CHI"
+  },
+  {
+    "name": "Donovan Mitchell",
+    "overall2k": 92,
+    "team": "CLE"
+  },
+  {
+    "name": "Evan Mobley",
+    "overall2k": 87,
+    "team": "CLE"
+  },
+  {
+    "name": "James Harden",
+    "overall2k": 85,
+    "team": "CLE"
+  },
+  {
+    "name": "Jarrett Allen",
+    "overall2k": 84,
+    "team": "CLE"
+  },
+  {
+    "name": "Meleek Thomas",
+    "overall2k": 78,
+    "team": "CLE"
+  },
+  {
+    "name": "Peyton Watson",
+    "overall2k": 78,
+    "team": "CLE"
+  },
+  {
+    "name": "Mario Hezonja",
+    "overall2k": 77,
+    "team": "CLE"
+  },
+  {
+    "name": "Sam Merrill",
+    "overall2k": 76,
+    "team": "CLE"
+  },
+  {
+    "name": "Tyrese Proctor",
+    "overall2k": 76,
+    "team": "CLE"
+  },
+  {
+    "name": "Jaylon Tyson",
+    "overall2k": 75,
+    "team": "CLE"
+  },
+  {
+    "name": "Thomas Bryant",
+    "overall2k": 75,
+    "team": "CLE"
+  },
+  {
+    "name": "Craig Porter Jr.",
+    "overall2k": 72,
+    "team": "CLE"
+  },
+  {
+    "name": "Nae’Qwan Tomlin",
+    "overall2k": 71,
+    "team": "CLE"
+  },
+  {
+    "name": "Norchad Omier",
+    "overall2k": 71,
+    "team": "CLE"
+  },
+  {
+    "name": "Ernest Udeh Jr.",
+    "overall2k": 68,
+    "team": "CLE"
+  },
+  {
+    "name": "Khalifa Diop",
+    "overall2k": 68,
+    "team": "CLE"
+  },
+  {
+    "name": "Zack Austin",
+    "overall2k": 68,
+    "team": "CLE"
+  },
+  {
+    "name": "Cooper Flagg",
+    "team": "DAL",
+    "overall2k": 91
+  },
+  {
+    "name": "Kyrie Irving",
+    "team": "DAL",
+    "overall2k": 87
+  },
+  {
+    "name": "P.J. Washington",
+    "team": "DAL",
+    "overall2k": 80
+  },
+  {
+    "name": "Daniel Gafford",
+    "team": "DAL",
+    "overall2k": 79
+  },
+  {
+    "name": "Dereck Lively II",
+    "team": "DAL",
+    "overall2k": 79
+  },
+  {
+    "name": "Naji Marshall",
+    "team": "DAL",
+    "overall2k": 79
+  },
+  {
+    "name": "Santi Aldama",
+    "team": "DAL",
+    "overall2k": 78
+  },
+  {
+    "name": "Zaccharie Risacher",
+    "team": "DAL",
+    "overall2k": 78
+  },
+  {
+    "name": "Morez Johnson Jr.",
+    "team": "DAL",
+    "overall2k": 76
+  },
+  {
+    "name": "Walter Clayton Jr.",
+    "team": "DAL",
+    "overall2k": 76
+  },
+  {
+    "name": "Caleb Martin",
+    "team": "DAL",
+    "overall2k": 75
+  },
+  {
+    "name": "Max Christie",
+    "team": "DAL",
+    "overall2k": 75
+  },
+  {
+    "name": "Marcus Sasser",
+    "team": "DAL",
+    "overall2k": 73
+  },
+  {
+    "name": "Jett Howard",
+    "team": "DAL",
+    "overall2k": 71
+  },
+  {
+    "name": "Moussa Cisse",
+    "team": "DAL",
+    "overall2k": 71
+  },
+  {
+    "name": "Tarik Biberovic",
+    "team": "DAL",
+    "overall2k": 71
+  },
+  {
+    "name": "Sergio De Larrea",
+    "team": "DAL",
+    "overall2k": 70
+  },
+  {
+    "name": "Tobi Lawal",
+    "team": "DAL",
+    "overall2k": 69
+  },
+  {
+    "name": "Nikola Jokic",
+    "overall2k": 95,
+    "team": "DEN"
+  },
+  {
+    "name": "Jamal Murray",
+    "overall2k": 91,
+    "team": "DEN"
+  },
+  {
+    "name": "Aaron Gordon",
+    "overall2k": 80,
+    "team": "DEN"
+  },
+  {
+    "name": "Cameron Johnson",
+    "overall2k": 79,
+    "team": "DEN"
+  },
+  {
+    "name": "Christian Braun",
+    "overall2k": 79,
+    "team": "DEN"
+  },
+  {
+    "name": "DeMar DeRozan",
+    "overall2k": 77,
+    "team": "DEN"
+  },
+  {
+    "name": "Marvin Bagley III",
+    "overall2k": 76,
+    "team": "DEN"
+  },
+  {
+    "name": "Trevon Brazile",
+    "overall2k": 76,
+    "team": "DEN"
+  },
+  {
+    "name": "Julian Strawther",
+    "overall2k": 75,
+    "team": "DEN"
+  },
+  {
+    "name": "Cam Whitmore",
+    "overall2k": 73,
+    "team": "DEN"
+  },
+  {
+    "name": "Tyus Jones",
+    "overall2k": 73,
+    "team": "DEN"
+  },
+  {
+    "name": "Ryan Nembhard",
+    "overall2k": 72,
+    "team": "DEN"
+  },
+  {
+    "name": "Spencer Jones",
+    "overall2k": 72,
+    "team": "DEN"
+  },
+  {
+    "name": "Alpha Diallo",
+    "overall2k": 71,
+    "team": "DEN"
+  },
+  {
+    "name": "DaRon Holmes II",
+    "overall2k": 71,
+    "team": "DEN"
+  },
+  {
+    "name": "Zeke Nnaji",
+    "overall2k": 71,
+    "team": "DEN"
+  },
+  {
+    "name": "Bryce Hopkins",
+    "overall2k": 70,
+    "team": "DEN"
+  },
+  {
+    "name": "Cade Cunningham",
+    "overall2k": 95,
+    "team": "DET"
+  },
+  {
+    "name": "Ausar Thompson",
+    "overall2k": 86,
+    "team": "DET"
+  },
+  {
+    "name": "Jalen Duren",
+    "overall2k": 85,
+    "team": "DET"
+  },
+  {
+    "name": "Duncan Robinson",
+    "overall2k": 81,
+    "team": "DET"
+  },
+  {
+    "name": "Daniss Jenkins",
+    "overall2k": 80,
+    "team": "DET"
+  },
+  {
+    "name": "John Collins",
+    "overall2k": 80,
+    "team": "DET"
+  },
+  {
+    "name": "Isaiah Joe",
+    "overall2k": 79,
+    "team": "DET"
+  },
+  {
+    "name": "Paul Reed",
+    "overall2k": 79,
+    "team": "DET"
+  },
+  {
+    "name": "Kevin Huerter",
+    "overall2k": 78,
+    "team": "DET"
+  },
+  {
+    "name": "Javonte Green",
+    "overall2k": 76,
+    "team": "DET"
+  },
+  {
+    "name": "Ron Holland",
+    "overall2k": 75,
+    "team": "DET"
+  },
+  {
+    "name": "Taurean Prince",
+    "overall2k": 74,
+    "team": "DET"
+  },
+  {
+    "name": "Ebuka Okorie",
+    "overall2k": 71,
+    "team": "DET"
+  },
+  {
+    "name": "Elijah Harkless",
+    "overall2k": 70,
+    "team": "DET"
+  },
+  {
+    "name": "Isaac Jones",
+    "overall2k": 70,
+    "team": "DET"
+  },
+  {
+    "name": "Tolu Smith",
+    "overall2k": 69,
+    "team": "DET"
+  },
+  {
+    "name": "Ugonna Onyenso",
+    "overall2k": 69,
+    "team": "DET"
+  },
+  {
+    "name": "Chaz Lanier",
+    "overall2k": 68,
+    "team": "DET"
+  },
+  {
+    "name": "Stephen Curry",
+    "overall2k": 95,
+    "team": "GSW"
+  },
+  {
+    "name": "Jimmy Butler",
+    "overall2k": 85,
+    "team": "GSW"
+  },
+  {
+    "name": "Yaxel Lendeborg",
+    "overall2k": 83,
+    "team": "GSW"
+  },
+  {
+    "name": "Brandin Podziemski",
+    "overall2k": 81,
+    "team": "GSW"
+  },
+  {
+    "name": "Kristaps Porzingis",
+    "overall2k": 81,
+    "team": "GSW"
+  },
+  {
+    "name": "Draymond Green",
+    "overall2k": 79,
+    "team": "GSW"
+  },
+  {
+    "name": "Brandon Williams",
+    "overall2k": 78,
+    "team": "GSW"
+  },
+  {
+    "name": "De’Anthony Melton",
+    "overall2k": 77,
+    "team": "GSW"
+  },
+  {
+    "name": "Al Horford",
+    "overall2k": 76,
+    "team": "GSW"
+  },
+  {
+    "name": "Charles Bassey",
+    "overall2k": 76,
+    "team": "GSW"
+  },
+  {
+    "name": "Moses Moody",
+    "overall2k": 76,
+    "team": "GSW"
+  },
+  {
+    "name": "Gui Santos",
+    "overall2k": 75,
+    "team": "GSW"
+  },
+  {
+    "name": "Will Richard",
+    "overall2k": 75,
+    "team": "GSW"
+  },
+  {
+    "name": "Gary Payton II",
+    "overall2k": 74,
+    "team": "GSW"
+  },
+  {
+    "name": "L.J. Cryer",
+    "overall2k": 72,
+    "team": "GSW"
+  },
+  {
+    "name": "Georges Niang",
+    "overall2k": 71,
+    "team": "GSW"
+  },
+  {
+    "name": "Graham Ike",
+    "overall2k": 71,
+    "team": "GSW"
+  },
+  {
+    "name": "Malevy Leons",
+    "overall2k": 69,
+    "team": "GSW"
+  },
+  {
+    "name": "Kevin Durant",
+    "team": "HOU",
+    "overall2k": 92
+  },
+  {
+    "name": "Alperen Sengun",
+    "team": "HOU",
+    "overall2k": 91
+  },
+  {
+    "name": "Amen Thompson",
+    "team": "HOU",
+    "overall2k": 87
+  },
+  {
+    "name": "Jabari Smith Jr.",
+    "team": "HOU",
+    "overall2k": 82
+  },
+  {
+    "name": "Fred VanVleet",
+    "team": "HOU",
+    "overall2k": 81
+  },
+  {
+    "name": "Tari Eason",
+    "team": "HOU",
+    "overall2k": 79
+  },
+  {
+    "name": "Reed Sheppard",
+    "team": "HOU",
+    "overall2k": 78
+  },
+  {
+    "name": "Marcus Smart",
+    "team": "HOU",
+    "overall2k": 77
+  },
+  {
+    "name": "Bogdan Bogdanovic",
+    "team": "HOU",
+    "overall2k": 76
+  },
+  {
+    "name": "Clint Capela",
+    "team": "HOU",
+    "overall2k": 74
+  },
+  {
+    "name": "Steven Adams",
+    "team": "HOU",
+    "overall2k": 74
+  },
+  {
+    "name": "Jae’Sean Tate",
+    "team": "HOU",
+    "overall2k": 72
+  },
+  {
+    "name": "Julian Phillips",
+    "team": "HOU",
+    "overall2k": 71
+  },
+  {
+    "name": "Oscar Tshiebwe",
+    "team": "HOU",
+    "overall2k": 71
+  },
+  {
+    "name": "Bruce Thornton",
+    "team": "HOU",
+    "overall2k": 70
+  },
+  {
+    "name": "Isaiah Crawford",
+    "team": "HOU",
+    "overall2k": 68
+  },
+  {
+    "name": "Quadir Copeland",
+    "team": "HOU",
+    "overall2k": 68
+  },
+  {
+    "name": "Tyrese Haliburton",
+    "overall2k": 90,
+    "team": "IND"
+  },
+  {
+    "name": "Pascal Siakam",
+    "overall2k": 88,
+    "team": "IND"
+  },
+  {
+    "name": "Ivica Zubac",
+    "overall2k": 84,
+    "team": "IND"
+  },
+  {
+    "name": "Andrew Nembhard",
+    "overall2k": 80,
+    "team": "IND"
+  },
+  {
+    "name": "Obi Toppin",
+    "overall2k": 79,
+    "team": "IND"
+  },
+  {
+    "name": "T.J. McConnell",
+    "overall2k": 79,
+    "team": "IND"
+  },
+  {
+    "name": "Kelly Oubre Jr.",
+    "overall2k": 78,
+    "team": "IND"
+  },
+  {
+    "name": "Aaron Nesmith",
+    "overall2k": 77,
+    "team": "IND"
+  },
+  {
+    "name": "Jarace Walker",
+    "overall2k": 77,
+    "team": "IND"
+  },
+  {
+    "name": "Jay Huff",
+    "overall2k": 76,
+    "team": "IND"
+  },
+  {
+    "name": "Quenton Jackson",
+    "overall2k": 75,
+    "team": "IND"
+  },
+  {
+    "name": "Ben Sheppard",
+    "overall2k": 73,
+    "team": "IND"
+  },
+  {
+    "name": "Kobe Brown",
+    "overall2k": 73,
+    "team": "IND"
+  },
+  {
+    "name": "Braden Smith",
+    "overall2k": 72,
+    "team": "IND"
+  },
+  {
+    "name": "Jalen Slawson",
+    "overall2k": 72,
+    "team": "IND"
+  },
+  {
+    "name": "Johnny Furphy",
+    "overall2k": 72,
+    "team": "IND"
+  },
+  {
+    "name": "Larry Nance Jr.",
+    "overall2k": 72,
+    "team": "IND"
+  },
+  {
+    "name": "Darius Garland",
+    "overall2k": 84,
+    "team": "LAC"
+  },
+  {
+    "name": "Brandon Ingram",
+    "overall2k": 83,
+    "team": "LAC"
+  },
+  {
+    "name": "Brook Lopez",
+    "overall2k": 79,
+    "team": "LAC"
+  },
+  {
+    "name": "Rui Hachimura",
+    "overall2k": 79,
+    "team": "LAC"
+  },
+  {
+    "name": "Derrick Jones Jr.",
+    "overall2k": 78,
+    "team": "LAC"
+  },
+  {
+    "name": "Keaton Wagler",
+    "overall2k": 78,
+    "team": "LAC"
+  },
+  {
+    "name": "Isaiah Jackson",
+    "overall2k": 77,
+    "team": "LAC"
+  },
+  {
+    "name": "Kris Dunn",
+    "overall2k": 77,
+    "team": "LAC"
+  },
+  {
+    "name": "Max Strus",
+    "overall2k": 77,
+    "team": "LAC"
+  },
+  {
+    "name": "Bradley Beal",
+    "overall2k": 76,
+    "team": "LAC"
+  },
+  {
+    "name": "Gradey Dick",
+    "overall2k": 75,
+    "team": "LAC"
+  },
+  {
+    "name": "Kobe Sanders",
+    "overall2k": 75,
+    "team": "LAC"
+  },
+  {
+    "name": "Jordan Miller",
+    "overall2k": 74,
+    "team": "LAC"
+  },
+  {
+    "name": "Baba Miller",
+    "overall2k": 73,
+    "team": "LAC"
+  },
+  {
+    "name": "Jalen Pickett",
+    "overall2k": 73,
+    "team": "LAC"
+  },
+  {
+    "name": "Yanic Konan Niederhauser",
+    "overall2k": 73,
+    "team": "LAC"
+  },
+  {
+    "name": "Cam Christie",
+    "overall2k": 70,
+    "team": "LAC"
+  },
+  {
+    "name": "Nick Martinelli",
+    "overall2k": 68,
+    "team": "LAC"
+  },
+  {
+    "name": "Luka Doncic",
+    "overall2k": 97,
+    "team": "LAL"
+  },
+  {
+    "name": "Austin Reaves",
+    "overall2k": 89,
+    "team": "LAL"
+  },
+  {
+    "name": "Walker Kessler",
+    "overall2k": 84,
+    "team": "LAL"
+  },
+  {
+    "name": "Quentin Grimes",
+    "overall2k": 78,
+    "team": "LAL"
+  },
+  {
+    "name": "Collin Sexton",
+    "overall2k": 77,
+    "team": "LAL"
+  },
+  {
+    "name": "Jake LaRavia",
+    "overall2k": 77,
+    "team": "LAL"
+  },
+  {
+    "name": "Matisse Thybulle",
+    "overall2k": 77,
+    "team": "LAL"
+  },
+  {
+    "name": "Sandro Mamukelashvili",
+    "overall2k": 77,
+    "team": "LAL"
+  },
+  {
+    "name": "Ziaire Williams",
+    "overall2k": 77,
+    "team": "LAL"
+  },
+  {
+    "name": "Jarred Vanderbilt",
+    "overall2k": 75,
+    "team": "LAL"
+  },
+  {
+    "name": "Jaden Hardy",
+    "overall2k": 73,
+    "team": "LAL"
+  },
+  {
+    "name": "Cameron Carr",
+    "overall2k": 72,
+    "team": "LAL"
+  },
+  {
+    "name": "Kevon Looney",
+    "overall2k": 71,
+    "team": "LAL"
+  },
+  {
+    "name": "Adou Thiero",
+    "overall2k": 70,
+    "team": "LAL"
+  },
+  {
+    "name": "Bronny James Jr.",
+    "overall2k": 70,
+    "team": "LAL"
+  },
+  {
+    "name": "Arthur Kaluma",
+    "overall2k": 68,
+    "team": "LAL"
+  },
+  {
+    "name": "Carson Cooper",
+    "overall2k": 68,
+    "team": "LAL"
+  },
+  {
+    "name": "Chris Manon",
+    "overall2k": 68,
+    "team": "LAL"
+  },
+  {
+    "name": "Ty Jerome",
+    "team": "MEM",
+    "overall2k": 86
+  },
+  {
+    "name": "Cedric Coward",
+    "team": "MEM",
+    "overall2k": 85
+  },
+  {
+    "name": "Cameron Boozer",
+    "team": "MEM",
+    "overall2k": 84
+  },
+  {
+    "name": "Cam Spencer",
+    "team": "MEM",
+    "overall2k": 80
+  },
+  {
+    "name": "Zach Edey",
+    "team": "MEM",
+    "overall2k": 80
+  },
+  {
+    "name": "Isaiah Stewart",
+    "team": "MEM",
+    "overall2k": 79
+  },
+  {
+    "name": "Jaylen Wells",
+    "team": "MEM",
+    "overall2k": 79
+  },
+  {
+    "name": "Jerami Grant",
+    "team": "MEM",
+    "overall2k": 78
+  },
+  {
+    "name": "G.G. Jackson",
+    "team": "MEM",
+    "overall2k": 77
+  },
+  {
+    "name": "Javon Small",
+    "team": "MEM",
+    "overall2k": 76
+  },
+  {
+    "name": "Scotty Pippen Jr.",
+    "team": "MEM",
+    "overall2k": 76
+  },
+  {
+    "name": "Kris Murray",
+    "team": "MEM",
+    "overall2k": 75
+  },
+  {
+    "name": "Olivier-Maxence Prosper",
+    "team": "MEM",
+    "overall2k": 75
+  },
+  {
+    "name": "Quinten Post",
+    "team": "MEM",
+    "overall2k": 75
+  },
+  {
+    "name": "Taylor Hendricks",
+    "team": "MEM",
+    "overall2k": 75
+  },
+  {
+    "name": "Jahmai Mashack",
+    "team": "MEM",
+    "overall2k": 72
+  },
+  {
+    "name": "Karim Lopez",
+    "team": "MEM",
+    "overall2k": 72
+  },
+  {
+    "name": "Richie Saunders",
+    "team": "MEM",
+    "overall2k": 70
+  },
+  {
+    "name": "Lawson Lovering",
+    "team": "MEM",
+    "overall2k": 68
+  },
+  {
+    "name": "Giannis Antetokounmpo",
+    "overall2k": 97,
+    "team": "MIA"
+  },
+  {
+    "name": "Bam Adebayo",
+    "overall2k": 88,
+    "team": "MIA"
+  },
+  {
+    "name": "Davion Mitchell",
+    "overall2k": 83,
+    "team": "MIA"
+  },
+  {
+    "name": "Klay Thompson",
+    "overall2k": 80,
+    "team": "MIA"
+  },
+  {
+    "name": "Andrew Wiggins",
+    "overall2k": 78,
+    "team": "MIA"
+  },
+  {
+    "name": "Bobby Portis Jr.",
+    "overall2k": 78,
+    "team": "MIA"
+  },
+  {
+    "name": "Pelle Larsson",
+    "overall2k": 78,
+    "team": "MIA"
+  },
+  {
+    "name": "Tim Hardaway Jr.",
+    "overall2k": 75,
+    "team": "MIA"
+  },
+  {
+    "name": "Ryan Conwell",
+    "overall2k": 74,
+    "team": "MIA"
+  },
+  {
+    "name": "Dru Smith",
+    "overall2k": 73,
+    "team": "MIA"
+  },
+  {
+    "name": "Myron Gardner",
+    "overall2k": 73,
+    "team": "MIA"
+  },
+  {
+    "name": "Nick Richards",
+    "overall2k": 73,
+    "team": "MIA"
+  },
+  {
+    "name": "Nikola Jovic",
+    "overall2k": 73,
+    "team": "MIA"
+  },
+  {
+    "name": "Simone Fontecchio",
+    "overall2k": 73,
+    "team": "MIA"
+  },
+  {
+    "name": "Keshad Johnson",
+    "overall2k": 70,
+    "team": "MIA"
+  },
+  {
+    "name": "Tre Donaldson",
+    "overall2k": 68,
+    "team": "MIA"
+  },
+  {
+    "name": "Vladislav Goldin",
+    "overall2k": 68,
+    "team": "MIA"
+  },
+  {
+    "name": "Tyler Herro",
+    "overall2k": 85,
+    "team": "MIL"
+  },
+  {
+    "name": "Jaime Jaquez Jr.",
+    "overall2k": 80,
+    "team": "MIL"
+  },
+  {
+    "name": "Brayden Burries",
+    "overall2k": 79,
+    "team": "MIL"
+  },
+  {
+    "name": "Kel’el Ware",
+    "overall2k": 79,
+    "team": "MIL"
+  },
+  {
+    "name": "Kyle Kuzma",
+    "overall2k": 79,
+    "team": "MIL"
+  },
+  {
+    "name": "Ryan Rollins",
+    "overall2k": 79,
+    "team": "MIL"
+  },
+  {
+    "name": "Myles Turner",
+    "overall2k": 77,
+    "team": "MIL"
+  },
+  {
+    "name": "Caris LeVert",
+    "overall2k": 76,
+    "team": "MIL"
+  },
+  {
+    "name": "Kasparas Jakucionis",
+    "overall2k": 76,
+    "team": "MIL"
+  },
+  {
+    "name": "Nate Ament",
+    "overall2k": 75,
+    "team": "MIL"
+  },
+  {
+    "name": "A.J. Green",
+    "overall2k": 74,
+    "team": "MIL"
+  },
+  {
+    "name": "Gary Trent Jr.",
+    "overall2k": 74,
+    "team": "MIL"
+  },
+  {
+    "name": "Ousmane Dieng",
+    "overall2k": 73,
+    "team": "MIL"
+  },
+  {
+    "name": "Jericho Sims",
+    "overall2k": 72,
+    "team": "MIL"
+  },
+  {
+    "name": "Kam Jones",
+    "overall2k": 72,
+    "team": "MIL"
+  },
+  {
+    "name": "Pete Nance",
+    "overall2k": 71,
+    "team": "MIL"
+  },
+  {
+    "name": "Cormac Ryan",
+    "overall2k": 70,
+    "team": "MIL"
+  },
+  {
+    "name": "Bogoljub Markovic",
+    "overall2k": 69,
+    "team": "MIL"
+  },
+  {
+    "name": "Anthony Edwards",
+    "overall2k": 95,
+    "team": "MIN"
+  },
+  {
+    "name": "Jaden McDaniels",
+    "overall2k": 86,
+    "team": "MIN"
+  },
+  {
+    "name": "LaMelo Ball",
+    "overall2k": 86,
+    "team": "MIN"
+  },
+  {
+    "name": "Ayo Dosunmu",
+    "overall2k": 85,
+    "team": "MIN"
+  },
+  {
+    "name": "Rudy Gobert",
+    "overall2k": 84,
+    "team": "MIN"
+  },
+  {
+    "name": "Bones Hyland",
+    "overall2k": 79,
+    "team": "MIN"
+  },
+  {
+    "name": "Joan Beringer",
+    "overall2k": 79,
+    "team": "MIN"
+  },
+  {
+    "name": "Jonathan Kuminga",
+    "overall2k": 79,
+    "team": "MIN"
+  },
+  {
+    "name": "Terrence Shannon Jr.",
+    "overall2k": 79,
+    "team": "MIN"
+  },
+  {
+    "name": "Donte DiVincenzo",
+    "overall2k": 78,
+    "team": "MIN"
+  },
+  {
+    "name": "Trey Lyles",
+    "overall2k": 76,
+    "team": "MIN"
+  },
+  {
+    "name": "Jaylen Clark",
+    "overall2k": 74,
+    "team": "MIN"
+  },
+  {
+    "name": "Cody Williams",
+    "overall2k": 73,
+    "team": "MIN"
+  },
+  {
+    "name": "Isaiah Evans",
+    "overall2k": 70,
+    "team": "MIN"
+  },
+  {
+    "name": "Johni Broome",
+    "overall2k": 70,
+    "team": "MIN"
+  },
+  {
+    "name": "Rocco Zikarsky",
+    "overall2k": 68,
+    "team": "MIN"
+  },
+  {
+    "name": "Zyon Pullin",
+    "overall2k": 68,
+    "team": "MIN"
+  },
+  {
+    "name": "Zion Williamson",
+    "team": "NOP",
+    "overall2k": 87
+  },
+  {
+    "name": "Trey Murphy III",
+    "team": "NOP",
+    "overall2k": 82
+  },
+  {
+    "name": "Derik Queen",
+    "team": "NOP",
+    "overall2k": 80
+  },
+  {
+    "name": "Jeremiah Fears",
+    "team": "NOP",
+    "overall2k": 80
+  },
+  {
+    "name": "Saddiq Bey",
+    "team": "NOP",
+    "overall2k": 80
+  },
+  {
+    "name": "Jalen Green",
+    "team": "NOP",
+    "overall2k": 79
+  },
+  {
+    "name": "Herbert Jones",
+    "team": "NOP",
+    "overall2k": 76
+  },
+  {
+    "name": "Yves Missi",
+    "team": "NOP",
+    "overall2k": 75
+  },
+  {
+    "name": "Bennedict Mathurin",
+    "team": "NOP",
+    "overall2k": 74
+  },
+  {
+    "name": "Bryce McGowens",
+    "team": "NOP",
+    "overall2k": 74
+  },
+  {
+    "name": "DeAndre Jordan",
+    "team": "NOP",
+    "overall2k": 74
+  },
+  {
+    "name": "Jordan Poole",
+    "team": "NOP",
+    "overall2k": 74
+  },
+  {
+    "name": "Karlo Matkovic",
+    "team": "NOP",
+    "overall2k": 74
+  },
+  {
+    "name": "Trendon Watford",
+    "team": "NOP",
+    "overall2k": 74
+  },
+  {
+    "name": "Julian Reese",
+    "team": "NOP",
+    "overall2k": 73
+  },
+  {
+    "name": "A.J. Johnson",
+    "team": "NOP",
+    "overall2k": 70
+  },
+  {
+    "name": "Jaron Pierre Jr.",
+    "team": "NOP",
+    "overall2k": 68
+  },
+  {
+    "name": "Malik Dia",
+    "team": "NOP",
+    "overall2k": 68
+  },
+  {
+    "name": "Jalen Brunson",
+    "overall2k": 95,
+    "team": "NYK"
+  },
+  {
+    "name": "Karl-Anthony Towns",
+    "overall2k": 93,
+    "team": "NYK"
+  },
+  {
+    "name": "OG Anunoby",
+    "overall2k": 87,
+    "team": "NYK"
+  },
+  {
+    "name": "Josh Hart",
+    "overall2k": 80,
+    "team": "NYK"
+  },
+  {
+    "name": "Landry Shamet",
+    "overall2k": 79,
+    "team": "NYK"
+  },
+  {
+    "name": "Mikal Bridges",
+    "overall2k": 78,
+    "team": "NYK"
+  },
+  {
+    "name": "Andre Drummond",
+    "overall2k": 77,
+    "team": "NYK"
+  },
+  {
+    "name": "Jose Alvarado",
+    "overall2k": 77,
+    "team": "NYK"
+  },
+  {
+    "name": "Miles McBride",
+    "overall2k": 77,
+    "team": "NYK"
+  },
+  {
+    "name": "Jordan Clarkson",
+    "overall2k": 76,
+    "team": "NYK"
+  },
+  {
+    "name": "Tyler Kolek",
+    "overall2k": 76,
+    "team": "NYK"
+  },
+  {
+    "name": "Dalton Knecht",
+    "overall2k": 74,
+    "team": "NYK"
+  },
+  {
+    "name": "Mohamed Diawara",
+    "overall2k": 72,
+    "team": "NYK"
+  },
+  {
+    "name": "James Wiseman",
+    "overall2k": 71,
+    "team": "NYK"
+  },
+  {
+    "name": "Pacome Dadiet",
+    "overall2k": 70,
+    "team": "NYK"
+  },
+  {
+    "name": "Jaden Akins",
+    "overall2k": 68,
+    "team": "NYK"
+  },
+  {
+    "name": "Tyler Nickel",
+    "overall2k": 68,
+    "team": "NYK"
+  },
+  {
+    "name": "Shai Gilgeous-Alexander",
+    "overall2k": 97,
+    "team": "OKC"
+  },
+  {
+    "name": "Chet Holmgren",
+    "overall2k": 86,
+    "team": "OKC"
+  },
+  {
+    "name": "Jalen Williams",
+    "overall2k": 85,
+    "team": "OKC"
+  },
+  {
+    "name": "Ajay Mitchell",
+    "overall2k": 83,
+    "team": "OKC"
+  },
+  {
+    "name": "Isaiah Hartenstein",
+    "overall2k": 82,
+    "team": "OKC"
+  },
+  {
+    "name": "Alex Caruso",
+    "overall2k": 81,
+    "team": "OKC"
+  },
+  {
+    "name": "Cason Wallace",
+    "overall2k": 81,
+    "team": "OKC"
+  },
+  {
+    "name": "Aday Mara",
+    "overall2k": 79,
+    "team": "OKC"
+  },
+  {
+    "name": "Jared McCain",
+    "overall2k": 78,
+    "team": "OKC"
+  },
+  {
+    "name": "Bennett Stirtz",
+    "overall2k": 76,
+    "team": "OKC"
+  },
+  {
+    "name": "Kenrich Williams",
+    "overall2k": 76,
+    "team": "OKC"
+  },
+  {
+    "name": "Jaylin Williams",
+    "overall2k": 75,
+    "team": "OKC"
+  },
+  {
+    "name": "Nique Clifford",
+    "overall2k": 74,
+    "team": "OKC"
+  },
+  {
+    "name": "Micah Peavy",
+    "overall2k": 72,
+    "team": "OKC"
+  },
+  {
+    "name": "Nikola Topic",
+    "overall2k": 72,
+    "team": "OKC"
+  },
+  {
+    "name": "Thomas Sorber",
+    "overall2k": 71,
+    "team": "OKC"
+  },
+  {
+    "name": "Brooks Barnhizer",
+    "overall2k": 69,
+    "team": "OKC"
+  },
+  {
+    "name": "Josh Dix",
+    "overall2k": 68,
+    "team": "OKC"
+  },
+  {
+    "name": "Franz Wagner",
+    "overall2k": 89,
+    "team": "ORL"
+  },
+  {
+    "name": "Paolo Banchero",
+    "overall2k": 87,
+    "team": "ORL"
+  },
+  {
+    "name": "Desmond Bane",
+    "overall2k": 83,
+    "team": "ORL"
+  },
+  {
+    "name": "Wendell Carter Jr.",
+    "overall2k": 81,
+    "team": "ORL"
+  },
+  {
+    "name": "Anthony Black",
+    "overall2k": 80,
+    "team": "ORL"
+  },
+  {
+    "name": "Jalen Suggs",
+    "overall2k": 79,
+    "team": "ORL"
+  },
+  {
+    "name": "Kevin Porter Jr.",
+    "overall2k": 79,
+    "team": "ORL"
+  },
+  {
+    "name": "Tristan da Silva",
+    "overall2k": 79,
+    "team": "ORL"
+  },
+  {
+    "name": "Nikola Vucevic",
+    "overall2k": 77,
+    "team": "ORL"
+  },
+  {
+    "name": "Goga Bitadze",
+    "overall2k": 75,
+    "team": "ORL"
+  },
+  {
+    "name": "Jevon Carter",
+    "overall2k": 74,
+    "team": "ORL"
+  },
+  {
+    "name": "Jase Richardson",
+    "overall2k": 73,
+    "team": "ORL"
+  },
+  {
+    "name": "Noah Penda",
+    "overall2k": 73,
+    "team": "ORL"
+  },
+  {
+    "name": "Jamal Cain",
+    "overall2k": 72,
+    "team": "ORL"
+  },
+  {
+    "name": "Jonathan Isaac",
+    "overall2k": 72,
+    "team": "ORL"
+  },
+  {
+    "name": "Colin Castleton",
+    "overall2k": 70,
+    "team": "ORL"
+  },
+  {
+    "name": "Izaiyah Nelson",
+    "overall2k": 69,
+    "team": "ORL"
+  },
+  {
+    "name": "Alex Morales",
+    "overall2k": 68,
+    "team": "ORL"
+  },
+  {
+    "name": "Tyrese Maxey",
+    "overall2k": 93,
+    "team": "PHI"
+  },
+  {
+    "name": "Jaylen Brown",
+    "overall2k": 91,
+    "team": "PHI"
+  },
+  {
+    "name": "Joel Embiid",
+    "overall2k": 90,
+    "team": "PHI"
+  },
+  {
+    "name": "LeBron James",
+    "overall2k": 90,
+    "team": "PHI"
+  },
+  {
+    "name": "V.J. Edgecombe",
+    "overall2k": 83,
+    "team": "PHI"
+  },
+  {
+    "name": "Anfernee Simons",
+    "overall2k": 79,
+    "team": "PHI"
+  },
+  {
+    "name": "Dean Wade",
+    "overall2k": 77,
+    "team": "PHI"
+  },
+  {
+    "name": "Kentavious Caldwell-Pope",
+    "overall2k": 77,
+    "team": "PHI"
+  },
+  {
+    "name": "Adem Bona",
+    "overall2k": 76,
+    "team": "PHI"
+  },
+  {
+    "name": "Dominick Barlow",
+    "overall2k": 76,
+    "team": "PHI"
+  },
+  {
+    "name": "Jabari Walker",
+    "overall2k": 76,
+    "team": "PHI"
+  },
+  {
+    "name": "Justin Edwards",
+    "overall2k": 74,
+    "team": "PHI"
+  },
+  {
+    "name": "Caleb Love",
+    "overall2k": 73,
+    "team": "PHI"
+  },
+  {
+    "name": "Rayan Rupert",
+    "overall2k": 73,
+    "team": "PHI"
+  },
+  {
+    "name": "Ariel Hukporti",
+    "overall2k": 72,
+    "team": "PHI"
+  },
+  {
+    "name": "Labaron Philon Jr.",
+    "overall2k": 71,
+    "team": "PHI"
+  },
+  {
+    "name": "Tacko Fall",
+    "overall2k": 71,
+    "team": "PHI"
+  },
+  {
+    "name": "Devin Booker",
+    "overall2k": 92,
+    "team": "PHX"
+  },
+  {
+    "name": "Dejounte Murray",
+    "overall2k": 81,
+    "team": "PHX"
+  },
+  {
+    "name": "Dillon Brooks",
+    "overall2k": 81,
+    "team": "PHX"
+  },
+  {
+    "name": "Miles Bridges",
+    "overall2k": 81,
+    "team": "PHX"
+  },
+  {
+    "name": "Collin Gillespie",
+    "overall2k": 78,
+    "team": "PHX"
+  },
+  {
+    "name": "Mark Williams",
+    "overall2k": 78,
+    "team": "PHX"
+  },
+  {
+    "name": "Jordan Goodwin",
+    "overall2k": 77,
+    "team": "PHX"
+  },
+  {
+    "name": "Oso Ighodaro",
+    "overall2k": 77,
+    "team": "PHX"
+  },
+  {
+    "name": "Khaman Maluach",
+    "overall2k": 76,
+    "team": "PHX"
+  },
+  {
+    "name": "Luke Kennard",
+    "overall2k": 75,
+    "team": "PHX"
+  },
+  {
+    "name": "Pat Spencer",
+    "overall2k": 75,
+    "team": "PHX"
+  },
+  {
+    "name": "Ryan Dunn",
+    "overall2k": 75,
+    "team": "PHX"
+  },
+  {
+    "name": "Rasheer Fleming",
+    "overall2k": 73,
+    "team": "PHX"
+  },
+  {
+    "name": "Duop Reath",
+    "overall2k": 71,
+    "team": "PHX"
+  },
+  {
+    "name": "Jamaree Bouyea",
+    "overall2k": 71,
+    "team": "PHX"
+  },
+  {
+    "name": "Koa Peat",
+    "overall2k": 71,
+    "team": "PHX"
+  },
+  {
+    "name": "Drew Timme",
+    "overall2k": 70,
+    "team": "PHX"
+  },
+  {
+    "name": "Deni Avdija",
+    "overall2k": 89,
+    "team": "POR"
+  },
+  {
+    "name": "Damian Lillard",
+    "overall2k": 87,
+    "team": "POR"
+  },
+  {
+    "name": "Donovan Clingan",
+    "overall2k": 85,
+    "team": "POR"
+  },
+  {
+    "name": "Ja Morant",
+    "overall2k": 84,
+    "team": "POR"
+  },
+  {
+    "name": "Jrue Holiday",
+    "overall2k": 82,
+    "team": "POR"
+  },
+  {
+    "name": "Shaedon Sharpe",
+    "overall2k": 81,
+    "team": "POR"
+  },
+  {
+    "name": "Toumani Camara",
+    "overall2k": 80,
+    "team": "POR"
+  },
+  {
+    "name": "Robert Williams III",
+    "overall2k": 79,
+    "team": "POR"
+  },
+  {
+    "name": "Scoot Henderson",
+    "overall2k": 75,
+    "team": "POR"
+  },
+  {
+    "name": "Sidy Cissoko",
+    "overall2k": 75,
+    "team": "POR"
+  },
+  {
+    "name": "Vit Krejci",
+    "overall2k": 73,
+    "team": "POR"
+  },
+  {
+    "name": "Micah Potter",
+    "overall2k": 72,
+    "team": "POR"
+  },
+  {
+    "name": "Branden Carlson",
+    "overall2k": 71,
+    "team": "POR"
+  },
+  {
+    "name": "Chris Youngblood",
+    "overall2k": 70,
+    "team": "POR"
+  },
+  {
+    "name": "Yang Hansen",
+    "overall2k": 70,
+    "team": "POR"
+  },
+  {
+    "name": "John Tonje",
+    "overall2k": 69,
+    "team": "POR"
+  },
+  {
+    "name": "Jayson Kent",
+    "overall2k": 68,
+    "team": "POR"
+  },
+  {
+    "name": "Domantas Sabonis",
+    "overall2k": 86,
+    "team": "SAC"
+  },
+  {
+    "name": "Darius Acuff Jr.",
+    "overall2k": 85,
+    "team": "SAC"
+  },
+  {
+    "name": "Zach LaVine",
+    "overall2k": 83,
+    "team": "SAC"
+  },
+  {
+    "name": "Maxime Raynaud",
+    "overall2k": 79,
+    "team": "SAC"
+  },
+  {
+    "name": "Malik Monk",
+    "overall2k": 78,
+    "team": "SAC"
+  },
+  {
+    "name": "Precious Achiuwa",
+    "overall2k": 78,
+    "team": "SAC"
+  },
+  {
+    "name": "De’Andre Hunter",
+    "overall2k": 77,
+    "team": "SAC"
+  },
+  {
+    "name": "Keegan Murray",
+    "overall2k": 77,
+    "team": "SAC"
+  },
+  {
+    "name": "Dylan Cardwell",
+    "overall2k": 75,
+    "team": "SAC"
+  },
+  {
+    "name": "Ben Simmons",
+    "overall2k": 74,
+    "team": "SAC"
+  },
+  {
+    "name": "Emanuel Sharp",
+    "overall2k": 72,
+    "team": "SAC"
+  },
+  {
+    "name": "Gabe Vincent",
+    "overall2k": 72,
+    "team": "SAC"
+  },
+  {
+    "name": "Leaky Black",
+    "overall2k": 72,
+    "team": "SAC"
+  },
+  {
+    "name": "Mason Plumlee",
+    "overall2k": 72,
+    "team": "SAC"
+  },
+  {
+    "name": "Alex Karaban",
+    "overall2k": 71,
+    "team": "SAC"
+  },
+  {
+    "name": "Daeqwon Plowden",
+    "overall2k": 71,
+    "team": "SAC"
+  },
+  {
+    "name": "Jonathan Mogbo",
+    "overall2k": 71,
+    "team": "SAC"
+  },
+  {
+    "name": "Sean Pedulla",
+    "overall2k": 68,
+    "team": "SAC"
+  },
+  {
+    "name": "Victor Wembanyama",
+    "team": "SAS",
+    "overall2k": 98
+  },
+  {
+    "name": "Stephon Castle",
+    "team": "SAS",
+    "overall2k": 88
+  },
+  {
+    "name": "Dylan Harper",
+    "team": "SAS",
+    "overall2k": 86
+  },
+  {
+    "name": "Devin Vassell",
+    "team": "SAS",
+    "overall2k": 81
+  },
+  {
+    "name": "Tobias Harris",
+    "team": "SAS",
+    "overall2k": 81
+  },
+  {
+    "name": "De’Aaron Fox",
+    "team": "SAS",
+    "overall2k": 80
+  },
+  {
+    "name": "Julian Champagnie",
+    "team": "SAS",
+    "overall2k": 80
+  },
+  {
+    "name": "Keldon Johnson",
+    "team": "SAS",
+    "overall2k": 77
+  },
+  {
+    "name": "Harrison Barnes",
+    "team": "SAS",
+    "overall2k": 76
+  },
+  {
+    "name": "Luke Kornet",
+    "team": "SAS",
+    "overall2k": 76
+  },
+  {
+    "name": "Carter Bryant",
+    "team": "SAS",
+    "overall2k": 75
+  },
+  {
+    "name": "Jordan McLaughlin",
+    "team": "SAS",
+    "overall2k": 71
+  },
+  {
+    "name": "Tarris Reed Jr.",
+    "team": "SAS",
+    "overall2k": 71
+  },
+  {
+    "name": "David Jones-Garcia",
+    "team": "SAS",
+    "overall2k": 70
+  },
+  {
+    "name": "Jayden Quaintance",
+    "team": "SAS",
+    "overall2k": 70
+  },
+  {
+    "name": "Ja’Kobi Gillespie",
+    "team": "SAS",
+    "overall2k": 69
+  },
+  {
+    "name": "Maliq Brown",
+    "team": "SAS",
+    "overall2k": 69
+  },
+  {
+    "name": "Kawhi Leonard",
+    "overall2k": 93,
+    "team": "TOR"
+  },
+  {
+    "name": "Scottie Barnes",
+    "overall2k": 91,
+    "team": "TOR"
+  },
+  {
+    "name": "Immanuel Quickley",
+    "overall2k": 83,
+    "team": "TOR"
+  },
+  {
+    "name": "R.J. Barrett",
+    "overall2k": 83,
+    "team": "TOR"
+  },
+  {
+    "name": "Collin Murray-Boyles",
+    "overall2k": 80,
+    "team": "TOR"
+  },
+  {
+    "name": "Jakob Poeltl",
+    "overall2k": 80,
+    "team": "TOR"
+  },
+  {
+    "name": "Ja’Kobe Walter",
+    "overall2k": 78,
+    "team": "TOR"
+  },
+  {
+    "name": "Allen Graves",
+    "overall2k": 77,
+    "team": "TOR"
+  },
+  {
+    "name": "Jamal Shead",
+    "overall2k": 77,
+    "team": "TOR"
+  },
+  {
+    "name": "Jamison Battle",
+    "overall2k": 75,
+    "team": "TOR"
+  },
+  {
+    "name": "Alijah Martin",
+    "overall2k": 73,
+    "team": "TOR"
+  },
+  {
+    "name": "Kyle Anderson",
+    "overall2k": 73,
+    "team": "TOR"
+  },
+  {
+    "name": "Trayce Jackson-Davis",
+    "overall2k": 73,
+    "team": "TOR"
+  },
+  {
+    "name": "Kevin McCullar Jr.",
+    "overall2k": 70,
+    "team": "TOR"
+  },
+  {
+    "name": "Malachi Smith",
+    "overall2k": 70,
+    "team": "TOR"
+  },
+  {
+    "name": "Jaden Bradley",
+    "overall2k": 69,
+    "team": "TOR"
+  },
+  {
+    "name": "Nate Bittle",
+    "overall2k": 68,
+    "team": "TOR"
+  },
+  {
+    "name": "Jaren Jackson Jr.",
+    "overall2k": 86,
+    "team": "UTA"
+  },
+  {
+    "name": "Keyonte George",
+    "overall2k": 85,
+    "team": "UTA"
+  },
+  {
+    "name": "Lauri Markkanen",
+    "overall2k": 84,
+    "team": "UTA"
+  },
+  {
+    "name": "Darryn Peterson",
+    "overall2k": 80,
+    "team": "UTA"
+  },
+  {
+    "name": "Jusuf Nurkic",
+    "overall2k": 80,
+    "team": "UTA"
+  },
+  {
+    "name": "Ace Bailey",
+    "overall2k": 79,
+    "team": "UTA"
+  },
+  {
+    "name": "Brice Sensabaugh",
+    "overall2k": 79,
+    "team": "UTA"
+  },
+  {
+    "name": "Isaiah Collier",
+    "overall2k": 78,
+    "team": "UTA"
+  },
+  {
+    "name": "Jaxson Hayes",
+    "overall2k": 78,
+    "team": "UTA"
+  },
+  {
+    "name": "Kyle Filipowski",
+    "overall2k": 75,
+    "team": "UTA"
+  },
+  {
+    "name": "Mohamed Bamba",
+    "overall2k": 75,
+    "team": "UTA"
+  },
+  {
+    "name": "Cam Thomas",
+    "overall2k": 74,
+    "team": "UTA"
+  },
+  {
+    "name": "Josh Okogie",
+    "overall2k": 74,
+    "team": "UTA"
+  },
+  {
+    "name": "Josh Green",
+    "overall2k": 73,
+    "team": "UTA"
+  },
+  {
+    "name": "Sviatoslav Mykhailiuk",
+    "overall2k": 72,
+    "team": "UTA"
+  },
+  {
+    "name": "Kobe Bufkin",
+    "overall2k": 70,
+    "team": "UTA"
+  },
+  {
+    "name": "Harrison Ingram",
+    "overall2k": 69,
+    "team": "UTA"
+  },
+  {
+    "name": "Jonas Aidoo",
+    "overall2k": 68,
+    "team": "UTA"
+  },
+  {
+    "name": "Anthony Davis",
+    "overall2k": 92,
+    "team": "WAS"
+  },
+  {
+    "name": "Trae Young",
+    "overall2k": 85,
+    "team": "WAS"
+  },
+  {
+    "name": "AJ Dybantsa",
+    "overall2k": 81,
+    "team": "WAS"
+  },
+  {
+    "name": "Kyshawn George",
+    "overall2k": 81,
+    "team": "WAS"
+  },
+  {
+    "name": "Alexandre Sarr",
+    "overall2k": 80,
+    "team": "WAS"
+  },
+  {
+    "name": "Bilal Coulibaly",
+    "overall2k": 76,
+    "team": "WAS"
+  },
+  {
+    "name": "Deandre Ayton",
+    "overall2k": 76,
+    "team": "WAS"
+  },
+  {
+    "name": "Justin Champagnie",
+    "overall2k": 76,
+    "team": "WAS"
+  },
+  {
+    "name": "Tre Johnson",
+    "overall2k": 76,
+    "team": "WAS"
+  },
+  {
+    "name": "Carlton Carrington",
+    "overall2k": 74,
+    "team": "WAS"
+  },
+  {
+    "name": "Khris Middleton",
+    "overall2k": 74,
+    "team": "WAS"
+  },
+  {
+    "name": "Will Riley",
+    "overall2k": 74,
+    "team": "WAS"
+  },
+  {
+    "name": "Jamir Watkins",
+    "overall2k": 73,
+    "team": "WAS"
+  },
+  {
+    "name": "Tre Mann",
+    "overall2k": 73,
+    "team": "WAS"
+  },
+  {
+    "name": "Anthony Gill",
+    "overall2k": 72,
+    "team": "WAS"
+  },
+  {
+    "name": "Tristan Vukcevic",
+    "overall2k": 72,
+    "team": "WAS"
+  },
+  {
+    "name": "Felix Okpara",
+    "overall2k": 69,
+    "team": "WAS"
+  },
+  {
+    "name": "Reece Beekman",
+    "overall2k": 69,
+    "team": "WAS"
+  }
+]

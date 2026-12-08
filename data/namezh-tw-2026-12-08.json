@@ -1,0 +1,2791 @@
+{
+ "players": [
+  {
+   "id": "ATL-jalen-johnson",
+   "name": "Jalen Johnson",
+   "nameZh": "傑倫·強森"
+  },
+  {
+   "id": "ATL-dyson-daniels",
+   "name": "Dyson Daniels",
+   "nameZh": "戴森·丹尼爾斯"
+  },
+  {
+   "id": "ATL-cj-mccollum",
+   "name": "CJ McCollum",
+   "nameZh": "C·J·麥凱倫"
+  },
+  {
+   "id": "ATL-luguentz-dort",
+   "name": "Luguentz Dort",
+   "nameZh": "盧·多特"
+  },
+  {
+   "id": "ATL-onyeka-okongwu",
+   "name": "Onyeka Okongwu",
+   "nameZh": "奧尼卡·歐孔古"
+  },
+  {
+   "id": "ATL-nickeil-alexander-walker",
+   "name": "Nickeil Alexander-Walker",
+   "nameZh": "尼克爾·亞歷山大-沃克"
+  },
+  {
+   "id": "ATL-dorian-finney-smith",
+   "name": "Dorian Finney-Smith",
+   "nameZh": "多里安·芬尼-史密斯"
+  },
+  {
+   "id": "ATL-jock-landale",
+   "name": "Jock Landale",
+   "nameZh": "喬克·蘭代爾"
+  },
+  {
+   "id": "ATL-corey-kispert",
+   "name": "Corey Kispert",
+   "nameZh": "柯瑞·基斯珀特"
+  },
+  {
+   "id": "ATL-aaron-wiggins",
+   "name": "Aaron Wiggins",
+   "nameZh": "亞倫·威金斯"
+  },
+  {
+   "id": "ATL-kingston-flemings",
+   "name": "Kingston Flemings",
+   "nameZh": "金斯頓·弗萊明斯"
+  },
+  {
+   "id": "ATL-zuby-ejiofor",
+   "name": "Zuby Ejiofor",
+   "nameZh": "祖比·艾吉奧福"
+  },
+  {
+   "id": "ATL-asa-newell",
+   "name": "Asa Newell",
+   "nameZh": "阿薩·紐維爾"
+  },
+  {
+   "id": "ATL-mouhamed-gueye",
+   "name": "Mouhamed Gueye",
+   "nameZh": "穆罕默德·蓋耶"
+  },
+  {
+   "id": "ATL-henri-veesaar",
+   "name": "Henri Veesaar",
+   "nameZh": "亨利·維薩爾"
+  },
+  {
+   "id": "ATL-rayj-dennis",
+   "name": "RayJ Dennis",
+   "nameZh": "雷傑·丹尼斯"
+  },
+  {
+   "id": "ATL-jalen-wilson",
+   "name": "Jalen Wilson",
+   "nameZh": "傑倫·威爾森"
+  },
+  {
+   "id": "ATL-rafael-castro",
+   "name": "Rafael Castro",
+   "nameZh": "拉斐爾·卡斯楚"
+  },
+  {
+   "id": "BOS-jayson-tatum",
+   "name": "Jayson Tatum",
+   "nameZh": "傑森·塔圖姆"
+  },
+  {
+   "id": "BOS-paul-george",
+   "name": "Paul George",
+   "nameZh": "保羅·喬治"
+  },
+  {
+   "id": "BOS-derrick-white",
+   "name": "Derrick White",
+   "nameZh": "德瑞克·懷特"
+  },
+  {
+   "id": "BOS-mitchell-robinson",
+   "name": "Mitchell Robinson",
+   "nameZh": "米契爾·羅賓森"
+  },
+  {
+   "id": "BOS-sam-hauser",
+   "name": "Sam Hauser",
+   "nameZh": "山姆·豪瑟"
+  },
+  {
+   "id": "BOS-payton-pritchard",
+   "name": "Payton Pritchard",
+   "nameZh": "培頓·普理查"
+  },
+  {
+   "id": "BOS-ron-harper-jr",
+   "name": "Ron Harper Jr.",
+   "nameZh": "小羅恩·哈珀"
+  },
+  {
+   "id": "BOS-chris-cenac-jr",
+   "name": "Chris Cenac Jr.",
+   "nameZh": "小克里斯·塞納克"
+  },
+  {
+   "id": "BOS-hugo-gonzalez",
+   "name": "Hugo Gonzalez",
+   "nameZh": "雨果·岡薩雷斯"
+  },
+  {
+   "id": "BOS-luka-garza",
+   "name": "Luka Garza",
+   "nameZh": "盧卡·加爾薩"
+  },
+  {
+   "id": "BOS-baylor-scheierman",
+   "name": "Baylor Scheierman",
+   "nameZh": "貝勒·謝爾曼"
+  },
+  {
+   "id": "BOS-neemias-queta",
+   "name": "Neemias Queta",
+   "nameZh": "尼米亞斯·奎塔"
+  },
+  {
+   "id": "BOS-mike-conley",
+   "name": "Mike Conley",
+   "nameZh": "麥克·康利"
+  },
+  {
+   "id": "BOS-jordan-walsh",
+   "name": "Jordan Walsh",
+   "nameZh": "喬丹·華許"
+  },
+  {
+   "id": "BOS-devin-carter",
+   "name": "Devin Carter",
+   "nameZh": "德文·卡特"
+  },
+  {
+   "id": "BOS-dillon-mitchell",
+   "name": "Dillon Mitchell",
+   "nameZh": "狄倫·米契爾"
+  },
+  {
+   "id": "BOS-amari-williams",
+   "name": "Amari Williams",
+   "nameZh": "阿馬里·威廉斯"
+  },
+  {
+   "id": "BKN-michael-porter-jr",
+   "name": "Michael Porter Jr.",
+   "nameZh": "小麥可·波特"
+  },
+  {
+   "id": "BKN-julius-randle",
+   "name": "Julius Randle",
+   "nameZh": "朱利葉斯·蘭德爾"
+  },
+  {
+   "id": "BKN-terance-mann",
+   "name": "Terance Mann",
+   "nameZh": "泰倫斯·曼恩"
+  },
+  {
+   "id": "BKN-dayron-sharpe",
+   "name": "Day'Ron Sharpe",
+   "nameZh": "戴隆·夏普"
+  },
+  {
+   "id": "BKN-moritz-wagner",
+   "name": "Moritz Wagner",
+   "nameZh": "莫里茲·華格納"
+  },
+  {
+   "id": "BKN-keon-ellis",
+   "name": "Keon Ellis",
+   "nameZh": "基昂·艾利斯"
+  },
+  {
+   "id": "BKN-mikel-brown-jr",
+   "name": "Mikel Brown Jr.",
+   "nameZh": "麥克爾·布朗"
+  },
+  {
+   "id": "BKN-egor-demin",
+   "name": "Egor Demin",
+   "nameZh": "葉戈爾·德明"
+  },
+  {
+   "id": "BKN-noah-clowney",
+   "name": "Noah Clowney",
+   "nameZh": "諾亞·克洛尼"
+  },
+  {
+   "id": "BKN-josh-minott",
+   "name": "Josh Minott",
+   "nameZh": "喬許·米諾特"
+  },
+  {
+   "id": "BKN-nolan-traore",
+   "name": "Nolan Traore",
+   "nameZh": "諾蘭·特拉奧雷"
+  },
+  {
+   "id": "BKN-drake-powell",
+   "name": "Drake Powell",
+   "nameZh": "德瑞克·鮑威爾"
+  },
+  {
+   "id": "BKN-ben-saraf",
+   "name": "Ben Saraf",
+   "nameZh": "班·薩拉夫"
+  },
+  {
+   "id": "BKN-joshua-jefferson",
+   "name": "Joshua Jefferson",
+   "nameZh": "約書亞·傑佛森"
+  },
+  {
+   "id": "BKN-danny-wolf",
+   "name": "Danny Wolf",
+   "nameZh": "丹尼·沃爾夫"
+  },
+  {
+   "id": "BKN-chaney-johnson",
+   "name": "Chaney Johnson",
+   "nameZh": "錢尼·強森"
+  },
+  {
+   "id": "BKN-grant-nelson",
+   "name": "Grant Nelson",
+   "nameZh": "葛蘭特·尼爾森"
+  },
+  {
+   "id": "BKN-tyler-bilodeau",
+   "name": "Tyler Bilodeau",
+   "nameZh": "泰勒·比洛多"
+  },
+  {
+   "id": "CHA-coby-white",
+   "name": "Coby White",
+   "nameZh": "科比·懷特"
+  },
+  {
+   "id": "CHA-naz-reid",
+   "name": "Naz Reid",
+   "nameZh": "納茲·里德"
+  },
+  {
+   "id": "CHA-grayson-allen",
+   "name": "Grayson Allen",
+   "nameZh": "格雷森·艾倫"
+  },
+  {
+   "id": "CHA-brandon-miller",
+   "name": "Brandon Miller",
+   "nameZh": "布蘭登·米勒"
+  },
+  {
+   "id": "CHA-dennis-schroder",
+   "name": "Dennis Schröder",
+   "nameZh": "丹尼斯·施洛德"
+  },
+  {
+   "id": "CHA-grant-williams",
+   "name": "Grant Williams",
+   "nameZh": "格蘭特·威廉斯"
+  },
+  {
+   "id": "CHA-royce-oneale",
+   "name": "Royce O'Neale",
+   "nameZh": "羅伊斯·歐尼爾"
+  },
+  {
+   "id": "CHA-kon-knueppel",
+   "name": "Kon Knueppel",
+   "nameZh": "康·克努佩爾"
+  },
+  {
+   "id": "CHA-tidjane-salaun",
+   "name": "Tidjane Salaün",
+   "nameZh": "蒂賈尼·薩勞恩"
+  },
+  {
+   "id": "CHA-hannes-steinbach",
+   "name": "Hannes Steinbach",
+   "nameZh": "漢尼斯·史坦巴赫"
+  },
+  {
+   "id": "CHA-christian-anderson",
+   "name": "Christian Anderson Jr.",
+   "nameZh": "小克里斯蒂安·安德森"
+  },
+  {
+   "id": "CHA-liam-mcneeley",
+   "name": "Liam McNeeley",
+   "nameZh": "連恩·麥克尼利"
+  },
+  {
+   "id": "CHA-moussa-diabate",
+   "name": "Moussa Diabaté",
+   "nameZh": "穆薩·迪亞巴特"
+  },
+  {
+   "id": "CHA-sion-james",
+   "name": "Sion James",
+   "nameZh": "錫安·詹姆斯"
+  },
+  {
+   "id": "CHA-ryan-kalkbrenner",
+   "name": "Ryan Kalkbrenner",
+   "nameZh": "萊恩·卡爾克布倫納"
+  },
+  {
+   "id": "CHI-josh-giddey",
+   "name": "Josh Giddey",
+   "nameZh": "喬許·吉迪"
+  },
+  {
+   "id": "CHI-nic-claxton",
+   "name": "Nic Claxton",
+   "nameZh": "尼克·克拉克斯頓"
+  },
+  {
+   "id": "CHI-norman-powell",
+   "name": "Norman Powell",
+   "nameZh": "諾曼·鮑威爾"
+  },
+  {
+   "id": "CHI-patrick-williams",
+   "name": "Patrick Williams",
+   "nameZh": "派屈克·威廉斯"
+  },
+  {
+   "id": "CHI-isaac-okoro",
+   "name": "Isaac Okoro",
+   "nameZh": "艾薩克·奧科羅"
+  },
+  {
+   "id": "CHI-caleb-wilson",
+   "name": "Caleb Wilson",
+   "nameZh": "凱勒布·威爾森"
+  },
+  {
+   "id": "CHI-buddy-hield",
+   "name": "Buddy Hield",
+   "nameZh": "巴迪·希爾德"
+  },
+  {
+   "id": "CHI-jalen-smith",
+   "name": "Jalen Smith",
+   "nameZh": "傑倫·史密斯"
+  },
+  {
+   "id": "CHI-zach-collins",
+   "name": "Zach Collins",
+   "nameZh": "札克·柯林斯"
+  },
+  {
+   "id": "CHI-tre-jones",
+   "name": "Tre Jones",
+   "nameZh": "特雷·瓊斯"
+  },
+  {
+   "id": "CHI-matas-buzelis",
+   "name": "Matas Buzelis",
+   "nameZh": "馬塔斯·布澤利斯"
+  },
+  {
+   "id": "CHI-noa-essengue",
+   "name": "Noa Essengue",
+   "nameZh": "諾亞·艾森格"
+  },
+  {
+   "id": "CHI-dailyn-swain",
+   "name": "Dailyn Swain",
+   "nameZh": "戴林·史威恩"
+  },
+  {
+   "id": "CHI-leonard-miller",
+   "name": "Leonard Miller",
+   "nameZh": "倫納德·米勒"
+  },
+  {
+   "id": "CLE-donovan-mitchell",
+   "name": "Donovan Mitchell",
+   "nameZh": "唐諾文·米契爾"
+  },
+  {
+   "id": "CLE-evan-mobley",
+   "name": "Evan Mobley",
+   "nameZh": "艾文·莫布里"
+  },
+  {
+   "id": "CLE-james-harden",
+   "name": "James Harden",
+   "nameZh": "詹姆斯·哈登"
+  },
+  {
+   "id": "CLE-jarrett-allen",
+   "name": "Jarrett Allen",
+   "nameZh": "賈勒特·艾倫"
+  },
+  {
+   "id": "CLE-peyton-watson",
+   "name": "Peyton Watson",
+   "nameZh": "培頓·華生"
+  },
+  {
+   "id": "CLE-sam-merrill",
+   "name": "Sam Merrill",
+   "nameZh": "山姆·梅里爾"
+  },
+  {
+   "id": "CLE-jaylon-tyson",
+   "name": "Jaylon Tyson",
+   "nameZh": "傑倫·泰森"
+  },
+  {
+   "id": "CLE-thomas-bryant",
+   "name": "Thomas Bryant",
+   "nameZh": "湯瑪斯·布萊恩"
+  },
+  {
+   "id": "CLE-naeqwan-tomlin",
+   "name": "Nae'Qwan Tomlin",
+   "nameZh": "奈奎恩·湯林"
+  },
+  {
+   "id": "CLE-craig-porter-jr",
+   "name": "Craig Porter Jr.",
+   "nameZh": "小克雷格·波特"
+  },
+  {
+   "id": "CLE-tyrese-proctor",
+   "name": "Tyrese Proctor",
+   "nameZh": "泰瑞斯·普羅克特"
+  },
+  {
+   "id": "CLE-meleek-thomas",
+   "name": "Meleek Thomas",
+   "nameZh": "米利克·湯瑪斯"
+  },
+  {
+   "id": "CLE-khalifa-diop",
+   "name": "Khalifa Diop",
+   "nameZh": "哈里發·迪奧普"
+  },
+  {
+   "id": "CLE-mario-hezonja",
+   "name": "Mario Hezonja",
+   "nameZh": "馬里奧·赫佐尼亞"
+  },
+  {
+   "id": "DET-cade-cunningham",
+   "name": "Cade Cunningham",
+   "nameZh": "凱德·康寧漢"
+  },
+  {
+   "id": "DET-jalen-duren",
+   "name": "Jalen Duren",
+   "nameZh": "傑倫·杜倫"
+  },
+  {
+   "id": "DET-john-collins",
+   "name": "John Collins",
+   "nameZh": "約翰·柯林斯"
+  },
+  {
+   "id": "DET-duncan-robinson",
+   "name": "Duncan Robinson",
+   "nameZh": "鄧肯·羅賓森"
+  },
+  {
+   "id": "DET-isaiah-joe",
+   "name": "Isaiah Joe",
+   "nameZh": "以賽亞·喬"
+  },
+  {
+   "id": "DET-ausar-thompson",
+   "name": "Ausar Thompson",
+   "nameZh": "奧薩爾·湯普森"
+  },
+  {
+   "id": "DET-ron-holland-ii",
+   "name": "Ron Holland II",
+   "nameZh": "羅恩·霍蘭德"
+  },
+  {
+   "id": "DET-kevin-huerter",
+   "name": "Kevin Huerter",
+   "nameZh": "凱文·赫爾特"
+  },
+  {
+   "id": "DET-paul-reed",
+   "name": "Paul Reed",
+   "nameZh": "保羅·李德"
+  },
+  {
+   "id": "DET-daniss-jenkins",
+   "name": "Daniss Jenkins",
+   "nameZh": "丹尼斯·詹寧斯"
+  },
+  {
+   "id": "DET-javonte-green",
+   "name": "Javonte Green",
+   "nameZh": "賈馮特·格林"
+  },
+  {
+   "id": "DET-taurean-prince",
+   "name": "Taurean Prince",
+   "nameZh": "托瑞安·普林斯"
+  },
+  {
+   "id": "DET-tolu-smith",
+   "name": "Tolu Smith",
+   "nameZh": "托盧·史密斯"
+  },
+  {
+   "id": "DET-chaz-lanier",
+   "name": "Chaz Lanier",
+   "nameZh": "查茲·拉尼爾"
+  },
+  {
+   "id": "DET-ebuka-okorie",
+   "name": "Ebuka Okorie",
+   "nameZh": "埃布卡·奧科里"
+  },
+  {
+   "id": "IND-tyrese-haliburton",
+   "name": "Tyrese Haliburton",
+   "nameZh": "泰瑞斯·哈利伯頓"
+  },
+  {
+   "id": "IND-andrew-nembhard",
+   "name": "Andrew Nembhard",
+   "nameZh": "安德魯·內姆哈德"
+  },
+  {
+   "id": "IND-aaron-nesmith",
+   "name": "Aaron Nesmith",
+   "nameZh": "亞倫·奈史密斯"
+  },
+  {
+   "id": "IND-pascal-siakam",
+   "name": "Pascal Siakam",
+   "nameZh": "帕斯卡·席亞康"
+  },
+  {
+   "id": "IND-ivica-zubac",
+   "name": "Ivica Zubac",
+   "nameZh": "伊維察·祖巴茨"
+  },
+  {
+   "id": "IND-tj-mcconnell",
+   "name": "T.J. McConnell",
+   "nameZh": "T·J·麥康諾"
+  },
+  {
+   "id": "IND-ben-sheppard",
+   "name": "Ben Sheppard",
+   "nameZh": "班·謝潑德"
+  },
+  {
+   "id": "IND-kelly-oubre-jr",
+   "name": "Kelly Oubre Jr.",
+   "nameZh": "小凱利·烏布雷"
+  },
+  {
+   "id": "IND-jarace-walker",
+   "name": "Jarace Walker",
+   "nameZh": "賈雷斯·沃克"
+  },
+  {
+   "id": "IND-obi-toppin",
+   "name": "Obi Toppin",
+   "nameZh": "歐比·托平"
+  },
+  {
+   "id": "IND-jay-huff",
+   "name": "Jay Huff",
+   "nameZh": "傑·哈夫"
+  },
+  {
+   "id": "IND-larry-nance-jr",
+   "name": "Larry Nance Jr.",
+   "nameZh": "小賴瑞·南斯"
+  },
+  {
+   "id": "IND-johnny-furphy",
+   "name": "Johnny Furphy",
+   "nameZh": "強尼·弗菲"
+  },
+  {
+   "id": "IND-quenton-jackson",
+   "name": "Quenton Jackson",
+   "nameZh": "昆頓·傑克森"
+  },
+  {
+   "id": "IND-kobe-brown",
+   "name": "Kobe Brown",
+   "nameZh": "柯比·布朗"
+  },
+  {
+   "id": "MIA-bam-adebayo",
+   "name": "Bam Adebayo",
+   "nameZh": "巴姆·阿德巴約"
+  },
+  {
+   "id": "MIA-giannis-antetokounmpo",
+   "name": "Giannis Antetokounmpo",
+   "nameZh": "揚尼斯·安戴托昆波"
+  },
+  {
+   "id": "MIA-andrew-wiggins",
+   "name": "Andrew Wiggins",
+   "nameZh": "安德魯·威金斯"
+  },
+  {
+   "id": "MIA-bobby-portis",
+   "name": "Bobby Portis",
+   "nameZh": "巴比·波提斯"
+  },
+  {
+   "id": "MIA-klay-thompson",
+   "name": "Klay Thompson",
+   "nameZh": "克雷·湯普森"
+  },
+  {
+   "id": "MIA-davion-mitchell",
+   "name": "Davion Mitchell",
+   "nameZh": "戴維昂·米契爾"
+  },
+  {
+   "id": "MIA-nikola-jovic",
+   "name": "Nikola Jović",
+   "nameZh": "尼古拉·約維奇"
+  },
+  {
+   "id": "MIA-pelle-larsson",
+   "name": "Pelle Larsson",
+   "nameZh": "佩勒·拉森"
+  },
+  {
+   "id": "MIA-simone-fontecchio",
+   "name": "Simone Fontecchio",
+   "nameZh": "西蒙尼·馮泰奇奧"
+  },
+  {
+   "id": "MIA-tim-hardaway-jr",
+   "name": "Tim Hardaway Jr.",
+   "nameZh": "小提姆·哈德威"
+  },
+  {
+   "id": "MIA-nick-richards",
+   "name": "Nick Richards",
+   "nameZh": "尼克·理查茲"
+  },
+  {
+   "id": "MIA-myron-gardner",
+   "name": "Myron Gardner",
+   "nameZh": "麥倫·賈德納"
+  },
+  {
+   "id": "MIA-dru-smith",
+   "name": "Dru Smith",
+   "nameZh": "德魯·史密斯"
+  },
+  {
+   "id": "MIA-ryan-conwell",
+   "name": "Ryan Conwell",
+   "nameZh": "萊恩·康威爾"
+  },
+  {
+   "id": "MIA-keshad-johnson",
+   "name": "Keshad Johnson",
+   "nameZh": "基沙德·強森"
+  },
+  {
+   "id": "MIL-tyler-herro",
+   "name": "Tyler Herro",
+   "nameZh": "泰勒·赫洛"
+  },
+  {
+   "id": "MIL-myles-turner",
+   "name": "Myles Turner",
+   "nameZh": "麥爾斯·透納"
+  },
+  {
+   "id": "MIL-kyle-kuzma",
+   "name": "Kyle Kuzma",
+   "nameZh": "凱爾·庫茲馬"
+  },
+  {
+   "id": "MIL-gary-trent-jr",
+   "name": "Gary Trent Jr.",
+   "nameZh": "小蓋瑞·崔蘭特"
+  },
+  {
+   "id": "MIL-caris-levert",
+   "name": "Caris LeVert",
+   "nameZh": "卡里斯·勒佛特"
+  },
+  {
+   "id": "MIL-aj-green",
+   "name": "AJ Green",
+   "nameZh": "A·J·格林"
+  },
+  {
+   "id": "MIL-brayden-burries",
+   "name": "Brayden Burries",
+   "nameZh": "布雷登·伯里斯"
+  },
+  {
+   "id": "MIL-jaime-jaquez-jr",
+   "name": "Jaime Jaquez Jr.",
+   "nameZh": "小海梅·哈克茲"
+  },
+  {
+   "id": "MIL-ousmane-dieng",
+   "name": "Ousmane Dieng",
+   "nameZh": "烏斯曼·迪昂"
+  },
+  {
+   "id": "MIL-nate-ament",
+   "name": "Nate Ament",
+   "nameZh": "奈特·阿門特"
+  },
+  {
+   "id": "MIL-kelel-ware",
+   "name": "Kel'el Ware",
+   "nameZh": "凱爾·威爾"
+  },
+  {
+   "id": "MIL-ryan-rollins",
+   "name": "Ryan Rollins",
+   "nameZh": "萊恩·羅林斯"
+  },
+  {
+   "id": "MIL-kasparas-jakucionis",
+   "name": "Kasparas Jakucionis",
+   "nameZh": "卡斯帕拉斯·亞庫喬尼斯"
+  },
+  {
+   "id": "MIL-jericho-sims",
+   "name": "Jericho Sims",
+   "nameZh": "傑里科·西姆斯"
+  },
+  {
+   "id": "MIL-bogoljub-markovic",
+   "name": "Bogoljub Markovic",
+   "nameZh": "博戈柳布·馬可維奇"
+  },
+  {
+   "id": "NYK-karl-anthony-towns",
+   "name": "Karl-Anthony Towns",
+   "nameZh": "卡爾-安東尼·唐斯"
+  },
+  {
+   "id": "NYK-og-anunoby",
+   "name": "OG Anunoby",
+   "nameZh": "O·G·阿努諾比"
+  },
+  {
+   "id": "NYK-jalen-brunson",
+   "name": "Jalen Brunson",
+   "nameZh": "傑倫·布朗森"
+  },
+  {
+   "id": "NYK-mikal-bridges",
+   "name": "Mikal Bridges",
+   "nameZh": "米卡爾·布里吉斯"
+  },
+  {
+   "id": "NYK-josh-hart",
+   "name": "Josh Hart",
+   "nameZh": "喬許·哈特"
+  },
+  {
+   "id": "NYK-landry-shamet",
+   "name": "Landry Shamet",
+   "nameZh": "藍德里·沙梅特"
+  },
+  {
+   "id": "NYK-jose-alvarado",
+   "name": "Jose Alvarado",
+   "nameZh": "何塞·阿瓦拉多"
+  },
+  {
+   "id": "NYK-miles-mcbride",
+   "name": "Miles McBride",
+   "nameZh": "麥爾斯·麥克布萊德"
+  },
+  {
+   "id": "NYK-jordan-clarkson",
+   "name": "Jordan Clarkson",
+   "nameZh": "喬丹·克拉克森"
+  },
+  {
+   "id": "NYK-andre-drummond",
+   "name": "Andre Drummond",
+   "nameZh": "安德烈·卓蒙德"
+  },
+  {
+   "id": "NYK-james-wiseman",
+   "name": "James Wiseman",
+   "nameZh": "詹姆斯·懷斯曼"
+  },
+  {
+   "id": "NYK-pacome-dadiet",
+   "name": "Pacome Dadiet",
+   "nameZh": "帕科姆·達迪耶"
+  },
+  {
+   "id": "NYK-tyler-kolek",
+   "name": "Tyler Kolek",
+   "nameZh": "泰勒·科萊克"
+  },
+  {
+   "id": "NYK-mohamed-diawara",
+   "name": "Mohamed Diawara",
+   "nameZh": "穆罕默德·迪亞瓦拉"
+  },
+  {
+   "id": "NYK-dalton-knecht",
+   "name": "Dalton Knecht",
+   "nameZh": "道爾頓·克內克特"
+  },
+  {
+   "id": "ORL-franz-wagner",
+   "name": "Franz Wagner",
+   "nameZh": "法蘭茲·華格納"
+  },
+  {
+   "id": "ORL-paolo-banchero",
+   "name": "Paolo Banchero",
+   "nameZh": "保羅·班切羅"
+  },
+  {
+   "id": "ORL-desmond-bane",
+   "name": "Desmond Bane",
+   "nameZh": "德斯蒙德·班恩"
+  },
+  {
+   "id": "ORL-jalen-suggs",
+   "name": "Jalen Suggs",
+   "nameZh": "傑倫·薩格斯"
+  },
+  {
+   "id": "ORL-wendell-carter-jr",
+   "name": "Wendell Carter Jr.",
+   "nameZh": "小溫德爾·卡特"
+  },
+  {
+   "id": "ORL-anthony-black",
+   "name": "Anthony Black",
+   "nameZh": "安東尼·布萊克"
+  },
+  {
+   "id": "ORL-goga-bitadze",
+   "name": "Goga Bitadze",
+   "nameZh": "戈加·比塔澤"
+  },
+  {
+   "id": "ORL-tristan-da-silva",
+   "name": "Tristan da Silva",
+   "nameZh": "特里斯坦·達席爾瓦"
+  },
+  {
+   "id": "ORL-jase-richardson",
+   "name": "Jase Richardson",
+   "nameZh": "傑斯·理查森"
+  },
+  {
+   "id": "ORL-jamal-cain",
+   "name": "Jamal Cain",
+   "nameZh": "賈邁爾·凱恩"
+  },
+  {
+   "id": "ORL-jevon-carter",
+   "name": "Jevon Carter",
+   "nameZh": "傑馮·卡特"
+  },
+  {
+   "id": "ORL-nikola-vucevic",
+   "name": "Nikola Vucevic",
+   "nameZh": "尼古拉·武切維奇"
+  },
+  {
+   "id": "ORL-jonathan-isaac",
+   "name": "Jonathan Isaac",
+   "nameZh": "強納森·艾薩克"
+  },
+  {
+   "id": "ORL-kevin-porter-jr",
+   "name": "Kevin Porter Jr.",
+   "nameZh": "小凱文·波特"
+  },
+  {
+   "id": "ORL-noah-penda",
+   "name": "Noah Penda",
+   "nameZh": "諾亞·潘達"
+  },
+  {
+   "id": "PHI-joel-embiid",
+   "name": "Joel Embiid",
+   "nameZh": "喬爾·恩比德"
+  },
+  {
+   "id": "PHI-jaylen-brown",
+   "name": "Jaylen Brown",
+   "nameZh": "傑倫·布朗"
+  },
+  {
+   "id": "PHI-tyrese-maxey",
+   "name": "Tyrese Maxey",
+   "nameZh": "泰瑞斯·馬克西"
+  },
+  {
+   "id": "PHI-vj-edgecombe",
+   "name": "VJ Edgecombe",
+   "nameZh": "V·J·艾吉康比"
+  },
+  {
+   "id": "PHI-dean-wade",
+   "name": "Dean Wade",
+   "nameZh": "迪恩·韋德"
+  },
+  {
+   "id": "PHI-anfernee-simons",
+   "name": "Anfernee Simons",
+   "nameZh": "安芬尼·西蒙斯"
+  },
+  {
+   "id": "PHI-lebron-james",
+   "name": "LeBron James",
+   "nameZh": "雷霸龍·詹姆斯"
+  },
+  {
+   "id": "PHI-labaron-philon-jr",
+   "name": "Labaron Philon Jr.",
+   "nameZh": "小拉巴隆·菲隆"
+  },
+  {
+   "id": "PHI-dominick-barlow",
+   "name": "Dominick Barlow",
+   "nameZh": "多明尼克·巴洛"
+  },
+  {
+   "id": "PHI-ariel-hukporti",
+   "name": "Ariel Hukporti",
+   "nameZh": "亞利爾·胡克波提"
+  },
+  {
+   "id": "PHI-jabari-walker",
+   "name": "Jabari Walker",
+   "nameZh": "賈巴里·沃克"
+  },
+  {
+   "id": "PHI-kentavious-caldwell-pope",
+   "name": "Kentavious Caldwell-Pope",
+   "nameZh": "肯塔維奧斯·考德威爾-波普"
+  },
+  {
+   "id": "PHI-justin-edwards",
+   "name": "Justin Edwards",
+   "nameZh": "賈斯汀·愛德華茲"
+  },
+  {
+   "id": "PHI-adem-bona",
+   "name": "Adem Bona",
+   "nameZh": "阿登·博納"
+  },
+  {
+   "id": "TOR-kawhi-leonard",
+   "name": "Kawhi Leonard",
+   "nameZh": "科懷·雷納德"
+  },
+  {
+   "id": "TOR-scottie-barnes",
+   "name": "Scottie Barnes",
+   "nameZh": "史考提·巴恩斯"
+  },
+  {
+   "id": "TOR-immanuel-quickley",
+   "name": "Immanuel Quickley",
+   "nameZh": "伊曼紐爾·奎克利"
+  },
+  {
+   "id": "TOR-rj-barrett",
+   "name": "RJ Barrett",
+   "nameZh": "R·J·巴瑞特"
+  },
+  {
+   "id": "TOR-jakob-poeltl",
+   "name": "Jakob Poeltl",
+   "nameZh": "雅各·波特爾"
+  },
+  {
+   "id": "TOR-collin-murray-boyles",
+   "name": "Collin Murray-Boyles",
+   "nameZh": "柯林·莫瑞-博伊爾斯"
+  },
+  {
+   "id": "TOR-allen-graves",
+   "name": "Allen Graves",
+   "nameZh": "艾倫·葛瑞夫斯"
+  },
+  {
+   "id": "TOR-jakobe-walter",
+   "name": "Ja'Kobe Walter",
+   "nameZh": "傑寇比·沃爾特"
+  },
+  {
+   "id": "TOR-kyle-anderson",
+   "name": "Kyle Anderson",
+   "nameZh": "凱爾·安德森"
+  },
+  {
+   "id": "TOR-trayce-jackson-davis",
+   "name": "Trayce Jackson-Davis",
+   "nameZh": "崔斯·傑克森-戴維斯"
+  },
+  {
+   "id": "TOR-jamison-battle",
+   "name": "Jamison Battle",
+   "nameZh": "賈米森·巴特爾"
+  },
+  {
+   "id": "TOR-jamal-shead",
+   "name": "Jamal Shead",
+   "nameZh": "賈邁爾·謝德"
+  },
+  {
+   "id": "TOR-alijah-martin",
+   "name": "Alijah Martin",
+   "nameZh": "阿利賈·馬丁"
+  },
+  {
+   "id": "TOR-jaden-bradley",
+   "name": "Jaden Bradley",
+   "nameZh": "傑登·布萊德利"
+  },
+  {
+   "id": "WAS-anthony-davis",
+   "name": "Anthony Davis",
+   "nameZh": "安東尼·戴維斯"
+  },
+  {
+   "id": "WAS-trae-young",
+   "name": "Trae Young",
+   "nameZh": "崔·楊"
+  },
+  {
+   "id": "WAS-aj-dybantsa",
+   "name": "AJ Dybantsa",
+   "nameZh": "A·J·迪班薩"
+  },
+  {
+   "id": "WAS-alex-sarr",
+   "name": "Alex Sarr",
+   "nameZh": "亞歷山大·薩爾"
+  },
+  {
+   "id": "WAS-bilal-coulibaly",
+   "name": "Bilal Coulibaly",
+   "nameZh": "比拉爾·庫利巴利"
+  },
+  {
+   "id": "WAS-tre-johnson",
+   "name": "Tre Johnson",
+   "nameZh": "崔·強森"
+  },
+  {
+   "id": "WAS-deandre-ayton",
+   "name": "Deandre Ayton",
+   "nameZh": "迪安德烈·艾頓"
+  },
+  {
+   "id": "WAS-tre-mann",
+   "name": "Tre Mann",
+   "nameZh": "崔·曼恩"
+  },
+  {
+   "id": "WAS-khris-middleton",
+   "name": "Khris Middleton",
+   "nameZh": "克里斯·米道頓"
+  },
+  {
+   "id": "WAS-bub-carrington",
+   "name": "Bub Carrington",
+   "nameZh": "巴布·卡林頓"
+  },
+  {
+   "id": "WAS-will-riley",
+   "name": "Will Riley",
+   "nameZh": "威爾·萊利"
+  },
+  {
+   "id": "WAS-kyshawn-george",
+   "name": "Kyshawn George",
+   "nameZh": "凱肖恩·喬治"
+  },
+  {
+   "id": "WAS-justin-champagnie",
+   "name": "Justin Champagnie",
+   "nameZh": "賈斯汀·尚帕尼"
+  },
+  {
+   "id": "WAS-anthony-gill",
+   "name": "Anthony Gill",
+   "nameZh": "安東尼·吉爾"
+  },
+  {
+   "id": "DAL-kyrie-irving",
+   "name": "Kyrie Irving",
+   "nameZh": "凱里·厄文"
+  },
+  {
+   "id": "DAL-pj-washington",
+   "name": "P.J. Washington",
+   "nameZh": "P·J·華盛頓"
+  },
+  {
+   "id": "DAL-daniel-gafford",
+   "name": "Daniel Gafford",
+   "nameZh": "丹尼爾·蓋福德"
+  },
+  {
+   "id": "DAL-santi-aldama",
+   "name": "Santi Aldama",
+   "nameZh": "桑提·阿爾達馬"
+  },
+  {
+   "id": "DAL-cooper-flagg",
+   "name": "Cooper Flagg",
+   "nameZh": "庫珀·弗拉格"
+  },
+  {
+   "id": "DAL-zaccharie-risacher",
+   "name": "Zaccharie Risacher",
+   "nameZh": "札卡里·里薩謝"
+  },
+  {
+   "id": "DAL-caleb-martin",
+   "name": "Caleb Martin",
+   "nameZh": "凱勒布·馬丁"
+  },
+  {
+   "id": "DAL-naji-marshall",
+   "name": "Naji Marshall",
+   "nameZh": "納吉·馬歇爾"
+  },
+  {
+   "id": "DAL-max-christie",
+   "name": "Max Christie",
+   "nameZh": "麥克斯·克里斯蒂"
+  },
+  {
+   "id": "DAL-dereck-lively-ii",
+   "name": "Dereck Lively II",
+   "nameZh": "德瑞克·里夫利二世"
+  },
+  {
+   "id": "DAL-morez-johnson-jr",
+   "name": "Morez Johnson Jr.",
+   "nameZh": "莫雷茲·強森"
+  },
+  {
+   "id": "DAL-marcus-sasser",
+   "name": "Marcus Sasser",
+   "nameZh": "馬可仕·薩瑟"
+  },
+  {
+   "id": "DAL-sergio-de-larrea",
+   "name": "Sergio de Larrea",
+   "nameZh": "塞吉歐·德拉雷亞"
+  },
+  {
+   "id": "DAL-tarik-biberovic",
+   "name": "Tarik Biberovic",
+   "nameZh": "塔里克·比貝羅維奇"
+  },
+  {
+   "id": "DAL-moussa-cisse",
+   "name": "Moussa Cisse",
+   "nameZh": "穆薩·西塞"
+  },
+  {
+   "id": "DEN-nikola-jokic",
+   "name": "Nikola Jokic",
+   "nameZh": "尼古拉·約基奇"
+  },
+  {
+   "id": "DEN-jamal-murray",
+   "name": "Jamal Murray",
+   "nameZh": "賈馬爾·穆雷"
+  },
+  {
+   "id": "DEN-aaron-gordon",
+   "name": "Aaron Gordon",
+   "nameZh": "艾倫·戈登"
+  },
+  {
+   "id": "DEN-cameron-johnson",
+   "name": "Cameron Johnson",
+   "nameZh": "卡麥隆·強森"
+  },
+  {
+   "id": "DEN-christian-braun",
+   "name": "Christian Braun",
+   "nameZh": "克里斯汀·布朗"
+  },
+  {
+   "id": "DEN-zeke-nnaji",
+   "name": "Zeke Nnaji",
+   "nameZh": "席克·恩納吉"
+  },
+  {
+   "id": "DEN-spencer-jones",
+   "name": "Spencer Jones",
+   "nameZh": "史賓塞·瓊斯"
+  },
+  {
+   "id": "DEN-julian-strawther",
+   "name": "Julian Strawther",
+   "nameZh": "朱利安·史卓瑟"
+  },
+  {
+   "id": "DEN-daron-holmes-ii",
+   "name": "DaRon Holmes II",
+   "nameZh": "達隆·霍姆斯二世"
+  },
+  {
+   "id": "DEN-demar-derozan",
+   "name": "DeMar DeRozan",
+   "nameZh": "德瑪爾·迪羅臣"
+  },
+  {
+   "id": "DEN-tyus-jones",
+   "name": "Tyus Jones",
+   "nameZh": "泰厄斯·瓊斯"
+  },
+  {
+   "id": "DEN-marvin-bagley-iii",
+   "name": "Marvin Bagley III",
+   "nameZh": "馬文·貝格利三世"
+  },
+  {
+   "id": "DEN-alpha-diallo",
+   "name": "Alpha Diallo",
+   "nameZh": "阿爾法·迪亞洛"
+  },
+  {
+   "id": "DEN-trevon-brazile",
+   "name": "Trevon Brazile",
+   "nameZh": "特雷馮·布拉澤爾"
+  },
+  {
+   "id": "DEN-cam-whitmore",
+   "name": "Cam Whitmore",
+   "nameZh": "卡姆·惠特摩爾"
+  },
+  {
+   "id": "GSW-stephen-curry",
+   "name": "Stephen Curry",
+   "nameZh": "史蒂芬·柯瑞"
+  },
+  {
+   "id": "GSW-jimmy-butler",
+   "name": "Jimmy Butler",
+   "nameZh": "吉米·巴特勒"
+  },
+  {
+   "id": "GSW-draymond-green",
+   "name": "Draymond Green",
+   "nameZh": "卓雷蒙·格林"
+  },
+  {
+   "id": "GSW-kristaps-porzingis",
+   "name": "Kristaps Porzingis",
+   "nameZh": "克里斯塔普斯·波爾辛吉斯"
+  },
+  {
+   "id": "GSW-moses-moody",
+   "name": "Moses Moody",
+   "nameZh": "摩西·穆迪"
+  },
+  {
+   "id": "GSW-al-horford",
+   "name": "Al Horford",
+   "nameZh": "艾爾·霍弗德"
+  },
+  {
+   "id": "GSW-yaxel-lendeborg",
+   "name": "Yaxel Lendeborg",
+   "nameZh": "亞克塞爾·倫德博格"
+  },
+  {
+   "id": "GSW-brandin-podziemski",
+   "name": "Brandin Podziemski",
+   "nameZh": "布蘭丁·波傑姆斯基"
+  },
+  {
+   "id": "GSW-deanthony-melton",
+   "name": "De'Anthony Melton",
+   "nameZh": "迪安東尼·梅爾頓"
+  },
+  {
+   "id": "GSW-gui-santos",
+   "name": "Gui Santos",
+   "nameZh": "蓋伊·桑托斯"
+  },
+  {
+   "id": "GSW-charles-bassey",
+   "name": "Charles Bassey",
+   "nameZh": "查爾斯·巴塞"
+  },
+  {
+   "id": "GSW-georges-niang",
+   "name": "Georges Niang",
+   "nameZh": "喬治·尼昂"
+  },
+  {
+   "id": "GSW-gary-payton-ii",
+   "name": "Gary Payton II",
+   "nameZh": "蓋瑞·裴頓二世"
+  },
+  {
+   "id": "GSW-brandon-williams",
+   "name": "Brandon Williams",
+   "nameZh": "布蘭登·威廉斯"
+  },
+  {
+   "id": "GSW-will-richard",
+   "name": "Will Richard",
+   "nameZh": "威爾·理查"
+  },
+  {
+   "id": "HOU-kevin-durant",
+   "name": "Kevin Durant",
+   "nameZh": "凱文·杜蘭特"
+  },
+  {
+   "id": "HOU-alperen-sengun",
+   "name": "Alperen Sengun",
+   "nameZh": "艾爾佩倫·森根"
+  },
+  {
+   "id": "HOU-fred-vanvleet",
+   "name": "Fred VanVleet",
+   "nameZh": "佛雷德·范弗利特"
+  },
+  {
+   "id": "HOU-jabari-smith-jr",
+   "name": "Jabari Smith Jr.",
+   "nameZh": "賈巴里·史密斯"
+  },
+  {
+   "id": "HOU-tari-eason",
+   "name": "Tari Eason",
+   "nameZh": "塔里·伊森"
+  },
+  {
+   "id": "HOU-steven-adams",
+   "name": "Steven Adams",
+   "nameZh": "史蒂芬·亞當斯"
+  },
+  {
+   "id": "HOU-amen-thompson",
+   "name": "Amen Thompson",
+   "nameZh": "阿門·湯普森"
+  },
+  {
+   "id": "HOU-reed-sheppard",
+   "name": "Reed Sheppard",
+   "nameZh": "里德·謝普得"
+  },
+  {
+   "id": "HOU-clint-capela",
+   "name": "Clint Capela",
+   "nameZh": "克林特·卡佩拉"
+  },
+  {
+   "id": "HOU-marcus-smart",
+   "name": "Marcus Smart",
+   "nameZh": "馬可仕·史瑪特"
+  },
+  {
+   "id": "HOU-isaiah-crawford",
+   "name": "Isaiah Crawford",
+   "nameZh": "以賽亞·克勞福德"
+  },
+  {
+   "id": "HOU-bogdan-bogdanovic",
+   "name": "Bogdan Bogdanovic",
+   "nameZh": "波格丹·波格達諾維奇"
+  },
+  {
+   "id": "HOU-jaesean-tate",
+   "name": "Jae'Sean Tate",
+   "nameZh": "傑肖恩·泰特"
+  },
+  {
+   "id": "HOU-bruce-thornton",
+   "name": "Bruce Thornton",
+   "nameZh": "布魯斯·桑頓"
+  },
+  {
+   "id": "HOU-oscar-tshiebwe",
+   "name": "Oscar Tshiebwe",
+   "nameZh": "奧斯卡·希布韋"
+  },
+  {
+   "id": "LAC-darius-garland",
+   "name": "Darius Garland",
+   "nameZh": "達瑞斯·賈蘭德"
+  },
+  {
+   "id": "LAC-brandon-ingram",
+   "name": "Brandon Ingram",
+   "nameZh": "布蘭登·英格拉姆"
+  },
+  {
+   "id": "LAC-max-strus",
+   "name": "Max Strus",
+   "nameZh": "麥克斯·史特魯斯"
+  },
+  {
+   "id": "LAC-rui-hachimura",
+   "name": "Rui Hachimura",
+   "nameZh": "八村壘"
+  },
+  {
+   "id": "LAC-derrick-jones-jr",
+   "name": "Derrick Jones Jr.",
+   "nameZh": "德瑞克·瓊斯"
+  },
+  {
+   "id": "LAC-keaton-wagler",
+   "name": "Keaton Wagler",
+   "nameZh": "基頓·瓦格勒"
+  },
+  {
+   "id": "LAC-brook-lopez",
+   "name": "Brook Lopez",
+   "nameZh": "布魯克·羅培茲"
+  },
+  {
+   "id": "LAC-gradey-dick",
+   "name": "Gradey Dick",
+   "nameZh": "葛雷迪·迪克"
+  },
+  {
+   "id": "LAC-isaiah-jackson",
+   "name": "Isaiah Jackson",
+   "nameZh": "以賽亞·傑克森"
+  },
+  {
+   "id": "LAC-bradley-beal",
+   "name": "Bradley Beal",
+   "nameZh": "布萊德利·畢爾"
+  },
+  {
+   "id": "LAC-nicolas-batum",
+   "name": "Nicolas Batum",
+   "nameZh": "尼可拉·巴頓"
+  },
+  {
+   "id": "LAC-kris-dunn",
+   "name": "Kris Dunn",
+   "nameZh": "克里斯·鄧恩"
+  },
+  {
+   "id": "LAC-jordan-miller",
+   "name": "Jordan Miller",
+   "nameZh": "喬丹·米勒"
+  },
+  {
+   "id": "LAC-yanic-konan-niederhauser",
+   "name": "Yanic Konan Niederhauser",
+   "nameZh": "亞尼克·科南·尼德豪澤"
+  },
+  {
+   "id": "LAC-kobe-sanders",
+   "name": "Kobe Sanders",
+   "nameZh": "柯比·桑德斯"
+  },
+  {
+   "id": "LAL-luka-doncic",
+   "name": "Luka Doncic",
+   "nameZh": "盧卡·唐西奇"
+  },
+  {
+   "id": "LAL-austin-reaves",
+   "name": "Austin Reaves",
+   "nameZh": "奧斯汀·里夫斯"
+  },
+  {
+   "id": "LAL-walker-kessler",
+   "name": "Walker Kessler",
+   "nameZh": "沃克·凱斯勒"
+  },
+  {
+   "id": "LAL-quentin-grimes",
+   "name": "Quentin Grimes",
+   "nameZh": "昆汀·葛萊姆斯"
+  },
+  {
+   "id": "LAL-sandro-mamukelashvili",
+   "name": "Sandro Mamukelashvili",
+   "nameZh": "桑德羅·馬穆凱拉什維利"
+  },
+  {
+   "id": "LAL-jarred-vanderbilt",
+   "name": "Jarred Vanderbilt",
+   "nameZh": "賈瑞德·范德比爾特"
+  },
+  {
+   "id": "LAL-collin-sexton",
+   "name": "Collin Sexton",
+   "nameZh": "柯林·塞克斯頓"
+  },
+  {
+   "id": "LAL-jaden-hardy",
+   "name": "Jaden Hardy",
+   "nameZh": "傑登·哈迪"
+  },
+  {
+   "id": "LAL-jake-laravia",
+   "name": "Jake LaRavia",
+   "nameZh": "傑克·拉拉維亞"
+  },
+  {
+   "id": "LAL-cameron-carr",
+   "name": "Cameron Carr",
+   "nameZh": "卡麥隆·卡爾"
+  },
+  {
+   "id": "LAL-kevon-looney",
+   "name": "Kevon Looney",
+   "nameZh": "凱文·盧尼"
+  },
+  {
+   "id": "LAL-ziaire-williams",
+   "name": "Ziaire Williams",
+   "nameZh": "札伊爾·威廉斯"
+  },
+  {
+   "id": "LAL-matisse-thybulle",
+   "name": "Matisse Thybulle",
+   "nameZh": "馬提斯·塞布爾"
+  },
+  {
+   "id": "LAL-bronny-james",
+   "name": "Bronny James",
+   "nameZh": "布朗尼·詹姆斯"
+  },
+  {
+   "id": "LAL-adou-thiero",
+   "name": "Adou Thiero",
+   "nameZh": "阿杜·蒂耶羅"
+  },
+  {
+   "id": "MEM-jerami-grant",
+   "name": "Jerami Grant",
+   "nameZh": "傑拉米·葛蘭特"
+  },
+  {
+   "id": "MEM-isaiah-stewart",
+   "name": "Isaiah Stewart",
+   "nameZh": "以賽亞·史都華"
+  },
+  {
+   "id": "MEM-cameron-boozer",
+   "name": "Cameron Boozer",
+   "nameZh": "卡麥隆·布瑟"
+  },
+  {
+   "id": "MEM-ty-jerome",
+   "name": "Ty Jerome",
+   "nameZh": "泰·傑洛姆"
+  },
+  {
+   "id": "MEM-quinten-post",
+   "name": "Quinten Post",
+   "nameZh": "昆頓·波斯特"
+  },
+  {
+   "id": "MEM-taylor-hendricks",
+   "name": "Taylor Hendricks",
+   "nameZh": "泰勒·亨德里克斯"
+  },
+  {
+   "id": "MEM-zach-edey",
+   "name": "Zach Edey",
+   "nameZh": "札克·艾迪"
+  },
+  {
+   "id": "MEM-cedric-coward",
+   "name": "Cedric Coward",
+   "nameZh": "塞德里克·考沃德"
+  },
+  {
+   "id": "MEM-kris-murray",
+   "name": "Kris Murray",
+   "nameZh": "克里斯·莫瑞"
+  },
+  {
+   "id": "MEM-karim-lopez",
+   "name": "Karim Lopez",
+   "nameZh": "卡里姆·羅培茲"
+  },
+  {
+   "id": "MEM-olivier-maxence-prosper",
+   "name": "Olivier-Maxence Prosper",
+   "nameZh": "奧利維耶-馬克桑斯·普羅斯珀"
+  },
+  {
+   "id": "MEM-scotty-pippen-jr",
+   "name": "Scotty Pippen Jr.",
+   "nameZh": "史考蒂·皮朋二世"
+  },
+  {
+   "id": "MEM-cam-spencer",
+   "name": "Cam Spencer",
+   "nameZh": "卡姆·史賓塞"
+  },
+  {
+   "id": "MEM-gg-jackson",
+   "name": "GG Jackson",
+   "nameZh": "GG·傑克森"
+  },
+  {
+   "id": "MEM-jaylen-wells",
+   "name": "Jaylen Wells",
+   "nameZh": "傑倫·威爾斯"
+  },
+  {
+   "id": "MIN-anthony-edwards",
+   "name": "Anthony Edwards",
+   "nameZh": "安東尼·愛德華茲"
+  },
+  {
+   "id": "MIN-lamelo-ball",
+   "name": "LaMelo Ball",
+   "nameZh": "拉梅洛·鮑爾"
+  },
+  {
+   "id": "MIN-rudy-gobert",
+   "name": "Rudy Gobert",
+   "nameZh": "魯迪·戈貝爾"
+  },
+  {
+   "id": "MIN-jaden-mcdaniels",
+   "name": "Jaden McDaniels",
+   "nameZh": "傑登·麥克丹尼爾斯"
+  },
+  {
+   "id": "MIN-ayo-dosunmu",
+   "name": "Ayo Dosunmu",
+   "nameZh": "阿約·多森穆"
+  },
+  {
+   "id": "MIN-donte-divincenzo",
+   "name": "Donte DiVincenzo",
+   "nameZh": "唐特·迪文森佐"
+  },
+  {
+   "id": "MIN-jonathan-kuminga",
+   "name": "Jonathan Kuminga",
+   "nameZh": "強納森·庫明加"
+  },
+  {
+   "id": "MIN-cody-williams",
+   "name": "Cody Williams",
+   "nameZh": "柯迪·威廉斯"
+  },
+  {
+   "id": "MIN-joan-beringer",
+   "name": "Joan Beringer",
+   "nameZh": "瓊恩·貝林格"
+  },
+  {
+   "id": "MIN-jaylen-clark",
+   "name": "Jaylen Clark",
+   "nameZh": "傑倫·克拉克"
+  },
+  {
+   "id": "MIN-bones-hyland",
+   "name": "Bones Hyland",
+   "nameZh": "邦斯·海蘭德"
+  },
+  {
+   "id": "MIN-terrence-shannon-jr",
+   "name": "Terrence Shannon Jr.",
+   "nameZh": "泰倫斯·香農二世"
+  },
+  {
+   "id": "MIN-trey-lyles",
+   "name": "Trey Lyles",
+   "nameZh": "特雷·萊爾斯"
+  },
+  {
+   "id": "MIN-isaiah-evans",
+   "name": "Isaiah Evans",
+   "nameZh": "以賽亞·艾文斯"
+  },
+  {
+   "id": "MIN-johni-broome",
+   "name": "Johni Broome",
+   "nameZh": "約翰尼·布魯姆"
+  },
+  {
+   "id": "NOP-zion-williamson",
+   "name": "Zion Williamson",
+   "nameZh": "錫安·威廉森"
+  },
+  {
+   "id": "NOP-jalen-green",
+   "name": "Jalen Green",
+   "nameZh": "傑倫·格林"
+  },
+  {
+   "id": "NOP-jordan-poole",
+   "name": "Jordan Poole",
+   "nameZh": "喬丹·普爾"
+  },
+  {
+   "id": "NOP-trey-murphy-iii",
+   "name": "Trey Murphy III",
+   "nameZh": "特雷·墨菲三世"
+  },
+  {
+   "id": "NOP-herbert-jones",
+   "name": "Herbert Jones",
+   "nameZh": "赫伯特·瓊斯"
+  },
+  {
+   "id": "NOP-jeremiah-fears",
+   "name": "Jeremiah Fears",
+   "nameZh": "傑里邁亞·菲爾斯"
+  },
+  {
+   "id": "NOP-bennedict-mathurin",
+   "name": "Bennedict Mathurin",
+   "nameZh": "班尼迪克特·馬圖林"
+  },
+  {
+   "id": "NOP-saddiq-bey",
+   "name": "Saddiq Bey",
+   "nameZh": "薩迪克·貝"
+  },
+  {
+   "id": "NOP-derik-queen",
+   "name": "Derik Queen",
+   "nameZh": "德瑞克·奎因"
+  },
+  {
+   "id": "NOP-deandre-jordan",
+   "name": "DeAndre Jordan",
+   "nameZh": "迪安德瑞·喬丹"
+  },
+  {
+   "id": "NOP-yves-missi",
+   "name": "Yves Missi",
+   "nameZh": "伊夫·米西"
+  },
+  {
+   "id": "NOP-aj-johnson",
+   "name": "AJ Johnson",
+   "nameZh": "AJ·強森"
+  },
+  {
+   "id": "NOP-bryce-mcgowens",
+   "name": "Bryce McGowens",
+   "nameZh": "布萊斯·麥高文斯"
+  },
+  {
+   "id": "NOP-trendon-watford",
+   "name": "Trendon Watford",
+   "nameZh": "特倫登·沃特福德"
+  },
+  {
+   "id": "NOP-karlo-matkovic",
+   "name": "Karlo Matkovic",
+   "nameZh": "卡爾洛·馬特科維奇"
+  },
+  {
+   "id": "OKC-shai-gilgeous-alexander",
+   "name": "Shai Gilgeous-Alexander",
+   "nameZh": "謝伊·吉爾吉斯-亞歷山大"
+  },
+  {
+   "id": "OKC-jalen-williams",
+   "name": "Jalen Williams",
+   "nameZh": "傑倫·威廉斯"
+  },
+  {
+   "id": "OKC-chet-holmgren",
+   "name": "Chet Holmgren",
+   "nameZh": "切特·霍姆葛倫"
+  },
+  {
+   "id": "OKC-isaiah-hartenstein",
+   "name": "Isaiah Hartenstein",
+   "nameZh": "以賽亞·哈爾滕施泰因"
+  },
+  {
+   "id": "OKC-alex-caruso",
+   "name": "Alex Caruso",
+   "nameZh": "亞歷克斯·卡盧索"
+  },
+  {
+   "id": "OKC-jaylin-williams",
+   "name": "Jaylin Williams",
+   "nameZh": "傑林·威廉斯"
+  },
+  {
+   "id": "OKC-cason-wallace",
+   "name": "Cason Wallace",
+   "nameZh": "卡森·華勒斯"
+  },
+  {
+   "id": "OKC-aday-mara",
+   "name": "Aday Mara",
+   "nameZh": "阿代·馬拉"
+  },
+  {
+   "id": "OKC-nikola-topic",
+   "name": "Nikola Topic",
+   "nameZh": "尼古拉·托皮奇"
+  },
+  {
+   "id": "OKC-kenrich-williams",
+   "name": "Kenrich Williams",
+   "nameZh": "肯里奇·威廉斯"
+  },
+  {
+   "id": "OKC-thomas-sorber",
+   "name": "Thomas Sorber",
+   "nameZh": "湯瑪斯·索伯"
+  },
+  {
+   "id": "OKC-bennett-stirtz",
+   "name": "Bennett Stirtz",
+   "nameZh": "班奈特·史特茲"
+  },
+  {
+   "id": "OKC-jared-mccain",
+   "name": "Jared McCain",
+   "nameZh": "傑瑞德·麥凱恩"
+  },
+  {
+   "id": "OKC-nique-clifford",
+   "name": "Nique Clifford",
+   "nameZh": "尼克·克里夫德"
+  },
+  {
+   "id": "OKC-ajay-mitchell",
+   "name": "Ajay Mitchell",
+   "nameZh": "阿賈伊·米契爾"
+  },
+  {
+   "id": "PHX-devin-booker",
+   "name": "Devin Booker",
+   "nameZh": "德文·布克"
+  },
+  {
+   "id": "PHX-dejounte-murray",
+   "name": "Dejounte Murray",
+   "nameZh": "德章泰·莫瑞"
+  },
+  {
+   "id": "PHX-miles-bridges",
+   "name": "Miles Bridges",
+   "nameZh": "麥爾斯·布里吉斯"
+  },
+  {
+   "id": "PHX-dillon-brooks",
+   "name": "Dillon Brooks",
+   "nameZh": "狄倫·布魯克斯"
+  },
+  {
+   "id": "PHX-mark-williams",
+   "name": "Mark Williams",
+   "nameZh": "馬克·威廉斯"
+  },
+  {
+   "id": "PHX-collin-gillespie",
+   "name": "Collin Gillespie",
+   "nameZh": "柯林·吉萊斯皮"
+  },
+  {
+   "id": "PHX-khaman-maluach",
+   "name": "Khaman Maluach",
+   "nameZh": "卡曼·馬魯阿奇"
+  },
+  {
+   "id": "PHX-luke-kennard",
+   "name": "Luke Kennard",
+   "nameZh": "盧克·肯納德"
+  },
+  {
+   "id": "PHX-jordan-goodwin",
+   "name": "Jordan Goodwin",
+   "nameZh": "喬丹·古德溫"
+  },
+  {
+   "id": "PHX-koa-peat",
+   "name": "Koa Peat",
+   "nameZh": "柯阿·皮特"
+  },
+  {
+   "id": "PHX-ryan-dunn",
+   "name": "Ryan Dunn",
+   "nameZh": "瑞安·鄧恩"
+  },
+  {
+   "id": "PHX-jamaree-bouyea",
+   "name": "Jamaree Bouyea",
+   "nameZh": "賈馬里·布耶亞"
+  },
+  {
+   "id": "PHX-oso-ighodaro",
+   "name": "Oso Ighodaro",
+   "nameZh": "奧索·伊戈達羅"
+  },
+  {
+   "id": "PHX-rasheer-fleming",
+   "name": "Rasheer Fleming",
+   "nameZh": "拉希爾·弗萊明"
+  },
+  {
+   "id": "PHX-pat-spencer",
+   "name": "Pat Spencer",
+   "nameZh": "派特·史賓塞"
+  },
+  {
+   "id": "POR-ja-morant",
+   "name": "Ja Morant",
+   "nameZh": "賈·莫蘭特"
+  },
+  {
+   "id": "POR-jrue-holiday",
+   "name": "Jrue Holiday",
+   "nameZh": "朱·哈勒戴"
+  },
+  {
+   "id": "POR-shaedon-sharpe",
+   "name": "Shaedon Sharpe",
+   "nameZh": "謝登·夏普"
+  },
+  {
+   "id": "POR-toumani-camara",
+   "name": "Toumani Camara",
+   "nameZh": "圖馬尼·卡馬拉"
+  },
+  {
+   "id": "POR-robert-williams",
+   "name": "Robert Williams",
+   "nameZh": "羅伯特·威廉斯三世"
+  },
+  {
+   "id": "POR-scoot-henderson",
+   "name": "Scoot Henderson",
+   "nameZh": "史庫特·韓德森"
+  },
+  {
+   "id": "POR-damian-lillard",
+   "name": "Damian Lillard",
+   "nameZh": "達米安·里拉德"
+  },
+  {
+   "id": "POR-deni-avdija",
+   "name": "Deni Avdija",
+   "nameZh": "丹尼·阿夫迪亞"
+  },
+  {
+   "id": "POR-donovan-clingan",
+   "name": "Donovan Clingan",
+   "nameZh": "多諾萬·克林根"
+  },
+  {
+   "id": "POR-yang-hansen",
+   "name": "Yang Hansen",
+   "nameZh": "楊瀚森"
+  },
+  {
+   "id": "POR-micah-potter",
+   "name": "Micah Potter",
+   "nameZh": "邁卡·波特"
+  },
+  {
+   "id": "POR-vit-krejci",
+   "name": "Vit Krejci",
+   "nameZh": "維特·克雷伊奇"
+  },
+  {
+   "id": "POR-sidy-cissoko",
+   "name": "Sidy Cissoko",
+   "nameZh": "西迪·西索科"
+  },
+  {
+   "id": "POR-branden-carlson",
+   "name": "Branden Carlson",
+   "nameZh": "布蘭登·卡爾森"
+  },
+  {
+   "id": "POR-john-tonje",
+   "name": "John Tonje",
+   "nameZh": "約翰·湯傑"
+  },
+  {
+   "id": "SAC-zach-lavine",
+   "name": "Zach LaVine",
+   "nameZh": "札克·拉文"
+  },
+  {
+   "id": "SAC-domantas-sabonis",
+   "name": "Domantas Sabonis",
+   "nameZh": "多曼塔斯·沙波尼斯"
+  },
+  {
+   "id": "SAC-deandre-hunter",
+   "name": "De'Andre Hunter",
+   "nameZh": "迪安德瑞·杭特"
+  },
+  {
+   "id": "SAC-keegan-murray",
+   "name": "Keegan Murray",
+   "nameZh": "基根·莫瑞"
+  },
+  {
+   "id": "SAC-malik-monk",
+   "name": "Malik Monk",
+   "nameZh": "馬利克·蒙克"
+  },
+  {
+   "id": "SAC-darius-acuff-jr",
+   "name": "Darius Acuff Jr.",
+   "nameZh": "小達瑞斯·艾卡夫"
+  },
+  {
+   "id": "SAC-precious-achiuwa",
+   "name": "Precious Achiuwa",
+   "nameZh": "普雷舍斯·阿丘瓦"
+  },
+  {
+   "id": "SAC-maxime-raynaud",
+   "name": "Maxime Raynaud",
+   "nameZh": "馬克西姆·雷諾"
+  },
+  {
+   "id": "SAC-alex-karaban",
+   "name": "Alex Karaban",
+   "nameZh": "艾力克斯·卡拉班"
+  },
+  {
+   "id": "SAC-emanuel-sharp",
+   "name": "Emanuel Sharp",
+   "nameZh": "伊曼紐爾·夏普"
+  },
+  {
+   "id": "SAC-daeqwon-plowden",
+   "name": "Daeqwon Plowden",
+   "nameZh": "戴昆·普勞登"
+  },
+  {
+   "id": "SAC-mason-plumlee",
+   "name": "Mason Plumlee",
+   "nameZh": "梅森·普朗利"
+  },
+  {
+   "id": "SAC-gabe-vincent",
+   "name": "Gabe Vincent",
+   "nameZh": "蓋比·文森"
+  },
+  {
+   "id": "SAC-ben-simmons",
+   "name": "Ben Simmons",
+   "nameZh": "班·西蒙斯"
+  },
+  {
+   "id": "SAC-dylan-cardwell",
+   "name": "Dylan Cardwell",
+   "nameZh": "迪倫·卡德威爾"
+  },
+  {
+   "id": "SAS-deaaron-fox",
+   "name": "De'Aaron Fox",
+   "nameZh": "迪艾隆·福克斯"
+  },
+  {
+   "id": "SAS-devin-vassell",
+   "name": "Devin Vassell",
+   "nameZh": "德文·瓦塞爾"
+  },
+  {
+   "id": "SAS-keldon-johnson",
+   "name": "Keldon Johnson",
+   "nameZh": "凱爾登·強森"
+  },
+  {
+   "id": "SAS-victor-wembanyama",
+   "name": "Victor Wembanyama",
+   "nameZh": "維克托·文班亞馬"
+  },
+  {
+   "id": "SAS-tobias-harris",
+   "name": "Tobias Harris",
+   "nameZh": "托拜亞斯·哈里斯"
+  },
+  {
+   "id": "SAS-julian-champagnie",
+   "name": "Julian Champagnie",
+   "nameZh": "朱利安·香檳尼"
+  },
+  {
+   "id": "SAS-dylan-harper",
+   "name": "Dylan Harper",
+   "nameZh": "迪倫·哈珀"
+  },
+  {
+   "id": "SAS-luke-kornet",
+   "name": "Luke Kornet",
+   "nameZh": "盧克·柯奈特"
+  },
+  {
+   "id": "SAS-stephon-castle",
+   "name": "Stephon Castle",
+   "nameZh": "史蒂芬·卡斯爾"
+  },
+  {
+   "id": "SAS-harrison-barnes",
+   "name": "Harrison Barnes",
+   "nameZh": "哈里森·巴恩斯"
+  },
+  {
+   "id": "SAS-carter-bryant",
+   "name": "Carter Bryant",
+   "nameZh": "卡特·布萊恩"
+  },
+  {
+   "id": "SAS-jayden-quaintance",
+   "name": "Jayden Quaintance",
+   "nameZh": "傑登·奎恩坦斯"
+  },
+  {
+   "id": "SAS-tarris-reed-jr",
+   "name": "Tarris Reed Jr.",
+   "nameZh": "小塔里斯·里德"
+  },
+  {
+   "id": "SAS-jordan-mclaughlin",
+   "name": "Jordan McLaughlin",
+   "nameZh": "喬丹·麥克勞克林"
+  },
+  {
+   "id": "SAS-david-jones-garcia",
+   "name": "David Jones García",
+   "nameZh": "大衛·瓊斯-賈西亞"
+  },
+  {
+   "id": "UTA-jaren-jackson-jr",
+   "name": "Jaren Jackson Jr.",
+   "nameZh": "小賈倫·傑克森"
+  },
+  {
+   "id": "UTA-lauri-markkanen",
+   "name": "Lauri Markkanen",
+   "nameZh": "勞里·馬爾卡寧"
+  },
+  {
+   "id": "UTA-josh-green",
+   "name": "Josh Green",
+   "nameZh": "約什·格林"
+  },
+  {
+   "id": "UTA-darryn-peterson",
+   "name": "Darryn Peterson",
+   "nameZh": "達倫·彼得森"
+  },
+  {
+   "id": "UTA-jusuf-nurkic",
+   "name": "Jusuf Nurkić",
+   "nameZh": "尤素夫·努基奇"
+  },
+  {
+   "id": "UTA-ace-bailey",
+   "name": "Ace Bailey",
+   "nameZh": "艾斯·貝利"
+  },
+  {
+   "id": "UTA-keyonte-george",
+   "name": "Keyonte George",
+   "nameZh": "基揚特·喬治"
+  },
+  {
+   "id": "UTA-josh-okogie",
+   "name": "Josh Okogie",
+   "nameZh": "約什·歐科吉"
+  },
+  {
+   "id": "UTA-jaxson-hayes",
+   "name": "Jaxson Hayes",
+   "nameZh": "賈克森·海斯"
+  },
+  {
+   "id": "UTA-brice-sensabaugh",
+   "name": "Brice Sensabaugh",
+   "nameZh": "布萊斯·森薩博"
+  },
+  {
+   "id": "UTA-svi-mykhailiuk",
+   "name": "Svi Mykhailiuk",
+   "nameZh": "斯維亞托斯拉夫·米哈伊柳克"
+  },
+  {
+   "id": "UTA-mo-bamba",
+   "name": "Mo Bamba",
+   "nameZh": "莫·班巴"
+  },
+  {
+   "id": "UTA-kyle-filipowski",
+   "name": "Kyle Filipowski",
+   "nameZh": "凱爾·菲利波夫斯基"
+  },
+  {
+   "id": "UTA-isaiah-collier",
+   "name": "Isaiah Collier",
+   "nameZh": "以賽亞·柯利爾"
+  },
+  {
+   "id": "UTA-cam-thomas",
+   "name": "Cam Thomas",
+   "nameZh": "卡姆·湯瑪斯"
+  },
+  {
+   "id": "FA-dariq-whitehead",
+   "name": "Dariq Whitehead",
+   "nameZh": "達里克·懷特海德"
+  },
+  {
+   "id": "FA-jaden-ivey",
+   "name": "Jaden Ivey",
+   "nameZh": "傑登·艾維"
+  },
+  {
+   "id": "FA-bruce-brown",
+   "name": "Bruce Brown",
+   "nameZh": "布魯斯·布朗"
+  },
+  {
+   "id": "FA-vince-williams-jr",
+   "name": "Vince Williams Jr.",
+   "nameZh": "文斯·威廉斯"
+  },
+  {
+   "id": "FA-seth-curry",
+   "name": "Seth Curry",
+   "nameZh": "塞斯·柯瑞"
+  },
+  {
+   "id": "FA-kevin-love",
+   "name": "Kevin Love",
+   "nameZh": "凱文·洛夫"
+  },
+  {
+   "id": "FA-rob-dillingham",
+   "name": "Rob Dillingham",
+   "nameZh": "羅伯·迪林漢姆"
+  },
+  {
+   "id": "FA-doug-mcdermott",
+   "name": "Doug McDermott",
+   "nameZh": "道格·麥克德莫特"
+  },
+  {
+   "id": "FA-aaron-holiday",
+   "name": "Aaron Holiday",
+   "nameZh": "艾倫·哈勒戴"
+  },
+  {
+   "id": "FA-haywood-highsmith",
+   "name": "Haywood Highsmith",
+   "nameZh": "海伍德·海史密斯"
+  },
+  {
+   "id": "FA-drew-eubanks",
+   "name": "Drew Eubanks",
+   "nameZh": "德魯·尤班克斯"
+  },
+  {
+   "id": "FA-trey-alexander",
+   "name": "Trey Alexander",
+   "nameZh": "特雷·亞歷山大"
+  },
+  {
+   "id": "FA-ochai-agbaji",
+   "name": "Ochai Agbaji",
+   "nameZh": "奧柴·艾格巴吉"
+  },
+  {
+   "id": "FA-tyler-smith",
+   "name": "Tyler Smith",
+   "nameZh": "泰勒·史密斯"
+  },
+  {
+   "id": "FA-lonzo-ball",
+   "name": "Lonzo Ball",
+   "nameZh": "朗佐·鮑爾"
+  },
+  {
+   "id": "FA-malaki-branham",
+   "name": "Malaki Branham",
+   "nameZh": "馬拉奇·布蘭漢姆"
+  },
+  {
+   "id": "FA-kj-simpson",
+   "name": "KJ Simpson",
+   "nameZh": "K.J.·辛普森"
+  },
+  {
+   "id": "FA-john-konchar",
+   "name": "John Konchar",
+   "nameZh": "約翰·康查爾"
+  },
+  {
+   "id": "FA-tristan-enaruna",
+   "name": "Tristan Enaruna",
+   "nameZh": "崔斯坦·艾納魯納"
+  },
+  {
+   "id": "FA-tony-bradley",
+   "name": "Tony Bradley",
+   "nameZh": "東尼·布萊德利"
+  },
+  {
+   "id": "FA-koby-brea",
+   "name": "Koby Brea",
+   "nameZh": "柯比·布雷亞"
+  },
+  {
+   "id": "FA-dalen-terry",
+   "name": "Dalen Terry",
+   "nameZh": "達倫·泰瑞"
+  },
+  {
+   "id": "FA-jeremy-sochan",
+   "name": "Jeremy Sochan",
+   "nameZh": "傑瑞米·索漢"
+  },
+  {
+   "id": "FA-yuki-kawamura",
+   "name": "Yuki Kawamura",
+   "nameZh": "河村勇輝"
+  },
+  {
+   "id": "FA-enrique-freeman",
+   "name": "Enrique Freeman",
+   "nameZh": "恩里克·弗里曼"
+  },
+  {
+   "id": "FA-gary-harris",
+   "name": "Gary Harris",
+   "nameZh": "蓋瑞·哈里斯"
+  },
+  {
+   "id": "FA-pat-connaughton",
+   "name": "Pat Connaughton",
+   "nameZh": "派特·康諾頓"
+  },
+  {
+   "id": "FA-jd-davison",
+   "name": "JD Davison",
+   "nameZh": "J.D.·戴維森"
+  },
+  {
+   "id": "FA-andre-jackson-jr",
+   "name": "Andre Jackson Jr.",
+   "nameZh": "安德烈·傑克森"
+  },
+  {
+   "id": "FA-hunter-dickinson",
+   "name": "Hunter Dickinson",
+   "nameZh": "杭特·迪金森"
+  },
+  {
+   "id": "FA-caleb-houstan",
+   "name": "Caleb Houstan",
+   "nameZh": "凱勒·休斯坦"
+  },
+  {
+   "id": "FA-jeff-green",
+   "name": "Jeff Green",
+   "nameZh": "傑夫·格林"
+  },
+  {
+   "id": "FA-maxi-kleber",
+   "name": "Maxi Kleber",
+   "nameZh": "馬克西·克萊柏"
+  },
+  {
+   "id": "FA-orlando-robinson",
+   "name": "Orlando Robinson",
+   "nameZh": "奧蘭多·羅賓森"
+  },
+  {
+   "id": "FA-trey-jemison",
+   "name": "Trey Jemison",
+   "nameZh": "特雷·傑米森"
+  },
+  {
+   "id": "FA-bismack-biyombo",
+   "name": "Bismack Biyombo",
+   "nameZh": "俾斯麥·畢永柏"
+  },
+  {
+   "id": "GL-mac-mcclung",
+   "name": "Mac McClung",
+   "nameZh": "麥克·麥克朗"
+  },
+  {
+   "id": "GL-tyreke-key",
+   "name": "Tyreke Key",
+   "nameZh": "泰瑞克·基伊"
+  },
+  {
+   "id": "GL-jaylin-sellers",
+   "name": "Jaylin Sellers",
+   "nameZh": "傑林·塞勒斯"
+  },
+  {
+   "id": "GL-jahmir-young",
+   "name": "Jahmir Young",
+   "nameZh": "賈米爾·楊恩"
+  },
+  {
+   "id": "GL-tristen-newton",
+   "name": "Tristen Newton",
+   "nameZh": "崔斯坦·紐頓"
+  },
+  {
+   "id": "GL-zyon-pullin",
+   "name": "Zyon Pullin",
+   "nameZh": "錫安·普林"
+  },
+  {
+   "id": "GL-marjon-beauchamp",
+   "name": "MarJon Beauchamp",
+   "nameZh": "馬強·波尚"
+  },
+  {
+   "id": "GL-jd-davison",
+   "name": "J.D. Davison",
+   "nameZh": "J.D.·戴維森"
+  },
+  {
+   "id": "GL-dalano-banton",
+   "name": "Dalano Banton",
+   "nameZh": "達拉諾·班頓"
+  },
+  {
+   "id": "GL-kobe-bufkin",
+   "name": "Kobe Bufkin",
+   "nameZh": "柯比·巴夫金"
+  },
+  {
+   "id": "GL-caleb-love",
+   "name": "Caleb Love",
+   "nameZh": "凱勒·洛夫"
+  },
+  {
+   "id": "GL-drew-timme",
+   "name": "Drew Timme",
+   "nameZh": "德魯·提米"
+  },
+  {
+   "id": "GL-daquan-jeffries",
+   "name": "DaQuan Jeffries",
+   "nameZh": "達昆·傑弗里斯"
+  },
+  {
+   "id": "GL-lester-quinones",
+   "name": "Lester Quinones",
+   "nameZh": "萊斯特·奎諾內斯"
+  },
+  {
+   "id": "GL-mark-sears",
+   "name": "Mark Sears",
+   "nameZh": "馬克·席爾斯"
+  },
+  {
+   "id": "GL-killian-hayes",
+   "name": "Killian Hayes",
+   "nameZh": "基利安·海斯"
+  },
+  {
+   "id": "GL-daishen-nix",
+   "name": "Daishen Nix",
+   "nameZh": "戴申·尼克斯"
+  },
+  {
+   "id": "GL-lj-cryer",
+   "name": "LJ Cryer",
+   "nameZh": "L.J.·克萊爾"
+  },
+  {
+   "id": "GL-cormac-ryan",
+   "name": "Cormac Ryan",
+   "nameZh": "柯馬克·萊恩"
+  },
+  {
+   "id": "GL-chris-youngblood",
+   "name": "Chris Youngblood",
+   "nameZh": "克里斯·楊布拉德"
+  },
+  {
+   "id": "GL-pete-nance",
+   "name": "Pete Nance",
+   "nameZh": "皮特·南斯"
+  },
+  {
+   "id": "GL-aj-lawson",
+   "name": "A.J. Lawson",
+   "nameZh": "A.J.·勞森"
+  },
+  {
+   "id": "GL-isaac-jones",
+   "name": "Isaac Jones",
+   "nameZh": "艾薩克·瓊斯"
+  },
+  {
+   "id": "GL-sean-pedulla",
+   "name": "Sean Pedulla",
+   "nameZh": "肖恩·佩杜拉"
+  },
+  {
+   "id": "GL-wendell-moore-jr",
+   "name": "Wendell Moore Jr.",
+   "nameZh": "溫德爾·摩爾"
+  },
+  {
+   "id": "GL-skal-labissiere",
+   "name": "Skal Labissiere",
+   "nameZh": "斯卡爾·拉比西埃"
+  },
+  {
+   "id": "GL-james-bouknight",
+   "name": "James Bouknight",
+   "nameZh": "詹姆斯·布克奈特"
+  },
+  {
+   "id": "GL-pj-hall",
+   "name": "P.J. Hall",
+   "nameZh": "P.J.·霍爾"
+  },
+  {
+   "id": "GL-colin-castleton",
+   "name": "Colin Castleton",
+   "nameZh": "柯林·卡斯爾頓"
+  },
+  {
+   "id": "GL-norchad-omier",
+   "name": "Norchad Omier",
+   "nameZh": "諾查德·奧米爾"
+  },
+  {
+   "id": "GL-ej-liddell",
+   "name": "E.J. Liddell",
+   "nameZh": "E.J.·里德爾"
+  },
+  {
+   "id": "GL-harrison-ingram",
+   "name": "Harrison Ingram",
+   "nameZh": "哈里森·英格蘭姆"
+  },
+  {
+   "id": "GL-kennedy-chandler",
+   "name": "Kennedy Chandler",
+   "nameZh": "肯尼迪·錢德勒"
+  },
+  {
+   "id": "GL-darius-brown-ii",
+   "name": "Darius Brown II",
+   "nameZh": "達里厄斯·布朗"
+  },
+  {
+   "id": "GL-markelle-fultz",
+   "name": "Markelle Fultz",
+   "nameZh": "馬凱爾·富爾茲"
+  },
+  {
+   "id": "GL-reece-beekman",
+   "name": "Reece Beekman",
+   "nameZh": "里斯·比克曼"
+  },
+  {
+   "id": "GL-kylor-kelley",
+   "name": "Kylor Kelley",
+   "nameZh": "凱勒·凱利"
+  },
+  {
+   "id": "GL-dennis-smith-jr",
+   "name": "Dennis Smith Jr.",
+   "nameZh": "丹尼斯·史密斯"
+  }
+ ],
+ "teams": [
+  {
+   "teamId": "ATL",
+   "name": "Atlanta Hawks",
+   "nameZh": "亞特蘭大老鷹"
+  },
+  {
+   "teamId": "BOS",
+   "name": "Boston Celtics",
+   "nameZh": "波士頓塞爾提克"
+  },
+  {
+   "teamId": "BKN",
+   "name": "Brooklyn Nets",
+   "nameZh": "布魯克林籃網"
+  },
+  {
+   "teamId": "CHA",
+   "name": "Charlotte Hornets",
+   "nameZh": "夏洛特黃蜂"
+  },
+  {
+   "teamId": "CHI",
+   "name": "Chicago Bulls",
+   "nameZh": "芝加哥公牛"
+  },
+  {
+   "teamId": "CLE",
+   "name": "Cleveland Cavaliers",
+   "nameZh": "克里夫蘭騎士"
+  },
+  {
+   "teamId": "DET",
+   "name": "Detroit Pistons",
+   "nameZh": "底特律活塞"
+  },
+  {
+   "teamId": "IND",
+   "name": "Indiana Pacers",
+   "nameZh": "印第安納溜馬"
+  },
+  {
+   "teamId": "MIA",
+   "name": "Miami Heat",
+   "nameZh": "邁阿密熱火"
+  },
+  {
+   "teamId": "MIL",
+   "name": "Milwaukee Bucks",
+   "nameZh": "密爾瓦基公鹿"
+  },
+  {
+   "teamId": "NYK",
+   "name": "New York Knicks",
+   "nameZh": "紐約尼克"
+  },
+  {
+   "teamId": "ORL",
+   "name": "Orlando Magic",
+   "nameZh": "奧蘭多魔術"
+  },
+  {
+   "teamId": "PHI",
+   "name": "Philadelphia 76ers",
+   "nameZh": "費城 76 人"
+  },
+  {
+   "teamId": "TOR",
+   "name": "Toronto Raptors",
+   "nameZh": "多倫多暴龍"
+  },
+  {
+   "teamId": "WAS",
+   "name": "Washington Wizards",
+   "nameZh": "華盛頓巫師"
+  },
+  {
+   "teamId": "DAL",
+   "name": "Dallas Mavericks",
+   "nameZh": "達拉斯獨行俠"
+  },
+  {
+   "teamId": "DEN",
+   "name": "Denver Nuggets",
+   "nameZh": "丹佛金塊"
+  },
+  {
+   "teamId": "GSW",
+   "name": "Golden State Warriors",
+   "nameZh": "金州勇士"
+  },
+  {
+   "teamId": "HOU",
+   "name": "Houston Rockets",
+   "nameZh": "休士頓火箭"
+  },
+  {
+   "teamId": "LAC",
+   "name": "LA Clippers",
+   "nameZh": "洛杉磯快艇"
+  },
+  {
+   "teamId": "LAL",
+   "name": "Los Angeles Lakers",
+   "nameZh": "洛杉磯湖人"
+  },
+  {
+   "teamId": "MEM",
+   "name": "Memphis Grizzlies",
+   "nameZh": "曼菲斯灰熊"
+  },
+  {
+   "teamId": "MIN",
+   "name": "Minnesota Timberwolves",
+   "nameZh": "明尼蘇達灰狼"
+  },
+  {
+   "teamId": "NOP",
+   "name": "New Orleans Pelicans",
+   "nameZh": "紐奧良鵜鶘"
+  },
+  {
+   "teamId": "OKC",
+   "name": "Oklahoma City Thunder",
+   "nameZh": "奧克拉荷馬雷霆"
+  },
+  {
+   "teamId": "PHX",
+   "name": "Phoenix Suns",
+   "nameZh": "鳳凰城太陽"
+  },
+  {
+   "teamId": "POR",
+   "name": "Portland Trail Blazers",
+   "nameZh": "波特蘭拓荒者"
+  },
+  {
+   "teamId": "SAC",
+   "name": "Sacramento Kings",
+   "nameZh": "沙加緬度國王"
+  },
+  {
+   "teamId": "SAS",
+   "name": "San Antonio Spurs",
+   "nameZh": "聖安東尼奧馬刺"
+  },
+  {
+   "teamId": "UTA",
+   "name": "Utah Jazz",
+   "nameZh": "猶他爵士"
+  }
+ ]
+}

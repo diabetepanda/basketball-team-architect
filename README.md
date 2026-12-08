@@ -9,7 +9,7 @@
 - `src/lib/validate.ts` — 匯入驗證器＋薪資檢查
 - `src/lib/`、`tests/validate.test.ts` — 單元測試 13 項（`node --test tests/validate.test.ts`），全過
 - `scripts/assemble.ts` — 東西區 raw 名單 → 驗證 → 換算 → 輸出（`node scripts/assemble.ts`）
-- `data/roster-2026-27.json`／`.csv` — 最終名單 527 人（30 隊 453 人：標準 434＋雙向 19；自由球員池 36 人；G League 池 38 人）
+- `data/roster-2026-27.json`／`.csv` — 最終名單 586 人（30 隊 528 人：標準 434＋雙向 94；自由球員池 36 人；G League 池 22 人）
 - `data/IMPORT_FORMAT.md` — JSON／CSV 匯入格式
 - `data/QUALITY_REPORT.md` — 每隊薪資與品質報告
 - `data/roster-east-raw.json`、`roster-west-raw.json`、`roster-*-notes.md`、`east-part*.json` — 研究原始檔與筆記
