@@ -204,6 +204,19 @@ export function buildPlayerRatings(pos: Position, stats: SeasonStats, age: numbe
  * 估算路徑（無數據者、新秀／整季報銷、G League 來源，tendencySource = 'estimated'）：
  * 維持舊公式（ppg 推算 usage、位置先驗、長人 ppg 硬上限）。
  *
+ * 小樣本量測修正（2026-12-08 第 5 步，見 career-attempts-2026-12-08.json）：
+ * 該季小樣本（gp<20 或總 FGA<150）的球員，單季測得的三分佔比不可信，改以生涯三分佔比為主：
+ * three = wCareer×生涯佔比 + (1−wCareer)×先驗，wCareer = 生涯總 FGA／(生涯總 FGA＋200)，
+ * 與實測路徑共用 shrinkK=200；usage 不動（仍以該季 USG%／公式值計）。
+ * 無 2025-26 數據者只有生涯總出手 ≥150 才套用生涯佔比（usage 維持公式估算），此時
+ * tendencySource 改為 'measured'；不足 150 者與無生涯數據者維持估算路徑。
+ * G League 來源者一律不採用生涯數據（沿用 useMeasured=false 規則）。
+ * 例：Kessler 0.068→0.046（生涯佔比 0.0470、wCareer 0.875）、Tatum 0.469→0.404、
+ * Garland 0.494→0.408、Trae Young 0.480→0.412、JJJ 0.321→0.350（生涯佔比 0.3492，
+ * 舊生涯值誤取 0.4424 已更正）、Harper Jr. 0.531→0.565（舊值誤用父輩數據 0.1516，
+ * 本人 0.7024）、Nance Jr. 0.376→0.239（舊值誤用父輩數據 0.0047，本人 0.2326）、
+ * Bamba 0.027→0.366（生涯佔比 0.3978）；樣本充足者（Doncic、Curry、SGA 等）零更動。
+ *
  * 注意：BRef 是真實世界的 2025-26，名單是虛構時間線的季中快照，兩邊場次／得分
  * 會有出入（見 shooting-attempts-2025-26-notes.md）；本函式只取「率」類數據
  * （3PA／FGA、USG%），不取水準類數據。
@@ -220,6 +233,46 @@ export interface AttemptData {
 /** 是否採用實測路徑（assemble.ts／enrichPlayer 以同一條件決定 tendencySource） */
 export function usesMeasuredAttempts(attempts: AttemptData | null | undefined, useMeasured = true): boolean {
   return useMeasured && !!attempts && attempts.fga > 0;
+}
+
+/**
+ * 生涯出手數據（BRef 生涯每場表 tfoot 生涯列，見 career-attempts-2026-12-08.json）。
+ * 只取三分佔比（careerFg3aTot／careerFgaTot）與生涯總出手次數；不取水準類數據。
+ */
+export interface CareerAttemptData {
+  /** 生涯總出手次數（FGA 總數） */
+  careerFgaTot: number;
+  /** 生涯三分佔比（3PA／FGA）；生涯 0 出手者為 null，視同無生涯數據 */
+  careerThreeShare: number | null;
+}
+
+/**
+ * 小樣本定義（2026-12-08 修正第 5 步）：該季 gp<20 或該季總 FGA（fga×gp）<150，
+ * 以 shooting-attempts 檔為準。該季樣本這麼小的球員，單季測得的三分佔比不可信
+ * （Kessler 5 場 0.216、JJJ 3 場 0.307），須以生涯值為主。
+ */
+export function isSmallSample(attempts: AttemptData | null | undefined): boolean {
+  if (!attempts || !(attempts.fga > 0)) return false;
+  const gp = attempts.gp ?? 0;
+  return gp < 20 || attempts.fga * gp < 150;
+}
+
+/**
+ * 是否以生涯三分佔比取代／補足該季測得值（2026-12-08 修正第 5 步）：
+ * - 有該季數據但小樣本：有生涯數據（share 非 null 且總出手 >0）即取代。
+ * - 無 2025-26 數據（attempts 為 null 或 fga 為 null）：只有生涯總出手 ≥150 才套用；
+ *   生涯樣本也不足者維持估算路徑。
+ * - G League 來源一律不採用（useMeasured=false 時回傳 false，沿用既有規則）。
+ * usage 不受影響（仍以該季 USG%／公式值計）；其餘四項出手比例的算法也不變。
+ */
+export function usesCareerThreeShare(
+  attempts: AttemptData | null | undefined,
+  career: CareerAttemptData | null | undefined,
+  useMeasured = true,
+): boolean {
+  if (!useMeasured || !career || career.careerThreeShare == null || !(career.careerFgaTot > 0)) return false;
+  if (!attempts || !(attempts.fga > 0)) return career.careerFgaTot >= 150;
+  return isSmallSample(attempts);
 }
 export interface TendencyTeamContext {
   /** 同隊輪替球員依目標分鐘加權的預期總得分；未提供時以聯盟平均 112 估算 */
@@ -241,11 +294,14 @@ export function computeTendencies(
   teamContext?: TendencyTeamContext,
   attempts?: AttemptData | null,
   useMeasured = true,
+  career?: CareerAttemptData | null,
 ): PlayerTendencies {
   const t = BALANCE.tendencies;
   const ppg = stats.ppg ?? 0;
   const hasStats = (stats.gp ?? 0) > 0 || ppg > 0 || (stats.mpg ?? 0) > 0;
   const measured = usesMeasuredAttempts(attempts, useMeasured);
+  // 生涯三分佔比取代／補足（2026-12-08 修正第 5 步）：只動三分佔比的量測來源，usage 與其餘四項不動
+  const useCareer = usesCareerThreeShare(attempts, career, useMeasured);
 
   // ---- usage（公式估算值，先算出來；實測路徑再向真實 USG% 縮估） ----
   let formulaUsage: number;
@@ -281,7 +337,14 @@ export function computeTendencies(
   // 先驗三分佔比：位置先驗 × 能力微調；threePoint 超過 75 以 75 計（小樣本 99 分不可信）
   const priorThree = prior.three * skillAdj(Math.min(ratings.threePoint, t.threeRatingCap));
   let three: number;
-  if (measured) {
+  if (useCareer) {
+    // 生涯路徑（2026-12-08 修正第 5 步）：三分佔比以生涯值為主，向先驗縮估，
+    // 權重與實測路徑共用同一 shrinkK=200：wCareer = 生涯總 FGA／(生涯總 FGA＋200)。
+    // 例：Kessler 生涯 1404 次 → w 0.875，0.875×0.0470＋0.125×先驗 ≈ 0.046；
+    // Tatum 生涯 11134 次 → w 0.982，≈ 0.404。usage 仍走上面實測／公式分支，不動。
+    const wCareer = career!.careerFgaTot / (career!.careerFgaTot + t.shrinkK);
+    three = wCareer * career!.careerThreeShare! + (1 - wCareer) * priorThree;
+  } else if (measured) {
     // 實測路徑：三分佔比 = 實測 3PA／FGA 向先驗縮估；長人 ppg 硬上限不用
     const measuredThree = attempts!.fg3a / attempts!.fga;
     three = w * measuredThree + (1 - w) * priorThree;
@@ -370,6 +433,7 @@ export function enrichPlayer(raw: {
   stats2025_26?: SeasonStats | null; ratings?: Partial<Ratings> | null;
   teamContext?: TendencyTeamContext;
   attempts?: AttemptData | null; useMeasured?: boolean;
+  career?: CareerAttemptData | null;
 }): { ratings: Ratings; overall: number; potential: number; tendencies: PlayerTendencies; tendencySource: 'measured' | 'estimated' } {
   const base = (() => {
     if (raw.ratings && Object.keys(raw.ratings).length >= 1) {
@@ -380,10 +444,11 @@ export function enrichPlayer(raw: {
     }
     return buildPlayerRatings(raw.position, raw.stats2025_26 ?? {}, raw.age);
   })();
+  const useMeasured = raw.useMeasured ?? true;
   return {
     ...base,
-    tendencies: computeTendencies(raw.position, raw.stats2025_26 ?? {}, base.ratings, raw.teamContext, raw.attempts ?? null, raw.useMeasured ?? true),
-    tendencySource: usesMeasuredAttempts(raw.attempts ?? null, raw.useMeasured ?? true) ? 'measured' : 'estimated',
+    tendencies: computeTendencies(raw.position, raw.stats2025_26 ?? {}, base.ratings, raw.teamContext, raw.attempts ?? null, useMeasured, raw.career ?? null),
+    tendencySource: usesMeasuredAttempts(raw.attempts ?? null, useMeasured) || usesCareerThreeShare(raw.attempts ?? null, raw.career ?? null, useMeasured) ? 'measured' : 'estimated',
   };
 }
 export type { Player };

@@ -28,20 +28,31 @@ function assertTendencySums(t: PlayerTendencies, who: string): void {
   assert.ok(t.usage >= 8 && t.usage <= 40, `${who} usage 應在 8–40，實際 ${t.usage}`);
 }
 
-test('名單傾向：585 人皆有 tendencies、五項加總為 1、usage 在 8–40、measured 464／estimated 121', () => {
+test('名單傾向：585 人皆有 tendencies、五項加總為 1、usage 在 8–40、measured 483／estimated 102', () => {
   assert.equal(players.length, 585);
   const measured = players.filter((p) => p.tendencySource === 'measured');
   const estimated = players.filter((p) => p.tendencySource === 'estimated');
-  // 493 人有 BRef 真實出手數據，減去 G League 來源 29 人（傾向維持估算）= 464 measured；
-  // 其餘 121 人（無數據 92 人＋G League 來源 29 人）為 estimated
-  assert.equal(measured.length, 464, `measured 應為 464 人，實際 ${measured.length}`);
-  assert.equal(estimated.length, 121, `estimated 應為 121 人，實際 ${estimated.length}`);
+  // 493 人有 BRef 真實出手數據，減去 G League 來源 29 人（傾向維持估算）= 464 人該季實測；
+  // 2026-12-08 修正第 5 步：無 2025-26 數據且生涯總出手 ≥150 者 19 人轉用生涯三分佔比，
+  // tendencySource 改為 measured → measured 483 人；
+  // 其餘 102 人（無數據維持估算 65 人＋G League 來源 37 人）為 estimated
+  assert.equal(measured.length, 483, `measured 應為 483 人，實際 ${measured.length}`);
+  assert.equal(estimated.length, 102, `estimated 應為 102 人，實際 ${estimated.length}`);
+  // 生涯數據套用人數：小樣本取代 121 人、無數據轉生涯 19 人（見 dataNotes 註明）
+  const careerSmall = players.filter((p) => (p.dataNotes ?? '').includes('取代該季小樣本測得值'));
+  const careerNoData = players.filter((p) => (p.dataNotes ?? '').includes('三分佔比以生涯數據（BRef，2026-12-08）計算'));
+  assert.equal(careerSmall.length, 121, `生涯取代小樣本應為 121 人，實際 ${careerSmall.length}`);
+  assert.equal(careerNoData.length, 19, `無數據轉生涯應為 19 人，實際 ${careerNoData.length}`);
   for (const p of players) {
     assert.ok(p.tendencies, `${p.name} 應有 tendencies`);
     assertTendencySums(p.tendencies!, p.name);
     assert.ok((p.dataNotes ?? '').includes('出手傾向'), `${p.name} dataNotes 應註明傾向推算方式`);
     if (p.tendencySource === 'measured') {
-      assert.ok((p.dataNotes ?? '').includes('真實出手數據'), `${p.name}（measured）dataNotes 應註明真實出手數據`);
+      // 該季實測者註明「真實出手數據」；無數據轉生涯者註明「生涯數據」
+      assert.ok(
+        (p.dataNotes ?? '').includes('真實出手數據') || (p.dataNotes ?? '').includes('生涯數據'),
+        `${p.name}（measured）dataNotes 應註明真實出手數據或生涯數據`,
+      );
     }
   }
   // G League 池與依 2K 名單移入球隊的 16 人，傾向一律維持估算
@@ -78,7 +89,7 @@ test('FGA 佔比 fgaRate：實測路徑有值（與 usage 同尺度）、估算�
   assert.equal(t.fgaRate, 34.4, `computeTendencies 應算出 fgaRate 34.4，實際 ${t.fgaRate}`);
 });
 
-test('長人三分：Gobert／Allen 維持低量；Kessler 實測路徑約 0.05–0.09（小樣本如實註明）', () => {
+test('長人三分：Gobert／Allen 維持低量；Kessler 生涯修正後約 0.046（原 0.068）', () => {
   // Gobert（實測 3PA 0.1／FGA 6.5）與 Allen 維持低量；Duren 實測 0 顆三分 → 接近零。
   const gobert = byName.get('Rudy Gobert')!;
   assert.ok(gobert.tendencies!.three <= 0.03, `Gobert 三分佔比應 ≤ 0.03，實際 ${gobert.tendencies!.three}`);
@@ -86,18 +97,19 @@ test('長人三分：Gobert／Allen 維持低量；Kessler 實測路徑約 0.05�
   assert.ok(allen.tendencies!.three <= 0.03, `Allen 三分佔比應 ≤ 0.03，實際 ${allen.tendencies!.three}`);
   const duren = byName.get('Jalen Duren')!;
   assert.ok(duren.tendencies!.three <= 0.02, `Duren 三分佔比應 ≤ 0.02（實測 0 顆三分），實際 ${duren.tendencies!.three}`);
-  // Kessler：僅 5 場樣本，實測 1.6 顆／場（3PA／FGA 0.216）向先驗縮估 84% 後仍約 0.068；
-  // 這是小樣本如實呈現（整季約 39 顆，高於生涯水準約 16 顆／季），不是硬湊回 0.01——
-  // 樣本只有 5 場，縮估權重 w 僅 0.16，先驗拉不回來；報告須誠實註明，不改數字。
+  // Kessler（2026-12-08 修正第 5 步）：僅 5 場樣本，單季實測 1.6 顆／場（3PA／FGA 0.216）
+  // 向先驗縮估後為 0.068；改以生涯三分佔比 0.0470 為主（生涯 1404 次出手，wCareer 0.875）
+  // → 0.875×0.0470＋0.125×先驗 0.04 ＝ 0.046。整季模擬約 26 顆，仍高於 ≤20 的驗收目標，
+  // 但這是誠實數據的結果：生涯僅 0.296 顆／場，82 場按生涯速率也有約 24 顆，≤20 在數據上不可達，
+  // 絕不壓傾向去湊。usage 不動（仍 15.9，以該季 USG% 計）。
   const kessler = byName.get('Walker Kessler')!;
   assert.equal(kessler.stats2025_26?.ppg, 14.4);
   assert.ok((kessler.stats2025_26?.threePct ?? 0) > 0.4, 'Kessler 三分命中率應很高（小樣本）');
   assert.equal(kessler.ratings.threePoint, 99);
   assert.equal(kessler.tendencySource, 'measured');
-  assert.ok(
-    kessler.tendencies!.three >= 0.05 && kessler.tendencies!.three <= 0.09,
-    `Kessler 三分佔比應在 0.05–0.09（5 場小樣本縮估後），實際 ${kessler.tendencies!.three}`,
-  );
+  assert.equal(kessler.tendencies!.three, 0.046, `Kessler 三分佔比應為 0.046（生涯修正後），實際 ${kessler.tendencies!.three}`);
+  assert.equal(kessler.tendencies!.usage, 15.9, `Kessler usage 應維持 15.9，實際 ${kessler.tendencies!.usage}`);
+  assert.ok((kessler.dataNotes ?? '').includes('取代該季小樣本測得值'), 'Kessler dataNotes 應註明生涯數據取代小樣本');
 });
 
 test('射手三分佔比明顯高：Curry／Thompson ≥ 0.40，遠高於長人', () => {
@@ -145,6 +157,86 @@ test('computeTendencies 實測路徑：大樣本取實測、小樣本縮估、us
   // 同一球員 useMeasured=false：走估算路徑，長人 ppg 硬上限 → ≤ 0.03
   const tEst = computeTendencies('C', { gp: 5, mpg: 30, ppg: 14.4, rpg: 10, apg: 2, spg: 0.8, bpg: 2, fgPct: 0.65, threePct: 0.75, ftPct: 0.7 }, bigRatings, { teamPpg: 112 }, { fga: 7.4, fg3a: 1.6, fta: 4, usgPct: 16.5, gp: 5 }, false);
   assert.ok(tEst.three <= 0.03, `估算路徑長人三分佔比應 ≤ 0.03，實際 ${tEst.three}`);
+});
+
+test('生涯三分佔比取代小樣本（2026-12-08 修正第 5 步）：Kessler 案例、無數據轉生涯、門檻與 G League 排除', () => {
+  // Kessler 案例：同一組數據，不帶生涯 → 0.068；帶生涯（1404 次、佔比 0.047）→ 0.046；usage 不動
+  const bigRatings = ratingsFromStats('C', { gp: 5, mpg: 30, ppg: 14.4, rpg: 10, apg: 2, spg: 0.8, bpg: 2, fgPct: 0.65, threePct: 0.75, ftPct: 0.7 }, 24);
+  const season = { gp: 5, mpg: 30, ppg: 14.4, rpg: 10, apg: 2, spg: 0.8, bpg: 2, fgPct: 0.65, threePct: 0.75, ftPct: 0.7 };
+  const attempts = { fga: 7.4, fg3a: 1.6, fta: 4, usgPct: 16.5, gp: 5 };
+  const tSeason = computeTendencies('C', season, bigRatings, { teamPpg: 112 }, attempts);
+  assert.equal(tSeason.three, 0.068, `不帶生涯的小樣本三分佔比應為 0.068，實際 ${tSeason.three}`);
+  const tCareer = computeTendencies('C', season, bigRatings, { teamPpg: 112 }, attempts, true, { careerFgaTot: 1404, careerThreeShare: 0.047 });
+  assert.equal(tCareer.three, 0.046, `帶生涯的小樣本三分佔比應為 0.046，實際 ${tCareer.three}`);
+  assert.equal(tCareer.usage, tSeason.usage, '生涯取代只動三分佔比，usage 應不動');
+  assertTendencySums(tCareer, 'Kessler 生涯修正');
+  // 大樣本不受生涯影響：Doncic 式大樣本（70 場）帶生涯也應與不帶完全相同
+  const starStats = { gp: 70, mpg: 35, ppg: 30, rpg: 5, apg: 8, spg: 1.5, bpg: 0.4, fgPct: 0.48, threePct: 0.38, ftPct: 0.88 };
+  const starRatings = ratingsFromStats('PG', starStats, 26);
+  const starAttempts = { fga: 20, fg3a: 10, fta: 8, usgPct: 33, gp: 70 };
+  const tBigNo = computeTendencies('PG', starStats, starRatings, { teamPpg: 112 }, starAttempts);
+  const tBigCa = computeTendencies('PG', starStats, starRatings, { teamPpg: 112 }, starAttempts, true, { careerFgaTot: 8000, careerThreeShare: 0.4 });
+  assert.deepEqual(tBigCa, tBigNo, '大樣本帶生涯數據應與不帶完全相同');
+  // 無數據＋生涯 ≥150：enrichPlayer tendencySource 變 measured，三分以生涯為主、usage 為公式估算
+  const e = enrichPlayer({ position: 'PG', age: 30, stats2025_26: null, career: { careerFgaTot: 5000, careerThreeShare: 0.4 } });
+  assert.equal(e.tendencySource, 'measured', '無數據＋生涯 ≥150 應為 measured');
+  assert.ok(e.tendencies.three >= 0.39 && e.tendencies.three <= 0.41, `無數據轉生涯三分佔比應約 0.40，實際 ${e.tendencies.three}`);
+  // 無數據＋生涯 <150：維持估算，與不帶生涯相同
+  const eSmall = enrichPlayer({ position: 'PG', age: 20, stats2025_26: null, career: { careerFgaTot: 100, careerThreeShare: 0.4 } });
+  const eNone = enrichPlayer({ position: 'PG', age: 20, stats2025_26: null });
+  assert.equal(eSmall.tendencySource, 'estimated', '無數據＋生涯 <150 應維持 estimated');
+  assert.deepEqual(eSmall.tendencies, eNone.tendencies, '生涯 <150 不應改變傾向');
+  // 生涯 0 出手（share null）：不套用
+  const eNull = enrichPlayer({ position: 'PG', age: 20, stats2025_26: null, career: { careerFgaTot: 0, careerThreeShare: null } });
+  assert.equal(eNull.tendencySource, 'estimated');
+  assert.deepEqual(eNull.tendencies, eNone.tendencies, '生涯 share null 不應改變傾向');
+  // G League（useMeasured=false）：即使有生涯數據也不套用
+  const tGl = computeTendencies('C', season, bigRatings, { teamPpg: 112 }, attempts, false, { careerFgaTot: 1404, careerThreeShare: 0.047 });
+  assert.deepEqual(tGl, computeTendencies('C', season, bigRatings, { teamPpg: 112 }, attempts, false), 'G League 不應採用生涯數據');
+});
+
+test('名單關鍵球員生涯修正前後對照：Tatum／Garland／Trae／JJJ／Harper Jr.／Nance Jr.／Bamba；樣本充足者零更動', () => {
+  const expected: Array<[string, number]> = [
+    ['Jayson Tatum', 0.404],
+    ['Darius Garland', 0.408],
+    ['Trae Young', 0.412],
+    ['Jaren Jackson Jr.', 0.348],
+    ['Ron Harper Jr.', 0.548],
+    ['Larry Nance Jr.', 0.236],
+    ['Mo Bamba', 0.366],
+  ];
+  for (const [name, three] of expected) {
+    const p = byName.get(name)!;
+    assert.equal(p.tendencies!.three, three, `${name} 三分佔比應為 ${three}，實際 ${p.tendencies!.three}`);
+    assert.equal(p.tendencySource, 'measured', `${name} 應為 measured`);
+  }
+  // Harper Jr.／Nance Jr. 舊生涯值誤用父輩數據（0.1516／0.0047），已更正為本人（0.7024／0.2326）：
+  // Harper Jr. 生涯佔比高故上升、Nance Jr. 下降，方向須與生涯值一致
+  assert.ok(byName.get('Ron Harper Jr.')!.tendencies!.three > 0.531, 'Harper Jr. 三分佔比應高於舊值 0.531');
+  assert.ok(byName.get('Larry Nance Jr.')!.tendencies!.three < 0.376, 'Nance Jr. 三分佔比應低於舊值 0.376');
+  assert.ok(byName.get('Mo Bamba')!.tendencies!.three > 0.3, 'Bamba 實測 2 場 0 顆三分被生涯值拉回，佔比應 > 0.3');
+  // 樣本充足者零更動（傾向＋usage＋fgaRate＋foulDraw 皆與上一輪相同）
+  const unchanged: Array<[string, number, number, number, number]> = [
+    ['Luka Doncic', 0.477, 37, 34.4, 1.67],
+    ['Stephen Curry', 0.586, 30.8, 32.5, 1.03],
+    ['Shai Gilgeous-Alexander', 0.263, 32.8, 31.6, 1.74],
+    ['Brook Lopez', 0.434, 16.2, 17.9, 0.52],
+    ['Jalen Duren', 0.006, 22.8, 22, 1.99],
+  ];
+  for (const [name, three, usage, fgaRate, foulDraw] of unchanged) {
+    const p = byName.get(name)!;
+    assert.equal(p.tendencies!.three, three, `${name} 三分佔比應維持 ${three}`);
+    assert.equal(p.tendencies!.usage, usage, `${name} usage 應維持 ${usage}`);
+    assert.equal(p.tendencies!.fgaRate, fgaRate, `${name} fgaRate 應維持 ${fgaRate}`);
+    assert.equal(p.foulDraw, foulDraw, `${name} foulDraw 應維持 ${foulDraw}`);
+  }
+  // 無數據轉生涯者：Haliburton／Lillard／Irving 為 measured、有生涯註明、無 fgaRate（無該季 FGA／MP）
+  for (const name of ['Tyrese Haliburton', 'Damian Lillard', 'Kyrie Irving']) {
+    const p = byName.get(name)!;
+    assert.equal(p.tendencySource, 'measured', `${name} 應轉為 measured`);
+    assert.ok((p.dataNotes ?? '').includes('三分佔比以生涯數據（BRef，2026-12-08）計算'), `${name} dataNotes 應註明生涯數據`);
+    assert.equal(p.tendencies!.fgaRate, undefined, `${name} 無該季數據，不應有 fgaRate`);
+  }
 });
 
 test('高得分長人放寬：Towns／Jokic 三分佔比約 0.15–0.30', () => {

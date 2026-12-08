@@ -36,9 +36,10 @@ const BIG_MEN_IDS = [
 ] as const;
 
 /**
- * 三分放大修正的關鍵追蹤球員（2026-12-08，模擬端修正第 4 步）。
+ * 三分放大修正的關鍵追蹤球員（2026-12-08，模擬端修正第 4 步；2026-12-08 第 5 步更新 Kessler 真實值）。
  * 真實值：BRef 2025-26 每場（FGA／3PA／FTA），見 shooting-attempts-2025-26.json；
- * Kessler 的 2025-26 只有 5 場（3PA 1.6／場），生涯約 0.2／場（16 顆／季），兩值並列。
+ * Kessler 的 2025-26 只有 5 場（3PA 1.6／場），生涯 0.296／場（約 24 顆／季，見 career-attempts-2026-12-08.json），
+ * 第 5 步起以生涯速率為真實參照（舊版寫 0.2／場、16 顆／季是低估）；傾向亦改以生涯三分佔比為主（0.046）。
  * 驗收標準：Doncic 3PA 9–11／場、Curry 11–12、SGA 4–6、Kessler ≤20 顆／季、
  * Lopez 150–300 顆／季、Duren ≤15 顆／季；有效三分佔比（三PA／FGA）應接近傾向值。
  */
@@ -46,7 +47,7 @@ const KEY_PLAYERS = [
   { id: 'LAL-luka-doncic', realThreePerGame: 10.8, realFgaPerGame: 22.8, realFtaPerGame: 10.1, acceptThree: '9–11／場' },
   { id: 'GSW-stephen-curry', realThreePerGame: 11.3, realFgaPerGame: 18.6, realFtaPerGame: 5.1, acceptThree: '11–12／場' },
   { id: 'OKC-shai-gilgeous-alexander', realThreePerGame: 4.4, realFgaPerGame: 19.4, realFtaPerGame: 9.0, acceptThree: '4–6／場' },
-  { id: 'LAL-walker-kessler', realThreePerGame: 0.2, realFgaPerGame: 7.4, realFtaPerGame: 4.0, acceptThree: '≤20／季' },
+  { id: 'LAL-walker-kessler', realThreePerGame: 0.3, realFgaPerGame: 7.4, realFtaPerGame: 4.0, acceptThree: '≤20／季' },
   { id: 'LAC-brook-lopez', realThreePerGame: 4.2, realFgaPerGame: 7.2, realFtaPerGame: 1.0, acceptThree: '150–300／季' },
   { id: 'DET-jalen-duren', realThreePerGame: 0.0, realFgaPerGame: 11.5, realFtaPerGame: 6.1, acceptThree: '≤15／季' },
   { id: 'DEN-nikola-jokic', realThreePerGame: 4.5, realFgaPerGame: 17.4, realFtaPerGame: 7.4, acceptThree: '參考（無驗收）' },
@@ -239,6 +240,12 @@ const BALANCE_ADJUSTMENTS = [
     what: '模擬端三分放大修正（見 phase2-design.md §9.8 續）：(1) drawPlayType 取代 pickPlayType——出手方式直接以傾向為權重抽，無能力值調節（playTypeSkillAdjSlope 0.1→0，停用）、擋拆分流不再重正規化（外彈三分機率上限即三分傾向；pickAndRollMinThreeTendency 鍵刪除）；(2) 真實罰球量：新增 Player.foulDraw（實測 FTA／FGA ÷ 聯盟平均 0.2659，夾限 0.3–2.5，464 人 measured 皆有；非傾向改動，是新增的獨立欄位），shootingFoulProbability ＝基礎犯規率 × foulDraw，shootingFoulRateByType 各 +10%、nonShootingFoulRate 0.12→0.10；(3) 進攻籃板踢出重組 orebKickoutRate 0.6（補籃三分率為 0 的稀釋修正；踢出時重新跑正常進攻選擇，助攻歸一般進攻、不算給搶板者；重組 75% 回到原持球者 orebKickoutReturnToHandler 0.75）；(4) 出手挑選權重改以 FGA 佔比 fgaRate（(FGA／MP)／0.37×20，與 usage 同尺度；數學上 ∝ FGA／MP，不必另補失誤數據），持球者仍以 USG% usage 挑；(5) 附帶修復 sim.ts 模組層 clamp 上限從未生效的 bug（v > max ? v : v → v > max ? max : v）。傾向數據本身零改動（464 人 measured 五項傾向值與上一輪逐值比對無差異，僅新增 foulDraw／fgaRate 兩欄）。',
     before: '10 季舊版：Doncic 13.3 顆／場（有效佔比 0.538 vs 傾向 0.477）、Curry 13.1、SGA 7.1、Kessler 42.9 顆／季、Lopez 328.1、Duren 5.5；聯盟 FTA 18.9（真實約 22–23）、三分出手 30.7 次、FG% 48.3%。',
     after: '10 季新版：Doncic 11.1 顆／場（906.6 顆／季，場均 11.06，較上限 11 高出 0.06，屬邊界值；有效佔比 0.487 vs 傾向 0.477）、Curry 11.9（0.584 vs 0.586）、SGA 5.4（0.274 vs 0.263）、Kessler 41.9 顆／季（0.072 vs 0.068）、Lopez 318.3（0.425 vs 0.434）、Duren 4.1（0.005 vs 0.006）、Jokic 4.2（0.229 vs 0.225）——有效佔比與傾向誤差皆 ≤0.011；聯盟 FTA 22.6、Doncic FTA 9.6（真實 10.1）、SGA 8.8（9.0）、Kessler 4.2（4.0）；13/15 指標在範圍，未達：三分出手 32.9（目標 33–40，差 0.1）、助攻王 8.7（目標 9–11，差 0.3）；驗收 3/6 乾淨達標（Curry／SGA／Duren）＋Doncic 邊界（超 0.1），未達：Kessler 41.9（≤20 在數學上不可達：傾向 0.068×真實 FGA 7.4×82 ≈ 41 為下限）、Lopez 318.3（150–300，超 18；主因模擬上場時間高於真實 21.8 分鐘，FGA 9.1 vs 真實 7.2，屬輪替模型範疇）；30+ 3.4%、40+ 0.4%、最大 54 分、主場勝率合計 54.7%（在 54–58% 內；上一輪同指標 56.3%，差異為隨機流改變的季間波動，非機制效應）。延長賽率 1.5%（真實約 5–6%，模擬缺終場犯規戰術，舊有限制；OT 測試搜尋範圍由 200 個種子放寬為 500 個）。',
+  },
+  {
+    date: '2026-12-08',
+    what: '小樣本傾向量測修正（見 phase2-design.md §9.8 續續）：只動三分佔比的量測來源，其餘不動。該季小樣本（gp<20 或總 FGA<150）者 121 人，三分佔比改以生涯值為主（three = wCareer×生涯佔比＋(1−wCareer)×先驗，wCareer = 生涯總 FGA／(生涯總 FGA＋200)，與實測路徑共用 shrinkK=200）；無 2025-26 數據且生涯總出手 ≥150 者 19 人轉用生涯三分佔比（tendencySource 改為 measured）；生涯 <150 者 46 人＋無 BRef 生涯列 14 人維持估算；G League 來源 37 人一律不採用生涯數據。usage、foulDraw、Overall、32 項能力值、薪資、合約全部零更動（逐值比對驗證）。來源：BRef 生涯每場表 tfoot 生涯列 csk 精確值，見 career-attempts-2026-12-08.json（226 人，2026-12-08 查核，含進行中 2026-27 賽季）；Jr./Sr. 父子撞名已更正（Harper Jr. harpero02、Nance Jr. nancela02、JJJ jacksja02）。',
+    before: '10 季舊版（第 4 步）：Kessler 傾向 0.068、41.9 顆／季；Tatum 0.469、Garland 0.494、Trae Young 0.480、JJJ 0.321、Harper Jr. 0.531、Nance Jr. 0.376、Bamba 0.027；Doncic／Curry／SGA／Lopez／Duren 傾向分別為 0.477／0.586／0.263／0.434／0.006。',
+    after: '10 季新版：Doncic 11.05 顆／場（906.2 顆／季，有效佔比 0.486 vs 傾向 0.477）、Curry 12.03（986.1 顆／季，0.591 vs 0.586）、SGA 5.42（0.272 vs 0.263）、Kessler 26.1 顆／季（0.047 vs 0.046）、Lopez 311.9（0.421 vs 0.434）、Duren 5.7（0.007 vs 0.006）、Jokic 4.19（0.227 vs 0.225）——有效佔比與傾向誤差皆 ≤0.009；聯盟 FTA 22.6 不變；13/15 指標在範圍，未達：三分出手 32.7（目標 33–40，差 0.3；較第 4 步 32.9 再降 0.2，主因 Tatum／Garland／Trae 等小樣本球星三分傾向下修，更接近真實生涯佔比，不為湊 0.1 破壞模擬）、助攻王 8.7（目標 9–11，差 0.3，與第 4 步相同）；驗收：SGA／Duren 乾淨達標，Doncic 邊界（11.05，超 0.05）、Curry 邊界（12.03，超 0.03），未達：Kessler 26.1（≤20 在數據上不可達：生涯僅 0.296 顆／場，82 場按生涯速率也有約 24 顆，模擬 26.1 已接近生涯速率下限）、Lopez 311.9（150–300，超 11.9；主因模擬上場時間高於真實 21.8 分鐘，FGA 9.0 vs 真實 7.2，屬輪替模型範疇）；30+ 3.3%、40+ 0.6%、最大 68 分、主場勝率合計 56.5%（在 54–58% 內；逐季 9/10 在範圍，seed 4 為 59.8% 超出，屬季間波動）。',
   },
 ] as const;
 

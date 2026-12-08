@@ -4,7 +4,7 @@
  */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { validateRosterImport } from '../src/lib/validate.ts';
-import { enrichPlayer, estimatePotential, computeTendencies, estimateTeamPpg } from '../src/lib/ratings.ts';
+import { enrichPlayer, estimatePotential, computeTendencies, estimateTeamPpg, usesCareerThreeShare } from '../src/lib/ratings.ts';
 import { defaultRotation } from '../src/lib/rotation.ts';
 import { BALANCE, TEAMS_META } from '../src/config.ts';
 
@@ -121,7 +121,20 @@ const attemptsFor = (name: string): any | null => {
   if (alias) return attemptsByName.get(normName(alias)) ?? null;
   return null;
 };
-// ---- 造犯規能力 foulDraw（2026-12-08 模擬端修正第 4 步，與傾向同一管線、同一 BRef 來源） ----
+// ---- 生涯出手數據（2026-12-08 修正第 5 步，見 career-attempts-2026-12-08.json） ----
+// 小樣本量測修正：該季 gp<20 或總 FGA<150 者，三分佔比以生涯三分佔比為主；
+// 無 2025-26 數據者只有生涯總出手 ≥150 才套用。JSON 以我方名單姓名為鍵；
+// G League 來源者一律不採用（setTendencies 以 useMeasured=false 擋下）。
+const careerRaw = JSON.parse(readFileSync('../research_notes/basketball-sim-phase1/career-attempts-2026-12-08.json', 'utf8'));
+const careerByName = new Map<string, any>();
+for (const c of careerRaw) careerByName.set(normName(c.name), c);
+const careerFor = (name: string): any | null => {
+  const n = normName(name);
+  if (careerByName.has(n)) return careerByName.get(n)!;
+  const alias = NAME_ALIASES[n];
+  if (alias) return careerByName.get(normName(alias)) ?? null;
+  return null;
+};
 // foulDraw ＝ 球員真實 FTA／FGA ÷ 聯盟平均 FTA／FGA（FGA 加權，ΣFTA×gp／ΣFGA×gp）。
 // 聯盟平均 0.2659；Doncic 1.67、SGA 1.74、Duren 1.99、Kessler 2.03、Lopez 0.52。
 // 模擬端投籃犯規機率 × foulDraw（見 src/lib/sim.ts）：無 BRef 數據者與 G League 來源者取 1.0（中性）。
@@ -245,28 +258,44 @@ const enriched = [...rawPlayers, ...poolPlayers, ...missingPlayers].map((p: any)
 // 無數據者與 G League 來源者標 estimated（G League 數據已 ×0.5 折算，傾向維持估算路徑）。
 const TENDENCY_NOTE_MEASURED = '出手傾向：三分佔比與使用率以 2025-26 真實出手數據（BRef FGA／3PA／USG%）計算，標 measured；中距離／切入／低位／擋拆仍為估算（BRef 無此拆分），見 src/lib/ratings.ts computeTendencies';
 const TENDENCY_NOTE_ESTIMATED = '出手傾向以 2025-26 數據＋位置先驗估算（usage／出手比例皆為估算，見 src/lib/ratings.ts computeTendencies）';
+const TENDENCY_NOTE_CAREER_SMALL = '三分佔比以生涯數據取代該季小樣本測得值（BRef 生涯三分佔比，2026-12-08 查核）';
+const TENDENCY_NOTE_CAREER_NODATA = '出手傾向：三分佔比以生涯數據（BRef，2026-12-08）計算；使用率與其餘出手比例為估算（見 src/lib/ratings.ts computeTendencies）';
 // G League 來源：仍在池內者 pool === 'gLeague'；已依 2K 名單移入球隊者 dataNotes 有「已移入該隊名單」
 const isGlOrigin = (p: any) => p.pool === 'gLeague' || (p.dataNotes ?? '').includes('已移入該隊名單');
 const setTendencies = (p: any, teamPpg?: number) => {
   const att = attemptsFor(p.name);
+  const career = careerFor(p.name);
   const useMeasured = !isGlOrigin(p);
-  p.tendencies = computeTendencies(p.position, p.stats2025_26 ?? {}, p.ratings, teamPpg != null ? { teamPpg } : undefined, att, useMeasured);
-  const measured = !!(att && att.fga > 0 && useMeasured);
-  p.tendencySource = measured ? 'measured' : 'estimated';
+  p.tendencies = computeTendencies(p.position, p.stats2025_26 ?? {}, p.ratings, teamPpg != null ? { teamPpg } : undefined, att, useMeasured, career);
+  const seasonMeasured = !!(att && att.fga > 0 && useMeasured);
+  const careerApplied = usesCareerThreeShare(att, career, useMeasured);
+  p.tendencySource = seasonMeasured || careerApplied ? 'measured' : 'estimated';
   p.foulDraw = foulDrawFor(att, useMeasured);
-  const note = measured ? TENDENCY_NOTE_MEASURED : TENDENCY_NOTE_ESTIMATED;
+  const note = careerApplied
+    ? (seasonMeasured ? `${TENDENCY_NOTE_MEASURED}；${TENDENCY_NOTE_CAREER_SMALL}` : TENDENCY_NOTE_CAREER_NODATA)
+    : (seasonMeasured ? TENDENCY_NOTE_MEASURED : TENDENCY_NOTE_ESTIMATED);
   p.dataNotes = p.dataNotes ? `${p.dataNotes}；${note}` : note;
+  return { seasonMeasured, careerApplied };
 };
+let careerSmallCount = 0, careerNoDataCount = 0;
 for (const t of TEAMS_META) {
   const teamPlayers = enriched.filter((p: any) => p.teamId === t.id);
   if (teamPlayers.length === 0) continue;
   const rotation = defaultRotation(teamPlayers);
   const teamPpg = estimateTeamPpg(new Map(teamPlayers.map((p: any) => [p.id, p])), rotation);
-  for (const p of teamPlayers) setTendencies(p, teamPpg);
+  for (const p of teamPlayers) {
+    const r = setTendencies(p, teamPpg);
+    if (r.careerApplied && r.seasonMeasured) careerSmallCount++;
+    if (r.careerApplied && !r.seasonMeasured) careerNoDataCount++;
+  }
 }
-for (const p of enriched.filter((p: any) => !p.teamId)) setTendencies(p);
+for (const p of enriched.filter((p: any) => !p.teamId)) {
+  const r = setTendencies(p);
+  if (r.careerApplied && r.seasonMeasured) careerSmallCount++;
+  if (r.careerApplied && !r.seasonMeasured) careerNoDataCount++;
+}
 const measuredCount = enriched.filter((p: any) => p.tendencySource === 'measured').length;
-console.log(`出手傾向：${enriched.filter((p: any) => p.tendencies).length} 人已算（measured ${measuredCount} 人、estimated ${enriched.length - measuredCount} 人）`);
+console.log(`出手傾向：${enriched.filter((p: any) => p.tendencies).length} 人已算（measured ${measuredCount} 人、estimated ${enriched.length - measuredCount} 人；其中生涯數據取代小樣本 ${careerSmallCount} 人、無數據轉生涯 ${careerNoDataCount} 人）`);
 
 // 每隊薪資統計
 const lines: string[] = ['# 名單品質報告（階段 1）', '', `產生時間：${new Date().toISOString()}`, `球員總數：${enriched.length}`, ''];
@@ -308,8 +337,9 @@ lines.push(`- 前 20 名：${top20.map((p: any) => `${p.name} ${p.overall}`).joi
 lines.push('- 2K 名單補入 59 人（板凳末端／雙向／新秀），皆為雙向合約、年薪以雙向薪資估算；Batum 未出現在 2K 快艇名單上，依「不要更動球隊」指示保留在快艇，Overall 為估算。');
 const key3 = ['Luka Doncic', 'Stephen Curry', 'Shai Gilgeous-Alexander', 'Walker Kessler', 'Rudy Gobert', 'Brook Lopez', 'Jalen Duren'];
 const key3Str = key3.map((n) => { const pp = enriched.find((q: any) => q.name === n); return pp ? `${n} ${pp.tendencies.three}` : `${n} —`; }).join('、');
-lines.push('', '## 出手傾向（2026-12-08，真實出手數據）', '');
+lines.push('', '## 出手傾向（2026-12-08，真實出手數據；小樣本生涯量測修正見下）', '');
 lines.push(`- 三分佔比與使用率以 2025-26 真實出手數據計算者（measured）${measuredCount} 人，估算者 ${enriched.length - measuredCount} 人（無 BRef 數據的新秀／整季報銷／G League 來源）。來源：Basketball-Reference 每場＋進階表，見 shooting-attempts-2025-26.json（2026-12-08 查核）。`);
+lines.push(`- 小樣本量測修正（2026-12-08 第 5 步）：該季小樣本者以生涯三分佔比取代單季測得值 ${careerSmallCount} 人；無 2025-26 數據且生涯總出手 ≥150 者轉用生涯三分佔比 ${careerNoDataCount} 人（tendencySource 改為 measured）。來源：BRef 生涯每場表，見 career-attempts-2026-12-08.json（226 人，2026-12-08 查核；14 人無 BRef 生涯列，維持估算）。`);
 lines.push(`- 關鍵球員三分佔比：${key3Str}。`);
 lines.push('- 中距離／切入／低位／擋拆四項 BRef 無拆分，仍以位置先驗＋能力值推算；FTA 用於造犯規能力 foulDraw（真實 FTA／FGA ÷ 聯盟平均 0.2659，見 types.ts），不直接用於傾向。');
 
