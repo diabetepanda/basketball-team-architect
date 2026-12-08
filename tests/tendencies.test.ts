@@ -136,11 +136,15 @@ test('舊資料相容：enrichPlayer 幫無 tendencies 的舊資料補算；模�
   };
   const { game } = simulateGame(input, createRng(42));
   assert.equal(game.status, 'final');
+  // 上場時間加總 = 240＋25×延長賽節數（2026-12-08：平衡調整後此場改判打進延長賽，
+  // 舊版寫死 240 是錯的；sim.test.ts 的 assertBoxScoreSums 早就是此寫法）
+  const otCount = Math.max(0, (game.quarterScores?.home.length ?? 4) - 4);
+  const expectedMinutes = 240 + 25 * otCount;
   for (const side of ['home', 'away'] as const) {
     const teamId = side === 'home' ? 'LAL' : 'BOS';
     const rows = game.boxScore.filter((r) => teamOf.get(teamId)!.some((p) => p.id === r.playerId));
     const score = side === 'home' ? game.homeScore! : game.awayScore!;
     assert.equal(rows.reduce((s, r) => s + r.points, 0), score, `${teamId} 得分加總應等於球隊得分`);
-    assert.equal(rows.reduce((s, r) => s + r.minutes, 0), 240, `${teamId} 時間加總應為 240`);
+    assert.equal(rows.reduce((s, r) => s + r.minutes, 0), expectedMinutes, `${teamId} 時間加總應為 ${expectedMinutes}（${otCount} 節延長賽）`);
   }
 });

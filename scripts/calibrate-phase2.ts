@@ -3,6 +3,9 @@
  * 預設種子 1–10 各跑一季；只給種子時只跑那些季（例：node scripts/calibrate-phase2.ts 1 2 3）。
  * 每季印一行進度（種子、模擬耗時、得分、FG%、三分出手），結束印對照表，
  * 並把完整結果寫入 scripts/calibration-results.json（設計文件取數以此檔為準）。
+ * 另輸出：三分出手／命中率前 15 名（10 季平均）、代表性長人整季三分出手數、
+ * 勝分差分布（1–5／6–10／11–20／21–30／30+、40+、最大分差、平均分差、標準差）、
+ * 每季主場勝率。平衡調整紀錄見 BALANCE_ADJUSTMENTS（寫入 JSON 同名字段）。
  *
  * 聯盟建法：載入 data/roster-2026-27.json 的 30 隊球員（teamId 非 null 者），
  * 輪替用 defaultRotation（Team.rotation.auto = true），球隊戰術 pace 預設 50
@@ -16,7 +19,129 @@ import { createRng } from '../src/lib/rng.ts';
 import { generateSchedule } from '../src/lib/schedule.ts';
 import { simulateUntil } from '../src/lib/season.ts';
 import { aggregateSeasonStats, leagueAverages, sortLeaders } from '../src/lib/seasonStats.ts';
-import type { League, Player, Team } from '../src/types.ts';
+import type { Game, League, Player, Team } from '../src/types.ts';
+import type { PlayerSeasonLine } from '../src/lib/seasonStats.ts';
+
+/** 代表性內線長人（C 為主，含能投三分的高得分長人）：整季三分出手數供使用者確認像不像真的。 */
+const BIG_MEN_IDS = [
+  'LAL-walker-kessler',
+  'MIN-rudy-gobert',
+  'CLE-jarrett-allen',
+  'NYK-karl-anthony-towns',
+  'DEN-nikola-jokic',
+  'LAC-brook-lopez',
+  'IND-ivica-zubac',
+  'CHI-nic-claxton',
+  'DET-jalen-duren',
+] as const;
+
+interface ThreeAttLeader {
+  name: string;
+  teamId: string;
+  threeAtt: number;
+  threeAttPerGame: number;
+}
+
+interface ThreePctLeader {
+  name: string;
+  teamId: string;
+  threePct: number;
+  threeAtt: number;
+  threeMade: number;
+}
+
+interface BigManThree {
+  name: string;
+  teamId: string;
+  threeAtt: number;
+  threeAttPerGame: number;
+}
+
+interface MarginBuckets {
+  '1-5': number;
+  '6-10': number;
+  '11-20': number;
+  '21-30': number;
+  '30+': number;
+  maxMargin: number;
+  /** 40 分以上場數（NBA 實際非常少見；單季通常個位數） */
+  over40: number;
+  meanMargin: number;
+  marginStd: number;
+}
+
+function marginBuckets(games: Game[]): MarginBuckets {
+  const b: MarginBuckets = { '1-5': 0, '6-10': 0, '11-20': 0, '21-30': 0, '30+': 0, maxMargin: 0, over40: 0, meanMargin: 0, marginStd: 0 };
+  let sum = 0;
+  let sumSq = 0;
+  let n = 0;
+  for (const g of games) {
+    if (g.status !== 'final' || g.homeScore === null || g.awayScore === null) continue;
+    const m = Math.abs(g.homeScore - g.awayScore);
+    if (m <= 5) b['1-5'] += 1;
+    else if (m <= 10) b['6-10'] += 1;
+    else if (m <= 20) b['11-20'] += 1;
+    else if (m <= 30) b['21-30'] += 1;
+    else b['30+'] += 1;
+    if (m > 40) b.over40 += 1;
+    if (m > b.maxMargin) b.maxMargin = m;
+    sum += m;
+    sumSq += m * m;
+    n += 1;
+  }
+  if (n > 0) {
+    b.meanMargin = Math.round((sum / n) * 10) / 10;
+    b.marginStd = Math.round(Math.sqrt(Math.max(0, sumSq / n - (sum / n) ** 2)) * 10) / 10;
+  }
+  return b;
+}
+
+function homeWins(games: Game[]): number {
+  let n = 0;
+  for (const g of games) {
+    if (g.status === 'final' && g.homeScore !== null && g.awayScore !== null && g.homeScore > g.awayScore) n += 1;
+  }
+  return n;
+}
+
+function threeAttLeaders(lines: PlayerSeasonLine[], nameById: Map<string, string>, limit = 15): ThreeAttLeader[] {
+  return [...lines]
+    .sort((a, b) => b.threeAtt - a.threeAtt || b.gp - a.gp)
+    .slice(0, limit)
+    .map((l) => ({
+      name: nameById.get(l.playerId) ?? l.playerId,
+      teamId: l.teamId,
+      threeAtt: l.threeAtt,
+      threeAttPerGame: Math.round((l.threeAtt / Math.max(1, l.gp)) * 10) / 10,
+    }));
+}
+
+function threePctLeaders(lines: PlayerSeasonLine[], nameById: Map<string, string>, minAtt = 200, limit = 15): ThreePctLeader[] {
+  return lines
+    .filter((l) => l.threeAtt >= minAtt)
+    .sort((a, b) => b.threePct - a.threePct || b.threeAtt - a.threeAtt)
+    .slice(0, limit)
+    .map((l) => ({
+      name: nameById.get(l.playerId) ?? l.playerId,
+      teamId: l.teamId,
+      threePct: Math.round(l.threePct * 1000) / 10,
+      threeAtt: l.threeAtt,
+      threeMade: l.threeMade,
+    }));
+}
+
+function bigMenThree(lines: PlayerSeasonLine[], nameById: Map<string, string>): BigManThree[] {
+  const byId = new Map(lines.map((l) => [l.playerId, l]));
+  return BIG_MEN_IDS.map((id) => {
+    const l = byId.get(id);
+    return {
+      name: nameById.get(id) ?? id,
+      teamId: l?.teamId ?? '',
+      threeAtt: l?.threeAtt ?? 0,
+      threeAttPerGame: l && l.gp > 0 ? Math.round((l.threeAtt / l.gp) * 100) / 100 : 0,
+    };
+  });
+}
 
 const TARGETS = {
   pts: [110, 118], poss: [96, 102], fgPct: [0.45, 0.48], threeAtt: [33, 40],
@@ -24,6 +149,33 @@ const TARGETS = {
   tov: [12, 15], stl: [7, 9], blk: [4, 6],
   scoringLeader: [30, 35], count20: [25, 40], rebLeader: [11, 14], astLeader: [9, 11],
 } as const;
+
+/**
+ * 平衡調整紀錄（階段 2 修正第 2 步，2026-12-08）。調前基準：10 季 12,300 場，
+ * 30+ 大勝 8.7%、40+ 2.3%、最大分差 65 分、平均勝分差 14.3 分、主場勝率 55.3%、
+ * 15 項指標全在範圍（助攻 29.0 恰在上限、助攻王 9.0 恰在下限）。
+ * 每次調整後皆以種子 1–2 速測、再以種子 1–10 全跑確認；最終數字見本次 JSON。
+ */
+const BALANCE_ADJUSTMENTS = [
+  {
+    date: '2026-12-08',
+    what: 'shotSkillSlope 0.004→0.0028、defenseSlope 0.003→0.0021（各 ×0.7），壓縮強弱隊命中率差距',
+    before: '30+ 8.7%、40+ 2.3%、最大 65 分（種子 1–2：30+ 9.1%、最大 65 分）',
+    after: '種子 1–2：30+ 8.1%、最大 58 分；聯盟 FG% 47.8%→47.5% 仍在範圍。效果有限：分差尾部主要來自逐回合二項變異，非能力差距，故另加垃圾時間機制。',
+  },
+  {
+    date: '2026-12-08',
+    what: '新增 BALANCE.sim.garbageTime：第三節起領先 ≥20 分的進攻方投籃命中率 ×(1−0.25)（初版第四節起 ×0.15）',
+    before: '僅壓斜率時 30+ 8.1%、40+ 2.3%、最大 58 分（種子 1–2）',
+    after: 'Q4 ×0.15：30+ 5.7%、40+ 1.0%、最大 60 分；Q3 起 ×0.20：30+ 4.2%、40+ 0.7%、最大 50 分；Q3 起 ×0.25：30+ 3.1%、40+ 0.3%、最大 52 分（皆為種子 1–2）。',
+  },
+  {
+    date: '2026-12-08',
+    what: 'garbageTime.leadShotPenalty 0.25→0.22（微調回 3–5% 目標帶內）；homeFgBoost 0.012→0.015（補回垃圾時間壓低的主場勝率）；usageSlope 0.047→0.052（助攻王 8.8 跌破下限 9，拉回組織集中度）',
+    before: '0.25 版 10 季：30+ 2.9%（略低於 3% 下限）、主場勝率合計 54.7% 且 3 季 <54%、助攻王 8.8',
+    after: '最終 10 季：30+ 3.2%、40+ 0.5%、最大 64 分、主場勝率合計 55.5%、助攻王 9.3、15 項指標全在範圍。',
+  },
+] as const;
 
 interface SeasonResult {
   seed: number;
@@ -40,6 +192,14 @@ interface SeasonResult {
     rpg: Array<{ name: string; teamId: string; value: number }>;
     apg: Array<{ name: string; teamId: string; value: number }>;
   };
+  margin: MarginBuckets;
+  homeWins: number;
+  homeWinPct: number;
+  threeAttTop15: ThreeAttLeader[];
+  threePctTop15: ThreePctLeader[];
+  bigMenThree: BigManThree[];
+  /** 完整球員賽季線（僅供主程式跨季彙總用，寫入 JSON 前剝掉）。 */
+  lines: PlayerSeasonLine[];
 }
 
 function buildLeague(players: Player[]): League {
@@ -118,6 +278,7 @@ function runSeason(players: Player[], seed: number): SeasonResult {
       value: Math.round(l[key] * 10) / 10,
     }));
   const ppgLeaders = sortLeaders(lines, 'ppg');
+  const hw = homeWins(played);
   return {
     seed,
     games: played.length,
@@ -129,6 +290,13 @@ function runSeason(players: Player[], seed: number): SeasonResult {
     rebLeaderRpg: Math.round((sortLeaders(lines, 'rpg')[0]?.rpg ?? 0) * 10) / 10,
     astLeaderApg: Math.round((sortLeaders(lines, 'apg')[0]?.apg ?? 0) * 10) / 10,
     top10: { ppg: top('ppg'), rpg: top('rpg'), apg: top('apg') },
+    margin: marginBuckets(played),
+    homeWins: hw,
+    homeWinPct: Math.round((hw / played.length) * 1000) / 10,
+    threeAttTop15: threeAttLeaders(lines, nameById),
+    threePctTop15: threePctLeaders(lines, nameById),
+    bigMenThree: bigMenThree(lines, nameById),
+    lines,
   };
 }
 
@@ -189,11 +357,111 @@ function main(): void {
   const avgSim = mean((r) => r.simSeconds);
   console.log(`\n整季模擬耗時平均 ${fmt(avgSim)} 秒（1230 場；不含賽程產生，賽程平均 ${fmt(mean((r) => r.scheduleSeconds))} 秒）`);
 
+  // ---- 跨季彙總：三分榜與長人三分（以 10 季平均為準；未出賽的季以 0 計）----
+  const nameById = new Map(players.map((p) => [p.id, p.name]));
+  const teamById = new Map(players.map((p) => [p.id, p.teamId ?? '']));
+  interface Agg { att: number[]; made: number[]; gp: number[] }
+  const agg = new Map<string, Agg>();
+  for (const r of results) {
+    for (const l of r.lines) {
+      let a = agg.get(l.playerId);
+      if (!a) { a = { att: [], made: [], gp: [] }; agg.set(l.playerId, a); }
+      a.att.push(l.threeAtt); a.made.push(l.threeMade); a.gp.push(l.gp);
+    }
+  }
+  const meanAtt = (a: Agg) => a.att.reduce((s, v) => s + v, 0) / n;
+  const totalAtt = (a: Agg) => a.att.reduce((s, v) => s + v, 0);
+  const totalMade = (a: Agg) => a.made.reduce((s, v) => s + v, 0);
+  const threeAttAvgTop15 = [...agg.entries()]
+    .map(([id, a]) => ({
+      name: nameById.get(id) ?? id,
+      teamId: teamById.get(id) ?? '',
+      meanThreeAtt: Math.round(meanAtt(a) * 10) / 10,
+      meanThreeAttPerGame: Math.round((meanAtt(a) / Math.max(1, a.gp.reduce((s, v) => s + v, 0) / n)) * 10) / 10,
+      minThreeAtt: Math.min(...a.att),
+      maxThreeAtt: Math.max(...a.att),
+    }))
+    .sort((x, y) => y.meanThreeAtt - x.meanThreeAtt)
+    .slice(0, 15);
+  // 命中率榜：10 季加權命中率，門檻為每季平均至少 200 次出手（總計 ≥ 200×季數）
+  const threePctAvgTop15 = [...agg.entries()]
+    .filter(([, a]) => totalAtt(a) >= 200 * n)
+    .map(([id, a]) => ({
+      name: nameById.get(id) ?? id,
+      teamId: teamById.get(id) ?? '',
+      threePct: Math.round((totalMade(a) / totalAtt(a)) * 1000) / 10,
+      meanThreeAtt: Math.round(meanAtt(a) * 10) / 10,
+      totalThreeAtt: totalAtt(a),
+      totalThreeMade: totalMade(a),
+    }))
+    .sort((x, y) => y.threePct - x.threePct)
+    .slice(0, 15);
+  const bigMenAvg = BIG_MEN_IDS.map((id) => {
+    const a = agg.get(id);
+    const atts = a?.att ?? [];
+    return {
+      name: nameById.get(id) ?? id,
+      teamId: teamById.get(id) ?? '',
+      meanThreeAtt: atts.length > 0 ? Math.round((atts.reduce((s, v) => s + v, 0) / n) * 10) / 10 : 0,
+      minThreeAtt: atts.length > 0 ? Math.min(...atts) : 0,
+      maxThreeAtt: atts.length > 0 ? Math.max(...atts) : 0,
+    };
+  });
+
+  console.log(`\n=== 三分出手前 15 名（${n} 季平均整季出手數；括號為各季最低–最高）===`);
+  for (const [i, l] of threeAttAvgTop15.entries()) {
+    console.log(`${String(i + 1).padStart(2, ' ')}. ${l.name} (${l.teamId})　${fmt(l.meanThreeAtt)} 顆／季（${l.meanThreeAttPerGame}／場；${l.minThreeAtt}–${l.maxThreeAtt}）`);
+  }
+  console.log(`\n=== 三分命中率前 15 名（${n} 季加權；門檻每季平均 ≥ 200 次出手）===`);
+  for (const [i, l] of threePctAvgTop15.entries()) {
+    console.log(`${String(i + 1).padStart(2, ' ')}. ${l.name} (${l.teamId})　${fmt(l.threePct)}%（平均 ${fmt(l.meanThreeAtt)} 顆／季）`);
+  }
+  console.log(`\n=== 代表性長人整季三分出手數（${n} 季平均；括號為各季最低–最高）===`);
+  for (const l of bigMenAvg) {
+    console.log(`${l.name} (${l.teamId})　${fmt(l.meanThreeAtt)} 顆／季（${l.minThreeAtt}–${l.maxThreeAtt}）`);
+  }
+
+  // ---- 分差分布與主場勝率（同一次跑的全部比賽）----
+  const totalGames = results.reduce((s, r) => s + r.games, 0);
+  const marginTotal: MarginBuckets = { '1-5': 0, '6-10': 0, '11-20': 0, '21-30': 0, '30+': 0, maxMargin: 0, over40: 0, meanMargin: 0, marginStd: 0 };
+  let pooledSumSq = 0;
+  for (const r of results) {
+    marginTotal['1-5'] += r.margin['1-5'];
+    marginTotal['6-10'] += r.margin['6-10'];
+    marginTotal['11-20'] += r.margin['11-20'];
+    marginTotal['21-30'] += r.margin['21-30'];
+    marginTotal['30+'] += r.margin['30+'];
+    marginTotal.over40 += r.margin.over40;
+    if (r.margin.maxMargin > marginTotal.maxMargin) marginTotal.maxMargin = r.margin.maxMargin;
+    // 匯總標準差：由每季 mean／std 還原 sum 與 sumSq（n＝1230）
+    pooledSumSq += r.games * (r.margin.marginStd ** 2 + r.margin.meanMargin ** 2);
+  }
+  const pooledMean = results.reduce((s, r) => s + r.margin.meanMargin * r.games, 0) / totalGames;
+  marginTotal.meanMargin = Math.round(pooledMean * 10) / 10;
+  marginTotal.marginStd = Math.round(Math.sqrt(Math.max(0, pooledSumSq / totalGames - pooledMean ** 2)) * 10) / 10;
+  const marginPct = (k: keyof Omit<MarginBuckets, 'maxMargin'>) =>
+    Math.round((marginTotal[k] / totalGames) * 1000) / 10;
+  const totalHomeWins = results.reduce((s, r) => s + r.homeWins, 0);
+  const homeWinPctOverall = Math.round((totalHomeWins / totalGames) * 1000) / 10;
+  console.log(`\n=== 勝分差分布（${totalGames} 場；NBA 實際：30+ 約 3–5%，40+ 非常少見）===`);
+  for (const k of ['1-5', '6-10', '11-20', '21-30', '30+'] as const) {
+    console.log(`${k.padEnd(6, ' ')} ${marginTotal[k]} 場　${fmt(marginPct(k))}%`);
+  }
+  console.log(`最大分差：${marginTotal.maxMargin} 分；40+ 分差：${marginTotal.over40} 場（${fmt((marginTotal.over40 / totalGames) * 100)}%）`);
+  console.log(`平均勝分差：${fmt(marginTotal.meanMargin)} 分；分差標準差：${fmt(marginTotal.marginStd)} 分`);
+  console.log(`\n=== 主場勝率（目標約 54–58%）===`);
+  for (const r of results) {
+    const ok = r.homeWinPct >= 54 && r.homeWinPct <= 58;
+    console.log(`seed=${r.seed}　${fmt(r.homeWinPct)}%　${ok ? 'OK' : '超出'}`);
+  }
+  console.log(`10 季合計：${fmt(homeWinPctOverall)}%（${totalHomeWins}／${totalGames}）`);
+
   // 中位數季：以聯盟平均得分排序取中間（偶數季取下中位數）
   const byPts = [...results].sort((a, b) => a.avg.pts - b.avg.pts);
   const median = byPts[Math.floor((byPts.length - 1) / 2)];
   console.log(`中位數季：seed=${median.seed}（得分 ${fmt(median.avg.pts)}）`);
 
+  const jsonSeasons = results.map(({ lines: _lines, ...rest }) => rest);
   writeFileSync(
     'scripts/calibration-results.json',
     JSON.stringify(
@@ -201,11 +469,34 @@ function main(): void {
         generatedAt: new Date().toISOString(),
         seeds: runSeeds,
         balanceSim: BALANCE.sim,
+        balanceTendencies: BALANCE.tendencies,
         targets: TARGETS,
         meanSimSeconds: avgSim,
         medianSeed: median.seed,
-        seasons: results,
+        seasons: jsonSeasons,
         averages: Object.fromEntries(rows.map(([label, v]) => [label, v])),
+        threeAttAvgTop15,
+        threePctAvgTop15,
+        bigMenThreeAvg: bigMenAvg,
+        marginDistribution: {
+          totalGames,
+          buckets: marginTotal,
+          percentages: {
+            '1-5': marginPct('1-5'),
+            '6-10': marginPct('6-10'),
+            '11-20': marginPct('11-20'),
+            '21-30': marginPct('21-30'),
+            '30+': marginPct('30+'),
+          },
+          perSeason: results.map((r) => ({ seed: r.seed, ...r.margin })),
+        },
+        homeWinRate: {
+          overallPct: homeWinPctOverall,
+          totalHomeWins,
+          totalGames,
+          perSeason: results.map((r) => ({ seed: r.seed, homeWins: r.homeWins, pct: r.homeWinPct })),
+        },
+        balanceAdjustments: [...BALANCE_ADJUSTMENTS],
       },
       null,
       2,

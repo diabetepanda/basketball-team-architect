@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T06:06:28.682Z",
+  "generatedAt": "2026-12-08T06:18:18.551Z",
   "seeds": [
     1,
     2,
@@ -26,9 +26,9 @@
     "ftIntercept": -0.252,
     "ftMin": 0.55,
     "ftMax": 0.92,
-    "usageSlope": 0.047,
-    "shotSkillSlope": 0.004,
-    "defenseSlope": 0.003,
+    "usageSlope": 0.052,
+    "shotSkillSlope": 0.0028,
+    "defenseSlope": 0.0021,
     "turnoverRate": 0.135,
     "foulRate": 0.19,
     "andOneRate": 0.07,
@@ -41,6 +41,11 @@
     "backToBackPenalty": 2,
     "fatigueMaxPenalty": 6,
     "strengthSlope": 0.045,
+    "garbageTime": {
+      "minQuarter": 3,
+      "leadThreshold": 20,
+      "leadShotPenalty": 0.22
+    },
     "overtimeMinutes": 5,
     "rotationMinutesTolerance": 3,
     "shootingFoulRateByType": {
@@ -50,7 +55,7 @@
       "post": 0.12
     },
     "nonShootingFoulRate": 0.12,
-    "homeFgBoost": 0.012,
+    "homeFgBoost": 0.015,
     "passBeforeShotRate": 0.5,
     "subPaceThreshold": 3,
     "maxOffRebChain": 3,
@@ -66,6 +71,62 @@
     "playTypeSkillAdjLow": 0.8,
     "playTypeSkillAdjHigh": 1.2,
     "pickAndRollMinThreeTendency": 0.05
+  },
+  "balanceTendencies": {
+    "defaultTeamPpg": 112,
+    "usageBase": 6,
+    "usagePerShare": 85,
+    "usageMin": 8,
+    "usageMax": 35,
+    "usageNoStatsPerOverall": 0.35,
+    "usageNoStatsMax": 28,
+    "prior": {
+      "PG": {
+        "three": 0.5,
+        "midRange": 0.11,
+        "drive": 0.23,
+        "post": 0.02,
+        "pickAndRoll": 0.14
+      },
+      "SG": {
+        "three": 0.51,
+        "midRange": 0.12,
+        "drive": 0.21,
+        "post": 0.03,
+        "pickAndRoll": 0.13
+      },
+      "SF": {
+        "three": 0.45,
+        "midRange": 0.13,
+        "drive": 0.24,
+        "post": 0.05,
+        "pickAndRoll": 0.13
+      },
+      "PF": {
+        "three": 0.35,
+        "midRange": 0.13,
+        "drive": 0.18,
+        "post": 0.17,
+        "pickAndRoll": 0.17
+      },
+      "C": {
+        "three": 0.04,
+        "midRange": 0.08,
+        "drive": 0.2,
+        "post": 0.45,
+        "pickAndRoll": 0.23
+      }
+    },
+    "skillAdjLow": 0.7,
+    "skillAdjHigh": 1.3,
+    "threeBase": 0.005,
+    "threePerRating": 0.011,
+    "threeRatingFloor": 40,
+    "bigThreeCapLowPpg": 15,
+    "bigThreeCapLow": 0.01,
+    "bigThreeCapMidPpg": 18,
+    "bigThreeCapMid": 0.1,
+    "bigThreeCapHigh": 0.3
   },
   "targets": {
     "pts": [
@@ -129,48 +190,1403 @@
       11
     ]
   },
-  "meanSimSeconds": 3.5,
-  "medianSeed": 9,
+  "meanSimSeconds": 3.9,
+  "medianSeed": 8,
   "seasons": [
     {
       "seed": 1,
       "games": 1230,
-      "simSeconds": 3.8,
+      "simSeconds": 4.3,
       "scheduleSeconds": 0.1,
       "avg": {
         "games": 1230,
-        "pts": 113.95975609756097,
-        "poss": 101.21214634146342,
-        "fgPct": 0.48011523967303243,
-        "threeAtt": 36.93008130081301,
-        "threePct": 0.3621213455442057,
-        "ftPct": 0.7795497787374137,
-        "reb": 44.25853658536585,
-        "ast": 29.253252032520326,
-        "tov": 13.256910569105692,
-        "stl": 7.298373983739838,
-        "blk": 4.836585365853659
+        "pts": 113.11463414634146,
+        "poss": 101.20996747967479,
+        "fgPct": 0.4739001440274061,
+        "threeAtt": 37.09593495934959,
+        "threePct": 0.3609516086613483,
+        "ftPct": 0.781037270251872,
+        "reb": 44.81910569105691,
+        "ast": 28.880081300813007,
+        "tov": 13.15691056910569,
+        "stl": 7.309756097560975,
+        "blk": 4.913008130081301
       },
-      "scoringLeaderPpg": 33.1,
-      "count20": 32,
+      "scoringLeaderPpg": 31.7,
+      "count20": 31,
+      "rebLeaderRpg": 12,
+      "astLeaderApg": 9.4,
+      "top10": {
+        "ppg": [
+          {
+            "name": "Luka Doncic",
+            "teamId": "LAL",
+            "value": 31.7
+          },
+          {
+            "name": "Shai Gilgeous-Alexander",
+            "teamId": "OKC",
+            "value": 30.4
+          },
+          {
+            "name": "Stephen Curry",
+            "teamId": "GSW",
+            "value": 27.9
+          },
+          {
+            "name": "Cade Cunningham",
+            "teamId": "DET",
+            "value": 27.7
+          },
+          {
+            "name": "Anthony Edwards",
+            "teamId": "MIN",
+            "value": 27.3
+          },
+          {
+            "name": "Nikola Jokic",
+            "teamId": "DEN",
+            "value": 27.3
+          },
+          {
+            "name": "Jalen Brunson",
+            "teamId": "NYK",
+            "value": 27
+          },
+          {
+            "name": "Kevin Durant",
+            "teamId": "HOU",
+            "value": 26
+          },
+          {
+            "name": "Giannis Antetokounmpo",
+            "teamId": "MIA",
+            "value": 25.5
+          },
+          {
+            "name": "Jamal Murray",
+            "teamId": "DEN",
+            "value": 25.5
+          }
+        ],
+        "rpg": [
+          {
+            "name": "Nikola Jokic",
+            "teamId": "DEN",
+            "value": 12
+          },
+          {
+            "name": "Victor Wembanyama",
+            "teamId": "SAS",
+            "value": 11.7
+          },
+          {
+            "name": "Karl-Anthony Towns",
+            "teamId": "NYK",
+            "value": 10.5
+          },
+          {
+            "name": "Domantas Sabonis",
+            "teamId": "SAC",
+            "value": 10.5
+          },
+          {
+            "name": "Anthony Davis",
+            "teamId": "WAS",
+            "value": 10.1
+          },
+          {
+            "name": "Donovan Clingan",
+            "teamId": "POR",
+            "value": 9.8
+          },
+          {
+            "name": "Rudy Gobert",
+            "teamId": "MIN",
+            "value": 9.7
+          },
+          {
+            "name": "Zach Edey",
+            "teamId": "MEM",
+            "value": 9.5
+          },
+          {
+            "name": "Ivica Zubac",
+            "teamId": "IND",
+            "value": 9.5
+          },
+          {
+            "name": "Jalen Duren",
+            "teamId": "DET",
+            "value": 9.3
+          }
+        ],
+        "apg": [
+          {
+            "name": "Cade Cunningham",
+            "teamId": "DET",
+            "value": 9.4
+          },
+          {
+            "name": "Luka Doncic",
+            "teamId": "LAL",
+            "value": 9.1
+          },
+          {
+            "name": "Shai Gilgeous-Alexander",
+            "teamId": "OKC",
+            "value": 8.2
+          },
+          {
+            "name": "Jalen Brunson",
+            "teamId": "NYK",
+            "value": 8.1
+          },
+          {
+            "name": "Josh Giddey",
+            "teamId": "CHI",
+            "value": 7.7
+          },
+          {
+            "name": "James Harden",
+            "teamId": "CLE",
+            "value": 7.6
+          },
+          {
+            "name": "LaMelo Ball",
+            "teamId": "MIN",
+            "value": 7.4
+          },
+          {
+            "name": "Jamal Murray",
+            "teamId": "DEN",
+            "value": 7.3
+          },
+          {
+            "name": "Trae Young",
+            "teamId": "WAS",
+            "value": 7.3
+          },
+          {
+            "name": "Tyrese Maxey",
+            "teamId": "PHI",
+            "value": 6.9
+          }
+        ]
+      },
+      "margin": {
+        "1-5": 315,
+        "6-10": 280,
+        "11-20": 422,
+        "21-30": 181,
+        "30+": 32,
+        "maxMargin": 64,
+        "over40": 4,
+        "meanMargin": 12.2,
+        "marginStd": 8.4
+      },
+      "homeWins": 715,
+      "homeWinPct": 58.1,
+      "threeAttTop15": [
+        {
+          "name": "Luka Doncic",
+          "teamId": "LAL",
+          "threeAtt": 992,
+          "threeAttPerGame": 12.1
+        },
+        {
+          "name": "Cade Cunningham",
+          "teamId": "DET",
+          "threeAtt": 966,
+          "threeAttPerGame": 11.8
+        },
+        {
+          "name": "Shai Gilgeous-Alexander",
+          "teamId": "OKC",
+          "threeAtt": 937,
+          "threeAttPerGame": 11.4
+        },
+        {
+          "name": "Jalen Brunson",
+          "teamId": "NYK",
+          "threeAtt": 923,
+          "threeAttPerGame": 11.3
+        },
+        {
+          "name": "Stephen Curry",
+          "teamId": "GSW",
+          "threeAtt": 909,
+          "threeAttPerGame": 11.1
+        },
+        {
+          "name": "Jamal Murray",
+          "teamId": "DEN",
+          "threeAtt": 897,
+          "threeAttPerGame": 10.9
+        },
+        {
+          "name": "Ty Jerome",
+          "teamId": "MEM",
+          "threeAtt": 880,
+          "threeAttPerGame": 10.7
+        },
+        {
+          "name": "Anthony Edwards",
+          "teamId": "MIN",
+          "threeAtt": 859,
+          "threeAttPerGame": 10.5
+        },
+        {
+          "name": "Devin Booker",
+          "teamId": "PHX",
+          "threeAtt": 838,
+          "threeAttPerGame": 10.2
+        },
+        {
+          "name": "Darius Garland",
+          "teamId": "LAC",
+          "threeAtt": 831,
+          "threeAttPerGame": 10.1
+        },
+        {
+          "name": "Keyonte George",
+          "teamId": "UTA",
+          "threeAtt": 814,
+          "threeAttPerGame": 9.9
+        },
+        {
+          "name": "Josh Giddey",
+          "teamId": "CHI",
+          "threeAtt": 790,
+          "threeAttPerGame": 9.6
+        },
+        {
+          "name": "James Harden",
+          "teamId": "CLE",
+          "threeAtt": 780,
+          "threeAttPerGame": 9.5
+        },
+        {
+          "name": "Kevin Durant",
+          "teamId": "HOU",
+          "threeAtt": 754,
+          "threeAttPerGame": 9.2
+        },
+        {
+          "name": "Trae Young",
+          "teamId": "WAS",
+          "threeAtt": 752,
+          "threeAttPerGame": 9.2
+        }
+      ],
+      "threePctTop15": [
+        {
+          "name": "Duncan Robinson",
+          "teamId": "DET",
+          "threePct": 43.7,
+          "threeAtt": 252,
+          "threeMade": 110
+        },
+        {
+          "name": "Bradley Beal",
+          "teamId": "LAC",
+          "threePct": 43.6,
+          "threeAtt": 287,
+          "threeMade": 125
+        },
+        {
+          "name": "Rui Hachimura",
+          "teamId": "LAC",
+          "threePct": 43.3,
+          "threeAtt": 353,
+          "threeMade": 153
+        },
+        {
+          "name": "Isaiah Joe",
+          "teamId": "DET",
+          "threePct": 43.2,
+          "threeAtt": 437,
+          "threeMade": 189
+        },
+        {
+          "name": "Derrick Jones Jr.",
+          "teamId": "LAC",
+          "threePct": 43,
+          "threeAtt": 228,
+          "threeMade": 98
+        },
+        {
+          "name": "Josh Hart",
+          "teamId": "NYK",
+          "threePct": 42.9,
+          "threeAtt": 394,
+          "threeMade": 169
+        },
+        {
+          "name": "Aaron Nesmith",
+          "teamId": "IND",
+          "threePct": 42.7,
+          "threeAtt": 211,
+          "threeMade": 90
+        },
+        {
+          "name": "Landry Shamet",
+          "teamId": "NYK",
+          "threePct": 42.3,
+          "threeAtt": 381,
+          "threeMade": 161
+        },
+        {
+          "name": "Jaylen Wells",
+          "teamId": "MEM",
+          "threePct": 42.2,
+          "threeAtt": 329,
+          "threeMade": 139
+        },
+        {
+          "name": "Peyton Watson",
+          "teamId": "CLE",
+          "threePct": 42.1,
+          "threeAtt": 366,
+          "threeMade": 154
+        },
+        {
+          "name": "Jamal Murray",
+          "teamId": "DEN",
+          "threePct": 41.9,
+          "threeAtt": 897,
+          "threeMade": 376
+        },
+        {
+          "name": "Jordan Goodwin",
+          "teamId": "PHX",
+          "threePct": 41.5,
+          "threeAtt": 299,
+          "threeMade": 124
+        },
+        {
+          "name": "Anthony Edwards",
+          "teamId": "MIN",
+          "threePct": 41.3,
+          "threeAtt": 859,
+          "threeMade": 355
+        },
+        {
+          "name": "Kon Knueppel",
+          "teamId": "CHA",
+          "threePct": 40.7,
+          "threeAtt": 572,
+          "threeMade": 233
+        },
+        {
+          "name": "Anfernee Simons",
+          "teamId": "PHI",
+          "threePct": 40.6,
+          "threeAtt": 310,
+          "threeMade": 126
+        }
+      ],
+      "bigMenThree": [
+        {
+          "name": "Walker Kessler",
+          "teamId": "LAL",
+          "threeAtt": 11,
+          "threeAttPerGame": 0.13
+        },
+        {
+          "name": "Rudy Gobert",
+          "teamId": "MIN",
+          "threeAtt": 2,
+          "threeAttPerGame": 0.02
+        },
+        {
+          "name": "Jarrett Allen",
+          "teamId": "CLE",
+          "threeAtt": 2,
+          "threeAttPerGame": 0.02
+        },
+        {
+          "name": "Karl-Anthony Towns",
+          "teamId": "NYK",
+          "threeAtt": 282,
+          "threeAttPerGame": 3.44
+        },
+        {
+          "name": "Nikola Jokic",
+          "teamId": "DEN",
+          "threeAtt": 387,
+          "threeAttPerGame": 4.72
+        },
+        {
+          "name": "Brook Lopez",
+          "teamId": "LAC",
+          "threeAtt": 7,
+          "threeAttPerGame": 0.09
+        },
+        {
+          "name": "Ivica Zubac",
+          "teamId": "IND",
+          "threeAtt": 10,
+          "threeAttPerGame": 0.12
+        },
+        {
+          "name": "Nic Claxton",
+          "teamId": "CHI",
+          "threeAtt": 4,
+          "threeAttPerGame": 0.05
+        },
+        {
+          "name": "Jalen Duren",
+          "teamId": "DET",
+          "threeAtt": 144,
+          "threeAttPerGame": 1.76
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "games": 1230,
+      "simSeconds": 4,
+      "scheduleSeconds": 0.1,
+      "avg": {
+        "games": 1230,
+        "pts": 112.78414634146341,
+        "poss": 101.1830081300813,
+        "fgPct": 0.47332738382523015,
+        "threeAtt": 36.94268292682927,
+        "threePct": 0.35921389980083407,
+        "ftPct": 0.779917556283691,
+        "reb": 44.858536585365854,
+        "ast": 28.773577235772358,
+        "tov": 13.3,
+        "stl": 7.335772357723577,
+        "blk": 4.882926829268293
+      },
+      "scoringLeaderPpg": 30.7,
+      "count20": 30,
       "rebLeaderRpg": 11.9,
-      "astLeaderApg": 9.2,
+      "astLeaderApg": 9.8,
       "top10": {
         "ppg": [
           {
             "name": "Shai Gilgeous-Alexander",
             "teamId": "OKC",
-            "value": 33.1
+            "value": 30.7
           },
           {
             "name": "Luka Doncic",
             "teamId": "LAL",
-            "value": 32.1
+            "value": 30.6
           },
           {
             "name": "Cade Cunningham",
             "teamId": "DET",
-            "value": 28.1
+            "value": 28.8
+          },
+          {
+            "name": "Stephen Curry",
+            "teamId": "GSW",
+            "value": 26.5
+          },
+          {
+            "name": "Nikola Jokic",
+            "teamId": "DEN",
+            "value": 26
+          },
+          {
+            "name": "Giannis Antetokounmpo",
+            "teamId": "MIA",
+            "value": 25.6
+          },
+          {
+            "name": "Jamal Murray",
+            "teamId": "DEN",
+            "value": 25.5
+          },
+          {
+            "name": "Anthony Edwards",
+            "teamId": "MIN",
+            "value": 24.9
+          },
+          {
+            "name": "Jalen Brunson",
+            "teamId": "NYK",
+            "value": 24.7
+          },
+          {
+            "name": "Devin Booker",
+            "teamId": "PHX",
+            "value": 24.5
+          }
+        ],
+        "rpg": [
+          {
+            "name": "Nikola Jokic",
+            "teamId": "DEN",
+            "value": 11.9
+          },
+          {
+            "name": "Anthony Davis",
+            "teamId": "WAS",
+            "value": 10.7
+          },
+          {
+            "name": "Karl-Anthony Towns",
+            "teamId": "NYK",
+            "value": 10.6
+          },
+          {
+            "name": "Victor Wembanyama",
+            "teamId": "SAS",
+            "value": 10.6
+          },
+          {
+            "name": "Donovan Clingan",
+            "teamId": "POR",
+            "value": 10.5
+          },
+          {
+            "name": "Domantas Sabonis",
+            "teamId": "SAC",
+            "value": 10.3
+          },
+          {
+            "name": "Ivica Zubac",
+            "teamId": "IND",
+            "value": 9.7
+          },
+          {
+            "name": "Rudy Gobert",
+            "teamId": "MIN",
+            "value": 9.6
+          },
+          {
+            "name": "Giannis Antetokounmpo",
+            "teamId": "MIA",
+            "value": 9.2
+          },
+          {
+            "name": "Jusuf Nurkić",
+            "teamId": "UTA",
+            "value": 9.2
+          }
+        ],
+        "apg": [
+          {
+            "name": "Cade Cunningham",
+            "teamId": "DET",
+            "value": 9.8
+          },
+          {
+            "name": "Luka Doncic",
+            "teamId": "LAL",
+            "value": 9
+          },
+          {
+            "name": "Shai Gilgeous-Alexander",
+            "teamId": "OKC",
+            "value": 8.6
+          },
+          {
+            "name": "Jalen Brunson",
+            "teamId": "NYK",
+            "value": 8.4
+          },
+          {
+            "name": "Darius Garland",
+            "teamId": "LAC",
+            "value": 8
+          },
+          {
+            "name": "Josh Giddey",
+            "teamId": "CHI",
+            "value": 7.6
+          },
+          {
+            "name": "LaMelo Ball",
+            "teamId": "MIN",
+            "value": 7.5
+          },
+          {
+            "name": "Jamal Murray",
+            "teamId": "DEN",
+            "value": 7.4
+          },
+          {
+            "name": "Tyrese Maxey",
+            "teamId": "PHI",
+            "value": 7.2
+          },
+          {
+            "name": "James Harden",
+            "teamId": "CLE",
+            "value": 7.1
+          }
+        ]
+      },
+      "margin": {
+        "1-5": 302,
+        "6-10": 264,
+        "11-20": 425,
+        "21-30": 194,
+        "30+": 45,
+        "maxMargin": 50,
+        "over40": 9,
+        "meanMargin": 12.9,
+        "marginStd": 8.7
+      },
+      "homeWins": 693,
+      "homeWinPct": 56.3,
+      "threeAttTop15": [
+        {
+          "name": "Luka Doncic",
+          "teamId": "LAL",
+          "threeAtt": 1011,
+          "threeAttPerGame": 12.3
+        },
+        {
+          "name": "Shai Gilgeous-Alexander",
+          "teamId": "OKC",
+          "threeAtt": 990,
+          "threeAttPerGame": 12.1
+        },
+        {
+          "name": "Cade Cunningham",
+          "teamId": "DET",
+          "threeAtt": 929,
+          "threeAttPerGame": 11.3
+        },
+        {
+          "name": "Jalen Brunson",
+          "teamId": "NYK",
+          "threeAtt": 908,
+          "threeAttPerGame": 11.1
+        },
+        {
+          "name": "Ty Jerome",
+          "teamId": "MEM",
+          "threeAtt": 889,
+          "threeAttPerGame": 10.8
+        },
+        {
+          "name": "Anthony Edwards",
+          "teamId": "MIN",
+          "threeAtt": 871,
+          "threeAttPerGame": 10.6
+        },
+        {
+          "name": "Jamal Murray",
+          "teamId": "DEN",
+          "threeAtt": 869,
+          "threeAttPerGame": 10.6
+        },
+        {
+          "name": "Stephen Curry",
+          "teamId": "GSW",
+          "threeAtt": 868,
+          "threeAttPerGame": 10.6
+        },
+        {
+          "name": "Darius Garland",
+          "teamId": "LAC",
+          "threeAtt": 820,
+          "threeAttPerGame": 10
+        },
+        {
+          "name": "Donovan Mitchell",
+          "teamId": "CLE",
+          "threeAtt": 807,
+          "threeAttPerGame": 9.8
+        },
+        {
+          "name": "Devin Booker",
+          "teamId": "PHX",
+          "threeAtt": 805,
+          "threeAttPerGame": 9.8
+        },
+        {
+          "name": "Keyonte George",
+          "teamId": "UTA",
+          "threeAtt": 800,
+          "threeAttPerGame": 9.8
+        },
+        {
+          "name": "Josh Giddey",
+          "teamId": "CHI",
+          "threeAtt": 785,
+          "threeAttPerGame": 9.6
+        },
+        {
+          "name": "Tyrese Maxey",
+          "teamId": "PHI",
+          "threeAtt": 744,
+          "threeAttPerGame": 9.1
+        },
+        {
+          "name": "James Harden",
+          "teamId": "CLE",
+          "threeAtt": 738,
+          "threeAttPerGame": 9
+        }
+      ],
+      "threePctTop15": [
+        {
+          "name": "Jaylon Tyson",
+          "teamId": "CLE",
+          "threePct": 45.2,
+          "threeAtt": 261,
+          "threeMade": 118
+        },
+        {
+          "name": "Reed Sheppard",
+          "teamId": "HOU",
+          "threePct": 44.4,
+          "threeAtt": 354,
+          "threeMade": 157
+        },
+        {
+          "name": "Luke Kennard",
+          "teamId": "PHX",
+          "threePct": 43.4,
+          "threeAtt": 274,
+          "threeMade": 119
+        },
+        {
+          "name": "Duncan Robinson",
+          "teamId": "DET",
+          "threePct": 43.1,
+          "threeAtt": 255,
+          "threeMade": 110
+        },
+        {
+          "name": "Donte DiVincenzo",
+          "teamId": "MIN",
+          "threePct": 42.6,
+          "threeAtt": 272,
+          "threeMade": 116
+        },
+        {
+          "name": "Tim Hardaway Jr.",
+          "teamId": "MIA",
+          "threePct": 42.5,
+          "threeAtt": 280,
+          "threeMade": 119
+        },
+        {
+          "name": "OG Anunoby",
+          "teamId": "NYK",
+          "threePct": 42.4,
+          "threeAtt": 354,
+          "threeMade": 150
+        },
+        {
+          "name": "Scoot Henderson",
+          "teamId": "POR",
+          "threePct": 42.1,
+          "threeAtt": 242,
+          "threeMade": 102
+        },
+        {
+          "name": "Jamal Murray",
+          "teamId": "DEN",
+          "threePct": 41.5,
+          "threeAtt": 869,
+          "threeMade": 361
+        },
+        {
+          "name": "Brandon Ingram",
+          "teamId": "LAC",
+          "threePct": 41.4,
+          "threeAtt": 589,
+          "threeMade": 244
+        },
+        {
+          "name": "Bobby Portis",
+          "teamId": "MIA",
+          "threePct": 41.3,
+          "threeAtt": 218,
+          "threeMade": 90
+        },
+        {
+          "name": "Nickeil Alexander-Walker",
+          "teamId": "ATL",
+          "threePct": 41.1,
+          "threeAtt": 615,
+          "threeMade": 253
+        },
+        {
+          "name": "Ryan Rollins",
+          "teamId": "MIL",
+          "threePct": 41.1,
+          "threeAtt": 684,
+          "threeMade": 281
+        },
+        {
+          "name": "Andrew Nembhard",
+          "teamId": "IND",
+          "threePct": 41,
+          "threeAtt": 456,
+          "threeMade": 187
+        },
+        {
+          "name": "Ja'Kobe Walter",
+          "teamId": "TOR",
+          "threePct": 41,
+          "threeAtt": 332,
+          "threeMade": 136
+        }
+      ],
+      "bigMenThree": [
+        {
+          "name": "Walker Kessler",
+          "teamId": "LAL",
+          "threeAtt": 3,
+          "threeAttPerGame": 0.04
+        },
+        {
+          "name": "Rudy Gobert",
+          "teamId": "MIN",
+          "threeAtt": 3,
+          "threeAttPerGame": 0.04
+        },
+        {
+          "name": "Jarrett Allen",
+          "teamId": "CLE",
+          "threeAtt": 4,
+          "threeAttPerGame": 0.05
+        },
+        {
+          "name": "Karl-Anthony Towns",
+          "teamId": "NYK",
+          "threeAtt": 264,
+          "threeAttPerGame": 3.22
+        },
+        {
+          "name": "Nikola Jokic",
+          "teamId": "DEN",
+          "threeAtt": 377,
+          "threeAttPerGame": 4.6
+        },
+        {
+          "name": "Brook Lopez",
+          "teamId": "LAC",
+          "threeAtt": 6,
+          "threeAttPerGame": 0.07
+        },
+        {
+          "name": "Ivica Zubac",
+          "teamId": "IND",
+          "threeAtt": 3,
+          "threeAttPerGame": 0.04
+        },
+        {
+          "name": "Nic Claxton",
+          "teamId": "CHI",
+          "threeAtt": 2,
+          "threeAttPerGame": 0.02
+        },
+        {
+          "name": "Jalen Duren",
+          "teamId": "DET",
+          "threeAtt": 129,
+          "threeAttPerGame": 1.57
+        }
+      ]
+    },
+    {
+      "seed": 3,
+      "games": 1230,
+      "simSeconds": 3.9,
+      "scheduleSeconds": 0.1,
+      "avg": {
+        "games": 1230,
+        "pts": 112.13943089430894,
+        "poss": 101.0709593495935,
+        "fgPct": 0.4714701428545365,
+        "threeAtt": 36.68333333333333,
+        "threePct": 0.3582739552974812,
+        "ftPct": 0.7821207677102595,
+        "reb": 44.891056910569105,
+        "ast": 28.565447154471546,
+        "tov": 13.335365853658537,
+        "stl": 7.320731707317073,
+        "blk": 4.951219512195122
+      },
+      "scoringLeaderPpg": 30.1,
+      "count20": 29,
+      "rebLeaderRpg": 12,
+      "astLeaderApg": 9.9,
+      "top10": {
+        "ppg": [
+          {
+            "name": "Luka Doncic",
+            "teamId": "LAL",
+            "value": 30.1
+          },
+          {
+            "name": "Shai Gilgeous-Alexander",
+            "teamId": "OKC",
+            "value": 29.5
+          },
+          {
+            "name": "Jalen Brunson",
+            "teamId": "NYK",
+            "value": 27.7
+          },
+          {
+            "name": "Nikola Jokic",
+            "teamId": "DEN",
+            "value": 27.3
+          },
+          {
+            "name": "Cade Cunningham",
+            "teamId": "DET",
+            "value": 27.1
+          },
+          {
+            "name": "Anthony Edwards",
+            "teamId": "MIN",
+            "value": 26.2
+          },
+          {
+            "name": "Ty Jerome",
+            "teamId": "MEM",
+            "value": 25.4
+          },
+          {
+            "name": "Jayson Tatum",
+            "teamId": "BOS",
+            "value": 25.4
+          },
+          {
+            "name": "Stephen Curry",
+            "teamId": "GSW",
+            "value": 25.3
+          },
+          {
+            "name": "Kevin Durant",
+            "teamId": "HOU",
+            "value": 25.2
+          }
+        ],
+        "rpg": [
+          {
+            "name": "Nikola Jokic",
+            "teamId": "DEN",
+            "value": 12
+          },
+          {
+            "name": "Victor Wembanyama",
+            "teamId": "SAS",
+            "value": 11
+          },
+          {
+            "name": "Domantas Sabonis",
+            "teamId": "SAC",
+            "value": 10.6
+          },
+          {
+            "name": "Karl-Anthony Towns",
+            "teamId": "NYK",
+            "value": 10.5
+          },
+          {
+            "name": "Rudy Gobert",
+            "teamId": "MIN",
+            "value": 10.3
+          },
+          {
+            "name": "Anthony Davis",
+            "teamId": "WAS",
+            "value": 10.2
+          },
+          {
+            "name": "Donovan Clingan",
+            "teamId": "POR",
+            "value": 9.9
+          },
+          {
+            "name": "Jusuf Nurkić",
+            "teamId": "UTA",
+            "value": 9.7
+          },
+          {
+            "name": "Giannis Antetokounmpo",
+            "teamId": "MIA",
+            "value": 9.4
+          },
+          {
+            "name": "Ivica Zubac",
+            "teamId": "IND",
+            "value": 9.4
+          }
+        ],
+        "apg": [
+          {
+            "name": "Cade Cunningham",
+            "teamId": "DET",
+            "value": 9.9
+          },
+          {
+            "name": "Shai Gilgeous-Alexander",
+            "teamId": "OKC",
+            "value": 8.4
+          },
+          {
+            "name": "Luka Doncic",
+            "teamId": "LAL",
+            "value": 8.1
+          },
+          {
+            "name": "Jalen Brunson",
+            "teamId": "NYK",
+            "value": 7.7
+          },
+          {
+            "name": "Jamal Murray",
+            "teamId": "DEN",
+            "value": 7.6
+          },
+          {
+            "name": "James Harden",
+            "teamId": "CLE",
+            "value": 7.5
+          },
+          {
+            "name": "Darius Garland",
+            "teamId": "LAC",
+            "value": 7.2
+          },
+          {
+            "name": "LaMelo Ball",
+            "teamId": "MIN",
+            "value": 7.2
+          },
+          {
+            "name": "Josh Giddey",
+            "teamId": "CHI",
+            "value": 7.2
+          },
+          {
+            "name": "Keyonte George",
+            "teamId": "UTA",
+            "value": 7.2
+          }
+        ]
+      },
+      "margin": {
+        "1-5": 313,
+        "6-10": 262,
+        "11-20": 437,
+        "21-30": 181,
+        "30+": 37,
+        "maxMargin": 58,
+        "over40": 6,
+        "meanMargin": 12.5,
+        "marginStd": 8.6
+      },
+      "homeWins": 674,
+      "homeWinPct": 54.8,
+      "threeAttTop15": [
+        {
+          "name": "Luka Doncic",
+          "teamId": "LAL",
+          "threeAtt": 954,
+          "threeAttPerGame": 11.6
+        },
+        {
+          "name": "Jalen Brunson",
+          "teamId": "NYK",
+          "threeAtt": 949,
+          "threeAttPerGame": 11.6
+        },
+        {
+          "name": "Shai Gilgeous-Alexander",
+          "teamId": "OKC",
+          "threeAtt": 943,
+          "threeAttPerGame": 11.5
+        },
+        {
+          "name": "Ty Jerome",
+          "teamId": "MEM",
+          "threeAtt": 923,
+          "threeAttPerGame": 11.3
+        },
+        {
+          "name": "Cade Cunningham",
+          "teamId": "DET",
+          "threeAtt": 911,
+          "threeAttPerGame": 11.1
+        },
+        {
+          "name": "Stephen Curry",
+          "teamId": "GSW",
+          "threeAtt": 878,
+          "threeAttPerGame": 10.7
+        },
+        {
+          "name": "Darius Garland",
+          "teamId": "LAC",
+          "threeAtt": 870,
+          "threeAttPerGame": 10.6
+        },
+        {
+          "name": "Jamal Murray",
+          "teamId": "DEN",
+          "threeAtt": 869,
+          "threeAttPerGame": 10.6
+        },
+        {
+          "name": "Anthony Edwards",
+          "teamId": "MIN",
+          "threeAtt": 837,
+          "threeAttPerGame": 10.2
+        },
+        {
+          "name": "Josh Giddey",
+          "teamId": "CHI",
+          "threeAtt": 809,
+          "threeAttPerGame": 9.9
+        },
+        {
+          "name": "Keyonte George",
+          "teamId": "UTA",
+          "threeAtt": 800,
+          "threeAttPerGame": 9.8
+        },
+        {
+          "name": "Devin Booker",
+          "teamId": "PHX",
+          "threeAtt": 784,
+          "threeAttPerGame": 9.6
+        },
+        {
+          "name": "Donovan Mitchell",
+          "teamId": "CLE",
+          "threeAtt": 768,
+          "threeAttPerGame": 9.4
+        },
+        {
+          "name": "Austin Reaves",
+          "teamId": "LAL",
+          "threeAtt": 752,
+          "threeAttPerGame": 9.2
+        },
+        {
+          "name": "Tyrese Maxey",
+          "teamId": "PHI",
+          "threeAtt": 737,
+          "threeAttPerGame": 9
+        }
+      ],
+      "threePctTop15": [
+        {
+          "name": "Rui Hachimura",
+          "teamId": "LAC",
+          "threePct": 45.3,
+          "threeAtt": 311,
+          "threeMade": 141
+        },
+        {
+          "name": "Ayo Dosunmu",
+          "teamId": "MIN",
+          "threePct": 44.4,
+          "threeAtt": 428,
+          "threeMade": 190
+        },
+        {
+          "name": "Moussa Diabaté",
+          "teamId": "CHA",
+          "threePct": 43.7,
+          "threeAtt": 206,
+          "threeMade": 90
+        },
+        {
+          "name": "Saddiq Bey",
+          "teamId": "NOP",
+          "threePct": 43.4,
+          "threeAtt": 346,
+          "threeMade": 150
+        },
+        {
+          "name": "Luke Kennard",
+          "teamId": "PHX",
+          "threePct": 43.3,
+          "threeAtt": 247,
+          "threeMade": 107
+        },
+        {
+          "name": "Bryce McGowens",
+          "teamId": "NOP",
+          "threePct": 42.9,
+          "threeAtt": 254,
+          "threeMade": 109
+        },
+        {
+          "name": "Malik Monk",
+          "teamId": "SAC",
+          "threePct": 42.3,
+          "threeAtt": 331,
+          "threeMade": 140
+        },
+        {
+          "name": "Kevin Durant",
+          "teamId": "HOU",
+          "threePct": 42.1,
+          "threeAtt": 692,
+          "threeMade": 291
+        },
+        {
+          "name": "Brandon Miller",
+          "teamId": "CHA",
+          "threePct": 41.9,
+          "threeAtt": 356,
+          "threeMade": 149
+        },
+        {
+          "name": "Isaiah Joe",
+          "teamId": "DET",
+          "threePct": 41.8,
+          "threeAtt": 469,
+          "threeMade": 196
+        },
+        {
+          "name": "Bones Hyland",
+          "teamId": "MIN",
+          "threePct": 41.4,
+          "threeAtt": 273,
+          "threeMade": 113
+        },
+        {
+          "name": "Collin Gillespie",
+          "teamId": "PHX",
+          "threePct": 41.4,
+          "threeAtt": 394,
+          "threeMade": 163
+        },
+        {
+          "name": "Norman Powell",
+          "teamId": "CHI",
+          "threePct": 40.7,
+          "threeAtt": 666,
+          "threeMade": 271
+        },
+        {
+          "name": "James Harden",
+          "teamId": "CLE",
+          "threePct": 40.4,
+          "threeAtt": 708,
+          "threeMade": 286
+        },
+        {
+          "name": "Tim Hardaway Jr.",
+          "teamId": "MIA",
+          "threePct": 40.4,
+          "threeAtt": 285,
+          "threeMade": 115
+        }
+      ],
+      "bigMenThree": [
+        {
+          "name": "Walker Kessler",
+          "teamId": "LAL",
+          "threeAtt": 7,
+          "threeAttPerGame": 0.09
+        },
+        {
+          "name": "Rudy Gobert",
+          "teamId": "MIN",
+          "threeAtt": 3,
+          "threeAttPerGame": 0.04
+        },
+        {
+          "name": "Jarrett Allen",
+          "teamId": "CLE",
+          "threeAtt": 4,
+          "threeAttPerGame": 0.05
+        },
+        {
+          "name": "Karl-Anthony Towns",
+          "teamId": "NYK",
+          "threeAtt": 252,
+          "threeAttPerGame": 3.07
+        },
+        {
+          "name": "Nikola Jokic",
+          "teamId": "DEN",
+          "threeAtt": 374,
+          "threeAttPerGame": 4.56
+        },
+        {
+          "name": "Brook Lopez",
+          "teamId": "LAC",
+          "threeAtt": 5,
+          "threeAttPerGame": 0.06
+        },
+        {
+          "name": "Ivica Zubac",
+          "teamId": "IND",
+          "threeAtt": 10,
+          "threeAttPerGame": 0.12
+        },
+        {
+          "name": "Nic Claxton",
+          "teamId": "CHI",
+          "threeAtt": 1,
+          "threeAttPerGame": 0.01
+        },
+        {
+          "name": "Jalen Duren",
+          "teamId": "DET",
+          "threeAtt": 142,
+          "threeAttPerGame": 1.73
+        }
+      ]
+    },
+    {
+      "seed": 4,
+      "games": 1230,
+      "simSeconds": 3.8,
+      "scheduleSeconds": 0,
+      "avg": {
+        "games": 1230,
+        "pts": 112.58170731707317,
+        "poss": 101.24065040650406,
+        "fgPct": 0.47132513921819785,
+        "threeAtt": 37.139024390243904,
+        "threePct": 0.3598213699349839,
+        "ftPct": 0.7800426894343649,
+        "reb": 45.0849593495935,
+        "ast": 28.673577235772356,
+        "tov": 13.209756097560975,
+        "stl": 7.259756097560976,
+        "blk": 4.912601626016261
+      },
+      "scoringLeaderPpg": 31,
+      "count20": 27,
+      "rebLeaderRpg": 11.9,
+      "astLeaderApg": 9.5,
+      "top10": {
+        "ppg": [
+          {
+            "name": "Shai Gilgeous-Alexander",
+            "teamId": "OKC",
+            "value": 31
+          },
+          {
+            "name": "Luka Doncic",
+            "teamId": "LAL",
+            "value": 30.5
+          },
+          {
+            "name": "Cade Cunningham",
+            "teamId": "DET",
+            "value": 28.5
+          },
+          {
+            "name": "Jalen Brunson",
+            "teamId": "NYK",
+            "value": 27.8
           },
           {
             "name": "Anthony Edwards",
@@ -178,34 +1594,29 @@
             "value": 27.7
           },
           {
-            "name": "Nikola Jokic",
-            "teamId": "DEN",
-            "value": 27.5
-          },
-          {
             "name": "Stephen Curry",
             "teamId": "GSW",
-            "value": 27.5
+            "value": 27.1
           },
           {
-            "name": "Jalen Brunson",
-            "teamId": "NYK",
-            "value": 26.3
-          },
-          {
-            "name": "Jamal Murray",
+            "name": "Nikola Jokic",
             "teamId": "DEN",
-            "value": 25.9
+            "value": 27
+          },
+          {
+            "name": "Jayson Tatum",
+            "teamId": "BOS",
+            "value": 25.6
           },
           {
             "name": "Kevin Durant",
             "teamId": "HOU",
-            "value": 25.8
+            "value": 25.5
           },
           {
             "name": "Giannis Antetokounmpo",
             "teamId": "MIA",
-            "value": 25.6
+            "value": 25
           }
         ],
         "rpg": [
@@ -217,21 +1628,21 @@
           {
             "name": "Victor Wembanyama",
             "teamId": "SAS",
-            "value": 10.8
+            "value": 10.9
           },
           {
             "name": "Anthony Davis",
             "teamId": "WAS",
-            "value": 10.4
+            "value": 10.7
           },
           {
             "name": "Karl-Anthony Towns",
             "teamId": "NYK",
-            "value": 10.2
+            "value": 10.5
           },
           {
-            "name": "Donovan Clingan",
-            "teamId": "POR",
+            "name": "Rudy Gobert",
+            "teamId": "MIN",
             "value": 10.2
           },
           {
@@ -240,206 +1651,24 @@
             "value": 9.8
           },
           {
-            "name": "Rudy Gobert",
-            "teamId": "MIN",
-            "value": 9.7
-          },
-          {
-            "name": "Jusuf Nurkić",
-            "teamId": "UTA",
-            "value": 9.5
-          },
-          {
             "name": "Jalen Duren",
             "teamId": "DET",
-            "value": 9.4
-          },
-          {
-            "name": "Ivica Zubac",
-            "teamId": "IND",
-            "value": 9.1
-          }
-        ],
-        "apg": [
-          {
-            "name": "Cade Cunningham",
-            "teamId": "DET",
-            "value": 9.2
-          },
-          {
-            "name": "Jalen Brunson",
-            "teamId": "NYK",
-            "value": 8.8
-          },
-          {
-            "name": "Shai Gilgeous-Alexander",
-            "teamId": "OKC",
-            "value": 8.5
-          },
-          {
-            "name": "Luka Doncic",
-            "teamId": "LAL",
-            "value": 8.4
-          },
-          {
-            "name": "Keyonte George",
-            "teamId": "UTA",
-            "value": 7.5
-          },
-          {
-            "name": "Josh Giddey",
-            "teamId": "CHI",
-            "value": 7.4
-          },
-          {
-            "name": "Darius Garland",
-            "teamId": "LAC",
-            "value": 7.3
-          },
-          {
-            "name": "James Harden",
-            "teamId": "CLE",
-            "value": 7.2
-          },
-          {
-            "name": "Jamal Murray",
-            "teamId": "DEN",
-            "value": 7.2
-          },
-          {
-            "name": "Ty Jerome",
-            "teamId": "MEM",
-            "value": 7
-          }
-        ]
-      }
-    },
-    {
-      "seed": 2,
-      "games": 1230,
-      "simSeconds": 3.6,
-      "scheduleSeconds": 0.1,
-      "avg": {
-        "games": 1230,
-        "pts": 113.46260162601627,
-        "poss": 101.28328455284553,
-        "fgPct": 0.4783158162708659,
-        "threeAtt": 36.791463414634144,
-        "threePct": 0.35759664998287427,
-        "ftPct": 0.7801383399209486,
-        "reb": 44.46056910569106,
-        "ast": 29.18943089430894,
-        "tov": 13.365040650406504,
-        "stl": 7.328048780487805,
-        "blk": 4.911788617886179
-      },
-      "scoringLeaderPpg": 32,
-      "count20": 33,
-      "rebLeaderRpg": 11.7,
-      "astLeaderApg": 9.5,
-      "top10": {
-        "ppg": [
-          {
-            "name": "Luka Doncic",
-            "teamId": "LAL",
-            "value": 32
-          },
-          {
-            "name": "Shai Gilgeous-Alexander",
-            "teamId": "OKC",
-            "value": 30.8
-          },
-          {
-            "name": "Cade Cunningham",
-            "teamId": "DET",
-            "value": 29.4
-          },
-          {
-            "name": "Nikola Jokic",
-            "teamId": "DEN",
-            "value": 27.8
-          },
-          {
-            "name": "Stephen Curry",
-            "teamId": "GSW",
-            "value": 27.4
-          },
-          {
-            "name": "Jalen Brunson",
-            "teamId": "NYK",
-            "value": 26.7
-          },
-          {
-            "name": "Anthony Edwards",
-            "teamId": "MIN",
-            "value": 26.5
-          },
-          {
-            "name": "Jamal Murray",
-            "teamId": "DEN",
-            "value": 25.8
-          },
-          {
-            "name": "Giannis Antetokounmpo",
-            "teamId": "MIA",
-            "value": 25.4
-          },
-          {
-            "name": "Kawhi Leonard",
-            "teamId": "TOR",
-            "value": 25.3
-          }
-        ],
-        "rpg": [
-          {
-            "name": "Nikola Jokic",
-            "teamId": "DEN",
-            "value": 11.7
-          },
-          {
-            "name": "Karl-Anthony Towns",
-            "teamId": "NYK",
-            "value": 10.8
-          },
-          {
-            "name": "Domantas Sabonis",
-            "teamId": "SAC",
-            "value": 10.7
-          },
-          {
-            "name": "Victor Wembanyama",
-            "teamId": "SAS",
-            "value": 10.4
-          },
-          {
-            "name": "Anthony Davis",
-            "teamId": "WAS",
-            "value": 10.4
+            "value": 9.7
           },
           {
             "name": "Donovan Clingan",
             "teamId": "POR",
-            "value": 10.2
-          },
-          {
-            "name": "Rudy Gobert",
-            "teamId": "MIN",
             "value": 9.7
-          },
-          {
-            "name": "Ivica Zubac",
-            "teamId": "IND",
-            "value": 9.4
-          },
-          {
-            "name": "Jayson Tatum",
-            "teamId": "BOS",
-            "value": 9.2
           },
           {
             "name": "Giannis Antetokounmpo",
             "teamId": "MIA",
-            "value": 9.2
+            "value": 9.6
+          },
+          {
+            "name": "Zach Edey",
+            "teamId": "MEM",
+            "value": 9.5
           }
         ],
         "apg": [
@@ -451,7 +1680,7 @@
           {
             "name": "Luka Doncic",
             "teamId": "LAL",
-            "value": 8.9
+            "value": 8.7
           },
           {
             "name": "Shai Gilgeous-Alexander",
@@ -461,567 +1690,471 @@
           {
             "name": "Jalen Brunson",
             "teamId": "NYK",
-            "value": 8.1
-          },
-          {
-            "name": "James Harden",
-            "teamId": "CLE",
-            "value": 7.7
+            "value": 8.2
           },
           {
             "name": "Jamal Murray",
             "teamId": "DEN",
-            "value": 7.7
+            "value": 8
           },
           {
-            "name": "Darius Garland",
-            "teamId": "LAC",
-            "value": 7.5
+            "name": "James Harden",
+            "teamId": "CLE",
+            "value": 7.6
+          },
+          {
+            "name": "Josh Giddey",
+            "teamId": "CHI",
+            "value": 7.2
           },
           {
             "name": "Ty Jerome",
             "teamId": "MEM",
-            "value": 7.1
-          },
-          {
-            "name": "Josh Giddey",
-            "teamId": "CHI",
-            "value": 7
-          },
-          {
-            "name": "Nikola Jokic",
-            "teamId": "DEN",
-            "value": 6.9
-          }
-        ]
-      }
-    },
-    {
-      "seed": 3,
-      "games": 1230,
-      "simSeconds": 3.5,
-      "scheduleSeconds": 0,
-      "avg": {
-        "games": 1230,
-        "pts": 113.5130081300813,
-        "poss": 101.24165853658538,
-        "fgPct": 0.47852483898757026,
-        "threeAtt": 36.75691056910569,
-        "threePct": 0.3584415297162195,
-        "ftPct": 0.7806722155155982,
-        "reb": 44.38170731707317,
-        "ast": 29.0739837398374,
-        "tov": 13.327235772357724,
-        "stl": 7.347154471544715,
-        "blk": 4.816666666666666
-      },
-      "scoringLeaderPpg": 31.8,
-      "count20": 31,
-      "rebLeaderRpg": 12,
-      "astLeaderApg": 9.5,
-      "top10": {
-        "ppg": [
-          {
-            "name": "Luka Doncic",
-            "teamId": "LAL",
-            "value": 31.8
-          },
-          {
-            "name": "Shai Gilgeous-Alexander",
-            "teamId": "OKC",
-            "value": 30.4
-          },
-          {
-            "name": "Cade Cunningham",
-            "teamId": "DET",
-            "value": 28.9
-          },
-          {
-            "name": "Jalen Brunson",
-            "teamId": "NYK",
-            "value": 27.8
-          },
-          {
-            "name": "Giannis Antetokounmpo",
-            "teamId": "MIA",
-            "value": 26.6
-          },
-          {
-            "name": "Nikola Jokic",
-            "teamId": "DEN",
-            "value": 26.5
-          },
-          {
-            "name": "Stephen Curry",
-            "teamId": "GSW",
-            "value": 26
-          },
-          {
-            "name": "Jayson Tatum",
-            "teamId": "BOS",
-            "value": 25.9
-          },
-          {
-            "name": "Kevin Durant",
-            "teamId": "HOU",
-            "value": 25.5
-          },
-          {
-            "name": "Devin Booker",
-            "teamId": "PHX",
-            "value": 25.5
-          }
-        ],
-        "rpg": [
-          {
-            "name": "Nikola Jokic",
-            "teamId": "DEN",
-            "value": 12
-          },
-          {
-            "name": "Victor Wembanyama",
-            "teamId": "SAS",
-            "value": 11.3
-          },
-          {
-            "name": "Domantas Sabonis",
-            "teamId": "SAC",
-            "value": 10.9
-          },
-          {
-            "name": "Karl-Anthony Towns",
-            "teamId": "NYK",
-            "value": 10.4
-          },
-          {
-            "name": "Anthony Davis",
-            "teamId": "WAS",
-            "value": 10.2
-          },
-          {
-            "name": "Rudy Gobert",
-            "teamId": "MIN",
-            "value": 10.2
-          },
-          {
-            "name": "Donovan Clingan",
-            "teamId": "POR",
-            "value": 9.9
-          },
-          {
-            "name": "Ivica Zubac",
-            "teamId": "IND",
-            "value": 9.7
-          },
-          {
-            "name": "Giannis Antetokounmpo",
-            "teamId": "MIA",
-            "value": 9.4
-          },
-          {
-            "name": "Jusuf Nurkić",
-            "teamId": "UTA",
-            "value": 9.3
-          }
-        ],
-        "apg": [
-          {
-            "name": "Cade Cunningham",
-            "teamId": "DET",
-            "value": 9.5
-          },
-          {
-            "name": "Luka Doncic",
-            "teamId": "LAL",
-            "value": 8.8
-          },
-          {
-            "name": "Shai Gilgeous-Alexander",
-            "teamId": "OKC",
-            "value": 8.7
-          },
-          {
-            "name": "Jalen Brunson",
-            "teamId": "NYK",
-            "value": 8.1
-          },
-          {
-            "name": "James Harden",
-            "teamId": "CLE",
-            "value": 7.5
-          },
-          {
-            "name": "Jamal Murray",
-            "teamId": "DEN",
-            "value": 7.5
-          },
-          {
-            "name": "Josh Giddey",
-            "teamId": "CHI",
-            "value": 7.4
-          },
-          {
-            "name": "Darius Garland",
-            "teamId": "LAC",
-            "value": 7.3
-          },
-          {
-            "name": "LaMelo Ball",
-            "teamId": "MIN",
             "value": 7.2
-          },
-          {
-            "name": "Trae Young",
-            "teamId": "WAS",
-            "value": 7.1
-          }
-        ]
-      }
-    },
-    {
-      "seed": 4,
-      "games": 1230,
-      "simSeconds": 3.7,
-      "scheduleSeconds": 0,
-      "avg": {
-        "games": 1230,
-        "pts": 113.1089430894309,
-        "poss": 101.1320162601626,
-        "fgPct": 0.47748876716823274,
-        "threeAtt": 36.72235772357723,
-        "threePct": 0.35830279951736277,
-        "ftPct": 0.77795154137835,
-        "reb": 44.514634146341464,
-        "ast": 28.93739837398374,
-        "tov": 13.327642276422765,
-        "stl": 7.308130081300813,
-        "blk": 4.904065040650407
-      },
-      "scoringLeaderPpg": 33.5,
-      "count20": 33,
-      "rebLeaderRpg": 12,
-      "astLeaderApg": 9.9,
-      "top10": {
-        "ppg": [
-          {
-            "name": "Luka Doncic",
-            "teamId": "LAL",
-            "value": 33.5
-          },
-          {
-            "name": "Shai Gilgeous-Alexander",
-            "teamId": "OKC",
-            "value": 29.2
-          },
-          {
-            "name": "Cade Cunningham",
-            "teamId": "DET",
-            "value": 29
-          },
-          {
-            "name": "Anthony Edwards",
-            "teamId": "MIN",
-            "value": 27.4
-          },
-          {
-            "name": "Jalen Brunson",
-            "teamId": "NYK",
-            "value": 26.9
-          },
-          {
-            "name": "Stephen Curry",
-            "teamId": "GSW",
-            "value": 26.7
-          },
-          {
-            "name": "Nikola Jokic",
-            "teamId": "DEN",
-            "value": 26.4
-          },
-          {
-            "name": "Giannis Antetokounmpo",
-            "teamId": "MIA",
-            "value": 25.9
-          },
-          {
-            "name": "Jamal Murray",
-            "teamId": "DEN",
-            "value": 25.7
-          },
-          {
-            "name": "Kawhi Leonard",
-            "teamId": "TOR",
-            "value": 25.3
-          }
-        ],
-        "rpg": [
-          {
-            "name": "Nikola Jokic",
-            "teamId": "DEN",
-            "value": 12
-          },
-          {
-            "name": "Victor Wembanyama",
-            "teamId": "SAS",
-            "value": 11.5
-          },
-          {
-            "name": "Domantas Sabonis",
-            "teamId": "SAC",
-            "value": 10.6
-          },
-          {
-            "name": "Donovan Clingan",
-            "teamId": "POR",
-            "value": 10.2
-          },
-          {
-            "name": "Karl-Anthony Towns",
-            "teamId": "NYK",
-            "value": 10.2
-          },
-          {
-            "name": "Rudy Gobert",
-            "teamId": "MIN",
-            "value": 10.1
-          },
-          {
-            "name": "Anthony Davis",
-            "teamId": "WAS",
-            "value": 9.9
-          },
-          {
-            "name": "Jalen Johnson",
-            "teamId": "ATL",
-            "value": 9.3
-          },
-          {
-            "name": "Ivica Zubac",
-            "teamId": "IND",
-            "value": 9.2
-          },
-          {
-            "name": "Jusuf Nurkić",
-            "teamId": "UTA",
-            "value": 9
-          }
-        ],
-        "apg": [
-          {
-            "name": "Cade Cunningham",
-            "teamId": "DET",
-            "value": 9.9
-          },
-          {
-            "name": "Luka Doncic",
-            "teamId": "LAL",
-            "value": 9
-          },
-          {
-            "name": "Jalen Brunson",
-            "teamId": "NYK",
-            "value": 8.5
-          },
-          {
-            "name": "Shai Gilgeous-Alexander",
-            "teamId": "OKC",
-            "value": 8
-          },
-          {
-            "name": "Josh Giddey",
-            "teamId": "CHI",
-            "value": 7.9
-          },
-          {
-            "name": "James Harden",
-            "teamId": "CLE",
-            "value": 7.5
-          },
-          {
-            "name": "LaMelo Ball",
-            "teamId": "MIN",
-            "value": 7.5
-          },
-          {
-            "name": "Jamal Murray",
-            "teamId": "DEN",
-            "value": 7.2
-          },
-          {
-            "name": "Darius Garland",
-            "teamId": "LAC",
-            "value": 7
           },
           {
             "name": "Keyonte George",
             "teamId": "UTA",
-            "value": 6.9
+            "value": 7.1
+          },
+          {
+            "name": "Stephen Curry",
+            "teamId": "GSW",
+            "value": 7
           }
         ]
-      }
+      },
+      "margin": {
+        "1-5": 295,
+        "6-10": 274,
+        "11-20": 432,
+        "21-30": 187,
+        "30+": 42,
+        "maxMargin": 52,
+        "over40": 8,
+        "meanMargin": 12.6,
+        "marginStd": 8.5
+      },
+      "homeWins": 663,
+      "homeWinPct": 53.9,
+      "threeAttTop15": [
+        {
+          "name": "Cade Cunningham",
+          "teamId": "DET",
+          "threeAtt": 978,
+          "threeAttPerGame": 11.9
+        },
+        {
+          "name": "Shai Gilgeous-Alexander",
+          "teamId": "OKC",
+          "threeAtt": 973,
+          "threeAttPerGame": 11.9
+        },
+        {
+          "name": "Jalen Brunson",
+          "teamId": "NYK",
+          "threeAtt": 957,
+          "threeAttPerGame": 11.7
+        },
+        {
+          "name": "Anthony Edwards",
+          "teamId": "MIN",
+          "threeAtt": 937,
+          "threeAttPerGame": 11.4
+        },
+        {
+          "name": "Luka Doncic",
+          "teamId": "LAL",
+          "threeAtt": 936,
+          "threeAttPerGame": 11.4
+        },
+        {
+          "name": "Stephen Curry",
+          "teamId": "GSW",
+          "threeAtt": 914,
+          "threeAttPerGame": 11.1
+        },
+        {
+          "name": "Ty Jerome",
+          "teamId": "MEM",
+          "threeAtt": 892,
+          "threeAttPerGame": 10.9
+        },
+        {
+          "name": "Darius Garland",
+          "teamId": "LAC",
+          "threeAtt": 892,
+          "threeAttPerGame": 10.9
+        },
+        {
+          "name": "Jamal Murray",
+          "teamId": "DEN",
+          "threeAtt": 864,
+          "threeAttPerGame": 10.5
+        },
+        {
+          "name": "Josh Giddey",
+          "teamId": "CHI",
+          "threeAtt": 826,
+          "threeAttPerGame": 10.1
+        },
+        {
+          "name": "Keyonte George",
+          "teamId": "UTA",
+          "threeAtt": 763,
+          "threeAttPerGame": 9.3
+        },
+        {
+          "name": "Donovan Mitchell",
+          "teamId": "CLE",
+          "threeAtt": 762,
+          "threeAttPerGame": 9.3
+        },
+        {
+          "name": "Devin Booker",
+          "teamId": "PHX",
+          "threeAtt": 762,
+          "threeAttPerGame": 9.3
+        },
+        {
+          "name": "Tyler Herro",
+          "teamId": "MIL",
+          "threeAtt": 748,
+          "threeAttPerGame": 9.1
+        },
+        {
+          "name": "James Harden",
+          "teamId": "CLE",
+          "threeAtt": 747,
+          "threeAttPerGame": 9.1
+        }
+      ],
+      "threePctTop15": [
+        {
+          "name": "Tim Hardaway Jr.",
+          "teamId": "MIA",
+          "threePct": 43.4,
+          "threeAtt": 258,
+          "threeMade": 112
+        },
+        {
+          "name": "Kasparas Jakucionis",
+          "teamId": "MIL",
+          "threePct": 42.9,
+          "threeAtt": 254,
+          "threeMade": 109
+        },
+        {
+          "name": "Collin Sexton",
+          "teamId": "LAL",
+          "threePct": 42.8,
+          "threeAtt": 327,
+          "threeMade": 140
+        },
+        {
+          "name": "Tre Johnson",
+          "teamId": "WAS",
+          "threePct": 42.3,
+          "threeAtt": 279,
+          "threeMade": 118
+        },
+        {
+          "name": "Luke Kennard",
+          "teamId": "PHX",
+          "threePct": 42.2,
+          "threeAtt": 237,
+          "threeMade": 100
+        },
+        {
+          "name": "Buddy Hield",
+          "teamId": "CHI",
+          "threePct": 42.1,
+          "threeAtt": 252,
+          "threeMade": 106
+        },
+        {
+          "name": "Sam Merrill",
+          "teamId": "CLE",
+          "threePct": 42,
+          "threeAtt": 300,
+          "threeMade": 126
+        },
+        {
+          "name": "Bradley Beal",
+          "teamId": "LAC",
+          "threePct": 42,
+          "threeAtt": 262,
+          "threeMade": 110
+        },
+        {
+          "name": "RJ Barrett",
+          "teamId": "TOR",
+          "threePct": 41.9,
+          "threeAtt": 298,
+          "threeMade": 125
+        },
+        {
+          "name": "Keldon Johnson",
+          "teamId": "SAS",
+          "threePct": 41.6,
+          "threeAtt": 214,
+          "threeMade": 89
+        },
+        {
+          "name": "Rui Hachimura",
+          "teamId": "LAC",
+          "threePct": 41.3,
+          "threeAtt": 334,
+          "threeMade": 138
+        },
+        {
+          "name": "Nickeil Alexander-Walker",
+          "teamId": "ATL",
+          "threePct": 41,
+          "threeAtt": 641,
+          "threeMade": 263
+        },
+        {
+          "name": "Jaylon Tyson",
+          "teamId": "CLE",
+          "threePct": 41,
+          "threeAtt": 239,
+          "threeMade": 98
+        },
+        {
+          "name": "Isaiah Joe",
+          "teamId": "DET",
+          "threePct": 41,
+          "threeAtt": 405,
+          "threeMade": 166
+        },
+        {
+          "name": "Shai Gilgeous-Alexander",
+          "teamId": "OKC",
+          "threePct": 40.6,
+          "threeAtt": 973,
+          "threeMade": 395
+        }
+      ],
+      "bigMenThree": [
+        {
+          "name": "Walker Kessler",
+          "teamId": "LAL",
+          "threeAtt": 4,
+          "threeAttPerGame": 0.05
+        },
+        {
+          "name": "Rudy Gobert",
+          "teamId": "MIN",
+          "threeAtt": 2,
+          "threeAttPerGame": 0.02
+        },
+        {
+          "name": "Jarrett Allen",
+          "teamId": "CLE",
+          "threeAtt": 3,
+          "threeAttPerGame": 0.04
+        },
+        {
+          "name": "Karl-Anthony Towns",
+          "teamId": "NYK",
+          "threeAtt": 253,
+          "threeAttPerGame": 3.09
+        },
+        {
+          "name": "Nikola Jokic",
+          "teamId": "DEN",
+          "threeAtt": 364,
+          "threeAttPerGame": 4.44
+        },
+        {
+          "name": "Brook Lopez",
+          "teamId": "LAC",
+          "threeAtt": 6,
+          "threeAttPerGame": 0.07
+        },
+        {
+          "name": "Ivica Zubac",
+          "teamId": "IND",
+          "threeAtt": 7,
+          "threeAttPerGame": 0.09
+        },
+        {
+          "name": "Nic Claxton",
+          "teamId": "CHI",
+          "threeAtt": 3,
+          "threeAttPerGame": 0.04
+        },
+        {
+          "name": "Jalen Duren",
+          "teamId": "DET",
+          "threeAtt": 143,
+          "threeAttPerGame": 1.74
+        }
+      ]
     },
     {
       "seed": 5,
       "games": 1230,
-      "simSeconds": 3.5,
+      "simSeconds": 3.8,
       "scheduleSeconds": 0.1,
       "avg": {
         "games": 1230,
-        "pts": 113.33333333333333,
-        "poss": 101.13349593495934,
-        "fgPct": 0.4793508913399028,
-        "threeAtt": 36.677642276422766,
-        "threePct": 0.3590056191605617,
-        "ftPct": 0.7788675977048826,
-        "reb": 44.25081300813008,
-        "ast": 29.119918699186993,
-        "tov": 13.376422764227643,
-        "stl": 7.315447154471545,
-        "blk": 4.885365853658537
+        "pts": 112.1520325203252,
+        "poss": 101.09876422764228,
+        "fgPct": 0.47254712333266424,
+        "threeAtt": 36.94024390243902,
+        "threePct": 0.3598868750894105,
+        "ftPct": 0.7768502340430121,
+        "reb": 44.80934959349594,
+        "ast": 28.65731707317073,
+        "tov": 13.434146341463414,
+        "stl": 7.386585365853659,
+        "blk": 4.801626016260163
       },
-      "scoringLeaderPpg": 33.1,
-      "count20": 31,
-      "rebLeaderRpg": 12.5,
-      "astLeaderApg": 9.6,
+      "scoringLeaderPpg": 30.2,
+      "count20": 29,
+      "rebLeaderRpg": 12.1,
+      "astLeaderApg": 9.3,
       "top10": {
         "ppg": [
           {
             "name": "Luka Doncic",
             "teamId": "LAL",
-            "value": 33.1
-          },
-          {
-            "name": "Jalen Brunson",
-            "teamId": "NYK",
-            "value": 28.8
+            "value": 30.2
           },
           {
             "name": "Shai Gilgeous-Alexander",
             "teamId": "OKC",
-            "value": 28.3
+            "value": 30.2
           },
           {
             "name": "Cade Cunningham",
             "teamId": "DET",
-            "value": 27.7
-          },
-          {
-            "name": "Kawhi Leonard",
-            "teamId": "TOR",
-            "value": 27.2
+            "value": 29.1
           },
           {
             "name": "Nikola Jokic",
             "teamId": "DEN",
-            "value": 27
-          },
-          {
-            "name": "Giannis Antetokounmpo",
-            "teamId": "MIA",
-            "value": 26.8
+            "value": 28.2
           },
           {
             "name": "Stephen Curry",
             "teamId": "GSW",
-            "value": 26.7
+            "value": 27.2
           },
           {
             "name": "Anthony Edwards",
             "teamId": "MIN",
-            "value": 26.1
+            "value": 25.8
           },
           {
-            "name": "Ty Jerome",
-            "teamId": "MEM",
-            "value": 25.5
+            "name": "Jalen Brunson",
+            "teamId": "NYK",
+            "value": 25.7
+          },
+          {
+            "name": "Jayson Tatum",
+            "teamId": "BOS",
+            "value": 25.4
+          },
+          {
+            "name": "Giannis Antetokounmpo",
+            "teamId": "MIA",
+            "value": 25.4
+          },
+          {
+            "name": "Victor Wembanyama",
+            "teamId": "SAS",
+            "value": 25.4
           }
         ],
         "rpg": [
           {
             "name": "Nikola Jokic",
             "teamId": "DEN",
-            "value": 12.5
-          },
-          {
-            "name": "Karl-Anthony Towns",
-            "teamId": "NYK",
-            "value": 11.1
+            "value": 12.1
           },
           {
             "name": "Victor Wembanyama",
             "teamId": "SAS",
+            "value": 10.8
+          },
+          {
+            "name": "Domantas Sabonis",
+            "teamId": "SAC",
+            "value": 10.6
+          },
+          {
+            "name": "Karl-Anthony Towns",
+            "teamId": "NYK",
             "value": 10.6
           },
           {
             "name": "Anthony Davis",
             "teamId": "WAS",
-            "value": 10.5
-          },
-          {
-            "name": "Domantas Sabonis",
-            "teamId": "SAC",
-            "value": 9.9
+            "value": 10.2
           },
           {
             "name": "Donovan Clingan",
             "teamId": "POR",
-            "value": 9.9
-          },
-          {
-            "name": "Giannis Antetokounmpo",
-            "teamId": "MIA",
-            "value": 9.7
-          },
-          {
-            "name": "Rudy Gobert",
-            "teamId": "MIN",
-            "value": 9.5
+            "value": 10.2
           },
           {
             "name": "Ivica Zubac",
             "teamId": "IND",
+            "value": 9.6
+          },
+          {
+            "name": "Jalen Duren",
+            "teamId": "DET",
+            "value": 9.6
+          },
+          {
+            "name": "Rudy Gobert",
+            "teamId": "MIN",
             "value": 9.4
           },
           {
-            "name": "Jusuf Nurkić",
-            "teamId": "UTA",
-            "value": 9.4
+            "name": "Giannis Antetokounmpo",
+            "teamId": "MIA",
+            "value": 9.3
           }
         ],
         "apg": [
           {
             "name": "Cade Cunningham",
             "teamId": "DET",
-            "value": 9.6
+            "value": 9.3
           },
           {
             "name": "Luka Doncic",
             "teamId": "LAL",
-            "value": 8.8
-          },
-          {
-            "name": "Shai Gilgeous-Alexander",
-            "teamId": "OKC",
-            "value": 8.1
-          },
-          {
-            "name": "Josh Giddey",
-            "teamId": "CHI",
-            "value": 7.8
+            "value": 8.4
           },
           {
             "name": "Jalen Brunson",
             "teamId": "NYK",
-            "value": 7.8
+            "value": 8
           },
           {
             "name": "Jamal Murray",
             "teamId": "DEN",
-            "value": 7.7
+            "value": 7.6
           },
           {
-            "name": "Darius Garland",
-            "teamId": "LAC",
+            "name": "Josh Giddey",
+            "teamId": "CHI",
+            "value": 7.5
+          },
+          {
+            "name": "Shai Gilgeous-Alexander",
+            "teamId": "OKC",
+            "value": 7.5
+          },
+          {
+            "name": "James Harden",
+            "teamId": "CLE",
             "value": 7.1
           },
           {
@@ -1030,92 +2163,810 @@
             "value": 7
           },
           {
-            "name": "James Harden",
-            "teamId": "CLE",
+            "name": "Keyonte George",
+            "teamId": "UTA",
             "value": 7
           },
           {
-            "name": "Keyonte George",
-            "teamId": "UTA",
-            "value": 6.9
+            "name": "Ty Jerome",
+            "teamId": "MEM",
+            "value": 6.8
           }
         ]
-      }
+      },
+      "margin": {
+        "1-5": 297,
+        "6-10": 256,
+        "11-20": 454,
+        "21-30": 188,
+        "30+": 35,
+        "maxMargin": 44,
+        "over40": 4,
+        "meanMargin": 12.7,
+        "marginStd": 8.4
+      },
+      "homeWins": 691,
+      "homeWinPct": 56.2,
+      "threeAttTop15": [
+        {
+          "name": "Luka Doncic",
+          "teamId": "LAL",
+          "threeAtt": 988,
+          "threeAttPerGame": 12
+        },
+        {
+          "name": "Shai Gilgeous-Alexander",
+          "teamId": "OKC",
+          "threeAtt": 968,
+          "threeAttPerGame": 11.8
+        },
+        {
+          "name": "Stephen Curry",
+          "teamId": "GSW",
+          "threeAtt": 965,
+          "threeAttPerGame": 11.8
+        },
+        {
+          "name": "Cade Cunningham",
+          "teamId": "DET",
+          "threeAtt": 957,
+          "threeAttPerGame": 11.7
+        },
+        {
+          "name": "Ty Jerome",
+          "teamId": "MEM",
+          "threeAtt": 924,
+          "threeAttPerGame": 11.3
+        },
+        {
+          "name": "Jalen Brunson",
+          "teamId": "NYK",
+          "threeAtt": 871,
+          "threeAttPerGame": 10.6
+        },
+        {
+          "name": "Jamal Murray",
+          "teamId": "DEN",
+          "threeAtt": 864,
+          "threeAttPerGame": 10.5
+        },
+        {
+          "name": "Darius Garland",
+          "teamId": "LAC",
+          "threeAtt": 861,
+          "threeAttPerGame": 10.5
+        },
+        {
+          "name": "Anthony Edwards",
+          "teamId": "MIN",
+          "threeAtt": 830,
+          "threeAttPerGame": 10.1
+        },
+        {
+          "name": "Josh Giddey",
+          "teamId": "CHI",
+          "threeAtt": 820,
+          "threeAttPerGame": 10
+        },
+        {
+          "name": "Devin Booker",
+          "teamId": "PHX",
+          "threeAtt": 813,
+          "threeAttPerGame": 9.9
+        },
+        {
+          "name": "Keyonte George",
+          "teamId": "UTA",
+          "threeAtt": 806,
+          "threeAttPerGame": 9.8
+        },
+        {
+          "name": "Tyrese Maxey",
+          "teamId": "PHI",
+          "threeAtt": 767,
+          "threeAttPerGame": 9.4
+        },
+        {
+          "name": "Donovan Mitchell",
+          "teamId": "CLE",
+          "threeAtt": 756,
+          "threeAttPerGame": 9.2
+        },
+        {
+          "name": "Kevin Durant",
+          "teamId": "HOU",
+          "threeAtt": 731,
+          "threeAttPerGame": 8.9
+        }
+      ],
+      "threePctTop15": [
+        {
+          "name": "Luke Kennard",
+          "teamId": "PHX",
+          "threePct": 45.1,
+          "threeAtt": 255,
+          "threeMade": 115
+        },
+        {
+          "name": "Nikola Jokic",
+          "teamId": "DEN",
+          "threePct": 42.9,
+          "threeAtt": 380,
+          "threeMade": 163
+        },
+        {
+          "name": "Egor Demin",
+          "teamId": "BKN",
+          "threePct": 42.2,
+          "threeAtt": 334,
+          "threeMade": 141
+        },
+        {
+          "name": "Reed Sheppard",
+          "teamId": "HOU",
+          "threePct": 41.8,
+          "threeAtt": 297,
+          "threeMade": 124
+        },
+        {
+          "name": "Bub Carrington",
+          "teamId": "WAS",
+          "threePct": 41.2,
+          "threeAtt": 301,
+          "threeMade": 124
+        },
+        {
+          "name": "Devin Booker",
+          "teamId": "PHX",
+          "threePct": 41.1,
+          "threeAtt": 813,
+          "threeMade": 334
+        },
+        {
+          "name": "Rui Hachimura",
+          "teamId": "LAC",
+          "threePct": 41,
+          "threeAtt": 322,
+          "threeMade": 132
+        },
+        {
+          "name": "Malik Monk",
+          "teamId": "SAC",
+          "threePct": 40.9,
+          "threeAtt": 372,
+          "threeMade": 152
+        },
+        {
+          "name": "Cam Spencer",
+          "teamId": "MEM",
+          "threePct": 40.7,
+          "threeAtt": 378,
+          "threeMade": 154
+        },
+        {
+          "name": "Anthony Edwards",
+          "teamId": "MIN",
+          "threePct": 40.7,
+          "threeAtt": 830,
+          "threeMade": 338
+        },
+        {
+          "name": "Karl-Anthony Towns",
+          "teamId": "NYK",
+          "threePct": 40.3,
+          "threeAtt": 233,
+          "threeMade": 94
+        },
+        {
+          "name": "Desmond Bane",
+          "teamId": "ORL",
+          "threePct": 40.3,
+          "threeAtt": 588,
+          "threeMade": 237
+        },
+        {
+          "name": "Paul George",
+          "teamId": "BOS",
+          "threePct": 40.3,
+          "threeAtt": 432,
+          "threeMade": 174
+        },
+        {
+          "name": "Kon Knueppel",
+          "teamId": "CHA",
+          "threePct": 40.2,
+          "threeAtt": 659,
+          "threeMade": 265
+        },
+        {
+          "name": "Pascal Siakam",
+          "teamId": "IND",
+          "threePct": 40.1,
+          "threeAtt": 491,
+          "threeMade": 197
+        }
+      ],
+      "bigMenThree": [
+        {
+          "name": "Walker Kessler",
+          "teamId": "LAL",
+          "threeAtt": 10,
+          "threeAttPerGame": 0.12
+        },
+        {
+          "name": "Rudy Gobert",
+          "teamId": "MIN",
+          "threeAtt": 1,
+          "threeAttPerGame": 0.01
+        },
+        {
+          "name": "Jarrett Allen",
+          "teamId": "CLE",
+          "threeAtt": 1,
+          "threeAttPerGame": 0.01
+        },
+        {
+          "name": "Karl-Anthony Towns",
+          "teamId": "NYK",
+          "threeAtt": 233,
+          "threeAttPerGame": 2.84
+        },
+        {
+          "name": "Nikola Jokic",
+          "teamId": "DEN",
+          "threeAtt": 380,
+          "threeAttPerGame": 4.63
+        },
+        {
+          "name": "Brook Lopez",
+          "teamId": "LAC",
+          "threeAtt": 8,
+          "threeAttPerGame": 0.1
+        },
+        {
+          "name": "Ivica Zubac",
+          "teamId": "IND",
+          "threeAtt": 3,
+          "threeAttPerGame": 0.04
+        },
+        {
+          "name": "Nic Claxton",
+          "teamId": "CHI",
+          "threeAtt": 3,
+          "threeAttPerGame": 0.04
+        },
+        {
+          "name": "Jalen Duren",
+          "teamId": "DET",
+          "threeAtt": 111,
+          "threeAttPerGame": 1.35
+        }
+      ]
     },
     {
       "seed": 6,
       "games": 1230,
-      "simSeconds": 3.4,
+      "simSeconds": 3.7,
       "scheduleSeconds": 0.1,
       "avg": {
         "games": 1230,
-        "pts": 113.44837398373984,
-        "poss": 101.14769105691057,
-        "fgPct": 0.4790314186320432,
-        "threeAtt": 36.62357723577236,
-        "threePct": 0.3594246009723178,
-        "ftPct": 0.7809784221459155,
-        "reb": 44.19552845528455,
-        "ast": 28.96991869918699,
-        "tov": 13.309349593495934,
-        "stl": 7.389024390243902,
-        "blk": 4.87479674796748
+        "pts": 112.19634146341464,
+        "poss": 101.10110569105692,
+        "fgPct": 0.47172519376136257,
+        "threeAtt": 36.72195121951219,
+        "threePct": 0.3589930924548353,
+        "ftPct": 0.7770707414659062,
+        "reb": 44.90365853658537,
+        "ast": 28.616260162601627,
+        "tov": 13.260162601626016,
+        "stl": 7.297560975609756,
+        "blk": 4.904471544715447
       },
-      "scoringLeaderPpg": 33.1,
-      "count20": 35,
+      "scoringLeaderPpg": 29.7,
+      "count20": 32,
       "rebLeaderRpg": 11.6,
-      "astLeaderApg": 9.1,
+      "astLeaderApg": 8.9,
+      "top10": {
+        "ppg": [
+          {
+            "name": "Shai Gilgeous-Alexander",
+            "teamId": "OKC",
+            "value": 29.7
+          },
+          {
+            "name": "Luka Doncic",
+            "teamId": "LAL",
+            "value": 29.1
+          },
+          {
+            "name": "Cade Cunningham",
+            "teamId": "DET",
+            "value": 28.2
+          },
+          {
+            "name": "Nikola Jokic",
+            "teamId": "DEN",
+            "value": 27.9
+          },
+          {
+            "name": "Jalen Brunson",
+            "teamId": "NYK",
+            "value": 26.7
+          },
+          {
+            "name": "Jamal Murray",
+            "teamId": "DEN",
+            "value": 26.2
+          },
+          {
+            "name": "Stephen Curry",
+            "teamId": "GSW",
+            "value": 25.8
+          },
+          {
+            "name": "Kawhi Leonard",
+            "teamId": "TOR",
+            "value": 24.7
+          },
+          {
+            "name": "Jayson Tatum",
+            "teamId": "BOS",
+            "value": 24.5
+          },
+          {
+            "name": "Devin Booker",
+            "teamId": "PHX",
+            "value": 24.5
+          }
+        ],
+        "rpg": [
+          {
+            "name": "Victor Wembanyama",
+            "teamId": "SAS",
+            "value": 11.6
+          },
+          {
+            "name": "Nikola Jokic",
+            "teamId": "DEN",
+            "value": 11.5
+          },
+          {
+            "name": "Karl-Anthony Towns",
+            "teamId": "NYK",
+            "value": 10.5
+          },
+          {
+            "name": "Anthony Davis",
+            "teamId": "WAS",
+            "value": 10.2
+          },
+          {
+            "name": "Domantas Sabonis",
+            "teamId": "SAC",
+            "value": 10.2
+          },
+          {
+            "name": "Donovan Clingan",
+            "teamId": "POR",
+            "value": 10
+          },
+          {
+            "name": "Ivica Zubac",
+            "teamId": "IND",
+            "value": 9.6
+          },
+          {
+            "name": "Rudy Gobert",
+            "teamId": "MIN",
+            "value": 9.4
+          },
+          {
+            "name": "Giannis Antetokounmpo",
+            "teamId": "MIA",
+            "value": 9.4
+          },
+          {
+            "name": "Jalen Duren",
+            "teamId": "DET",
+            "value": 9.3
+          }
+        ],
+        "apg": [
+          {
+            "name": "Cade Cunningham",
+            "teamId": "DET",
+            "value": 8.9
+          },
+          {
+            "name": "Shai Gilgeous-Alexander",
+            "teamId": "OKC",
+            "value": 8.6
+          },
+          {
+            "name": "Luka Doncic",
+            "teamId": "LAL",
+            "value": 8.5
+          },
+          {
+            "name": "Jalen Brunson",
+            "teamId": "NYK",
+            "value": 8.4
+          },
+          {
+            "name": "Josh Giddey",
+            "teamId": "CHI",
+            "value": 8
+          },
+          {
+            "name": "Jamal Murray",
+            "teamId": "DEN",
+            "value": 7.5
+          },
+          {
+            "name": "James Harden",
+            "teamId": "CLE",
+            "value": 7.4
+          },
+          {
+            "name": "LaMelo Ball",
+            "teamId": "MIN",
+            "value": 7.2
+          },
+          {
+            "name": "Keyonte George",
+            "teamId": "UTA",
+            "value": 7.2
+          },
+          {
+            "name": "Tyrese Maxey",
+            "teamId": "PHI",
+            "value": 7
+          }
+        ]
+      },
+      "margin": {
+        "1-5": 292,
+        "6-10": 281,
+        "11-20": 447,
+        "21-30": 170,
+        "30+": 40,
+        "maxMargin": 52,
+        "over40": 4,
+        "meanMargin": 12.7,
+        "marginStd": 8.4
+      },
+      "homeWins": 697,
+      "homeWinPct": 56.7,
+      "threeAttTop15": [
+        {
+          "name": "Luka Doncic",
+          "teamId": "LAL",
+          "threeAtt": 1021,
+          "threeAttPerGame": 12.5
+        },
+        {
+          "name": "Shai Gilgeous-Alexander",
+          "teamId": "OKC",
+          "threeAtt": 951,
+          "threeAttPerGame": 11.6
+        },
+        {
+          "name": "Cade Cunningham",
+          "teamId": "DET",
+          "threeAtt": 929,
+          "threeAttPerGame": 11.3
+        },
+        {
+          "name": "Jalen Brunson",
+          "teamId": "NYK",
+          "threeAtt": 908,
+          "threeAttPerGame": 11.1
+        },
+        {
+          "name": "Jamal Murray",
+          "teamId": "DEN",
+          "threeAtt": 877,
+          "threeAttPerGame": 10.7
+        },
+        {
+          "name": "Stephen Curry",
+          "teamId": "GSW",
+          "threeAtt": 875,
+          "threeAttPerGame": 10.7
+        },
+        {
+          "name": "Ty Jerome",
+          "teamId": "MEM",
+          "threeAtt": 871,
+          "threeAttPerGame": 10.6
+        },
+        {
+          "name": "Darius Garland",
+          "teamId": "LAC",
+          "threeAtt": 868,
+          "threeAttPerGame": 10.6
+        },
+        {
+          "name": "Anthony Edwards",
+          "teamId": "MIN",
+          "threeAtt": 848,
+          "threeAttPerGame": 10.3
+        },
+        {
+          "name": "Keyonte George",
+          "teamId": "UTA",
+          "threeAtt": 838,
+          "threeAttPerGame": 10.2
+        },
+        {
+          "name": "Josh Giddey",
+          "teamId": "CHI",
+          "threeAtt": 809,
+          "threeAttPerGame": 9.9
+        },
+        {
+          "name": "Donovan Mitchell",
+          "teamId": "CLE",
+          "threeAtt": 771,
+          "threeAttPerGame": 9.4
+        },
+        {
+          "name": "Devin Booker",
+          "teamId": "PHX",
+          "threeAtt": 769,
+          "threeAttPerGame": 9.4
+        },
+        {
+          "name": "Kevin Durant",
+          "teamId": "HOU",
+          "threeAtt": 764,
+          "threeAttPerGame": 9.3
+        },
+        {
+          "name": "LaMelo Ball",
+          "teamId": "MIN",
+          "threeAtt": 759,
+          "threeAttPerGame": 9.3
+        }
+      ],
+      "threePctTop15": [
+        {
+          "name": "Kasparas Jakucionis",
+          "teamId": "MIL",
+          "threePct": 43.7,
+          "threeAtt": 284,
+          "threeMade": 124
+        },
+        {
+          "name": "Bones Hyland",
+          "teamId": "MIN",
+          "threePct": 43.3,
+          "threeAtt": 263,
+          "threeMade": 114
+        },
+        {
+          "name": "Miles McBride",
+          "teamId": "NYK",
+          "threePct": 42.4,
+          "threeAtt": 278,
+          "threeMade": 118
+        },
+        {
+          "name": "Jared McCain",
+          "teamId": "OKC",
+          "threePct": 42.4,
+          "threeAtt": 271,
+          "threeMade": 115
+        },
+        {
+          "name": "Tre Johnson",
+          "teamId": "WAS",
+          "threePct": 42.1,
+          "threeAtt": 254,
+          "threeMade": 107
+        },
+        {
+          "name": "Jamal Murray",
+          "teamId": "DEN",
+          "threePct": 42.1,
+          "threeAtt": 877,
+          "threeMade": 369
+        },
+        {
+          "name": "Jaylon Tyson",
+          "teamId": "CLE",
+          "threePct": 42,
+          "threeAtt": 219,
+          "threeMade": 92
+        },
+        {
+          "name": "Corey Kispert",
+          "teamId": "ATL",
+          "threePct": 41.8,
+          "threeAtt": 201,
+          "threeMade": 84
+        },
+        {
+          "name": "Tim Hardaway Jr.",
+          "teamId": "MIA",
+          "threePct": 41.7,
+          "threeAtt": 271,
+          "threeMade": 113
+        },
+        {
+          "name": "Cameron Johnson",
+          "teamId": "DEN",
+          "threePct": 41.5,
+          "threeAtt": 313,
+          "threeMade": 130
+        },
+        {
+          "name": "Javonte Green",
+          "teamId": "DET",
+          "threePct": 41.4,
+          "threeAtt": 203,
+          "threeMade": 84
+        },
+        {
+          "name": "Bub Carrington",
+          "teamId": "WAS",
+          "threePct": 41.2,
+          "threeAtt": 296,
+          "threeMade": 122
+        },
+        {
+          "name": "Luke Kennard",
+          "teamId": "PHX",
+          "threePct": 40.9,
+          "threeAtt": 259,
+          "threeMade": 106
+        },
+        {
+          "name": "Ben Sheppard",
+          "teamId": "IND",
+          "threePct": 40.8,
+          "threeAtt": 326,
+          "threeMade": 133
+        },
+        {
+          "name": "Jordan Goodwin",
+          "teamId": "PHX",
+          "threePct": 40.7,
+          "threeAtt": 329,
+          "threeMade": 134
+        }
+      ],
+      "bigMenThree": [
+        {
+          "name": "Walker Kessler",
+          "teamId": "LAL",
+          "threeAtt": 9,
+          "threeAttPerGame": 0.11
+        },
+        {
+          "name": "Rudy Gobert",
+          "teamId": "MIN",
+          "threeAtt": 3,
+          "threeAttPerGame": 0.04
+        },
+        {
+          "name": "Jarrett Allen",
+          "teamId": "CLE",
+          "threeAtt": 6,
+          "threeAttPerGame": 0.07
+        },
+        {
+          "name": "Karl-Anthony Towns",
+          "teamId": "NYK",
+          "threeAtt": 284,
+          "threeAttPerGame": 3.46
+        },
+        {
+          "name": "Nikola Jokic",
+          "teamId": "DEN",
+          "threeAtt": 391,
+          "threeAttPerGame": 4.77
+        },
+        {
+          "name": "Brook Lopez",
+          "teamId": "LAC",
+          "threeAtt": 8,
+          "threeAttPerGame": 0.1
+        },
+        {
+          "name": "Ivica Zubac",
+          "teamId": "IND",
+          "threeAtt": 5,
+          "threeAttPerGame": 0.06
+        },
+        {
+          "name": "Nic Claxton",
+          "teamId": "CHI",
+          "threeAtt": 4,
+          "threeAttPerGame": 0.05
+        },
+        {
+          "name": "Jalen Duren",
+          "teamId": "DET",
+          "threeAtt": 137,
+          "threeAttPerGame": 1.67
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "games": 1230,
+      "simSeconds": 3.8,
+      "scheduleSeconds": 0,
+      "avg": {
+        "games": 1230,
+        "pts": 112.34146341463415,
+        "poss": 101.22047154471544,
+        "fgPct": 0.4712591406846873,
+        "threeAtt": 36.83617886178862,
+        "threePct": 0.35815575443901254,
+        "ftPct": 0.7761494313729643,
+        "reb": 45.09756097560975,
+        "ast": 28.634552845528454,
+        "tov": 13.327235772357724,
+        "stl": 7.317073170731708,
+        "blk": 4.897154471544716
+      },
+      "scoringLeaderPpg": 31.1,
+      "count20": 32,
+      "rebLeaderRpg": 11.6,
+      "astLeaderApg": 8.9,
       "top10": {
         "ppg": [
           {
             "name": "Luka Doncic",
             "teamId": "LAL",
-            "value": 33.1
-          },
-          {
-            "name": "Shai Gilgeous-Alexander",
-            "teamId": "OKC",
-            "value": 31.7
+            "value": 31.1
           },
           {
             "name": "Cade Cunningham",
             "teamId": "DET",
-            "value": 28.6
+            "value": 29.8
           },
           {
-            "name": "Nikola Jokic",
-            "teamId": "DEN",
-            "value": 27.6
-          },
-          {
-            "name": "Anthony Edwards",
-            "teamId": "MIN",
-            "value": 26.8
+            "name": "Shai Gilgeous-Alexander",
+            "teamId": "OKC",
+            "value": 29.4
           },
           {
             "name": "Jalen Brunson",
             "teamId": "NYK",
-            "value": 26.8
+            "value": 28.4
           },
           {
-            "name": "Giannis Antetokounmpo",
-            "teamId": "MIA",
+            "name": "Stephen Curry",
+            "teamId": "GSW",
+            "value": 26.3
+          },
+          {
+            "name": "Devin Booker",
+            "teamId": "PHX",
             "value": 26.2
           },
           {
-            "name": "Kevin Durant",
-            "teamId": "HOU",
-            "value": 25.7
+            "name": "Ty Jerome",
+            "teamId": "MEM",
+            "value": 25.3
+          },
+          {
+            "name": "Nikola Jokic",
+            "teamId": "DEN",
+            "value": 25.2
+          },
+          {
+            "name": "Anthony Edwards",
+            "teamId": "MIN",
+            "value": 25.2
           },
           {
             "name": "Jamal Murray",
             "teamId": "DEN",
-            "value": 25.7
-          },
-          {
-            "name": "Kawhi Leonard",
-            "teamId": "TOR",
-            "value": 25.6
+            "value": 25
           }
         ],
         "rpg": [
@@ -1127,59 +2978,54 @@
           {
             "name": "Karl-Anthony Towns",
             "teamId": "NYK",
-            "value": 10.9
+            "value": 11.1
           },
           {
             "name": "Victor Wembanyama",
             "teamId": "SAS",
-            "value": 10.8
-          },
-          {
-            "name": "Donovan Clingan",
-            "teamId": "POR",
-            "value": 10.5
-          },
-          {
-            "name": "Anthony Davis",
-            "teamId": "WAS",
-            "value": 9.9
+            "value": 10.9
           },
           {
             "name": "Domantas Sabonis",
             "teamId": "SAC",
-            "value": 9.8
+            "value": 10.6
           },
           {
-            "name": "Giannis Antetokounmpo",
-            "teamId": "MIA",
-            "value": 9.6
+            "name": "Anthony Davis",
+            "teamId": "WAS",
+            "value": 10.1
           },
           {
             "name": "Ivica Zubac",
             "teamId": "IND",
-            "value": 9.5
+            "value": 9.9
           },
           {
             "name": "Rudy Gobert",
             "teamId": "MIN",
-            "value": 9.4
+            "value": 9.9
           },
           {
-            "name": "Jayson Tatum",
-            "teamId": "BOS",
-            "value": 9.3
+            "name": "Donovan Clingan",
+            "teamId": "POR",
+            "value": 9.6
+          },
+          {
+            "name": "Jusuf Nurkić",
+            "teamId": "UTA",
+            "value": 9.6
+          },
+          {
+            "name": "Jalen Duren",
+            "teamId": "DET",
+            "value": 9.5
           }
         ],
         "apg": [
           {
             "name": "Cade Cunningham",
             "teamId": "DET",
-            "value": 9.1
-          },
-          {
-            "name": "Jalen Brunson",
-            "teamId": "NYK",
-            "value": 8.7
+            "value": 8.9
           },
           {
             "name": "Luka Doncic",
@@ -1189,12 +3035,22 @@
           {
             "name": "Shai Gilgeous-Alexander",
             "teamId": "OKC",
-            "value": 7.8
+            "value": 8
+          },
+          {
+            "name": "James Harden",
+            "teamId": "CLE",
+            "value": 8
           },
           {
             "name": "Josh Giddey",
             "teamId": "CHI",
-            "value": 7.8
+            "value": 8
+          },
+          {
+            "name": "Jalen Brunson",
+            "teamId": "NYK",
+            "value": 7.9
           },
           {
             "name": "Jamal Murray",
@@ -1202,102 +3058,365 @@
             "value": 7.4
           },
           {
-            "name": "Tyrese Maxey",
-            "teamId": "PHI",
-            "value": 7.3
+            "name": "Keyonte George",
+            "teamId": "UTA",
+            "value": 7
           },
           {
-            "name": "Stephen Curry",
-            "teamId": "GSW",
-            "value": 7.1
+            "name": "LaMelo Ball",
+            "teamId": "MIN",
+            "value": 7
           },
           {
-            "name": "James Harden",
-            "teamId": "CLE",
-            "value": 6.8
-          },
-          {
-            "name": "Darius Garland",
-            "teamId": "LAC",
-            "value": 6.7
+            "name": "Trae Young",
+            "teamId": "WAS",
+            "value": 6.9
           }
         ]
-      }
+      },
+      "margin": {
+        "1-5": 304,
+        "6-10": 305,
+        "11-20": 385,
+        "21-30": 194,
+        "30+": 42,
+        "maxMargin": 46,
+        "over40": 5,
+        "meanMargin": 12.5,
+        "marginStd": 8.6
+      },
+      "homeWins": 647,
+      "homeWinPct": 52.6,
+      "threeAttTop15": [
+        {
+          "name": "Cade Cunningham",
+          "teamId": "DET",
+          "threeAtt": 967,
+          "threeAttPerGame": 11.8
+        },
+        {
+          "name": "Luka Doncic",
+          "teamId": "LAL",
+          "threeAtt": 961,
+          "threeAttPerGame": 11.7
+        },
+        {
+          "name": "Shai Gilgeous-Alexander",
+          "teamId": "OKC",
+          "threeAtt": 949,
+          "threeAttPerGame": 11.6
+        },
+        {
+          "name": "Jalen Brunson",
+          "teamId": "NYK",
+          "threeAtt": 937,
+          "threeAttPerGame": 11.4
+        },
+        {
+          "name": "Ty Jerome",
+          "teamId": "MEM",
+          "threeAtt": 918,
+          "threeAttPerGame": 11.2
+        },
+        {
+          "name": "Stephen Curry",
+          "teamId": "GSW",
+          "threeAtt": 911,
+          "threeAttPerGame": 11.1
+        },
+        {
+          "name": "Jamal Murray",
+          "teamId": "DEN",
+          "threeAtt": 865,
+          "threeAttPerGame": 10.5
+        },
+        {
+          "name": "Anthony Edwards",
+          "teamId": "MIN",
+          "threeAtt": 854,
+          "threeAttPerGame": 10.4
+        },
+        {
+          "name": "Josh Giddey",
+          "teamId": "CHI",
+          "threeAtt": 826,
+          "threeAttPerGame": 10.1
+        },
+        {
+          "name": "Keyonte George",
+          "teamId": "UTA",
+          "threeAtt": 793,
+          "threeAttPerGame": 9.7
+        },
+        {
+          "name": "Darius Garland",
+          "teamId": "LAC",
+          "threeAtt": 783,
+          "threeAttPerGame": 9.5
+        },
+        {
+          "name": "Devin Booker",
+          "teamId": "PHX",
+          "threeAtt": 778,
+          "threeAttPerGame": 9.5
+        },
+        {
+          "name": "James Harden",
+          "teamId": "CLE",
+          "threeAtt": 763,
+          "threeAttPerGame": 9.3
+        },
+        {
+          "name": "Donovan Mitchell",
+          "teamId": "CLE",
+          "threeAtt": 753,
+          "threeAttPerGame": 9.2
+        },
+        {
+          "name": "LaMelo Ball",
+          "teamId": "MIN",
+          "threeAtt": 746,
+          "threeAttPerGame": 9.1
+        }
+      ],
+      "threePctTop15": [
+        {
+          "name": "Daniss Jenkins",
+          "teamId": "DET",
+          "threePct": 45.2,
+          "threeAtt": 323,
+          "threeMade": 146
+        },
+        {
+          "name": "Jaylon Tyson",
+          "teamId": "CLE",
+          "threePct": 45,
+          "threeAtt": 238,
+          "threeMade": 107
+        },
+        {
+          "name": "Luke Kennard",
+          "teamId": "PHX",
+          "threePct": 44.9,
+          "threeAtt": 254,
+          "threeMade": 114
+        },
+        {
+          "name": "Bobby Portis",
+          "teamId": "MIA",
+          "threePct": 44.3,
+          "threeAtt": 221,
+          "threeMade": 98
+        },
+        {
+          "name": "Rui Hachimura",
+          "teamId": "LAC",
+          "threePct": 42.7,
+          "threeAtt": 323,
+          "threeMade": 138
+        },
+        {
+          "name": "Reed Sheppard",
+          "teamId": "HOU",
+          "threePct": 42.1,
+          "threeAtt": 316,
+          "threeMade": 133
+        },
+        {
+          "name": "Kris Dunn",
+          "teamId": "LAC",
+          "threePct": 42.1,
+          "threeAtt": 271,
+          "threeMade": 114
+        },
+        {
+          "name": "Kelly Oubre Jr.",
+          "teamId": "IND",
+          "threePct": 41.6,
+          "threeAtt": 425,
+          "threeMade": 177
+        },
+        {
+          "name": "Bub Carrington",
+          "teamId": "WAS",
+          "threePct": 41.6,
+          "threeAtt": 298,
+          "threeMade": 124
+        },
+        {
+          "name": "Sam Merrill",
+          "teamId": "CLE",
+          "threePct": 41.5,
+          "threeAtt": 284,
+          "threeMade": 118
+        },
+        {
+          "name": "Ty Jerome",
+          "teamId": "MEM",
+          "threePct": 41.1,
+          "threeAtt": 918,
+          "threeMade": 377
+        },
+        {
+          "name": "Jamal Murray",
+          "teamId": "DEN",
+          "threePct": 40.9,
+          "threeAtt": 865,
+          "threeMade": 354
+        },
+        {
+          "name": "Naji Marshall",
+          "teamId": "DAL",
+          "threePct": 40.9,
+          "threeAtt": 242,
+          "threeMade": 99
+        },
+        {
+          "name": "Javonte Green",
+          "teamId": "DET",
+          "threePct": 40.9,
+          "threeAtt": 208,
+          "threeMade": 85
+        },
+        {
+          "name": "Tristan da Silva",
+          "teamId": "ORL",
+          "threePct": 40.7,
+          "threeAtt": 209,
+          "threeMade": 85
+        }
+      ],
+      "bigMenThree": [
+        {
+          "name": "Walker Kessler",
+          "teamId": "LAL",
+          "threeAtt": 9,
+          "threeAttPerGame": 0.11
+        },
+        {
+          "name": "Rudy Gobert",
+          "teamId": "MIN",
+          "threeAtt": 4,
+          "threeAttPerGame": 0.05
+        },
+        {
+          "name": "Jarrett Allen",
+          "teamId": "CLE",
+          "threeAtt": 1,
+          "threeAttPerGame": 0.01
+        },
+        {
+          "name": "Karl-Anthony Towns",
+          "teamId": "NYK",
+          "threeAtt": 255,
+          "threeAttPerGame": 3.11
+        },
+        {
+          "name": "Nikola Jokic",
+          "teamId": "DEN",
+          "threeAtt": 381,
+          "threeAttPerGame": 4.65
+        },
+        {
+          "name": "Brook Lopez",
+          "teamId": "LAC",
+          "threeAtt": 10,
+          "threeAttPerGame": 0.12
+        },
+        {
+          "name": "Ivica Zubac",
+          "teamId": "IND",
+          "threeAtt": 4,
+          "threeAttPerGame": 0.05
+        },
+        {
+          "name": "Nic Claxton",
+          "teamId": "CHI",
+          "threeAtt": 2,
+          "threeAttPerGame": 0.02
+        },
+        {
+          "name": "Jalen Duren",
+          "teamId": "DET",
+          "threeAtt": 140,
+          "threeAttPerGame": 1.71
+        }
+      ]
     },
     {
-      "seed": 7,
+      "seed": 8,
       "games": 1230,
-      "simSeconds": 3.4,
-      "scheduleSeconds": 0,
+      "simSeconds": 3.8,
+      "scheduleSeconds": 0.1,
       "avg": {
         "games": 1230,
-        "pts": 113.58333333333333,
-        "poss": 101.11780487804877,
-        "fgPct": 0.478759862551737,
-        "threeAtt": 36.79959349593496,
-        "threePct": 0.35992576800291626,
-        "ftPct": 0.7795239098377923,
-        "reb": 44.25894308943089,
-        "ast": 28.960975609756098,
-        "tov": 13.247154471544716,
-        "stl": 7.25040650406504,
-        "blk": 4.8410569105691055
+        "pts": 112.41056910569105,
+        "poss": 101.0749756097561,
+        "fgPct": 0.47195305966621826,
+        "threeAtt": 36.855284552845525,
+        "threePct": 0.35889658519368217,
+        "ftPct": 0.7804023556720974,
+        "reb": 44.97154471544715,
+        "ast": 28.66788617886179,
+        "tov": 13.264227642276422,
+        "stl": 7.288617886178862,
+        "blk": 4.865040650406504
       },
-      "scoringLeaderPpg": 33.3,
+      "scoringLeaderPpg": 32.5,
       "count20": 32,
       "rebLeaderRpg": 11.7,
-      "astLeaderApg": 9.6,
+      "astLeaderApg": 9.3,
       "top10": {
         "ppg": [
           {
             "name": "Luka Doncic",
             "teamId": "LAL",
-            "value": 33.3
+            "value": 32.5
           },
           {
             "name": "Shai Gilgeous-Alexander",
             "teamId": "OKC",
-            "value": 31.3
+            "value": 30.3
           },
           {
             "name": "Cade Cunningham",
             "teamId": "DET",
-            "value": 28.8
+            "value": 30.2
           },
           {
             "name": "Jalen Brunson",
             "teamId": "NYK",
-            "value": 27.4
+            "value": 27
           },
           {
             "name": "Nikola Jokic",
             "teamId": "DEN",
+            "value": 27
+          },
+          {
+            "name": "Anthony Edwards",
+            "teamId": "MIN",
             "value": 26.3
           },
           {
             "name": "Jamal Murray",
             "teamId": "DEN",
-            "value": 26.2
+            "value": 26
           },
           {
-            "name": "Anthony Edwards",
-            "teamId": "MIN",
-            "value": 26
+            "name": "Giannis Antetokounmpo",
+            "teamId": "MIA",
+            "value": 25.8
+          },
+          {
+            "name": "Stephen Curry",
+            "teamId": "GSW",
+            "value": 25.8
           },
           {
             "name": "Kevin Durant",
             "teamId": "HOU",
-            "value": 25.6
-          },
-          {
-            "name": "Kawhi Leonard",
-            "teamId": "TOR",
-            "value": 25.3
-          },
-          {
-            "name": "Victor Wembanyama",
-            "teamId": "SAS",
-            "value": 25.2
+            "value": 25.7
           }
         ],
         "rpg": [
@@ -1309,12 +3428,17 @@
           {
             "name": "Victor Wembanyama",
             "teamId": "SAS",
-            "value": 11.2
+            "value": 11.4
           },
           {
             "name": "Domantas Sabonis",
             "teamId": "SAC",
-            "value": 10.7
+            "value": 11.1
+          },
+          {
+            "name": "Karl-Anthony Towns",
+            "teamId": "NYK",
+            "value": 10.5
           },
           {
             "name": "Anthony Davis",
@@ -1322,223 +3446,36 @@
             "value": 10.5
           },
           {
-            "name": "Karl-Anthony Towns",
-            "teamId": "NYK",
-            "value": 10.1
-          },
-          {
             "name": "Donovan Clingan",
             "teamId": "POR",
-            "value": 10.1
+            "value": 9.9
           },
           {
             "name": "Rudy Gobert",
             "teamId": "MIN",
-            "value": 9.8
-          },
-          {
-            "name": "Zach Edey",
-            "teamId": "MEM",
-            "value": 9.5
+            "value": 9.7
           },
           {
             "name": "Jusuf Nurkić",
             "teamId": "UTA",
-            "value": 9.3
-          },
-          {
-            "name": "Jalen Johnson",
-            "teamId": "ATL",
-            "value": 9.3
-          }
-        ],
-        "apg": [
-          {
-            "name": "Cade Cunningham",
-            "teamId": "DET",
             "value": 9.6
-          },
-          {
-            "name": "Luka Doncic",
-            "teamId": "LAL",
-            "value": 8.1
-          },
-          {
-            "name": "Jalen Brunson",
-            "teamId": "NYK",
-            "value": 8.1
-          },
-          {
-            "name": "James Harden",
-            "teamId": "CLE",
-            "value": 8
-          },
-          {
-            "name": "Shai Gilgeous-Alexander",
-            "teamId": "OKC",
-            "value": 7.9
-          },
-          {
-            "name": "Darius Garland",
-            "teamId": "LAC",
-            "value": 7.7
-          },
-          {
-            "name": "Josh Giddey",
-            "teamId": "CHI",
-            "value": 7.6
-          },
-          {
-            "name": "Keyonte George",
-            "teamId": "UTA",
-            "value": 7.5
-          },
-          {
-            "name": "LaMelo Ball",
-            "teamId": "MIN",
-            "value": 7.1
-          },
-          {
-            "name": "Jamal Murray",
-            "teamId": "DEN",
-            "value": 6.9
-          }
-        ]
-      }
-    },
-    {
-      "seed": 8,
-      "games": 1230,
-      "simSeconds": 3.5,
-      "scheduleSeconds": 0.1,
-      "avg": {
-        "games": 1230,
-        "pts": 113.4979674796748,
-        "poss": 101.17741463414634,
-        "fgPct": 0.47884880687328407,
-        "threeAtt": 36.85284552845528,
-        "threePct": 0.35839087559840277,
-        "ftPct": 0.7804982725692582,
-        "reb": 44.33170731707317,
-        "ast": 28.964634146341464,
-        "tov": 13.24959349593496,
-        "stl": 7.285772357723578,
-        "blk": 4.808536585365854
-      },
-      "scoringLeaderPpg": 33.4,
-      "count20": 32,
-      "rebLeaderRpg": 11.8,
-      "astLeaderApg": 9.4,
-      "top10": {
-        "ppg": [
-          {
-            "name": "Luka Doncic",
-            "teamId": "LAL",
-            "value": 33.4
-          },
-          {
-            "name": "Shai Gilgeous-Alexander",
-            "teamId": "OKC",
-            "value": 32.6
-          },
-          {
-            "name": "Jalen Brunson",
-            "teamId": "NYK",
-            "value": 30
-          },
-          {
-            "name": "Cade Cunningham",
-            "teamId": "DET",
-            "value": 28.9
-          },
-          {
-            "name": "Jamal Murray",
-            "teamId": "DEN",
-            "value": 27.4
-          },
-          {
-            "name": "Stephen Curry",
-            "teamId": "GSW",
-            "value": 27
           },
           {
             "name": "Giannis Antetokounmpo",
             "teamId": "MIA",
-            "value": 26.9
-          },
-          {
-            "name": "Nikola Jokic",
-            "teamId": "DEN",
-            "value": 26.7
-          },
-          {
-            "name": "Anthony Edwards",
-            "teamId": "MIN",
-            "value": 25.5
-          },
-          {
-            "name": "Kevin Durant",
-            "teamId": "HOU",
-            "value": 25.4
-          }
-        ],
-        "rpg": [
-          {
-            "name": "Nikola Jokic",
-            "teamId": "DEN",
-            "value": 11.8
-          },
-          {
-            "name": "Victor Wembanyama",
-            "teamId": "SAS",
-            "value": 11.2
-          },
-          {
-            "name": "Domantas Sabonis",
-            "teamId": "SAC",
-            "value": 10.3
-          },
-          {
-            "name": "Rudy Gobert",
-            "teamId": "MIN",
-            "value": 10.2
-          },
-          {
-            "name": "Karl-Anthony Towns",
-            "teamId": "NYK",
-            "value": 10.2
+            "value": 9.5
           },
           {
             "name": "Ivica Zubac",
             "teamId": "IND",
-            "value": 9.5
-          },
-          {
-            "name": "Jalen Duren",
-            "teamId": "DET",
-            "value": 9.5
-          },
-          {
-            "name": "Donovan Clingan",
-            "teamId": "POR",
-            "value": 9.4
-          },
-          {
-            "name": "Jusuf Nurkić",
-            "teamId": "UTA",
-            "value": 9.4
-          },
-          {
-            "name": "Anthony Davis",
-            "teamId": "WAS",
-            "value": 9.2
+            "value": 9.3
           }
         ],
         "apg": [
           {
             "name": "Cade Cunningham",
             "teamId": "DET",
-            "value": 9.4
+            "value": 9.3
           },
           {
             "name": "Luka Doncic",
@@ -1546,82 +3483,350 @@
             "value": 8.6
           },
           {
-            "name": "Shai Gilgeous-Alexander",
-            "teamId": "OKC",
-            "value": 7.8
-          },
-          {
             "name": "Jalen Brunson",
             "teamId": "NYK",
-            "value": 7.5
+            "value": 8.3
           },
           {
-            "name": "James Harden",
-            "teamId": "CLE",
-            "value": 7.4
+            "name": "Shai Gilgeous-Alexander",
+            "teamId": "OKC",
+            "value": 7.9
           },
           {
             "name": "Josh Giddey",
             "teamId": "CHI",
-            "value": 7.3
+            "value": 7.7
           },
           {
             "name": "Jamal Murray",
             "teamId": "DEN",
-            "value": 7.3
+            "value": 7.4
           },
           {
-            "name": "Stephen Curry",
-            "teamId": "GSW",
-            "value": 7.1
+            "name": "Darius Garland",
+            "teamId": "LAC",
+            "value": 7.2
           },
           {
             "name": "Ty Jerome",
             "teamId": "MEM",
-            "value": 7
+            "value": 7.2
           },
           {
-            "name": "Nikola Jokic",
-            "teamId": "DEN",
+            "name": "James Harden",
+            "teamId": "CLE",
+            "value": 7.1
+          },
+          {
+            "name": "LaMelo Ball",
+            "teamId": "MIN",
             "value": 7
           }
         ]
-      }
+      },
+      "margin": {
+        "1-5": 299,
+        "6-10": 270,
+        "11-20": 426,
+        "21-30": 200,
+        "30+": 35,
+        "maxMargin": 55,
+        "over40": 11,
+        "meanMargin": 12.8,
+        "marginStd": 8.8
+      },
+      "homeWins": 699,
+      "homeWinPct": 56.8,
+      "threeAttTop15": [
+        {
+          "name": "Luka Doncic",
+          "teamId": "LAL",
+          "threeAtt": 1030,
+          "threeAttPerGame": 12.6
+        },
+        {
+          "name": "Shai Gilgeous-Alexander",
+          "teamId": "OKC",
+          "threeAtt": 1013,
+          "threeAttPerGame": 12.4
+        },
+        {
+          "name": "Cade Cunningham",
+          "teamId": "DET",
+          "threeAtt": 1010,
+          "threeAttPerGame": 12.3
+        },
+        {
+          "name": "Jalen Brunson",
+          "teamId": "NYK",
+          "threeAtt": 951,
+          "threeAttPerGame": 11.6
+        },
+        {
+          "name": "Ty Jerome",
+          "teamId": "MEM",
+          "threeAtt": 911,
+          "threeAttPerGame": 11.1
+        },
+        {
+          "name": "Jamal Murray",
+          "teamId": "DEN",
+          "threeAtt": 904,
+          "threeAttPerGame": 11
+        },
+        {
+          "name": "Stephen Curry",
+          "teamId": "GSW",
+          "threeAtt": 852,
+          "threeAttPerGame": 10.4
+        },
+        {
+          "name": "Darius Garland",
+          "teamId": "LAC",
+          "threeAtt": 842,
+          "threeAttPerGame": 10.3
+        },
+        {
+          "name": "Anthony Edwards",
+          "teamId": "MIN",
+          "threeAtt": 835,
+          "threeAttPerGame": 10.2
+        },
+        {
+          "name": "Josh Giddey",
+          "teamId": "CHI",
+          "threeAtt": 808,
+          "threeAttPerGame": 9.9
+        },
+        {
+          "name": "Devin Booker",
+          "teamId": "PHX",
+          "threeAtt": 794,
+          "threeAttPerGame": 9.7
+        },
+        {
+          "name": "Donovan Mitchell",
+          "teamId": "CLE",
+          "threeAtt": 788,
+          "threeAttPerGame": 9.6
+        },
+        {
+          "name": "Keyonte George",
+          "teamId": "UTA",
+          "threeAtt": 783,
+          "threeAttPerGame": 9.5
+        },
+        {
+          "name": "Kevin Durant",
+          "teamId": "HOU",
+          "threeAtt": 770,
+          "threeAttPerGame": 9.4
+        },
+        {
+          "name": "Tyler Herro",
+          "teamId": "MIL",
+          "threeAtt": 749,
+          "threeAttPerGame": 9.1
+        }
+      ],
+      "threePctTop15": [
+        {
+          "name": "Malik Monk",
+          "teamId": "SAC",
+          "threePct": 43.6,
+          "threeAtt": 374,
+          "threeMade": 163
+        },
+        {
+          "name": "Jaylon Tyson",
+          "teamId": "CLE",
+          "threePct": 43.5,
+          "threeAtt": 255,
+          "threeMade": 111
+        },
+        {
+          "name": "Desmond Bane",
+          "teamId": "ORL",
+          "threePct": 43.1,
+          "threeAtt": 580,
+          "threeMade": 250
+        },
+        {
+          "name": "Ja'Kobe Walter",
+          "teamId": "TOR",
+          "threePct": 42.2,
+          "threeAtt": 341,
+          "threeMade": 144
+        },
+        {
+          "name": "Kevin Durant",
+          "teamId": "HOU",
+          "threePct": 42.2,
+          "threeAtt": 770,
+          "threeMade": 325
+        },
+        {
+          "name": "Cam Spencer",
+          "teamId": "MEM",
+          "threePct": 42.2,
+          "threeAtt": 372,
+          "threeMade": 157
+        },
+        {
+          "name": "Devin Vassell",
+          "teamId": "SAS",
+          "threePct": 42.2,
+          "threeAtt": 294,
+          "threeMade": 124
+        },
+        {
+          "name": "Isaiah Joe",
+          "teamId": "DET",
+          "threePct": 42,
+          "threeAtt": 421,
+          "threeMade": 177
+        },
+        {
+          "name": "Jamal Murray",
+          "teamId": "DEN",
+          "threePct": 41.6,
+          "threeAtt": 904,
+          "threeMade": 376
+        },
+        {
+          "name": "Ryan Rollins",
+          "teamId": "MIL",
+          "threePct": 41.4,
+          "threeAtt": 678,
+          "threeMade": 281
+        },
+        {
+          "name": "Payton Pritchard",
+          "teamId": "BOS",
+          "threePct": 41.1,
+          "threeAtt": 445,
+          "threeMade": 183
+        },
+        {
+          "name": "Alex Caruso",
+          "teamId": "OKC",
+          "threePct": 41,
+          "threeAtt": 200,
+          "threeMade": 82
+        },
+        {
+          "name": "Reed Sheppard",
+          "teamId": "HOU",
+          "threePct": 40.9,
+          "threeAtt": 313,
+          "threeMade": 128
+        },
+        {
+          "name": "Ty Jerome",
+          "teamId": "MEM",
+          "threePct": 40.8,
+          "threeAtt": 911,
+          "threeMade": 372
+        },
+        {
+          "name": "Donte DiVincenzo",
+          "teamId": "MIN",
+          "threePct": 40.8,
+          "threeAtt": 294,
+          "threeMade": 120
+        }
+      ],
+      "bigMenThree": [
+        {
+          "name": "Walker Kessler",
+          "teamId": "LAL",
+          "threeAtt": 6,
+          "threeAttPerGame": 0.07
+        },
+        {
+          "name": "Rudy Gobert",
+          "teamId": "MIN",
+          "threeAtt": 4,
+          "threeAttPerGame": 0.05
+        },
+        {
+          "name": "Jarrett Allen",
+          "teamId": "CLE",
+          "threeAtt": 4,
+          "threeAttPerGame": 0.05
+        },
+        {
+          "name": "Karl-Anthony Towns",
+          "teamId": "NYK",
+          "threeAtt": 245,
+          "threeAttPerGame": 2.99
+        },
+        {
+          "name": "Nikola Jokic",
+          "teamId": "DEN",
+          "threeAtt": 355,
+          "threeAttPerGame": 4.33
+        },
+        {
+          "name": "Brook Lopez",
+          "teamId": "LAC",
+          "threeAtt": 4,
+          "threeAttPerGame": 0.05
+        },
+        {
+          "name": "Ivica Zubac",
+          "teamId": "IND",
+          "threeAtt": 8,
+          "threeAttPerGame": 0.1
+        },
+        {
+          "name": "Nic Claxton",
+          "teamId": "CHI",
+          "threeAtt": 2,
+          "threeAttPerGame": 0.02
+        },
+        {
+          "name": "Jalen Duren",
+          "teamId": "DET",
+          "threeAtt": 122,
+          "threeAttPerGame": 1.49
+        }
+      ]
     },
     {
       "seed": 9,
       "games": 1230,
-      "simSeconds": 3.4,
+      "simSeconds": 3.9,
       "scheduleSeconds": 0,
       "avg": {
         "games": 1230,
-        "pts": 113.45040650406504,
-        "poss": 101.15513821138212,
-        "fgPct": 0.47894727252851366,
-        "threeAtt": 36.766260162601625,
-        "threePct": 0.35965503897396206,
-        "ftPct": 0.7792439448969504,
-        "reb": 44.4739837398374,
-        "ast": 29.005284552845527,
-        "tov": 13.315447154471546,
-        "stl": 7.3203252032520325,
-        "blk": 4.932926829268292
+        "pts": 112.60243902439025,
+        "poss": 101.22357723577235,
+        "fgPct": 0.47206177971420515,
+        "threeAtt": 36.920731707317074,
+        "threePct": 0.360242224057253,
+        "ftPct": 0.7810750399148483,
+        "reb": 45.05691056910569,
+        "ast": 28.676829268292682,
+        "tov": 13.336178861788618,
+        "stl": 7.347154471544715,
+        "blk": 4.946341463414634
       },
-      "scoringLeaderPpg": 32.5,
-      "count20": 32,
-      "rebLeaderRpg": 12,
-      "astLeaderApg": 9.1,
+      "scoringLeaderPpg": 30.5,
+      "count20": 31,
+      "rebLeaderRpg": 12.1,
+      "astLeaderApg": 9.2,
       "top10": {
         "ppg": [
           {
-            "name": "Luka Doncic",
-            "teamId": "LAL",
-            "value": 32.5
-          },
-          {
             "name": "Shai Gilgeous-Alexander",
             "teamId": "OKC",
-            "value": 32.2
+            "value": 30.5
+          },
+          {
+            "name": "Luka Doncic",
+            "teamId": "LAL",
+            "value": 30.3
           },
           {
             "name": "Cade Cunningham",
@@ -1631,79 +3836,79 @@
           {
             "name": "Jalen Brunson",
             "teamId": "NYK",
-            "value": 28
+            "value": 27.3
           },
           {
             "name": "Stephen Curry",
             "teamId": "GSW",
-            "value": 27.9
+            "value": 26.7
           },
           {
             "name": "Nikola Jokic",
             "teamId": "DEN",
-            "value": 27.7
+            "value": 26.6
           },
           {
             "name": "Anthony Edwards",
             "teamId": "MIN",
-            "value": 27
+            "value": 25
           },
           {
-            "name": "Giannis Antetokounmpo",
-            "teamId": "MIA",
-            "value": 27
+            "name": "Kevin Durant",
+            "teamId": "HOU",
+            "value": 25
           },
           {
             "name": "Kawhi Leonard",
             "teamId": "TOR",
-            "value": 25.7
+            "value": 24.8
           },
           {
-            "name": "Ty Jerome",
-            "teamId": "MEM",
-            "value": 25.5
+            "name": "Cooper Flagg",
+            "teamId": "DAL",
+            "value": 24.8
           }
         ],
         "rpg": [
           {
             "name": "Nikola Jokic",
             "teamId": "DEN",
-            "value": 12
-          },
-          {
-            "name": "Victor Wembanyama",
-            "teamId": "SAS",
-            "value": 11.6
-          },
-          {
-            "name": "Karl-Anthony Towns",
-            "teamId": "NYK",
-            "value": 10.9
+            "value": 12.1
           },
           {
             "name": "Anthony Davis",
             "teamId": "WAS",
-            "value": 10
+            "value": 10.8
+          },
+          {
+            "name": "Karl-Anthony Towns",
+            "teamId": "NYK",
+            "value": 10.6
+          },
+          {
+            "name": "Victor Wembanyama",
+            "teamId": "SAS",
+            "value": 10.4
           },
           {
             "name": "Donovan Clingan",
             "teamId": "POR",
-            "value": 9.9
-          },
-          {
-            "name": "Domantas Sabonis",
-            "teamId": "SAC",
-            "value": 9.9
-          },
-          {
-            "name": "Ivica Zubac",
-            "teamId": "IND",
-            "value": 9.6
+            "value": 10.2
           },
           {
             "name": "Rudy Gobert",
             "teamId": "MIN",
-            "value": 9.4
+            "value": 10.1
+          },
+          {
+            "name": "Domantas Sabonis",
+            "teamId": "SAC",
+            "value": 10
+          },
+          {
+            "name": "Ivica Zubac",
+            "teamId": "IND",
+            "value": 10
           },
           {
             "name": "Jusuf Nurkić",
@@ -1713,210 +3918,23 @@
           {
             "name": "Jalen Duren",
             "teamId": "DET",
-            "value": 9.2
+            "value": 9.1
           }
         ],
         "apg": [
           {
-            "name": "Luka Doncic",
-            "teamId": "LAL",
-            "value": 9.1
-          },
-          {
             "name": "Cade Cunningham",
             "teamId": "DET",
+            "value": 9.2
+          },
+          {
+            "name": "Luka Doncic",
+            "teamId": "LAL",
             "value": 8.8
           },
           {
-            "name": "Jalen Brunson",
-            "teamId": "NYK",
-            "value": 7.9
-          },
-          {
             "name": "Shai Gilgeous-Alexander",
             "teamId": "OKC",
-            "value": 7.9
-          },
-          {
-            "name": "James Harden",
-            "teamId": "CLE",
-            "value": 7.4
-          },
-          {
-            "name": "Josh Giddey",
-            "teamId": "CHI",
-            "value": 7.4
-          },
-          {
-            "name": "LaMelo Ball",
-            "teamId": "MIN",
-            "value": 7.2
-          },
-          {
-            "name": "Jamal Murray",
-            "teamId": "DEN",
-            "value": 7.1
-          },
-          {
-            "name": "Keyonte George",
-            "teamId": "UTA",
-            "value": 7
-          },
-          {
-            "name": "Darius Garland",
-            "teamId": "LAC",
-            "value": 6.9
-          }
-        ]
-      }
-    },
-    {
-      "seed": 10,
-      "games": 1230,
-      "simSeconds": 3.5,
-      "scheduleSeconds": 0.1,
-      "avg": {
-        "games": 1230,
-        "pts": 113.31626016260162,
-        "poss": 101.20123577235773,
-        "fgPct": 0.4774615255062793,
-        "threeAtt": 36.802439024390246,
-        "threePct": 0.35840678640068924,
-        "ftPct": 0.7797015435195662,
-        "reb": 44.4609756097561,
-        "ast": 29.013821138211384,
-        "tov": 13.30650406504065,
-        "stl": 7.334959349593496,
-        "blk": 4.976829268292683
-      },
-      "scoringLeaderPpg": 32.5,
-      "count20": 29,
-      "rebLeaderRpg": 12,
-      "astLeaderApg": 9.2,
-      "top10": {
-        "ppg": [
-          {
-            "name": "Luka Doncic",
-            "teamId": "LAL",
-            "value": 32.5
-          },
-          {
-            "name": "Shai Gilgeous-Alexander",
-            "teamId": "OKC",
-            "value": 31.7
-          },
-          {
-            "name": "Nikola Jokic",
-            "teamId": "DEN",
-            "value": 28.1
-          },
-          {
-            "name": "Cade Cunningham",
-            "teamId": "DET",
-            "value": 28
-          },
-          {
-            "name": "Stephen Curry",
-            "teamId": "GSW",
-            "value": 28
-          },
-          {
-            "name": "Anthony Edwards",
-            "teamId": "MIN",
-            "value": 27.6
-          },
-          {
-            "name": "Giannis Antetokounmpo",
-            "teamId": "MIA",
-            "value": 27.2
-          },
-          {
-            "name": "Jalen Brunson",
-            "teamId": "NYK",
-            "value": 27
-          },
-          {
-            "name": "Jayson Tatum",
-            "teamId": "BOS",
-            "value": 26.5
-          },
-          {
-            "name": "Kawhi Leonard",
-            "teamId": "TOR",
-            "value": 26.5
-          }
-        ],
-        "rpg": [
-          {
-            "name": "Nikola Jokic",
-            "teamId": "DEN",
-            "value": 12
-          },
-          {
-            "name": "Victor Wembanyama",
-            "teamId": "SAS",
-            "value": 10.9
-          },
-          {
-            "name": "Karl-Anthony Towns",
-            "teamId": "NYK",
-            "value": 10.6
-          },
-          {
-            "name": "Anthony Davis",
-            "teamId": "WAS",
-            "value": 10.5
-          },
-          {
-            "name": "Domantas Sabonis",
-            "teamId": "SAC",
-            "value": 10.4
-          },
-          {
-            "name": "Donovan Clingan",
-            "teamId": "POR",
-            "value": 10.2
-          },
-          {
-            "name": "Jalen Duren",
-            "teamId": "DET",
-            "value": 9.9
-          },
-          {
-            "name": "Zach Edey",
-            "teamId": "MEM",
-            "value": 9.5
-          },
-          {
-            "name": "Giannis Antetokounmpo",
-            "teamId": "MIA",
-            "value": 9.5
-          },
-          {
-            "name": "Ivica Zubac",
-            "teamId": "IND",
-            "value": 9.2
-          }
-        ],
-        "apg": [
-          {
-            "name": "Cade Cunningham",
-            "teamId": "DET",
-            "value": 9.2
-          },
-          {
-            "name": "Luka Doncic",
-            "teamId": "LAL",
-            "value": 9
-          },
-          {
-            "name": "Shai Gilgeous-Alexander",
-            "teamId": "OKC",
-            "value": 8.2
-          },
-          {
-            "name": "Jamal Murray",
-            "teamId": "DEN",
             "value": 8.2
           },
           {
@@ -1925,49 +3943,1301 @@
             "value": 7.8
           },
           {
-            "name": "James Harden",
-            "teamId": "CLE",
-            "value": 7.3
-          },
-          {
             "name": "Jalen Brunson",
             "teamId": "NYK",
-            "value": 7.3
+            "value": 7.7
+          },
+          {
+            "name": "Jamal Murray",
+            "teamId": "DEN",
+            "value": 7.5
+          },
+          {
+            "name": "James Harden",
+            "teamId": "CLE",
+            "value": 7.2
+          },
+          {
+            "name": "Ty Jerome",
+            "teamId": "MEM",
+            "value": 7
           },
           {
             "name": "Trae Young",
             "teamId": "WAS",
-            "value": 7.2
+            "value": 6.9
           },
           {
             "name": "Darius Garland",
             "teamId": "LAC",
-            "value": 7.1
+            "value": 6.9
+          }
+        ]
+      },
+      "margin": {
+        "1-5": 310,
+        "6-10": 258,
+        "11-20": 406,
+        "21-30": 207,
+        "30+": 49,
+        "maxMargin": 48,
+        "over40": 3,
+        "meanMargin": 12.8,
+        "marginStd": 8.8
+      },
+      "homeWins": 671,
+      "homeWinPct": 54.6,
+      "threeAttTop15": [
+        {
+          "name": "Luka Doncic",
+          "teamId": "LAL",
+          "threeAtt": 1001,
+          "threeAttPerGame": 12.2
+        },
+        {
+          "name": "Jalen Brunson",
+          "teamId": "NYK",
+          "threeAtt": 984,
+          "threeAttPerGame": 12
+        },
+        {
+          "name": "Cade Cunningham",
+          "teamId": "DET",
+          "threeAtt": 961,
+          "threeAttPerGame": 11.7
+        },
+        {
+          "name": "Shai Gilgeous-Alexander",
+          "teamId": "OKC",
+          "threeAtt": 942,
+          "threeAttPerGame": 11.5
+        },
+        {
+          "name": "Ty Jerome",
+          "teamId": "MEM",
+          "threeAtt": 886,
+          "threeAttPerGame": 10.8
+        },
+        {
+          "name": "Stephen Curry",
+          "teamId": "GSW",
+          "threeAtt": 884,
+          "threeAttPerGame": 10.8
+        },
+        {
+          "name": "Jamal Murray",
+          "teamId": "DEN",
+          "threeAtt": 873,
+          "threeAttPerGame": 10.6
+        },
+        {
+          "name": "Anthony Edwards",
+          "teamId": "MIN",
+          "threeAtt": 854,
+          "threeAttPerGame": 10.4
+        },
+        {
+          "name": "Darius Garland",
+          "teamId": "LAC",
+          "threeAtt": 840,
+          "threeAttPerGame": 10.2
+        },
+        {
+          "name": "James Harden",
+          "teamId": "CLE",
+          "threeAtt": 814,
+          "threeAttPerGame": 9.9
+        },
+        {
+          "name": "Keyonte George",
+          "teamId": "UTA",
+          "threeAtt": 807,
+          "threeAttPerGame": 9.8
+        },
+        {
+          "name": "Devin Booker",
+          "teamId": "PHX",
+          "threeAtt": 787,
+          "threeAttPerGame": 9.6
+        },
+        {
+          "name": "Josh Giddey",
+          "teamId": "CHI",
+          "threeAtt": 784,
+          "threeAttPerGame": 9.6
+        },
+        {
+          "name": "Donovan Mitchell",
+          "teamId": "CLE",
+          "threeAtt": 778,
+          "threeAttPerGame": 9.5
+        },
+        {
+          "name": "Tyrese Maxey",
+          "teamId": "PHI",
+          "threeAtt": 739,
+          "threeAttPerGame": 9
+        }
+      ],
+      "threePctTop15": [
+        {
+          "name": "Luke Kennard",
+          "teamId": "PHX",
+          "threePct": 46.2,
+          "threeAtt": 262,
+          "threeMade": 121
+        },
+        {
+          "name": "Kon Knueppel",
+          "teamId": "CHA",
+          "threePct": 44.5,
+          "threeAtt": 609,
+          "threeMade": 271
+        },
+        {
+          "name": "Bub Carrington",
+          "teamId": "WAS",
+          "threePct": 44.1,
+          "threeAtt": 295,
+          "threeMade": 130
+        },
+        {
+          "name": "Aaron Nesmith",
+          "teamId": "IND",
+          "threePct": 43.8,
+          "threeAtt": 210,
+          "threeMade": 92
+        },
+        {
+          "name": "Sam Merrill",
+          "teamId": "CLE",
+          "threePct": 43.4,
+          "threeAtt": 274,
+          "threeMade": 119
+        },
+        {
+          "name": "Donte DiVincenzo",
+          "teamId": "MIN",
+          "threePct": 43.4,
+          "threeAtt": 256,
+          "threeMade": 111
+        },
+        {
+          "name": "Draymond Green",
+          "teamId": "GSW",
+          "threePct": 42.5,
+          "threeAtt": 254,
+          "threeMade": 108
+        },
+        {
+          "name": "Dylan Harper",
+          "teamId": "SAS",
+          "threePct": 42.3,
+          "threeAtt": 310,
+          "threeMade": 131
+        },
+        {
+          "name": "Ayo Dosunmu",
+          "teamId": "MIN",
+          "threePct": 42.2,
+          "threeAtt": 419,
+          "threeMade": 177
+        },
+        {
+          "name": "Ace Bailey",
+          "teamId": "UTA",
+          "threePct": 42,
+          "threeAtt": 376,
+          "threeMade": 158
+        },
+        {
+          "name": "Moussa Diabaté",
+          "teamId": "CHA",
+          "threePct": 41.9,
+          "threeAtt": 215,
+          "threeMade": 90
+        },
+        {
+          "name": "Landry Shamet",
+          "teamId": "NYK",
+          "threePct": 41.6,
+          "threeAtt": 370,
+          "threeMade": 154
+        },
+        {
+          "name": "Julian Strawther",
+          "teamId": "DEN",
+          "threePct": 41.1,
+          "threeAtt": 214,
+          "threeMade": 88
+        },
+        {
+          "name": "Collin Sexton",
+          "teamId": "LAL",
+          "threePct": 41,
+          "threeAtt": 293,
+          "threeMade": 120
+        },
+        {
+          "name": "Kevin Durant",
+          "teamId": "HOU",
+          "threePct": 40.9,
+          "threeAtt": 667,
+          "threeMade": 273
+        }
+      ],
+      "bigMenThree": [
+        {
+          "name": "Walker Kessler",
+          "teamId": "LAL",
+          "threeAtt": 5,
+          "threeAttPerGame": 0.06
+        },
+        {
+          "name": "Rudy Gobert",
+          "teamId": "MIN",
+          "threeAtt": 3,
+          "threeAttPerGame": 0.04
+        },
+        {
+          "name": "Jarrett Allen",
+          "teamId": "CLE",
+          "threeAtt": 2,
+          "threeAttPerGame": 0.02
+        },
+        {
+          "name": "Karl-Anthony Towns",
+          "teamId": "NYK",
+          "threeAtt": 245,
+          "threeAttPerGame": 2.99
+        },
+        {
+          "name": "Nikola Jokic",
+          "teamId": "DEN",
+          "threeAtt": 364,
+          "threeAttPerGame": 4.44
+        },
+        {
+          "name": "Brook Lopez",
+          "teamId": "LAC",
+          "threeAtt": 7,
+          "threeAttPerGame": 0.09
+        },
+        {
+          "name": "Ivica Zubac",
+          "teamId": "IND",
+          "threeAtt": 6,
+          "threeAttPerGame": 0.07
+        },
+        {
+          "name": "Nic Claxton",
+          "teamId": "CHI",
+          "threeAtt": 2,
+          "threeAttPerGame": 0.02
+        },
+        {
+          "name": "Jalen Duren",
+          "teamId": "DET",
+          "threeAtt": 144,
+          "threeAttPerGame": 1.76
+        }
+      ]
+    },
+    {
+      "seed": 10,
+      "games": 1230,
+      "simSeconds": 3.8,
+      "scheduleSeconds": 0.1,
+      "avg": {
+        "games": 1230,
+        "pts": 112.73455284552846,
+        "poss": 101.2490081300813,
+        "fgPct": 0.47254285987061345,
+        "threeAtt": 37.07032520325203,
+        "threePct": 0.3611132433410459,
+        "ftPct": 0.7806473681960063,
+        "reb": 44.88008130081301,
+        "ast": 28.73008130081301,
+        "tov": 13.307317073170731,
+        "stl": 7.339837398373984,
+        "blk": 4.891869918699187
+      },
+      "scoringLeaderPpg": 31.4,
+      "count20": 30,
+      "rebLeaderRpg": 11.9,
+      "astLeaderApg": 9,
+      "top10": {
+        "ppg": [
+          {
+            "name": "Luka Doncic",
+            "teamId": "LAL",
+            "value": 31.4
+          },
+          {
+            "name": "Shai Gilgeous-Alexander",
+            "teamId": "OKC",
+            "value": 29.5
+          },
+          {
+            "name": "Cade Cunningham",
+            "teamId": "DET",
+            "value": 29
+          },
+          {
+            "name": "Jalen Brunson",
+            "teamId": "NYK",
+            "value": 28.8
+          },
+          {
+            "name": "Nikola Jokic",
+            "teamId": "DEN",
+            "value": 27.4
+          },
+          {
+            "name": "Giannis Antetokounmpo",
+            "teamId": "MIA",
+            "value": 26.1
+          },
+          {
+            "name": "Anthony Edwards",
+            "teamId": "MIN",
+            "value": 25.9
+          },
+          {
+            "name": "Jayson Tatum",
+            "teamId": "BOS",
+            "value": 25.7
+          },
+          {
+            "name": "Stephen Curry",
+            "teamId": "GSW",
+            "value": 25.4
+          },
+          {
+            "name": "Jamal Murray",
+            "teamId": "DEN",
+            "value": 25.3
+          }
+        ],
+        "rpg": [
+          {
+            "name": "Nikola Jokic",
+            "teamId": "DEN",
+            "value": 11.9
+          },
+          {
+            "name": "Victor Wembanyama",
+            "teamId": "SAS",
+            "value": 11
+          },
+          {
+            "name": "Karl-Anthony Towns",
+            "teamId": "NYK",
+            "value": 10.4
+          },
+          {
+            "name": "Domantas Sabonis",
+            "teamId": "SAC",
+            "value": 10.4
+          },
+          {
+            "name": "Anthony Davis",
+            "teamId": "WAS",
+            "value": 10.2
+          },
+          {
+            "name": "Jusuf Nurkić",
+            "teamId": "UTA",
+            "value": 9.7
+          },
+          {
+            "name": "Rudy Gobert",
+            "teamId": "MIN",
+            "value": 9.6
+          },
+          {
+            "name": "Donovan Clingan",
+            "teamId": "POR",
+            "value": 9.5
+          },
+          {
+            "name": "Jalen Duren",
+            "teamId": "DET",
+            "value": 9.3
+          },
+          {
+            "name": "Zach Edey",
+            "teamId": "MEM",
+            "value": 9.3
+          }
+        ],
+        "apg": [
+          {
+            "name": "Luka Doncic",
+            "teamId": "LAL",
+            "value": 9
+          },
+          {
+            "name": "Cade Cunningham",
+            "teamId": "DET",
+            "value": 9
+          },
+          {
+            "name": "Shai Gilgeous-Alexander",
+            "teamId": "OKC",
+            "value": 8.1
+          },
+          {
+            "name": "Jalen Brunson",
+            "teamId": "NYK",
+            "value": 7.8
+          },
+          {
+            "name": "James Harden",
+            "teamId": "CLE",
+            "value": 7.8
+          },
+          {
+            "name": "Josh Giddey",
+            "teamId": "CHI",
+            "value": 7.7
+          },
+          {
+            "name": "Darius Garland",
+            "teamId": "LAC",
+            "value": 7.4
+          },
+          {
+            "name": "Jamal Murray",
+            "teamId": "DEN",
+            "value": 7.3
           },
           {
             "name": "LaMelo Ball",
             "teamId": "MIN",
             "value": 7
+          },
+          {
+            "name": "Tyrese Maxey",
+            "teamId": "PHI",
+            "value": 7
           }
         ]
-      }
+      },
+      "margin": {
+        "1-5": 317,
+        "6-10": 264,
+        "11-20": 434,
+        "21-30": 176,
+        "30+": 39,
+        "maxMargin": 52,
+        "over40": 11,
+        "meanMargin": 12.4,
+        "marginStd": 8.6
+      },
+      "homeWins": 681,
+      "homeWinPct": 55.4,
+      "threeAttTop15": [
+        {
+          "name": "Luka Doncic",
+          "teamId": "LAL",
+          "threeAtt": 1015,
+          "threeAttPerGame": 12.4
+        },
+        {
+          "name": "Jalen Brunson",
+          "teamId": "NYK",
+          "threeAtt": 991,
+          "threeAttPerGame": 12.1
+        },
+        {
+          "name": "Cade Cunningham",
+          "teamId": "DET",
+          "threeAtt": 954,
+          "threeAttPerGame": 11.6
+        },
+        {
+          "name": "Shai Gilgeous-Alexander",
+          "teamId": "OKC",
+          "threeAtt": 954,
+          "threeAttPerGame": 11.6
+        },
+        {
+          "name": "Ty Jerome",
+          "teamId": "MEM",
+          "threeAtt": 901,
+          "threeAttPerGame": 11
+        },
+        {
+          "name": "Jamal Murray",
+          "teamId": "DEN",
+          "threeAtt": 897,
+          "threeAttPerGame": 10.9
+        },
+        {
+          "name": "Stephen Curry",
+          "teamId": "GSW",
+          "threeAtt": 885,
+          "threeAttPerGame": 10.8
+        },
+        {
+          "name": "Keyonte George",
+          "teamId": "UTA",
+          "threeAtt": 836,
+          "threeAttPerGame": 10.2
+        },
+        {
+          "name": "Darius Garland",
+          "teamId": "LAC",
+          "threeAtt": 822,
+          "threeAttPerGame": 10
+        },
+        {
+          "name": "Anthony Edwards",
+          "teamId": "MIN",
+          "threeAtt": 818,
+          "threeAttPerGame": 10
+        },
+        {
+          "name": "Devin Booker",
+          "teamId": "PHX",
+          "threeAtt": 815,
+          "threeAttPerGame": 9.9
+        },
+        {
+          "name": "Josh Giddey",
+          "teamId": "CHI",
+          "threeAtt": 792,
+          "threeAttPerGame": 9.7
+        },
+        {
+          "name": "Donovan Mitchell",
+          "teamId": "CLE",
+          "threeAtt": 778,
+          "threeAttPerGame": 9.5
+        },
+        {
+          "name": "James Harden",
+          "teamId": "CLE",
+          "threeAtt": 777,
+          "threeAttPerGame": 9.5
+        },
+        {
+          "name": "Tyler Herro",
+          "teamId": "MIL",
+          "threeAtt": 746,
+          "threeAttPerGame": 9.1
+        }
+      ],
+      "threePctTop15": [
+        {
+          "name": "Kon Knueppel",
+          "teamId": "CHA",
+          "threePct": 44.2,
+          "threeAtt": 591,
+          "threeMade": 261
+        },
+        {
+          "name": "Collin Gillespie",
+          "teamId": "PHX",
+          "threePct": 44.1,
+          "threeAtt": 410,
+          "threeMade": 181
+        },
+        {
+          "name": "Tristan da Silva",
+          "teamId": "ORL",
+          "threePct": 43.7,
+          "threeAtt": 213,
+          "threeMade": 93
+        },
+        {
+          "name": "Collin Sexton",
+          "teamId": "LAL",
+          "threePct": 43.1,
+          "threeAtt": 346,
+          "threeMade": 149
+        },
+        {
+          "name": "Ja'Kobe Walter",
+          "teamId": "TOR",
+          "threePct": 42,
+          "threeAtt": 338,
+          "threeMade": 142
+        },
+        {
+          "name": "Kasparas Jakucionis",
+          "teamId": "MIL",
+          "threePct": 41.9,
+          "threeAtt": 267,
+          "threeMade": 112
+        },
+        {
+          "name": "Paul George",
+          "teamId": "BOS",
+          "threePct": 41.9,
+          "threeAtt": 442,
+          "threeMade": 185
+        },
+        {
+          "name": "Isaiah Joe",
+          "teamId": "DET",
+          "threePct": 41.7,
+          "threeAtt": 451,
+          "threeMade": 188
+        },
+        {
+          "name": "Brice Sensabaugh",
+          "teamId": "UTA",
+          "threePct": 41.7,
+          "threeAtt": 252,
+          "threeMade": 105
+        },
+        {
+          "name": "Nickeil Alexander-Walker",
+          "teamId": "ATL",
+          "threePct": 41.6,
+          "threeAtt": 615,
+          "threeMade": 256
+        },
+        {
+          "name": "Bub Carrington",
+          "teamId": "WAS",
+          "threePct": 41.3,
+          "threeAtt": 293,
+          "threeMade": 121
+        },
+        {
+          "name": "Anthony Edwards",
+          "teamId": "MIN",
+          "threePct": 41.2,
+          "threeAtt": 818,
+          "threeMade": 337
+        },
+        {
+          "name": "Sam Merrill",
+          "teamId": "CLE",
+          "threePct": 41,
+          "threeAtt": 268,
+          "threeMade": 110
+        },
+        {
+          "name": "Donte DiVincenzo",
+          "teamId": "MIN",
+          "threePct": 40.9,
+          "threeAtt": 276,
+          "threeMade": 113
+        },
+        {
+          "name": "Isaac Okoro",
+          "teamId": "CHI",
+          "threePct": 40.8,
+          "threeAtt": 218,
+          "threeMade": 89
+        }
+      ],
+      "bigMenThree": [
+        {
+          "name": "Walker Kessler",
+          "teamId": "LAL",
+          "threeAtt": 7,
+          "threeAttPerGame": 0.09
+        },
+        {
+          "name": "Rudy Gobert",
+          "teamId": "MIN",
+          "threeAtt": 2,
+          "threeAttPerGame": 0.02
+        },
+        {
+          "name": "Jarrett Allen",
+          "teamId": "CLE",
+          "threeAtt": 6,
+          "threeAttPerGame": 0.07
+        },
+        {
+          "name": "Karl-Anthony Towns",
+          "teamId": "NYK",
+          "threeAtt": 257,
+          "threeAttPerGame": 3.13
+        },
+        {
+          "name": "Nikola Jokic",
+          "teamId": "DEN",
+          "threeAtt": 411,
+          "threeAttPerGame": 5.01
+        },
+        {
+          "name": "Brook Lopez",
+          "teamId": "LAC",
+          "threeAtt": 4,
+          "threeAttPerGame": 0.05
+        },
+        {
+          "name": "Ivica Zubac",
+          "teamId": "IND",
+          "threeAtt": 7,
+          "threeAttPerGame": 0.09
+        },
+        {
+          "name": "Nic Claxton",
+          "teamId": "CHI",
+          "threeAtt": 2,
+          "threeAttPerGame": 0.02
+        },
+        {
+          "name": "Jalen Duren",
+          "teamId": "DET",
+          "threeAtt": 147,
+          "threeAttPerGame": 1.79
+        }
+      ]
     }
   ],
   "averages": {
-    "得分": 113.5,
+    "得分": 112.5,
     "回合": 101.2,
-    "FG%": 47.9,
-    "三分出手": 36.8,
-    "三分命中率": 35.9,
+    "FG%": 47.2,
+    "三分出手": 36.9,
+    "三分命中率": 36,
     "罰球命中率": 78,
-    "籃板": 44.4,
-    "助攻": 29,
+    "籃板": 44.9,
+    "助攻": 28.7,
     "失誤": 13.3,
     "抄截": 7.3,
     "阻攻": 4.9,
-    "得分王": 32.8,
-    "20+ 分球員": 32,
+    "得分王": 30.9,
+    "20+ 分球員": 30.3,
     "籃板王": 11.9,
-    "助攻王": 9.4
-  }
+    "助攻王": 9.3
+  },
+  "threeAttAvgTop15": [
+    {
+      "name": "Luka Doncic",
+      "teamId": "LAL",
+      "meanThreeAtt": 990.9,
+      "meanThreeAttPerGame": 12.1,
+      "minThreeAtt": 936,
+      "maxThreeAtt": 1030
+    },
+    {
+      "name": "Shai Gilgeous-Alexander",
+      "teamId": "OKC",
+      "meanThreeAtt": 962,
+      "meanThreeAttPerGame": 11.7,
+      "minThreeAtt": 937,
+      "maxThreeAtt": 1013
+    },
+    {
+      "name": "Cade Cunningham",
+      "teamId": "DET",
+      "meanThreeAtt": 956.2,
+      "meanThreeAttPerGame": 11.7,
+      "minThreeAtt": 911,
+      "maxThreeAtt": 1010
+    },
+    {
+      "name": "Jalen Brunson",
+      "teamId": "NYK",
+      "meanThreeAtt": 937.9,
+      "meanThreeAttPerGame": 11.4,
+      "minThreeAtt": 871,
+      "maxThreeAtt": 991
+    },
+    {
+      "name": "Ty Jerome",
+      "teamId": "MEM",
+      "meanThreeAtt": 899.5,
+      "meanThreeAttPerGame": 11,
+      "minThreeAtt": 871,
+      "maxThreeAtt": 924
+    },
+    {
+      "name": "Stephen Curry",
+      "teamId": "GSW",
+      "meanThreeAtt": 894.1,
+      "meanThreeAttPerGame": 10.9,
+      "minThreeAtt": 852,
+      "maxThreeAtt": 965
+    },
+    {
+      "name": "Jamal Murray",
+      "teamId": "DEN",
+      "meanThreeAtt": 877.9,
+      "meanThreeAttPerGame": 10.7,
+      "minThreeAtt": 864,
+      "maxThreeAtt": 904
+    },
+    {
+      "name": "Anthony Edwards",
+      "teamId": "MIN",
+      "meanThreeAtt": 854.3,
+      "meanThreeAttPerGame": 10.4,
+      "minThreeAtt": 818,
+      "maxThreeAtt": 937
+    },
+    {
+      "name": "Darius Garland",
+      "teamId": "LAC",
+      "meanThreeAtt": 842.9,
+      "meanThreeAttPerGame": 10.3,
+      "minThreeAtt": 783,
+      "maxThreeAtt": 892
+    },
+    {
+      "name": "Josh Giddey",
+      "teamId": "CHI",
+      "meanThreeAtt": 804.9,
+      "meanThreeAttPerGame": 9.8,
+      "minThreeAtt": 784,
+      "maxThreeAtt": 826
+    },
+    {
+      "name": "Keyonte George",
+      "teamId": "UTA",
+      "meanThreeAtt": 804,
+      "meanThreeAttPerGame": 9.8,
+      "minThreeAtt": 763,
+      "maxThreeAtt": 838
+    },
+    {
+      "name": "Devin Booker",
+      "teamId": "PHX",
+      "meanThreeAtt": 794.5,
+      "meanThreeAttPerGame": 9.7,
+      "minThreeAtt": 762,
+      "maxThreeAtt": 838
+    },
+    {
+      "name": "Donovan Mitchell",
+      "teamId": "CLE",
+      "meanThreeAtt": 769.6,
+      "meanThreeAttPerGame": 9.4,
+      "minThreeAtt": 735,
+      "maxThreeAtt": 807
+    },
+    {
+      "name": "James Harden",
+      "teamId": "CLE",
+      "meanThreeAtt": 749.1,
+      "meanThreeAttPerGame": 9.1,
+      "minThreeAtt": 705,
+      "maxThreeAtt": 814
+    },
+    {
+      "name": "Tyrese Maxey",
+      "teamId": "PHI",
+      "meanThreeAtt": 735.9,
+      "meanThreeAttPerGame": 9,
+      "minThreeAtt": 717,
+      "maxThreeAtt": 767
+    }
+  ],
+  "threePctAvgTop15": [
+    {
+      "name": "Luke Kennard",
+      "teamId": "PHX",
+      "threePct": 42.6,
+      "meanThreeAtt": 251.8,
+      "totalThreeAtt": 2518,
+      "totalThreeMade": 1072
+    },
+    {
+      "name": "Jaylon Tyson",
+      "teamId": "CLE",
+      "threePct": 41.1,
+      "meanThreeAtt": 237.9,
+      "totalThreeAtt": 2379,
+      "totalThreeMade": 978
+    },
+    {
+      "name": "Rui Hachimura",
+      "teamId": "LAC",
+      "threePct": 40.6,
+      "meanThreeAtt": 334.2,
+      "totalThreeAtt": 3342,
+      "totalThreeMade": 1357
+    },
+    {
+      "name": "Jamal Murray",
+      "teamId": "DEN",
+      "threePct": 40.4,
+      "meanThreeAtt": 877.9,
+      "totalThreeAtt": 8779,
+      "totalThreeMade": 3545
+    },
+    {
+      "name": "Sam Merrill",
+      "teamId": "CLE",
+      "threePct": 40.2,
+      "meanThreeAtt": 284.8,
+      "totalThreeAtt": 2848,
+      "totalThreeMade": 1146
+    },
+    {
+      "name": "Ayo Dosunmu",
+      "teamId": "MIN",
+      "threePct": 40.2,
+      "meanThreeAtt": 420.1,
+      "totalThreeAtt": 4201,
+      "totalThreeMade": 1688
+    },
+    {
+      "name": "Kon Knueppel",
+      "teamId": "CHA",
+      "threePct": 40.2,
+      "meanThreeAtt": 609.6,
+      "totalThreeAtt": 6096,
+      "totalThreeMade": 2450
+    },
+    {
+      "name": "Isaiah Joe",
+      "teamId": "DET",
+      "threePct": 40,
+      "meanThreeAtt": 426.9,
+      "totalThreeAtt": 4269,
+      "totalThreeMade": 1706
+    },
+    {
+      "name": "Bub Carrington",
+      "teamId": "WAS",
+      "threePct": 39.8,
+      "meanThreeAtt": 304,
+      "totalThreeAtt": 3040,
+      "totalThreeMade": 1210
+    },
+    {
+      "name": "Nickeil Alexander-Walker",
+      "teamId": "ATL",
+      "threePct": 39.4,
+      "meanThreeAtt": 622.7,
+      "totalThreeAtt": 6227,
+      "totalThreeMade": 2453
+    },
+    {
+      "name": "Reed Sheppard",
+      "teamId": "HOU",
+      "threePct": 39.4,
+      "meanThreeAtt": 315.7,
+      "totalThreeAtt": 3157,
+      "totalThreeMade": 1245
+    },
+    {
+      "name": "Desmond Bane",
+      "teamId": "ORL",
+      "threePct": 39.4,
+      "meanThreeAtt": 576.7,
+      "totalThreeAtt": 5767,
+      "totalThreeMade": 2273
+    },
+    {
+      "name": "Jordan Goodwin",
+      "teamId": "PHX",
+      "threePct": 39.3,
+      "meanThreeAtt": 304.7,
+      "totalThreeAtt": 3047,
+      "totalThreeMade": 1196
+    },
+    {
+      "name": "Cam Spencer",
+      "teamId": "MEM",
+      "threePct": 39.3,
+      "meanThreeAtt": 368.2,
+      "totalThreeAtt": 3682,
+      "totalThreeMade": 1448
+    },
+    {
+      "name": "Anthony Edwards",
+      "teamId": "MIN",
+      "threePct": 39.3,
+      "meanThreeAtt": 854.3,
+      "totalThreeAtt": 8543,
+      "totalThreeMade": 3356
+    }
+  ],
+  "bigMenThreeAvg": [
+    {
+      "name": "Walker Kessler",
+      "teamId": "LAL",
+      "meanThreeAtt": 7.1,
+      "minThreeAtt": 3,
+      "maxThreeAtt": 11
+    },
+    {
+      "name": "Rudy Gobert",
+      "teamId": "MIN",
+      "meanThreeAtt": 2.7,
+      "minThreeAtt": 1,
+      "maxThreeAtt": 4
+    },
+    {
+      "name": "Jarrett Allen",
+      "teamId": "CLE",
+      "meanThreeAtt": 3.3,
+      "minThreeAtt": 1,
+      "maxThreeAtt": 6
+    },
+    {
+      "name": "Karl-Anthony Towns",
+      "teamId": "NYK",
+      "meanThreeAtt": 257,
+      "minThreeAtt": 233,
+      "maxThreeAtt": 284
+    },
+    {
+      "name": "Nikola Jokic",
+      "teamId": "DEN",
+      "meanThreeAtt": 378.4,
+      "minThreeAtt": 355,
+      "maxThreeAtt": 411
+    },
+    {
+      "name": "Brook Lopez",
+      "teamId": "LAC",
+      "meanThreeAtt": 6.5,
+      "minThreeAtt": 4,
+      "maxThreeAtt": 10
+    },
+    {
+      "name": "Ivica Zubac",
+      "teamId": "IND",
+      "meanThreeAtt": 6.3,
+      "minThreeAtt": 3,
+      "maxThreeAtt": 10
+    },
+    {
+      "name": "Nic Claxton",
+      "teamId": "CHI",
+      "meanThreeAtt": 2.5,
+      "minThreeAtt": 1,
+      "maxThreeAtt": 4
+    },
+    {
+      "name": "Jalen Duren",
+      "teamId": "DET",
+      "meanThreeAtt": 135.9,
+      "minThreeAtt": 111,
+      "maxThreeAtt": 147
+    }
+  ],
+  "marginDistribution": {
+    "totalGames": 12300,
+    "buckets": {
+      "1-5": 3044,
+      "6-10": 2714,
+      "11-20": 4268,
+      "21-30": 1878,
+      "30+": 396,
+      "maxMargin": 64,
+      "over40": 65,
+      "meanMargin": 12.6,
+      "marginStd": 8.6
+    },
+    "percentages": {
+      "1-5": 24.7,
+      "6-10": 22.1,
+      "11-20": 34.7,
+      "21-30": 15.3,
+      "30+": 3.2
+    },
+    "perSeason": [
+      {
+        "seed": 1,
+        "1-5": 315,
+        "6-10": 280,
+        "11-20": 422,
+        "21-30": 181,
+        "30+": 32,
+        "maxMargin": 64,
+        "over40": 4,
+        "meanMargin": 12.2,
+        "marginStd": 8.4
+      },
+      {
+        "seed": 2,
+        "1-5": 302,
+        "6-10": 264,
+        "11-20": 425,
+        "21-30": 194,
+        "30+": 45,
+        "maxMargin": 50,
+        "over40": 9,
+        "meanMargin": 12.9,
+        "marginStd": 8.7
+      },
+      {
+        "seed": 3,
+        "1-5": 313,
+        "6-10": 262,
+        "11-20": 437,
+        "21-30": 181,
+        "30+": 37,
+        "maxMargin": 58,
+        "over40": 6,
+        "meanMargin": 12.5,
+        "marginStd": 8.6
+      },
+      {
+        "seed": 4,
+        "1-5": 295,
+        "6-10": 274,
+        "11-20": 432,
+        "21-30": 187,
+        "30+": 42,
+        "maxMargin": 52,
+        "over40": 8,
+        "meanMargin": 12.6,
+        "marginStd": 8.5
+      },
+      {
+        "seed": 5,
+        "1-5": 297,
+        "6-10": 256,
+        "11-20": 454,
+        "21-30": 188,
+        "30+": 35,
+        "maxMargin": 44,
+        "over40": 4,
+        "meanMargin": 12.7,
+        "marginStd": 8.4
+      },
+      {
+        "seed": 6,
+        "1-5": 292,
+        "6-10": 281,
+        "11-20": 447,
+        "21-30": 170,
+        "30+": 40,
+        "maxMargin": 52,
+        "over40": 4,
+        "meanMargin": 12.7,
+        "marginStd": 8.4
+      },
+      {
+        "seed": 7,
+        "1-5": 304,
+        "6-10": 305,
+        "11-20": 385,
+        "21-30": 194,
+        "30+": 42,
+        "maxMargin": 46,
+        "over40": 5,
+        "meanMargin": 12.5,
+        "marginStd": 8.6
+      },
+      {
+        "seed": 8,
+        "1-5": 299,
+        "6-10": 270,
+        "11-20": 426,
+        "21-30": 200,
+        "30+": 35,
+        "maxMargin": 55,
+        "over40": 11,
+        "meanMargin": 12.8,
+        "marginStd": 8.8
+      },
+      {
+        "seed": 9,
+        "1-5": 310,
+        "6-10": 258,
+        "11-20": 406,
+        "21-30": 207,
+        "30+": 49,
+        "maxMargin": 48,
+        "over40": 3,
+        "meanMargin": 12.8,
+        "marginStd": 8.8
+      },
+      {
+        "seed": 10,
+        "1-5": 317,
+        "6-10": 264,
+        "11-20": 434,
+        "21-30": 176,
+        "30+": 39,
+        "maxMargin": 52,
+        "over40": 11,
+        "meanMargin": 12.4,
+        "marginStd": 8.6
+      }
+    ]
+  },
+  "homeWinRate": {
+    "overallPct": 55.5,
+    "totalHomeWins": 6831,
+    "totalGames": 12300,
+    "perSeason": [
+      {
+        "seed": 1,
+        "homeWins": 715,
+        "pct": 58.1
+      },
+      {
+        "seed": 2,
+        "homeWins": 693,
+        "pct": 56.3
+      },
+      {
+        "seed": 3,
+        "homeWins": 674,
+        "pct": 54.8
+      },
+      {
+        "seed": 4,
+        "homeWins": 663,
+        "pct": 53.9
+      },
+      {
+        "seed": 5,
+        "homeWins": 691,
+        "pct": 56.2
+      },
+      {
+        "seed": 6,
+        "homeWins": 697,
+        "pct": 56.7
+      },
+      {
+        "seed": 7,
+        "homeWins": 647,
+        "pct": 52.6
+      },
+      {
+        "seed": 8,
+        "homeWins": 699,
+        "pct": 56.8
+      },
+      {
+        "seed": 9,
+        "homeWins": 671,
+        "pct": 54.6
+      },
+      {
+        "seed": 10,
+        "homeWins": 681,
+        "pct": 55.4
+      }
+    ]
+  },
+  "balanceAdjustments": [
+    {
+      "date": "2026-12-08",
+      "what": "shotSkillSlope 0.004→0.0028、defenseSlope 0.003→0.0021（各 ×0.7），壓縮強弱隊命中率差距",
+      "before": "30+ 8.7%、40+ 2.3%、最大 65 分（種子 1–2：30+ 9.1%、最大 65 分）",
+      "after": "種子 1–2：30+ 8.1%、最大 58 分；聯盟 FG% 47.8%→47.5% 仍在範圍。效果有限：分差尾部主要來自逐回合二項變異，非能力差距，故另加垃圾時間機制。"
+    },
+    {
+      "date": "2026-12-08",
+      "what": "新增 BALANCE.sim.garbageTime：第三節起領先 ≥20 分的進攻方投籃命中率 ×(1−0.25)（初版第四節起 ×0.15）",
+      "before": "僅壓斜率時 30+ 8.1%、40+ 2.3%、最大 58 分（種子 1–2）",
+      "after": "Q4 ×0.15：30+ 5.7%、40+ 1.0%、最大 60 分；Q3 起 ×0.20：30+ 4.2%、40+ 0.7%、最大 50 分；Q3 起 ×0.25：30+ 3.1%、40+ 0.3%、最大 52 分（皆為種子 1–2）。"
+    },
+    {
+      "date": "2026-12-08",
+      "what": "garbageTime.leadShotPenalty 0.25→0.22（微調回 3–5% 目標帶內）；homeFgBoost 0.012→0.015（補回垃圾時間壓低的主場勝率）；usageSlope 0.047→0.052（助攻王 8.8 跌破下限 9，拉回組織集中度）",
+      "before": "0.25 版 10 季：30+ 2.9%（略低於 3% 下限）、主場勝率合計 54.7% 且 3 季 <54%、助攻王 8.8",
+      "after": "最終 10 季：30+ 3.2%、40+ 0.5%、最大 64 分、主場勝率合計 55.5%、助攻王 9.3、15 項指標全在範圍。"
+    }
+  ]
 }

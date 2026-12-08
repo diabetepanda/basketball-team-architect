@@ -551,6 +551,10 @@ export function simulateGame(input: SimGameInput, rng: Rng, opts?: { includePlay
         + (cons - 75) * 0.001
         - fatiguePenalty(off.minutes.get(currentShooter.id)!, off.input.isBackToBack) * 0.002;
       if (off.isHome) pMake += BALANCE.sim.homeFgBoost;
+      // 垃圾時間：第三節起領先 ≥20 分的進攻方收手，命中率打折（見 BALANCE.sim.garbageTime）。
+      if (q >= BALANCE.sim.garbageTime.minQuarter && off.score - def.score >= BALANCE.sim.garbageTime.leadThreshold) {
+        pMake *= 1 - BALANCE.sim.garbageTime.leadShotPenalty;
+      }
       pMake = clamp(pMake, 0.15, 0.8);
 
       shooterBox.fgAtt += 1;
