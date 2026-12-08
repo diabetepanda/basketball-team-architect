@@ -408,17 +408,26 @@ test('排行榜：aggregateSeasonStats 加總正確、sortLeaders 依得分排�
 
 test('排行榜：命中率排行榜排除低出手／低出賽者', () => {
   const lines = [
-    mkLine('A', { gp: 25, fgMade: 72, fgAtt: 120, fgPct: 0.6, threeMade: 24, threeAtt: 60, threePct: 0.4, ftMade: 64, ftAtt: 80, ftPct: 0.8 }),
+    mkLine('A', { gp: 25, fgMade: 72, fgAtt: 120, fgPct: 0.6, threeMade: 96, threeAtt: 240, threePct: 0.4, ftMade: 64, ftAtt: 80, ftPct: 0.8 }),
     mkLine('B', { gp: 25, fgMade: 63, fgAtt: 90, fgPct: 0.7, threeMade: 20, threeAtt: 40, threePct: 0.5, ftMade: 54, ftAtt: 60, ftPct: 0.9 }),
     mkLine('C', { gp: 10, fgMade: 130, fgAtt: 200, fgPct: 0.65, threeMade: 40, threeAtt: 100, threePct: 0.4, ftMade: 80, ftAtt: 100, ftPct: 0.8 }),
-    mkLine('D', { gp: 30, fgMade: 75, fgAtt: 150, fgPct: 0.5, threeMade: 20, threeAtt: 55, threePct: 20 / 55, ftMade: 20, ftAtt: 45, ftPct: 20 / 45 }),
+    mkLine('D', { gp: 30, fgMade: 75, fgAtt: 150, fgPct: 0.5, threeMade: 76, threeAtt: 210, threePct: 76 / 210, ftMade: 20, ftAtt: 45, ftPct: 20 / 45 }),
   ];
+  // 門檻見 BALANCE.leaderThresholds（2026-12-08 步驟 0）：整季投籃 100 次／三分 200 次／罰球 50 次，皆另要求 gp ≥ 20。
   // fg：B 出手 90 < 100、C 出賽 10 < 20，皆排除
   assert.deepEqual(sortLeaders(lines, 'fgPct').map((l) => l.playerId), ['A', 'D']);
-  // 三分：B 出手 40 < 50、C 出賽不足，排除；D 出手 55 達標
+  // 三分：B 出手 40 < 200、C 出賽不足，排除；A 240 次、D 210 次達標
   assert.deepEqual(sortLeaders(lines, 'threePct').map((l) => l.playerId), ['A', 'D']);
   // 罰球：D 出手 45 < 50 排除；B 0.9 高於 A 0.8
   assert.deepEqual(sortLeaders(lines, 'ftPct').map((l) => l.playerId), ['B', 'A']);
+  // 門檻依已賽場數等比縮放（gamesPlayed 參數）：打完 20 場時三分門檻 round(200×20/82)=49，
+  // B 40 次仍排除；打完 10 場時門檻 24 次，B 達標且 0.5 居首
+  assert.deepEqual(sortLeaders(lines, 'threePct', undefined, 20).map((l) => l.playerId), ['A', 'D']);
+  assert.deepEqual(sortLeaders(lines, 'threePct', undefined, 10).map((l) => l.playerId), ['B', 'A', 'D']);
+  // 投籃門檻同理：打完 41 場時門檻 50 次，B 90 次達標且 0.7 居首
+  assert.deepEqual(sortLeaders(lines, 'fgPct', undefined, 41).map((l) => l.playerId), ['B', 'A', 'D']);
+  // gamesPlayed 超出 0–82 夾取為 82（季後賽場數不應把門檻放大）
+  assert.deepEqual(sortLeaders(lines, 'threePct', undefined, 120).map((l) => l.playerId), ['A', 'D']);
 });
 
 // ------------------------------------------------------------------ 聯盟平均

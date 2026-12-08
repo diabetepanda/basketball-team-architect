@@ -196,13 +196,17 @@ export function buildPlayerRatings(pos: Position, stats: SeasonStats, age: numbe
  *   w = 總出手次數／(總出手次數 + 200)，總出手次數 = FGA × 出賽場次（BRef 場次）。
  *   例：Doncic 1459 次 → w 0.88；Kessler 37 次 → w 0.16；Duren 805 次 0 顆三分 → w 0.80。
  *   先驗 = 位置先驗 × skillAdj，threePoint 能力值超過 75 以 75 計（小樣本 99 分不可信）。
- *   長人 ppg 硬上限只留給估算路徑，有實測數據者不用——Lopez 實測 4.2 顆／場、
- *   佔比 0.58，自會回到約 250 顆／季；Duren 實測 0.0，自會回到低量。
+ *   估算路徑的長人三分改以同類型實測球員平均推算（2026-12-08 步驟 0，ppg 硬上限已刪除），
+ *   有實測數據者本來就不用——Lopez 實測 4.2 顆／場、佔比 0.58，自會回到約 250 顆／季；
+ *   Duren 實測 0.0，自會回到低量。
  * - 中距離／切入／低位／擋拆：BRef 無此拆分，維持位置先驗 × 能力值微調，
  *   再按比例縮放到加總 (1 − 三分佔比)。
  *
  * 估算路徑（無數據者、新秀／整季報銷、G League 來源，tendencySource = 'estimated'）：
- * 維持舊公式（ppg 推算 usage、位置先驗、長人 ppg 硬上限）。
+ * ppg 推算 usage、位置先驗；C 的三分佔比改以同類型實測球員平均推算（2026-12-08 步驟 0，
+ * 見 peerThreeShare：同位置＋threePoint 能力值相近的實測球員三分傾向平均；無同類型數據時
+ * 退回位置先驗）。舊版 ppg 硬上限（ppg <15 → 0.01、15–18 → 0.10、≥18 → 0.30）已刪除，
+ * 連同 threeBase／threePerRating／threeRatingFloor／bigThreeCap* 六鍵一併移出 BALANCE.tendencies。
  *
  * 小樣本量測修正（2026-12-08 第 5 步，見 career-attempts-2026-12-08.json）：
  * 該季小樣本（gp<20 或總 FGA<150）的球員，單季測得的三分佔比不可信，改以生涯三分佔比為主：
@@ -287,6 +291,49 @@ function skillAdj(skill: number): number {
   return Math.max(t.skillAdjLow, Math.min(t.skillAdjHigh, 0.7 + 0.6 * (skill - 50) / 50));
 }
 
+/**
+ * 同類型球員三分佔比平均（2026-12-08 步驟 0，取代 C 估算路徑的 ppg 硬上限）：
+ * 同位置＋threePoint 能力值相近的實測球員（tendencySource = 'measured'）三分傾向平均。
+ * 能力值帶寬 ±10 起，逐級放寬到 ±15／±20／±30／全位置，直到帶內 ≥3 人；
+ * 全位置實測者不足 3 人時用該位置全部實測者平均；該位置完全無實測者回傳 null
+ * （呼叫端退回位置先驗）。平均數會被空間型長人拉高（C 的 tp≈50 帶內 n=60、平均 0.142、
+ * 中位數 0.083），見設計文件 §9.8 續續續；估算路徑的球員皆為深板凳／雙向，模擬影響極小。
+ */
+export interface PeerThreeShare {
+  /** 同類型實測球員三分傾向平均（0–1，已四捨五入到千分位） */
+  share: number;
+  /** 帶內實測球員數 */
+  peers: number;
+  /** 實際使用的能力值帶寬 */
+  band: number;
+}
+
+export function peerThreeShare(
+  players: ReadonlyArray<{
+    position: Position;
+    ratings: Pick<Ratings, 'threePoint'>;
+    tendencies?: Pick<PlayerTendencies, 'three'> | null;
+    tendencySource?: 'measured' | 'estimated';
+  }>,
+  position: Position,
+  threePoint: number,
+): PeerThreeShare | null {
+  const measured = players.filter((p) => p.tendencySource === 'measured' && p.tendencies != null);
+  for (const band of [10, 15, 20, 30, Number.POSITIVE_INFINITY]) {
+    const inBand = measured.filter(
+      (p) => p.position === position && Math.abs(p.ratings.threePoint - threePoint) <= band,
+    );
+    if (inBand.length >= 3) {
+      const mean = inBand.reduce((s, p) => s + p.tendencies!.three, 0) / inBand.length;
+      return { share: Math.round(mean * 1000) / 1000, peers: inBand.length, band };
+    }
+  }
+  const all = measured.filter((p) => p.position === position);
+  if (all.length === 0) return null;
+  const mean = all.reduce((s, p) => s + p.tendencies!.three, 0) / all.length;
+  return { share: Math.round(mean * 1000) / 1000, peers: all.length, band: Number.POSITIVE_INFINITY };
+}
+
 export function computeTendencies(
   position: Position,
   stats: SeasonStats,
@@ -295,6 +342,7 @@ export function computeTendencies(
   attempts?: AttemptData | null,
   useMeasured = true,
   career?: CareerAttemptData | null,
+  peerThree?: number | null,
 ): PlayerTendencies {
   const t = BALANCE.tendencies;
   const ppg = stats.ppg ?? 0;
@@ -349,14 +397,15 @@ export function computeTendencies(
     const measuredThree = attempts!.fg3a / attempts!.fga;
     three = w * measuredThree + (1 - w) * priorThree;
   } else {
-    // 估算路徑：維持舊公式（位置先驗 × 能力；C 另用命中率訊號＋ppg 硬上限）
+    // 估算路徑（2026-12-08 步驟 0）：位置先驗 × 能力微調；C 另以同類型實測球員平均取代
+    // （assemble.ts 兩遍計算時傳入 peerThree；無同類型數據時退回位置先驗）。
+    // 舊版 C 公式（threeBase + (threePoint−40) × threePerRating 再依 ppg 硬上限 0.01／0.10／0.30）
+    // 已刪除：ppg 硬上限是用得分水準猜出手率，低得分長人一律壓到 0.01、高得分長人才放寬，
+    // 與球員真實三分出手率無關；命中率公式本身也會把高命中率長人（如 threePoint 99 的 Kessler）
+    // 推到 0.65 的荒謬佔比。球員真實三分出手率應由同類型實測球員的平均推算。
     three = priorThree;
-    if (position === 'C') {
-      three = t.threeBase + Math.max(0, ratings.threePoint - t.threeRatingFloor) * t.threePerRating;
-      const cap = ppg < t.bigThreeCapLowPpg ? t.bigThreeCapLow
-        : ppg < t.bigThreeCapMidPpg ? t.bigThreeCapMid
-        : t.bigThreeCapHigh;
-      three = Math.min(three, cap);
+    if (position === 'C' && peerThree != null) {
+      three = peerThree;
     }
   }
   three = clamp01(three);
@@ -434,6 +483,8 @@ export function enrichPlayer(raw: {
   teamContext?: TendencyTeamContext;
   attempts?: AttemptData | null; useMeasured?: boolean;
   career?: CareerAttemptData | null;
+  /** 同類型實測球員三分佔比平均（僅 C 估算路徑用，見 peerThreeShare／computeTendencies） */
+  peerThree?: number | null;
 }): { ratings: Ratings; overall: number; potential: number; tendencies: PlayerTendencies; tendencySource: 'measured' | 'estimated' } {
   const base = (() => {
     if (raw.ratings && Object.keys(raw.ratings).length >= 1) {
@@ -447,7 +498,7 @@ export function enrichPlayer(raw: {
   const useMeasured = raw.useMeasured ?? true;
   return {
     ...base,
-    tendencies: computeTendencies(raw.position, raw.stats2025_26 ?? {}, base.ratings, raw.teamContext, raw.attempts ?? null, useMeasured, raw.career ?? null),
+    tendencies: computeTendencies(raw.position, raw.stats2025_26 ?? {}, base.ratings, raw.teamContext, raw.attempts ?? null, useMeasured, raw.career ?? null, raw.peerThree ?? null),
     tendencySource: usesMeasuredAttempts(raw.attempts ?? null, useMeasured) || usesCareerThreeShare(raw.attempts ?? null, raw.career ?? null, useMeasured) ? 'measured' : 'estimated',
   };
 }

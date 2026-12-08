@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRng } from '../src/lib/rng.ts';
-import { simulateGame, canSimulate, drawPlayType, shootingFoulProbability, type RotationPlan, type SimGameInput } from '../src/lib/sim.ts';
+import { simulateGame, canSimulate, drawPlayType, saturatedThreeShare, shootingFoulProbability, type RotationPlan, type SimGameInput } from '../src/lib/sim.ts';
 import { BALANCE } from '../src/config.ts';
 import type { Player } from '../src/types.ts';
 
@@ -240,7 +240,7 @@ test('輪替契約：先發不是 5 人或輪替有未知球員時拋錯', () =>
   assert.throws(() => simulateGame(badId, createRng(42)), /未知球員/);
 });
 
-test('drawPlayType 邊際：2 萬次抽樣的四種出手佔比應貼近傾向值（誤差 ±0.015）', () => {
+test('drawPlayType 邊際：2 萬次抽樣的四種出手佔比應貼近傾向值（誤差 ±0.015；三分傾向超過飽和門檻者貼近飽和值）', () => {
   // 2026-12-08 模擬端修正第 4 步：擋拆分流不再重正規化，邊際佔比精確等於傾向值。
   // 舊版 Doncic 有效三分佔比 0.538 vs 傾向 0.477（擋拆分流把 0.477 放大成 0.576＋能力微調）。
   // 抽樣誤差：2 萬次的標準差約 0.0035，容忍 ±0.015 綽綽有餘；若機制退化（如重正規化回來）會立刻超標。
@@ -248,6 +248,9 @@ test('drawPlayType 邊際：2 萬次抽樣的四種出手佔比應貼近傾向�
   // 傾向值＋擋拆質量（擋拆未外彈的出手本來就是切入／中距離，見 drawPlayType 註解），
   // 低位邊際等於傾向值；四者加總為 1。舊版測試若直接拿四項對傾向值，會因數學上
   // 不可能（四項傾向加總為 1−pickAndRoll＜1）而誤判，此處改驗推導值。
+  // 2026-12-08 步驟 0：三分傾向超過飽和門檻（0.45）者，邊際等於飽和後的值
+  // （Curry 0.586→0.518、Doncic 0.477→0.464、純射手 0.7→0.575），拿掉的三分質量按比例
+  // 分攤給其餘四項（縮放因子 s＝(1−飽和值)／(1−傾向值)）；門檻以下者邊際仍等於傾向值本身。
   const profiles: Array<{ label: string; t: import('../src/types.ts').PlayerTendencies }> = [
     { label: 'Doncic', t: { usage: 37, three: 0.477, midRange: 0.114, drive: 0.237, post: 0.017, pickAndRoll: 0.155 } },
     { label: 'Curry', t: { usage: 30.8, three: 0.586, midRange: 0.091, drive: 0.187, post: 0.014, pickAndRoll: 0.122 } },
@@ -263,13 +266,18 @@ test('drawPlayType 邊際：2 萬次抽樣的四種出手佔比應貼近傾向�
     const counts = { three: 0, midRange: 0, drive: 0, post: 0 };
     const rng = createRng(987654321);
     for (let i = 0; i < N; i++) counts[drawPlayType(t, rng)] += 1;
-    // 推導邊際：三分＝傾向值；切入／中距離＝傾向值＋擋拆質量（按兩者傾向比例分配）；低位＝傾向值。
+    // 推導邊際：三分＝飽和值；其餘三項＝縮放後的傾向值＋擋拆質量（按兩者傾向比例分配）。
+    // 注意擋拆權重被抽中時分兩路：外彈（機率＝飽和三分值）投三分、未外彈依切入／中距離
+    // 傾向比例分流——兩路加總後，擋拆對切入／中距離的貢獻為 pnr×比例（與三分值無關），
+    // 故切入／中距離邊際＝s×（傾向值＋pnr×傾向比例），低位＝s×傾向值。
+    const threeEff = saturatedThreeShare(t.three);
+    const s = t.three < 1 ? (1 - threeEff) / (1 - t.three) : 1;
     const dm = t.drive + t.midRange;
     const expected: Record<'three' | 'midRange' | 'drive' | 'post', number> = {
-      three: t.three,
-      midRange: t.midRange + (dm > 0 ? t.pickAndRoll * t.midRange / dm : 0),
-      drive: t.drive + (dm > 0 ? t.pickAndRoll * t.drive / dm : t.pickAndRoll),
-      post: t.post,
+      three: threeEff,
+      midRange: s * (t.midRange + (dm > 0 ? t.pickAndRoll * t.midRange / dm : 0)),
+      drive: s * (t.drive + (dm > 0 ? t.pickAndRoll * t.drive / dm : t.pickAndRoll)),
+      post: s * t.post,
     };
     for (const k of ['three', 'midRange', 'drive', 'post'] as const) {
       const share = counts[k] / N;
@@ -281,6 +289,26 @@ test('drawPlayType 邊際：2 萬次抽樣的四種出手佔比應貼近傾向�
   }
   // 擋拆外彈不能把三分佔比放大超過傾向值：上述邊際已覆蓋；此處另驗分流本身——
   // drawPlayType 的三分邊際等於傾向值，代表分流未放大（舊版分流會讓 Doncic 邊際衝到約 0.556）。
+});
+
+test('saturatedThreeShare：門檻以下不動、超過部分打對折（步驟 0，單一球員三分上限 9–11 顆）', () => {
+  // 門檻 0.45、damp 0.5（見 BALANCE.sim.threeSaturation）：傾向本身不動，只壓模擬邊際。
+  // 浮點運算以 ±1e-12 比較（0.45＋0.027×0.5 不等於十進位的 0.4635）。
+  const approx = (actual: number, expected: number) =>
+    assert.ok(Math.abs(actual - expected) < 1e-12, `飽和值應為 ${expected}，實際 ${actual}`);
+  approx(saturatedThreeShare(0), 0);
+  approx(saturatedThreeShare(0.3), 0.3);
+  approx(saturatedThreeShare(0.45), 0.45);
+  approx(saturatedThreeShare(0.477), 0.4635);
+  approx(saturatedThreeShare(0.586), 0.518);
+  approx(saturatedThreeShare(0.582), 0.516);
+  approx(saturatedThreeShare(0.7), 0.575);
+  approx(saturatedThreeShare(1), 0.725);
+  // 單調且不超過原值：飽和只壓、不抬
+  for (const v of [0.46, 0.5, 0.6, 0.8, 0.9]) {
+    const s = saturatedThreeShare(v);
+    assert.ok(s < v && s > 0.45, `飽和值應介於門檻與原值之間，${v}→${s}`);
+  }
 });
 
 test('shootingFoulProbability：基準 × foulDraw、夾取、缺值預設 1', () => {

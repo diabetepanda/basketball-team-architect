@@ -4,7 +4,7 @@
  */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { validateRosterImport } from '../src/lib/validate.ts';
-import { enrichPlayer, estimatePotential, computeTendencies, estimateTeamPpg, usesCareerThreeShare } from '../src/lib/ratings.ts';
+import { enrichPlayer, estimatePotential, computeTendencies, estimateTeamPpg, usesCareerThreeShare, peerThreeShare } from '../src/lib/ratings.ts';
 import { defaultRotation } from '../src/lib/rotation.ts';
 import { BALANCE, TEAMS_META } from '../src/config.ts';
 
@@ -278,22 +278,45 @@ const setTendencies = (p: any, teamPpg?: number) => {
   return { seasonMeasured, careerApplied };
 };
 let careerSmallCount = 0, careerNoDataCount = 0;
+// 第一遍 teamPpg（第二遍同類型重算時沿用同一分母，usage 不變）
+const teamPpgById = new Map<string, number | undefined>();
 for (const t of TEAMS_META) {
   const teamPlayers = enriched.filter((p: any) => p.teamId === t.id);
   if (teamPlayers.length === 0) continue;
   const rotation = defaultRotation(teamPlayers);
   const teamPpg = estimateTeamPpg(new Map(teamPlayers.map((p: any) => [p.id, p])), rotation);
   for (const p of teamPlayers) {
+    teamPpgById.set(p.id, teamPpg);
     const r = setTendencies(p, teamPpg);
     if (r.careerApplied && r.seasonMeasured) careerSmallCount++;
     if (r.careerApplied && !r.seasonMeasured) careerNoDataCount++;
   }
 }
 for (const p of enriched.filter((p: any) => !p.teamId)) {
+  teamPpgById.set(p.id, undefined);
   const r = setTendencies(p);
   if (r.careerApplied && r.seasonMeasured) careerSmallCount++;
   if (r.careerApplied && !r.seasonMeasured) careerNoDataCount++;
 }
+// ---- 第二遍：估算路徑 C 球員以同類型實測球員平均重算三分佔比（2026-12-08 步驟 0） ----
+// 第一遍算完後實測球員的傾向已定，以他們為同類型池（同位置＋threePoint 相近，見 peerThreeShare）；
+// 只重算 C 的 estimated 者（ppg 硬上限已刪，見 src/lib/ratings.ts）：usage 與其餘四項的
+// 計算條件不變（同一 teamPpg、同一 attempts／career），只有三分佔比改為同類型平均，
+// 其餘四項隨 (1 − 三分佔比) 等比縮放。tendencySource 維持 estimated，dataNotes 加註同類型依據。
+const measuredPlayers = enriched.filter((p: any) => p.tendencySource === 'measured');
+let peerRecomputed = 0;
+const peerDetails: string[] = [];
+for (const p of enriched.filter((p: any) => p.position === 'C' && p.tendencySource === 'estimated')) {
+  const peer = peerThreeShare(measuredPlayers, 'C', p.ratings.threePoint);
+  if (peer == null) continue;
+  const before = p.tendencies.three;
+  const teamPpg = teamPpgById.get(p.id);
+  p.tendencies = computeTendencies(p.position, p.stats2025_26 ?? {}, p.ratings, teamPpg != null ? { teamPpg } : undefined, attemptsFor(p.name), !isGlOrigin(p), careerFor(p.name), peer.share);
+  p.dataNotes = `${p.dataNotes}；長人三分佔比以同類型實測中鋒平均推算（threePoint ${p.ratings.threePoint}，±${peer.band === Number.POSITIVE_INFINITY ? '∞' : peer.band} 帶內 ${peer.peers} 人，平均 ${peer.share}，2026-12-08）`;
+  peerRecomputed++;
+  peerDetails.push(`${p.name} ${before}→${p.tendencies.three}（threePoint ${p.ratings.threePoint}，n=${peer.peers}）`);
+}
+console.log(`同類型重算：估算路徑 C 球員 ${peerRecomputed} 人三分佔比改以實測平均推算：${peerDetails.join('、')}`);
 const measuredCount = enriched.filter((p: any) => p.tendencySource === 'measured').length;
 console.log(`出手傾向：${enriched.filter((p: any) => p.tendencies).length} 人已算（measured ${measuredCount} 人、estimated ${enriched.length - measuredCount} 人；其中生涯數據取代小樣本 ${careerSmallCount} 人、無數據轉生涯 ${careerNoDataCount} 人）`);
 
@@ -340,6 +363,7 @@ const key3Str = key3.map((n) => { const pp = enriched.find((q: any) => q.name ==
 lines.push('', '## 出手傾向（2026-12-08，真實出手數據；小樣本生涯量測修正見下）', '');
 lines.push(`- 三分佔比與使用率以 2025-26 真實出手數據計算者（measured）${measuredCount} 人，估算者 ${enriched.length - measuredCount} 人（無 BRef 數據的新秀／整季報銷／G League 來源）。來源：Basketball-Reference 每場＋進階表，見 shooting-attempts-2025-26.json（2026-12-08 查核）。`);
 lines.push(`- 小樣本量測修正（2026-12-08 第 5 步）：該季小樣本者以生涯三分佔比取代單季測得值 ${careerSmallCount} 人；無 2025-26 數據且生涯總出手 ≥150 者轉用生涯三分佔比 ${careerNoDataCount} 人（tendencySource 改為 measured）。來源：BRef 生涯每場表，見 career-attempts-2026-12-08.json（226 人，2026-12-08 查核；14 人無 BRef 生涯列，維持估算）。`);
+lines.push(`- 估算路徑長人三分（2026-12-08 步驟 0）：ppg 硬上限已刪除（見 src/lib/ratings.ts），${peerRecomputed} 名估算路徑 C 球員的三分佔比改以同類型實測中鋒平均推算（同位置＋threePoint 相近，見 peerThreeShare）：${peerDetails.join('、')}。`);
 lines.push(`- 關鍵球員三分佔比：${key3Str}。`);
 lines.push('- 中距離／切入／低位／擋拆四項 BRef 無拆分，仍以位置先驗＋能力值推算；FTA 用於造犯規能力 foulDraw（真實 FTA／FGA ÷ 聯盟平均 0.2659，見 types.ts），不直接用於傾向。');
 

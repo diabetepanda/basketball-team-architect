@@ -88,23 +88,45 @@ function weightedPick<T>(rng: Rng, items: readonly T[], weight: (item: T) => num
 }
 
 /**
+ * 三分出手飽和（2026-12-08 步驟 0，見 BALANCE.sim.threeSaturation）：
+ * 單一球員場均三分出手上限約 9–11 顆；傾向本身不動（Curry 0.586／Doncic 0.477 皆為實測值），
+ * 模擬端對高三分傾向作邊際遞減——three ≤ threshold 時不動，超過部分 × damp。
+ * 匯出供測試驗證（tests/sim.test.ts）；drawPlayType 內部以飽和後的值抽，邊際精確等於飽和值。
+ */
+export function saturatedThreeShare(three: number): number {
+  const s = BALANCE.sim.threeSaturation;
+  if (three <= s.threshold) return three;
+  return s.threshold + (three - s.threshold) * s.damp;
+}
+
+/**
  * 進攻方式抽樣（純函式，見 simulateGame 內的 pickPlayType 註解）：
  * 以傾向五項為權重直接抽，擋拆分流以外彈機率＝三分傾向抽、
- * 直接三分權重扣掉外彈質量，四種出手的邊際佔比精確等於傾向值。
+ * 直接三分權重扣掉外彈質量，四種出手的邊際佔比精確等於傾向值——
+ * 但三分傾向超過飽和門檻者，邊際等於飽和後的值（見 saturatedThreeShare），
+ * 其餘四項按比例分攤剩下的 (1 − 飽和三分佔比)。
  * 匯出供測試驗證邊際（tests/sim.test.ts）。
  */
 export function drawPlayType(t: PlayerTendencies, rng: Rng): PlayType {
-  const dm = t.drive + t.midRange;
+  const three = saturatedThreeShare(t.three);
+  // 飽和後拿掉的三分質量按比例分攤給其餘四項，權重總和保持為 1，
+  // 三分邊際精確等於飽和值（不縮放會因總和 <1 被重正規化、飽和被部分抵銷）。
+  const scale = t.three < 1 ? (1 - three) / (1 - t.three) : 1;
+  const midRange = t.midRange * scale;
+  const drive = t.drive * scale;
+  const post = t.post * scale;
+  const pickAndRoll = t.pickAndRoll * scale;
+  const dm = drive + midRange;
   // 擋拆未外彈時切入／中距離的分配：依兩者傾向比例；兩者皆為 0 時全部分給切入（防呆）
-  const driveShare = dm > 0 ? t.drive / dm : 1;
-  const midShare = dm > 0 ? t.midRange / dm : 0;
-  const popThreeProb = clamp(t.three, 0, 1);
+  const driveShare = dm > 0 ? drive / dm : 1;
+  const midShare = dm > 0 ? midRange / dm : 0;
+  const popThreeProb = clamp(three, 0, 1);
   const weights: Array<[PlayType | 'pickAndRoll', number]> = [
-    ['three', Math.max(0, t.three * (1 - t.pickAndRoll))],
-    ['midRange', t.midRange + t.pickAndRoll * popThreeProb * midShare],
-    ['drive', t.drive + t.pickAndRoll * popThreeProb * driveShare],
-    ['post', t.post],
-    ['pickAndRoll', t.pickAndRoll],
+    ['three', Math.max(0, three * (1 - pickAndRoll))],
+    ['midRange', midRange + pickAndRoll * popThreeProb * midShare],
+    ['drive', drive + pickAndRoll * popThreeProb * driveShare],
+    ['post', post],
+    ['pickAndRoll', pickAndRoll],
   ];
   const total = weights.reduce((a, [, x]) => a + x, 0);
   let roll = rng.next() * total;
@@ -385,8 +407,10 @@ export function simulateGame(input: SimGameInput, rng: Rng, opts?: { includePlay
    * 已包含擋拆外彈三分；若分流再以外彈機率加三分，會重複計算。
    * 因此直接三分權重扣掉擋拆外彈的質量（three × pickAndRoll），扣掉的質量補進
    * 切入／中距離（擋拆未外彈時本來就是切入／中距離），擋拆分流以外彈機率＝三分傾向抽。
-   * 四種出手的邊際佔比於是精確等於傾向值：
-   *   P(三分) ＝ three×(1−pnr) ＋ pnr×three ＝ three；
+   * 四種出手的邊際佔比於是精確等於傾向值——但三分傾向超過飽和門檻者，
+   * 邊際等於飽和後的值（2026-12-08 步驟 0，見 drawPlayType／saturatedThreeShare；
+   * 拿掉的三分質量按比例分攤給其餘四項，權重總和保持為 1）：
+   *   P(三分) ＝ three×(1−pnr) ＋ pnr×three ＝ three（飽和值）；
    *   P(切入) ＝ drive ＋ pnr×drive／(drive＋midRange)；中距離同理；低位 ＝ post；
    *   四者加總為 1。補籃（進攻籃板後的出手）不走此函式，仍為切入／低位。
    * 邊際驗證見 tests/sim.test.ts「drawPlayType 邊際」。

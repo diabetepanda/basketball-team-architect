@@ -4,11 +4,18 @@
  * - aggregateSeasonStats：只彙總 status 為 'final' 的比賽的 boxScore。
  *   teamId 取球員在 players 陣列中的目前 teamId（交易是階段 5，
  *   不處理轉隊）；boxScore 裡有、players 陣列裡沒有的球員直接跳過。
+ *   只回傳有出賽者；要含 0 出賽者的完整名單用 allSeasonLines（球員詳細頁／數據頁用）。
  * - 場均值＝總計／gp；命中率為 0–1；gp 為 0 或分母為 0 時，場均與
  *   命中率皆為 0（不產生 NaN）。
- * - 命中率排行榜有出手門檻（避免 1 投 1 中的小樣本霸榜）：
- *   gp ≥ 20 且 fgAtt 總數 ≥ 100、threeAtt ≥ 50、ftAtt ≥ 50。
+ * - 命中率排行榜有出手門檻（避免 1 投 1 中的小樣本霸榜），數值見 BALANCE.leaderThresholds：
+ *   整季門檻為投籃 100 次／三分 200 次／罰球 50 次，皆另要求 gp ≥ 20；
+ *   門檻依已賽場數等比縮放（minAtt = round(整季門檻 × 已賽場數／82)），
+ *   例：打完 41 場時三分門檻 100 次。sortLeaders 的 gamesPlayed 參數傳已賽場數，
+ *   預設 82（整季）。
+ * - 排行榜新增三分出手數（'threeAtt'，總數排序；場均可由 threeAtt／gp 現算，
+ *   不另開一榜，見 sortLeaders 註解）。
  */
+import { BALANCE } from '../config.ts';
 import type { Game, Player, PlayerBoxScore } from '../types.ts';
 
 export interface PlayerSeasonLine {
@@ -42,14 +49,12 @@ export interface PlayerSeasonLine {
   ftPct: number;
 }
 
-type LeaderKey = 'ppg' | 'rpg' | 'apg' | 'spg' | 'bpg' | 'fgPct' | 'threePct' | 'ftPct';
+type LeaderKey = 'ppg' | 'rpg' | 'apg' | 'spg' | 'bpg' | 'fgPct' | 'threePct' | 'ftPct' | 'threeAtt';
 
-/** 命中率排行榜的門檻：[最少出賽, 最少出手總數, 出手欄位] */
-const PCT_THRESHOLDS: Record<'fgPct' | 'threePct' | 'ftPct', { minGp: number; minAtt: number; attKey: 'fgAtt' | 'threeAtt' | 'ftAtt' }> = {
-  fgPct: { minGp: 20, minAtt: 100, attKey: 'fgAtt' },
-  threePct: { minGp: 20, minAtt: 50, attKey: 'threeAtt' },
-  ftPct: { minGp: 20, minAtt: 50, attKey: 'ftAtt' },
-};
+/** 命中率排行榜的門檻（設定檔 BALANCE.leaderThresholds）：minAtt 為整季門檻，依已賽場數等比縮放。 */
+type PctKey = 'fgPct' | 'threePct' | 'ftPct';
+const PCT_THRESHOLDS: Record<PctKey, { minGp: number; minAttFullSeason: number; attKey: 'fgAtt' | 'threeAtt' | 'ftAtt' }> =
+  BALANCE.leaderThresholds;
 
 const BOX_NUM_KEYS: Array<keyof Pick<PlayerBoxScore, 'minutes' | 'points' | 'rebounds' | 'assists' | 'steals' | 'blocks' | 'turnovers' | 'fouls' | 'fgMade' | 'fgAtt' | 'threeMade' | 'threeAtt' | 'ftMade' | 'ftAtt' | 'offReb' | 'defReb' | 'plusMinus'>> = [
   'minutes', 'points', 'rebounds', 'assists', 'steals', 'blocks', 'turnovers', 'fouls',
@@ -102,12 +107,18 @@ export function aggregateSeasonStats(games: Game[], players: Player[]): PlayerSe
   return [...lines.values()];
 }
 
-export function sortLeaders(lines: PlayerSeasonLine[], key: LeaderKey, limit?: number): PlayerSeasonLine[] {
+export function sortLeaders(lines: PlayerSeasonLine[], key: LeaderKey, limit?: number, gamesPlayed: number = BALANCE.season.regularSeasonGames): PlayerSeasonLine[] {
   let pool = lines;
-  const threshold = (PCT_THRESHOLDS as Partial<typeof PCT_THRESHOLDS>)[key];
+  const threshold = (PCT_THRESHOLDS as Partial<typeof PCT_THRESHOLDS>)[key as PctKey];
   if (threshold) {
-    pool = lines.filter((l) => l.gp >= threshold.minGp && l[threshold.attKey] >= threshold.minAtt);
+    // 門檻依已賽場數等比縮放（整季 82 場時即為設定檔數值；季中取較低門檻，排行榜提早有內容）；
+    // minGp 20 不縮放。gamesPlayed 超出 0–82 範圍時夾取，避免季後賽場數把門檻放大。
+    const gp = Math.max(0, Math.min(BALANCE.season.regularSeasonGames, gamesPlayed));
+    const minAtt = Math.max(1, Math.round(threshold.minAttFullSeason * gp / BALANCE.season.regularSeasonGames));
+    pool = lines.filter((l) => l.gp >= threshold.minGp && l[threshold.attKey] >= minAtt);
   }
+  // 'threeAtt' 為總數排序（無門檻；場均榜不另開：threeAtt／gp 可由呼叫端現算，
+  // 82 場整季兩者排序相同，季中則總數榜反映累積量、場均榜反映速率，UI 需要時再加）。
   const sorted = [...pool].sort(
     (a, b) =>
       b[key] - a[key] ||
@@ -115,6 +126,23 @@ export function sortLeaders(lines: PlayerSeasonLine[], key: LeaderKey, limit?: n
       (a.playerId < b.playerId ? -1 : a.playerId > b.playerId ? 1 : 0),
   );
   return limit === undefined ? sorted : sorted.slice(0, limit);
+}
+
+/**
+ * 全部球員的本季賽季數據（球員詳細頁／數據頁用，2026-12-08 步驟 0）：
+ * aggregateSeasonStats 只回傳有出賽者；本函式補上 0 出賽者的空數據列
+ * （各項總計與場均皆為 0），回傳順序與 players 陣列一致。
+ * aggregateSeasonStats 行為不變（只回傳有出賽者）。
+ */
+export function allSeasonLines(games: Game[], players: Player[]): PlayerSeasonLine[] {
+  const lines = aggregateSeasonStats(games, players);
+  const byId = new Map(lines.map((l) => [l.playerId, l]));
+  return players.map((p) => byId.get(p.id) ?? emptyLine(p.id, p.teamId ?? ''));
+}
+
+/** 依球隊篩選賽季數據列（數據頁球隊篩選用，2026-12-08 步驟 0；不改動傳入陣列）。 */
+export function filterSeasonLinesByTeam(lines: PlayerSeasonLine[], teamId: string): PlayerSeasonLine[] {
+  return lines.filter((l) => l.teamId === teamId);
 }
 
 export function leagueAverages(games: Game[]): {

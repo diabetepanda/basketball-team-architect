@@ -76,7 +76,8 @@ export const BALANCE = {
     // 聯盟平均每隊每場 FGA 約 88.8、每隊每場 240 球員分鐘 → 0.37 FGA／分鐘；
     // fgaRate ＝ (FGA／MP)／0.37 × 20，平均 20，與 usage 同尺度。
     fgaPerMinLeagueAvg: 0.37,
-    // 位置先驗：五種出手方式佔比（加總為 1）。C 的三分不用先驗，改用下面的命中率訊號＋硬上限。
+    // 位置先驗：五種出手方式佔比（加總為 1）。C 的三分估算路徑改用同類型實測球員平均
+    // （peerThreeShare，見 computeTendencies），無同類型數據時退回此先驗；舊版命中率訊號＋ppg 硬上限已刪除。
     // 2026-12-08 校準：初版先驗（PG 三分 0.43）實測整季三分出手僅 32.0（目標 33–40）、
     // FG% 49.1%（目標 45–48%）——三分太少、兩分太多；兩輪提高外線先驗
     // （第二輪：PG／SG／SF／PF 三分再各 ＋0.02，改從切入扣）後 10 季平均回到全部目標內。
@@ -91,25 +92,32 @@ export const BALANCE = {
     // 能力值只作輕微調節，不可主導出手比例（舊 bug 就是拿 threePct 換算的能力值直接決定出手量）。
     skillAdjLow: 0.7,
     skillAdjHigh: 1.3,
-    // 長人三分（只用於 C 的「估算」路徑，無真實出手數據者）：three = threeBase + max(0, threePoint−40) × threePerRating，
-    // 再依 ppg 硬上限。有真實數據者改走實測路徑（見 ratings.ts），不再用此上限。
+    // 長人三分（只用於 C 的「估算」路徑，無真實出手數據者，步驟 0 改以同類型實測球員平均推算，
+    // 見 src/lib/ratings.ts peerThreeShare）：無同類型數據時退回位置先驗（C 先驗 0.04 × 能力微調）。
+    // 舊版的 ppg 硬上限（bigThreeCapLow／Mid／High）已刪除——用得分水準猜出手率是錯的：
+    // 低得分長人被硬壓到 0.01、高得分長人才放寬到 0.30，與球員真實三分出手率無關。
     // 命中率是「準不準」，不是「投多少」——Kessler 三分命中率 75%（5 場小樣本）絕不能推出高三分佔比。
-    threeBase: 0.005,
-    threePerRating: 0.011,
-    threeRatingFloor: 40,
-    // C 三分硬上限（僅估算路徑）：ppg < 15 → 0.01；15–18 → 0.10；≥ 18 → 0.30。
-    // 上限取 0.01：實測 cap 0.02 時 Kessler 整季仍投 16 顆三分，達不到「15 顆以下」的自查目標；
-    // 0.01 實測約 8 顆。真實 Kessler 約 0.2 顆／場（16 顆／季），0.01 是略低估的保守估算。
-    // 只有高得分長人（ppg ≥ 18 且 threePoint 高，如 Towns 類型）才放寬到約 0.25–0.30。
-    bigThreeCapLowPpg: 15,
-    bigThreeCapLow: 0.01,
-    bigThreeCapMidPpg: 18,
-    bigThreeCapMid: 0.10,
-    bigThreeCapHigh: 0.30,
+    // （2026-12-08 步驟 0 刪除 threeBase／threePerRating／threeRatingFloor／bigThreeCap* 六鍵。）
+  },
+  // 排行榜命中率門檻（2026-12-08 步驟 0，見 src/lib/seasonStats.ts sortLeaders）：
+  // 三分命中率門檻改為整季至少 200 次出手（舊 50 次太低，57 投 32 中的小樣本也能霸榜）；
+  // 投籃／罰球命中率沿用現有 gp≥20 的精神：投籃整季至少 100 次、罰球整季至少 50 次。
+  // 門檻依已賽場數等比縮放：minAtt = round(minAttFullSeason × 已賽場數／82)，
+  // 例：打完 41 場時三分門檻 100 次、投籃 50 次、罰球 25 次；minGp 20 不縮放
+  // （出賽不足 20 場者一律不進命中率榜，沿用舊規則）。
+  leaderThresholds: {
+    fgPct: { minGp: 20, minAttFullSeason: 100, attKey: 'fgAtt' },
+    threePct: { minGp: 20, minAttFullSeason: 200, attKey: 'threeAtt' },
+    ftPct: { minGp: 20, minAttFullSeason: 50, attKey: 'ftAtt' },
   },
   schedule: {
     seasonStart: '2026-10-21', // 2026-27 開幕日（週三）
     seasonEnd: '2027-04-11', // 例行賽最後一天（週日）
+    // 交易截止日（階段 3）：開幕日後第 110 天（2026-10-21＋110 天＝2027-02-08，週一），
+    // 明星賽週（02-12）前 4 天。真實 NBA 交易截止日約在開幕後 110 天、明星賽前一週，
+    // 取整到 02-08；換季時改此值即可，流程以此日期為準，不另算偏移。
+    // 截止日前一天（02-07）推進時只提醒、不暫停比賽（見 seasonFlow.ts）。
+    tradeDeadline: '2027-02-08',
     allStarBreakStart: '2027-02-12', // 明星賽週空檔開始（週五，無比賽）
     allStarBreakEnd: '2027-02-17', // 明星賽週空檔結束（週三恢復比賽）
     backToBackTargetMin: 12, // 每隊每季背靠背目標下限
@@ -242,11 +250,97 @@ export const BALANCE = {
     playTypeSkillAdjSlope: 0,
     playTypeSkillAdjLow: 0.8,
     playTypeSkillAdjHigh: 1.2,
+    // 三分出手飽和（2026-12-08 步驟 0，見 sim.ts saturatedThreeShare／drawPlayType）：
+    // 單一球員場均三分出手上限約 9–11 顆；傾向本身不動（Curry 0.586／Doncic 0.477 皆為實測值），
+    // 模擬端對高三分傾向作邊際遞減：three ≤ threshold 時不動，超過部分 × damp。
+    // threshold 0.45：全聯盟 215 名球員三分傾向 > 0.45，但只有高傾向＋高出手量者會衝破 11 顆／場
+    // （Curry 0.586×20.4 FGA、Doncic 0.477×22.6 FGA），角色射手三分傾向再高、出手量小也不超標，
+    // 故門檻取 0.45、超過部分打對折：Curry 0.586→0.518、Doncic 0.477→0.464、LaMelo 0.582→0.516。
+    // 代價：聯盟三分出手總量再降（步驟 0 校準見 calibration-results.json），
+    // 與目標 33–40 的取捨見設計文件 §9.8 續續續；兩者無法同時達標時優先滿足 9–11 顆上限，
+    // 聯盟總量列為已知偏差。three ≤ 0.45 者邊際仍精確等於傾向值（見 tests/sim.test.ts）。
+    threeSaturation: { threshold: 0.45, damp: 0.5 },
     // 擋拆後分流（2026-12-08 模擬端修正第 4 步已移除本鍵，見 sim.ts drawPlayType）：
     // 舊機制以門檻攔住低三分傾向者在擋拆分流外彈，但分流本身會把三分佔比重正規化
     // （Kessler 的 0.068 在分流裡變成 21%）；新機制以外彈機率＝三分傾向直接抽、
     // 直接三分權重扣掉外彈質量，邊際佔比精確等於傾向值，不再需要門檻。
     // pickAndRollMinThreeTendency 已刪除（2026-12-08）。
+  },
+  // 獎項評選（階段 3，見 src/lib/awards.ts）：所有門檻、權重與公式係數集中於此。
+  // - 出賽門檻：NBA 65 場規則（MVP／DPOY／All-NBA／All-Defense）；次要獎項（ROY／
+  //   SixthMan／MIP）半季 41 場。
+  // - MVP：score = 數據分 × 戰績因子，數據分 = ppg + 1.2·rpg + 1.8·apg + 2.5·spg + 2.5·bpg，
+  //   戰績因子 = 0.5 + 球隊勝率（勝率 0.67 的 55 勝球隊因子 1.17；勝率 0.24 的 20 勝
+  //   球隊因子 0.74）。30 分得分手在爛隊約 35×0.74 ≈ 26 分，27 分得分手在強隊約
+  //   32×1.17 ≈ 37 分——爛隊球星原則上拿不到 MVP，但公式上非硬性排除。
+  // - DPOY：score = (8·spg + 8·bpg + 0.3·防守能力均值) × (0.75 + 0.5·球隊勝率)；
+  //   防守能力均值 = (interiorDefense + perimeterDefense + steal + block +
+  //   helpDefenseIQ + lateralQuickness) / 6。球隊防守暫以戰績作代理
+  //   （standings 無失分數據；賽季流程提供球隊防守評分後可替換）。
+  // - SixthMan：先發場次 ≤ 10 或先發比例 ≤ 20% 才算替補（兩條件任一成立即可）；
+  //   無先發場次資料時，以是否在 rotation.starters 判定。
+  // - MIP：score = (本季 ppg − 上季 ppg) + 0.1·本季 ppg；須有上季數據（上季 ppg > 1），
+  //   新秀（無上季數據）不具資格。
+  // - CoachOfYear：score = 實際勝場 − 預期勝場，預期勝率 = clamp(0.5 + (球隊 Overall
+  //   平均 − 75) × 0.02, 0.05, 0.95)，預期勝場 = 預期勝率 × 該隊已打場次。
+  //   75 為聯盟平均 Overall 概數；每高 1 點 Overall，預期勝率 +2%（約 +1.6 勝）。
+  //   上季戰績未納入（Team 無上季戰績欄位；階段 4 有上季戰績後可改以「勝場進步」
+  //   為主、Overall 預期為輔）。
+  // - 票數：每張票選單 100 張模擬媒體票，按 score 比例分配（最大餘數法，總和恆為 100），
+  //   得主票數保證為最高（分配後若未滿足，強制由他人移票補足）。
+  awards: {
+    minGamesMajor: 65,
+    minGamesSecondary: 41,
+    mvp: { rpg: 1.2, apg: 1.8, spg: 2.5, bpg: 2.5, teamBase: 0.5, teamWinPct: 1.0 },
+    roy: { ppg: 2.0, rpg: 1.0, apg: 1.5, spg: 2.0, bpg: 2.0 },
+    dpoy: { spg: 8, bpg: 8, defRating: 0.3, teamBase: 0.75, teamWinPct: 0.5 },
+    sixthMan: { maxStarts: 10, maxStartPct: 0.2, ppg: 1.0, rpg: 0.8, apg: 1.2 },
+    mip: { minPrevPpg: 1.0, currentPpgWeight: 0.1 },
+    coach: { expectedBaseOverall: 75, expectedPerOverall: 0.02 },
+    ballotVotes: 100,
+    leadersMinGames: 20,
+  },
+  // 季後賽與附加賽（階段 3，見 src/lib/playoffs.ts）
+  // 所有季後賽相關係數集中在此，不散在程式各處。
+  playoffs: {
+    // 主場優勢：與例行賽相同。季後賽比賽同樣走 simulateGame，
+    // 直接沿用 BALANCE.sim.homeFgBoost，不另設季後賽主場係數；
+    // 若日後想讓季後賽主場優勢不同，在此加 playoffHomeFgBoost
+    // 並於 playoffs.ts 的 playPostseasonGame 覆寫（目前未啟用）。
+    homeAdvantage: 'sameAsRegularSeason',
+    series: {
+      gamesToWin: 4, // 七戰四勝：先拿 4 勝者晉級
+      maxGames: 7,
+      // 主場順序 2-2-1-1-1：true = 高種子主場（第 1、2、5、7 場），
+      // false = 低種子主場（第 3、4、6 場）。
+      homePattern: [true, true, false, false, true, false, true],
+      gameGapDays: 2, // 系列賽內兩場比賽的間隔天數
+      roundGapDays: 2, // 上一輪最晚結束後、下一輪開打的間隔天數
+    },
+    playIn: {
+      deciderGapDays: 2, // 7-8／9-10 戰後、第 8 種子決定戰的間隔天數
+    },
+    rotation: {
+      starterBoostMinutes: 3, // 先發每人目標分鐘 ＋N（見 playoffRotation）
+      rotationSize: 8, // 季後賽輪替人數（含先發 5 人，即 3 名替補）
+      starterMaxMinutes: 42, // 先發單人目標分鐘上限
+      benchMinMinutes: 5,
+      benchMaxMinutes: 25,
+    },
+    fmvp: {
+      // FMVP 評分（總冠軍賽場均）：得分＋全能＋效率＋勝場貢獻
+      // score = ppg×wPpg + rpg×wRpg + apg×wApg + (spg+bpg)×wStocks
+      //       + tsPct×wTsPct + plusMinusPerGame×wPlusMinus
+      // tsPct（真實命中率）= pts / (2×(fga + 0.44×fta))，約 0.5–0.65；
+      // wTsPct 10 → 效率項約貢獻 5–6.5 分，與一場 5–6 分的得分權重相當。
+      wPpg: 1,
+      wRpg: 1.5,
+      wApg: 1.5,
+      wStocks: 2, // 抄截＋阻攻（每 1 次場均值 2 分）
+      wTsPct: 10,
+      wPlusMinus: 0.5,
+      minGamesFraction: 0.5, // 候選人至少打滿總冠軍賽一半場次
+    },
   },
   // 交易 AI 防作弊（階段 5 用，階段 1 先定數字）
   trade: {

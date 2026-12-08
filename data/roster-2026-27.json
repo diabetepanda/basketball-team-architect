@@ -1703,14 +1703,14 @@
       "overallSource": "2K",
       "potential": 77,
       "dataSource": "estimated",
-      "dataNotes": "2025-26 無出賽數據（新秀／整季報銷／海外回歸），能力值以位置先驗估算，可能低估；出手傾向以 2025-26 數據＋位置先驗估算（usage／出手比例皆為估算，見 src/lib/ratings.ts computeTendencies）",
+      "dataNotes": "2025-26 無出賽數據（新秀／整季報銷／海外回歸），能力值以位置先驗估算，可能低估；出手傾向以 2025-26 數據＋位置先驗估算（usage／出手比例皆為估算，見 src/lib/ratings.ts computeTendencies）；長人三分佔比以同類型實測中鋒平均推算（threePoint 50，±10 帶內 60 人，平均 0.142，2026-12-08）",
       "tendencies": {
         "usage": 10.5,
-        "three": 0.01,
-        "midRange": 0.072,
-        "drive": 0.206,
-        "post": 0.494,
-        "pickAndRoll": 0.218
+        "three": 0.142,
+        "midRange": 0.063,
+        "drive": 0.178,
+        "post": 0.428,
+        "pickAndRoll": 0.189
       },
       "tendencySource": "estimated",
       "foulDraw": 1
@@ -1990,14 +1990,14 @@
       "overallSource": "2K",
       "potential": 75,
       "dataSource": "estimated",
-      "dataNotes": "年薪未查到，暫以底薪估算；2025-26 無出賽數據（新秀／整季報銷／海外回歸），能力值以位置先驗估算，可能低估；出手傾向以 2025-26 數據＋位置先驗估算（usage／出手比例皆為估算，見 src/lib/ratings.ts computeTendencies）",
+      "dataNotes": "年薪未查到，暫以底薪估算；2025-26 無出賽數據（新秀／整季報銷／海外回歸），能力值以位置先驗估算，可能低估；出手傾向以 2025-26 數據＋位置先驗估算（usage／出手比例皆為估算，見 src/lib/ratings.ts computeTendencies）；長人三分佔比以同類型實測中鋒平均推算（threePoint 50，±10 帶內 60 人，平均 0.142，2026-12-08）",
       "tendencies": {
         "usage": 10.5,
-        "three": 0.01,
-        "midRange": 0.072,
-        "drive": 0.206,
-        "post": 0.494,
-        "pickAndRoll": 0.218
+        "three": 0.142,
+        "midRange": 0.063,
+        "drive": 0.178,
+        "post": 0.428,
+        "pickAndRoll": 0.189
       },
       "tendencySource": "estimated",
       "foulDraw": 1
@@ -9412,14 +9412,14 @@
       "overallSource": "2K",
       "potential": 75,
       "dataSource": "estimated",
-      "dataNotes": "2025-26 無出賽數據（新秀／整季報銷／海外回歸），能力值以位置先驗估算，可能低估；出手傾向以 2025-26 數據＋位置先驗估算（usage／出手比例皆為估算，見 src/lib/ratings.ts computeTendencies）",
+      "dataNotes": "2025-26 無出賽數據（新秀／整季報銷／海外回歸），能力值以位置先驗估算，可能低估；出手傾向以 2025-26 數據＋位置先驗估算（usage／出手比例皆為估算，見 src/lib/ratings.ts computeTendencies）；長人三分佔比以同類型實測中鋒平均推算（threePoint 50，±10 帶內 60 人，平均 0.142，2026-12-08）",
       "tendencies": {
         "usage": 10.5,
-        "three": 0.01,
-        "midRange": 0.072,
-        "drive": 0.206,
-        "post": 0.494,
-        "pickAndRoll": 0.218
+        "three": 0.142,
+        "midRange": 0.063,
+        "drive": 0.178,
+        "post": 0.428,
+        "pickAndRoll": 0.189
       },
       "tendencySource": "estimated",
       "foulDraw": 1
@@ -36241,14 +36241,14 @@
       "overallSource": "2K",
       "potential": 91,
       "dataSource": "estimated",
-      "dataNotes": "2025-26 無出賽數據（新秀／整季報銷／海外回歸），能力值以位置先驗估算，可能低估；出手傾向以 2025-26 數據＋位置先驗估算（usage／出手比例皆為估算，見 src/lib/ratings.ts computeTendencies）",
+      "dataNotes": "2025-26 無出賽數據（新秀／整季報銷／海外回歸），能力值以位置先驗估算，可能低估；出手傾向以 2025-26 數據＋位置先驗估算（usage／出手比例皆為估算，見 src/lib/ratings.ts computeTendencies）；長人三分佔比以同類型實測中鋒平均推算（threePoint 50，±10 帶內 60 人，平均 0.142，2026-12-08）",
       "tendencies": {
         "usage": 10.5,
-        "three": 0.01,
-        "midRange": 0.072,
-        "drive": 0.206,
-        "post": 0.494,
-        "pickAndRoll": 0.218
+        "three": 0.142,
+        "midRange": 0.063,
+        "drive": 0.178,
+        "post": 0.428,
+        "pickAndRoll": 0.189
       },
       "tendencySource": "estimated",
       "foulDraw": 1
@@ -36532,14 +36532,14 @@
       "overallSource": "2K",
       "potential": 83,
       "dataSource": "estimated",
-      "dataNotes": "2025-26 無出賽數據（新秀／整季報銷／海外回歸），能力值以位置先驗估算，可能低估；出手傾向以 2025-26 數據＋位置先驗估算（usage／出手比例皆為估算，見 src/lib/ratings.ts computeTendencies）",
+      "dataNotes": "2025-26 無出賽數據（新秀／整季報銷／海外回歸），能力值以位置先驗估算，可能低估；出手傾向以 2025-26 數據＋位置先驗估算（usage／出手比例皆為估算，見 src/lib/ratings.ts computeTendencies）；長人三分佔比以同類型實測中鋒平均推算（threePoint 50，±10 帶內 60 人，平均 0.142，2026-12-08）",
       "tendencies": {
         "usage": 10.5,
-        "three": 0.01,
-        "midRange": 0.072,
-        "drive": 0.206,
-        "post": 0.494,
-        "pickAndRoll": 0.218
+        "three": 0.142,
+        "midRange": 0.063,
+        "drive": 0.178,
+        "post": 0.428,
+        "pickAndRoll": 0.189
       },
       "tendencySource": "estimated",
       "foulDraw": 1
@@ -42564,14 +42564,14 @@
       "overallSource": "2K",
       "potential": 78,
       "dataSource": "estimated",
-      "dataNotes": "2025-26 無出賽數據（新秀／整季報銷／海外回歸），能力值以位置先驗估算，可能低估；出手傾向以 2025-26 數據＋位置先驗估算（usage／出手比例皆為估算，見 src/lib/ratings.ts computeTendencies）",
+      "dataNotes": "2025-26 無出賽數據（新秀／整季報銷／海外回歸），能力值以位置先驗估算，可能低估；出手傾向以 2025-26 數據＋位置先驗估算（usage／出手比例皆為估算，見 src/lib/ratings.ts computeTendencies）；長人三分佔比以同類型實測中鋒平均推算（threePoint 50，±10 帶內 60 人，平均 0.142，2026-12-08）",
       "tendencies": {
         "usage": 10.5,
-        "three": 0.01,
-        "midRange": 0.072,
-        "drive": 0.206,
-        "post": 0.494,
-        "pickAndRoll": 0.218
+        "three": 0.142,
+        "midRange": 0.063,
+        "drive": 0.178,
+        "post": 0.428,
+        "pickAndRoll": 0.189
       },
       "tendencySource": "estimated",
       "foulDraw": 1
@@ -49694,7 +49694,7 @@
       "pool": "gLeague",
       "gleagueTeam": "Capital City Go-Go",
       "nbaRights": "Washington Wizards (Exhibit 10)",
-      "dataNotes": "G League 球員（Capital City Go-Go）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算；Washington Wizards (Exhibit 10) 持有 NBA 權利；出手傾向以 2025-26 數據＋位置先驗估算（usage／出手比例皆為估算，見 src/lib/ratings.ts computeTendencies）",
+      "dataNotes": "G League 球員（Capital City Go-Go）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算；Washington Wizards (Exhibit 10) 持有 NBA 權利；出手傾向以 2025-26 數據＋位置先驗估算（usage／出手比例皆為估算，見 src/lib/ratings.ts computeTendencies）；長人三分佔比以同類型實測中鋒平均推算（threePoint 63，±10 帶內 31 人，平均 0.234，2026-12-08）",
       "ratings": {
         "closeShot": 84,
         "midRange": 64,
@@ -49735,11 +49735,11 @@
       "dataSource": "estimated",
       "tendencies": {
         "usage": 13.4,
-        "three": 0.01,
-        "midRange": 0.072,
-        "drive": 0.2,
-        "post": 0.503,
-        "pickAndRoll": 0.215
+        "three": 0.234,
+        "midRange": 0.056,
+        "drive": 0.155,
+        "post": 0.388,
+        "pickAndRoll": 0.167
       },
       "tendencySource": "estimated",
       "foulDraw": 1
@@ -49962,7 +49962,7 @@
       "contractType": "twoWay",
       "gleagueTeam": "Osceola Magic",
       "nbaRights": "Orlando Magic (two-way)",
-      "dataNotes": "G League 球員（Osceola Magic）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算；Orlando Magic (two-way) 持有 NBA 權利；2K 名單顯示為 ORL 雙向合約，已移入該隊名單；年薪未查到，暫以底薪估算；出手傾向以 2025-26 數據＋位置先驗估算（usage／出手比例皆為估算，見 src/lib/ratings.ts computeTendencies）",
+      "dataNotes": "G League 球員（Osceola Magic）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算；Orlando Magic (two-way) 持有 NBA 權利；2K 名單顯示為 ORL 雙向合約，已移入該隊名單；年薪未查到，暫以底薪估算；出手傾向以 2025-26 數據＋位置先驗估算（usage／出手比例皆為估算，見 src/lib/ratings.ts computeTendencies）；長人三分佔比以同類型實測中鋒平均推算（threePoint 66，±10 帶內 21 人，平均 0.269，2026-12-08）",
       "ratings": {
         "closeShot": 89,
         "midRange": 67,
@@ -50003,11 +50003,11 @@
       "dataSource": "unknown",
       "tendencies": {
         "usage": 12.2,
-        "three": 0.01,
-        "midRange": 0.072,
-        "drive": 0.196,
-        "post": 0.509,
-        "pickAndRoll": 0.213
+        "three": 0.269,
+        "midRange": 0.053,
+        "drive": 0.144,
+        "post": 0.377,
+        "pickAndRoll": 0.157
       },
       "tendencySource": "estimated",
       "foulDraw": 1
@@ -50679,7 +50679,7 @@
       "pool": "gLeague",
       "gleagueTeam": "Sioux Falls Skyforce",
       "nbaRights": null,
-      "dataNotes": "G League 球員（Sioux Falls Skyforce）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算；出手傾向以 2025-26 數據＋位置先驗估算（usage／出手比例皆為估算，見 src/lib/ratings.ts computeTendencies）",
+      "dataNotes": "G League 球員（Sioux Falls Skyforce）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算；出手傾向以 2025-26 數據＋位置先驗估算（usage／出手比例皆為估算，見 src/lib/ratings.ts computeTendencies）；長人三分佔比以同類型實測中鋒平均推算（threePoint 51，±10 帶內 61 人，平均 0.142，2026-12-08）",
       "ratings": {
         "closeShot": 99,
         "midRange": 74,
@@ -50720,11 +50720,11 @@
       "dataSource": "estimated",
       "tendencies": {
         "usage": 9.2,
-        "three": 0.01,
-        "midRange": 0.073,
-        "drive": 0.189,
-        "post": 0.522,
-        "pickAndRoll": 0.206
+        "three": 0.142,
+        "midRange": 0.063,
+        "drive": 0.164,
+        "post": 0.452,
+        "pickAndRoll": 0.179
       },
       "tendencySource": "estimated",
       "foulDraw": 1
@@ -51529,7 +51529,7 @@
       "noTradeClause": false,
       "guaranteed": false,
       "contractType": "twoWay",
-      "dataNotes": "2K 名單補入（2026-12-08）；無 2025-26 出賽數據，細項能力值以位置先驗估算；Overall 採用 2K 公開評分；年薪未知，以雙向薪資估算；體重以位置 BMI 估算；年薪未查到，暫以底薪估算；2025-26 無出賽數據（新秀／整季報銷／海外回歸），能力值以位置先驗估算，可能低估；出手傾向以 2025-26 數據＋位置先驗估算（usage／出手比例皆為估算，見 src/lib/ratings.ts computeTendencies）",
+      "dataNotes": "2K 名單補入（2026-12-08）；無 2025-26 出賽數據，細項能力值以位置先驗估算；Overall 採用 2K 公開評分；年薪未知，以雙向薪資估算；體重以位置 BMI 估算；年薪未查到，暫以底薪估算；2025-26 無出賽數據（新秀／整季報銷／海外回歸），能力值以位置先驗估算，可能低估；出手傾向以 2025-26 數據＋位置先驗估算（usage／出手比例皆為估算，見 src/lib/ratings.ts computeTendencies）；長人三分佔比以同類型實測中鋒平均推算（threePoint 50，±10 帶內 60 人，平均 0.142，2026-12-08）",
       "ratings": {
         "closeShot": 74,
         "midRange": 58,
@@ -51570,11 +51570,11 @@
       "dataSource": "estimated",
       "tendencies": {
         "usage": 10.5,
-        "three": 0.01,
-        "midRange": 0.072,
-        "drive": 0.206,
-        "post": 0.494,
-        "pickAndRoll": 0.218
+        "three": 0.142,
+        "midRange": 0.063,
+        "drive": 0.178,
+        "post": 0.428,
+        "pickAndRoll": 0.189
       },
       "tendencySource": "estimated",
       "foulDraw": 1
@@ -51681,7 +51681,7 @@
       "noTradeClause": false,
       "guaranteed": false,
       "contractType": "twoWay",
-      "dataNotes": "2K 名單補入（2026-12-08）；無 2025-26 出賽數據，細項能力值以位置先驗估算；Overall 採用 2K 公開評分；年薪未知，以雙向薪資估算；體重以位置 BMI 估算；年薪未查到，暫以底薪估算；2025-26 無出賽數據（新秀／整季報銷／海外回歸），能力值以位置先驗估算，可能低估；出手傾向以 2025-26 數據＋位置先驗估算（usage／出手比例皆為估算，見 src/lib/ratings.ts computeTendencies）",
+      "dataNotes": "2K 名單補入（2026-12-08）；無 2025-26 出賽數據，細項能力值以位置先驗估算；Overall 採用 2K 公開評分；年薪未知，以雙向薪資估算；體重以位置 BMI 估算；年薪未查到，暫以底薪估算；2025-26 無出賽數據（新秀／整季報銷／海外回歸），能力值以位置先驗估算，可能低估；出手傾向以 2025-26 數據＋位置先驗估算（usage／出手比例皆為估算，見 src/lib/ratings.ts computeTendencies）；長人三分佔比以同類型實測中鋒平均推算（threePoint 50，±10 帶內 60 人，平均 0.142，2026-12-08）",
       "ratings": {
         "closeShot": 74,
         "midRange": 58,
@@ -51722,11 +51722,11 @@
       "dataSource": "estimated",
       "tendencies": {
         "usage": 10.5,
-        "three": 0.01,
-        "midRange": 0.072,
-        "drive": 0.206,
-        "post": 0.494,
-        "pickAndRoll": 0.218
+        "three": 0.142,
+        "midRange": 0.063,
+        "drive": 0.178,
+        "post": 0.428,
+        "pickAndRoll": 0.189
       },
       "tendencySource": "estimated",
       "foulDraw": 1
@@ -52593,7 +52593,7 @@
       "noTradeClause": false,
       "guaranteed": false,
       "contractType": "twoWay",
-      "dataNotes": "2K 名單補入（2026-12-08）；無 2025-26 出賽數據，細項能力值以位置先驗估算；Overall 採用 2K 公開評分；年薪未知，以雙向薪資估算；體重以位置 BMI 估算；年薪未查到，暫以底薪估算；2025-26 無出賽數據（新秀／整季報銷／海外回歸），能力值以位置先驗估算，可能低估；出手傾向以 2025-26 數據＋位置先驗估算（usage／出手比例皆為估算，見 src/lib/ratings.ts computeTendencies）",
+      "dataNotes": "2K 名單補入（2026-12-08）；無 2025-26 出賽數據，細項能力值以位置先驗估算；Overall 採用 2K 公開評分；年薪未知，以雙向薪資估算；體重以位置 BMI 估算；年薪未查到，暫以底薪估算；2025-26 無出賽數據（新秀／整季報銷／海外回歸），能力值以位置先驗估算，可能低估；出手傾向以 2025-26 數據＋位置先驗估算（usage／出手比例皆為估算，見 src/lib/ratings.ts computeTendencies）；長人三分佔比以同類型實測中鋒平均推算（threePoint 50，±10 帶內 60 人，平均 0.142，2026-12-08）",
       "ratings": {
         "closeShot": 74,
         "midRange": 58,
@@ -52634,11 +52634,11 @@
       "dataSource": "estimated",
       "tendencies": {
         "usage": 10.5,
-        "three": 0.01,
-        "midRange": 0.072,
-        "drive": 0.206,
-        "post": 0.494,
-        "pickAndRoll": 0.218
+        "three": 0.142,
+        "midRange": 0.063,
+        "drive": 0.178,
+        "post": 0.428,
+        "pickAndRoll": 0.189
       },
       "tendencySource": "estimated",
       "foulDraw": 1
@@ -52897,7 +52897,7 @@
       "noTradeClause": false,
       "guaranteed": false,
       "contractType": "twoWay",
-      "dataNotes": "2K 名單補入（2026-12-08）；無 2025-26 出賽數據，細項能力值以位置先驗估算；Overall 採用 2K 公開評分；年薪未知，以雙向薪資估算；體重以位置 BMI 估算；年薪未查到，暫以底薪估算；2025-26 無出賽數據（新秀／整季報銷／海外回歸），能力值以位置先驗估算，可能低估；出手傾向以 2025-26 數據＋位置先驗估算（usage／出手比例皆為估算，見 src/lib/ratings.ts computeTendencies）",
+      "dataNotes": "2K 名單補入（2026-12-08）；無 2025-26 出賽數據，細項能力值以位置先驗估算；Overall 採用 2K 公開評分；年薪未知，以雙向薪資估算；體重以位置 BMI 估算；年薪未查到，暫以底薪估算；2025-26 無出賽數據（新秀／整季報銷／海外回歸），能力值以位置先驗估算，可能低估；出手傾向以 2025-26 數據＋位置先驗估算（usage／出手比例皆為估算，見 src/lib/ratings.ts computeTendencies）；長人三分佔比以同類型實測中鋒平均推算（threePoint 50，±10 帶內 60 人，平均 0.142，2026-12-08）",
       "ratings": {
         "closeShot": 74,
         "midRange": 58,
@@ -52938,11 +52938,11 @@
       "dataSource": "estimated",
       "tendencies": {
         "usage": 10.5,
-        "three": 0.01,
-        "midRange": 0.072,
-        "drive": 0.206,
-        "post": 0.494,
-        "pickAndRoll": 0.218
+        "three": 0.142,
+        "midRange": 0.063,
+        "drive": 0.178,
+        "post": 0.428,
+        "pickAndRoll": 0.189
       },
       "tendencySource": "estimated",
       "foulDraw": 1
@@ -53429,7 +53429,7 @@
       "noTradeClause": false,
       "guaranteed": false,
       "contractType": "twoWay",
-      "dataNotes": "2K 名單補入（2026-12-08）；無 2025-26 出賽數據，細項能力值以位置先驗估算；Overall 採用 2K 公開評分；年薪未知，以雙向薪資估算；體重以位置 BMI 估算；年薪未查到，暫以底薪估算；2025-26 無出賽數據（新秀／整季報銷／海外回歸），能力值以位置先驗估算，可能低估；出手傾向以 2025-26 數據＋位置先驗估算（usage／出手比例皆為估算，見 src/lib/ratings.ts computeTendencies）",
+      "dataNotes": "2K 名單補入（2026-12-08）；無 2025-26 出賽數據，細項能力值以位置先驗估算；Overall 採用 2K 公開評分；年薪未知，以雙向薪資估算；體重以位置 BMI 估算；年薪未查到，暫以底薪估算；2025-26 無出賽數據（新秀／整季報銷／海外回歸），能力值以位置先驗估算，可能低估；出手傾向以 2025-26 數據＋位置先驗估算（usage／出手比例皆為估算，見 src/lib/ratings.ts computeTendencies）；長人三分佔比以同類型實測中鋒平均推算（threePoint 50，±10 帶內 60 人，平均 0.142，2026-12-08）",
       "ratings": {
         "closeShot": 74,
         "midRange": 58,
@@ -53470,11 +53470,11 @@
       "dataSource": "estimated",
       "tendencies": {
         "usage": 10.5,
-        "three": 0.01,
-        "midRange": 0.072,
-        "drive": 0.206,
-        "post": 0.494,
-        "pickAndRoll": 0.218
+        "three": 0.142,
+        "midRange": 0.063,
+        "drive": 0.178,
+        "post": 0.428,
+        "pickAndRoll": 0.189
       },
       "tendencySource": "estimated",
       "foulDraw": 1
@@ -55101,7 +55101,7 @@
       "noTradeClause": false,
       "guaranteed": false,
       "contractType": "twoWay",
-      "dataNotes": "2K 名單補入（2026-12-08）；無 2025-26 出賽數據，細項能力值以位置先驗估算；Overall 採用 2K 公開評分；年薪未知，以雙向薪資估算；體重以位置 BMI 估算；年薪未查到，暫以底薪估算；2025-26 無出賽數據（新秀／整季報銷／海外回歸），能力值以位置先驗估算，可能低估；出手傾向以 2025-26 數據＋位置先驗估算（usage／出手比例皆為估算，見 src/lib/ratings.ts computeTendencies）",
+      "dataNotes": "2K 名單補入（2026-12-08）；無 2025-26 出賽數據，細項能力值以位置先驗估算；Overall 採用 2K 公開評分；年薪未知，以雙向薪資估算；體重以位置 BMI 估算；年薪未查到，暫以底薪估算；2025-26 無出賽數據（新秀／整季報銷／海外回歸），能力值以位置先驗估算，可能低估；出手傾向以 2025-26 數據＋位置先驗估算（usage／出手比例皆為估算，見 src/lib/ratings.ts computeTendencies）；長人三分佔比以同類型實測中鋒平均推算（threePoint 50，±10 帶內 60 人，平均 0.142，2026-12-08）",
       "ratings": {
         "closeShot": 74,
         "midRange": 58,
@@ -55142,11 +55142,11 @@
       "dataSource": "estimated",
       "tendencies": {
         "usage": 10.5,
-        "three": 0.01,
-        "midRange": 0.072,
-        "drive": 0.206,
-        "post": 0.494,
-        "pickAndRoll": 0.218
+        "three": 0.142,
+        "midRange": 0.063,
+        "drive": 0.178,
+        "post": 0.428,
+        "pickAndRoll": 0.189
       },
       "tendencySource": "estimated",
       "foulDraw": 1
@@ -55177,7 +55177,7 @@
       "noTradeClause": false,
       "guaranteed": false,
       "contractType": "twoWay",
-      "dataNotes": "2K 名單補入（2026-12-08）；無 2025-26 出賽數據，細項能力值以位置先驗估算；Overall 採用 2K 公開評分；年薪未知，以雙向薪資估算；體重以位置 BMI 估算；年薪未查到，暫以底薪估算；2025-26 無出賽數據（新秀／整季報銷／海外回歸），能力值以位置先驗估算，可能低估；出手傾向以 2025-26 數據＋位置先驗估算（usage／出手比例皆為估算，見 src/lib/ratings.ts computeTendencies）",
+      "dataNotes": "2K 名單補入（2026-12-08）；無 2025-26 出賽數據，細項能力值以位置先驗估算；Overall 採用 2K 公開評分；年薪未知，以雙向薪資估算；體重以位置 BMI 估算；年薪未查到，暫以底薪估算；2025-26 無出賽數據（新秀／整季報銷／海外回歸），能力值以位置先驗估算，可能低估；出手傾向以 2025-26 數據＋位置先驗估算（usage／出手比例皆為估算，見 src/lib/ratings.ts computeTendencies）；長人三分佔比以同類型實測中鋒平均推算（threePoint 50，±10 帶內 60 人，平均 0.142，2026-12-08）",
       "ratings": {
         "closeShot": 74,
         "midRange": 58,
@@ -55218,11 +55218,11 @@
       "dataSource": "estimated",
       "tendencies": {
         "usage": 10.5,
-        "three": 0.01,
-        "midRange": 0.072,
-        "drive": 0.206,
-        "post": 0.494,
-        "pickAndRoll": 0.218
+        "three": 0.142,
+        "midRange": 0.063,
+        "drive": 0.178,
+        "post": 0.428,
+        "pickAndRoll": 0.189
       },
       "tendencySource": "estimated",
       "foulDraw": 1

@@ -11,7 +11,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRng } from '../src/lib/rng.ts';
-import { computeTendencies, enrichPlayer, ratingsFromStats } from '../src/lib/ratings.ts';
+import { BALANCE } from '../src/config.ts';
+import { computeTendencies, enrichPlayer, peerThreeShare, ratingsFromStats } from '../src/lib/ratings.ts';
 import { simulateGame, type RotationPlan, type SimGameInput } from '../src/lib/sim.ts';
 import type { Player, PlayerTendencies } from '../src/types.ts';
 
@@ -154,9 +155,16 @@ test('computeTendencies 實測路徑：大樣本取實測、小樣本縮估、us
   const tSmall = computeTendencies('C', { gp: 5, mpg: 30, ppg: 14.4, rpg: 10, apg: 2, spg: 0.8, bpg: 2, fgPct: 0.65, threePct: 0.75, ftPct: 0.7 }, bigRatings, { teamPpg: 112 }, { fga: 7.4, fg3a: 1.6, fta: 4, usgPct: 16.5, gp: 5 });
   assertTendencySums(tSmall, '小樣本實測');
   assert.ok(tSmall.three >= 0.05 && tSmall.three <= 0.09, `小樣本三分佔比應在 0.05–0.09，實際 ${tSmall.three}`);
-  // 同一球員 useMeasured=false：走估算路徑，長人 ppg 硬上限 → ≤ 0.03
+  // 同一球員 useMeasured=false：走估算路徑。舊版長人 ppg 硬上限（ppg<15→0.01）已刪除
+  // （2026-12-08 步驟 0）：無同類型數據時退回位置先驗 C 0.04 × skillAdj(75)＝1.0 → 0.04；
+  // 有同類型數據時以同類型實測平均計（見下一個斷言與 peerThreeShare 測試）。
   const tEst = computeTendencies('C', { gp: 5, mpg: 30, ppg: 14.4, rpg: 10, apg: 2, spg: 0.8, bpg: 2, fgPct: 0.65, threePct: 0.75, ftPct: 0.7 }, bigRatings, { teamPpg: 112 }, { fga: 7.4, fg3a: 1.6, fta: 4, usgPct: 16.5, gp: 5 }, false);
-  assert.ok(tEst.three <= 0.03, `估算路徑長人三分佔比應 ≤ 0.03，實際 ${tEst.three}`);
+  assert.equal(tEst.three, 0.04, `估算路徑長人三分佔比應為位置先驗 0.04，實際 ${tEst.three}`);
+  // 帶同類型平均（assemble.ts 兩遍計算時傳入）：三分佔比直接取同類型平均，usage 不動
+  const tPeer = computeTendencies('C', { gp: 5, mpg: 30, ppg: 14.4, rpg: 10, apg: 2, spg: 0.8, bpg: 2, fgPct: 0.65, threePct: 0.75, ftPct: 0.7 }, bigRatings, { teamPpg: 112 }, { fga: 7.4, fg3a: 1.6, fta: 4, usgPct: 16.5, gp: 5 }, false, null, 0.02);
+  assert.equal(tPeer.three, 0.02, `帶同類型平均時三分佔比應為 0.02，實際 ${tPeer.three}`);
+  assert.equal(tPeer.usage, tEst.usage, '同類型平均只動三分佔比，usage 應不動');
+  assertTendencySums(tPeer, '估算路徑同類型平均');
 });
 
 test('生涯三分佔比取代小樣本（2026-12-08 修正第 5 步）：Kessler 案例、無數據轉生涯、門檻與 G League 排除', () => {
@@ -239,6 +247,69 @@ test('名單關鍵球員生涯修正前後對照：Tatum／Garland／Trae／JJJ�
   }
 });
 
+test('peerThreeShare：同位置＋能力值帶寬平均、逐級放寬、只計實測者、無實測回傳 null', () => {
+  // 2026-12-08 步驟 0：估算路徑 C 球員的三分佔比改以同類型實測球員平均推算。
+  const mk = (position: 'C' | 'PF', threePoint: number, three: number, tendencySource: 'measured' | 'estimated') => ({
+    position, ratings: { threePoint }, tendencies: { three }, tendencySource,
+  });
+  const pool = [
+    mk('C', 50, 0.02, 'measured'),
+    mk('C', 55, 0.04, 'measured'),
+    mk('C', 58, 0.06, 'measured'),
+    mk('C', 70, 0.30, 'measured'),
+    mk('C', 52, 0.90, 'estimated'), // estimated 不進池（否則平均被拉爆）
+    mk('PF', 50, 0.50, 'measured'), // 不同位置不進池
+  ];
+  // tp 55、±10 帶內 3 人（50／55／58）→ 平均 (0.02+0.04+0.06)/3 = 0.04
+  assert.deepEqual(peerThreeShare(pool, 'C', 55), { share: 0.04, peers: 3, band: 10 });
+  // tp 70、±10 帶內只有 1 人（70 自己）→ 放寬到 ±15（55／58／70）→ 平均 (0.04+0.06+0.30)/3 = 0.133
+  assert.deepEqual(peerThreeShare(pool, 'C', 70), { share: 0.133, peers: 3, band: 15 });
+  // tp 90：±10／±15／±20／±30 帶內至多 1 人（70）→ 放寬到全位置 4 人 → 平均 (0.02+0.04+0.06+0.30)/4 = 0.105
+  assert.deepEqual(peerThreeShare(pool, 'C', 90), { share: 0.105, peers: 4, band: Number.POSITIVE_INFINITY });
+  // 該位置只有 1 名實測者：帶寬放到底仍不足 3 人，用該位置全部實測者平均（1 人，band 記為 ∞）
+  assert.deepEqual(peerThreeShare(pool, 'PF', 50), { share: 0.5, peers: 1, band: Number.POSITIVE_INFINITY });
+  // 該位置完全無實測者 → null（呼叫端退回位置先驗）
+  assert.equal(peerThreeShare(pool, 'SG', 50), null);
+  // 空池 → null
+  assert.equal(peerThreeShare([], 'C', 50), null);
+  // tendencies 為 null 的實測者不進池
+  const withNull = [...pool, { position: 'C' as const, ratings: { threePoint: 56 }, tendencies: null, tendencySource: 'measured' as const }];
+  assert.deepEqual(peerThreeShare(withNull, 'C', 55), { share: 0.04, peers: 3, band: 10 });
+});
+
+test('名單估算路徑 C 球員：16 人三分佔比為同類型實測平均；ppg 硬上限鍵已刪除', () => {
+  // 2026-12-08 步驟 0：assemble.ts 兩遍計算，第二遍以 peerThreeShare 重算估算路徑 C 球員。
+  const estC = players.filter((p) => p.position === 'C' && p.tendencySource === 'estimated');
+  assert.equal(estC.length, 16, `估算路徑 C 球員應為 16 人，實際 ${estC.length}`);
+  // 同類型平均值：tp 50／51 者 ±10 帶內 60／61 人平均 0.142；Skal（tp 63）±10 帶內 31 人平均 0.234；
+  // Castleton（tp 66）±10 帶內 21 人平均 0.269。舊版硬上限值 0.01 已不存在。
+  const expected: Record<string, number> = {
+    'Henri Veesaar': 0.142, 'Rafael Castro': 0.142, 'Khalifa Diop': 0.142, 'Aday Mara': 0.142,
+    'Thomas Sorber': 0.142, 'Tarris Reed Jr.': 0.142, 'Kylor Kelley': 0.142, 'Graham Ike': 0.142,
+    'Tacko Fall': 0.142, 'Ugonna Onyenso': 0.142, 'Felix Okpara': 0.142, 'Ernest Udeh Jr.': 0.142,
+    'Nate Bittle': 0.142, 'Jonas Aidoo': 0.142,
+    'Skal Labissiere': 0.234, 'Colin Castleton': 0.269,
+  };
+  for (const p of estC) {
+    assert.equal(p.tendencies!.three, expected[p.name], `${p.name} 三分佔比應為同類型平均 ${expected[p.name]}，實際 ${p.tendencies!.three}`);
+    assert.ok((p.dataNotes ?? '').includes('同類型實測中鋒平均推算'), `${p.name} dataNotes 應註明同類型平均推算`);
+    assert.ok(p.tendencies!.three > 0.01, `${p.name} 三分佔比不應再是舊硬上限 0.01`);
+  }
+  // 獨立驗算：從名單實測 C 球員重算 ±10 帶內平均，應與名單值一致（防 assemble 與 helper 公式分叉）
+  const measuredC = players.filter((p) => p.position === 'C' && p.tendencySource === 'measured');
+  for (const p of estC) {
+    const inBand = measuredC.filter((q) => Math.abs(q.ratings.threePoint - p.ratings.threePoint) <= 10);
+    assert.ok(inBand.length >= 3, `${p.name} ±10 帶內實測者應 ≥3 人，實際 ${inBand.length}`);
+    const mean = Math.round((inBand.reduce((s, q) => s + q.tendencies!.three, 0) / inBand.length) * 1000) / 1000;
+    assert.equal(p.tendencies!.three, mean, `${p.name} 三分佔比應等於帶內實測平均 ${mean}`);
+  }
+  // BALANCE.tendencies 不再有硬上限與舊公式鍵
+  const t = BALANCE.tendencies as unknown as Record<string, unknown>;
+  for (const k of ['threeBase', 'threePerRating', 'threeRatingFloor', 'bigThreeCapLowPpg', 'bigThreeCapLow', 'bigThreeCapMidPpg', 'bigThreeCapMid', 'bigThreeCapHigh']) {
+    assert.equal(t[k], undefined, `BALANCE.tendencies 不應再有 ${k}`);
+  }
+});
+
 test('高得分長人放寬：Towns／Jokic 三分佔比約 0.15–0.30', () => {
   // Towns 類型：ppg 高（20.1）且 threePoint 能力值高（62），才放寬到約 0.25–0.30
   // （正規化後略低，落在 0.15–0.30 即合理）。
@@ -251,18 +322,29 @@ test('高得分長人放寬：Towns／Jokic 三分佔比約 0.15–0.30', () => 
   }
 });
 
-test('computeTendencies：低得分長人高命中率仍被壓住；高得分長人才放寬；usage 公式正確', () => {
-  // 合成案例 A：低得分長人、三分命中率 48%（任務背景的 Kessler 案例）→ 三分仍 ≤ 0.03
+test('computeTendencies：估算路徑長人三分改以同類型平均（ppg 硬上限已刪除）；usage 公式正確', () => {
+  // 2026-12-08 步驟 0：舊版 ppg 硬上限（ppg<15→0.01、15–18→0.10、≥18→0.30）已刪除，
+  // 連同 threeBase／threePerRating／threeRatingFloor／bigThreeCap* 六鍵移出 BALANCE.tendencies。
+  // 無同類型數據時退回位置先驗（C 0.04 × 能力微調）；有同類型數據時直接取同類型平均。
+  // 合成案例 A：低得分長人、三分命中率 48%（任務背景的 Kessler 案例）→
+  // 無同類型數據時為位置先驗 0.04（threePoint 99 以 75 計，skillAdj＝1.0），
+  // 不再是舊版硬上限的 0.01；「壓住」改由同類型平均負責（見 assemble 兩遍計算與下一測試）。
   const lowScoringBig = ratingsFromStats('C', { gp: 70, mpg: 30, ppg: 10, rpg: 10, apg: 2, spg: 0.8, bpg: 2, fgPct: 0.65, threePct: 0.48, ftPct: 0.7 }, 27);
   assert.ok(lowScoringBig.threePoint >= 80, `合成低得分長人 threePoint 應很高（命中率驅動），實際 ${lowScoringBig.threePoint}`);
   const tA = computeTendencies('C', { gp: 70, mpg: 30, ppg: 10, rpg: 10, apg: 2, spg: 0.8, bpg: 2, fgPct: 0.65, threePct: 0.48, ftPct: 0.7 }, lowScoringBig, { teamPpg: 112 });
   assertTendencySums(tA, '合成低得分長人');
-  assert.ok(tA.three <= 0.03, `低得分長人三分佔比應 ≤ 0.03，實際 ${tA.three}`);
-  // 合成案例 B：高得分長人、ppg 22、三分命中率 38% → 三分放寬到 0.15–0.30
+  assert.equal(tA.three, 0.04, `低得分長人無同類型數據時三分佔比應為位置先驗 0.04，實際 ${tA.three}`);
+  const tAPeer = computeTendencies('C', { gp: 70, mpg: 30, ppg: 10, rpg: 10, apg: 2, spg: 0.8, bpg: 2, fgPct: 0.65, threePct: 0.48, ftPct: 0.7 }, lowScoringBig, { teamPpg: 112 }, null, true, null, 0.02);
+  assert.equal(tAPeer.three, 0.02, `低得分長人帶同類型平均 0.02 時三分佔比應為 0.02，實際 ${tAPeer.three}`);
+  // 合成案例 B：高得分長人、ppg 22、三分命中率 38% → 無同類型數據時為位置先驗
+  // 0.04 × skillAdj(64.5) ≈ 0.035（先驗本身低估空間型長人，這正是 assemble 一定要傳同類型平均的原因）；
+  // 帶同類型平均 0.28（Towns／Jokic／Lopez 類型）時三分佔比直接取 0.28。
   const stretchBig = ratingsFromStats('C', { gp: 70, mpg: 32, ppg: 22, rpg: 11, apg: 3, spg: 0.9, bpg: 0.6, fgPct: 0.5, threePct: 0.38, ftPct: 0.85 }, 28);
   const tB = computeTendencies('C', { gp: 70, mpg: 32, ppg: 22, rpg: 11, apg: 3, spg: 0.9, bpg: 0.6, fgPct: 0.5, threePct: 0.38, ftPct: 0.85 }, stretchBig, { teamPpg: 112 });
   assertTendencySums(tB, '合成高得分長人');
-  assert.ok(tB.three >= 0.15 && tB.three <= 0.3, `高得分長人三分佔比應在 0.15–0.30，實際 ${tB.three}`);
+  assert.equal(tB.three, 0.035, `高得分長人無同類型數據時三分佔比應為先驗 0.035，實際 ${tB.three}`);
+  const tBPeer = computeTendencies('C', { gp: 70, mpg: 32, ppg: 22, rpg: 11, apg: 3, spg: 0.9, bpg: 0.6, fgPct: 0.5, threePct: 0.38, ftPct: 0.85 }, stretchBig, { teamPpg: 112 }, null, true, null, 0.28);
+  assert.equal(tBPeer.three, 0.28, `高得分長人帶同類型平均 0.28 時三分佔比應為 0.28，實際 ${tBPeer.three}`);
   // usage 公式：usage = 6 + 85 × (ppg / teamPpg)；30 分得分手約 29
   const starRatings = ratingsFromStats('PG', { gp: 70, mpg: 35, ppg: 30, rpg: 5, apg: 8, spg: 1.5, bpg: 0.4, fgPct: 0.48, threePct: 0.38, ftPct: 0.88 }, 26);
   const tStar = computeTendencies('PG', { gp: 70, mpg: 35, ppg: 30, rpg: 5, apg: 8, spg: 1.5, bpg: 0.4, fgPct: 0.48, threePct: 0.38, ftPct: 0.88 }, starRatings, { teamPpg: 112 });
