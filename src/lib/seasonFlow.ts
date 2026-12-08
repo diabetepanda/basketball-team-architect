@@ -26,9 +26,11 @@
  * 讓玩家調輪替後再呼叫下一輪；runner 未提供逐輪介面時退回一次跑完整個 bracket）。
  *
  * 尚未實作的流程點（只做標記，不擋流程）：
- * - 交易截止日：只標記日期；交易系統本身是階段 5，全階段顯示為鎖定。
- * - 頒獎典禮：獎項名單計算尚未實作；總冠軍出爐後 phase 進到 awards，
- *   由呼叫端在玩家確認後呼叫 enterOffseason 進入休賽期。
+ * - 交易截止日：推進到截止日前一天自動暫停（pauseReason='tradeDeadlineReminder'，
+ *   預設開啟；設 stopOnTradeDeadlineReminder=false 可改回只提醒不暫停），
+ *   讓玩家在截止日前調整；交易系統本身是階段 5，全階段顯示為鎖定。
+ * - 頒獎典禮：獎項由 awards.ts 依本季數據評選（13 張票選單），總冠軍出爐後
+ *   phase 進到 awards，由呼叫端在玩家確認後呼叫 enterOffseason 進入休賽期。
  * - 休賽期步驟（offseasonSteps）：位置先留好，全部 locked，實作階段到了再改 status。
  * - 下一季：須由整合層建立新 Season，本模組不開新季。
  */
@@ -64,7 +66,7 @@ export const FLOW_STAGES: FlowStageDef[] = [
   { id: 'playIn', phase: 'playIn', labelZh: '附加賽', description: '例行賽結束後，各聯盟第 7–10 名打附加賽。' },
   { id: 'playoffs', phase: 'playoffs', labelZh: '季後賽', description: '分區季後賽（第一輪、分區準決賽、分區決賽）。' },
   { id: 'finals', phase: 'finals', labelZh: '總冠軍賽', description: '東西區冠軍爭總冠軍。' },
-  { id: 'awards', phase: 'awards', labelZh: '頒獎典禮', description: '總冠軍出爐後頒發獎項；獎項名單計算尚未實作，本階段只做流程標記。' },
+  { id: 'awards', phase: 'awards', labelZh: '頒獎典禮', description: '總冠軍出爐後頒發獎項；獎項由 awards.ts 依本季數據評選（MVP／ROY／DPOY 等 13 張票選單），等玩家確認後呼叫 enterOffseason 進入休賽期。' },
   { id: 'offseason', phase: 'offseason', labelZh: '休賽期', description: '合約到期、選秀、自由球員等步驟皆為後續階段，現階段只列出位置（見 offseasonSteps）。' },
   { id: 'nextSeason', phase: 'preseason', labelZh: '下一季', description: '開新一季（新賽程、新賽季資料），階段 3 不實作，需由整合層建立新 Season。' },
 ];
@@ -391,7 +393,7 @@ export function offseasonSteps(_league: League): OffseasonStep[] {
 export type PauseReason =
   | 'playIn' // 附加賽開打前暫停（讓玩家調輪替）
   | 'playoffRound' // 季後賽每輪開打前暫停（讓玩家調輪替）
-  | 'tradeDeadlineReminder' // 交易截止日前一天（僅 stopOnTradeDeadlineReminder 時才暫停）
+  | 'tradeDeadlineReminder' // 交易截止日前一天自動暫停（預設；stopOnTradeDeadlineReminder=false 時只提醒不暫停）
   | 'seasonEnd' // 例行賽結束
   | 'waitingForPlayoffs' // 例行賽結束、季後賽程尚未產生（等待季後賽模組接線）
   | 'awards' // 頒獎階段：等待玩家確認後呼叫 enterOffseason 進入休賽期
@@ -401,8 +403,9 @@ export interface AdvanceOptions {
   /** 推進中呼叫；回傳 true 即停止（stoppedEarly），每天推進前檢查一次 */
   shouldStop?: () => boolean;
   /**
-   * 預設 false：交易截止日前一天只提醒（reminder）、不暫停，比賽照打；
-   * 設為 true 時，推進到截止日前一天即暫停（pauseReason='tradeDeadlineReminder'）。
+   * 預設 true：推進到交易截止日前一天自動暫停（pauseReason='tradeDeadlineReminder'，
+   * 當天比賽已打完、狀態停在當天結束，之後繼續推進即可）；
+   * 設為 false 時只提醒（reminder='tradeDeadlineTomorrow'）、比賽照打不暫停。
    */
   stopOnTradeDeadlineReminder?: boolean;
 }
@@ -418,7 +421,7 @@ export interface AdvanceResult {
   pauseReason: PauseReason | null;
   /** 暫停原因的中文說明；未暫停時為 null */
   pauseDetail: string | null;
-  /** 交易截止日提醒：推進到截止日前一天時為 'tradeDeadlineTomorrow'，其餘為 null（提醒不暫停比賽） */
+  /** 交易截止日提醒：推進到截止日前一天時為 'tradeDeadlineTomorrow'，其餘為 null（提醒本身不暫停比賽；暫停由 stopOnTradeDeadlineReminder 預設開啟，見 pauseReason） */
   reminder: 'tradeDeadlineTomorrow' | null;
   /** 本次推進到達（或剛停在其前）的里程碑事件；沒有時為 null */
   reachedEvent: NextEvent | null;
@@ -480,7 +483,7 @@ function checkPostseasonBoundary(league: League, currentDate: string, nextDate: 
 /**
  * 推進一天。直接在 league 上寫回（見檔案開頭說明）。
  * 暫停點（依序檢查）：shouldStop → 休賽期 → 頒獎階段 → 季後賽程未產生 →
- * 附加賽／季後賽輪次開打前 →（交易截止日提醒，預設不暫停）→ 例行賽最後一天。
+ * 附加賽／季後賽輪次開打前 →（交易截止日前一天，預設自動暫停）→ 例行賽最後一天。
  */
 export function advanceDay(league: League, rng: Rng, opts: AdvanceOptions = {}): AdvanceResult {
   const finish = (over: Partial<AdvanceResult>): AdvanceResult => ({
@@ -552,7 +555,8 @@ export function advanceDay(league: League, rng: Rng, opts: AdvanceOptions = {}):
     return finish({ pauseReason: boundary.pauseReason, pauseDetail: boundary.pauseDetail });
   }
 
-  // 6. 交易截止日提醒：推進到截止日前一天時提醒（預設不暫停，比賽照打）
+  // 6. 交易截止日提醒＋自動暫停：推進到截止日前一天時提醒（reminder），
+  // 預設同時暫停（stopOnTradeDeadlineReminder 預設 true）；當天比賽已打完才停
   let reminder: AdvanceResult['reminder'] = null;
   if (nextDate === addDays(s.tradeDeadline, -1)) {
     reminder = 'tradeDeadlineTomorrow';
@@ -572,8 +576,8 @@ export function advanceDay(league: League, rng: Rng, opts: AdvanceOptions = {}):
     reachedEvent: milestoneOnDate(league, nextDate),
   });
 
-  // 8. 交易截止日提醒（硬暫停選項）：比賽照打，但推進到此為止
-  if (reminder && opts.stopOnTradeDeadlineReminder) {
+  // 8. 交易截止日自動暫停（預設開啟）：比賽照打，但推進到此為止
+  if (reminder && (opts.stopOnTradeDeadlineReminder ?? true)) {
     return {
       ...result,
       pauseReason: 'tradeDeadlineReminder',
@@ -664,8 +668,8 @@ export function advanceToDate(
 /**
  * 推進到下一個事件（開幕／交易截止日／明星賽週末／例行賽最後一天／
  * 附加賽開打／季後賽輪次開打）。停在事件當天，或停在事件前的暫停點
- * （例行賽結束、附加賽／季後賽輪次開打前）。沒有下一個事件時
- * （頒獎／休賽期／季後賽程未產生）直接回報對應的暫停原因。
+ * （交易截止日前一天自動暫停、例行賽結束、附加賽／季後賽輪次開打前）。
+ * 沒有下一個事件時（頒獎／休賽期／季後賽程未產生）直接回報對應的暫停原因。
  */
 export function advanceToNextEvent(league: League, rng: Rng, opts: AdvanceOptions = {}): AdvanceResult {
   const target = getNextEvent(league, true); // 嚴格在今天之後的下一個事件
@@ -696,7 +700,9 @@ export function advanceToNextEvent(league: League, rng: Rng, opts: AdvanceOption
   return packResult(league, outcome, outcome.stoppedEarly ? null : target);
 }
 
-/** 推進到例行賽最後一天並打完當天比賽，停下回報 seasonEnd（已過季末則直接回報） */
+/** 推進到例行賽最後一天並打完當天比賽，停下回報 seasonEnd（已過季末則直接回報）。
+ * 注意：預設會先在交易截止日前一天自動暫停（pauseReason='tradeDeadlineReminder'），
+ * 須再次呼叫才能繼續推到季末；不想中途停時傳 { stopOnTradeDeadlineReminder: false }。 */
 export function advanceToSeasonEnd(league: League, rng: Rng, opts: AdvanceOptions = {}): AdvanceResult {
   const end = scheduleDatesForYear(league.currentSeason).seasonEnd;
   const outcome = advanceLoop(league, rng, opts, () => league.season.currentDate < end);
@@ -709,7 +715,7 @@ export function advanceToSeasonEnd(league: League, rng: Rng, opts: AdvanceOption
   return packResult(league, outcome, reachedEvent);
 }
 
-/** 頒獎 → 休賽期：由呼叫端在玩家確認獎項後呼叫（獎項名單計算尚未實作）。只能在頒獎階段呼叫。 */
+/** 頒獎 → 休賽期：由呼叫端在玩家確認獎項後呼叫（獎項由 awards.ts 評選，見 FLOW_STAGES awards 階段說明）。只能在頒獎階段呼叫。 */
 export function enterOffseason(league: League): void {
   if (derivePhase(league) !== 'awards') {
     throw new Error(`只能在頒獎階段進入休賽期，目前階段為「${getPhaseInfo(league).labelZh}」`);

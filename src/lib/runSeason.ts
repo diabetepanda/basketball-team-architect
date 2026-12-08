@@ -40,7 +40,7 @@ import { BALANCE, TEAMS_META } from '../config.ts';
 import type { AwardBallot, Game, League, PlayoffBracketResult, PlayoffResult, Player, Team } from '../types.ts';
 import { createRng } from './rng.ts';
 import type { Rng } from './rng.ts';
-import { generateSchedule, scheduleDatesForYear } from './schedule.ts';
+import { generateSchedule, scheduleDatesForYear, seasonIdForYear } from './schedule.ts';
 import { addDays, applySimulatedGames, simulateUntil } from './season.ts';
 import { aggregateSeasonStats, leagueAverages } from './seasonStats.ts';
 import { computeStandings, rankConference, type StandingRow } from './standings.ts';
@@ -58,7 +58,7 @@ import {
   type PlayInResult as PlayoffsPlayInResult,
   type PlayoffSeries as PlayoffsSeries,
 } from './playoffs.ts';
-import { simulateAllStarGame, type AllStarResult } from './allstar.ts';
+import { allStarMvpScore, simulateAllStarGame, type AllStarResult } from './allstar.ts';
 import { ballotsToAwards, selectAwards } from './awards.ts';
 import { appendSeasonHistory, recordSeason } from './history.ts';
 import { contractsFromRoster, rolloverSeason, type RolloverResult } from './rollover.ts';
@@ -86,8 +86,10 @@ export interface SeasonSummary {
   allStar: { date: string; mvpPlayerId: string; homeScore: number; awayScore: number } | null;
   /** 本季打完的比賽場數（例行賽 1230＋附加賽 6＋季後賽，不含明星賽） */
   gamesPlayed: number;
-  /** 換季結果（歸檔場數、新到期合約、新賽季開幕日） */
+  /** 換季結果（歸檔場數、新到期合約、新賽季開幕日）；提早停止時為佔位值（未換季） */
   rollover: RolloverResult;
+  /** 是否因 shouldStop 回呼而提早停止（只在例行賽推進段發生；true 時本季未打完，獎項／季後賽／換季皆未執行） */
+  stoppedEarly: boolean;
 }
 
 export interface RunFullSeasonOptions {
@@ -97,6 +99,13 @@ export interface RunFullSeasonOptions {
   skipAllStar?: boolean;
   /** 每打完一輪季後賽呼叫一次（供腳本／UI 在輪間暫停或記錄） */
   onRound?: (round: PlayoffRound, series: PlayoffsSeries[]) => void;
+  /**
+   * 例行賽推進中呼叫；回傳 true 即停止（只在例行賽推進段檢查，季後賽段不檢查）。
+   * 停止時 runFullSeason 回傳 stoppedEarly=true 的部分摘要：已打比賽已寫回 league、
+   * currentDate 停在當天結束、狀態一致可存檔；之後再次呼叫 runFullSeason 可繼續
+   * （明星賽只打一次：已有明星賽比賽時不再重打）。
+   */
+  shouldStop?: () => boolean;
 }
 
 // ------------------------------------------------------------------ PlayoffRunner adapter（供 seasonFlow.ts 注入）
@@ -233,7 +242,7 @@ export function buildLeagueFromRoster(
     name: opts.name ?? 'League',
     currentSeason: BALANCE.season.startYear,
     season: {
-      id: '2026-27',
+      id: seasonIdForYear(BALANCE.season.startYear),
       year: BALANCE.season.startYear,
       currentDate: addDays(dates.seasonStart, -1),
       phase: 'regular',
@@ -287,23 +296,76 @@ export function runFullSeason(league: League, rng: Rng, opts: RunFullSeasonOptio
   if (league.games.length === 0) {
     league.games = generateSchedule(season, rng);
   }
-  let { played } = simulateUntil(league, addDays(dates.allStarBreakStart, -1), rng);
-  applySimulatedGames(league, played, addDays(dates.allStarBreakStart, -1));
-
   let allStarSummary: SeasonSummary['allStar'] = null;
-  if (!opts.skipAllStar) {
-    const allStar: AllStarResult = simulateAllStarGame(league, rng);
-    applySimulatedGames(league, [allStar.game], allStar.date);
-    allStarSummary = {
-      date: allStar.date,
-      mvpPlayerId: allStar.mvpPlayerId,
-      homeScore: allStar.game.homeScore ?? 0,
-      awayScore: allStar.game.awayScore ?? 0,
+
+  /** 提早停止時的部分摘要：已打比賽已寫回、currentDate 停在當天結束；
+   * 獎項／季後賽／換季皆未執行（rollover 為佔位值），之後再次呼叫
+   * runFullSeason 可繼續推進（明星賽已有比賽時不再重打）。 */
+  const partialSummary = (): SeasonSummary => {
+    const playedRegular = regularGamesOf(league);
+    const finalRegular = playedRegular.filter((g) => g.status === 'final');
+    return {
+      season,
+      champion: null,
+      runnerUp: null,
+      fmvp: null,
+      mvp: null,
+      roy: null,
+      awards: [],
+      standings: rankConference(computeStandings(playedRegular, teamIds), playedRegular, meta),
+      championSeed: null,
+      regularAvg: leagueAverages(playedRegular),
+      playoffAvg: leagueAverages([]),
+      allStar: allStarSummary,
+      gamesPlayed: finalRegular.length,
+      rollover: { fromSeason: season, toSeason: season, archivedGames: 0, expiredContracts: [], newSeasonStart: '' },
+      stoppedEarly: true,
     };
+  };
+
+  let { played, stoppedEarly, lastDate } = simulateUntil(
+    league,
+    addDays(dates.allStarBreakStart, -1),
+    rng,
+    opts.shouldStop,
+  );
+  applySimulatedGames(league, played, lastDate);
+  if (stoppedEarly) return partialSummary();
+
+  // 明星賽只打一次：中途停止後再次呼叫 runFullSeason 繼續推進時，
+  // 若明星賽已打過（league.games 已有 isAllStar 比賽），不再重打；
+  // 摘要沿用既有比賽（MVP 由 box score 重算，與 allstar.ts 內部演算法一致）。
+  if (!opts.skipAllStar) {
+    const existingAllStar = league.games.find((g) => g.isAllStar);
+    if (existingAllStar) {
+      const mvpRows = existingAllStar.boxScore.map((row) => ({
+        playerId: row.playerId,
+        score: allStarMvpScore(row),
+        points: row.points,
+      }));
+      mvpRows.sort((a, b) => b.score - a.score || b.points - a.points || (a.playerId < b.playerId ? -1 : 1));
+      allStarSummary = {
+        date: existingAllStar.date,
+        mvpPlayerId: mvpRows[0]?.playerId ?? '',
+        homeScore: existingAllStar.homeScore ?? 0,
+        awayScore: existingAllStar.awayScore ?? 0,
+      };
+    } else {
+      const allStar: AllStarResult = simulateAllStarGame(league, rng);
+      applySimulatedGames(league, [allStar.game], allStar.date);
+      allStarSummary = {
+        date: allStar.date,
+        mvpPlayerId: allStar.mvpPlayerId,
+        homeScore: allStar.game.homeScore ?? 0,
+        awayScore: allStar.game.awayScore ?? 0,
+      };
+    }
   }
 
-  ({ played } = simulateUntil(league, dates.seasonEnd, rng));
-  applySimulatedGames(league, played, dates.seasonEnd);
+  ({ played, stoppedEarly, lastDate } = simulateUntil(league, dates.seasonEnd, rng, opts.shouldStop));
+  applySimulatedGames(league, played, lastDate);
+  if (stoppedEarly) return partialSummary();
+
   const regularGames = regularGamesOf(league);
   if (regularGames.filter((g) => g.status === 'final').length !== 1230) {
     throw new Error(
@@ -393,6 +455,7 @@ export function runFullSeason(league: League, rng: Rng, opts: RunFullSeasonOptio
     allStar: allStarSummary,
     gamesPlayed,
     rollover: { fromSeason: season, toSeason: season, archivedGames: 0, expiredContracts: [], newSeasonStart: '' },
+    stoppedEarly: false,
   };
 
   // ---- 換季（歸檔舊賽季、新賽程、新賽季游標）----

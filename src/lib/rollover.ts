@@ -24,7 +24,7 @@
  *   換季前先把舊賽季比賽歸檔（archiveSeasonGames），故歸檔後 league.games
  *   只剩新賽季賽程，存檔大小成長趨緩（見 scripts/measure-save.ts）。
  */
-import { generateSchedule, scheduleDatesForYear } from './schedule.ts';
+import { generateSchedule, scheduleDatesForYear, seasonIdForYear } from './schedule.ts';
 import { addDays } from './season.ts';
 import type { ArchivedGame, Contract, ExpiredContract, League } from '../types.ts';
 import type { Rng } from './rng.ts';
@@ -145,7 +145,7 @@ export function rolloverSeason(league: League, rng: Rng): RolloverResult {
   // 新賽季：開幕日前一天、preseason、新賽程；seasonHistory 保留累積
   league.currentSeason = toSeason;
   league.season = {
-    id: `${toSeason}-${String(toSeason + 1).slice(2)}`,
+    id: seasonIdForYear(toSeason),
     year: toSeason,
     currentDate: addDays(dates.seasonStart, -1),
     phase: 'preseason',

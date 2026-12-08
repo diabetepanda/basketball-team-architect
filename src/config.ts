@@ -116,7 +116,8 @@ export const BALANCE = {
     // 交易截止日（階段 3）：開幕日後第 110 天（2026-10-21＋110 天＝2027-02-08，週一），
     // 明星賽週（02-12）前 4 天。真實 NBA 交易截止日約在開幕後 110 天、明星賽前一週，
     // 取整到 02-08；換季時改此值即可，流程以此日期為準，不另算偏移。
-    // 截止日前一天（02-07）推進時只提醒、不暫停比賽（見 seasonFlow.ts）。
+    // 截止日前一天（02-07）推進時自動暫停（預設 stopOnTradeDeadlineReminder=true，見 seasonFlow.ts），
+    // 提醒玩家交易截止日將至；設為 false 可改回只提醒不暫停。
     tradeDeadline: '2027-02-08',
     allStarBreakStart: '2027-02-12', // 明星賽週空檔開始（週五，無比賽）
     allStarBreakEnd: '2027-02-17', // 明星賽週空檔結束（週三恢復比賽）
@@ -131,7 +132,8 @@ export const BALANCE = {
   sim: {
     possessionsBase: 101, // 每隊每場基準回合數（再依兩隊節奏微調）
     possessionsPaceRange: 3, // 節奏造成的回合數浮動 ±N
-    homeAdvantagePts: 2.5, // 主場優勢（約 +2 至 +3 分，以命中率微調實現）
+    // （2026-12-08 刪除死設定 homeAdvantagePts：從未被讀取；主場優勢實際由
+    //  下面的 homeFgBoost 實現，約 +2.5 分／場，見診斷報告 §3。）
     // （2026-12-08 移除 playTypeWeights：各進攻方式佔比不再用全聯盟統一先驗，
     //  改以每位球員的 tendencies（見 BALANCE.tendencies）為主抽，見 sim.ts pickPlayType。）
     // 命中率基準（再依出手者能力、防守者能力、疲勞調整）
@@ -164,7 +166,9 @@ export const BALANCE = {
     defenseSlope: 0.0021, // 防守者相關能力每差 1 點，命中率 ∓0.21%
     // 失誤與犯規（每回合基準機率）
     turnoverRate: 0.135, // 每回合失誤機率（目標失誤 12–15 次／場）
-    foulRate: 0.19, // 每回合犯規機率（投籃犯規／一般犯規合計）
+    // （2026-12-08 刪除死設定 foulRate 0.19：從未被讀取；實際犯規來自
+    //  shootingFoulRateByType（投籃犯規）＋ nonShootingFoulRate（一般犯規），
+    //  兩者合計約 0.19 是巧合，見診斷報告 §6.1。）
     andOneRate: 0.07, // 投籃犯規中加罰（and-one）的機率
     // 籃板：進攻籃板率（進攻籃板／可搶籃板總數）
     offensiveReboundRate: 0.25,
@@ -183,8 +187,23 @@ export const BALANCE = {
     fatiguePer10Min: 1.2,
     backToBackPenalty: 2.0, // 背靠背第二場全隊能力等效 -N 點
     fatigueMaxPenalty: 6, // 單場疲勞扣減上限（點）
-    // 強弱差距：Overall 差每 1 分，勝率期望變化（用於校準爆冷幅度；強隊打弱隊勝率約 75–85%）
-    strengthSlope: 0.045, // 每 1 分 Overall 差 ≈ 4.5% 勝率（以單場得分差模型實現）
+    // 強弱差距（2026-12-08 季後賽強度修正，終於接上——舊版 strengthSlope 0.045
+    // 從未被任何程式讀取，所稱「單場得分差模型」不存在，見診斷報告 §6.1）：
+    // 球隊強度 = 輪替前 8 人平均綜合能力（投籃六項均值＋防守兩項均值）／2，
+    // 見 sim.ts teamStrength／playerStrengthComposite。
+    // 每 1 點強度差，強隊每次出手命中率 ＋strengthSlope、弱隊 −strengthSlope
+    // （雙向對稱，聯盟平均 FG% 不變，只拉開強弱隊分差與勝率）。
+    // 校準（2026-12-08，受控對決 PHI 對 BKN 各 1000 場，主客各半；另 5 季例行賽）：
+    // 0.002 時最強對最弱單場勝率 74.8%、期望分差 +9.28 分；
+    // 0.0025 時 76.3%／+9.79 分（目標 75–80%，取此值）；
+    // 0.003 時 77.4%／+10.52 分。20 季驗收（種子 1–20，見 §12.3）：
+    // 第 1 種子例行賽平均 56.3 勝／淨勝分 +6.12（目標 ≥58 勝／+8，未達，
+    // 差 1.7 勝／1.88 分——見 §12.5 說明：名單強度跨度只有 5.32 點、
+    // 第 1 種子只比聯盟平均高約 2.1 點，線性斜率再拉高會先把最強對最弱推過 80%、
+    // 把 30+ 大勝推出 5% 上限，故不硬湊）。
+    // 10 季校準重跑（見 §12.4）：30+ 大勝 3.7%（目標 3–5%）、FG% 47.9%（目標 ≤48%）。
+    // 例行賽與季後賽同一套物理，不另加季後賽強隊加成。
+    strengthSlope: 0.0025,
     // 垃圾時間（第三節起）：領先方收手（替補上場、磨時間），投籃命中率打折，壓縮分差尾部。
     // 真實 NBA：30+ 大勝約 3–5%、40+ 極少、單季最大分差約 50 分；
     // 無此機制時模擬 30+ 達 8.7%、40+ 2.3%、最大 65 分（2026-12-08，10 季 12,300 場）。
@@ -208,10 +227,10 @@ export const BALANCE = {
     // 上限 2.5 避免極端小樣本（如 5 場的 Kessler 2.03 仍在範圍內）把犯規率撐爆。
     foulDrawMin: 0.3,
     foulDrawMax: 2.5,
-    // 每回合一般犯規（非投籃犯規）的機率；與投籃犯規合計約等於 foulRate
+    // 每回合一般犯規（非投籃犯規）的機率；與投籃犯規合計約 0.19
     // 2026-12-08：0.12→0.10，抵銷投籃犯規增加的犯規總數（全隊犯規維持約 21 次／場，真實約 19–20）。
     nonShootingFoulRate: 0.10,
-    // 主場命中率加成（由 homeAdvantagePts 約 +2.5 分換算）
+    // 主場命中率加成：主場優勢以此實現（約 +2.5 分／場，見診斷報告 §3 數量級核對）
     homeFgBoost: 0.015, // 2026-12-08 階段 2 修正第 2 步：由 0.012 調到 0.015，補回垃圾時間機制壓低的主場勝率（10 季合計由 55.3%→54.7%，3 季跌破 54%）
     // 持球者傳球改換出手者的機率（一次傳球）
     passBeforeShotRate: 0.50,
@@ -303,11 +322,22 @@ export const BALANCE = {
   // 季後賽與附加賽（階段 3，見 src/lib/playoffs.ts）
   // 所有季後賽相關係數集中在此，不散在程式各處。
   playoffs: {
-    // 主場優勢：與例行賽相同。季後賽比賽同樣走 simulateGame，
-    // 直接沿用 BALANCE.sim.homeFgBoost，不另設季後賽主場係數；
-    // 若日後想讓季後賽主場優勢不同，在此加 playoffHomeFgBoost
-    // 並於 playoffs.ts 的 playPostseasonGame 覆寫（目前未啟用）。
-    homeAdvantage: 'sameAsRegularSeason',
+    // 季後賽節奏與防守（2026-12-08 季後賽強度修正）：
+    // pace：季後賽回合數乘數（<1 打慢，回合數＝基準 × pace）；defense：
+    // 季後賽投籃命中率相對降幅（pMake × (1 − defense)，防守強度提升）。
+    // 兩者只在季後賽／附加賽生效（playPostseasonGame 傳 postseason: true
+    // 進 simulateGame），例行賽完全不動；罰球不受影響。
+    // 目標：季後賽聯盟平均得分比例行賽低 2–5 分。修正前季後賽反而高 +1.4 分
+    // （114.0 vs 112.6，見 phase3-design.md §9(2)）：選擇效應（季後賽球隊
+    // 本來就是進攻較強的 16 隊）＋輪替縮短先發多打，拉高得分與命中率；
+    // pace 0.98（約 −2 回合 ≈ −2.2 分）＋ defense 0.02（FG% 約 −1pp ≈ −2 分）
+    // 合計約 −4 分，抵銷後季後賽約低例行賽 3 分，見 20 季驗收。
+    // （2026-12-08 刪除死設定 homeAdvantage: 'sameAsRegularSeason'：字串從未被
+    //  讀取；季後賽主場優勢與例行賽相同是事實——季後賽走同一支 simulateGame，
+    //  直接沿用 BALANCE.sim.homeFgBoost，不另設季後賽主場係數；若日後想讓
+    //  季後賽主場優勢不同，在此加 playoffHomeFgBoost 並於 playPostseasonGame 覆寫。）
+    pace: 0.98,
+    defense: 0.02,
     series: {
       gamesToWin: 4, // 七戰四勝：先拿 4 勝者晉級
       maxGames: 7,

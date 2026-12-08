@@ -1,6 +1,6 @@
 # 籃球球隊架構模擬 — 階段 3（賽季流程＋季後賽＋明星賽＋獎項＋歷史＋換季）
 
-狀態：階段 1 已確認，階段 2 邏輯層完成（測試 72/72 通過），階段 3 邏輯層完成（測試 168/168 通過），未做 UI／artifact。階段 4 以後（交易、選秀、成長、傷病）尚未開始。2026-12-08 階段 3 整合：季後賽逐輪、明星賽、頒獎接線、換季、存檔歸檔、完整賽季驅動、10 季連跑，見 `~/workspace/research_notes/basketball-sim-phase1/phase3-design.md`。
+狀態：階段 1 已確認，階段 2 邏輯層完成（測試 72/72 通過），階段 3 邏輯層完成（測試 181/181 通過），未做 UI／artifact。階段 4 以後（交易、選秀、成長、傷病）尚未開始。2026-12-08 階段 3 整合：季後賽逐輪、明星賽、頒獎接線、換季、存檔歸檔、完整賽季驅動、10 季連跑；同日追加推進控制＋小修正（停止推進、交易截止日前一天自動暫停、賽季年份標籤動態化、頒獎說明、無新秀 ROY 文案），見 `~/workspace/research_notes/basketball-sim-phase1/phase3-design.md` §11；同日強隊季後賽修正（球隊強度項接上 `strengthSlope`、季後賽 pace／defense 係數、20 季驗收），見同文件 §12。
 
 ## 檔案
 - `src/types.ts` — 完整資料模型（League／Team／Player／Contract／DraftPick／DraftProspect／Staff／Game／Season／Transaction／Award／HistoryRecord／GameEvent）；階段 2 新增 Game.quarterScores／possessions、PlayerBoxScore.offReb／defReb／plusMinus
@@ -13,16 +13,17 @@
 - `src/lib/sim.ts` — 回合制比賽模擬（96–102 回合、四節＋延長賽、32 項細項能力值、疲勞、主場優勢、完整 box score、簡易文字轉播）；持球者以 USG% usage 加權、出手者以 FGA 佔比 fgaRate 加權（見下）、出手方式直接以球員傾向為權重抽（`drawPlayType`；能力值不調節出手選擇，只決定命中率）；投籃犯規率 × 造犯規能力 foulDraw；進攻籃板 60% 踢出重組（75% 回到原持球者）；輪替硬性把關 canSimulate(plan)（總和 ≠ 240 拒絕執行，UI 按鈕 disabled 用 ok、提示用 issues）
 - `src/lib/standings.ts` — 排名＋NBA Tiebreaker＋季後賽種子（1–6 直接晉級、7–10 附加賽只顯示）
 - `src/lib/seasonStats.ts` — 球員賽季數據彙總、排行榜、聯盟平均
-- `src/lib/season.ts` — 推進（simulateDay／simulateUntil，可中途停止）
+- `src/lib/season.ts` — 推進（simulateDay／simulateUntil，可中途停止：`shouldStop` 回呼、回傳 `lastDate` 為最後實際模擬的日期，停在當天結束、可繼續推進）
 - `src/lib/playoffs.ts` — 附加賽＋季後賽（七戰四勝、主場 2-2-1-1-1、FMVP、季後賽輪替縮到 8 人）；階段 3 新增逐輪介面 createBracket／runBracketRound（simulatePlayoffs 改用兩者實作、簽名不變），flattenBracketGames 攤平 games
-- `src/lib/seasonFlow.ts` — 賽季流程狀態機（11 階段、日期推進、自動暫停點）；階段 3 接線 PlayoffRunner：runPostseasonStage 逐輪執行（每呼叫一次打一輪，輪間暫停 pauseReason='playoffRound'，rotationOverrides 傳入），runner 未提供逐輪介面時退回整包執行；賽季日期隨年份平移（scheduleDatesForYear）
+- `src/lib/seasonFlow.ts` — 賽季流程狀態機（11 階段、日期推進、自動暫停點：交易截止日前一天預設自動暫停 `pauseReason='tradeDeadlineReminder'`，`stopOnTradeDeadlineReminder=false` 可改回只提醒；附加賽／季後賽輪次開打前暫停）；階段 3 接線 PlayoffRunner：runPostseasonStage 逐輪執行（每呼叫一次打一輪，輪間暫停 pauseReason='playoffRound'，rotationOverrides 傳入），runner 未提供逐輪介面時退回整包執行；賽季日期隨年份平移（scheduleDatesForYear）；賽季標籤 `seasonIdForYear`（2026→2026-27）
 - `src/lib/allstar.ts` — 明星賽週末（選拔／正賽／三分大賽／灌籃大賽／新秀挑戰賽；正賽 2027-02-14，isAllStar=true，不計入例行賽）
-- `src/lib/awards.ts` — 13 張獎項票選單（MVP／ROY／DPOY／第六人／MIP／最佳教練／All-NBA 1–3／防守隊 1–2／新秀隊 1–2，每張前 5 名＋100 票）
+- `src/lib/awards.ts` — 13 張獎項票選單（MVP／ROY／DPOY／第六人／MIP／最佳教練／All-NBA 1–3／防守隊 1–2／新秀隊 1–2，每張前 5 名＋100 票）；無合格新秀時 ROY／新秀隊票選單帶 `note: '無符合資格新秀（選秀於階段 6 開放）'`
 - `src/lib/history.ts` — 單季歷史紀錄（recordSeason／appendSeasonHistory／getPlayerCareer）
 - `src/lib/rollover.ts` — 換季（年份＋1、年齡＋1、新賽程、合約−1、到期列入 expiredContracts）＋歸檔（archiveSeasonGames）＋存檔序列化（serializeLeague／deserializeLeague）
-- `src/lib/runSeason.ts` — 完整賽季驅動 runFullSeason（例行賽→明星賽→附加賽→季後賽逐輪→頒獎→換季）＋playoffsRunner adapter＋toPlayoffBracketResult 轉接器＋buildLeagueFromRoster
-- `tests/` — 單元測試 168 項全過（`node --test tests/validate.test.ts tests/schedule.test.ts tests/rotation.test.ts tests/sim.test.ts tests/standings.test.ts tests/tendencies.test.ts tests/seasonStats.test.ts tests/awards.test.ts tests/history.test.ts tests/playoffs.test.ts tests/seasonFlow.test.ts tests/allstar.test.ts tests/rollover.test.ts tests/determinism.test.ts`；注意：直接傳 `tests/` 目錄會失敗，是 Node CLI 問題，須明確列出檔案）
+- `src/lib/runSeason.ts` — 完整賽季驅動 runFullSeason（例行賽→明星賽→附加賽→季後賽逐輪→頒獎→換季；`opts.shouldStop` 可在例行賽段中途停止，回傳 `stoppedEarly=true` 的部分摘要，再次呼叫可繼續跑完，明星賽只打一次）＋playoffsRunner adapter＋toPlayoffBracketResult 轉接器＋buildLeagueFromRoster（`season.id` 由 `seasonIdForYear` 動態產生）
+- `tests/` — 單元測試 181 項全過（`node --test tests/validate.test.ts tests/schedule.test.ts tests/rotation.test.ts tests/sim.test.ts tests/standings.test.ts tests/tendencies.test.ts tests/seasonStats.test.ts tests/awards.test.ts tests/history.test.ts tests/playoffs.test.ts tests/seasonFlow.test.ts tests/allstar.test.ts tests/rollover.test.ts tests/determinism.test.ts tests/playoffStrength.test.ts`；注意：直接傳 `tests/` 目錄會失敗，是 Node CLI 問題，須明確列出檔案）
 - `scripts/run-ten-seasons.ts` — 10 季連跑（`node scripts/run-ten-seasons.ts [種子...]`，結果見 scripts/ten-season-results.json）
+- `scripts/run-twenty-seasons.ts` — 20 季連跑（強隊季後賽修正驗收；`node scripts/run-twenty-seasons.ts [種子...]`，預設種子 1–20，結果見 scripts/twenty-season-results.json，含各種子奪冠次數、依種子對戰的系列賽勝率表、第 1 種子例行賽勝場與淨勝分）
 - `scripts/measure-save.ts` — 存檔大小量測（`node scripts/measure-save.ts`，結果見 scripts/save-measure.json）
 - `scripts/assemble.ts` — 東西區 raw 名單 → 驗證 → 換算 → 輸出（`node scripts/assemble.ts`）
 - `scripts/calibrate-phase2.ts` — 10 季校準（`node scripts/calibrate-phase2.ts [種子...]`，預設種子 1–10；結果見 scripts/calibration-results.json）
@@ -79,9 +80,11 @@
 
 - 完整賽季驅動 `runFullSeason`：例行賽 1230 場 → 明星賽（2027-02-14）→ 附加賽 6 場 → 季後賽逐輪 → 頒獎（13 張票選單）→ 換季；每季約 5 秒。
 - 10 季連跑（種子 1–10，`node scripts/run-ten-seasons.ts`）：總冠軍 CLE(5)／PHI(2)／BOS(2)／NYK(4)／CHA(5)／NYK(8)／GSW(8)／DET(3)／PHI(6)／ORL(3)；10 季平均例行賽 112.6 分／100.9 回合／FG% 48.0%／三分 31.5 次，季後賽 114.0 分／100.9 回合／FG% 48.5%／三分 31.0 次。
-- 未達標（見 phase3-design.md §9）：(1) 第 1 種子 10 季奪冠 0 次，列為異常——20 隊次中首輪出局 9 次（45%，真實約 5%），原因為階段 2 校準壓縮強弱差距，留待以後以「系列賽勝率」為目標重校準；(2) 季後賽得分高於例行賽（114.0 vs 112.6）、回合未變慢（皆 100.9），模擬無季後賽防守加成機制，留待以後。
+- 未達標（見 phase3-design.md §9；其中兩項已於同日修正，見下）：(1) 第 1 種子 10 季奪冠 0 次，列為異常——20 隊次中首輪出局 9 次（45%，真實約 5%），原因為階段 2 校準壓縮強弱差距，留待以後以「系列賽勝率」為目標重校準；(2) 季後賽得分高於例行賽（114.0 vs 112.6）、回合未變慢（皆 100.9），模擬無季後賽防守加成機制，留待以後。
+- 強隊季後賽修正（2026-12-08，見 phase3-design.md §12）：診斷確認主因是沒有球隊級強度機制（`strengthSlope` 是死設定）；修正為球隊強度＝輪替前 8 人平均綜合能力（投籃六項＋防守兩項均值）／2，每次出手命中率加（我方強度 − 對方強度）× `strengthSlope` 0.0025（雙向對稱，例行賽與季後賽同一套物理），最強 PHI 對最弱 BKN 1000 場勝率 76.3%／分差 +9.79；季後賽新增 `BALANCE.playoffs.pace` 0.98／`defense` 0.02（只在季後賽／附加賽生效）；刪除死設定 `homeAdvantagePts`／`foulRate`／`playoffs.homeAdvantage`。20 季驗收（種子 1–20）：各種子奪冠 1 種子 8 次（40%，最多）、2 種子 6 次、3 種子 3 次、4 種子 1 次、6 種子 1 次、7 種子 1 次；首輪系列賽勝率 1v8 72.5%、2v7 70.0%、3v6 57.5%、4v5 55.0%（目標 90–95%／85–90%／70–80%／50–60%，僅 4v5 達標——名單強度跨度太窄，1v8 只差 2.05 點，結構性限制，見 §12.5）；第 1 種子例行賽平均 56.3 勝／淨勝分 +6.12（目標 ≥58 勝／+8，未達）；季後賽 110.0 分 vs 例行賽 112.6 分（低 2.6 分，目標 2–5 分達標）。例行賽 15 項指標重跑仍為 13/15 在範圍（與修正前相同兩項未達，無回歸）。
 - 存檔：3 季後 2.73 MB、讀檔 19.7 ms，每季成長約 470 KB（歸檔後；不歸檔一季＋6.1 MB）。
-- 測試 168/168 通過（基線 140＋新增 28：allstar 8、rollover 8、playoffs 4、seasonFlow 4、determinism 4）。
+- 測試 181/181 通過（基線 140＋新增 28：allstar 8、rollover 8、playoffs 4、seasonFlow 4、determinism 4；再加 8：推進控制＋小修正，見 phase3-design.md §11；再加 5：強隊季後賽修正，見 phase3-design.md §12）。
+- 推進控制（2026-12-08 追加）：長時間推進可隨時以 `shouldStop` 中斷，停在當天結束、狀態一致可存檔、之後可繼續推進（`simulateUntil`／`advanceToDate`／`runFullSeason` 皆支援）；交易截止日前一天預設自動暫停（`pauseReason='tradeDeadlineReminder'`，之後賽季隨年份平移），`stopOnTradeDeadlineReminder=false` 可改回只提醒不暫停。
 
 ## 待做（下一階段前）
 - 網頁建好後親自開頁驗證：選隊、匯入、陣容頁、球員詳情雷達圖、薪資橫條、IndexedDB 存檔讀檔。

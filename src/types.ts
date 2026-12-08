@@ -324,6 +324,12 @@ export interface AwardBallot {
   winnerCoachId?: string | null;
   winnerTeamId?: string | null;
   candidates: AwardCandidate[];
+  /**
+   * 無得主時的狀態說明（例：ROY／AllRookie 在無符合資格新秀時為
+   * '無符合資格新秀（選秀於階段 6 開放）'，見 awards.ts NO_ELIGIBLE_ROOKIE_NOTE）；
+   * 有得主時為 undefined，UI 顯示得主即可。
+   */
+  note?: string;
 }
 
 /** 歸檔的舊賽季比賽（階段 3 存檔大小控制，見 src/lib/rollover.ts）：

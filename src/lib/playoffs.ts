@@ -340,7 +340,9 @@ interface PostseasonGameOptions {
   rotationOverrides?: Record<string, RotationPlan>;
 }
 
-/** 打一場季後賽／附加賽：走 simulateGame，季後賽不背靠背，賽後補上旗標 */
+/** 打一場季後賽／附加賽：走 simulateGame，季後賽不背靠背，賽後補上旗標。
+ * postseason: true 讓 simulateGame 套用 BALANCE.playoffs.pace／defense
+ * （季後賽回合略慢、防守略強，見 config 註解）；例行賽不傳此旗標。 */
 function playPostseasonGame(league: League, rng: Rng, opts: PostseasonGameOptions): Game {
   const homeTeam = findTeam(league, opts.homeTeamId);
   const awayTeam = findTeam(league, opts.awayTeamId);
@@ -365,7 +367,7 @@ function playPostseasonGame(league: League, rng: Rng, opts: PostseasonGameOption
       },
     },
     rng,
-    { includePlayByPlay: false },
+    { includePlayByPlay: false, postseason: true },
   );
   const game = result.game;
   game.isPlayoff = !opts.isPlayIn;

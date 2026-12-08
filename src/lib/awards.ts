@@ -40,6 +40,9 @@ import type { Award, AwardBallot, AwardCandidate, AwardType, Player, Staff, Team
 import type { PlayerSeasonLine } from './seasonStats.ts';
 import type { StandingRow } from './standings.ts';
 
+/** 無符合資格新秀時 ROY／AllRookie 票選單的狀態字串（選秀於階段 6 開放前皆無新秀） */
+export const NO_ELIGIBLE_ROOKIE_NOTE = '無符合資格新秀（選秀於階段 6 開放）';
+
 export interface AwardsInput {
   /** 開季年，例如 2026（2026-27 賽季） */
   season: number;
@@ -363,6 +366,17 @@ export function selectAwards(input: AwardsInput): AwardBallot[] {
     teamBallot('AllRookie1', allRookie1),
     teamBallot('AllRookie2', allRookie2),
   ];
+
+  // 無合格新秀時，ROY 與新秀隊票選單無候選、無得主：以 note 寫明狀態，
+  // UI 顯示此字串而非只寫「從缺」（選秀於階段 6 開放前皆如此）。
+  for (const b of ballots) {
+    if (
+      (b.type === 'ROY' || b.type === 'AllRookie1' || b.type === 'AllRookie2') &&
+      b.candidates.length === 0
+    ) {
+      b.note = NO_ELIGIBLE_ROOKIE_NOTE;
+    }
+  }
 
   return ballots;
 }

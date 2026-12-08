@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BALANCE } from '../src/config.ts';
 import { createRng } from '../src/lib/rng.ts';
-import { addDays, applySimulatedGames, simulateDay } from '../src/lib/season.ts';
+import { addDays, applySimulatedGames, simulateDay, simulateUntil } from '../src/lib/season.ts';
 import {
   FLOW_STAGES,
   actionsForStage,
@@ -366,12 +366,19 @@ test('advanceToNextEvent：依序停在開幕→交易截止日→明星賽週�
   assert.equal(league.season.currentDate, '2026-10-21');
   assert.equal(r1.pauseReason, null);
 
+  // 交易截止日：先在前一天（02-07）自動暫停，再呼叫一次才到截止日當天
   const r2 = advanceToNextEvent(league, rng);
   assert.deepEqual(r2.reachedEvent, { date: '2027-02-08', name: '交易截止日' });
+  assert.equal(r2.reminder, 'tradeDeadlineTomorrow'); // 02-07 推進時提醒過
+  assert.equal(r2.pauseReason, 'tradeDeadlineReminder');
+  assert.equal(r2.pausedAt, '2027-02-07');
+  assert.equal(league.season.currentDate, '2027-02-07');
+
+  const r2b = advanceToNextEvent(league, rng);
+  assert.deepEqual(r2b.reachedEvent, { date: '2027-02-08', name: '交易截止日' });
   assert.equal(league.season.currentDate, '2027-02-08');
   assert.equal(league.season.phase, 'tradeDeadline');
-  assert.equal(r2.reminder, 'tradeDeadlineTomorrow'); // 02-07 推進時提醒過
-  assert.equal(r2.pauseReason, null);
+  assert.equal(r2b.pauseReason, null);
 
   const r3 = advanceToNextEvent(league, rng);
   assert.deepEqual(r3.reachedEvent, { date: '2027-02-12', name: '明星賽週末' });
@@ -390,14 +397,27 @@ test('advanceToNextEvent：依序停在開幕→交易截止日→明星賽週�
   assert.equal(league.season.currentDate, '2027-04-11');
 });
 
-test('advanceToSeasonEnd：推進到例行賽最後一天並停下', () => {
+test('advanceToSeasonEnd：推進到例行賽最後一天並停下（中途先在交易截止日前一天自動暫停，再呼叫繼續）', () => {
   const league = buildMiniLeague('2026-10-20');
+  const r1 = advanceToSeasonEnd(league, createRng(7));
+  assert.equal(r1.pauseReason, 'tradeDeadlineReminder');
+  assert.equal(r1.pausedAt, '2027-02-07');
+  assert.equal(league.season.currentDate, '2027-02-07');
+  assert.equal(r1.played.length, 4); // 小聯盟 4 場都在第一段推進內打完
+
   const r = advanceToSeasonEnd(league, createRng(7));
   assert.equal(r.pauseReason, 'seasonEnd');
   assert.equal(r.pausedAt, '2027-04-11');
   assert.deepEqual(r.reachedEvent, { date: '2027-04-11', name: '例行賽最後一天' });
-  assert.equal(r.played.length, 4);
+  assert.equal(r.played.length, 0); // 第二段已無比賽，只走日期
   assert.equal(league.season.currentDate, '2027-04-11');
+
+  // 不想中途停時傳 stopOnTradeDeadlineReminder:false，可一次推到底
+  const league2 = buildMiniLeague('2026-10-20');
+  const r2 = advanceToSeasonEnd(league2, createRng(7), { stopOnTradeDeadlineReminder: false });
+  assert.equal(r2.pauseReason, 'seasonEnd');
+  assert.equal(r2.pausedAt, '2027-04-11');
+  assert.equal(r2.reminder, 'tradeDeadlineTomorrow');
 });
 
 test('shouldStop 回呼：推進中可停止，回傳 stoppedEarly', () => {
@@ -419,21 +439,102 @@ test('shouldStop 回呼：推進中可停止，回傳 stoppedEarly', () => {
   assert.equal(league2.season.currentDate, '2026-10-21');
 });
 
+test('停止推進：simulateUntil 中途停止，停在當天結束、比賽完整、可繼續推進', () => {
+  const league = buildMiniLeague('2026-10-20');
+  let checks = 0;
+  const { played, stoppedEarly, lastDate } = simulateUntil(league, '2026-10-24', createRng(7), () => ++checks >= 3);
+  assert.equal(stoppedEarly, true);
+  assert.equal(lastDate, '2026-10-22'); // 第 1、2 天推進，第 3 天開始前喊停
+  assert.equal(played.length, 2);
+
+  // 寫回後狀態一致：currentDate 停在當天，當天以前的比賽皆 final、有比分
+  applySimulatedGames(league, played, lastDate);
+  assert.equal(league.season.currentDate, '2026-10-22');
+  for (const g of league.games.filter((x) => x.date <= '2026-10-22')) {
+    assert.equal(g.status, 'final');
+    assert.notEqual(g.homeScore, null);
+    assert.notEqual(g.awayScore, null);
+  }
+  assert.equal(league.games.filter((g) => g.status === 'scheduled').length, 2); // 10/23、10/24 未打
+  // standings 快取與已打比賽一致（勝場總和＝已打場數）
+  const wins = Object.values(league.season.standings).reduce((a, s) => a + s.wins, 0);
+  assert.equal(wins, 2);
+
+  // 可繼續推進：從停下的日期接著打完
+  const rest = simulateUntil(league, '2026-10-24', createRng(7));
+  assert.equal(rest.stoppedEarly, false);
+  assert.equal(rest.played.length, 2);
+  assert.equal(rest.lastDate, '2026-10-24');
+  applySimulatedGames(league, rest.played, rest.lastDate);
+  assert.equal(league.season.currentDate, '2026-10-24');
+  assert.ok(league.games.every((g) => g.status === 'final'));
+});
+
+test('停止推進：advanceToDate 中途停止，停在當天結束、狀態可存檔、可繼續推進', () => {
+  const league = buildMiniLeague('2026-10-20');
+  let checks = 0;
+  const r = advanceToDate(league, '2026-10-24', createRng(7), { shouldStop: () => ++checks >= 3 });
+  assert.equal(r.stoppedEarly, true);
+  assert.equal(r.pauseReason, null);
+  assert.equal(r.pausedAt, '2026-10-22');
+  assert.equal(r.played.length, 2);
+  assert.equal(league.season.currentDate, '2026-10-22');
+
+  // 當天結束狀態：已打比賽皆 final、有比分；standings 快取與比賽一致
+  const finals = league.games.filter((g) => g.status === 'final');
+  assert.equal(finals.length, 2);
+  assert.ok(finals.every((g) => g.homeScore !== null && g.awayScore !== null));
+  const wins = Object.values(league.season.standings).reduce((a, s) => a + s.wins, 0);
+  assert.equal(wins, finals.length, 'standings 快取勝場總和應等於已打場數');
+
+  // 可繼續推進到原目標
+  const r2 = advanceToDate(league, '2026-10-24', createRng(7));
+  assert.equal(r2.stoppedEarly, false);
+  assert.equal(league.season.currentDate, '2026-10-24');
+  assert.ok(league.games.every((g) => g.status === 'final'));
+});
+
+test('流程頁第 9 步說明：頒獎階段說明寫獎項已實作（不再寫「尚未實作」）', () => {
+  const awards = FLOW_STAGES.find((s) => s.id === 'awards')!;
+  assert.match(awards.description, /awards\.ts/);
+  assert.match(awards.description, /13 張票選單/);
+  assert.doesNotMatch(awards.description, /尚未實作/);
+});
+
 // ------------------------------------------------------------------ 自動暫停點
 
-test('交易截止日提醒：前一天只提醒、不暫停；硬暫停選項才停下', () => {
+test('交易截止日自動暫停（預設）：前一天停下、比賽已打完；stopOnTradeDeadlineReminder=false 時只提醒不暫停', () => {
   const league = buildMiniLeague('2027-02-06');
   const r = advanceToDate(league, '2027-02-07', createRng(7));
   assert.equal(r.reminder, 'tradeDeadlineTomorrow');
-  assert.equal(r.pauseReason, null);
-  assert.equal(r.stoppedEarly, false);
+  assert.equal(r.pauseReason, 'tradeDeadlineReminder');
+  assert.equal(r.pausedAt, '2027-02-07');
+  assert.equal(r.pauseDetail, '明天（2027-02-08）是交易截止日');
   assert.equal(league.season.currentDate, '2027-02-07');
 
+  // 停下後繼續推進可到截止日當天（phase 進 tradeDeadline）
+  const rNext = advanceDay(league, createRng(7));
+  assert.equal(rNext.pauseReason, null);
+  assert.equal(league.season.currentDate, '2027-02-08');
+  assert.equal(league.season.phase, 'tradeDeadline');
+
+  // 明確關掉自動暫停：只提醒、不暫停
   const league2 = buildMiniLeague('2027-02-06');
-  const r2 = advanceToDate(league2, '2027-02-07', createRng(7), { stopOnTradeDeadlineReminder: true });
+  const r2 = advanceToDate(league2, '2027-02-07', createRng(7), { stopOnTradeDeadlineReminder: false });
   assert.equal(r2.reminder, 'tradeDeadlineTomorrow');
-  assert.equal(r2.pauseReason, 'tradeDeadlineReminder');
-  assert.equal(r2.pausedAt, '2027-02-07');
+  assert.equal(r2.pauseReason, null);
+  assert.equal(r2.stoppedEarly, false);
+  assert.equal(league2.season.currentDate, '2027-02-07');
+});
+
+test('交易截止日自動暫停：之後賽季隨年份平移（2027-28 賽季截止日 2028-02-08，前一天 2028-02-07 停下）', () => {
+  const league = buildMiniLeague('2028-02-06');
+  league.currentSeason = 2027; // 2027-28 賽季：scheduleDatesForYear(2027) 平移一年
+  const r = advanceToDate(league, '2028-02-07', createRng(7));
+  assert.equal(r.reminder, 'tradeDeadlineTomorrow');
+  assert.equal(r.pauseReason, 'tradeDeadlineReminder');
+  assert.equal(r.pausedAt, '2028-02-07');
+  assert.equal(r.pauseDetail, '明天（2028-02-08）是交易截止日');
 });
 
 test('自動暫停點：附加賽開打前停下', () => {

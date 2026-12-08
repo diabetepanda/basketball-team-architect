@@ -82,6 +82,13 @@ export function scheduleDatesForYear(year: number): ScheduleDates {
   };
 }
 
+/** 開季年 → 賽季標籤（例：2026 → '2026-27'，2027 → '2027-28'）。
+ * 合約欄／Season.id 等顯示用標籤一律由此產生，不得寫死年份
+ * （見 runSeason.ts buildLeagueFromRoster、rollover.ts rolloverSeason）。 */
+export function seasonIdForYear(year: number): string {
+  return `${year}-${String(year + 1).slice(-2)}`;
+}
+
 /** 日期字串轉天數（以 UTC 午夜計），方便算連續出賽 */
 function dayNumber(dateStr: string): number {
   return Math.floor(parseDate(dateStr).getTime() / 86_400_000);

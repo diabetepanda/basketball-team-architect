@@ -10,8 +10,10 @@
  *   不留逐人數據）——階段 2 先不實作摘要化，只留此註解。
  *
  * 本模組不直接改 league：simulateDay 只回傳當日打完的比賽，
- * simulateUntil 只回傳打完的比賽與是否提早停止；把 Game 寫回
- * league.games、更新 season.currentDate 與 standings 快取，
+ * simulateUntil 只回傳打完的比賽、是否提早停止與最後實際模擬的日期
+ * （lastDate：未提早停止時＝endDate；提早停止時＝停下的當天，
+ * 呼叫端寫回 currentDate 須用 lastDate，不得用 endDate）；
+ * 把 Game 寫回 league.games、更新 season.currentDate 與 standings 快取，
  * 都由呼叫端決定。
  *
  * 模擬實作位於 ./sim.ts（simulateGame，回傳 { game, playByPlay }）
@@ -119,24 +121,33 @@ export function simulateDay(league: League, date: string, rng: Rng): Game[] {
   return played;
 }
 
+/**
+ * 逐日推進到 endDate（含當天）。每天推進前檢查 shouldStop：
+ * 回傳 true 即停在「當天結束」——當天比賽已完整模擬（由呼叫端寫回後
+ * 狀態一致、可存檔），之後從 league.season.currentDate 繼續呼叫即可接著推進。
+ * lastDate 為最後實際模擬的日期（未停止時＝endDate；停止時＝停下的當天；
+ * 一天都未推進時＝推進前的 currentDate）。
+ */
 export function simulateUntil(
   league: League,
   endDate: string,
   rng: Rng,
   shouldStop?: () => boolean,
-): { played: Game[]; stoppedEarly: boolean } {
+): { played: Game[]; stoppedEarly: boolean; lastDate: string } {
   const played: Game[] = [];
   let stoppedEarly = false;
   let cursor = addDays(league.season.currentDate, 1);
+  let lastDate = league.season.currentDate;
   while (cursor <= endDate) {
     if (shouldStop?.()) {
       stoppedEarly = true;
       break;
     }
     played.push(...simulateDay(league, cursor, rng));
+    lastDate = cursor;
     cursor = addDays(cursor, 1);
   }
-  return { played, stoppedEarly };
+  return { played, stoppedEarly, lastDate };
 }
 
 // ------------------------------------------------------------------ 寫回（階段 3 新增）

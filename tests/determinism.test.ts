@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRng } from '../src/lib/rng.ts';
 import { generateSchedule } from '../src/lib/schedule.ts';
+import { seasonIdForYear } from '../src/lib/schedule.ts';
 import { applySimulatedGames, simulateUntil } from '../src/lib/season.ts';
 import { BALANCE } from '../src/config.ts';
 import { buildLeagueFromRoster, playoffsRunner, runFullSeason, toPlayoffBracketResult } from '../src/lib/runSeason.ts';
@@ -71,6 +72,7 @@ test('完整賽季換季後：年齡、合約年數、歷史紀錄正確', () =>
   assert.equal(league.currentSeason, 2027);
   assert.equal(league.season.phase, 'preseason');
   assert.equal(league.season.currentDate, '2027-10-20');
+  assert.equal(league.season.id, '2027-28', '換季後 Season.id 應為當季年份標籤（非寫死的 2026-27）');
   assert.equal(league.games.length, 1230, '新賽季賽程 1230 場');
   assert.ok(league.games.every((g) => g.season === 2027));
   // 年齡＋1、合約年數−1
@@ -157,4 +159,60 @@ test('playoffsRunner adapter：經 seasonFlow 逐輪執行附加賽＋季後賽�
   assert.equal(r0.phase, 'playoffs');
   assert.equal(league.season.phase, 'awards');
   assert.ok(league.games.some((g) => g.isPlayoff && g.playoffRound === 'finals'));
+});
+
+test('賽季年份標籤：seasonIdForYear 依開季年產生；建聯盟與換季後皆正確', () => {
+  assert.equal(seasonIdForYear(2026), '2026-27');
+  assert.equal(seasonIdForYear(2027), '2027-28');
+  assert.equal(seasonIdForYear(2030), '2030-31');
+  const league = buildLeagueFromRoster(loadRosterPlayers(), { seed: 5 });
+  assert.equal(league.season.id, '2026-27');
+  assert.equal(league.currentSeason, 2026);
+});
+
+test('runFullSeason 停止推進：中途停止回傳部分摘要、停在當天結束、狀態可存檔、再次呼叫可繼續跑完', () => {
+  const league = buildLeagueFromRoster(loadRosterPlayers(), { seed: 6 });
+  // 停在明星賽之後：前 114 天（10/21–02/11）＋明星賽（currentDate 推到 02/14）＋
+  // 15 天（02/15–03/01；02/12–02/14 為明星賽週空檔，無例行賽），
+  // 第 130 次檢查（03/02 前）喊停，驗證續跑時明星賽不重打
+  let checks = 0;
+  const stopped = runFullSeason(league, createRng(6), { shouldStop: () => ++checks >= 130 });
+  assert.equal(stopped.stoppedEarly, true);
+  assert.equal(league.season.currentDate, '2027-03-01');
+  assert.equal(league.currentSeason, 2026, '未換季');
+  assert.equal(stopped.champion, null);
+  assert.equal(stopped.awards.length, 0);
+  assert.ok(stopped.allStar, '停在明星賽後，部分摘要應含明星賽');
+  assert.ok(stopped.gamesPlayed > 0 && stopped.gamesPlayed < 1230, `部分摘要場數應介於 0 與 1230 之間，實際 ${stopped.gamesPlayed}`);
+  // 狀態一致：已打比賽皆 final、有比分；未打仍為 scheduled
+  const finals = league.games.filter((g) => g.status === 'final');
+  assert.equal(finals.length, stopped.gamesPlayed + 1, 'final 場數＝例行賽已打場數＋1 場明星賽');
+  assert.ok(finals.every((g) => g.homeScore !== null && g.awayScore !== null));
+  assert.ok(league.games.some((g) => g.status === 'scheduled'));
+  const allStarBefore = league.games.find((g) => g.id === 'AS-2026')!;
+  assert.equal(allStarBefore.status, 'final');
+  // 可存檔：序列化 round-trip 後日期與場數不變
+  const restored = deserializeLeague(serializeLeague(league));
+  assert.equal(restored.season.currentDate, '2027-03-01');
+  assert.equal(restored.games.filter((g) => g.status === 'final').length, stopped.gamesPlayed + 1);
+
+  // 再次呼叫可繼續：跑完本季並換季（明星賽不重打：歸檔的 AS-2026 比分與停止前一致）
+  const resumed = runFullSeason(league, createRng(6));
+  assert.equal(resumed.stoppedEarly, false);
+  assert.ok(resumed.champion);
+  assert.equal(league.currentSeason, 2027);
+  assert.equal(league.season.id, '2027-28');
+  const archivedAllStar = league.archivedGames.find((g) => g.id === 'AS-2026')!;
+  assert.equal(archivedAllStar.homeScore, allStarBefore.homeScore);
+  assert.equal(archivedAllStar.awayScore, allStarBefore.awayScore);
+  assert.equal(resumed.allStar?.mvpPlayerId, stopped.allStar?.mvpPlayerId);
+});
+
+test('runFullSeason 決定性：shouldStop 永不觸發時，與不傳該選項結果完全相同', () => {
+  const leagueA = buildLeagueFromRoster(loadRosterPlayers(), { seed: 7 });
+  const leagueB = buildLeagueFromRoster(loadRosterPlayers(), { seed: 7 });
+  const a = runFullSeason(leagueA, createRng(7), { shouldStop: () => false });
+  const b = runFullSeason(leagueB, createRng(7));
+  assert.equal(a.stoppedEarly, false);
+  assert.equal(summaryKey(a), summaryKey(b), 'shouldStop 永不觸發時摘要應與不傳選項完全相同');
 });

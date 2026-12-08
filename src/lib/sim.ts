@@ -88,6 +88,48 @@ function weightedPick<T>(rng: Rng, items: readonly T[], weight: (item: T) => num
 }
 
 /**
+ * 球員綜合能力（球隊強度的一員，見 teamStrength）：
+ * (投籃能力均值 + 防守能力均值) / 2；投籃 = threePoint／midRange／layup／
+ * closeShot／postControl／drivingDunk 六項均值，防守 = interiorDefense／
+ * perimeterDefense 兩項均值。只用與「把球投進、把對手防下來」直接相關的
+ * 能力值——Overall 還含籃板／體能／心理等在模擬裡不主導勝負的成分，
+ * 以 Overall 當強度會低估投籃聯盟最佳的球隊（診斷報告 §6.3：LAL 前 8 人
+ * Overall 僅 82.0，但投籃能力 76.38 為全聯盟最高、例行賽卻多次拿第 1 種子），
+ * 與模擬自身的物理打架；故強度以投籃＋防守複合為準。
+ */
+const SHOOTING_KEYS: Array<keyof Ratings> = ['threePoint', 'midRange', 'layup', 'closeShot', 'postControl', 'drivingDunk'];
+const DEFENSE_KEYS: Array<keyof Ratings> = ['interiorDefense', 'perimeterDefense'];
+
+export function playerStrengthComposite(p: Player): number {
+  let s = 0;
+  for (const k of SHOOTING_KEYS) s += p.ratings[k];
+  const shooting = s / SHOOTING_KEYS.length;
+  let d = 0;
+  for (const k of DEFENSE_KEYS) d += p.ratings[k];
+  const defense = d / DEFENSE_KEYS.length;
+  return (shooting + defense) / 2;
+}
+
+/**
+ * 球隊強度（2026-12-08 季後賽強度修正，見 BALANCE.sim.strengthSlope）：
+ * 輪替前 8 人（依目標分鐘由高到低取 8 人；季後賽輪替本來就是 8 人，
+ * 例行賽 10 人輪替取前 8 人）平均綜合能力。開場算一次，整場不變；
+ * 換人／疲勞不改變它——它是球隊層級的實力，不是場上五人的即時狀態。
+ * 匯出供測試與校準腳本驗證（tests/playoffStrength.test.ts）。
+ */
+export function teamStrength(players: Player[], rotation: RotationPlan): number {
+  const byId = new Map(players.map((p) => [p.id, p]));
+  const ids = [...rotation.starters, ...rotation.benchOrder]
+    .filter((id) => byId.has(id))
+    .sort((a, b) => (rotation.targetMinutes[b] ?? 0) - (rotation.targetMinutes[a] ?? 0) || (a < b ? -1 : 1))
+    .slice(0, 8);
+  if (ids.length === 0) return 75;
+  let sum = 0;
+  for (const id of ids) sum += playerStrengthComposite(byId.get(id)!);
+  return sum / ids.length;
+}
+
+/**
  * 三分出手飽和（2026-12-08 步驟 0，見 BALANCE.sim.threeSaturation）：
  * 單一球員場均三分出手上限約 9–11 顆；傾向本身不動（Curry 0.586／Doncic 0.477 皆為實測值），
  * 模擬端對高三分傾向作邊際遞減——three ≤ threshold 時不動，超過部分 × damp。
@@ -155,6 +197,8 @@ interface TeamState {
   byId: Map<string, Player>;
   /** 每人出手傾向（開場解析一次：有 tendencies 就用，沒有就以 computeTendencies 補算） */
   tendencies: Map<string, PlayerTendencies>;
+  /** 球隊強度（輪替前 8 人平均綜合能力，見 teamStrength）：開場算一次，整場不變 */
+  strength: number;
   onCourt: string[];
   minutes: Map<string, number>; // 浮點分鐘（比賽中累計）
   box: Map<string, PlayerBoxScore>;
@@ -239,8 +283,14 @@ export function canSimulate(plan: RotationPlan): { ok: boolean; issues: string[]
 }
 
 // ------------------------------------------------------------------ 主函式
-export function simulateGame(input: SimGameInput, rng: Rng, opts?: { includePlayByPlay?: boolean }): SimResult {
+export function simulateGame(
+  input: SimGameInput,
+  rng: Rng,
+  opts?: { includePlayByPlay?: boolean; postseason?: boolean },
+): SimResult {
   const includePbp = opts?.includePlayByPlay ?? false;
+  /** 季後賽／附加賽：回合數與命中率依 BALANCE.playoffs.pace／defense 調整（見下） */
+  const postseason = opts?.postseason ?? false;
 
   // 輪替硬性把關：任一隊目標分鐘總和 ≠ 240 就拒絕執行（不靜默湊數、不開打才發現）
   for (const side of [input.home, input.away]) {
@@ -293,8 +343,11 @@ export function simulateGame(input: SimGameInput, rng: Rng, opts?: { includePlay
     clamp((avgSpeed(team) - 75) * 0.2, -BALANCE.sim.possessionsPaceRange, BALANCE.sim.possessionsPaceRange);
 
   const combinedPace = (paceAdj(home) + paceAdj(away)) / 2;
+  // 季後賽回合數：基準回合 × BALANCE.playoffs.pace（<1 打慢，見 config 註解）；
+  // 例行賽 pace 乘數為 1，不動。
+  const paceMult = postseason ? BALANCE.playoffs.pace : 1;
   const targetPossessions = (): number =>
-    clamp(Math.round(BALANCE.sim.possessionsBase + combinedPace + rng.normal(0, 1.5)), 92, 106);
+    clamp(Math.round(BALANCE.sim.possessionsBase * paceMult + combinedPace + rng.normal(0, 1.5)), 92, 106);
 
   /** 把整場回合數拆到四節（帶雜訊，第四節補足總和） */
   const splitQuarters = (total: number): number[] => {
@@ -612,6 +665,11 @@ export function simulateGame(input: SimGameInput, rng: Rng, opts?: { includePlay
       }
 
       // 正常出手：命中率 = 基準 ＋ 出手者能力 － 防守者能力 ＋ 穩定性 － 疲勞 ＋ 主場
+      //   ＋ 球隊強度差（2026-12-08 季後賽強度修正，見 BALANCE.sim.strengthSlope）：
+      //   兩隊輪替前 8 人平均綜合能力之差 × strengthSlope，強隊每次出手命中率
+      //   直接提高、弱隊降低——球隊實力至此才真正有一條「球隊級」傳導鏈，
+      //   不再只靠逐回合個人能力斜率滲透。雙向對稱（強隊 +δ、弱隊 −δ），
+      //   聯盟平均 FG% 不變，只拉開強弱隊的分差與勝率。
       const skill = avgEff(currentShooter, shotSkillKeys(playType), off);
       const defSkill = effRating(defender, defSkillKey(playType), def.minutes.get(defender.id)!, def.input.isBackToBack);
       const cons = effRating(currentShooter, 'offensiveConsistency', off.minutes.get(currentShooter.id)!, off.input.isBackToBack);
@@ -619,8 +677,13 @@ export function simulateGame(input: SimGameInput, rng: Rng, opts?: { includePlay
         + (skill - 75) * BALANCE.sim.shotSkillSlope
         - (defSkill - 75) * BALANCE.sim.defenseSlope
         + (cons - 75) * 0.001
-        - fatiguePenalty(off.minutes.get(currentShooter.id)!, off.input.isBackToBack) * 0.002;
+        - fatiguePenalty(off.minutes.get(currentShooter.id)!, off.input.isBackToBack) * 0.002
+        + (off.strength - def.strength) * BALANCE.sim.strengthSlope;
       if (off.isHome) pMake += BALANCE.sim.homeFgBoost;
+      // 季後賽防守加成：命中率 ×(1 − BALANCE.playoffs.defense)，見 config 註解；
+      // 只在季後賽／附加賽生效（postseason 由 playPostseasonGame 傳入），
+      // 例行賽不動。罰球不受影響（季後賽罰球命中率與例行賽相近是真實寫照）。
+      if (postseason) pMake *= 1 - BALANCE.playoffs.defense;
       // 垃圾時間：第三節起領先 ≥20 分的進攻方收手，命中率打折（見 BALANCE.sim.garbageTime）。
       if (q >= BALANCE.sim.garbageTime.minQuarter && off.score - def.score >= BALANCE.sim.garbageTime.leadThreshold) {
         pMake *= 1 - BALANCE.sim.garbageTime.leadShotPenalty;
@@ -861,7 +924,8 @@ function makeTeamState(input: SimTeamInput, isHome: boolean): TeamState {
     if (!minutes.has(id)) minutes.set(id, 0);
   }
   return {
-    input, isHome, byId, tendencies, onCourt: [...input.rotation.starters],
+    input, isHome, byId, tendencies, strength: teamStrength(input.players, input.rotation),
+    onCourt: [...input.rotation.starters],
     minutes, box: new Map(), score: 0, possessions: 0, quarterStartScore: 0,
   };
 }

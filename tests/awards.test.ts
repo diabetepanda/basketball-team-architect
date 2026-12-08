@@ -198,6 +198,27 @@ test('ROY：只取當年新秀；二年級生（draftYear 上一年）即使數�
   assert.ok(!roy.candidates.some((c) => c.playerId === 'E1-p0'));
 });
 
+test('ROY：無符合資格新秀時票選單帶狀態字串（不只寫「從缺」），新秀隊亦同', () => {
+  const base = buildBase(); // 預設無新秀（draftYear 皆 null）
+  const ballots = selectAwards(toInput(base));
+  const roy = ballots.find((b) => b.type === 'ROY')!;
+  assert.equal(roy.winnerPlayerId, null);
+  assert.equal(roy.candidates.length, 0);
+  assert.equal(roy.note, '無符合資格新秀（選秀於階段 6 開放）');
+  for (const type of ['AllRookie1', 'AllRookie2'] as const) {
+    const b = ballots.find((x) => x.type === type)!;
+    assert.equal(b.candidates.length, 0);
+    assert.equal(b.note, '無符合資格新秀（選秀於階段 6 開放）');
+  }
+  // 有新秀時不應有 note
+  const base2 = buildBase();
+  const rookie = mkPlayer('E3-rook', 'E3', 80, 'SG', { draftYear: 2026, draftPick: 5, yearsInTeam: 0, age: 19, stats2025_26: null });
+  base2.players.push(rookie);
+  base2.lines.push(mkLine('E3-rook', 'E3', { ppg: 20, rpg: 4, apg: 4 }));
+  const ballots2 = selectAwards(toInput(base2));
+  assert.equal(ballots2.find((b) => b.type === 'ROY')!.note, undefined);
+});
+
 // ------------------------------------------------------------------ DPOY
 
 test('DPOY：抄截＋阻攻＋防守能力值勝出', () => {
