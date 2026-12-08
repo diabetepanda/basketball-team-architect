@@ -42231,7 +42231,7 @@
       "pool": "gLeague",
       "gleagueTeam": "Windy City Bulls",
       "nbaRights": null,
-      "dataNotes": "G League 球員（Windy City Bulls）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算",
+      "dataNotes": "G League 球員（Windy City Bulls）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算",
       "ratings": {
         "closeShot": 79,
         "midRange": 75,
@@ -42266,9 +42266,9 @@
         "defensiveConsistency": 68,
         "intangibles": 68
       },
-      "overall": 83,
+      "overall": 74,
       "overallSource": "estimated",
-      "potential": 86,
+      "potential": 77,
       "dataSource": "estimated"
     },
     {
@@ -42311,7 +42311,7 @@
       "pool": "gLeague",
       "gleagueTeam": "Raptors 905",
       "nbaRights": null,
-      "dataNotes": "G League 球員（Raptors 905）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算",
+      "dataNotes": "G League 球員（Raptors 905）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算",
       "ratings": {
         "closeShot": 86,
         "midRange": 80,
@@ -42346,9 +42346,9 @@
         "defensiveConsistency": 67,
         "intangibles": 68
       },
-      "overall": 83,
+      "overall": 74,
       "overallSource": "estimated",
-      "potential": 86,
+      "potential": 77,
       "dataSource": "estimated"
     },
     {
@@ -42390,7 +42390,7 @@
       "contractType": "twoWay",
       "gleagueTeam": "Windy City Bulls",
       "nbaRights": "Chicago Bulls (two-way)",
-      "dataNotes": "G League 球員（Windy City Bulls）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算；Chicago Bulls (two-way) 持有 NBA 權利；2K 名單顯示為 CHI 雙向合約，已移入該隊名單；年薪未查到，暫以底薪估算",
+      "dataNotes": "G League 球員（Windy City Bulls）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算；Chicago Bulls (two-way) 持有 NBA 權利；2K 名單顯示為 CHI 雙向合約，已移入該隊名單；年薪未查到，暫以底薪估算",
       "ratings": {
         "closeShot": 75,
         "midRange": 72,
@@ -42470,7 +42470,7 @@
       "pool": "gLeague",
       "gleagueTeam": "Coachella Valley Lakers",
       "nbaRights": "Miami Heat (two-way)",
-      "dataNotes": "G League 球員（Coachella Valley Lakers）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算；Miami Heat (two-way) 持有 NBA 權利",
+      "dataNotes": "G League 球員（Coachella Valley Lakers）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算；Miami Heat (two-way) 持有 NBA 權利",
       "ratings": {
         "closeShot": 73,
         "midRange": 71,
@@ -42505,9 +42505,9 @@
         "defensiveConsistency": 68,
         "intangibles": 68
       },
-      "overall": 82,
+      "overall": 74,
       "overallSource": "estimated",
-      "potential": 85,
+      "potential": 77,
       "dataSource": "estimated"
     },
     {
@@ -42550,7 +42550,7 @@
       "pool": "gLeague",
       "gleagueTeam": "Stockton Kings",
       "nbaRights": "Houston Rockets (two-way)",
-      "dataNotes": "G League 球員（Stockton Kings）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算；Houston Rockets (two-way) 持有 NBA 權利",
+      "dataNotes": "G League 球員（Stockton Kings）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算；Houston Rockets (two-way) 持有 NBA 權利",
       "ratings": {
         "closeShot": 76,
         "midRange": 73,
@@ -42585,9 +42585,9 @@
         "defensiveConsistency": 69,
         "intangibles": 68
       },
-      "overall": 80,
+      "overall": 73,
       "overallSource": "estimated",
-      "potential": 87,
+      "potential": 80,
       "dataSource": "estimated"
     },
     {
@@ -42629,7 +42629,7 @@
       "contractType": "twoWay",
       "gleagueTeam": "Iowa Wolves",
       "nbaRights": "Minnesota Timberwolves (two-way)",
-      "dataNotes": "G League 球員（Iowa Wolves）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算；Minnesota Timberwolves (two-way) 持有 NBA 權利；2K 名單顯示為 MIN 雙向合約，已移入該隊名單；年薪未查到，暫以底薪估算",
+      "dataNotes": "G League 球員（Iowa Wolves）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算；Minnesota Timberwolves (two-way) 持有 NBA 權利；2K 名單顯示為 MIN 雙向合約，已移入該隊名單；年薪未查到，暫以底薪估算",
       "ratings": {
         "closeShot": 85,
         "midRange": 79,
@@ -42709,7 +42709,7 @@
       "pool": "gLeague",
       "gleagueTeam": "Delaware Blue Coats",
       "nbaRights": null,
-      "dataNotes": "G League 球員（Delaware Blue Coats）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算",
+      "dataNotes": "G League 球員（Delaware Blue Coats）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算",
       "ratings": {
         "closeShot": 76,
         "midRange": 71,
@@ -42744,89 +42744,9 @@
         "defensiveConsistency": 67,
         "intangibles": 68
       },
-      "overall": 78,
+      "overall": 72,
       "overallSource": "estimated",
-      "potential": 81,
-      "dataSource": "estimated"
-    },
-    {
-      "id": "GL-jd-davison",
-      "teamId": null,
-      "name": "J.D. Davison",
-      "nameZh": "J.D.·戴維森",
-      "position": "PG",
-      "secondaryPositions": [],
-      "jersey": null,
-      "age": 24,
-      "heightCm": 191,
-      "weightKg": 88,
-      "wingspanCm": null,
-      "hand": null,
-      "nationality": "unknown",
-      "draftYear": null,
-      "draftPick": null,
-      "yearsInTeam": 0,
-      "stats2025_26": {
-        "apg": 3.4,
-        "bpg": 0.7,
-        "fgPct": 0.5,
-        "ftPct": 0.667,
-        "gp": 5,
-        "mpg": 35.5,
-        "ppg": 12.6,
-        "rpg": 3.3,
-        "spg": 0.9,
-        "threePct": 0.29
-      },
-      "contract": null,
-      "salary2026_27": null,
-      "contractYearsRemaining": null,
-      "playerOption": false,
-      "teamOption": false,
-      "noTradeClause": false,
-      "guaranteed": false,
-      "contractType": "freeAgent",
-      "pool": "gLeague",
-      "gleagueTeam": "Osceola Magic",
-      "nbaRights": "Orlando Magic (Exhibit 10)",
-      "dataNotes": "G League 球員（Osceola Magic）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算；Orlando Magic (Exhibit 10) 持有 NBA 權利",
-      "ratings": {
-        "closeShot": 80,
-        "midRange": 76,
-        "threePoint": 62,
-        "freeThrow": 82,
-        "layup": 82,
-        "standingDunk": 47,
-        "drivingDunk": 62,
-        "postControl": 51,
-        "hands": 74,
-        "ballHandle": 84,
-        "speedWithBall": 82,
-        "passingAccuracy": 82,
-        "passingVision": 81,
-        "passingIQ": 80,
-        "interiorDefense": 60,
-        "perimeterDefense": 75,
-        "steal": 59,
-        "block": 51,
-        "helpDefenseIQ": 70,
-        "lateralQuickness": 76,
-        "offensiveRebound": 49,
-        "defensiveRebound": 53,
-        "speed": 78,
-        "acceleration": 78,
-        "strength": 55,
-        "vertical": 68,
-        "stamina": 91,
-        "hustle": 74,
-        "durability": 48,
-        "offensiveConsistency": 75,
-        "defensiveConsistency": 66,
-        "intangibles": 68
-      },
-      "overall": 83,
-      "overallSource": "estimated",
-      "potential": 90,
+      "potential": 75,
       "dataSource": "estimated"
     },
     {
@@ -42869,7 +42789,7 @@
       "pool": "gLeague",
       "gleagueTeam": "Texas Legends",
       "nbaRights": null,
-      "dataNotes": "G League 球員（Texas Legends）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算",
+      "dataNotes": "G League 球員（Texas Legends）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算",
       "ratings": {
         "closeShot": 68,
         "midRange": 67,
@@ -42904,9 +42824,9 @@
         "defensiveConsistency": 68,
         "intangibles": 68
       },
-      "overall": 80,
+      "overall": 73,
       "overallSource": "estimated",
-      "potential": 83,
+      "potential": 76,
       "dataSource": "estimated"
     },
     {
@@ -42948,7 +42868,7 @@
       "contractType": "twoWay",
       "gleagueTeam": "Salt Lake City Stars",
       "nbaRights": "Utah Jazz (two-way)",
-      "dataNotes": "G League 球員（Salt Lake City Stars）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算；Utah Jazz (two-way) 持有 NBA 權利；2K 名單顯示為 UTA 雙向合約，已移入該隊名單；年薪未查到，暫以底薪估算",
+      "dataNotes": "G League 球員（Salt Lake City Stars）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算；Utah Jazz (two-way) 持有 NBA 權利；2K 名單顯示為 UTA 雙向合約，已移入該隊名單；年薪未查到，暫以底薪估算",
       "ratings": {
         "closeShot": 77,
         "midRange": 73,
@@ -43027,7 +42947,7 @@
       "contractType": "twoWay",
       "gleagueTeam": "Delaware Blue Coats",
       "nbaRights": "Philadelphia 76ers (two-way)",
-      "dataNotes": "G League 球員（Delaware Blue Coats）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算；Philadelphia 76ers (two-way) 持有 NBA 權利；2K 名單顯示為 PHI 雙向合約，已移入該隊名單；年薪未查到，暫以底薪估算",
+      "dataNotes": "G League 球員（Delaware Blue Coats）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算；Philadelphia 76ers (two-way) 持有 NBA 權利；2K 名單顯示為 PHI 雙向合約，已移入該隊名單；年薪未查到，暫以底薪估算",
       "ratings": {
         "closeShot": 72,
         "midRange": 71,
@@ -43106,7 +43026,7 @@
       "contractType": "twoWay",
       "gleagueTeam": "Valley Suns",
       "nbaRights": "Phoenix Suns (two-way)",
-      "dataNotes": "G League 球員（Valley Suns）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算；Phoenix Suns (two-way) 持有 NBA 權利；2K 名單顯示為 PHX 雙向合約，已移入該隊名單；年薪未查到，暫以底薪估算",
+      "dataNotes": "G League 球員（Valley Suns）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算；Phoenix Suns (two-way) 持有 NBA 權利；2K 名單顯示為 PHX 雙向合約，已移入該隊名單；年薪未查到，暫以底薪估算",
       "ratings": {
         "closeShot": 85,
         "midRange": 74,
@@ -43186,7 +43106,7 @@
       "pool": "gLeague",
       "gleagueTeam": "Stockton Kings",
       "nbaRights": null,
-      "dataNotes": "G League 球員（Stockton Kings）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算",
+      "dataNotes": "G League 球員（Stockton Kings）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算",
       "ratings": {
         "closeShot": 80,
         "midRange": 74,
@@ -43221,9 +43141,9 @@
         "defensiveConsistency": 68,
         "intangibles": 68
       },
-      "overall": 79,
+      "overall": 72,
       "overallSource": "estimated",
-      "potential": 82,
+      "potential": 75,
       "dataSource": "estimated"
     },
     {
@@ -43266,7 +43186,7 @@
       "pool": "gLeague",
       "gleagueTeam": "Sioux Falls Skyforce",
       "nbaRights": "Miami Heat (Exhibit 10)",
-      "dataNotes": "G League 球員（Sioux Falls Skyforce）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算；Miami Heat (Exhibit 10) 持有 NBA 權利",
+      "dataNotes": "G League 球員（Sioux Falls Skyforce）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算；Miami Heat (Exhibit 10) 持有 NBA 權利",
       "ratings": {
         "closeShot": 75,
         "midRange": 73,
@@ -43301,9 +43221,9 @@
         "defensiveConsistency": 69,
         "intangibles": 68
       },
-      "overall": 79,
+      "overall": 72,
       "overallSource": "estimated",
-      "potential": 82,
+      "potential": 75,
       "dataSource": "estimated"
     },
     {
@@ -43346,7 +43266,7 @@
       "pool": "gLeague",
       "gleagueTeam": "Rip City Remix",
       "nbaRights": null,
-      "dataNotes": "G League 球員（Rip City Remix）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算",
+      "dataNotes": "G League 球員（Rip City Remix）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算",
       "ratings": {
         "closeShot": 81,
         "midRange": 77,
@@ -43381,9 +43301,9 @@
         "defensiveConsistency": 67,
         "intangibles": 68
       },
-      "overall": 85,
+      "overall": 75,
       "overallSource": "estimated",
-      "potential": 92,
+      "potential": 82,
       "dataSource": "estimated"
     },
     {
@@ -43426,7 +43346,7 @@
       "pool": "gLeague",
       "gleagueTeam": "Cleveland Charge",
       "nbaRights": "Sacramento Kings (signed Feb 2026; current status unconfirmed)",
-      "dataNotes": "G League 球員（Cleveland Charge）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算；Sacramento Kings (signed Feb 2026; current status unconfirmed) 持有 NBA 權利",
+      "dataNotes": "G League 球員（Cleveland Charge）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算；Sacramento Kings (signed Feb 2026; current status unconfirmed) 持有 NBA 權利",
       "ratings": {
         "closeShot": 73,
         "midRange": 70,
@@ -43461,9 +43381,9 @@
         "defensiveConsistency": 67,
         "intangibles": 68
       },
-      "overall": 81,
+      "overall": 73,
       "overallSource": "estimated",
-      "potential": 84,
+      "potential": 76,
       "dataSource": "estimated"
     },
     {
@@ -43506,7 +43426,7 @@
       "pool": "gLeague",
       "gleagueTeam": "Rio Grande Valley Vipers",
       "nbaRights": null,
-      "dataNotes": "G League 球員（Rio Grande Valley Vipers）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算",
+      "dataNotes": "G League 球員（Rio Grande Valley Vipers）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算",
       "ratings": {
         "closeShot": 66,
         "midRange": 66,
@@ -43541,9 +43461,9 @@
         "defensiveConsistency": 69,
         "intangibles": 68
       },
-      "overall": 81,
+      "overall": 73,
       "overallSource": "estimated",
-      "potential": 88,
+      "potential": 80,
       "dataSource": "estimated"
     },
     {
@@ -43585,7 +43505,7 @@
       "contractType": "twoWay",
       "gleagueTeam": "Santa Cruz Warriors",
       "nbaRights": "Golden State Warriors (two-way)",
-      "dataNotes": "G League 球員（Santa Cruz Warriors）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算；Golden State Warriors (two-way) 持有 NBA 權利；2K 名單顯示為 GSW 雙向合約，已移入該隊名單；年薪未查到，暫以底薪估算",
+      "dataNotes": "G League 球員（Santa Cruz Warriors）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算；Golden State Warriors (two-way) 持有 NBA 權利；2K 名單顯示為 GSW 雙向合約，已移入該隊名單；年薪未查到，暫以底薪估算",
       "ratings": {
         "closeShot": 72,
         "midRange": 70,
@@ -43664,7 +43584,7 @@
       "contractType": "twoWay",
       "gleagueTeam": "Wisconsin Herd",
       "nbaRights": "Milwaukee Bucks (two-way)",
-      "dataNotes": "G League 球員（Wisconsin Herd）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算；Milwaukee Bucks (two-way) 持有 NBA 權利；2K 名單顯示為 MIL 雙向合約，已移入該隊名單；年薪未查到，暫以底薪估算",
+      "dataNotes": "G League 球員（Wisconsin Herd）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算；Milwaukee Bucks (two-way) 持有 NBA 權利；2K 名單顯示為 MIL 雙向合約，已移入該隊名單；年薪未查到，暫以底薪估算",
       "ratings": {
         "closeShot": 76,
         "midRange": 73,
@@ -43743,7 +43663,7 @@
       "contractType": "twoWay",
       "gleagueTeam": "Rip City Remix",
       "nbaRights": "Portland Trail Blazers (two-way)",
-      "dataNotes": "G League 球員（Rip City Remix）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算；Portland Trail Blazers (two-way) 持有 NBA 權利；2K 名單顯示為 POR 雙向合約，已移入該隊名單；年薪未查到，暫以底薪估算",
+      "dataNotes": "G League 球員（Rip City Remix）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算；Portland Trail Blazers (two-way) 持有 NBA 權利；2K 名單顯示為 POR 雙向合約，已移入該隊名單；年薪未查到，暫以底薪估算",
       "ratings": {
         "closeShot": 70,
         "midRange": 69,
@@ -43822,7 +43742,7 @@
       "contractType": "twoWay",
       "gleagueTeam": "Wisconsin Herd",
       "nbaRights": "Milwaukee Bucks (two-way)",
-      "dataNotes": "G League 球員（Wisconsin Herd）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算；Milwaukee Bucks (two-way) 持有 NBA 權利；2K 名單顯示為 MIL 雙向合約，已移入該隊名單；年薪未查到，暫以底薪估算",
+      "dataNotes": "G League 球員（Wisconsin Herd）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算；Milwaukee Bucks (two-way) 持有 NBA 權利；2K 名單顯示為 MIL 雙向合約，已移入該隊名單；年薪未查到，暫以底薪估算",
       "ratings": {
         "closeShot": 86,
         "midRange": 75,
@@ -43902,7 +43822,7 @@
       "pool": "gLeague",
       "gleagueTeam": "Raptors 905",
       "nbaRights": "Toronto Raptors (two-way)",
-      "dataNotes": "G League 球員（Raptors 905）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算；Toronto Raptors (two-way) 持有 NBA 權利",
+      "dataNotes": "G League 球員（Raptors 905）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算；Toronto Raptors (two-way) 持有 NBA 權利",
       "ratings": {
         "closeShot": 73,
         "midRange": 69,
@@ -43937,9 +43857,9 @@
         "defensiveConsistency": 68,
         "intangibles": 68
       },
-      "overall": 76,
+      "overall": 71,
       "overallSource": "estimated",
-      "potential": 79,
+      "potential": 74,
       "dataSource": "estimated"
     },
     {
@@ -43981,7 +43901,7 @@
       "contractType": "twoWay",
       "gleagueTeam": "Motor City Cruise",
       "nbaRights": "Detroit Pistons (two-way)",
-      "dataNotes": "G League 球員（Motor City Cruise）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算；Detroit Pistons (two-way) 持有 NBA 權利；2K 名單顯示為 DET 雙向合約，已移入該隊名單；年薪未查到，暫以底薪估算",
+      "dataNotes": "G League 球員（Motor City Cruise）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算；Detroit Pistons (two-way) 持有 NBA 權利；2K 名單顯示為 DET 雙向合約，已移入該隊名單；年薪未查到，暫以底薪估算",
       "ratings": {
         "closeShot": 90,
         "midRange": 77,
@@ -44060,7 +43980,7 @@
       "contractType": "twoWay",
       "gleagueTeam": "Stockton Kings",
       "nbaRights": "Sacramento Kings (two-way)",
-      "dataNotes": "G League 球員（Stockton Kings）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算；Sacramento Kings (two-way) 持有 NBA 權利；2K 名單顯示為 SAC 雙向合約，已移入該隊名單；年薪未查到，暫以底薪估算",
+      "dataNotes": "G League 球員（Stockton Kings）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算；Sacramento Kings (two-way) 持有 NBA 權利；2K 名單顯示為 SAC 雙向合約，已移入該隊名單；年薪未查到，暫以底薪估算",
       "ratings": {
         "closeShot": 68,
         "midRange": 67,
@@ -44140,7 +44060,7 @@
       "pool": "gLeague",
       "gleagueTeam": "Motor City Cruise",
       "nbaRights": "Detroit Pistons (two-way)",
-      "dataNotes": "G League 球員（Motor City Cruise）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算；Detroit Pistons (two-way) 持有 NBA 權利",
+      "dataNotes": "G League 球員（Motor City Cruise）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算；Detroit Pistons (two-way) 持有 NBA 權利",
       "ratings": {
         "closeShot": 80,
         "midRange": 76,
@@ -44175,9 +44095,9 @@
         "defensiveConsistency": 67,
         "intangibles": 68
       },
-      "overall": 79,
+      "overall": 72,
       "overallSource": "estimated",
-      "potential": 82,
+      "potential": 75,
       "dataSource": "estimated"
     },
     {
@@ -44220,7 +44140,7 @@
       "pool": "gLeague",
       "gleagueTeam": "Capital City Go-Go",
       "nbaRights": "Washington Wizards (Exhibit 10)",
-      "dataNotes": "G League 球員（Capital City Go-Go）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算；Washington Wizards (Exhibit 10) 持有 NBA 權利",
+      "dataNotes": "G League 球員（Capital City Go-Go）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算；Washington Wizards (Exhibit 10) 持有 NBA 權利",
       "ratings": {
         "closeShot": 84,
         "midRange": 64,
@@ -44255,9 +44175,9 @@
         "defensiveConsistency": 68,
         "intangibles": 68
       },
-      "overall": 74,
+      "overall": 70,
       "overallSource": "estimated",
-      "potential": 74,
+      "potential": 70,
       "dataSource": "estimated"
     },
     {
@@ -44300,7 +44220,7 @@
       "pool": "gLeague",
       "gleagueTeam": "Mexico City Capitanes",
       "nbaRights": null,
-      "dataNotes": "G League 球員（Mexico City Capitanes）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算",
+      "dataNotes": "G League 球員（Mexico City Capitanes）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算",
       "ratings": {
         "closeShot": 74,
         "midRange": 72,
@@ -44335,9 +44255,9 @@
         "defensiveConsistency": 69,
         "intangibles": 68
       },
-      "overall": 78,
+      "overall": 72,
       "overallSource": "estimated",
-      "potential": 81,
+      "potential": 75,
       "dataSource": "estimated"
     },
     {
@@ -44379,7 +44299,7 @@
       "contractType": "twoWay",
       "gleagueTeam": "Greensboro Swarm",
       "nbaRights": "Charlotte Hornets (two-way)",
-      "dataNotes": "G League 球員（Greensboro Swarm）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算；Charlotte Hornets (two-way) 持有 NBA 權利；2K 名單顯示為 CHA 雙向合約，已移入該隊名單；年薪未查到，暫以底薪估算",
+      "dataNotes": "G League 球員（Greensboro Swarm）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算；Charlotte Hornets (two-way) 持有 NBA 權利；2K 名單顯示為 CHA 雙向合約，已移入該隊名單；年薪未查到，暫以底薪估算",
       "ratings": {
         "closeShot": 90,
         "midRange": 77,
@@ -44458,7 +44378,7 @@
       "contractType": "twoWay",
       "gleagueTeam": "Osceola Magic",
       "nbaRights": "Orlando Magic (two-way)",
-      "dataNotes": "G League 球員（Osceola Magic）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算；Orlando Magic (two-way) 持有 NBA 權利；2K 名單顯示為 ORL 雙向合約，已移入該隊名單；年薪未查到，暫以底薪估算",
+      "dataNotes": "G League 球員（Osceola Magic）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算；Orlando Magic (two-way) 持有 NBA 權利；2K 名單顯示為 ORL 雙向合約，已移入該隊名單；年薪未查到，暫以底薪估算",
       "ratings": {
         "closeShot": 89,
         "midRange": 67,
@@ -44537,7 +44457,7 @@
       "contractType": "twoWay",
       "gleagueTeam": "Cleveland Charge",
       "nbaRights": "Cleveland Cavaliers (two-way)",
-      "dataNotes": "G League 球員（Cleveland Charge）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算；Cleveland Cavaliers (two-way) 持有 NBA 權利；2K 名單顯示為 CLE 雙向合約，已移入該隊名單；年薪未查到，暫以底薪估算",
+      "dataNotes": "G League 球員（Cleveland Charge）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算；Cleveland Cavaliers (two-way) 持有 NBA 權利；2K 名單顯示為 CLE 雙向合約，已移入該隊名單；年薪未查到，暫以底薪估算",
       "ratings": {
         "closeShot": 88,
         "midRange": 76,
@@ -44617,7 +44537,7 @@
       "pool": "gLeague",
       "gleagueTeam": "Long Island Nets",
       "nbaRights": null,
-      "dataNotes": "G League 球員（Long Island Nets）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算",
+      "dataNotes": "G League 球員（Long Island Nets）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算",
       "ratings": {
         "closeShot": 78,
         "midRange": 69,
@@ -44652,9 +44572,9 @@
         "defensiveConsistency": 68,
         "intangibles": 68
       },
-      "overall": 75,
+      "overall": 70,
       "overallSource": "estimated",
-      "potential": 78,
+      "potential": 73,
       "dataSource": "estimated"
     },
     {
@@ -44696,7 +44616,7 @@
       "contractType": "twoWay",
       "gleagueTeam": "Salt Lake City Stars",
       "nbaRights": "Utah Jazz (two-way)",
-      "dataNotes": "G League 球員（Salt Lake City Stars）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算；Utah Jazz (two-way) 持有 NBA 權利；2K 名單顯示為 UTA 雙向合約，已移入該隊名單；年薪未查到，暫以底薪估算",
+      "dataNotes": "G League 球員（Salt Lake City Stars）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算；Utah Jazz (two-way) 持有 NBA 權利；2K 名單顯示為 UTA 雙向合約，已移入該隊名單；年薪未查到，暫以底薪估算",
       "ratings": {
         "closeShot": 75,
         "midRange": 71,
@@ -44776,7 +44696,7 @@
       "pool": "gLeague",
       "gleagueTeam": "Valley Suns",
       "nbaRights": null,
-      "dataNotes": "G League 球員（Valley Suns）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算",
+      "dataNotes": "G League 球員（Valley Suns）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算",
       "ratings": {
         "closeShot": 68,
         "midRange": 67,
@@ -44811,9 +44731,9 @@
         "defensiveConsistency": 68,
         "intangibles": 68
       },
-      "overall": 80,
+      "overall": 73,
       "overallSource": "estimated",
-      "potential": 87,
+      "potential": 80,
       "dataSource": "estimated"
     },
     {
@@ -44856,7 +44776,7 @@
       "pool": "gLeague",
       "gleagueTeam": "Cleveland Charge",
       "nbaRights": null,
-      "dataNotes": "G League 球員（Cleveland Charge）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算",
+      "dataNotes": "G League 球員（Cleveland Charge）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算",
       "ratings": {
         "closeShot": 66,
         "midRange": 66,
@@ -44891,9 +44811,9 @@
         "defensiveConsistency": 68,
         "intangibles": 68
       },
-      "overall": 82,
+      "overall": 74,
       "overallSource": "estimated",
-      "potential": 85,
+      "potential": 77,
       "dataSource": "estimated"
     },
     {
@@ -44936,7 +44856,7 @@
       "pool": "gLeague",
       "gleagueTeam": "Raptors 905",
       "nbaRights": null,
-      "dataNotes": "G League 球員（Raptors 905）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算",
+      "dataNotes": "G League 球員（Raptors 905）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算",
       "ratings": {
         "closeShot": 72,
         "midRange": 71,
@@ -44971,9 +44891,9 @@
         "defensiveConsistency": 66,
         "intangibles": 68
       },
-      "overall": 79,
+      "overall": 72,
       "overallSource": "estimated",
-      "potential": 82,
+      "potential": 75,
       "dataSource": "estimated"
     },
     {
@@ -45015,7 +44935,7 @@
       "contractType": "twoWay",
       "gleagueTeam": "Capital City Go-Go",
       "nbaRights": "Washington Wizards (two-way)",
-      "dataNotes": "G League 球員（Capital City Go-Go）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算；Washington Wizards (two-way) 持有 NBA 權利；2K 名單顯示為 WAS 雙向合約，已移入該隊名單；年薪未查到，暫以底薪估算",
+      "dataNotes": "G League 球員（Capital City Go-Go）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算；Washington Wizards (two-way) 持有 NBA 權利；2K 名單顯示為 WAS 雙向合約，已移入該隊名單；年薪未查到，暫以底薪估算",
       "ratings": {
         "closeShot": 65,
         "midRange": 65,
@@ -45095,7 +45015,7 @@
       "pool": "gLeague",
       "gleagueTeam": "Sioux Falls Skyforce",
       "nbaRights": null,
-      "dataNotes": "G League 球員（Sioux Falls Skyforce）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算",
+      "dataNotes": "G League 球員（Sioux Falls Skyforce）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算",
       "ratings": {
         "closeShot": 99,
         "midRange": 74,
@@ -45130,9 +45050,9 @@
         "defensiveConsistency": 67,
         "intangibles": 68
       },
-      "overall": 74,
+      "overall": 70,
       "overallSource": "estimated",
-      "potential": 77,
+      "potential": 73,
       "dataSource": "estimated"
     },
     {
@@ -45175,7 +45095,7 @@
       "pool": "gLeague",
       "gleagueTeam": "Sioux Falls Skyforce",
       "nbaRights": "Miami Heat (Exhibit 10, waived Oct 2026)",
-      "dataNotes": "G League 球員（Sioux Falls Skyforce）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算；Miami Heat (Exhibit 10, waived Oct 2026) 持有 NBA 權利",
+      "dataNotes": "G League 球員（Sioux Falls Skyforce）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算；Miami Heat (Exhibit 10, waived Oct 2026) 持有 NBA 權利",
       "ratings": {
         "closeShot": 59,
         "midRange": 61,
@@ -45210,9 +45130,9 @@
         "defensiveConsistency": 68,
         "intangibles": 68
       },
-      "overall": 77,
+      "overall": 71,
       "overallSource": "estimated",
-      "potential": 80,
+      "potential": 74,
       "dataSource": "estimated"
     },
     {

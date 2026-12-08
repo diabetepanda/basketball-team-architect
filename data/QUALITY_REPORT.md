@@ -1,7 +1,7 @@
 # 名單品質報告（階段 1）
 
-產生時間：2026-12-08T01:45:06.679Z
-球員總數：586
+產生時間：2026-12-08T04:48:54.323Z
+球員總數：585
 
 | 球隊 | 人數 | 總薪資 | 狀態 | 年薪未知人數 | 最高 OVR |
 |---|---|---|---|---|---|
@@ -40,19 +40,19 @@
 
 ## 能力值分布
 
-- Overall 中位數 76，最高 98，最低 67
-- OVR ≥ 90：25 人；80–89：122 人；70–79：389 人；<70：50 人
+- Overall 中位數 75，最高 98，最低 67
+- OVR ≥ 90：25 人；80–89：111 人；70–79：399 人；<70：50 人
 - 全部能力值皆為「估算」（見 src/lib/ratings.ts 換算方法），非官方數據。
 
 ## 自由球員池／G League 池（2026-12-07）
 
-- 自由球員 36 人，最高 OVR Bruce Brown 79；G League 22 人，最高 OVR Mark Sears 85。
-- 自由球員以 NBA 2025-26 數據換算；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；兩池球員體重以位置 BMI 估算，皆標「估算」。
-- 排除：Batum 已在快艇名單內；Sochan／Orlando Robinson／Trey Alexander 兩池同名，保留自由球員版（NBA 數據）。
+- 自由球員 36 人，最高 OVR Bruce Brown 79；G League 21 人，最高 OVR Mark Sears 75。
+- 自由球員以 NBA 2025-26 數據換算；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間，Sears 85→75）；兩池球員體重以位置 BMI 估算，皆標「估算」。
+- 排除：Batum 已在快艇名單內；Sochan／Orlando Robinson／Trey Alexander／J.D. Davison 兩池同名，保留自由球員版（NBA 數據），Davison 的 G League 版已自來源檔移除。
 
 ## 2K Overall 採用（2026-12-08）
 
-- Overall 採用 2K 公開評分 527 人（標「2K」），我方估算 59 人（標「估算」）；細項能力值皆為我方估算。
-- 全聯盟 Overall 分布：93+ 13 人；85–92 46 人；76–84 252 人；68–75 274 人；60–67 1 人。
+- Overall 採用 2K 公開評分 527 人（標「2K」），我方估算 58 人（標「估算」）；細項能力值皆為我方估算。
+- 全聯盟 Overall 分布：93+ 13 人；85–92 45 人；76–84 234 人；68–75 292 人；60–67 1 人。
 - 前 20 名：Victor Wembanyama 98、Giannis Antetokounmpo 97、Luka Doncic 97、Shai Gilgeous-Alexander 97、Cade Cunningham 95、Jalen Brunson 95、Nikola Jokic 95、Stephen Curry 95、Anthony Edwards 95、Jayson Tatum 94、Karl-Anthony Towns 93、Tyrese Maxey 93、Kawhi Leonard 93、Donovan Mitchell 92、Anthony Davis 92、Kevin Durant 92、Devin Booker 92、Jaylen Brown 91、Scottie Barnes 91、Cooper Flagg 91。
 - 2K 名單補入 59 人（板凳末端／雙向／新秀），皆為雙向合約、年薪以雙向薪資估算；Batum 未出現在 2K 快艇名單上，依「不要更動球隊」指示保留在快艇，Overall 為估算。

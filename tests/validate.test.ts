@@ -121,18 +121,24 @@ test('薪資檢查：三條線判斷正確（2026-27 官方數字）', () => {
   assert.equal(under.underFloor, true);
 });
 
-test('自由球員池／G League 池：74 人、teamId 皆 null、無重複 id、G League 折算合理（2026-12-07）', () => {
+test('自由球員池／G League 池：73 人、teamId 皆 null、無重複 id、G League 折算合理（2026-12-07；2026-12-08 移除重複的 Davison 並壓縮 G League Overall）', () => {
   const d = JSON.parse(readFileSync('data/roster-2026-27.json', 'utf8'));
-  assert.equal(d.players.length, 586, `總人數應為 586（527＋2K 補入 59），實際 ${d.players.length}`);
+  assert.equal(d.players.length, 585, `總人數應為 585（527＋2K 補入 59，減重複的 Davison 1 人），實際 ${d.players.length}`);
   const pool = d.players.filter((p: any) => p.teamId == null);
-  assert.equal(pool.length, 58, `池內人數應為 58（74 減 16 名依 2K 名單移入球隊），實際 ${pool.length}`);
+  assert.equal(pool.length, 57, `池內人數應為 57（77 減 Batum、3 名兩池同名、16 名依 2K 名單移入球隊），實際 ${pool.length}`);
   assert.equal(pool.filter((p: any) => p.pool === 'freeAgent').length, 36, '自由球員應為 36 人（37 減 Batum）');
-  assert.equal(pool.filter((p: any) => p.pool === 'gLeague').length, 22, 'G League 應為 22 人（38 減 16 名依 2K 名單移入球隊）');
+  assert.equal(pool.filter((p: any) => p.pool === 'gLeague').length, 21, 'G League 應為 21 人（40 減 3 名兩池同名再減 16 名依 2K 名單移入球隊）');
   assert.equal(new Set(d.players.map((p: any) => p.id)).size, d.players.length, '全聯盟 id 不可重複');
   assert.equal(d.players.filter((p: any) => p.name === 'Nicolas Batum').length, 1, 'Batum 只應出現一次（快艇）');
+  // Davison 只應出現一次（自由球員版，NBA 數據）；G League 版 "J.D. Davison" 已自來源檔移除
+  const davisons = d.players.filter((p: any) => p.name.replace(/\./g, '') === 'JD Davison');
+  assert.equal(davisons.length, 1, `Davison 只應出現一次，實際 ${davisons.length}`);
+  assert.equal(davisons[0].pool, 'freeAgent', '留下的 Davison 應為自由球員版');
   assert.ok(pool.every((p: any) => p.dataSource === 'estimated' && p.contractType === 'freeAgent'), '池內球員皆為 estimated／freeAgent');
   const gl = pool.filter((p: any) => p.pool === 'gLeague');
-  assert.ok(Math.max(...gl.map((p: any) => p.overall)) < 90, `G League 折算後最高 OVR 應 < 90，實際 ${Math.max(...gl.map((p: any) => p.overall))}`);
+  assert.ok(Math.max(...gl.map((p: any) => p.overall)) <= 75, `G League 壓縮後最高 OVR 應 ≤ 75，實際 ${Math.max(...gl.map((p: any) => p.overall))}`);
+  const sears = pool.find((p: any) => p.name === 'Mark Sears');
+  assert.equal(sears.overall, 75, `Sears 公式 85 壓縮後應為 75，實際 ${sears.overall}`);
   const whitehead = pool.find((p: any) => p.name === 'Dariq Whitehead');
   assert.ok(whitehead.overall < 85, `Whitehead 6 場小樣本 OVR ${whitehead.overall} 應 < 85`);
 });
@@ -154,7 +160,7 @@ test('2K Overall 採用：Kessler／Sexton／Pritchard 對上 2K 值並標 2K；
   const adopted = d.players.filter((p: any) => p.overallSource === '2K').length;
   assert.equal(adopted, 527, `採用 2K 的應為 527 人（452 名單＋59 補入＋16 名 G League 移入球隊），實際 ${adopted}`);
   const estimated = d.players.filter((p: any) => p.overallSource === 'estimated').length;
-  assert.equal(estimated, 59, `估算的應為 59 人（自由球員 36＋G League 22＋Batum），實際 ${estimated}`);
+  assert.equal(estimated, 58, `估算的應為 58 人（自由球員 36＋G League 21＋Batum），實際 ${estimated}`);
   // 依 2K 名單移入球隊的 G League 球員：不得再留在自由池子裡
   const moved = d.players.filter((p: any) => p.teamId != null && (p.dataNotes ?? '').includes('已移入該隊名單'));
   assert.equal(moved.length, 16, `依 2K 移入球隊的應為 16 人，實際 ${moved.length}`);

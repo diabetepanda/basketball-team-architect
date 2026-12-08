@@ -176,28 +176,6 @@
     "statsSource": "gleague"
   },
   {
-    "age": 24,
-    "gleagueTeam": "Osceola Magic",
-    "heightCm": 191,
-    "id": "GL-jd-davison",
-    "name": "J.D. Davison",
-    "nbaRights": "Orlando Magic (Exhibit 10)",
-    "position": "PG",
-    "stats": {
-      "apg": 6.8,
-      "bpg": 1.4,
-      "fgPct": 0.5,
-      "ftPct": 0.667,
-      "gp": 5,
-      "mpg": 35.5,
-      "ppg": 25.2,
-      "rpg": 6.6,
-      "spg": 1.8,
-      "threePct": 0.29
-    },
-    "statsSource": "gleague"
-  },
-  {
     "age": 26,
     "gleagueTeam": "Texas Legends",
     "heightCm": 203,

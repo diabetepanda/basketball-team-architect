@@ -46,6 +46,11 @@ console.log(`raw 球員數：東 ${Array.isArray(east) ? east.length : '?'} / �
 
 // ---- 自由球員池＋G League 池（2026-12-07 研究，見 research_notes/basketball-sim-phase1/） ----
 // 規則：(1) 已在 30 隊名單內者跳過（Batum）；(2) 兩池同名者保留自由球員版（NBA 數據較可信）；
+//     比對時姓名先正規化（去小數點、壓空白），否則 "J.D. Davison" 與 "JD Davison" 會被當成兩人——
+//     2026-12-08 查證兩者確為同一人（皆 PG、24 歲、Alabama 出身的塞爾提克雙向後衛；
+//     自由球員版上季效力 HOU 有 NBA 出賽，G League 版為 Orlando Exhibit 10 效力 Osceola，
+//     時間線銜接；身高 185／191 只是 6'1" 與 6'3" 兩種公開登錄，見 free-agents-notes.md），
+//     已從 data/gleague-2026-27.json 移除 G League 版，只留自由球員版；
 // (3) G League 數據強度低於 NBA，計分數據 ×0.5 折算後再換算，命中率不動
 // （×0.7 實測仍讓 G League 刷子衝到 88，等同聯盟前 30 名球星，明顯高估；
 //  0.5 是發展聯盟數據轉 NBA 的常用折算區間，且折算後最高約 80，符合雙向／邊緣輪替定位）；
@@ -62,18 +67,20 @@ const discountStats = (s: any) => {
   return o;
 };
 const keptFaNames = new Set<string>();
+// 姓名正規化（去小數點、壓空白）："J.D. Davison" 與 "JD Davison" 應視為同一人
+const poolName = (s: string) => String(s).toLowerCase().replace(/\./g, '').replace(/\s+/g, ' ').trim();
 const poolPlayers: any[] = [];
 for (const f of faRaw) {
   if (rosterNames.has(String(f.name).toLowerCase())) { console.log(`  跳過自由球員 ${f.name}：已在 30 隊名單內`); continue; }
-  keptFaNames.add(String(f.name).toLowerCase());
+  keptFaNames.add(poolName(f.name));
   poolPlayers.push({ id: f.id, teamId: null, name: f.name, nameZh: null, position: f.position, secondaryPositions: [], jersey: null, age: f.age, heightCm: f.heightCm, weightKg: estWeight(f.position, f.heightCm), wingspanCm: null, hand: null, nationality: 'unknown', draftYear: null, draftPick: null, yearsInTeam: 0, stats2025_26: f.stats2025_26, contract: null, salary2026_27: null, contractYearsRemaining: null, playerOption: false, teamOption: false, noTradeClause: false, guaranteed: false, contractType: 'freeAgent', pool: 'freeAgent', gleagueTeam: null, nbaRights: null, dataNotes: `自由球員（2026-12-07）；上季效力 ${f.lastTeam}；以 NBA 2025-26 數據換算；要價未公開；體重以位置 BMI 估算` });
 }
 for (const g of glRaw) {
-  const nm = String(g.name).toLowerCase();
-  if (rosterNames.has(nm)) { console.log(`  跳過 G League ${g.name}：已在 30 隊名單內`); continue; }
+  const nm = poolName(g.name);
+  if (rosterNames.has(String(g.name).toLowerCase())) { console.log(`  跳過 G League ${g.name}：已在 30 隊名單內`); continue; }
   if (keptFaNames.has(nm)) { console.log(`  跳過 G League ${g.name}：自由球員池已有同名球員，保留 NBA 數據版本`); continue; }
   const stats = g.statsSource === 'gleague' ? discountStats(g.stats) : g.stats;
-  poolPlayers.push({ id: g.id, teamId: null, name: g.name, nameZh: null, position: g.position, secondaryPositions: [], jersey: null, age: g.age, heightCm: g.heightCm, weightKg: estWeight(g.position, g.heightCm), wingspanCm: null, hand: null, nationality: 'unknown', draftYear: null, draftPick: null, yearsInTeam: 0, stats2025_26: stats, contract: null, salary2026_27: null, contractYearsRemaining: null, playerOption: false, teamOption: false, noTradeClause: false, guaranteed: false, contractType: 'freeAgent', pool: 'gLeague', gleagueTeam: g.gleagueTeam ?? null, nbaRights: g.nbaRights ?? null, dataNotes: `G League 球員（${g.gleagueTeam ?? '球隊未確認'}）；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；體重以位置 BMI 估算${g.nbaRights ? `；${g.nbaRights} 持有 NBA 權利` : ''}` });
+  poolPlayers.push({ id: g.id, teamId: null, name: g.name, nameZh: null, position: g.position, secondaryPositions: [], jersey: null, age: g.age, heightCm: g.heightCm, weightKg: estWeight(g.position, g.heightCm), wingspanCm: null, hand: null, nationality: 'unknown', draftYear: null, draftPick: null, yearsInTeam: 0, stats2025_26: stats, contract: null, salary2026_27: null, contractYearsRemaining: null, playerOption: false, teamOption: false, noTradeClause: false, guaranteed: false, contractType: 'freeAgent', pool: 'gLeague', gleagueTeam: g.gleagueTeam ?? null, nbaRights: g.nbaRights ?? null, dataNotes: `G League 球員（${g.gleagueTeam ?? '球隊未確認'}）；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間）；體重以位置 BMI 估算${g.nbaRights ? `；${g.nbaRights} 持有 NBA 權利` : ''}` });
 }
 console.log(`自由球員池 ${poolPlayers.filter((p) => p.pool === 'freeAgent').length} 人／G League 池 ${poolPlayers.filter((p) => p.pool === 'gLeague').length} 人`);
 
@@ -162,6 +169,16 @@ const enriched = [...rawPlayers, ...poolPlayers, ...missingPlayers].map((p: any)
   if (p.contractType === 'freeAgent') {
     const { ratings, overall } = enrichPlayer({ position: p.position, age: p.age, stats2025_26: p.stats2025_26 ?? null, ratings: p.ratings ?? null });
     const adopted = adopt2k(overall);
+    // G League 池公式 Overall 壓縮（2026-12-08）：G League 數據即使 ×0.5 折算，
+    // 公式 Overall 仍衝到 85（Mark Sears），等同聯盟先發等級，明顯高估——
+    // G League 球員至多是邊緣輪替，不應落在先發／全明星區間。
+    // 只壓「公式估算」的池內球員：線性對照進 67–75（輪替區間），
+    // overall_gl = 67 + (formula - 69) × 0.5，四捨五入後夾在 60–75（Sears 85→75）；
+    // 依 2K 名單移入球隊的 16 人採 2K Overall 不動（已非池內球員）；自由球員池不動。
+    if (p.pool === 'gLeague' && adopted.overallSource === 'estimated') {
+      const compressed = Math.min(75, Math.max(60, Math.round(67 + (adopted.overall - 69) * 0.5)));
+      return { ...p, nameZh, ratings, overall: compressed, overallSource: 'estimated' as const, potential: estimatePotential(compressed, p.age), dataSource: 'estimated', dataNotes: p.dataNotes ?? null, salary2026_27: null };
+    }
     return { ...p, nameZh, ratings, ...adopted, dataSource: 'estimated', dataNotes: p.dataNotes ?? null, salary2026_27: null };
   }
   const { ratings, overall } = enrichPlayer({ position: p.position, age: p.age, stats2025_26: p.stats2025_26 ?? null, ratings: p.ratings ?? null });
@@ -213,8 +230,8 @@ const topOf = (ps: any[]) => ps.length ? [...ps].sort((a: any, b: any) => b.over
 const faTop = topOf(faPool), glTop = topOf(glPool);
 lines.push('', '## 自由球員池／G League 池（2026-12-07）', '');
 lines.push(`- 自由球員 ${faPool.length} 人，最高 OVR ${faTop ? `${faTop.name} ${faTop.overall}` : '—'}；G League ${glPool.length} 人，最高 OVR ${glTop ? `${glTop.name} ${glTop.overall}` : '—'}。`);
-lines.push('- 自由球員以 NBA 2025-26 數據換算；G League 數據經 ×0.5 強度折算後換算，Overall 可能高估；兩池球員體重以位置 BMI 估算，皆標「估算」。');
-lines.push('- 排除：Batum 已在快艇名單內；Sochan／Orlando Robinson／Trey Alexander 兩池同名，保留自由球員版（NBA 數據）。');
+lines.push('- 自由球員以 NBA 2025-26 數據換算；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間，Sears 85→75）；兩池球員體重以位置 BMI 估算，皆標「估算」。');
+lines.push('- 排除：Batum 已在快艇名單內；Sochan／Orlando Robinson／Trey Alexander／J.D. Davison 兩池同名，保留自由球員版（NBA 數據），Davison 的 G League 版已自來源檔移除。');
 const band = (o: number) => o >= 93 ? '93+' : o >= 85 ? '85–92' : o >= 76 ? '76–84' : o >= 68 ? '68–75' : '60–67';
 const bandCount = (b: string) => enriched.filter((p: any) => band(p.overall) === b).length;
 const top20 = [...enriched].sort((a: any, b: any) => b.overall - a.overall).slice(0, 20);
