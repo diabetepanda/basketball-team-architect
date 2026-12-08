@@ -1,0 +1,205 @@
+/**
+ * 輪替（簡易版，階段 2）
+ * ============================================================
+ * - 先發：每個位置 PG/SG/SF/PF/C 各取該位置 Overall 最高者（可用主位置或
+ *   副位置涵蓋，不重複用人；某位置無人選時取剩餘 Overall 最高者補）。
+ * - 替補：取剩下 Overall 最高的 5 人，共 10 人輪替。
+ * - 目標分鐘：先發 30–36、替補 8–22，總和剛好 240（整數分鐘，
+ *   先發多、替補少，依 Overall 微調）。
+ */
+import type { Player, Position } from '../types.ts';
+
+export interface RotationPlan {
+  starters: string[];
+  benchOrder: string[];
+  targetMinutes: Record<string, number>;
+}
+
+const POSITIONS: Position[] = ['PG', 'SG', 'SF', 'PF', 'C'];
+const TOTAL_MINUTES = 240;
+const STARTER_MIN = 30;
+const STARTER_MAX = 36;
+const BENCH_MIN = 8;
+const BENCH_MAX = 22;
+const PLAYER_MIN = 0;
+const PLAYER_MAX = 48;
+
+/** 依 Overall 由高到低排，Overall 相同時依 id 排序（結果可重現） */
+function byOverallDesc(a: Player, b: Player): number {
+  return b.overall - a.overall || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+}
+
+function canPlayPosition(p: Player, pos: Position): boolean {
+  return p.position === pos || (p.secondaryPositions ?? []).includes(pos);
+}
+
+/**
+ * 產生一隊的預設輪替。
+ * @param players 一隊的標準名單（通常 15 人）
+ */
+export function defaultRotation(players: Player[]): RotationPlan {
+  const sorted = [...players].sort(byOverallDesc);
+  const used = new Set<string>();
+  const starters: string[] = [];
+
+  for (const pos of POSITIONS) {
+    // 先找主打該位置者，再找能兼打者，最後用剩餘最高者補
+    const pick =
+      sorted.find(p => !used.has(p.id) && p.position === pos) ??
+      sorted.find(p => !used.has(p.id) && canPlayPosition(p, pos)) ??
+      sorted.find(p => !used.has(p.id));
+    if (pick) {
+      starters.push(pick.id);
+      used.add(pick.id);
+    }
+  }
+
+  const benchOrder = sorted
+    .filter(p => !used.has(p.id))
+    .slice(0, 5)
+    .map(p => p.id);
+
+  const rotationIds = [...starters, ...benchOrder];
+  const byId = new Map(players.map(p => [p.id, p]));
+  const targetMinutes = allocateMinutes(
+    rotationIds.map(id => ({
+      id,
+      starter: starters.includes(id),
+      overall: byId.get(id)?.overall ?? 0,
+    })),
+  );
+
+  return { starters, benchOrder, targetMinutes };
+}
+
+interface MinuteItem {
+  id: string;
+  starter: boolean;
+  overall: number;
+}
+
+/**
+ * 依 Overall 權重分配整數分鐘，總和剛好等於 240。
+ * 先用角色區間（先發 30–36、替補 8–22）試；區間內湊不出總和時
+ * （例如輪替人數不足），放寬到每人 0–48 再試一次。
+ */
+function allocateMinutes(items: MinuteItem[]): Record<string, number> {
+  const byRole = tryAllocate(items, false);
+  if (byRole) return byRole;
+  const widened = tryAllocate(items, true);
+  if (widened) return widened;
+  // 極端退路（球員少於 5 人、連 0–48 都湊不出 240 時）：平均分配後取整，
+  // 總和可能不足 240，validateTargetMinutes 會指出問題，不在此靜默造假。
+  const out: Record<string, number> = {};
+  const each = Math.min(PLAYER_MAX, Math.floor(TOTAL_MINUTES / Math.max(items.length, 1)));
+  for (const it of items) out[it.id] = each;
+  return out;
+}
+
+/** 單次分配嘗試：最大餘數法取整 → 夾取到區間 → 逐分鐘修補總和；湊不出來回傳 null。 */
+function tryAllocate(items: MinuteItem[], widen: boolean): Record<string, number> | null {
+  const n = items.length;
+  if (n === 0) return null;
+  const mins = items.map(it => (widen ? PLAYER_MIN : it.starter ? STARTER_MIN : BENCH_MIN));
+  const maxs = items.map(it => (widen ? PLAYER_MAX : it.starter ? STARTER_MAX : BENCH_MAX));
+  const sumMin = mins.reduce((a, b) => a + b, 0);
+  const sumMax = maxs.reduce((a, b) => a + b, 0);
+  if (TOTAL_MINUTES < sumMin || TOTAL_MINUTES > sumMax) return null;
+
+  // 權重：先發 Overall × 1.6、替補 Overall × 1，Overall 越高分越多
+  const weights = items.map(it => it.overall * (it.starter ? 1.6 : 1));
+  const weightSum = weights.reduce((a, b) => a + b, 0) || 1;
+  const raw = weights.map(w => (TOTAL_MINUTES * w) / weightSum);
+  const alloc = raw.map(r => Math.floor(r));
+  let left = TOTAL_MINUTES - alloc.reduce((a, b) => a + b, 0);
+  // 餘數最大的先補 1 分鐘（餘數相同時 Overall 高者先）
+  const byRemainder = raw
+    .map((r, i) => ({ i, frac: r - Math.floor(r), overall: items[i].overall }))
+    .sort((a, b) => b.frac - a.frac || b.overall - a.overall);
+  for (const { i } of byRemainder) {
+    if (left <= 0) break;
+    alloc[i]++;
+    left--;
+  }
+  // 夾取到區間
+  for (let i = 0; i < n; i++) {
+    alloc[i] = Math.min(maxs[i], Math.max(mins[i], alloc[i]));
+  }
+  // 逐分鐘修補總和（加分給權重最高且未滿者，扣分從權重最低且高於下限者扣）
+  let diff = TOTAL_MINUTES - alloc.reduce((a, b) => a + b, 0);
+  let guard = 0;
+  while (diff !== 0 && guard++ < 10000) {
+    if (diff > 0) {
+      const cands = items
+        .map((it, i) => ({ i, w: weights[i] }))
+        .filter(c => alloc[c.i] < maxs[c.i])
+        .sort((a, b) => b.w - a.w || (items[a.i].id < items[b.i].id ? -1 : 1));
+      if (cands.length === 0) return null;
+      alloc[cands[0].i]++;
+      diff--;
+    } else {
+      const cands = items
+        .map((it, i) => ({ i, w: weights[i] }))
+        .filter(c => alloc[c.i] > mins[c.i])
+        .sort((a, b) => a.w - b.w || (items[a.i].id < items[b.i].id ? -1 : 1));
+      if (cands.length === 0) return null;
+      alloc[cands[0].i]--;
+      diff++;
+    }
+  }
+  if (diff !== 0) return null;
+  const out: Record<string, number> = {};
+  for (let i = 0; i < n; i++) out[items[i].id] = alloc[i];
+  return out;
+}
+
+/**
+ * 驗證目標分鐘是否合法，回傳錯誤字串陣列（空陣列＝通過）。
+ * 檢查：總和等於 240、每人 0–48 分鐘（整數、無負值）、
+ * 有傳 playerIds 時再檢查無重複名單、無未知球員。
+ */
+export function validateTargetMinutes(
+  targetMinutes: Record<string, number>,
+  playerIds?: string[],
+): string[] {
+  const errors: string[] = [];
+  if (!targetMinutes || typeof targetMinutes !== 'object') {
+    return ['目標分鐘必須是物件'];
+  }
+  let sum = 0;
+  for (const [id, minutes] of Object.entries(targetMinutes)) {
+    if (typeof minutes !== 'number' || !Number.isFinite(minutes)) {
+      errors.push(`球員 ${id} 的分鐘數不是有效數字`);
+      continue;
+    }
+    if (!Number.isInteger(minutes)) {
+      errors.push(`球員 ${id} 的分鐘數必須為整數（實際為 ${minutes}）`);
+    }
+    if (minutes < PLAYER_MIN) {
+      errors.push(`球員 ${id} 的分鐘數為負值（${minutes}）`);
+    }
+    if (minutes > PLAYER_MAX) {
+      errors.push(`球員 ${id} 的分鐘數 ${minutes} 超過上限 ${PLAYER_MAX}`);
+    }
+    sum += minutes;
+  }
+  if (sum !== TOTAL_MINUTES) {
+    errors.push(`目標分鐘總和應為 ${TOTAL_MINUTES}，實際為 ${sum}`);
+  }
+  if (playerIds) {
+    const seen = new Set<string>();
+    for (const id of playerIds) {
+      if (seen.has(id)) errors.push(`球員 ${id} 在名單中重複`);
+      seen.add(id);
+    }
+    for (const id of Object.keys(targetMinutes)) {
+      if (!seen.has(id)) errors.push(`未知球員 ${id}：不在名單中`);
+    }
+  }
+  return errors;
+}
+
+/** 查某球員在輪替計畫中的目標分鐘；不在輪替內為 0。 */
+export function minutesForPlayer(plan: RotationPlan, playerId: string): number {
+  return plan.targetMinutes[playerId] ?? 0;
+}

@@ -1,0 +1,703 @@
+/**
+ * 回合制比賽模擬（階段 2）
+ * ============================================================
+ * 用法：simulateGame(input, rng, { includePlayByPlay })。
+ * - 回合制：每節先依 BALANCE.sim.possessionsBase 決定兩隊回合數，
+ *   再逐回合模擬（持球 → 傳球／失誤 → 出手 → 籃板 → 犯規罰球 → 換人）。
+ * - 亂數只用傳入的 Rng（createRng），絕不用 Math.random，
+ *   同一種子、同一輸入 → 完全同一結果。
+ * - 能力值一律用 32 項細項 ratings；Overall 只用於持球權重與換人優先順序。
+ * - 主場優勢以主隊命中率微幅加成實現，不直接加分。
+ * - 所有平衡係數皆在 BALANCE.sim（src/config.ts），本檔不留散落常數；
+ *   僅 QUARTER_MINUTES（NBA 規則 12 分鐘）與 MIN_QUARTER_REMAINING_FOR_SUB_SEC
+ *   （換人防呆下限）留在本檔，因其為規則／實作常數而非調校係數。
+ */
+
+import { BALANCE } from '../config.ts';
+import type { Game, GameEvent, Player, PlayerBoxScore, Position, Ratings } from '../types.ts';
+import type { Rng } from './rng.ts';
+
+// ------------------------------------------------------------------ 規則／實作常數（非調校係數，留在本檔）
+/** 單節分鐘數（NBA 規則） */
+const QUARTER_MINUTES = 12;
+/** 換人時本節剩餘時間少於此秒數就不換人（避免球員只上場幾秒、box score 只有 0 分鐘） */
+const MIN_QUARTER_REMAINING_FOR_SUB_SEC = 60;
+
+// ------------------------------------------------------------------ 輸入／輸出型別
+export interface RotationPlan {
+  starters: string[];
+  benchOrder: string[];
+  targetMinutes: Record<string, number>;
+}
+
+export interface SimTeamInput {
+  teamId: string;
+  players: Player[];
+  rotation: RotationPlan;
+  isBackToBack: boolean;
+}
+
+export interface SimGameInput {
+  gameId: string;
+  date: string;
+  season: number;
+  home: SimTeamInput;
+  away: SimTeamInput;
+}
+
+export interface SimResult {
+  game: Game;
+  playByPlay: string[];
+}
+
+// ------------------------------------------------------------------ 內部型別與小工具
+type PlayType = 'three' | 'midRange' | 'drive' | 'post';
+
+const POSITION_ORDER: Position[] = ['PG', 'SG', 'SF', 'PF', 'C'];
+
+const PLAY_TYPE_ZH: Record<PlayType, string> = {
+  three: '三分',
+  midRange: '中距離跳投',
+  drive: '切入上籃',
+  post: '低位單打',
+};
+
+function clamp(v: number, min: number, max: number): number {
+  return v < min ? min : v > max ? v : v;
+}
+
+/** 依權重隨機挑一個（權重皆為 0 時退回均勻挑選） */
+function weightedPick<T>(rng: Rng, items: readonly T[], weight: (item: T) => number): T {
+  let total = 0;
+  for (const item of items) total += Math.max(0, weight(item));
+  if (total <= 0) return rng.pick(items);
+  let r = rng.next() * total;
+  for (const item of items) {
+    r -= Math.max(0, weight(item));
+    if (r <= 0) return item;
+  }
+  return items[items.length - 1];
+}
+
+interface TeamState {
+  input: SimTeamInput;
+  isHome: boolean;
+  byId: Map<string, Player>;
+  onCourt: string[];
+  minutes: Map<string, number>; // 浮點分鐘（比賽中累計）
+  box: Map<string, PlayerBoxScore>;
+  score: number;
+  possessions: number;
+  quarterStartScore: number;
+}
+
+function emptyBox(playerId: string): PlayerBoxScore {
+  return {
+    playerId, minutes: 0, points: 0, rebounds: 0, assists: 0, steals: 0, blocks: 0,
+    turnovers: 0, fouls: 0, fgMade: 0, fgAtt: 0, threeMade: 0, threeAtt: 0,
+    ftMade: 0, ftAtt: 0, offReb: 0, defReb: 0, plusMinus: 0,
+  };
+}
+
+/**
+ * 疲勞扣減（能力值等效點數）：每打滿 10 分鐘扣 fatiguePer10Min，
+ * 上限 fatigueMaxPenalty；背靠背第二場全隊額外扣 backToBackPenalty。
+ */
+function fatiguePenalty(minutesPlayed: number, isBackToBack: boolean): number {
+  const p = Math.min(BALANCE.sim.fatigueMaxPenalty, (minutesPlayed / 10) * BALANCE.sim.fatiguePer10Min);
+  return p + (isBackToBack ? BALANCE.sim.backToBackPenalty : 0);
+}
+
+/** 考慮疲勞與背靠背後的等效能力值 */
+function effRating(player: Player, key: keyof Ratings, minutesPlayed: number, isBackToBack: boolean): number {
+  return clamp(player.ratings[key] - fatiguePenalty(minutesPlayed, isBackToBack), 25, 99);
+}
+
+/**
+ * 浮點分鐘轉整數分鐘（最大餘數法），保證總和精確等於 total；
+ * 有上場（> 0 分鐘）者至少記 1 分鐘，避免 box score 漏列。
+ */
+function toIntMinutes(floats: Map<string, number>, total: number): Map<string, number> {
+  const ids = [...floats.keys()].filter(id => floats.get(id)! > 0);
+  const base = new Map<string, number>();
+  let sum = 0;
+  for (const id of ids) {
+    let b = Math.floor(floats.get(id)!);
+    if (b < 1) b = 1;
+    base.set(id, b);
+    sum += b;
+  }
+  let rem = total - sum;
+  const byFrac = ids
+    .map(id => ({ id, f: floats.get(id)! - Math.floor(floats.get(id)!) }))
+    .sort((a, b) => b.f - a.f || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  if (rem > 0) {
+    for (let i = 0; i < rem; i++) {
+      const id = byFrac[i % byFrac.length].id;
+      base.set(id, base.get(id)! + 1);
+    }
+  } else if (rem < 0) {
+    const byMin = [...ids].sort((a, b) => base.get(b)! - base.get(a)! || (a.id < b.id ? -1 : 1));
+    let need = -rem;
+    for (const id of byMin) {
+      if (need <= 0) break;
+      const take = Math.min(base.get(id)! - 1, need);
+      if (take > 0) {
+        base.set(id, base.get(id)! - take);
+        need -= take;
+      }
+    }
+  }
+  return base;
+}
+
+// ------------------------------------------------------------------ 主函式
+export function simulateGame(input: SimGameInput, rng: Rng, opts?: { includePlayByPlay?: boolean }): SimResult {
+  const includePbp = opts?.includePlayByPlay ?? false;
+
+  const home = makeTeamState(input.home, true);
+  const away = makeTeamState(input.away, false);
+
+  const events: GameEvent[] = [];
+  const playByPlay: string[] = [];
+  if (includePbp) playByPlay.push('逐回合文字轉播（簡易版，之後加強）');
+  let eventSeq = 0;
+
+  // ---------------------------------------------------------- 轉播工具
+  const quarterZh = (q: number): string =>
+    q <= 4 ? `第${['一', '二', '三', '四'][q - 1]}節` : `延長賽第${q - 4}節`;
+  const clockLabel = (q: number, clockSec: number): string => {
+    const label = q <= 4 ? `Q${q}` : `OT${q - 4}`;
+    const m = Math.floor(clockSec / 60);
+    const s = Math.floor(clockSec % 60);
+    return `${label} ${m}:${String(s).padStart(2, '0')}`;
+  };
+  const logEvent = (
+    type: GameEvent['type'], q: number, clockSec: number, text: string,
+    playerId: string | null, teamId: string | null, points: number,
+  ): void => {
+    if (!includePbp) return;
+    eventSeq += 1;
+    events.push({
+      id: `${input.gameId}-e${eventSeq}`, gameId: input.gameId, quarter: q,
+      clockSec: Math.round(clockSec), type, text, playerId, teamId, points,
+    });
+    playByPlay.push(`${clockLabel(q, clockSec)} ${text}`);
+  };
+
+  // ---------------------------------------------------------- 球隊小工具
+  const avgSpeed = (team: TeamState): number => {
+    const ids = [...team.minutes.keys()];
+    let sum = 0;
+    for (const id of ids) sum += team.byId.get(id)!.ratings.speed;
+    return ids.length ? sum / ids.length : 75;
+  };
+
+  /** 節奏調整：輪替球員平均速度每差 1 點，回合數 ±0.2，上下限 ±possessionsPaceRange */
+  const paceAdj = (team: TeamState): number =>
+    clamp((avgSpeed(team) - 75) * 0.2, -BALANCE.sim.possessionsPaceRange, BALANCE.sim.possessionsPaceRange);
+
+  const combinedPace = (paceAdj(home) + paceAdj(away)) / 2;
+  const targetPossessions = (): number =>
+    clamp(Math.round(BALANCE.sim.possessionsBase + combinedPace + rng.normal(0, 1.5)), 92, 106);
+
+  /** 把整場回合數拆到四節（帶雜訊，第四節補足總和） */
+  const splitQuarters = (total: number): number[] => {
+    const qs = [0, 1, 2, 3].map(() => clamp(Math.round(total / 4 + rng.normal(0, 1.2)), 18, 32));
+    const sum = qs[0] + qs[1] + qs[2] + qs[3];
+    qs[3] = clamp(qs[3] + (total - sum), 15, 35);
+    return qs;
+  };
+
+  /** 單節各回合的時鐘消耗（秒）：先抽 14–24 秒再等比縮放，保證整節剛好打完 */
+  const quarterDurations = (count: number, seconds: number): number[] => {
+    const raw: number[] = [];
+    let sum = 0;
+    for (let i = 0; i < count; i++) {
+      const d = rng.nextFloat(14, 24);
+      raw.push(d);
+      sum += d;
+    }
+    return raw.map(d => (d * seconds) / sum);
+  };
+
+  /** 得分：同時更新球員得分、球隊得分、場上球員正負值 */
+  const addPoints = (scoring: TeamState, defending: TeamState, scorerId: string, pts: number): void => {
+    scoring.box.get(scorerId)!.points += pts;
+    scoring.score += pts;
+    for (const id of scoring.onCourt) scoring.box.get(id)!.plusMinus += pts;
+    for (const id of defending.onCourt) defending.box.get(id)!.plusMinus -= pts;
+  };
+
+  // ---------------------------------------------------------- 選人小工具
+  const onCourtPlayers = (team: TeamState): Player[] => team.onCourt.map(id => team.byId.get(id)!);
+
+  /**
+   * 集中度權重：exp(usageSlope × (能力 − 75))，拉開球星與角色球員的差距。
+   * 線性權重下球星只比角色球員多拿約 3 成球權，得分王僅約 21 分；
+   * 指數權重讓高 Overall／高組織能力的球員真正主導進攻。
+   */
+  const usageWeight = (rating: number): number =>
+    Math.exp(BALANCE.sim.usageSlope * (rating - 75));
+
+  /** 持球者：Overall 高、組織能力（passingVision）高者多持球。
+   * 組織能力以 usageSlope 一半的指數加權（線性 vision/75 會讓側翼分走太多球權，
+   * 主控助攻上不去；全斜率又會讓主控包辦六成以上球權）。 */
+  const pickBallHandler = (team: TeamState): Player =>
+    weightedPick(rng, onCourtPlayers(team), p => usageWeight(p.overall) * Math.exp(BALANCE.sim.usageSlope * 0.5 * (p.ratings.passingVision - 75)));
+
+  /** 傳球後的出手者：得分能力高者優先 */
+  const pickShooter = (team: TeamState, excludeId: string): Player => {
+    const pool = onCourtPlayers(team).filter(p => p.id !== excludeId);
+    const list = pool.length ? pool : onCourtPlayers(team);
+    return weightedPick(rng, list, p => usageWeight(p.overall) * (Math.max(p.ratings.threePoint, p.ratings.midRange, p.ratings.closeShot, p.ratings.layup) / 75));
+  };
+
+  /** 助攻者：組織能力高者優先 */
+  const pickAssister = (team: TeamState, shooterId: string): Player => {
+    const pool = onCourtPlayers(team).filter(p => p.id !== shooterId);
+    const list = pool.length ? pool : onCourtPlayers(team);
+    return weightedPick(rng, list, p => usageWeight(p.ratings.passingVision) * (p.overall / 75));
+  };
+
+  /** 主防者：優先同位置，再依位置距離，能力高者優先 */
+  const pickDefender = (off: TeamState, def: TeamState, shooter: Player, playType: PlayType): Player => {
+    const defKey: keyof Ratings = playType === 'three' || playType === 'midRange' ? 'perimeterDefense' : 'interiorDefense';
+    const shootPosIdx = POSITION_ORDER.indexOf(shooter.position);
+    const candidates = onCourtPlayers(def);
+    candidates.sort((a, b) => {
+      const da = Math.abs(POSITION_ORDER.indexOf(a.position) - shootPosIdx);
+      const db = Math.abs(POSITION_ORDER.indexOf(b.position) - shootPosIdx);
+      if (da !== db) return da - db;
+      const ra = effRating(a, defKey, def.minutes.get(a.id)!, def.input.isBackToBack);
+      const rb = effRating(b, defKey, def.minutes.get(b.id)!, def.input.isBackToBack);
+      return rb - ra;
+    });
+    return candidates[0];
+  };
+
+  /** 籃板者：依籃板能力加權（指數集中，讓頂級長人多搶；見 BALANCE.sim.reboundSlope） */
+  const pickRebounder = (team: TeamState, key: 'offensiveRebound' | 'defensiveRebound'): Player =>
+    weightedPick(rng, onCourtPlayers(team), p => Math.exp(BALANCE.sim.reboundSlope * (effRating(p, key, team.minutes.get(p.id)!, team.input.isBackToBack) - 75)));
+
+  /**
+   * 進攻方式：BALANCE.sim.playTypeWeights 為先驗，再依出手者各項得分能力加權，
+   * 讓射手多投三分、禁區球員多打低位，而不是中鋒亂投三分。
+   * 擋拆後出手再依切入／外線能力分流為切入／三分／中距離。
+   */
+  const pickPlayType = (shooter: Player): PlayType => {
+    const w = BALANCE.sim.playTypeWeights;
+    const s = (v: number): number => v / 75;
+    const skillThree = shooter.ratings.threePoint;
+    const skillMid = shooter.ratings.midRange;
+    const skillDrive = (shooter.ratings.layup + shooter.ratings.drivingDunk) / 2;
+    const skillPost = (shooter.ratings.postControl + shooter.ratings.closeShot) / 2;
+    const weights: Array<[PlayType | 'pickAndRoll', number]> = [
+      ['three', w.three * s(skillThree)],
+      ['midRange', w.midRange * s(skillMid)],
+      ['drive', w.drive * s(skillDrive)],
+      ['post', w.post * s(skillPost)],
+      ['pickAndRoll', w.pickAndRoll * s((skillDrive + skillThree) / 2)],
+    ];
+    const total = weights.reduce((a, [, x]) => a + x, 0);
+    let roll = rng.next() * total;
+    for (const [type, weight] of weights) {
+      roll -= weight;
+      if (roll <= 0) {
+        if (type === 'pickAndRoll') {
+          const sub: Array<[PlayType, number]> = [
+            ['drive', 0.55 * s(skillDrive)],
+            ['three', 0.25 * s(skillThree)],
+            ['midRange', 0.2 * s(skillMid)],
+          ];
+          const subTotal = sub.reduce((a, [, x]) => a + x, 0);
+          let r2 = rng.next() * subTotal;
+          for (const [t, wt] of sub) {
+            r2 -= wt;
+            if (r2 <= 0) return t;
+          }
+          return 'drive';
+        }
+        return type;
+      }
+    }
+    return 'drive';
+  };
+
+  const shotSkillKeys = (playType: PlayType): Array<keyof Ratings> =>
+    playType === 'three' ? ['threePoint']
+    : playType === 'midRange' ? ['midRange']
+    : playType === 'drive' ? ['layup', 'drivingDunk']
+    : ['postControl', 'closeShot'];
+
+  const defSkillKey = (playType: PlayType): keyof Ratings =>
+    playType === 'three' || playType === 'midRange' ? 'perimeterDefense' : 'interiorDefense';
+
+  const avgEff = (p: Player, keys: Array<keyof Ratings>, team: TeamState): number => {
+    let s = 0;
+    for (const k of keys) s += effRating(p, k, team.minutes.get(p.id)!, team.input.isBackToBack);
+    return s / keys.length;
+  };
+
+  /** 罰球一次：回傳是否命中（同時記進 box score） */
+  const shootFreeThrow = (team: TeamState, shooter: Player): boolean => {
+    const b = team.box.get(shooter.id)!;
+    b.ftAtt += 1;
+    const ftSkill = effRating(shooter, 'freeThrow', team.minutes.get(shooter.id)!, team.input.isBackToBack);
+    // 罰球命中率＝能力值對照（ftIntercept + ftSlope × freeThrow，見 BALANCE.sim），
+    // 再扣疲勞，夾在真實 NBA 區間 [ftMin, ftMax] 內。
+    const p = clamp(
+      BALANCE.sim.ftIntercept + ftSkill * BALANCE.sim.ftSlope
+      - fatiguePenalty(team.minutes.get(shooter.id)!, team.input.isBackToBack) * 0.001,
+      BALANCE.sim.ftMin, BALANCE.sim.ftMax,
+    );
+    const made = rng.chance(p);
+    if (made) b.ftMade += 1;
+    return made;
+  };
+
+  /**
+   * 錯失後的籃板：回傳進攻籃板者（可延續同一回合），
+   * 防守籃板或球出界則回傳 null（回合結束）。
+   */
+  const reboundAfterMiss = (o: TeamState, d: TeamState, q: number, clockSec: number): Player | null => {
+    // 球出界：無人搶到籃板
+    if (rng.chance(BALANCE.sim.deadBallRate)) return null;
+    const offAvg = o.onCourt.reduce((s, id) => s + effRating(o.byId.get(id)!, 'offensiveRebound', o.minutes.get(id)!, o.input.isBackToBack), 0) / 5;
+    const defAvg = d.onCourt.reduce((s, id) => s + effRating(d.byId.get(id)!, 'defensiveRebound', d.minutes.get(id)!, d.input.isBackToBack), 0) / 5;
+    const pOreb = clamp(BALANCE.sim.offensiveReboundRate + (offAvg - defAvg) * 0.004, 0.1, 0.45);
+    if (rng.chance(pOreb)) {
+      const reb = pickRebounder(o, 'offensiveRebound');
+      const rb = o.box.get(reb.id)!;
+      rb.offReb += 1;
+      rb.rebounds += 1;
+      logEvent('rebound', q, clockSec, `${reb.name} 搶下進攻籃板`, reb.id, o.input.teamId, 0);
+      return reb;
+    }
+    const reb = pickRebounder(d, 'defensiveRebound');
+    const rb = d.box.get(reb.id)!;
+    rb.defReb += 1;
+    rb.rebounds += 1;
+    return null;
+  };
+
+  // ---------------------------------------------------------- 單一回合
+  const simulatePossession = (off: TeamState, def: TeamState, q: number, clockSec: number): void => {
+    off.possessions += 1;
+    // 場上球員的 box score 列（第一次上場時建立）
+    for (const id of off.onCourt) if (!off.box.has(id)) off.box.set(id, emptyBox(id));
+    for (const id of def.onCourt) if (!def.box.has(id)) def.box.set(id, emptyBox(id));
+
+    // 一般犯規（不中斷回合，只記在犯規者身上）
+    if (rng.chance(BALANCE.sim.nonShootingFoulRate)) {
+      const fouler = rng.pick(onCourtPlayers(def));
+      def.box.get(fouler.id)!.fouls += 1;
+      logEvent('foul', q, clockSec, `${fouler.name} 犯規`, fouler.id, def.input.teamId, 0);
+    }
+
+    // 持球者（依 usage 加權），可能傳球改換出手者（一次傳球）
+    const handler = pickBallHandler(off);
+    let shooter = handler;
+    let passer: Player | null = null;
+    if (rng.chance(BALANCE.sim.passBeforeShotRate)) {
+      shooter = pickShooter(off, handler.id);
+      passer = handler;
+    }
+
+    // 失誤判定（持球者 ballHandle 越高、越不累，失誤越少；對手抄截能力越高，失誤越多）
+    const handlerFatigue = fatiguePenalty(off.minutes.get(handler.id)!, off.input.isBackToBack);
+    const handlerHandle = clamp(handler.ratings.ballHandle - handlerFatigue, 25, 99);
+    const defStealAvg = def.onCourt.reduce((s, id) => s + effRating(def.byId.get(id)!, 'steal', def.minutes.get(id)!, def.input.isBackToBack), 0) / 5;
+    let pTo = BALANCE.sim.turnoverRate
+      * (1 + (75 - handlerHandle) * 0.006)
+      * (1 + (defStealAvg - 75) * 0.003)
+      + handlerFatigue * 0.002;
+    pTo = clamp(pTo, 0.05, 0.28);
+    if (rng.chance(pTo)) {
+      off.box.get(handler.id)!.turnovers += 1;
+      let stealText = '';
+      if (rng.chance(BALANCE.sim.stealShareOfTurnovers)) {
+        const thief = weightedPick(rng, onCourtPlayers(def), p => effRating(p, 'steal', def.minutes.get(p.id)!, def.input.isBackToBack));
+        def.box.get(thief.id)!.steals += 1;
+        stealText = `（抄截：${thief.name}）`;
+      }
+      logEvent('turnover', q, clockSec, `${handler.name} 失誤${stealText}`, handler.id, off.input.teamId, 0);
+      return;
+    }
+
+    // 出手循環（進攻籃板可延續同一回合，補籃多半切入或低位）
+    let chain = 0;
+    let currentShooter = shooter;
+    while (true) {
+      const playType = chain === 0 ? pickPlayType(currentShooter) : rng.chance(0.7) ? 'drive' : 'post';
+      const defender = pickDefender(off, def, currentShooter, playType);
+      const shooterBox = off.box.get(currentShooter.id)!;
+
+      // 阻攻（算一次出手不進，再搶籃板；切入／低位較易被蓋）
+      const pBlock = clamp(BALANCE.sim.blockRate * (effRating(defender, 'block', def.minutes.get(defender.id)!, def.input.isBackToBack) / BALANCE.sim.blockRatingBase) * BALANCE.sim.blockTypeMult[playType], 0, 0.15);
+      if (rng.chance(pBlock)) {
+        shooterBox.fgAtt += 1;
+        if (playType === 'three') shooterBox.threeAtt += 1;
+        def.box.get(defender.id)!.blocks += 1;
+        logEvent('shot', q, clockSec, `${currentShooter.name} ${PLAY_TYPE_ZH[playType]}被 ${defender.name} 阻攻`, currentShooter.id, off.input.teamId, 0);
+        const reb = reboundAfterMiss(off, def, q, clockSec);
+        if (!reb || chain >= BALANCE.sim.maxOffRebChain) return;
+        chain += 1;
+        currentShooter = reb;
+        passer = null;
+        continue;
+      }
+
+      // 投籃犯規（禁區出手較易被犯規）
+      if (rng.chance(BALANCE.sim.shootingFoulRateByType[playType])) {
+        def.box.get(defender.id)!.fouls += 1;
+        const isThree = playType === 'three';
+        if (rng.chance(BALANCE.sim.andOneRate)) {
+          // 加罰：進球算進，再罰一球
+          const pts = isThree ? 3 : 2;
+          shooterBox.fgMade += 1;
+          shooterBox.fgAtt += 1;
+          if (isThree) {
+            shooterBox.threeMade += 1;
+            shooterBox.threeAtt += 1;
+          }
+          addPoints(off, def, currentShooter.id, pts);
+          const ftMade = shootFreeThrow(off, currentShooter);
+          if (ftMade) addPoints(off, def, currentShooter.id, 1);
+          logEvent('shot', q, clockSec, `${currentShooter.name} ${PLAY_TYPE_ZH[playType]}命中，加罰${ftMade ? '命中' : '不進'}`, currentShooter.id, off.input.teamId, pts + (ftMade ? 1 : 0));
+          return;
+        }
+        // 一般投籃犯規：不算出手，罰 2 球（三分出手罰 3 球）
+        const ftCount = isThree ? 3 : 2;
+        let made = 0;
+        for (let i = 0; i < ftCount; i++) if (shootFreeThrow(off, currentShooter)) made += 1;
+        if (made > 0) addPoints(off, def, currentShooter.id, made);
+        if (made < ftCount) {
+          // 最後一罰沒進 → 防守籃板
+          const reb = pickRebounder(def, 'defensiveRebound');
+          const rb = def.box.get(reb.id)!;
+          rb.defReb += 1;
+          rb.rebounds += 1;
+        }
+        logEvent('foul', q, clockSec, `${defender.name} 對 ${currentShooter.name} 投籃犯規，${currentShooter.name} 罰球 ${made} 罰 ${ftCount} 中`, defender.id, def.input.teamId, 0);
+        return;
+      }
+
+      // 正常出手：命中率 = 基準 ＋ 出手者能力 － 防守者能力 ＋ 穩定性 － 疲勞 ＋ 主場
+      const skill = avgEff(currentShooter, shotSkillKeys(playType), off);
+      const defSkill = effRating(defender, defSkillKey(playType), def.minutes.get(defender.id)!, def.input.isBackToBack);
+      const cons = effRating(currentShooter, 'offensiveConsistency', off.minutes.get(currentShooter.id)!, off.input.isBackToBack);
+      let pMake = BALANCE.sim.baseFgPct[playType]
+        + (skill - 75) * BALANCE.sim.shotSkillSlope
+        - (defSkill - 75) * BALANCE.sim.defenseSlope
+        + (cons - 75) * 0.001
+        - fatiguePenalty(off.minutes.get(currentShooter.id)!, off.input.isBackToBack) * 0.002;
+      if (off.isHome) pMake += BALANCE.sim.homeFgBoost;
+      pMake = clamp(pMake, 0.15, 0.8);
+
+      shooterBox.fgAtt += 1;
+      if (playType === 'three') shooterBox.threeAtt += 1;
+      if (rng.chance(pMake)) {
+        const pts = playType === 'three' ? 3 : 2;
+        shooterBox.fgMade += 1;
+        if (playType === 'three') shooterBox.threeMade += 1;
+        addPoints(off, def, currentShooter.id, pts);
+        let assistText = '';
+        if (rng.chance(BALANCE.sim.assistRate)) {
+          const assister = passer ?? pickAssister(off, currentShooter.id);
+          off.box.get(assister.id)!.assists += 1;
+          assistText = `（助攻：${assister.name}）`;
+        }
+        logEvent('shot', q, clockSec, `${currentShooter.name} ${PLAY_TYPE_ZH[playType]}命中${assistText}`, currentShooter.id, off.input.teamId, pts);
+        return;
+      }
+      logEvent('shot', q, clockSec, `${currentShooter.name} ${PLAY_TYPE_ZH[playType]}不進`, currentShooter.id, off.input.teamId, 0);
+      const reb = reboundAfterMiss(off, def, q, clockSec);
+      if (!reb || chain >= BALANCE.sim.maxOffRebChain) return;
+      chain += 1;
+      currentShooter = reb;
+      passer = null;
+    }
+  };
+
+  // ---------------------------------------------------------- 換人
+  /**
+   * 節奏換人：每人應按 targetMinutes / 比賽總分鐘的節奏累計上場時間；
+   * 場上超前最多者與板凳落後最多者差距超過門檻就換人。
+   */
+  const rotationCheck = (team: TeamState, elapsedMin: number, gameLengthMin: number, q: number, quarterRemainingSec: number): void => {
+    if (quarterRemainingSec < MIN_QUARTER_REMAINING_FOR_SUB_SEC) return;
+    // 候選上場者 = 所有不在場上的輪替球員（含先前被換下的先發，不只 benchOrder）
+    const allRotation = [...team.input.rotation.starters, ...team.input.rotation.benchOrder];
+    const offCourt = allRotation.filter(id => !team.onCourt.includes(id));
+    if (offCourt.length === 0) return;
+    const scale = gameLengthMin / 48;
+    const expected = (id: string): number => (team.input.rotation.targetMinutes[id] ?? 0) * scale * (elapsedMin / gameLengthMin);
+    let outId: string | null = null;
+    let outAhead = 0;
+    for (const id of team.onCourt) {
+      const ahead = team.minutes.get(id)! - expected(id);
+      if (ahead > outAhead) {
+        outAhead = ahead;
+        outId = id;
+      }
+    }
+    let inId: string | null = null;
+    let inBehind = 0;
+    for (const id of offCourt) {
+      const behind = expected(id) - team.minutes.get(id)!;
+      if (behind > inBehind) {
+        inBehind = behind;
+        inId = id;
+      }
+    }
+    if (outId && inId && outAhead + inBehind > BALANCE.sim.subPaceThreshold) {
+      const idx = team.onCourt.indexOf(outId);
+      team.onCourt[idx] = inId;
+      const outPlayer = team.byId.get(outId)!;
+      const inPlayer = team.byId.get(inId)!;
+      logEvent('substitution', q, quarterRemainingSec, `換人：${inPlayer.name} 上場，${outPlayer.name} 下場`, inId, team.input.teamId, 0);
+    }
+  };
+
+  // ---------------------------------------------------------- 整場流程
+  const homeTarget = targetPossessions();
+  const awayTarget = targetPossessions();
+  const homeQuarters = splitQuarters(homeTarget);
+  const awayQuarters = splitQuarters(awayTarget);
+
+  let quarter = 1;
+  let elapsedGameMin = 0;
+  const qHomeScores: number[] = [];
+  const qAwayScores: number[] = [];
+
+  while (true) {
+    const isOT = quarter > 4;
+    const otPlayed = Math.max(0, quarter - 4);
+    const gameLengthMin = 48 + BALANCE.sim.overtimeMinutes * otPlayed;
+    const qSeconds = isOT ? BALANCE.sim.overtimeMinutes * 60 : QUARTER_MINUTES * 60;
+    const qIndex = quarter - 1;
+    const qPossHome = isOT
+      ? clamp(Math.round(homeTarget * BALANCE.sim.overtimeMinutes / 48 + rng.normal(0, 1)), 6, 14)
+      : homeQuarters[qIndex];
+    const qPossAway = isOT
+      ? clamp(Math.round(awayTarget * BALANCE.sim.overtimeMinutes / 48 + rng.normal(0, 1)), 6, 14)
+      : awayQuarters[qIndex];
+    const totalPoss = qPossHome + qPossAway;
+    const durations = quarterDurations(totalPoss, qSeconds);
+    home.quarterStartScore = home.score;
+    away.quarterStartScore = away.score;
+
+    let hLeft = qPossHome;
+    let aLeft = qPossAway;
+    let nextIsHome = quarter % 2 === 1;
+    let elapsedInQuarter = 0;
+    for (let i = 0; i < totalPoss; i++) {
+      let isHomePoss: boolean;
+      if (nextIsHome && hLeft > 0) {
+        isHomePoss = true;
+        hLeft -= 1;
+      } else if (!nextIsHome && aLeft > 0) {
+        isHomePoss = false;
+        aLeft -= 1;
+      } else if (hLeft > 0) {
+        isHomePoss = true;
+        hLeft -= 1;
+      } else {
+        isHomePoss = false;
+        aLeft -= 1;
+      }
+      nextIsHome = !nextIsHome;
+
+      const dur = durations[i];
+      const clockSec = qSeconds - elapsedInQuarter;
+      const off = isHomePoss ? home : away;
+      const def = isHomePoss ? away : home;
+      simulatePossession(off, def, quarter, clockSec);
+
+      // 上場時間累計（場上 5 人；第一次上場時才建立 box score 列）
+      const addMin = dur / 60;
+      for (const id of home.onCourt) {
+        if (!home.box.has(id)) home.box.set(id, emptyBox(id));
+        home.minutes.set(id, home.minutes.get(id)! + addMin);
+      }
+      for (const id of away.onCourt) {
+        if (!away.box.has(id)) away.box.set(id, emptyBox(id));
+        away.minutes.set(id, away.minutes.get(id)! + addMin);
+      }
+      elapsedInQuarter += dur;
+      elapsedGameMin += dur / 60;
+
+      const remainingSec = qSeconds - elapsedInQuarter;
+      rotationCheck(home, elapsedGameMin, gameLengthMin, quarter, remainingSec);
+      rotationCheck(away, elapsedGameMin, gameLengthMin, quarter, remainingSec);
+    }
+
+    qHomeScores.push(home.score - home.quarterStartScore);
+    qAwayScores.push(away.score - away.quarterStartScore);
+    if (includePbp) {
+      playByPlay.push(`${quarterZh(quarter)}結束：${home.input.teamId} ${qHomeScores[qIndex]} - ${away.input.teamId} ${qAwayScores[qIndex]}（總比分 ${home.score} - ${away.score}）`);
+    }
+
+    // 第四節（或延長賽）結束且分出勝負就結束；平手打延長賽
+    if (quarter >= 4 && home.score !== away.score) break;
+    quarter += 1;
+  }
+
+  // ---------------------------------------------------------- 收尾：box score
+  const otCount = Math.max(0, quarter - 4);
+  const totalMinutes = 240 + 25 * otCount; // 延長賽每多一節，每隊多 25 分鐘上場時間
+  const buildBoxScore = (team: TeamState): PlayerBoxScore[] => {
+    const intMinutes = toIntMinutes(team.minutes, totalMinutes);
+    const rows: PlayerBoxScore[] = [];
+    for (const [id, b] of team.box) {
+      const m = intMinutes.get(id) ?? 0;
+      if (m <= 0) continue;
+      rows.push({ ...b, minutes: m });
+    }
+    rows.sort((a, b) => b.minutes - a.minutes || (a.playerId < b.playerId ? -1 : 1));
+    return rows;
+  };
+
+  const game: Game = {
+    id: input.gameId,
+    season: input.season,
+    date: input.date,
+    homeTeamId: input.home.teamId,
+    awayTeamId: input.away.teamId,
+    homeScore: home.score,
+    awayScore: away.score,
+    status: 'final',
+    isPlayoff: false,
+    playoffRound: null,
+    playoffGame: null,
+    isPlayIn: false,
+    isAllStar: false,
+    boxScore: [...buildBoxScore(home), ...buildBoxScore(away)],
+    events: includePbp ? events : [],
+    quarterScores: { home: qHomeScores, away: qAwayScores },
+    possessions: { home: home.possessions, away: away.possessions },
+  };
+  return { game, playByPlay: includePbp ? playByPlay : [] };
+}
+
+// ------------------------------------------------------------------ 內部建構
+function makeTeamState(input: SimTeamInput, isHome: boolean): TeamState {
+  const byId = new Map<string, Player>();
+  for (const p of input.players) byId.set(p.id, p);
+  if (input.rotation.starters.length !== 5) {
+    throw new Error(`輪替先發必須為 5 人，${input.teamId} 只有 ${input.rotation.starters.length} 人`);
+  }
+  for (const id of [...input.rotation.starters, ...input.rotation.benchOrder]) {
+    if (!byId.has(id)) throw new Error(`輪替中有未知球員 ${id}（${input.teamId}）`);
+  }
+  const minutes = new Map<string, number>();
+  for (const id of [...input.rotation.starters, ...input.rotation.benchOrder]) minutes.set(id, 0);
+  for (const id of Object.keys(input.rotation.targetMinutes)) {
+    if (!minutes.has(id)) minutes.set(id, 0);
+  }
+  return {
+    input, isHome, byId, onCourt: [...input.rotation.starters],
+    minutes, box: new Map(), score: 0, possessions: 0, quarterStartScore: 0,
+  };
+}

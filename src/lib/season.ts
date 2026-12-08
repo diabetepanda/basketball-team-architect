@@ -1,0 +1,139 @@
+/**
+ * 賽季推進（階段 2 簡易版）
+ * ============================================================
+ * 存檔大小策略：
+ * - Game.events 平常為空：快速模擬不存逐回合文字轉播（需要時才由
+ *   模擬端以 includePlayByPlay: true 產生，本函式固定傳 false）。
+ * - boxScore 全留：每場約 20 列數字，整季 1230 場約 25k 列，
+ *   JSON 約數 MB，可接受。
+ * - 若未來存檔過大，舊比賽只留 boxScore 摘要（總分＋各節比分，
+ *   不留逐人數據）——階段 2 先不實作摘要化，只留此註解。
+ *
+ * 本模組不直接改 league：simulateDay 只回傳當日打完的比賽，
+ * simulateUntil 只回傳打完的比賽與是否提早停止；把 Game 寫回
+ * league.games、更新 season.currentDate 與 standings 快取，
+ * 都由呼叫端決定。
+ *
+ * 模擬實作位於 ./sim.ts（simulateGame，回傳 { game, playByPlay }）
+ * 與 ./rotation.ts（defaultRotation）；本模組直接 import，
+ * 不再以 createRequire 延遲載入（模擬模組已落地，繞路已無必要）。
+ */
+import { simulateGame } from './sim.ts';
+import { defaultRotation } from './rotation.ts';
+import type { Game, League, Player, Team } from '../types.ts';
+import type { Rng } from './rng.ts';
+import type { RotationPlan } from './sim.ts';
+
+/** YYYY-MM-DD 加減天數（用 UTC 避開時區問題） */
+export function addDays(dateStr: string, days: number): string {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d + days));
+  return dt.toISOString().slice(0, 10);
+}
+
+export function gamesOnDate(games: Game[], date: string): Game[] {
+  return games.filter((g) => g.date === date);
+}
+
+/** 該隊前一日有比賽即為背靠背（不論前日比賽是否已打完） */
+function isBackToBack(games: Game[], teamId: string, date: string): boolean {
+  const prev = addDays(date, -1);
+  return games.some(
+    (g) => g.date === prev && (g.homeTeamId === teamId || g.awayTeamId === teamId),
+  );
+}
+
+/**
+ * 輪替：用該隊 Team.rotation；若 rotation.auto 為 true 或
+ * targetMinutes 為空（或先發不滿 5 人），改用 defaultRotation。
+ */
+function resolveRotation(team: Team, players: Player[]): RotationPlan {
+  const rot = team.rotation;
+  const hasTargets = rot.targetMinutes && Object.keys(rot.targetMinutes).length > 0;
+  if (!rot.auto && hasTargets && rot.starters.length === 5) {
+    return { starters: rot.starters, benchOrder: rot.benchOrder, targetMinutes: rot.targetMinutes };
+  }
+  return defaultRotation(players);
+}
+
+function findTeam(league: League, teamId: string): Team {
+  const team = league.teams.find((t) => t.id === teamId);
+  if (!team) throw new Error(`推進失敗：聯盟中找不到球隊 ${teamId}`);
+  return team;
+}
+
+export function simulateDay(league: League, date: string, rng: Rng): Game[] {
+  const todays = gamesOnDate(league.games, date).filter((g) => g.status === 'scheduled');
+  if (todays.length === 0) return [];
+
+  const played: Game[] = [];
+  for (const scheduled of todays) {
+    const homeTeam = findTeam(league, scheduled.homeTeamId);
+    const awayTeam = findTeam(league, scheduled.awayTeamId);
+    const homePlayers = league.players.filter((p) => p.teamId === scheduled.homeTeamId);
+    const awayPlayers = league.players.filter((p) => p.teamId === scheduled.awayTeamId);
+    if (homePlayers.length === 0) throw new Error(`推進失敗：${scheduled.homeTeamId} 沒有球員可出賽`);
+    if (awayPlayers.length === 0) throw new Error(`推進失敗：${scheduled.awayTeamId} 沒有球員可出賽`);
+
+    // 傳複本給模擬端，避免模擬過程意外改到聯盟的球員物件
+    const input = {
+      gameId: scheduled.id,
+      date: scheduled.date,
+      season: scheduled.season,
+      home: {
+        teamId: homeTeam.id,
+        players: structuredClone(homePlayers),
+        rotation: resolveRotation(homeTeam, homePlayers),
+        isBackToBack: isBackToBack(league.games, homeTeam.id, date),
+      },
+      away: {
+        teamId: awayTeam.id,
+        players: structuredClone(awayPlayers),
+        rotation: resolveRotation(awayTeam, awayPlayers),
+        isBackToBack: isBackToBack(league.games, awayTeam.id, date),
+      },
+    };
+    const result = simulateGame(input, rng, { includePlayByPlay: false });
+    if (!result || typeof result !== 'object' || !result.game) {
+      throw new Error(`推進失敗：simulateGame 未回傳比賽結果（${scheduled.id}）`);
+    }
+    // 以排定比賽的身分欄位為準；events 固定清空（快速模擬不存逐回合文字）
+    played.push({
+      ...scheduled,
+      ...result.game,
+      id: scheduled.id,
+      date: scheduled.date,
+      season: scheduled.season,
+      homeTeamId: scheduled.homeTeamId,
+      awayTeamId: scheduled.awayTeamId,
+      isPlayoff: scheduled.isPlayoff,
+      playoffRound: scheduled.playoffRound,
+      playoffGame: scheduled.playoffGame,
+      isPlayIn: scheduled.isPlayIn,
+      isAllStar: scheduled.isAllStar,
+      status: 'final',
+      events: [],
+    });
+  }
+  return played;
+}
+
+export function simulateUntil(
+  league: League,
+  endDate: string,
+  rng: Rng,
+  shouldStop?: () => boolean,
+): { played: Game[]; stoppedEarly: boolean } {
+  const played: Game[] = [];
+  let stoppedEarly = false;
+  let cursor = addDays(league.season.currentDate, 1);
+  while (cursor <= endDate) {
+    if (shouldStop?.()) {
+      stoppedEarly = true;
+      break;
+    }
+    played.push(...simulateDay(league, cursor, rng));
+    cursor = addDays(cursor, 1);
+  }
+  return { played, stoppedEarly };
+}

@@ -43,6 +43,94 @@ export const BALANCE = {
       C:  { scoring: 0.26, playmaking: 0.06, defense: 0.22, rebounding: 0.22, physical: 0.14, mental: 0.10 },
     } as Record<string, Record<'scoring' | 'playmaking' | 'defense' | 'rebounding' | 'physical' | 'mental', number>>,
   },
+  // 賽程（階段 2）：2026-27 例行賽，10 月下旬到 4 月中
+  schedule: {
+    seasonStart: '2026-10-21', // 2026-27 開幕日（週三）
+    seasonEnd: '2027-04-11', // 例行賽最後一天（週日）
+    allStarBreakStart: '2027-02-12', // 明星賽週空檔開始（週五，無比賽）
+    allStarBreakEnd: '2027-02-17', // 明星賽週空檔結束（週三恢復比賽）
+    backToBackTargetMin: 12, // 每隊每季背靠背目標下限
+    backToBackTargetMax: 16, // 每隊每季背靠背目標上限
+    maxGamesPerWeek: 4, // 單週上限（避免賽程過密，實務上自然滿足）
+  },
+  // 比賽模擬（階段 2）：所有目標數值與調整係數放這裡，方便使用者之後調。
+  // 目標（聯盟平均每隊每場）：得分 110–118、回合 96–102、FG% 45–48%、
+  // 三分出手 33–40 次、三分命中率 34–37%、罰球命中率 76–80%、籃板 42–46、
+  // 助攻 24–29、失誤 12–15、抄截 7–9、阻攻 4–6。
+  sim: {
+    possessionsBase: 101, // 每隊每場基準回合數（再依兩隊節奏微調）
+    possessionsPaceRange: 3, // 節奏造成的回合數浮動 ±N
+    homeAdvantagePts: 2.5, // 主場優勢（約 +2 至 +3 分，以命中率微調實現）
+    // 各進攻方式佔比（加總 1；擋拆後出手併入三種出手類型計算）
+    playTypeWeights: { three: 0.43, midRange: 0.14, drive: 0.24, post: 0.09, pickAndRoll: 0.10 },
+    // 命中率基準（再依出手者能力、防守者能力、疲勞調整）
+    baseFgPct: { three: 0.37, midRange: 0.46, drive: 0.635, post: 0.575 },
+    // 罰球對照：ratings.ts 換算為 freeThrow = 45 + ftPct × 55，
+    // 直接反推（斜率 1/55 ≈ 0.018、截距 −45/55）會讓聯盟平均只剩約 74%，
+    // 因為罰球出手集中於低位／切入球員（罰球能力低於名單平均 86.9），
+    // 且疲勞還會再扣能力值；故斜率壓平、截距錨定在出手加權平均能力附近，
+    // 使聯盟平均回到約 78%，個人區間仍落在真實 NBA 範圍（約 55–92%）。
+    // 名單數據不動。
+    ftSlope: 0.012,
+    ftIntercept: -0.252,
+    ftMin: 0.55,
+    ftMax: 0.92,
+    // 出手權重集中度：持球／出手／助攻的挑人權重 = exp(usageSlope × (驅動能力 − 75))。
+    // 線性權重（Overall 直接當權重）下球星只比角色球員多拿約 3 成出手，
+    // 得分王僅約 21 分、助攻王僅約 4.6 次；usageSlope 0.05 時，
+    // Overall 97 的球星權重約為 78 的角色球員的 2.6 倍。
+    // 0.05 實測 20+ 分球員僅 24.9 人（目標 25–40），放平到 0.047 讓二當家多拿一點出手。
+    usageSlope: 0.047,
+    // 能力值對命中率的影響：每 1 點能力差 ≈ N 個百分點
+    shotSkillSlope: 0.004, // 出手者相關能力每差 1 點，命中率 ±0.4%
+    defenseSlope: 0.003, // 防守者相關能力每差 1 點，命中率 ∓0.3%
+    // 失誤與犯規（每回合基準機率）
+    turnoverRate: 0.135, // 每回合失誤機率（目標失誤 12–15 次／場）
+    foulRate: 0.19, // 每回合犯規機率（投籃犯規／一般犯規合計）
+    andOneRate: 0.07, // 投籃犯規中加罰（and-one）的機率
+    // 籃板：進攻籃板率（進攻籃板／可搶籃板總數）
+    offensiveReboundRate: 0.25,
+    // 助攻率：進球中有助攻的比例
+    assistRate: 0.69,
+    // 籃板集中度：搶籃板權重 = exp(reboundSlope × (籃板能力 − 75))。
+    // 線性權重下籃板王僅約 10.3 個（目標 11–14）；籃板能力差距拉開後，
+    // 頂級長人能拿到更多防守／進攻籃板，聯盟總籃板不變（只改變分配）。
+    // 注意：斜率太小反而比線性權重更扁平（0.012 實測籃板王僅 9.6 個，低於線性的 10.3），
+    // 0.025 又會衝到 13.9（目標上限邊緣）；取 0.02 讓頂級長人回到約 12 個。
+    reboundSlope: 0.02,
+    // 抄截／阻攻：失誤中被抄截的比例、出手被蓋的機率
+    stealShareOfTurnovers: 0.55,
+    blockRate: 0.05, // 每次出手被蓋的機率
+    // 疲勞：每打滿 10 分鐘，能力值等效下降 N 點；背靠背第二場全隊額外下降
+    fatiguePer10Min: 1.2,
+    backToBackPenalty: 2.0, // 背靠背第二場全隊能力等效 -N 點
+    fatigueMaxPenalty: 6, // 單場疲勞扣減上限（點）
+    // 強弱差距：Overall 差每 1 分，勝率期望變化（用於校準爆冷幅度；強隊打弱隊勝率約 75–85%）
+    strengthSlope: 0.045, // 每 1 分 Overall 差 ≈ 4.5% 勝率（以單場得分差模型實現）
+    // 延長賽：每節 5 分鐘，平手繼續
+    overtimeMinutes: 5,
+    // 換人：目標分鐘誤差容忍（實際上場與目標分鐘差 ±N 分鐘內算達標）
+    rotationMinutesTolerance: 3,
+    // ---- 以下為原先散在 sim.ts 的係數，2026-12-08 統一移入 BALANCE.sim ----
+    // 每次出手造成投籃犯規的機率（依進攻方式：禁區出手較易被犯規）
+    shootingFoulRateByType: { three: 0.065, midRange: 0.07, drive: 0.13, post: 0.12 },
+    // 每回合一般犯規（非投籃犯規）的機率；與投籃犯規合計約等於 foulRate
+    nonShootingFoulRate: 0.12,
+    // 主場命中率加成（由 homeAdvantagePts 約 +2.5 分換算）
+    homeFgBoost: 0.012,
+    // 持球者傳球改換出手者的機率（一次傳球）
+    passBeforeShotRate: 0.50,
+    // 換人節奏門檻：場上球員超前與板凳球員落後的分鐘差合計超過此值就換人
+    subPaceThreshold: 3,
+    // 單一回合最多因進攻籃板延續的次數（防呆上限，實務上極少觸及）
+    maxOffRebChain: 3,
+    // 錯失投籃後球出界、無人搶到籃板的機率（NBA 另計團隊籃板，不進球員數據）
+    deadBallRate: 0.12,
+    // 阻攻率換算基準：防守者 block 能力為此值時，阻攻率等於 blockRate
+    blockRatingBase: 40,
+    // 各進攻方式被阻攻的相對機率（切入／低位較易被蓋，三分較難）
+    blockTypeMult: { three: 0.4, midRange: 0.7, drive: 1.3, post: 1.2 },
+  },
   // 交易 AI 防作弊（階段 5 用，階段 1 先定數字）
   trade: {
     aiRequiredSurplusPct: 0.12, // AI 要拿到比付出多 12% 的價值才接受（可調 10–15%）

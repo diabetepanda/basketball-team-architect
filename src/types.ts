@@ -208,6 +208,8 @@ export interface PlayerBoxScore {
   points: number; rebounds: number; assists: number; steals: number; blocks: number;
   turnovers: number; fouls: number;
   fgMade: number; fgAtt: number; threeMade: number; threeAtt: number; ftMade: number; ftAtt: number;
+  /** 階段 2 新增：進攻／防守籃板拆分、正負值（minutes 含延長賽時間） */
+  offReb: number; defReb: number; plusMinus: number;
 }
 
 export interface Game {
@@ -220,6 +222,10 @@ export interface Game {
   isPlayIn: boolean; isAllStar: boolean;
   boxScore: PlayerBoxScore[];
   events: GameEvent[]; /** 階段 2 逐回合才填，平常可為空 */
+  /** 階段 2 新增：各節比分（主隊／客隊每節得分，含延長賽節次）；未打 = null */
+  quarterScores: { home: number[]; away: number[] } | null;
+  /** 階段 2 新增：每隊回合數（模擬時算出，用於聯盟平均校準）；未打 = null */
+  possessions: { home: number; away: number } | null;
 }
 
 export interface Season {
