@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T10:37:05.653Z",
+  "generatedAt": "2026-12-08T12:03:03.749Z",
   "seeds": [
     1,
     2,
@@ -26,105 +26,468 @@
     {
       "season": 2026,
       "seed": 1,
-      "champion": "DEN",
-      "championSeed": 2,
-      "runnerUp": "DET",
-      "fmvp": "DEN-nikola-jokic",
+      "champion": "LAL",
+      "championSeed": 1,
+      "runnerUp": "MIA",
+      "fmvp": "LAL-luka-doncic",
       "mvp": "LAL-luka-doncic",
       "seed1Wins": [
-        54,
-        53
+        56,
+        57
       ],
       "seed1NetRating": [
-        6.35,
-        4.84
+        6.01,
+        7.05
       ],
-      "gamesPlayed": 1319,
+      "gamesPlayed": 1327,
       "regularAvg": {
-        "pts": 112.7,
-        "poss": 101,
-        "fgPct": 0.4805772918795582,
+        "pts": 112.6,
+        "poss": 100.9,
+        "fgPct": 0.4810190975787332,
         "threeAtt": 31.5,
-        "threePct": 0.36001341745042637
+        "threePct": 0.3591651940614238
       },
       "playoffAvg": {
-        "pts": 110.7,
-        "poss": 98.5,
-        "fgPct": 0.4795623014472291,
-        "threeAtt": 30.5,
-        "threePct": 0.36662052600355943
+        "pts": 109,
+        "poss": 98.8,
+        "fgPct": 0.47106473980947444,
+        "threeAtt": 31,
+        "threePct": 0.351858407079646
       },
-      "seconds": 4.7
+      "seconds": 5
     },
     {
       "season": 2027,
       "seed": 2,
-      "champion": "DEN",
-      "championSeed": 3,
-      "runnerUp": "CLE",
-      "fmvp": "DEN-nikola-jokic",
+      "champion": "DET",
+      "championSeed": 2,
+      "runnerUp": "SAS",
+      "fmvp": "DET-cade-cunningham",
       "mvp": "LAL-luka-doncic",
       "seed1Wins": [
-        51,
-        56
+        57,
+        74
       ],
       "seed1NetRating": [
-        4.28,
-        6.02
+        7.24,
+        14.29
       ],
-      "gamesPlayed": 1320,
+      "gamesPlayed": 1319,
       "regularAvg": {
-        "pts": 112.5,
-        "poss": 100.8,
-        "fgPct": 0.479016635376094,
-        "threeAtt": 31.5,
-        "threePct": 0.3600480167284086
+        "pts": 112.2,
+        "poss": 100.9,
+        "fgPct": 0.4792448071147316,
+        "threeAtt": 31.4,
+        "threePct": 0.3579633010890538
       },
       "playoffAvg": {
-        "pts": 110.2,
-        "poss": 98.7,
-        "fgPct": 0.4723200450767714,
-        "threeAtt": 30.8,
-        "threePct": 0.3544523855514777
+        "pts": 109.9,
+        "poss": 99,
+        "fgPct": 0.4729739328077278,
+        "threeAtt": 30.3,
+        "threePct": 0.34619208590176975
       },
-      "seconds": 4.2
+      "seconds": 4.1
     },
     {
       "season": 2028,
       "seed": 3,
-      "champion": "OKC",
-      "championSeed": 3,
-      "runnerUp": "CHA",
-      "fmvp": "OKC-shai-gilgeous-alexander",
+      "champion": "PHI",
+      "championSeed": 1,
+      "runnerUp": "LAL",
+      "fmvp": "PHI-tyrese-maxey",
       "mvp": "LAL-luka-doncic",
       "seed1Wins": [
-        55,
-        56
+        56,
+        65
       ],
       "seed1NetRating": [
-        3.98,
-        5.46
+        6.82,
+        10.73
       ],
-      "gamesPlayed": 1318,
+      "gamesPlayed": 1321,
       "regularAvg": {
-        "pts": 112.7,
-        "poss": 100.9,
-        "fgPct": 0.4806561565972368,
+        "pts": 112.6,
+        "poss": 101,
+        "fgPct": 0.47987490561992563,
         "threeAtt": 31.4,
-        "threePct": 0.36237533998186766
+        "threePct": 0.35900226757369613
       },
       "playoffAvg": {
-        "pts": 111.1,
-        "poss": 98.9,
-        "fgPct": 0.4771533424480104,
-        "threeAtt": 30.5,
-        "threePct": 0.3702297702297702
+        "pts": 110,
+        "poss": 98.7,
+        "fgPct": 0.47128201549305604,
+        "threeAtt": 31.2,
+        "threePct": 0.3544184290030212
       },
-      "seconds": 4.2
+      "seconds": 4.3
     },
     {
       "season": 2029,
       "seed": 4,
+      "champion": "CLE",
+      "championSeed": 8,
+      "runnerUp": "POR",
+      "fmvp": "CLE-donovan-mitchell",
+      "mvp": "LAL-luka-doncic",
+      "seed1Wins": [
+        53,
+        58
+      ],
+      "seed1NetRating": [
+        4.37,
+        7.98
+      ],
+      "gamesPlayed": 1326,
+      "regularAvg": {
+        "pts": 112.6,
+        "poss": 100.8,
+        "fgPct": 0.4805211202401717,
+        "threeAtt": 31.5,
+        "threePct": 0.3612317766405857
+      },
+      "playoffAvg": {
+        "pts": 108.9,
+        "poss": 98.8,
+        "fgPct": 0.46977660972404733,
+        "threeAtt": 30.3,
+        "threePct": 0.33510540788267645
+      },
+      "seconds": 3.9
+    },
+    {
+      "season": 2030,
+      "seed": 5,
+      "champion": "PHI",
+      "championSeed": 2,
+      "runnerUp": "SAS",
+      "fmvp": "PHI-joel-embiid",
+      "mvp": "LAL-luka-doncic",
+      "seed1Wins": [
+        54,
+        62
+      ],
+      "seed1NetRating": [
+        3.37,
+        8.1
+      ],
+      "gamesPlayed": 1319,
+      "regularAvg": {
+        "pts": 112.5,
+        "poss": 100.9,
+        "fgPct": 0.4800222234672344,
+        "threeAtt": 31.4,
+        "threePct": 0.35977036759286796
+      },
+      "playoffAvg": {
+        "pts": 109.9,
+        "poss": 98.8,
+        "fgPct": 0.47337864627584253,
+        "threeAtt": 30.5,
+        "threePct": 0.35674822415153906
+      },
+      "seconds": 3.9
+    },
+    {
+      "season": 2031,
+      "seed": 6,
+      "champion": "SAS",
+      "championSeed": 2,
+      "runnerUp": "TOR",
+      "fmvp": "SAS-victor-wembanyama",
+      "mvp": "LAL-luka-doncic",
+      "seed1Wins": [
+        53,
+        55
+      ],
+      "seed1NetRating": [
+        3.39,
+        8.16
+      ],
+      "gamesPlayed": 1330,
+      "regularAvg": {
+        "pts": 112.3,
+        "poss": 100.9,
+        "fgPct": 0.47847099561450523,
+        "threeAtt": 31.5,
+        "threePct": 0.3574027247393952
+      },
+      "playoffAvg": {
+        "pts": 110.6,
+        "poss": 99.2,
+        "fgPct": 0.4799172880506297,
+        "threeAtt": 29.7,
+        "threePct": 0.35441677118795917
+      },
+      "seconds": 4
+    },
+    {
+      "season": 2032,
+      "seed": 7,
+      "champion": "DEN",
+      "championSeed": 3,
+      "runnerUp": "DET",
+      "fmvp": "DEN-nikola-jokic",
+      "mvp": "LAL-luka-doncic",
+      "seed1Wins": [
+        56,
+        59
+      ],
+      "seed1NetRating": [
+        4.27,
+        6.56
+      ],
+      "gamesPlayed": 1312,
+      "regularAvg": {
+        "pts": 112.5,
+        "poss": 100.9,
+        "fgPct": 0.4795033264402878,
+        "threeAtt": 31.6,
+        "threePct": 0.3587114536028097
+      },
+      "playoffAvg": {
+        "pts": 109.7,
+        "poss": 98.9,
+        "fgPct": 0.47701015740094593,
+        "threeAtt": 29.6,
+        "threePct": 0.3625250055567904
+      },
+      "seconds": 4
+    },
+    {
+      "season": 2033,
+      "seed": 8,
+      "champion": "LAL",
+      "championSeed": 2,
+      "runnerUp": "NYK",
+      "fmvp": "LAL-luka-doncic",
+      "mvp": "LAL-luka-doncic",
+      "seed1Wins": [
+        54,
+        55
+      ],
+      "seed1NetRating": [
+        5.49,
+        4.27
+      ],
+      "gamesPlayed": 1328,
+      "regularAvg": {
+        "pts": 112.6,
+        "poss": 100.8,
+        "fgPct": 0.47977499743041085,
+        "threeAtt": 31.6,
+        "threePct": 0.3610549235347926
+      },
+      "playoffAvg": {
+        "pts": 110.7,
+        "poss": 98.9,
+        "fgPct": 0.47559576908372625,
+        "threeAtt": 31.6,
+        "threePct": 0.358568479008947
+      },
+      "seconds": 4
+    },
+    {
+      "season": 2034,
+      "seed": 9,
+      "champion": "ORL",
+      "championSeed": 6,
+      "runnerUp": "SAS",
+      "fmvp": "ORL-paolo-banchero",
+      "mvp": "LAL-luka-doncic",
+      "seed1Wins": [
+        54,
+        58
+      ],
+      "seed1NetRating": [
+        6.55,
+        9.52
+      ],
+      "gamesPlayed": 1318,
+      "regularAvg": {
+        "pts": 112.4,
+        "poss": 101,
+        "fgPct": 0.4788287280456427,
+        "threeAtt": 31.5,
+        "threePct": 0.3592200456520898
+      },
+      "playoffAvg": {
+        "pts": 110.8,
+        "poss": 99,
+        "fgPct": 0.4782266150981235,
+        "threeAtt": 30,
+        "threePct": 0.36291632818846464
+      },
+      "seconds": 4.1
+    },
+    {
+      "season": 2035,
+      "seed": 10,
+      "champion": "NYK",
+      "championSeed": 4,
+      "runnerUp": "MIN",
+      "fmvp": "NYK-jalen-brunson",
+      "mvp": "LAL-luka-doncic",
+      "seed1Wins": [
+        57,
+        61
+      ],
+      "seed1NetRating": [
+        7.04,
+        9.04
+      ],
+      "gamesPlayed": 1317,
+      "regularAvg": {
+        "pts": 112.4,
+        "poss": 101.1,
+        "fgPct": 0.4771604995675746,
+        "threeAtt": 31.7,
+        "threePct": 0.35619991781384835
+      },
+      "playoffAvg": {
+        "pts": 110.4,
+        "poss": 98.9,
+        "fgPct": 0.4758332131005627,
+        "threeAtt": 30.4,
+        "threePct": 0.3526187576126675
+      },
+      "seconds": 4
+    },
+    {
+      "season": 2036,
+      "seed": 11,
+      "champion": "ORL",
+      "championSeed": 1,
+      "runnerUp": "SAS",
+      "fmvp": "ORL-paolo-banchero",
+      "mvp": "LAL-luka-doncic",
+      "seed1Wins": [
+        61,
+        55
+      ],
+      "seed1NetRating": [
+        4.76,
+        5.87
+      ],
+      "gamesPlayed": 1323,
+      "regularAvg": {
+        "pts": 112.7,
+        "poss": 101,
+        "fgPct": 0.47951840897976294,
+        "threeAtt": 31.7,
+        "threePct": 0.35926567815649274
+      },
+      "playoffAvg": {
+        "pts": 109.3,
+        "poss": 98.5,
+        "fgPct": 0.4731934731934732,
+        "threeAtt": 30.6,
+        "threePct": 0.35093984962406016
+      },
+      "seconds": 4.1
+    },
+    {
+      "season": 2037,
+      "seed": 12,
+      "champion": "LAL",
+      "championSeed": 3,
+      "runnerUp": "PHI",
+      "fmvp": "LAL-luka-doncic",
+      "mvp": "DEN-nikola-jokic",
+      "seed1Wins": [
+        60,
+        57
+      ],
+      "seed1NetRating": [
+        6.56,
+        6.38
+      ],
+      "gamesPlayed": 1324,
+      "regularAvg": {
+        "pts": 112.9,
+        "poss": 100.9,
+        "fgPct": 0.48045951278212323,
+        "threeAtt": 31.6,
+        "threePct": 0.36062850151329773
+      },
+      "playoffAvg": {
+        "pts": 110.1,
+        "poss": 98.6,
+        "fgPct": 0.47419767207158714,
+        "threeAtt": 30.5,
+        "threePct": 0.3573556797020484
+      },
+      "seconds": 4
+    },
+    {
+      "season": 2038,
+      "seed": 13,
+      "champion": "PHI",
+      "championSeed": 1,
+      "runnerUp": "LAL",
+      "fmvp": "PHI-jaylen-brown",
+      "mvp": "LAL-luka-doncic",
+      "seed1Wins": [
+        58,
+        63
+      ],
+      "seed1NetRating": [
+        6,
+        11.17
+      ],
+      "gamesPlayed": 1320,
+      "regularAvg": {
+        "pts": 112.4,
+        "poss": 100.9,
+        "fgPct": 0.4787344253114938,
+        "threeAtt": 31.6,
+        "threePct": 0.35888488282255987
+      },
+      "playoffAvg": {
+        "pts": 110.3,
+        "poss": 99.1,
+        "fgPct": 0.47253820922604506,
+        "threeAtt": 30,
+        "threePct": 0.3500794281175536
+      },
+      "seconds": 4.1
+    },
+    {
+      "season": 2039,
+      "seed": 14,
+      "champion": "LAL",
+      "championSeed": 1,
+      "runnerUp": "CLE",
+      "fmvp": "LAL-luka-doncic",
+      "mvp": "LAL-luka-doncic",
+      "seed1Wins": [
+        55,
+        60
+      ],
+      "seed1NetRating": [
+        5.76,
+        9.23
+      ],
+      "gamesPlayed": 1322,
+      "regularAvg": {
+        "pts": 112.9,
+        "poss": 100.9,
+        "fgPct": 0.48156042592687603,
+        "threeAtt": 31.6,
+        "threePct": 0.3604103988274319
+      },
+      "playoffAvg": {
+        "pts": 110.7,
+        "poss": 99.2,
+        "fgPct": 0.4733505997818975,
+        "threeAtt": 31.8,
+        "threePct": 0.3475475841874085
+      },
+      "seconds": 3.9
+    },
+    {
+      "season": 2040,
+      "seed": 15,
       "champion": "LAL",
       "championSeed": 1,
       "runnerUp": "TOR",
@@ -132,422 +495,59 @@
       "mvp": "LAL-luka-doncic",
       "seed1Wins": [
         51,
-        59
+        55
       ],
       "seed1NetRating": [
-        3.26,
-        6.99
+        3.43,
+        7.59
       ],
-      "gamesPlayed": 1319,
+      "gamesPlayed": 1323,
       "regularAvg": {
-        "pts": 112.2,
+        "pts": 112.5,
         "poss": 100.9,
-        "fgPct": 0.47823010497404744,
-        "threeAtt": 31.8,
-        "threePct": 0.3570660934981193
+        "fgPct": 0.4794558293325363,
+        "threeAtt": 31.4,
+        "threePct": 0.35887441402709075
       },
       "playoffAvg": {
-        "pts": 110.5,
-        "poss": 98.8,
-        "fgPct": 0.4722516790385295,
-        "threeAtt": 31.2,
-        "threePct": 0.348288532198801
-      },
-      "seconds": 4
-    },
-    {
-      "season": 2030,
-      "seed": 5,
-      "champion": "LAL",
-      "championSeed": 1,
-      "runnerUp": "CLE",
-      "fmvp": "LAL-luka-doncic",
-      "mvp": "LAL-luka-doncic",
-      "seed1Wins": [
-        56,
-        59
-      ],
-      "seed1NetRating": [
-        5.8,
-        7.2
-      ],
-      "gamesPlayed": 1320,
-      "regularAvg": {
-        "pts": 112.7,
-        "poss": 100.9,
-        "fgPct": 0.4800876293465088,
-        "threeAtt": 31.6,
-        "threePct": 0.3586871145105008
-      },
-      "playoffAvg": {
-        "pts": 110.1,
-        "poss": 99,
-        "fgPct": 0.46635957565605807,
-        "threeAtt": 32.2,
-        "threePct": 0.3577642050712567
-      },
-      "seconds": 4
-    },
-    {
-      "season": 2031,
-      "seed": 6,
-      "champion": "OKC",
-      "championSeed": 7,
-      "runnerUp": "CLE",
-      "fmvp": "OKC-shai-gilgeous-alexander",
-      "mvp": "LAL-luka-doncic",
-      "seed1Wins": [
-        55,
-        57
-      ],
-      "seed1NetRating": [
-        4.3,
-        8.44
-      ],
-      "gamesPlayed": 1320,
-      "regularAvg": {
-        "pts": 112.3,
-        "poss": 100.9,
-        "fgPct": 0.47855627317027677,
-        "threeAtt": 31.6,
-        "threePct": 0.36012746055404227
-      },
-      "playoffAvg": {
-        "pts": 109.8,
+        "pts": 109.4,
         "poss": 98.9,
-        "fgPct": 0.47923142130545354,
-        "threeAtt": 30.1,
-        "threePct": 0.35887813549279085
-      },
-      "seconds": 3.9
-    },
-    {
-      "season": 2032,
-      "seed": 7,
-      "champion": "OKC",
-      "championSeed": 3,
-      "runnerUp": "DET",
-      "fmvp": "OKC-shai-gilgeous-alexander",
-      "mvp": "LAL-luka-doncic",
-      "seed1Wins": [
-        54,
-        63
-      ],
-      "seed1NetRating": [
-        5.23,
-        10.07
-      ],
-      "gamesPlayed": 1326,
-      "regularAvg": {
-        "pts": 112.6,
-        "poss": 101.1,
-        "fgPct": 0.47858803576503917,
-        "threeAtt": 31.7,
-        "threePct": 0.35862547013593826
-      },
-      "playoffAvg": {
-        "pts": 108.3,
-        "poss": 98.5,
-        "fgPct": 0.4729380589599205,
-        "threeAtt": 28.4,
-        "threePct": 0.3484136310223267
-      },
-      "seconds": 4.3
-    },
-    {
-      "season": 2033,
-      "seed": 8,
-      "champion": "SAS",
-      "championSeed": 1,
-      "runnerUp": "DET",
-      "fmvp": "SAS-victor-wembanyama",
-      "mvp": "LAL-luka-doncic",
-      "seed1Wins": [
-        53,
-        61
-      ],
-      "seed1NetRating": [
-        4.94,
-        7.04
-      ],
-      "gamesPlayed": 1320,
-      "regularAvg": {
-        "pts": 112.8,
-        "poss": 100.9,
-        "fgPct": 0.47984002535728604,
-        "threeAtt": 31.7,
-        "threePct": 0.3601847693590813
-      },
-      "playoffAvg": {
-        "pts": 108.1,
-        "poss": 98.5,
-        "fgPct": 0.4690165667959112,
-        "threeAtt": 30.3,
-        "threePct": 0.3432278356595243
-      },
-      "seconds": 3.9
-    },
-    {
-      "season": 2034,
-      "seed": 9,
-      "champion": "DEN",
-      "championSeed": 1,
-      "runnerUp": "PHI",
-      "fmvp": "DEN-nikola-jokic",
-      "mvp": "LAL-luka-doncic",
-      "seed1Wins": [
-        55,
-        57
-      ],
-      "seed1NetRating": [
-        5.37,
-        5.94
-      ],
-      "gamesPlayed": 1322,
-      "regularAvg": {
-        "pts": 112.6,
-        "poss": 100.9,
-        "fgPct": 0.4794306600650834,
-        "threeAtt": 31.6,
-        "threePct": 0.3614872263949189
-      },
-      "playoffAvg": {
-        "pts": 112.4,
-        "poss": 99.3,
-        "fgPct": 0.48217687074829935,
-        "threeAtt": 30.5,
-        "threePct": 0.3530981887511916
-      },
-      "seconds": 3.9
-    },
-    {
-      "season": 2035,
-      "seed": 10,
-      "champion": "DET",
-      "championSeed": 2,
-      "runnerUp": "SAS",
-      "fmvp": "DET-cade-cunningham",
-      "mvp": "DET-cade-cunningham",
-      "seed1Wins": [
-        58,
-        56
-      ],
-      "seed1NetRating": [
-        5.8,
-        5.87
-      ],
-      "gamesPlayed": 1326,
-      "regularAvg": {
-        "pts": 112.7,
-        "poss": 100.9,
-        "fgPct": 0.47984927763321117,
-        "threeAtt": 31.5,
-        "threePct": 0.3603492075773402
-      },
-      "playoffAvg": {
-        "pts": 109.7,
-        "poss": 98.5,
-        "fgPct": 0.47234826066942853,
-        "threeAtt": 29.6,
-        "threePct": 0.35425671866190567
-      },
-      "seconds": 4.1
-    },
-    {
-      "season": 2036,
-      "seed": 11,
-      "champion": "DEN",
-      "championSeed": 2,
-      "runnerUp": "DET",
-      "fmvp": "DEN-nikola-jokic",
-      "mvp": "LAL-luka-doncic",
-      "seed1Wins": [
-        52,
-        58
-      ],
-      "seed1NetRating": [
-        5.17,
-        7.09
-      ],
-      "gamesPlayed": 1320,
-      "regularAvg": {
-        "pts": 112.9,
-        "poss": 100.8,
-        "fgPct": 0.4822903927481165,
-        "threeAtt": 31.5,
-        "threePct": 0.362609819121447
-      },
-      "playoffAvg": {
-        "pts": 110.5,
-        "poss": 99,
-        "fgPct": 0.48050466890013543,
-        "threeAtt": 30.2,
-        "threePct": 0.3541255428345835
+        "fgPct": 0.4719371944080986,
+        "threeAtt": 30.4,
+        "threePct": 0.35957607872823616
       },
       "seconds": 3.8
     },
     {
-      "season": 2037,
-      "seed": 12,
-      "champion": "PHI",
-      "championSeed": 1,
-      "runnerUp": "DEN",
-      "fmvp": "PHI-tyrese-maxey",
+      "season": 2041,
+      "seed": 16,
+      "champion": "CLE",
+      "championSeed": 4,
+      "runnerUp": "PHX",
+      "fmvp": "CLE-donovan-mitchell",
       "mvp": "LAL-luka-doncic",
       "seed1Wins": [
-        53,
-        61
-      ],
-      "seed1NetRating": [
-        5.13,
-        9.77
-      ],
-      "gamesPlayed": 1327,
-      "regularAvg": {
-        "pts": 112.6,
-        "poss": 100.9,
-        "fgPct": 0.4793854104959722,
-        "threeAtt": 31.6,
-        "threePct": 0.3579799071251238
-      },
-      "playoffAvg": {
-        "pts": 109.2,
-        "poss": 98.9,
-        "fgPct": 0.4720892095769105,
-        "threeAtt": 29.5,
-        "threePct": 0.35357675111773473
-      },
-      "seconds": 4
-    },
-    {
-      "season": 2038,
-      "seed": 13,
-      "champion": "DEN",
-      "championSeed": 2,
-      "runnerUp": "DET",
-      "fmvp": "DEN-nikola-jokic",
-      "mvp": "LAL-luka-doncic",
-      "seed1Wins": [
-        52,
+        56,
         60
       ],
       "seed1NetRating": [
-        4.89,
-        6.74
+        6.06,
+        8.7
       ],
-      "gamesPlayed": 1315,
+      "gamesPlayed": 1319,
       "regularAvg": {
-        "pts": 112.2,
-        "poss": 100.8,
-        "fgPct": 0.47758797722393354,
-        "threeAtt": 31.6,
-        "threePct": 0.3586117259484223
-      },
-      "playoffAvg": {
-        "pts": 111.8,
-        "poss": 98.9,
-        "fgPct": 0.4797130688186505,
-        "threeAtt": 29.9,
-        "threePct": 0.36823181049069376
-      },
-      "seconds": 4.6
-    },
-    {
-      "season": 2039,
-      "seed": 14,
-      "champion": "LAL",
-      "championSeed": 1,
-      "runnerUp": "PHI",
-      "fmvp": "LAL-luka-doncic",
-      "mvp": "LAL-luka-doncic",
-      "seed1Wins": [
-        53,
-        57
-      ],
-      "seed1NetRating": [
-        3.8,
-        8.39
-      ],
-      "gamesPlayed": 1323,
-      "regularAvg": {
-        "pts": 112.8,
+        "pts": 113.2,
         "poss": 101,
-        "fgPct": 0.47936739365629194,
-        "threeAtt": 31.7,
-        "threePct": 0.3567799219872716
-      },
-      "playoffAvg": {
-        "pts": 109,
-        "poss": 98.9,
-        "fgPct": 0.46720593191776205,
-        "threeAtt": 30.6,
-        "threePct": 0.34559099437148216
-      },
-      "seconds": 4
-    },
-    {
-      "season": 2040,
-      "seed": 15,
-      "champion": "TOR",
-      "championSeed": 2,
-      "runnerUp": "SAS",
-      "fmvp": "TOR-kawhi-leonard",
-      "mvp": "LAL-luka-doncic",
-      "seed1Wins": [
-        52,
-        55
-      ],
-      "seed1NetRating": [
-        3.83,
-        5.65
-      ],
-      "gamesPlayed": 1321,
-      "regularAvg": {
-        "pts": 112.7,
-        "poss": 100.9,
-        "fgPct": 0.47944369095391903,
-        "threeAtt": 31.4,
-        "threePct": 0.3600842998073517
-      },
-      "playoffAvg": {
-        "pts": 109.5,
-        "poss": 98.8,
-        "fgPct": 0.47382690302398334,
-        "threeAtt": 29.8,
-        "threePct": 0.36762092793682133
-      },
-      "seconds": 3.9
-    },
-    {
-      "season": 2041,
-      "seed": 16,
-      "champion": "NYK",
-      "championSeed": 4,
-      "runnerUp": "LAL",
-      "fmvp": "NYK-jalen-brunson",
-      "mvp": "DEN-nikola-jokic",
-      "seed1Wins": [
-        53,
-        58
-      ],
-      "seed1NetRating": [
-        4.8,
-        5.93
-      ],
-      "gamesPlayed": 1321,
-      "regularAvg": {
-        "pts": 112.9,
-        "poss": 101,
-        "fgPct": 0.48072509469520275,
+        "fgPct": 0.48223189405306666,
         "threeAtt": 31.5,
-        "threePct": 0.36206473919830734
+        "threePct": 0.36220909948442287
       },
       "playoffAvg": {
         "pts": 110.3,
-        "poss": 99.3,
-        "fgPct": 0.47285223367697593,
-        "threeAtt": 31.1,
-        "threePct": 0.35117246596066565
+        "poss": 98.9,
+        "fgPct": 0.47619047619047616,
+        "threeAtt": 30.2,
+        "threePct": 0.3516483516483517
       },
       "seconds": 3.9
     },
@@ -555,133 +555,133 @@
       "season": 2042,
       "seed": 17,
       "champion": "LAL",
-      "championSeed": 1,
-      "runnerUp": "TOR",
+      "championSeed": 3,
+      "runnerUp": "CHA",
       "fmvp": "LAL-luka-doncic",
       "mvp": "LAL-luka-doncic",
       "seed1Wins": [
-        55,
-        63
+        51,
+        59
       ],
       "seed1NetRating": [
-        7.01,
-        9.09
+        2.54,
+        6.29
       ],
-      "gamesPlayed": 1320,
+      "gamesPlayed": 1323,
       "regularAvg": {
-        "pts": 112.3,
-        "poss": 101,
-        "fgPct": 0.47874741263707765,
-        "threeAtt": 31.3,
-        "threePct": 0.3586836677778787
+        "pts": 112.1,
+        "poss": 100.9,
+        "fgPct": 0.4788113658939239,
+        "threeAtt": 31.4,
+        "threePct": 0.3579401253431398
       },
       "playoffAvg": {
-        "pts": 110.9,
-        "poss": 99.2,
-        "fgPct": 0.4789558176868849,
-        "threeAtt": 30.6,
-        "threePct": 0.3523457270780611
+        "pts": 110.3,
+        "poss": 99.4,
+        "fgPct": 0.4711324194746438,
+        "threeAtt": 31.3,
+        "threePct": 0.35839000183789743
       },
-      "seconds": 3.9
+      "seconds": 4
     },
     {
       "season": 2043,
       "seed": 18,
-      "champion": "LAL",
-      "championSeed": 2,
-      "runnerUp": "TOR",
-      "fmvp": "LAL-luka-doncic",
+      "champion": "CHA",
+      "championSeed": 8,
+      "runnerUp": "LAL",
+      "fmvp": "CHA-coby-white",
       "mvp": "LAL-luka-doncic",
       "seed1Wins": [
-        62,
-        56
+        51,
+        59
       ],
       "seed1NetRating": [
-        6.26,
-        5.77
+        3.39,
+        7.91
       ],
-      "gamesPlayed": 1320,
+      "gamesPlayed": 1318,
       "regularAvg": {
-        "pts": 112.3,
-        "poss": 100.9,
-        "fgPct": 0.47901187320315125,
-        "threeAtt": 31.6,
-        "threePct": 0.35868838978259754
+        "pts": 112.4,
+        "poss": 101,
+        "fgPct": 0.478387227482523,
+        "threeAtt": 31.5,
+        "threePct": 0.3580796736632845
       },
       "playoffAvg": {
-        "pts": 110.1,
-        "poss": 99.7,
-        "fgPct": 0.4681398096032242,
-        "threeAtt": 31.3,
-        "threePct": 0.3514285714285714
+        "pts": 111.5,
+        "poss": 99,
+        "fgPct": 0.4773894436519258,
+        "threeAtt": 31.1,
+        "threePct": 0.3618356540498137
       },
-      "seconds": 3.9
+      "seconds": 4
     },
     {
       "season": 2044,
       "seed": 19,
-      "champion": "DET",
+      "champion": "LAL",
       "championSeed": 1,
-      "runnerUp": "SAS",
-      "fmvp": "DET-cade-cunningham",
-      "mvp": "DET-cade-cunningham",
+      "runnerUp": "PHI",
+      "fmvp": "LAL-luka-doncic",
+      "mvp": "LAL-luka-doncic",
       "seed1Wins": [
-        53,
-        62
+        56,
+        51
       ],
       "seed1NetRating": [
-        6.89,
-        8.71
+        7.44,
+        5.73
       ],
-      "gamesPlayed": 1318,
+      "gamesPlayed": 1321,
       "regularAvg": {
-        "pts": 112.6,
-        "poss": 101,
-        "fgPct": 0.48080079072022675,
-        "threeAtt": 31.5,
-        "threePct": 0.35666606530759515
+        "pts": 112.8,
+        "poss": 100.9,
+        "fgPct": 0.48114957458638397,
+        "threeAtt": 31.6,
+        "threePct": 0.3593673527214652
       },
       "playoffAvg": {
-        "pts": 108.6,
+        "pts": 110.7,
         "poss": 99.1,
-        "fgPct": 0.46816881258941345,
-        "threeAtt": 29.8,
-        "threePct": 0.3486088379705401
+        "fgPct": 0.47347166132850577,
+        "threeAtt": 30.6,
+        "threePct": 0.36111645813282
       },
-      "seconds": 4.1
+      "seconds": 3.9
     },
     {
       "season": 2045,
       "seed": 20,
-      "champion": "PHI",
-      "championSeed": 6,
-      "runnerUp": "PHX",
-      "fmvp": "PHI-tyrese-maxey",
+      "champion": "DET",
+      "championSeed": 3,
+      "runnerUp": "LAL",
+      "fmvp": "DET-cade-cunningham",
       "mvp": "LAL-luka-doncic",
       "seed1Wins": [
-        61,
+        63,
         57
       ],
       "seed1NetRating": [
-        6.38,
-        6.39
+        7.2,
+        7.23
       ],
-      "gamesPlayed": 1327,
+      "gamesPlayed": 1321,
       "regularAvg": {
-        "pts": 112.7,
-        "poss": 101,
-        "fgPct": 0.4802901087442276,
-        "threeAtt": 31.5,
-        "threePct": 0.3584445419581322
+        "pts": 113.2,
+        "poss": 101.1,
+        "fgPct": 0.4812423167026187,
+        "threeAtt": 31.6,
+        "threePct": 0.35831701535607546
       },
       "playoffAvg": {
-        "pts": 110,
-        "poss": 99.2,
-        "fgPct": 0.473950233281493,
-        "threeAtt": 30,
-        "threePct": 0.3518416712479384
+        "pts": 110.1,
+        "poss": 99,
+        "fgPct": 0.4744454488561296,
+        "threeAtt": 30.4,
+        "threePct": 0.34738063019524457
       },
-      "seconds": 4
+      "seconds": 4.1
     }
   ],
   "series": [
@@ -690,43 +690,43 @@
       "round": "firstRound",
       "highSeed": 1,
       "lowSeed": 8,
-      "highTeamId": "CLE",
-      "lowTeamId": "BOS",
-      "winnerSeed": 1,
-      "winnerTeamId": "CLE",
-      "games": "4-1"
+      "highTeamId": "PHI",
+      "lowTeamId": "TOR",
+      "winnerSeed": 8,
+      "winnerTeamId": "TOR",
+      "games": "2-4"
     },
     {
       "season": 2026,
       "round": "firstRound",
       "highSeed": 4,
       "lowSeed": 5,
-      "highTeamId": "NYK",
-      "lowTeamId": "TOR",
+      "highTeamId": "DET",
+      "lowTeamId": "MIA",
       "winnerSeed": 5,
-      "winnerTeamId": "TOR",
-      "games": "1-4"
+      "winnerTeamId": "MIA",
+      "games": "3-4"
     },
     {
       "season": 2026,
       "round": "firstRound",
       "highSeed": 3,
       "lowSeed": 6,
-      "highTeamId": "DET",
+      "highTeamId": "NYK",
       "lowTeamId": "ORL",
       "winnerSeed": 3,
-      "winnerTeamId": "DET",
-      "games": "4-3"
+      "winnerTeamId": "NYK",
+      "games": "4-0"
     },
     {
       "season": 2026,
       "round": "firstRound",
       "highSeed": 2,
       "lowSeed": 7,
-      "highTeamId": "PHI",
-      "lowTeamId": "CHA",
+      "highTeamId": "CLE",
+      "lowTeamId": "BOS",
       "winnerSeed": 2,
-      "winnerTeamId": "PHI",
+      "winnerTeamId": "CLE",
       "games": "4-3"
     },
     {
@@ -735,10 +735,10 @@
       "highSeed": 1,
       "lowSeed": 8,
       "highTeamId": "LAL",
-      "lowTeamId": "NOP",
+      "lowTeamId": "GSW",
       "winnerSeed": 1,
       "winnerTeamId": "LAL",
-      "games": "4-0"
+      "games": "4-1"
     },
     {
       "season": 2026,
@@ -746,20 +746,20 @@
       "highSeed": 4,
       "lowSeed": 5,
       "highTeamId": "SAS",
-      "lowTeamId": "MIN",
+      "lowTeamId": "POR",
       "winnerSeed": 5,
-      "winnerTeamId": "MIN",
-      "games": "1-4"
+      "winnerTeamId": "POR",
+      "games": "3-4"
     },
     {
       "season": 2026,
       "round": "firstRound",
       "highSeed": 3,
       "lowSeed": 6,
-      "highTeamId": "OKC",
-      "lowTeamId": "POR",
+      "highTeamId": "PHX",
+      "lowTeamId": "OKC",
       "winnerSeed": 6,
-      "winnerTeamId": "POR",
+      "winnerTeamId": "OKC",
       "games": "3-4"
     },
     {
@@ -768,32 +768,32 @@
       "highSeed": 2,
       "lowSeed": 7,
       "highTeamId": "DEN",
-      "lowTeamId": "PHX",
+      "lowTeamId": "MIN",
       "winnerSeed": 2,
       "winnerTeamId": "DEN",
-      "games": "4-1"
+      "games": "4-3"
     },
     {
       "season": 2026,
       "round": "conferenceSemis",
-      "highSeed": 1,
-      "lowSeed": 5,
-      "highTeamId": "CLE",
+      "highSeed": 5,
+      "lowSeed": 8,
+      "highTeamId": "MIA",
       "lowTeamId": "TOR",
       "winnerSeed": 5,
-      "winnerTeamId": "TOR",
-      "games": "3-4"
+      "winnerTeamId": "MIA",
+      "games": "4-3"
     },
     {
       "season": 2026,
       "round": "conferenceSemis",
       "highSeed": 2,
       "lowSeed": 3,
-      "highTeamId": "PHI",
-      "lowTeamId": "DET",
+      "highTeamId": "CLE",
+      "lowTeamId": "NYK",
       "winnerSeed": 3,
-      "winnerTeamId": "DET",
-      "games": "0-4"
+      "winnerTeamId": "NYK",
+      "games": "2-4"
     },
     {
       "season": 2026,
@@ -801,10 +801,10 @@
       "highSeed": 1,
       "lowSeed": 5,
       "highTeamId": "LAL",
-      "lowTeamId": "MIN",
+      "lowTeamId": "POR",
       "winnerSeed": 1,
       "winnerTeamId": "LAL",
-      "games": "4-1"
+      "games": "4-2"
     },
     {
       "season": 2026,
@@ -812,21 +812,21 @@
       "highSeed": 2,
       "lowSeed": 6,
       "highTeamId": "DEN",
-      "lowTeamId": "POR",
+      "lowTeamId": "OKC",
       "winnerSeed": 2,
       "winnerTeamId": "DEN",
-      "games": "4-2"
+      "games": "4-0"
     },
     {
       "season": 2026,
       "round": "conferenceFinals",
       "highSeed": 3,
       "lowSeed": 5,
-      "highTeamId": "DET",
-      "lowTeamId": "TOR",
-      "winnerSeed": 3,
-      "winnerTeamId": "DET",
-      "games": "4-0"
+      "highTeamId": "NYK",
+      "lowTeamId": "MIA",
+      "winnerSeed": 5,
+      "winnerTeamId": "MIA",
+      "games": "3-4"
     },
     {
       "season": 2026,
@@ -835,1764 +835,1181 @@
       "lowSeed": 2,
       "highTeamId": "LAL",
       "lowTeamId": "DEN",
-      "winnerSeed": 2,
-      "winnerTeamId": "DEN",
-      "games": "3-4"
+      "winnerSeed": 1,
+      "winnerTeamId": "LAL",
+      "games": "4-2"
     },
     {
       "season": 2026,
       "round": "finals",
-      "highSeed": 2,
-      "lowSeed": 3,
-      "highTeamId": "DEN",
-      "lowTeamId": "DET",
-      "winnerSeed": 2,
-      "winnerTeamId": "DEN",
-      "games": "4-1"
-    },
-    {
-      "season": 2027,
-      "round": "firstRound",
       "highSeed": 1,
-      "lowSeed": 8,
-      "highTeamId": "CLE",
-      "lowTeamId": "CHA",
-      "winnerSeed": 1,
-      "winnerTeamId": "CLE",
-      "games": "4-2"
-    },
-    {
-      "season": 2027,
-      "round": "firstRound",
-      "highSeed": 4,
       "lowSeed": 5,
-      "highTeamId": "WAS",
-      "lowTeamId": "TOR",
-      "winnerSeed": 4,
-      "winnerTeamId": "WAS",
-      "games": "4-1"
-    },
-    {
-      "season": 2027,
-      "round": "firstRound",
-      "highSeed": 3,
-      "lowSeed": 6,
-      "highTeamId": "PHI",
-      "lowTeamId": "DET",
-      "winnerSeed": 6,
-      "winnerTeamId": "DET",
-      "games": "3-4"
-    },
-    {
-      "season": 2027,
-      "round": "firstRound",
-      "highSeed": 2,
-      "lowSeed": 7,
-      "highTeamId": "BOS",
-      "lowTeamId": "NYK",
-      "winnerSeed": 7,
-      "winnerTeamId": "NYK",
-      "games": "3-4"
-    },
-    {
-      "season": 2027,
-      "round": "firstRound",
-      "highSeed": 1,
-      "lowSeed": 8,
       "highTeamId": "LAL",
-      "lowTeamId": "OKC",
+      "lowTeamId": "MIA",
       "winnerSeed": 1,
       "winnerTeamId": "LAL",
-      "games": "4-0"
-    },
-    {
-      "season": 2027,
-      "round": "firstRound",
-      "highSeed": 4,
-      "lowSeed": 5,
-      "highTeamId": "MIN",
-      "lowTeamId": "GSW",
-      "winnerSeed": 5,
-      "winnerTeamId": "GSW",
-      "games": "2-4"
-    },
-    {
-      "season": 2027,
-      "round": "firstRound",
-      "highSeed": 3,
-      "lowSeed": 6,
-      "highTeamId": "DEN",
-      "lowTeamId": "PHX",
-      "winnerSeed": 3,
-      "winnerTeamId": "DEN",
-      "games": "4-0"
-    },
-    {
-      "season": 2027,
-      "round": "firstRound",
-      "highSeed": 2,
-      "lowSeed": 7,
-      "highTeamId": "SAS",
-      "lowTeamId": "HOU",
-      "winnerSeed": 2,
-      "winnerTeamId": "SAS",
       "games": "4-1"
     },
     {
       "season": 2027,
-      "round": "conferenceSemis",
+      "round": "firstRound",
       "highSeed": 1,
-      "lowSeed": 4,
-      "highTeamId": "CLE",
+      "lowSeed": 8,
+      "highTeamId": "PHI",
       "lowTeamId": "WAS",
       "winnerSeed": 1,
-      "winnerTeamId": "CLE",
-      "games": "4-3"
-    },
-    {
-      "season": 2027,
-      "round": "conferenceSemis",
-      "highSeed": 6,
-      "lowSeed": 7,
-      "highTeamId": "DET",
-      "lowTeamId": "NYK",
-      "winnerSeed": 6,
-      "winnerTeamId": "DET",
-      "games": "4-3"
-    },
-    {
-      "season": 2027,
-      "round": "conferenceSemis",
-      "highSeed": 1,
-      "lowSeed": 5,
-      "highTeamId": "LAL",
-      "lowTeamId": "GSW",
-      "winnerSeed": 1,
-      "winnerTeamId": "LAL",
-      "games": "4-0"
-    },
-    {
-      "season": 2027,
-      "round": "conferenceSemis",
-      "highSeed": 2,
-      "lowSeed": 3,
-      "highTeamId": "SAS",
-      "lowTeamId": "DEN",
-      "winnerSeed": 3,
-      "winnerTeamId": "DEN",
-      "games": "1-4"
-    },
-    {
-      "season": 2027,
-      "round": "conferenceFinals",
-      "highSeed": 1,
-      "lowSeed": 6,
-      "highTeamId": "CLE",
-      "lowTeamId": "DET",
-      "winnerSeed": 1,
-      "winnerTeamId": "CLE",
-      "games": "4-1"
-    },
-    {
-      "season": 2027,
-      "round": "conferenceFinals",
-      "highSeed": 1,
-      "lowSeed": 3,
-      "highTeamId": "LAL",
-      "lowTeamId": "DEN",
-      "winnerSeed": 3,
-      "winnerTeamId": "DEN",
-      "games": "2-4"
-    },
-    {
-      "season": 2027,
-      "round": "finals",
-      "highSeed": 1,
-      "lowSeed": 3,
-      "highTeamId": "CLE",
-      "lowTeamId": "DEN",
-      "winnerSeed": 3,
-      "winnerTeamId": "DEN",
-      "games": "2-4"
-    },
-    {
-      "season": 2028,
-      "round": "firstRound",
-      "highSeed": 1,
-      "lowSeed": 8,
-      "highTeamId": "DET",
-      "lowTeamId": "CHA",
-      "winnerSeed": 8,
-      "winnerTeamId": "CHA",
-      "games": "1-4"
-    },
-    {
-      "season": 2028,
-      "round": "firstRound",
-      "highSeed": 4,
-      "lowSeed": 5,
-      "highTeamId": "ORL",
-      "lowTeamId": "PHI",
-      "winnerSeed": 5,
       "winnerTeamId": "PHI",
-      "games": "2-4"
-    },
-    {
-      "season": 2028,
-      "round": "firstRound",
-      "highSeed": 3,
-      "lowSeed": 6,
-      "highTeamId": "WAS",
-      "lowTeamId": "CLE",
-      "winnerSeed": 6,
-      "winnerTeamId": "CLE",
-      "games": "1-4"
-    },
-    {
-      "season": 2028,
-      "round": "firstRound",
-      "highSeed": 2,
-      "lowSeed": 7,
-      "highTeamId": "TOR",
-      "lowTeamId": "NYK",
-      "winnerSeed": 2,
-      "winnerTeamId": "TOR",
       "games": "4-2"
     },
     {
-      "season": 2028,
-      "round": "firstRound",
-      "highSeed": 1,
-      "lowSeed": 8,
-      "highTeamId": "LAL",
-      "lowTeamId": "UTA",
-      "winnerSeed": 1,
-      "winnerTeamId": "LAL",
-      "games": "4-1"
-    },
-    {
-      "season": 2028,
+      "season": 2027,
       "round": "firstRound",
       "highSeed": 4,
       "lowSeed": 5,
-      "highTeamId": "MIN",
-      "lowTeamId": "POR",
-      "winnerSeed": 5,
-      "winnerTeamId": "POR",
-      "games": "3-4"
-    },
-    {
-      "season": 2028,
-      "round": "firstRound",
-      "highSeed": 3,
-      "lowSeed": 6,
-      "highTeamId": "OKC",
-      "lowTeamId": "DEN",
-      "winnerSeed": 3,
-      "winnerTeamId": "OKC",
-      "games": "4-1"
-    },
-    {
-      "season": 2028,
-      "round": "firstRound",
-      "highSeed": 2,
-      "lowSeed": 7,
-      "highTeamId": "SAS",
-      "lowTeamId": "PHX",
-      "winnerSeed": 7,
-      "winnerTeamId": "PHX",
-      "games": "3-4"
-    },
-    {
-      "season": 2028,
-      "round": "conferenceSemis",
-      "highSeed": 5,
-      "lowSeed": 8,
-      "highTeamId": "PHI",
-      "lowTeamId": "CHA",
-      "winnerSeed": 8,
-      "winnerTeamId": "CHA",
-      "games": "2-4"
-    },
-    {
-      "season": 2028,
-      "round": "conferenceSemis",
-      "highSeed": 2,
-      "lowSeed": 6,
-      "highTeamId": "TOR",
-      "lowTeamId": "CLE",
-      "winnerSeed": 6,
-      "winnerTeamId": "CLE",
-      "games": "0-4"
-    },
-    {
-      "season": 2028,
-      "round": "conferenceSemis",
-      "highSeed": 1,
-      "lowSeed": 5,
-      "highTeamId": "LAL",
-      "lowTeamId": "POR",
-      "winnerSeed": 1,
-      "winnerTeamId": "LAL",
-      "games": "4-1"
-    },
-    {
-      "season": 2028,
-      "round": "conferenceSemis",
-      "highSeed": 3,
-      "lowSeed": 7,
-      "highTeamId": "OKC",
-      "lowTeamId": "PHX",
-      "winnerSeed": 3,
-      "winnerTeamId": "OKC",
-      "games": "4-1"
-    },
-    {
-      "season": 2028,
-      "round": "conferenceFinals",
-      "highSeed": 6,
-      "lowSeed": 8,
-      "highTeamId": "CLE",
-      "lowTeamId": "CHA",
-      "winnerSeed": 8,
-      "winnerTeamId": "CHA",
-      "games": "2-4"
-    },
-    {
-      "season": 2028,
-      "round": "conferenceFinals",
-      "highSeed": 1,
-      "lowSeed": 3,
-      "highTeamId": "LAL",
-      "lowTeamId": "OKC",
-      "winnerSeed": 3,
-      "winnerTeamId": "OKC",
-      "games": "1-4"
-    },
-    {
-      "season": 2028,
-      "round": "finals",
-      "highSeed": 3,
-      "lowSeed": 8,
-      "highTeamId": "OKC",
-      "lowTeamId": "CHA",
-      "winnerSeed": 3,
-      "winnerTeamId": "OKC",
-      "games": "4-1"
-    },
-    {
-      "season": 2029,
-      "round": "firstRound",
-      "highSeed": 1,
-      "lowSeed": 8,
-      "highTeamId": "DET",
-      "lowTeamId": "MIA",
-      "winnerSeed": 8,
-      "winnerTeamId": "MIA",
-      "games": "1-4"
-    },
-    {
-      "season": 2029,
-      "round": "firstRound",
-      "highSeed": 4,
-      "lowSeed": 5,
-      "highTeamId": "NYK",
-      "lowTeamId": "ORL",
-      "winnerSeed": 5,
-      "winnerTeamId": "ORL",
-      "games": "1-4"
-    },
-    {
-      "season": 2029,
-      "round": "firstRound",
-      "highSeed": 3,
-      "lowSeed": 6,
-      "highTeamId": "CLE",
-      "lowTeamId": "BOS",
-      "winnerSeed": 6,
-      "winnerTeamId": "BOS",
-      "games": "2-4"
-    },
-    {
-      "season": 2029,
-      "round": "firstRound",
-      "highSeed": 2,
-      "lowSeed": 7,
-      "highTeamId": "TOR",
-      "lowTeamId": "CHA",
-      "winnerSeed": 2,
-      "winnerTeamId": "TOR",
-      "games": "4-1"
-    },
-    {
-      "season": 2029,
-      "round": "firstRound",
-      "highSeed": 1,
-      "lowSeed": 8,
-      "highTeamId": "LAL",
-      "lowTeamId": "UTA",
-      "winnerSeed": 1,
-      "winnerTeamId": "LAL",
-      "games": "4-1"
-    },
-    {
-      "season": 2029,
-      "round": "firstRound",
-      "highSeed": 4,
-      "lowSeed": 5,
-      "highTeamId": "PHX",
-      "lowTeamId": "POR",
+      "highTeamId": "ORL",
+      "lowTeamId": "TOR",
       "winnerSeed": 4,
-      "winnerTeamId": "PHX",
-      "games": "4-2"
-    },
-    {
-      "season": 2029,
-      "round": "firstRound",
-      "highSeed": 3,
-      "lowSeed": 6,
-      "highTeamId": "SAS",
-      "lowTeamId": "HOU",
-      "winnerSeed": 3,
-      "winnerTeamId": "SAS",
-      "games": "4-0"
-    },
-    {
-      "season": 2029,
-      "round": "firstRound",
-      "highSeed": 2,
-      "lowSeed": 7,
-      "highTeamId": "DEN",
-      "lowTeamId": "MIN",
-      "winnerSeed": 2,
-      "winnerTeamId": "DEN",
-      "games": "4-3"
-    },
-    {
-      "season": 2029,
-      "round": "conferenceSemis",
-      "highSeed": 5,
-      "lowSeed": 8,
-      "highTeamId": "ORL",
-      "lowTeamId": "MIA",
-      "winnerSeed": 5,
       "winnerTeamId": "ORL",
-      "games": "4-3"
-    },
-    {
-      "season": 2029,
-      "round": "conferenceSemis",
-      "highSeed": 2,
-      "lowSeed": 6,
-      "highTeamId": "TOR",
-      "lowTeamId": "BOS",
-      "winnerSeed": 2,
-      "winnerTeamId": "TOR",
       "games": "4-1"
     },
     {
-      "season": 2029,
-      "round": "conferenceSemis",
-      "highSeed": 1,
-      "lowSeed": 4,
-      "highTeamId": "LAL",
-      "lowTeamId": "PHX",
-      "winnerSeed": 1,
-      "winnerTeamId": "LAL",
-      "games": "4-0"
-    },
-    {
-      "season": 2029,
-      "round": "conferenceSemis",
-      "highSeed": 2,
-      "lowSeed": 3,
-      "highTeamId": "DEN",
-      "lowTeamId": "SAS",
-      "winnerSeed": 3,
-      "winnerTeamId": "SAS",
-      "games": "3-4"
-    },
-    {
-      "season": 2029,
-      "round": "conferenceFinals",
-      "highSeed": 2,
-      "lowSeed": 5,
-      "highTeamId": "TOR",
-      "lowTeamId": "ORL",
-      "winnerSeed": 2,
-      "winnerTeamId": "TOR",
-      "games": "4-2"
-    },
-    {
-      "season": 2029,
-      "round": "conferenceFinals",
-      "highSeed": 1,
-      "lowSeed": 3,
-      "highTeamId": "LAL",
-      "lowTeamId": "SAS",
-      "winnerSeed": 1,
-      "winnerTeamId": "LAL",
-      "games": "4-2"
-    },
-    {
-      "season": 2029,
-      "round": "finals",
-      "highSeed": 1,
-      "lowSeed": 2,
-      "highTeamId": "LAL",
-      "lowTeamId": "TOR",
-      "winnerSeed": 1,
-      "winnerTeamId": "LAL",
-      "games": "4-1"
-    },
-    {
-      "season": 2030,
-      "round": "firstRound",
-      "highSeed": 1,
-      "lowSeed": 8,
-      "highTeamId": "PHI",
-      "lowTeamId": "TOR",
-      "winnerSeed": 8,
-      "winnerTeamId": "TOR",
-      "games": "0-4"
-    },
-    {
-      "season": 2030,
-      "round": "firstRound",
-      "highSeed": 4,
-      "lowSeed": 5,
-      "highTeamId": "BOS",
-      "lowTeamId": "ORL",
-      "winnerSeed": 5,
-      "winnerTeamId": "ORL",
-      "games": "1-4"
-    },
-    {
-      "season": 2030,
+      "season": 2027,
       "round": "firstRound",
       "highSeed": 3,
       "lowSeed": 6,
       "highTeamId": "CLE",
-      "lowTeamId": "NYK",
-      "winnerSeed": 3,
-      "winnerTeamId": "CLE",
-      "games": "4-3"
-    },
-    {
-      "season": 2030,
-      "round": "firstRound",
-      "highSeed": 2,
-      "lowSeed": 7,
-      "highTeamId": "CHA",
-      "lowTeamId": "MIA",
-      "winnerSeed": 7,
-      "winnerTeamId": "MIA",
-      "games": "3-4"
-    },
-    {
-      "season": 2030,
-      "round": "firstRound",
-      "highSeed": 1,
-      "lowSeed": 8,
-      "highTeamId": "LAL",
-      "lowTeamId": "POR",
-      "winnerSeed": 1,
-      "winnerTeamId": "LAL",
-      "games": "4-0"
-    },
-    {
-      "season": 2030,
-      "round": "firstRound",
-      "highSeed": 4,
-      "lowSeed": 5,
-      "highTeamId": "MIN",
-      "lowTeamId": "PHX",
-      "winnerSeed": 5,
-      "winnerTeamId": "PHX",
-      "games": "2-4"
-    },
-    {
-      "season": 2030,
-      "round": "firstRound",
-      "highSeed": 3,
-      "lowSeed": 6,
-      "highTeamId": "SAS",
-      "lowTeamId": "OKC",
-      "winnerSeed": 3,
-      "winnerTeamId": "SAS",
-      "games": "4-0"
-    },
-    {
-      "season": 2030,
-      "round": "firstRound",
-      "highSeed": 2,
-      "lowSeed": 7,
-      "highTeamId": "DEN",
-      "lowTeamId": "GSW",
-      "winnerSeed": 2,
-      "winnerTeamId": "DEN",
-      "games": "4-1"
-    },
-    {
-      "season": 2030,
-      "round": "conferenceSemis",
-      "highSeed": 5,
-      "lowSeed": 8,
-      "highTeamId": "ORL",
-      "lowTeamId": "TOR",
-      "winnerSeed": 5,
-      "winnerTeamId": "ORL",
-      "games": "4-3"
-    },
-    {
-      "season": 2030,
-      "round": "conferenceSemis",
-      "highSeed": 3,
-      "lowSeed": 7,
-      "highTeamId": "CLE",
-      "lowTeamId": "MIA",
-      "winnerSeed": 3,
-      "winnerTeamId": "CLE",
-      "games": "4-3"
-    },
-    {
-      "season": 2030,
-      "round": "conferenceSemis",
-      "highSeed": 1,
-      "lowSeed": 5,
-      "highTeamId": "LAL",
-      "lowTeamId": "PHX",
-      "winnerSeed": 1,
-      "winnerTeamId": "LAL",
-      "games": "4-2"
-    },
-    {
-      "season": 2030,
-      "round": "conferenceSemis",
-      "highSeed": 2,
-      "lowSeed": 3,
-      "highTeamId": "DEN",
-      "lowTeamId": "SAS",
-      "winnerSeed": 3,
-      "winnerTeamId": "SAS",
-      "games": "3-4"
-    },
-    {
-      "season": 2030,
-      "round": "conferenceFinals",
-      "highSeed": 3,
-      "lowSeed": 5,
-      "highTeamId": "CLE",
-      "lowTeamId": "ORL",
-      "winnerSeed": 3,
-      "winnerTeamId": "CLE",
-      "games": "4-0"
-    },
-    {
-      "season": 2030,
-      "round": "conferenceFinals",
-      "highSeed": 1,
-      "lowSeed": 3,
-      "highTeamId": "LAL",
-      "lowTeamId": "SAS",
-      "winnerSeed": 1,
-      "winnerTeamId": "LAL",
-      "games": "4-2"
-    },
-    {
-      "season": 2030,
-      "round": "finals",
-      "highSeed": 1,
-      "lowSeed": 3,
-      "highTeamId": "LAL",
-      "lowTeamId": "CLE",
-      "winnerSeed": 1,
-      "winnerTeamId": "LAL",
-      "games": "4-1"
-    },
-    {
-      "season": 2031,
-      "round": "firstRound",
-      "highSeed": 1,
-      "lowSeed": 8,
-      "highTeamId": "DET",
-      "lowTeamId": "ATL",
-      "winnerSeed": 1,
-      "winnerTeamId": "DET",
-      "games": "4-3"
-    },
-    {
-      "season": 2031,
-      "round": "firstRound",
-      "highSeed": 4,
-      "lowSeed": 5,
-      "highTeamId": "PHI",
-      "lowTeamId": "MIA",
-      "winnerSeed": 4,
-      "winnerTeamId": "PHI",
-      "games": "4-3"
-    },
-    {
-      "season": 2031,
-      "round": "firstRound",
-      "highSeed": 3,
-      "lowSeed": 6,
-      "highTeamId": "ORL",
       "lowTeamId": "NYK",
       "winnerSeed": 6,
       "winnerTeamId": "NYK",
       "games": "2-4"
     },
     {
-      "season": 2031,
+      "season": 2027,
       "round": "firstRound",
       "highSeed": 2,
       "lowSeed": 7,
-      "highTeamId": "CLE",
-      "lowTeamId": "BOS",
+      "highTeamId": "DET",
+      "lowTeamId": "CHA",
       "winnerSeed": 2,
+      "winnerTeamId": "DET",
+      "games": "4-2"
+    },
+    {
+      "season": 2027,
+      "round": "firstRound",
+      "highSeed": 1,
+      "lowSeed": 8,
+      "highTeamId": "LAL",
+      "lowTeamId": "PHX",
+      "winnerSeed": 1,
+      "winnerTeamId": "LAL",
+      "games": "4-1"
+    },
+    {
+      "season": 2027,
+      "round": "firstRound",
+      "highSeed": 4,
+      "lowSeed": 5,
+      "highTeamId": "SAS",
+      "lowTeamId": "MIN",
+      "winnerSeed": 4,
+      "winnerTeamId": "SAS",
+      "games": "4-1"
+    },
+    {
+      "season": 2027,
+      "round": "firstRound",
+      "highSeed": 3,
+      "lowSeed": 6,
+      "highTeamId": "POR",
+      "lowTeamId": "OKC",
+      "winnerSeed": 3,
+      "winnerTeamId": "POR",
+      "games": "4-1"
+    },
+    {
+      "season": 2027,
+      "round": "firstRound",
+      "highSeed": 2,
+      "lowSeed": 7,
+      "highTeamId": "DEN",
+      "lowTeamId": "UTA",
+      "winnerSeed": 2,
+      "winnerTeamId": "DEN",
+      "games": "4-3"
+    },
+    {
+      "season": 2027,
+      "round": "conferenceSemis",
+      "highSeed": 1,
+      "lowSeed": 4,
+      "highTeamId": "PHI",
+      "lowTeamId": "ORL",
+      "winnerSeed": 4,
+      "winnerTeamId": "ORL",
+      "games": "0-4"
+    },
+    {
+      "season": 2027,
+      "round": "conferenceSemis",
+      "highSeed": 2,
+      "lowSeed": 6,
+      "highTeamId": "DET",
+      "lowTeamId": "NYK",
+      "winnerSeed": 2,
+      "winnerTeamId": "DET",
+      "games": "4-1"
+    },
+    {
+      "season": 2027,
+      "round": "conferenceSemis",
+      "highSeed": 1,
+      "lowSeed": 4,
+      "highTeamId": "LAL",
+      "lowTeamId": "SAS",
+      "winnerSeed": 4,
+      "winnerTeamId": "SAS",
+      "games": "3-4"
+    },
+    {
+      "season": 2027,
+      "round": "conferenceSemis",
+      "highSeed": 2,
+      "lowSeed": 3,
+      "highTeamId": "DEN",
+      "lowTeamId": "POR",
+      "winnerSeed": 2,
+      "winnerTeamId": "DEN",
+      "games": "4-1"
+    },
+    {
+      "season": 2027,
+      "round": "conferenceFinals",
+      "highSeed": 2,
+      "lowSeed": 4,
+      "highTeamId": "DET",
+      "lowTeamId": "ORL",
+      "winnerSeed": 2,
+      "winnerTeamId": "DET",
+      "games": "4-1"
+    },
+    {
+      "season": 2027,
+      "round": "conferenceFinals",
+      "highSeed": 2,
+      "lowSeed": 4,
+      "highTeamId": "DEN",
+      "lowTeamId": "SAS",
+      "winnerSeed": 4,
+      "winnerTeamId": "SAS",
+      "games": "2-4"
+    },
+    {
+      "season": 2027,
+      "round": "finals",
+      "highSeed": 2,
+      "lowSeed": 4,
+      "highTeamId": "DET",
+      "lowTeamId": "SAS",
+      "winnerSeed": 2,
+      "winnerTeamId": "DET",
+      "games": "4-2"
+    },
+    {
+      "season": 2028,
+      "round": "firstRound",
+      "highSeed": 1,
+      "lowSeed": 8,
+      "highTeamId": "PHI",
+      "lowTeamId": "NYK",
+      "winnerSeed": 1,
+      "winnerTeamId": "PHI",
+      "games": "4-0"
+    },
+    {
+      "season": 2028,
+      "round": "firstRound",
+      "highSeed": 4,
+      "lowSeed": 5,
+      "highTeamId": "CLE",
+      "lowTeamId": "TOR",
+      "winnerSeed": 4,
       "winnerTeamId": "CLE",
       "games": "4-2"
     },
     {
-      "season": 2031,
+      "season": 2028,
+      "round": "firstRound",
+      "highSeed": 3,
+      "lowSeed": 6,
+      "highTeamId": "ORL",
+      "lowTeamId": "CHA",
+      "winnerSeed": 6,
+      "winnerTeamId": "CHA",
+      "games": "0-4"
+    },
+    {
+      "season": 2028,
+      "round": "firstRound",
+      "highSeed": 2,
+      "lowSeed": 7,
+      "highTeamId": "DET",
+      "lowTeamId": "WAS",
+      "winnerSeed": 2,
+      "winnerTeamId": "DET",
+      "games": "4-1"
+    },
+    {
+      "season": 2028,
       "round": "firstRound",
       "highSeed": 1,
       "lowSeed": 8,
       "highTeamId": "LAL",
       "lowTeamId": "UTA",
-      "winnerSeed": 8,
-      "winnerTeamId": "UTA",
-      "games": "2-4"
+      "winnerSeed": 1,
+      "winnerTeamId": "LAL",
+      "games": "4-0"
     },
     {
-      "season": 2031,
+      "season": 2028,
       "round": "firstRound",
       "highSeed": 4,
       "lowSeed": 5,
-      "highTeamId": "DEN",
+      "highTeamId": "OKC",
       "lowTeamId": "MIN",
       "winnerSeed": 5,
       "winnerTeamId": "MIN",
-      "games": "3-4"
+      "games": "2-4"
     },
     {
-      "season": 2031,
+      "season": 2028,
       "round": "firstRound",
       "highSeed": 3,
       "lowSeed": 6,
-      "highTeamId": "HOU",
-      "lowTeamId": "POR",
+      "highTeamId": "SAS",
+      "lowTeamId": "PHX",
       "winnerSeed": 3,
-      "winnerTeamId": "HOU",
+      "winnerTeamId": "SAS",
+      "games": "4-0"
+    },
+    {
+      "season": 2028,
+      "round": "firstRound",
+      "highSeed": 2,
+      "lowSeed": 7,
+      "highTeamId": "DEN",
+      "lowTeamId": "POR",
+      "winnerSeed": 7,
+      "winnerTeamId": "POR",
+      "games": "3-4"
+    },
+    {
+      "season": 2028,
+      "round": "conferenceSemis",
+      "highSeed": 1,
+      "lowSeed": 4,
+      "highTeamId": "PHI",
+      "lowTeamId": "CLE",
+      "winnerSeed": 1,
+      "winnerTeamId": "PHI",
       "games": "4-3"
     },
     {
-      "season": 2031,
+      "season": 2028,
+      "round": "conferenceSemis",
+      "highSeed": 2,
+      "lowSeed": 6,
+      "highTeamId": "DET",
+      "lowTeamId": "CHA",
+      "winnerSeed": 6,
+      "winnerTeamId": "CHA",
+      "games": "2-4"
+    },
+    {
+      "season": 2028,
+      "round": "conferenceSemis",
+      "highSeed": 1,
+      "lowSeed": 5,
+      "highTeamId": "LAL",
+      "lowTeamId": "MIN",
+      "winnerSeed": 1,
+      "winnerTeamId": "LAL",
+      "games": "4-2"
+    },
+    {
+      "season": 2028,
+      "round": "conferenceSemis",
+      "highSeed": 3,
+      "lowSeed": 7,
+      "highTeamId": "SAS",
+      "lowTeamId": "POR",
+      "winnerSeed": 3,
+      "winnerTeamId": "SAS",
+      "games": "4-3"
+    },
+    {
+      "season": 2028,
+      "round": "conferenceFinals",
+      "highSeed": 1,
+      "lowSeed": 6,
+      "highTeamId": "PHI",
+      "lowTeamId": "CHA",
+      "winnerSeed": 1,
+      "winnerTeamId": "PHI",
+      "games": "4-2"
+    },
+    {
+      "season": 2028,
+      "round": "conferenceFinals",
+      "highSeed": 1,
+      "lowSeed": 3,
+      "highTeamId": "LAL",
+      "lowTeamId": "SAS",
+      "winnerSeed": 1,
+      "winnerTeamId": "LAL",
+      "games": "4-3"
+    },
+    {
+      "season": 2028,
+      "round": "finals",
+      "highSeed": 1,
+      "lowSeed": 1,
+      "highTeamId": "LAL",
+      "lowTeamId": "PHI",
+      "winnerSeed": 1,
+      "winnerTeamId": "PHI",
+      "games": "2-4"
+    },
+    {
+      "season": 2029,
+      "round": "firstRound",
+      "highSeed": 1,
+      "lowSeed": 8,
+      "highTeamId": "DET",
+      "lowTeamId": "CLE",
+      "winnerSeed": 8,
+      "winnerTeamId": "CLE",
+      "games": "3-4"
+    },
+    {
+      "season": 2029,
+      "round": "firstRound",
+      "highSeed": 4,
+      "lowSeed": 5,
+      "highTeamId": "ORL",
+      "lowTeamId": "CHA",
+      "winnerSeed": 4,
+      "winnerTeamId": "ORL",
+      "games": "4-3"
+    },
+    {
+      "season": 2029,
+      "round": "firstRound",
+      "highSeed": 3,
+      "lowSeed": 6,
+      "highTeamId": "TOR",
+      "lowTeamId": "MIA",
+      "winnerSeed": 3,
+      "winnerTeamId": "TOR",
+      "games": "4-1"
+    },
+    {
+      "season": 2029,
+      "round": "firstRound",
+      "highSeed": 2,
+      "lowSeed": 7,
+      "highTeamId": "PHI",
+      "lowTeamId": "WAS",
+      "winnerSeed": 2,
+      "winnerTeamId": "PHI",
+      "games": "4-1"
+    },
+    {
+      "season": 2029,
+      "round": "firstRound",
+      "highSeed": 1,
+      "lowSeed": 8,
+      "highTeamId": "LAL",
+      "lowTeamId": "GSW",
+      "winnerSeed": 1,
+      "winnerTeamId": "LAL",
+      "games": "4-2"
+    },
+    {
+      "season": 2029,
+      "round": "firstRound",
+      "highSeed": 4,
+      "lowSeed": 5,
+      "highTeamId": "UTA",
+      "lowTeamId": "OKC",
+      "winnerSeed": 5,
+      "winnerTeamId": "OKC",
+      "games": "1-4"
+    },
+    {
+      "season": 2029,
+      "round": "firstRound",
+      "highSeed": 3,
+      "lowSeed": 6,
+      "highTeamId": "DEN",
+      "lowTeamId": "HOU",
+      "winnerSeed": 3,
+      "winnerTeamId": "DEN",
+      "games": "4-3"
+    },
+    {
+      "season": 2029,
       "round": "firstRound",
       "highSeed": 2,
       "lowSeed": 7,
       "highTeamId": "SAS",
-      "lowTeamId": "OKC",
+      "lowTeamId": "POR",
       "winnerSeed": 7,
-      "winnerTeamId": "OKC",
-      "games": "1-4"
+      "winnerTeamId": "POR",
+      "games": "3-4"
     },
     {
-      "season": 2031,
+      "season": 2029,
       "round": "conferenceSemis",
-      "highSeed": 1,
-      "lowSeed": 4,
-      "highTeamId": "DET",
-      "lowTeamId": "PHI",
-      "winnerSeed": 4,
-      "winnerTeamId": "PHI",
-      "games": "0-4"
+      "highSeed": 4,
+      "lowSeed": 8,
+      "highTeamId": "ORL",
+      "lowTeamId": "CLE",
+      "winnerSeed": 8,
+      "winnerTeamId": "CLE",
+      "games": "2-4"
     },
     {
-      "season": 2031,
+      "season": 2029,
       "round": "conferenceSemis",
       "highSeed": 2,
-      "lowSeed": 6,
-      "highTeamId": "CLE",
-      "lowTeamId": "NYK",
+      "lowSeed": 3,
+      "highTeamId": "PHI",
+      "lowTeamId": "TOR",
       "winnerSeed": 2,
-      "winnerTeamId": "CLE",
+      "winnerTeamId": "PHI",
       "games": "4-1"
     },
     {
-      "season": 2031,
+      "season": 2029,
       "round": "conferenceSemis",
-      "highSeed": 5,
-      "lowSeed": 8,
-      "highTeamId": "MIN",
-      "lowTeamId": "UTA",
-      "winnerSeed": 8,
-      "winnerTeamId": "UTA",
-      "games": "1-4"
-    },
-    {
-      "season": 2031,
-      "round": "conferenceSemis",
-      "highSeed": 3,
-      "lowSeed": 7,
-      "highTeamId": "HOU",
+      "highSeed": 1,
+      "lowSeed": 5,
+      "highTeamId": "LAL",
       "lowTeamId": "OKC",
-      "winnerSeed": 7,
-      "winnerTeamId": "OKC",
-      "games": "1-4"
-    },
-    {
-      "season": 2031,
-      "round": "conferenceFinals",
-      "highSeed": 2,
-      "lowSeed": 4,
-      "highTeamId": "CLE",
-      "lowTeamId": "PHI",
-      "winnerSeed": 2,
-      "winnerTeamId": "CLE",
+      "winnerSeed": 1,
+      "winnerTeamId": "LAL",
       "games": "4-0"
     },
     {
-      "season": 2031,
+      "season": 2029,
+      "round": "conferenceSemis",
+      "highSeed": 3,
+      "lowSeed": 7,
+      "highTeamId": "DEN",
+      "lowTeamId": "POR",
+      "winnerSeed": 7,
+      "winnerTeamId": "POR",
+      "games": "3-4"
+    },
+    {
+      "season": 2029,
       "round": "conferenceFinals",
+      "highSeed": 2,
+      "lowSeed": 8,
+      "highTeamId": "PHI",
+      "lowTeamId": "CLE",
+      "winnerSeed": 8,
+      "winnerTeamId": "CLE",
+      "games": "3-4"
+    },
+    {
+      "season": 2029,
+      "round": "conferenceFinals",
+      "highSeed": 1,
+      "lowSeed": 7,
+      "highTeamId": "LAL",
+      "lowTeamId": "POR",
+      "winnerSeed": 7,
+      "winnerTeamId": "POR",
+      "games": "2-4"
+    },
+    {
+      "season": 2029,
+      "round": "finals",
       "highSeed": 7,
       "lowSeed": 8,
-      "highTeamId": "OKC",
-      "lowTeamId": "UTA",
-      "winnerSeed": 7,
-      "winnerTeamId": "OKC",
+      "highTeamId": "POR",
+      "lowTeamId": "CLE",
+      "winnerSeed": 8,
+      "winnerTeamId": "CLE",
       "games": "4-2"
+    },
+    {
+      "season": 2030,
+      "round": "firstRound",
+      "highSeed": 1,
+      "lowSeed": 8,
+      "highTeamId": "WAS",
+      "lowTeamId": "NYK",
+      "winnerSeed": 8,
+      "winnerTeamId": "NYK",
+      "games": "1-4"
+    },
+    {
+      "season": 2030,
+      "round": "firstRound",
+      "highSeed": 4,
+      "lowSeed": 5,
+      "highTeamId": "DET",
+      "lowTeamId": "TOR",
+      "winnerSeed": 5,
+      "winnerTeamId": "TOR",
+      "games": "2-4"
+    },
+    {
+      "season": 2030,
+      "round": "firstRound",
+      "highSeed": 3,
+      "lowSeed": 6,
+      "highTeamId": "CLE",
+      "lowTeamId": "CHA",
+      "winnerSeed": 6,
+      "winnerTeamId": "CHA",
+      "games": "0-4"
+    },
+    {
+      "season": 2030,
+      "round": "firstRound",
+      "highSeed": 2,
+      "lowSeed": 7,
+      "highTeamId": "PHI",
+      "lowTeamId": "MIA",
+      "winnerSeed": 2,
+      "winnerTeamId": "PHI",
+      "games": "4-0"
+    },
+    {
+      "season": 2030,
+      "round": "firstRound",
+      "highSeed": 1,
+      "lowSeed": 8,
+      "highTeamId": "LAL",
+      "lowTeamId": "HOU",
+      "winnerSeed": 8,
+      "winnerTeamId": "HOU",
+      "games": "2-4"
+    },
+    {
+      "season": 2030,
+      "round": "firstRound",
+      "highSeed": 4,
+      "lowSeed": 5,
+      "highTeamId": "MIN",
+      "lowTeamId": "UTA",
+      "winnerSeed": 4,
+      "winnerTeamId": "MIN",
+      "games": "4-2"
+    },
+    {
+      "season": 2030,
+      "round": "firstRound",
+      "highSeed": 3,
+      "lowSeed": 6,
+      "highTeamId": "SAS",
+      "lowTeamId": "OKC",
+      "winnerSeed": 3,
+      "winnerTeamId": "SAS",
+      "games": "4-2"
+    },
+    {
+      "season": 2030,
+      "round": "firstRound",
+      "highSeed": 2,
+      "lowSeed": 7,
+      "highTeamId": "DEN",
+      "lowTeamId": "PHX",
+      "winnerSeed": 7,
+      "winnerTeamId": "PHX",
+      "games": "2-4"
+    },
+    {
+      "season": 2030,
+      "round": "conferenceSemis",
+      "highSeed": 5,
+      "lowSeed": 8,
+      "highTeamId": "TOR",
+      "lowTeamId": "NYK",
+      "winnerSeed": 5,
+      "winnerTeamId": "TOR",
+      "games": "4-2"
+    },
+    {
+      "season": 2030,
+      "round": "conferenceSemis",
+      "highSeed": 2,
+      "lowSeed": 6,
+      "highTeamId": "PHI",
+      "lowTeamId": "CHA",
+      "winnerSeed": 2,
+      "winnerTeamId": "PHI",
+      "games": "4-1"
+    },
+    {
+      "season": 2030,
+      "round": "conferenceSemis",
+      "highSeed": 4,
+      "lowSeed": 8,
+      "highTeamId": "MIN",
+      "lowTeamId": "HOU",
+      "winnerSeed": 4,
+      "winnerTeamId": "MIN",
+      "games": "4-1"
+    },
+    {
+      "season": 2030,
+      "round": "conferenceSemis",
+      "highSeed": 3,
+      "lowSeed": 7,
+      "highTeamId": "SAS",
+      "lowTeamId": "PHX",
+      "winnerSeed": 3,
+      "winnerTeamId": "SAS",
+      "games": "4-0"
+    },
+    {
+      "season": 2030,
+      "round": "conferenceFinals",
+      "highSeed": 2,
+      "lowSeed": 5,
+      "highTeamId": "PHI",
+      "lowTeamId": "TOR",
+      "winnerSeed": 2,
+      "winnerTeamId": "PHI",
+      "games": "4-3"
+    },
+    {
+      "season": 2030,
+      "round": "conferenceFinals",
+      "highSeed": 3,
+      "lowSeed": 4,
+      "highTeamId": "SAS",
+      "lowTeamId": "MIN",
+      "winnerSeed": 3,
+      "winnerTeamId": "SAS",
+      "games": "4-2"
+    },
+    {
+      "season": 2030,
+      "round": "finals",
+      "highSeed": 2,
+      "lowSeed": 3,
+      "highTeamId": "PHI",
+      "lowTeamId": "SAS",
+      "winnerSeed": 2,
+      "winnerTeamId": "PHI",
+      "games": "4-3"
+    },
+    {
+      "season": 2031,
+      "round": "firstRound",
+      "highSeed": 1,
+      "lowSeed": 8,
+      "highTeamId": "CLE",
+      "lowTeamId": "BOS",
+      "winnerSeed": 1,
+      "winnerTeamId": "CLE",
+      "games": "4-3"
+    },
+    {
+      "season": 2031,
+      "round": "firstRound",
+      "highSeed": 4,
+      "lowSeed": 5,
+      "highTeamId": "TOR",
+      "lowTeamId": "ORL",
+      "winnerSeed": 4,
+      "winnerTeamId": "TOR",
+      "games": "4-2"
+    },
+    {
+      "season": 2031,
+      "round": "firstRound",
+      "highSeed": 3,
+      "lowSeed": 6,
+      "highTeamId": "NYK",
+      "lowTeamId": "PHI",
+      "winnerSeed": 6,
+      "winnerTeamId": "PHI",
+      "games": "2-4"
+    },
+    {
+      "season": 2031,
+      "round": "firstRound",
+      "highSeed": 2,
+      "lowSeed": 7,
+      "highTeamId": "DET",
+      "lowTeamId": "CHA",
+      "winnerSeed": 2,
+      "winnerTeamId": "DET",
+      "games": "4-2"
+    },
+    {
+      "season": 2031,
+      "round": "firstRound",
+      "highSeed": 1,
+      "lowSeed": 8,
+      "highTeamId": "LAL",
+      "lowTeamId": "OKC",
+      "winnerSeed": 8,
+      "winnerTeamId": "OKC",
+      "games": "1-4"
+    },
+    {
+      "season": 2031,
+      "round": "firstRound",
+      "highSeed": 4,
+      "lowSeed": 5,
+      "highTeamId": "POR",
+      "lowTeamId": "MIN",
+      "winnerSeed": 4,
+      "winnerTeamId": "POR",
+      "games": "4-2"
+    },
+    {
+      "season": 2031,
+      "round": "firstRound",
+      "highSeed": 3,
+      "lowSeed": 6,
+      "highTeamId": "DEN",
+      "lowTeamId": "GSW",
+      "winnerSeed": 3,
+      "winnerTeamId": "DEN",
+      "games": "4-2"
+    },
+    {
+      "season": 2031,
+      "round": "firstRound",
+      "highSeed": 2,
+      "lowSeed": 7,
+      "highTeamId": "SAS",
+      "lowTeamId": "UTA",
+      "winnerSeed": 2,
+      "winnerTeamId": "SAS",
+      "games": "4-1"
+    },
+    {
+      "season": 2031,
+      "round": "conferenceSemis",
+      "highSeed": 1,
+      "lowSeed": 4,
+      "highTeamId": "CLE",
+      "lowTeamId": "TOR",
+      "winnerSeed": 4,
+      "winnerTeamId": "TOR",
+      "games": "3-4"
+    },
+    {
+      "season": 2031,
+      "round": "conferenceSemis",
+      "highSeed": 2,
+      "lowSeed": 6,
+      "highTeamId": "DET",
+      "lowTeamId": "PHI",
+      "winnerSeed": 6,
+      "winnerTeamId": "PHI",
+      "games": "3-4"
+    },
+    {
+      "season": 2031,
+      "round": "conferenceSemis",
+      "highSeed": 4,
+      "lowSeed": 8,
+      "highTeamId": "POR",
+      "lowTeamId": "OKC",
+      "winnerSeed": 8,
+      "winnerTeamId": "OKC",
+      "games": "3-4"
+    },
+    {
+      "season": 2031,
+      "round": "conferenceSemis",
+      "highSeed": 2,
+      "lowSeed": 3,
+      "highTeamId": "SAS",
+      "lowTeamId": "DEN",
+      "winnerSeed": 2,
+      "winnerTeamId": "SAS",
+      "games": "4-3"
+    },
+    {
+      "season": 2031,
+      "round": "conferenceFinals",
+      "highSeed": 4,
+      "lowSeed": 6,
+      "highTeamId": "TOR",
+      "lowTeamId": "PHI",
+      "winnerSeed": 4,
+      "winnerTeamId": "TOR",
+      "games": "4-2"
+    },
+    {
+      "season": 2031,
+      "round": "conferenceFinals",
+      "highSeed": 2,
+      "lowSeed": 8,
+      "highTeamId": "SAS",
+      "lowTeamId": "OKC",
+      "winnerSeed": 2,
+      "winnerTeamId": "SAS",
+      "games": "4-3"
     },
     {
       "season": 2031,
       "round": "finals",
       "highSeed": 2,
-      "lowSeed": 7,
-      "highTeamId": "CLE",
-      "lowTeamId": "OKC",
-      "winnerSeed": 7,
-      "winnerTeamId": "OKC",
-      "games": "0-4"
-    },
-    {
-      "season": 2032,
-      "round": "firstRound",
-      "highSeed": 1,
-      "lowSeed": 8,
-      "highTeamId": "PHI",
-      "lowTeamId": "BOS",
-      "winnerSeed": 1,
-      "winnerTeamId": "PHI",
-      "games": "4-3"
-    },
-    {
-      "season": 2032,
-      "round": "firstRound",
-      "highSeed": 4,
-      "lowSeed": 5,
-      "highTeamId": "MIA",
-      "lowTeamId": "ORL",
-      "winnerSeed": 5,
-      "winnerTeamId": "ORL",
-      "games": "3-4"
-    },
-    {
-      "season": 2032,
-      "round": "firstRound",
-      "highSeed": 3,
-      "lowSeed": 6,
-      "highTeamId": "DET",
-      "lowTeamId": "NYK",
-      "winnerSeed": 3,
-      "winnerTeamId": "DET",
-      "games": "4-2"
-    },
-    {
-      "season": 2032,
-      "round": "firstRound",
-      "highSeed": 2,
-      "lowSeed": 7,
-      "highTeamId": "TOR",
-      "lowTeamId": "WAS",
-      "winnerSeed": 2,
-      "winnerTeamId": "TOR",
-      "games": "4-1"
-    },
-    {
-      "season": 2032,
-      "round": "firstRound",
-      "highSeed": 1,
-      "lowSeed": 8,
-      "highTeamId": "LAL",
-      "lowTeamId": "SAS",
-      "winnerSeed": 1,
-      "winnerTeamId": "LAL",
-      "games": "4-2"
-    },
-    {
-      "season": 2032,
-      "round": "firstRound",
-      "highSeed": 4,
-      "lowSeed": 5,
-      "highTeamId": "DEN",
-      "lowTeamId": "UTA",
-      "winnerSeed": 4,
-      "winnerTeamId": "DEN",
-      "games": "4-1"
-    },
-    {
-      "season": 2032,
-      "round": "firstRound",
-      "highSeed": 3,
-      "lowSeed": 6,
-      "highTeamId": "OKC",
-      "lowTeamId": "HOU",
-      "winnerSeed": 3,
-      "winnerTeamId": "OKC",
-      "games": "4-3"
-    },
-    {
-      "season": 2032,
-      "round": "firstRound",
-      "highSeed": 2,
-      "lowSeed": 7,
-      "highTeamId": "GSW",
-      "lowTeamId": "MIN",
-      "winnerSeed": 2,
-      "winnerTeamId": "GSW",
-      "games": "4-1"
-    },
-    {
-      "season": 2032,
-      "round": "conferenceSemis",
-      "highSeed": 1,
-      "lowSeed": 5,
-      "highTeamId": "PHI",
-      "lowTeamId": "ORL",
-      "winnerSeed": 5,
-      "winnerTeamId": "ORL",
-      "games": "0-4"
-    },
-    {
-      "season": 2032,
-      "round": "conferenceSemis",
-      "highSeed": 2,
-      "lowSeed": 3,
-      "highTeamId": "TOR",
-      "lowTeamId": "DET",
-      "winnerSeed": 3,
-      "winnerTeamId": "DET",
-      "games": "1-4"
-    },
-    {
-      "season": 2032,
-      "round": "conferenceSemis",
-      "highSeed": 1,
       "lowSeed": 4,
-      "highTeamId": "LAL",
-      "lowTeamId": "DEN",
-      "winnerSeed": 4,
-      "winnerTeamId": "DEN",
-      "games": "3-4"
-    },
-    {
-      "season": 2032,
-      "round": "conferenceSemis",
-      "highSeed": 2,
-      "lowSeed": 3,
-      "highTeamId": "GSW",
-      "lowTeamId": "OKC",
-      "winnerSeed": 3,
-      "winnerTeamId": "OKC",
-      "games": "3-4"
-    },
-    {
-      "season": 2032,
-      "round": "conferenceFinals",
-      "highSeed": 3,
-      "lowSeed": 5,
-      "highTeamId": "DET",
-      "lowTeamId": "ORL",
-      "winnerSeed": 3,
-      "winnerTeamId": "DET",
-      "games": "4-1"
-    },
-    {
-      "season": 2032,
-      "round": "conferenceFinals",
-      "highSeed": 3,
-      "lowSeed": 4,
-      "highTeamId": "OKC",
-      "lowTeamId": "DEN",
-      "winnerSeed": 3,
-      "winnerTeamId": "OKC",
-      "games": "4-3"
-    },
-    {
-      "season": 2032,
-      "round": "finals",
-      "highSeed": 3,
-      "lowSeed": 3,
-      "highTeamId": "DET",
-      "lowTeamId": "OKC",
-      "winnerSeed": 3,
-      "winnerTeamId": "OKC",
-      "games": "3-4"
-    },
-    {
-      "season": 2033,
-      "round": "firstRound",
-      "highSeed": 1,
-      "lowSeed": 8,
-      "highTeamId": "PHI",
+      "highTeamId": "SAS",
       "lowTeamId": "TOR",
-      "winnerSeed": 1,
-      "winnerTeamId": "PHI",
-      "games": "4-0"
-    },
-    {
-      "season": 2033,
-      "round": "firstRound",
-      "highSeed": 4,
-      "lowSeed": 5,
-      "highTeamId": "CLE",
-      "lowTeamId": "NYK",
-      "winnerSeed": 4,
-      "winnerTeamId": "CLE",
-      "games": "4-0"
-    },
-    {
-      "season": 2033,
-      "round": "firstRound",
-      "highSeed": 3,
-      "lowSeed": 6,
-      "highTeamId": "CHA",
-      "lowTeamId": "BOS",
-      "winnerSeed": 6,
-      "winnerTeamId": "BOS",
-      "games": "2-4"
-    },
-    {
-      "season": 2033,
-      "round": "firstRound",
-      "highSeed": 2,
-      "lowSeed": 7,
-      "highTeamId": "DET",
-      "lowTeamId": "ORL",
       "winnerSeed": 2,
-      "winnerTeamId": "DET",
-      "games": "4-1"
-    },
-    {
-      "season": 2033,
-      "round": "firstRound",
-      "highSeed": 1,
-      "lowSeed": 8,
-      "highTeamId": "SAS",
-      "lowTeamId": "DEN",
-      "winnerSeed": 1,
       "winnerTeamId": "SAS",
-      "games": "4-3"
-    },
-    {
-      "season": 2033,
-      "round": "firstRound",
-      "highSeed": 4,
-      "lowSeed": 5,
-      "highTeamId": "PHX",
-      "lowTeamId": "MIN",
-      "winnerSeed": 4,
-      "winnerTeamId": "PHX",
-      "games": "4-1"
-    },
-    {
-      "season": 2033,
-      "round": "firstRound",
-      "highSeed": 3,
-      "lowSeed": 6,
-      "highTeamId": "UTA",
-      "lowTeamId": "OKC",
-      "winnerSeed": 3,
-      "winnerTeamId": "UTA",
       "games": "4-2"
     },
     {
-      "season": 2033,
-      "round": "firstRound",
-      "highSeed": 2,
-      "lowSeed": 7,
-      "highTeamId": "LAL",
-      "lowTeamId": "POR",
-      "winnerSeed": 7,
-      "winnerTeamId": "POR",
-      "games": "2-4"
-    },
-    {
-      "season": 2033,
-      "round": "conferenceSemis",
-      "highSeed": 1,
-      "lowSeed": 4,
-      "highTeamId": "PHI",
-      "lowTeamId": "CLE",
-      "winnerSeed": 4,
-      "winnerTeamId": "CLE",
-      "games": "3-4"
-    },
-    {
-      "season": 2033,
-      "round": "conferenceSemis",
-      "highSeed": 2,
-      "lowSeed": 6,
-      "highTeamId": "DET",
-      "lowTeamId": "BOS",
-      "winnerSeed": 2,
-      "winnerTeamId": "DET",
-      "games": "4-2"
-    },
-    {
-      "season": 2033,
-      "round": "conferenceSemis",
-      "highSeed": 1,
-      "lowSeed": 4,
-      "highTeamId": "SAS",
-      "lowTeamId": "PHX",
-      "winnerSeed": 1,
-      "winnerTeamId": "SAS",
-      "games": "4-3"
-    },
-    {
-      "season": 2033,
-      "round": "conferenceSemis",
-      "highSeed": 3,
-      "lowSeed": 7,
-      "highTeamId": "UTA",
-      "lowTeamId": "POR",
-      "winnerSeed": 7,
-      "winnerTeamId": "POR",
-      "games": "3-4"
-    },
-    {
-      "season": 2033,
-      "round": "conferenceFinals",
-      "highSeed": 2,
-      "lowSeed": 4,
-      "highTeamId": "DET",
-      "lowTeamId": "CLE",
-      "winnerSeed": 2,
-      "winnerTeamId": "DET",
-      "games": "4-0"
-    },
-    {
-      "season": 2033,
-      "round": "conferenceFinals",
-      "highSeed": 1,
-      "lowSeed": 7,
-      "highTeamId": "SAS",
-      "lowTeamId": "POR",
-      "winnerSeed": 1,
-      "winnerTeamId": "SAS",
-      "games": "4-1"
-    },
-    {
-      "season": 2033,
-      "round": "finals",
-      "highSeed": 1,
-      "lowSeed": 2,
-      "highTeamId": "SAS",
-      "lowTeamId": "DET",
-      "winnerSeed": 1,
-      "winnerTeamId": "SAS",
-      "games": "4-1"
-    },
-    {
-      "season": 2034,
+      "season": 2032,
       "round": "firstRound",
       "highSeed": 1,
       "lowSeed": 8,
-      "highTeamId": "PHI",
-      "lowTeamId": "ATL",
+      "highTeamId": "TOR",
+      "lowTeamId": "CLE",
       "winnerSeed": 1,
-      "winnerTeamId": "PHI",
-      "games": "4-3"
+      "winnerTeamId": "TOR",
+      "games": "4-2"
     },
     {
-      "season": 2034,
+      "season": 2032,
       "round": "firstRound",
       "highSeed": 4,
       "lowSeed": 5,
-      "highTeamId": "BOS",
-      "lowTeamId": "CLE",
-      "winnerSeed": 5,
-      "winnerTeamId": "CLE",
-      "games": "1-4"
-    },
-    {
-      "season": 2034,
-      "round": "firstRound",
-      "highSeed": 3,
-      "lowSeed": 6,
       "highTeamId": "ORL",
-      "lowTeamId": "TOR",
-      "winnerSeed": 6,
-      "winnerTeamId": "TOR",
-      "games": "2-4"
+      "lowTeamId": "WAS",
+      "winnerSeed": 5,
+      "winnerTeamId": "WAS",
+      "games": "1-4"
     },
     {
-      "season": 2034,
-      "round": "firstRound",
-      "highSeed": 2,
-      "lowSeed": 7,
-      "highTeamId": "CHA",
-      "lowTeamId": "DET",
-      "winnerSeed": 7,
-      "winnerTeamId": "DET",
-      "games": "2-4"
-    },
-    {
-      "season": 2034,
-      "round": "firstRound",
-      "highSeed": 1,
-      "lowSeed": 8,
-      "highTeamId": "DEN",
-      "lowTeamId": "OKC",
-      "winnerSeed": 1,
-      "winnerTeamId": "DEN",
-      "games": "4-2"
-    },
-    {
-      "season": 2034,
-      "round": "firstRound",
-      "highSeed": 4,
-      "lowSeed": 5,
-      "highTeamId": "LAL",
-      "lowTeamId": "GSW",
-      "winnerSeed": 4,
-      "winnerTeamId": "LAL",
-      "games": "4-0"
-    },
-    {
-      "season": 2034,
+      "season": 2032,
       "round": "firstRound",
       "highSeed": 3,
       "lowSeed": 6,
-      "highTeamId": "PHX",
-      "lowTeamId": "SAS",
-      "winnerSeed": 6,
-      "winnerTeamId": "SAS",
-      "games": "2-4"
-    },
-    {
-      "season": 2034,
-      "round": "firstRound",
-      "highSeed": 2,
-      "lowSeed": 7,
-      "highTeamId": "MIN",
-      "lowTeamId": "POR",
-      "winnerSeed": 2,
-      "winnerTeamId": "MIN",
-      "games": "4-0"
-    },
-    {
-      "season": 2034,
-      "round": "conferenceSemis",
-      "highSeed": 1,
-      "lowSeed": 5,
-      "highTeamId": "PHI",
-      "lowTeamId": "CLE",
-      "winnerSeed": 1,
-      "winnerTeamId": "PHI",
-      "games": "4-3"
-    },
-    {
-      "season": 2034,
-      "round": "conferenceSemis",
-      "highSeed": 6,
-      "lowSeed": 7,
-      "highTeamId": "TOR",
-      "lowTeamId": "DET",
-      "winnerSeed": 7,
+      "highTeamId": "DET",
+      "lowTeamId": "NYK",
+      "winnerSeed": 3,
       "winnerTeamId": "DET",
-      "games": "0-4"
-    },
-    {
-      "season": 2034,
-      "round": "conferenceSemis",
-      "highSeed": 1,
-      "lowSeed": 4,
-      "highTeamId": "DEN",
-      "lowTeamId": "LAL",
-      "winnerSeed": 1,
-      "winnerTeamId": "DEN",
-      "games": "4-2"
-    },
-    {
-      "season": 2034,
-      "round": "conferenceSemis",
-      "highSeed": 2,
-      "lowSeed": 6,
-      "highTeamId": "MIN",
-      "lowTeamId": "SAS",
-      "winnerSeed": 6,
-      "winnerTeamId": "SAS",
-      "games": "2-4"
-    },
-    {
-      "season": 2034,
-      "round": "conferenceFinals",
-      "highSeed": 1,
-      "lowSeed": 7,
-      "highTeamId": "PHI",
-      "lowTeamId": "DET",
-      "winnerSeed": 1,
-      "winnerTeamId": "PHI",
-      "games": "4-3"
-    },
-    {
-      "season": 2034,
-      "round": "conferenceFinals",
-      "highSeed": 1,
-      "lowSeed": 6,
-      "highTeamId": "DEN",
-      "lowTeamId": "SAS",
-      "winnerSeed": 1,
-      "winnerTeamId": "DEN",
-      "games": "4-3"
-    },
-    {
-      "season": 2034,
-      "round": "finals",
-      "highSeed": 1,
-      "lowSeed": 1,
-      "highTeamId": "DEN",
-      "lowTeamId": "PHI",
-      "winnerSeed": 1,
-      "winnerTeamId": "DEN",
       "games": "4-1"
     },
     {
-      "season": 2035,
+      "season": 2032,
       "round": "firstRound",
-      "highSeed": 1,
-      "lowSeed": 8,
+      "highSeed": 2,
+      "lowSeed": 7,
       "highTeamId": "PHI",
-      "lowTeamId": "ATL",
-      "winnerSeed": 1,
+      "lowTeamId": "CHA",
+      "winnerSeed": 2,
       "winnerTeamId": "PHI",
       "games": "4-2"
     },
     {
-      "season": 2035,
-      "round": "firstRound",
-      "highSeed": 4,
-      "lowSeed": 5,
-      "highTeamId": "CLE",
-      "lowTeamId": "BOS",
-      "winnerSeed": 4,
-      "winnerTeamId": "CLE",
-      "games": "4-3"
-    },
-    {
-      "season": 2035,
-      "round": "firstRound",
-      "highSeed": 3,
-      "lowSeed": 6,
-      "highTeamId": "CHA",
-      "lowTeamId": "WAS",
-      "winnerSeed": 6,
-      "winnerTeamId": "WAS",
-      "games": "2-4"
-    },
-    {
-      "season": 2035,
-      "round": "firstRound",
-      "highSeed": 2,
-      "lowSeed": 7,
-      "highTeamId": "DET",
-      "lowTeamId": "ORL",
-      "winnerSeed": 2,
-      "winnerTeamId": "DET",
-      "games": "4-3"
-    },
-    {
-      "season": 2035,
+      "season": 2032,
       "round": "firstRound",
       "highSeed": 1,
       "lowSeed": 8,
-      "highTeamId": "DEN",
-      "lowTeamId": "POR",
+      "highTeamId": "SAS",
+      "lowTeamId": "HOU",
       "winnerSeed": 8,
-      "winnerTeamId": "POR",
-      "games": "2-4"
+      "winnerTeamId": "HOU",
+      "games": "1-4"
     },
     {
-      "season": 2035,
+      "season": 2032,
       "round": "firstRound",
       "highSeed": 4,
       "lowSeed": 5,
-      "highTeamId": "LAL",
-      "lowTeamId": "OKC",
+      "highTeamId": "GSW",
+      "lowTeamId": "MIN",
       "winnerSeed": 5,
-      "winnerTeamId": "OKC",
+      "winnerTeamId": "MIN",
       "games": "2-4"
     },
     {
-      "season": 2035,
+      "season": 2032,
       "round": "firstRound",
       "highSeed": 3,
       "lowSeed": 6,
-      "highTeamId": "GSW",
+      "highTeamId": "DEN",
       "lowTeamId": "UTA",
       "winnerSeed": 3,
-      "winnerTeamId": "GSW",
-      "games": "4-3"
+      "winnerTeamId": "DEN",
+      "games": "4-2"
     },
     {
-      "season": 2035,
+      "season": 2032,
       "round": "firstRound",
       "highSeed": 2,
       "lowSeed": 7,
-      "highTeamId": "SAS",
-      "lowTeamId": "PHX",
+      "highTeamId": "LAL",
+      "lowTeamId": "OKC",
       "winnerSeed": 2,
-      "winnerTeamId": "SAS",
-      "games": "4-2"
+      "winnerTeamId": "LAL",
+      "games": "4-1"
     },
     {
-      "season": 2035,
+      "season": 2032,
       "round": "conferenceSemis",
       "highSeed": 1,
-      "lowSeed": 4,
-      "highTeamId": "PHI",
-      "lowTeamId": "CLE",
-      "winnerSeed": 4,
-      "winnerTeamId": "CLE",
-      "games": "3-4"
+      "lowSeed": 5,
+      "highTeamId": "TOR",
+      "lowTeamId": "WAS",
+      "winnerSeed": 1,
+      "winnerTeamId": "TOR",
+      "games": "4-1"
     },
     {
-      "season": 2035,
+      "season": 2032,
       "round": "conferenceSemis",
       "highSeed": 2,
-      "lowSeed": 6,
-      "highTeamId": "DET",
-      "lowTeamId": "WAS",
-      "winnerSeed": 2,
+      "lowSeed": 3,
+      "highTeamId": "PHI",
+      "lowTeamId": "DET",
+      "winnerSeed": 3,
       "winnerTeamId": "DET",
-      "games": "4-2"
+      "games": "1-4"
     },
     {
-      "season": 2035,
+      "season": 2032,
       "round": "conferenceSemis",
       "highSeed": 5,
       "lowSeed": 8,
-      "highTeamId": "OKC",
-      "lowTeamId": "POR",
+      "highTeamId": "MIN",
+      "lowTeamId": "HOU",
       "winnerSeed": 5,
-      "winnerTeamId": "OKC",
+      "winnerTeamId": "MIN",
       "games": "4-0"
     },
     {
-      "season": 2035,
+      "season": 2032,
       "round": "conferenceSemis",
       "highSeed": 2,
       "lowSeed": 3,
-      "highTeamId": "SAS",
-      "lowTeamId": "GSW",
-      "winnerSeed": 2,
-      "winnerTeamId": "SAS",
-      "games": "4-1"
+      "highTeamId": "LAL",
+      "lowTeamId": "DEN",
+      "winnerSeed": 3,
+      "winnerTeamId": "DEN",
+      "games": "0-4"
     },
     {
-      "season": 2035,
+      "season": 2032,
       "round": "conferenceFinals",
-      "highSeed": 2,
-      "lowSeed": 4,
-      "highTeamId": "DET",
-      "lowTeamId": "CLE",
-      "winnerSeed": 2,
+      "highSeed": 1,
+      "lowSeed": 3,
+      "highTeamId": "TOR",
+      "lowTeamId": "DET",
+      "winnerSeed": 3,
       "winnerTeamId": "DET",
-      "games": "4-3"
+      "games": "1-4"
     },
     {
-      "season": 2035,
+      "season": 2032,
       "round": "conferenceFinals",
-      "highSeed": 2,
+      "highSeed": 3,
       "lowSeed": 5,
-      "highTeamId": "SAS",
-      "lowTeamId": "OKC",
-      "winnerSeed": 2,
-      "winnerTeamId": "SAS",
-      "games": "4-1"
+      "highTeamId": "DEN",
+      "lowTeamId": "MIN",
+      "winnerSeed": 3,
+      "winnerTeamId": "DEN",
+      "games": "4-0"
     },
     {
-      "season": 2035,
+      "season": 2032,
       "round": "finals",
-      "highSeed": 2,
-      "lowSeed": 2,
+      "highSeed": 3,
+      "lowSeed": 3,
       "highTeamId": "DET",
-      "lowTeamId": "SAS",
-      "winnerSeed": 2,
-      "winnerTeamId": "DET",
-      "games": "4-1"
+      "lowTeamId": "DEN",
+      "winnerSeed": 3,
+      "winnerTeamId": "DEN",
+      "games": "1-4"
     },
     {
-      "season": 2036,
+      "season": 2033,
       "round": "firstRound",
       "highSeed": 1,
       "lowSeed": 8,
-      "highTeamId": "CHA",
-      "lowTeamId": "WAS",
+      "highTeamId": "ORL",
+      "lowTeamId": "NYK",
       "winnerSeed": 8,
-      "winnerTeamId": "WAS",
-      "games": "3-4"
+      "winnerTeamId": "NYK",
+      "games": "2-4"
     },
     {
-      "season": 2036,
+      "season": 2033,
       "round": "firstRound",
       "highSeed": 4,
       "lowSeed": 5,
-      "highTeamId": "NYK",
-      "lowTeamId": "CLE",
-      "winnerSeed": 4,
-      "winnerTeamId": "NYK",
-      "games": "4-0"
+      "highTeamId": "WAS",
+      "lowTeamId": "BOS",
+      "winnerSeed": 5,
+      "winnerTeamId": "BOS",
+      "games": "3-4"
     },
     {
-      "season": 2036,
+      "season": 2033,
       "round": "firstRound",
       "highSeed": 3,
       "lowSeed": 6,
-      "highTeamId": "TOR",
-      "lowTeamId": "MIL",
+      "highTeamId": "CHA",
+      "lowTeamId": "TOR",
       "winnerSeed": 3,
-      "winnerTeamId": "TOR",
-      "games": "4-0"
+      "winnerTeamId": "CHA",
+      "games": "4-3"
     },
     {
-      "season": 2036,
+      "season": 2033,
       "round": "firstRound",
       "highSeed": 2,
       "lowSeed": 7,
       "highTeamId": "DET",
-      "lowTeamId": "ORL",
+      "lowTeamId": "CLE",
       "winnerSeed": 2,
       "winnerTeamId": "DET",
       "games": "4-3"
     },
     {
-      "season": 2036,
+      "season": 2033,
       "round": "firstRound",
       "highSeed": 1,
       "lowSeed": 8,
-      "highTeamId": "LAL",
-      "lowTeamId": "UTA",
-      "winnerSeed": 1,
-      "winnerTeamId": "LAL",
-      "games": "4-0"
-    },
-    {
-      "season": 2036,
-      "round": "firstRound",
-      "highSeed": 4,
-      "lowSeed": 5,
-      "highTeamId": "OKC",
-      "lowTeamId": "MIN",
-      "winnerSeed": 5,
-      "winnerTeamId": "MIN",
-      "games": "3-4"
-    },
-    {
-      "season": 2036,
-      "round": "firstRound",
-      "highSeed": 3,
-      "lowSeed": 6,
-      "highTeamId": "SAS",
+      "highTeamId": "DEN",
       "lowTeamId": "POR",
-      "winnerSeed": 6,
+      "winnerSeed": 8,
       "winnerTeamId": "POR",
       "games": "1-4"
     },
     {
-      "season": 2036,
+      "season": 2033,
+      "round": "firstRound",
+      "highSeed": 4,
+      "lowSeed": 5,
+      "highTeamId": "SAS",
+      "lowTeamId": "HOU",
+      "winnerSeed": 4,
+      "winnerTeamId": "SAS",
+      "games": "4-1"
+    },
+    {
+      "season": 2033,
+      "round": "firstRound",
+      "highSeed": 3,
+      "lowSeed": 6,
+      "highTeamId": "OKC",
+      "lowTeamId": "MIN",
+      "winnerSeed": 6,
+      "winnerTeamId": "MIN",
+      "games": "2-4"
+    },
+    {
+      "season": 2033,
       "round": "firstRound",
       "highSeed": 2,
       "lowSeed": 7,
-      "highTeamId": "DEN",
-      "lowTeamId": "GSW",
+      "highTeamId": "LAL",
+      "lowTeamId": "PHX",
       "winnerSeed": 2,
-      "winnerTeamId": "DEN",
-      "games": "4-3"
-    },
-    {
-      "season": 2036,
-      "round": "conferenceSemis",
-      "highSeed": 4,
-      "lowSeed": 8,
-      "highTeamId": "NYK",
-      "lowTeamId": "WAS",
-      "winnerSeed": 4,
-      "winnerTeamId": "NYK",
+      "winnerTeamId": "LAL",
       "games": "4-2"
     },
     {
-      "season": 2036,
+      "season": 2033,
+      "round": "conferenceSemis",
+      "highSeed": 5,
+      "lowSeed": 8,
+      "highTeamId": "BOS",
+      "lowTeamId": "NYK",
+      "winnerSeed": 8,
+      "winnerTeamId": "NYK",
+      "games": "2-4"
+    },
+    {
+      "season": 2033,
       "round": "conferenceSemis",
       "highSeed": 2,
       "lowSeed": 3,
       "highTeamId": "DET",
-      "lowTeamId": "TOR",
-      "winnerSeed": 2,
-      "winnerTeamId": "DET",
-      "games": "4-1"
-    },
-    {
-      "season": 2036,
-      "round": "conferenceSemis",
-      "highSeed": 1,
-      "lowSeed": 5,
-      "highTeamId": "LAL",
-      "lowTeamId": "MIN",
-      "winnerSeed": 1,
-      "winnerTeamId": "LAL",
-      "games": "4-3"
-    },
-    {
-      "season": 2036,
-      "round": "conferenceSemis",
-      "highSeed": 2,
-      "lowSeed": 6,
-      "highTeamId": "DEN",
-      "lowTeamId": "POR",
-      "winnerSeed": 2,
-      "winnerTeamId": "DEN",
-      "games": "4-1"
-    },
-    {
-      "season": 2036,
-      "round": "conferenceFinals",
-      "highSeed": 2,
-      "lowSeed": 4,
-      "highTeamId": "DET",
-      "lowTeamId": "NYK",
-      "winnerSeed": 2,
-      "winnerTeamId": "DET",
-      "games": "4-1"
-    },
-    {
-      "season": 2036,
-      "round": "conferenceFinals",
-      "highSeed": 1,
-      "lowSeed": 2,
-      "highTeamId": "LAL",
-      "lowTeamId": "DEN",
-      "winnerSeed": 2,
-      "winnerTeamId": "DEN",
-      "games": "2-4"
-    },
-    {
-      "season": 2036,
-      "round": "finals",
-      "highSeed": 2,
-      "lowSeed": 2,
-      "highTeamId": "DEN",
-      "lowTeamId": "DET",
-      "winnerSeed": 2,
-      "winnerTeamId": "DEN",
-      "games": "4-1"
-    },
-    {
-      "season": 2037,
-      "round": "firstRound",
-      "highSeed": 1,
-      "lowSeed": 8,
-      "highTeamId": "PHI",
-      "lowTeamId": "BOS",
-      "winnerSeed": 1,
-      "winnerTeamId": "PHI",
-      "games": "4-3"
-    },
-    {
-      "season": 2037,
-      "round": "firstRound",
-      "highSeed": 4,
-      "lowSeed": 5,
-      "highTeamId": "CHA",
-      "lowTeamId": "ORL",
-      "winnerSeed": 4,
-      "winnerTeamId": "CHA",
-      "games": "4-1"
-    },
-    {
-      "season": 2037,
-      "round": "firstRound",
-      "highSeed": 3,
-      "lowSeed": 6,
-      "highTeamId": "DET",
-      "lowTeamId": "MIA",
+      "lowTeamId": "CHA",
       "winnerSeed": 3,
-      "winnerTeamId": "DET",
-      "games": "4-3"
-    },
-    {
-      "season": 2037,
-      "round": "firstRound",
-      "highSeed": 2,
-      "lowSeed": 7,
-      "highTeamId": "TOR",
-      "lowTeamId": "CLE",
-      "winnerSeed": 7,
-      "winnerTeamId": "CLE",
+      "winnerTeamId": "CHA",
       "games": "3-4"
     },
     {
-      "season": 2037,
-      "round": "firstRound",
-      "highSeed": 1,
+      "season": 2033,
+      "round": "conferenceSemis",
+      "highSeed": 4,
       "lowSeed": 8,
+      "highTeamId": "SAS",
+      "lowTeamId": "POR",
+      "winnerSeed": 4,
+      "winnerTeamId": "SAS",
+      "games": "4-2"
+    },
+    {
+      "season": 2033,
+      "round": "conferenceSemis",
+      "highSeed": 2,
+      "lowSeed": 6,
       "highTeamId": "LAL",
-      "lowTeamId": "DAL",
-      "winnerSeed": 1,
+      "lowTeamId": "MIN",
+      "winnerSeed": 2,
       "winnerTeamId": "LAL",
       "games": "4-1"
     },
     {
-      "season": 2037,
-      "round": "firstRound",
-      "highSeed": 4,
-      "lowSeed": 5,
-      "highTeamId": "GSW",
-      "lowTeamId": "PHX",
-      "winnerSeed": 4,
-      "winnerTeamId": "GSW",
-      "games": "4-1"
-    },
-    {
-      "season": 2037,
-      "round": "firstRound",
+      "season": 2033,
+      "round": "conferenceFinals",
       "highSeed": 3,
-      "lowSeed": 6,
-      "highTeamId": "SAS",
-      "lowTeamId": "NOP",
-      "winnerSeed": 3,
-      "winnerTeamId": "SAS",
-      "games": "4-3"
+      "lowSeed": 8,
+      "highTeamId": "CHA",
+      "lowTeamId": "NYK",
+      "winnerSeed": 8,
+      "winnerTeamId": "NYK",
+      "games": "1-4"
     },
     {
-      "season": 2037,
-      "round": "firstRound",
+      "season": 2033,
+      "round": "conferenceFinals",
       "highSeed": 2,
-      "lowSeed": 7,
-      "highTeamId": "DEN",
-      "lowTeamId": "POR",
+      "lowSeed": 4,
+      "highTeamId": "LAL",
+      "lowTeamId": "SAS",
       "winnerSeed": 2,
-      "winnerTeamId": "DEN",
+      "winnerTeamId": "LAL",
       "games": "4-3"
     },
     {
-      "season": 2037,
-      "round": "conferenceSemis",
+      "season": 2033,
+      "round": "finals",
+      "highSeed": 2,
+      "lowSeed": 8,
+      "highTeamId": "LAL",
+      "lowTeamId": "NYK",
+      "winnerSeed": 2,
+      "winnerTeamId": "LAL",
+      "games": "4-3"
+    },
+    {
+      "season": 2034,
+      "round": "firstRound",
       "highSeed": 1,
-      "lowSeed": 4,
+      "lowSeed": 8,
       "highTeamId": "PHI",
       "lowTeamId": "CHA",
       "winnerSeed": 1,
@@ -2600,43 +2017,582 @@
       "games": "4-2"
     },
     {
-      "season": 2037,
-      "round": "conferenceSemis",
-      "highSeed": 3,
-      "lowSeed": 7,
-      "highTeamId": "DET",
-      "lowTeamId": "CLE",
-      "winnerSeed": 3,
-      "winnerTeamId": "DET",
-      "games": "4-1"
+      "season": 2034,
+      "round": "firstRound",
+      "highSeed": 4,
+      "lowSeed": 5,
+      "highTeamId": "BOS",
+      "lowTeamId": "WAS",
+      "winnerSeed": 4,
+      "winnerTeamId": "BOS",
+      "games": "4-3"
     },
     {
-      "season": 2037,
-      "round": "conferenceSemis",
+      "season": 2034,
+      "round": "firstRound",
+      "highSeed": 3,
+      "lowSeed": 6,
+      "highTeamId": "TOR",
+      "lowTeamId": "ORL",
+      "winnerSeed": 6,
+      "winnerTeamId": "ORL",
+      "games": "2-4"
+    },
+    {
+      "season": 2034,
+      "round": "firstRound",
+      "highSeed": 2,
+      "lowSeed": 7,
+      "highTeamId": "DET",
+      "lowTeamId": "MIA",
+      "winnerSeed": 2,
+      "winnerTeamId": "DET",
+      "games": "4-0"
+    },
+    {
+      "season": 2034,
+      "round": "firstRound",
       "highSeed": 1,
-      "lowSeed": 4,
+      "lowSeed": 8,
       "highTeamId": "LAL",
-      "lowTeamId": "GSW",
+      "lowTeamId": "POR",
       "winnerSeed": 1,
       "winnerTeamId": "LAL",
       "games": "4-1"
     },
     {
-      "season": 2037,
+      "season": 2034,
+      "round": "firstRound",
+      "highSeed": 4,
+      "lowSeed": 5,
+      "highTeamId": "MIN",
+      "lowTeamId": "HOU",
+      "winnerSeed": 5,
+      "winnerTeamId": "HOU",
+      "games": "0-4"
+    },
+    {
+      "season": 2034,
+      "round": "firstRound",
+      "highSeed": 3,
+      "lowSeed": 6,
+      "highTeamId": "OKC",
+      "lowTeamId": "DEN",
+      "winnerSeed": 6,
+      "winnerTeamId": "DEN",
+      "games": "1-4"
+    },
+    {
+      "season": 2034,
+      "round": "firstRound",
+      "highSeed": 2,
+      "lowSeed": 7,
+      "highTeamId": "SAS",
+      "lowTeamId": "PHX",
+      "winnerSeed": 2,
+      "winnerTeamId": "SAS",
+      "games": "4-2"
+    },
+    {
+      "season": 2034,
+      "round": "conferenceSemis",
+      "highSeed": 1,
+      "lowSeed": 4,
+      "highTeamId": "PHI",
+      "lowTeamId": "BOS",
+      "winnerSeed": 1,
+      "winnerTeamId": "PHI",
+      "games": "4-1"
+    },
+    {
+      "season": 2034,
       "round": "conferenceSemis",
       "highSeed": 2,
-      "lowSeed": 3,
-      "highTeamId": "DEN",
+      "lowSeed": 6,
+      "highTeamId": "DET",
+      "lowTeamId": "ORL",
+      "winnerSeed": 6,
+      "winnerTeamId": "ORL",
+      "games": "2-4"
+    },
+    {
+      "season": 2034,
+      "round": "conferenceSemis",
+      "highSeed": 1,
+      "lowSeed": 5,
+      "highTeamId": "LAL",
+      "lowTeamId": "HOU",
+      "winnerSeed": 1,
+      "winnerTeamId": "LAL",
+      "games": "4-0"
+    },
+    {
+      "season": 2034,
+      "round": "conferenceSemis",
+      "highSeed": 2,
+      "lowSeed": 6,
+      "highTeamId": "SAS",
+      "lowTeamId": "DEN",
+      "winnerSeed": 2,
+      "winnerTeamId": "SAS",
+      "games": "4-2"
+    },
+    {
+      "season": 2034,
+      "round": "conferenceFinals",
+      "highSeed": 1,
+      "lowSeed": 6,
+      "highTeamId": "PHI",
+      "lowTeamId": "ORL",
+      "winnerSeed": 6,
+      "winnerTeamId": "ORL",
+      "games": "3-4"
+    },
+    {
+      "season": 2034,
+      "round": "conferenceFinals",
+      "highSeed": 1,
+      "lowSeed": 2,
+      "highTeamId": "LAL",
       "lowTeamId": "SAS",
+      "winnerSeed": 2,
+      "winnerTeamId": "SAS",
+      "games": "2-4"
+    },
+    {
+      "season": 2034,
+      "round": "finals",
+      "highSeed": 2,
+      "lowSeed": 6,
+      "highTeamId": "SAS",
+      "lowTeamId": "ORL",
+      "winnerSeed": 6,
+      "winnerTeamId": "ORL",
+      "games": "1-4"
+    },
+    {
+      "season": 2035,
+      "round": "firstRound",
+      "highSeed": 1,
+      "lowSeed": 8,
+      "highTeamId": "PHI",
+      "lowTeamId": "WAS",
+      "winnerSeed": 1,
+      "winnerTeamId": "PHI",
+      "games": "4-1"
+    },
+    {
+      "season": 2035,
+      "round": "firstRound",
+      "highSeed": 4,
+      "lowSeed": 5,
+      "highTeamId": "NYK",
+      "lowTeamId": "TOR",
+      "winnerSeed": 4,
+      "winnerTeamId": "NYK",
+      "games": "4-2"
+    },
+    {
+      "season": 2035,
+      "round": "firstRound",
+      "highSeed": 3,
+      "lowSeed": 6,
+      "highTeamId": "ORL",
+      "lowTeamId": "DET",
+      "winnerSeed": 3,
+      "winnerTeamId": "ORL",
+      "games": "4-2"
+    },
+    {
+      "season": 2035,
+      "round": "firstRound",
+      "highSeed": 2,
+      "lowSeed": 7,
+      "highTeamId": "CLE",
+      "lowTeamId": "MIA",
+      "winnerSeed": 7,
+      "winnerTeamId": "MIA",
+      "games": "3-4"
+    },
+    {
+      "season": 2035,
+      "round": "firstRound",
+      "highSeed": 1,
+      "lowSeed": 8,
+      "highTeamId": "LAL",
+      "lowTeamId": "UTA",
+      "winnerSeed": 8,
+      "winnerTeamId": "UTA",
+      "games": "1-4"
+    },
+    {
+      "season": 2035,
+      "round": "firstRound",
+      "highSeed": 4,
+      "lowSeed": 5,
+      "highTeamId": "HOU",
+      "lowTeamId": "MIN",
+      "winnerSeed": 5,
+      "winnerTeamId": "MIN",
+      "games": "3-4"
+    },
+    {
+      "season": 2035,
+      "round": "firstRound",
+      "highSeed": 3,
+      "lowSeed": 6,
+      "highTeamId": "SAS",
+      "lowTeamId": "PHX",
+      "winnerSeed": 6,
+      "winnerTeamId": "PHX",
+      "games": "1-4"
+    },
+    {
+      "season": 2035,
+      "round": "firstRound",
+      "highSeed": 2,
+      "lowSeed": 7,
+      "highTeamId": "DEN",
+      "lowTeamId": "OKC",
       "winnerSeed": 2,
       "winnerTeamId": "DEN",
       "games": "4-1"
     },
     {
-      "season": 2037,
+      "season": 2035,
+      "round": "conferenceSemis",
+      "highSeed": 1,
+      "lowSeed": 4,
+      "highTeamId": "PHI",
+      "lowTeamId": "NYK",
+      "winnerSeed": 4,
+      "winnerTeamId": "NYK",
+      "games": "1-4"
+    },
+    {
+      "season": 2035,
+      "round": "conferenceSemis",
+      "highSeed": 3,
+      "lowSeed": 7,
+      "highTeamId": "ORL",
+      "lowTeamId": "MIA",
+      "winnerSeed": 3,
+      "winnerTeamId": "ORL",
+      "games": "4-0"
+    },
+    {
+      "season": 2035,
+      "round": "conferenceSemis",
+      "highSeed": 5,
+      "lowSeed": 8,
+      "highTeamId": "MIN",
+      "lowTeamId": "UTA",
+      "winnerSeed": 5,
+      "winnerTeamId": "MIN",
+      "games": "4-2"
+    },
+    {
+      "season": 2035,
+      "round": "conferenceSemis",
+      "highSeed": 2,
+      "lowSeed": 6,
+      "highTeamId": "DEN",
+      "lowTeamId": "PHX",
+      "winnerSeed": 2,
+      "winnerTeamId": "DEN",
+      "games": "4-1"
+    },
+    {
+      "season": 2035,
+      "round": "conferenceFinals",
+      "highSeed": 3,
+      "lowSeed": 4,
+      "highTeamId": "ORL",
+      "lowTeamId": "NYK",
+      "winnerSeed": 4,
+      "winnerTeamId": "NYK",
+      "games": "1-4"
+    },
+    {
+      "season": 2035,
+      "round": "conferenceFinals",
+      "highSeed": 2,
+      "lowSeed": 5,
+      "highTeamId": "DEN",
+      "lowTeamId": "MIN",
+      "winnerSeed": 5,
+      "winnerTeamId": "MIN",
+      "games": "1-4"
+    },
+    {
+      "season": 2035,
+      "round": "finals",
+      "highSeed": 4,
+      "lowSeed": 5,
+      "highTeamId": "NYK",
+      "lowTeamId": "MIN",
+      "winnerSeed": 4,
+      "winnerTeamId": "NYK",
+      "games": "4-1"
+    },
+    {
+      "season": 2036,
+      "round": "firstRound",
+      "highSeed": 1,
+      "lowSeed": 8,
+      "highTeamId": "ORL",
+      "lowTeamId": "ATL",
+      "winnerSeed": 1,
+      "winnerTeamId": "ORL",
+      "games": "4-2"
+    },
+    {
+      "season": 2036,
+      "round": "firstRound",
+      "highSeed": 4,
+      "lowSeed": 5,
+      "highTeamId": "CLE",
+      "lowTeamId": "TOR",
+      "winnerSeed": 4,
+      "winnerTeamId": "CLE",
+      "games": "4-1"
+    },
+    {
+      "season": 2036,
+      "round": "firstRound",
+      "highSeed": 3,
+      "lowSeed": 6,
+      "highTeamId": "DET",
+      "lowTeamId": "WAS",
+      "winnerSeed": 3,
+      "winnerTeamId": "DET",
+      "games": "4-2"
+    },
+    {
+      "season": 2036,
+      "round": "firstRound",
+      "highSeed": 2,
+      "lowSeed": 7,
+      "highTeamId": "PHI",
+      "lowTeamId": "NYK",
+      "winnerSeed": 2,
+      "winnerTeamId": "PHI",
+      "games": "4-3"
+    },
+    {
+      "season": 2036,
+      "round": "firstRound",
+      "highSeed": 1,
+      "lowSeed": 8,
+      "highTeamId": "SAS",
+      "lowTeamId": "OKC",
+      "winnerSeed": 1,
+      "winnerTeamId": "SAS",
+      "games": "4-0"
+    },
+    {
+      "season": 2036,
+      "round": "firstRound",
+      "highSeed": 4,
+      "lowSeed": 5,
+      "highTeamId": "PHX",
+      "lowTeamId": "UTA",
+      "winnerSeed": 4,
+      "winnerTeamId": "PHX",
+      "games": "4-1"
+    },
+    {
+      "season": 2036,
+      "round": "firstRound",
+      "highSeed": 3,
+      "lowSeed": 6,
+      "highTeamId": "DEN",
+      "lowTeamId": "MIN",
+      "winnerSeed": 3,
+      "winnerTeamId": "DEN",
+      "games": "4-0"
+    },
+    {
+      "season": 2036,
+      "round": "firstRound",
+      "highSeed": 2,
+      "lowSeed": 7,
+      "highTeamId": "LAL",
+      "lowTeamId": "GSW",
+      "winnerSeed": 2,
+      "winnerTeamId": "LAL",
+      "games": "4-1"
+    },
+    {
+      "season": 2036,
+      "round": "conferenceSemis",
+      "highSeed": 1,
+      "lowSeed": 4,
+      "highTeamId": "ORL",
+      "lowTeamId": "CLE",
+      "winnerSeed": 1,
+      "winnerTeamId": "ORL",
+      "games": "4-3"
+    },
+    {
+      "season": 2036,
+      "round": "conferenceSemis",
+      "highSeed": 2,
+      "lowSeed": 3,
+      "highTeamId": "PHI",
+      "lowTeamId": "DET",
+      "winnerSeed": 2,
+      "winnerTeamId": "PHI",
+      "games": "4-3"
+    },
+    {
+      "season": 2036,
+      "round": "conferenceSemis",
+      "highSeed": 1,
+      "lowSeed": 4,
+      "highTeamId": "SAS",
+      "lowTeamId": "PHX",
+      "winnerSeed": 1,
+      "winnerTeamId": "SAS",
+      "games": "4-1"
+    },
+    {
+      "season": 2036,
+      "round": "conferenceSemis",
+      "highSeed": 2,
+      "lowSeed": 3,
+      "highTeamId": "LAL",
+      "lowTeamId": "DEN",
+      "winnerSeed": 2,
+      "winnerTeamId": "LAL",
+      "games": "4-2"
+    },
+    {
+      "season": 2036,
       "round": "conferenceFinals",
       "highSeed": 1,
-      "lowSeed": 3,
+      "lowSeed": 2,
+      "highTeamId": "ORL",
+      "lowTeamId": "PHI",
+      "winnerSeed": 1,
+      "winnerTeamId": "ORL",
+      "games": "4-3"
+    },
+    {
+      "season": 2036,
+      "round": "conferenceFinals",
+      "highSeed": 1,
+      "lowSeed": 2,
+      "highTeamId": "SAS",
+      "lowTeamId": "LAL",
+      "winnerSeed": 1,
+      "winnerTeamId": "SAS",
+      "games": "4-2"
+    },
+    {
+      "season": 2036,
+      "round": "finals",
+      "highSeed": 1,
+      "lowSeed": 1,
+      "highTeamId": "ORL",
+      "lowTeamId": "SAS",
+      "winnerSeed": 1,
+      "winnerTeamId": "ORL",
+      "games": "4-3"
+    },
+    {
+      "season": 2037,
+      "round": "firstRound",
+      "highSeed": 1,
+      "lowSeed": 8,
+      "highTeamId": "PHI",
+      "lowTeamId": "TOR",
+      "winnerSeed": 1,
+      "winnerTeamId": "PHI",
+      "games": "4-2"
+    },
+    {
+      "season": 2037,
+      "round": "firstRound",
+      "highSeed": 4,
+      "lowSeed": 5,
+      "highTeamId": "MIA",
+      "lowTeamId": "DET",
+      "winnerSeed": 5,
+      "winnerTeamId": "DET",
+      "games": "1-4"
+    },
+    {
+      "season": 2037,
+      "round": "firstRound",
+      "highSeed": 3,
+      "lowSeed": 6,
+      "highTeamId": "CLE",
+      "lowTeamId": "ORL",
+      "winnerSeed": 3,
+      "winnerTeamId": "CLE",
+      "games": "4-3"
+    },
+    {
+      "season": 2037,
+      "round": "firstRound",
+      "highSeed": 2,
+      "lowSeed": 7,
+      "highTeamId": "NYK",
+      "lowTeamId": "CHA",
+      "winnerSeed": 7,
+      "winnerTeamId": "CHA",
+      "games": "1-4"
+    },
+    {
+      "season": 2037,
+      "round": "firstRound",
+      "highSeed": 1,
+      "lowSeed": 8,
+      "highTeamId": "DEN",
+      "lowTeamId": "NOP",
+      "winnerSeed": 1,
+      "winnerTeamId": "DEN",
+      "games": "4-1"
+    },
+    {
+      "season": 2037,
+      "round": "firstRound",
+      "highSeed": 4,
+      "lowSeed": 5,
+      "highTeamId": "MIN",
+      "lowTeamId": "UTA",
+      "winnerSeed": 4,
+      "winnerTeamId": "MIN",
+      "games": "4-2"
+    },
+    {
+      "season": 2037,
+      "round": "firstRound",
+      "highSeed": 3,
+      "lowSeed": 6,
+      "highTeamId": "LAL",
+      "lowTeamId": "OKC",
+      "winnerSeed": 3,
+      "winnerTeamId": "LAL",
+      "games": "4-3"
+    },
+    {
+      "season": 2037,
+      "round": "firstRound",
+      "highSeed": 2,
+      "lowSeed": 7,
+      "highTeamId": "SAS",
+      "lowTeamId": "POR",
+      "winnerSeed": 2,
+      "winnerTeamId": "SAS",
+      "games": "4-2"
+    },
+    {
+      "season": 2037,
+      "round": "conferenceSemis",
+      "highSeed": 1,
+      "lowSeed": 5,
       "highTeamId": "PHI",
       "lowTeamId": "DET",
       "winnerSeed": 1,
@@ -2645,46 +2601,90 @@
     },
     {
       "season": 2037,
+      "round": "conferenceSemis",
+      "highSeed": 3,
+      "lowSeed": 7,
+      "highTeamId": "CLE",
+      "lowTeamId": "CHA",
+      "winnerSeed": 3,
+      "winnerTeamId": "CLE",
+      "games": "4-2"
+    },
+    {
+      "season": 2037,
+      "round": "conferenceSemis",
+      "highSeed": 1,
+      "lowSeed": 4,
+      "highTeamId": "DEN",
+      "lowTeamId": "MIN",
+      "winnerSeed": 1,
+      "winnerTeamId": "DEN",
+      "games": "4-2"
+    },
+    {
+      "season": 2037,
+      "round": "conferenceSemis",
+      "highSeed": 2,
+      "lowSeed": 3,
+      "highTeamId": "SAS",
+      "lowTeamId": "LAL",
+      "winnerSeed": 3,
+      "winnerTeamId": "LAL",
+      "games": "1-4"
+    },
+    {
+      "season": 2037,
       "round": "conferenceFinals",
       "highSeed": 1,
-      "lowSeed": 2,
-      "highTeamId": "LAL",
-      "lowTeamId": "DEN",
-      "winnerSeed": 2,
-      "winnerTeamId": "DEN",
-      "games": "2-4"
+      "lowSeed": 3,
+      "highTeamId": "PHI",
+      "lowTeamId": "CLE",
+      "winnerSeed": 1,
+      "winnerTeamId": "PHI",
+      "games": "4-1"
+    },
+    {
+      "season": 2037,
+      "round": "conferenceFinals",
+      "highSeed": 1,
+      "lowSeed": 3,
+      "highTeamId": "DEN",
+      "lowTeamId": "LAL",
+      "winnerSeed": 3,
+      "winnerTeamId": "LAL",
+      "games": "1-4"
     },
     {
       "season": 2037,
       "round": "finals",
       "highSeed": 1,
-      "lowSeed": 2,
+      "lowSeed": 3,
       "highTeamId": "PHI",
-      "lowTeamId": "DEN",
-      "winnerSeed": 1,
-      "winnerTeamId": "PHI",
-      "games": "4-3"
+      "lowTeamId": "LAL",
+      "winnerSeed": 3,
+      "winnerTeamId": "LAL",
+      "games": "3-4"
     },
     {
       "season": 2038,
       "round": "firstRound",
       "highSeed": 1,
       "lowSeed": 8,
-      "highTeamId": "DET",
-      "lowTeamId": "BOS",
+      "highTeamId": "PHI",
+      "lowTeamId": "NYK",
       "winnerSeed": 1,
-      "winnerTeamId": "DET",
-      "games": "4-1"
+      "winnerTeamId": "PHI",
+      "games": "4-2"
     },
     {
       "season": 2038,
       "round": "firstRound",
       "highSeed": 4,
       "lowSeed": 5,
-      "highTeamId": "ORL",
-      "lowTeamId": "NYK",
+      "highTeamId": "WAS",
+      "lowTeamId": "CHA",
       "winnerSeed": 4,
-      "winnerTeamId": "ORL",
+      "winnerTeamId": "WAS",
       "games": "4-3"
     },
     {
@@ -2692,193 +2692,424 @@
       "round": "firstRound",
       "highSeed": 3,
       "lowSeed": 6,
+      "highTeamId": "DET",
+      "lowTeamId": "CLE",
+      "winnerSeed": 3,
+      "winnerTeamId": "DET",
+      "games": "4-0"
+    },
+    {
+      "season": 2038,
+      "round": "firstRound",
+      "highSeed": 2,
+      "lowSeed": 7,
+      "highTeamId": "ORL",
+      "lowTeamId": "TOR",
+      "winnerSeed": 2,
+      "winnerTeamId": "ORL",
+      "games": "4-3"
+    },
+    {
+      "season": 2038,
+      "round": "firstRound",
+      "highSeed": 1,
+      "lowSeed": 8,
+      "highTeamId": "LAL",
+      "lowTeamId": "OKC",
+      "winnerSeed": 1,
+      "winnerTeamId": "LAL",
+      "games": "4-3"
+    },
+    {
+      "season": 2038,
+      "round": "firstRound",
+      "highSeed": 4,
+      "lowSeed": 5,
+      "highTeamId": "HOU",
+      "lowTeamId": "DEN",
+      "winnerSeed": 5,
+      "winnerTeamId": "DEN",
+      "games": "1-4"
+    },
+    {
+      "season": 2038,
+      "round": "firstRound",
+      "highSeed": 3,
+      "lowSeed": 6,
+      "highTeamId": "UTA",
+      "lowTeamId": "MIN",
+      "winnerSeed": 6,
+      "winnerTeamId": "MIN",
+      "games": "0-4"
+    },
+    {
+      "season": 2038,
+      "round": "firstRound",
+      "highSeed": 2,
+      "lowSeed": 7,
+      "highTeamId": "SAS",
+      "lowTeamId": "PHX",
+      "winnerSeed": 7,
+      "winnerTeamId": "PHX",
+      "games": "3-4"
+    },
+    {
+      "season": 2038,
+      "round": "conferenceSemis",
+      "highSeed": 1,
+      "lowSeed": 4,
+      "highTeamId": "PHI",
+      "lowTeamId": "WAS",
+      "winnerSeed": 1,
+      "winnerTeamId": "PHI",
+      "games": "4-0"
+    },
+    {
+      "season": 2038,
+      "round": "conferenceSemis",
+      "highSeed": 2,
+      "lowSeed": 3,
+      "highTeamId": "ORL",
+      "lowTeamId": "DET",
+      "winnerSeed": 2,
+      "winnerTeamId": "ORL",
+      "games": "4-0"
+    },
+    {
+      "season": 2038,
+      "round": "conferenceSemis",
+      "highSeed": 1,
+      "lowSeed": 5,
+      "highTeamId": "LAL",
+      "lowTeamId": "DEN",
+      "winnerSeed": 1,
+      "winnerTeamId": "LAL",
+      "games": "4-2"
+    },
+    {
+      "season": 2038,
+      "round": "conferenceSemis",
+      "highSeed": 6,
+      "lowSeed": 7,
+      "highTeamId": "MIN",
+      "lowTeamId": "PHX",
+      "winnerSeed": 6,
+      "winnerTeamId": "MIN",
+      "games": "4-2"
+    },
+    {
+      "season": 2038,
+      "round": "conferenceFinals",
+      "highSeed": 1,
+      "lowSeed": 2,
+      "highTeamId": "PHI",
+      "lowTeamId": "ORL",
+      "winnerSeed": 1,
+      "winnerTeamId": "PHI",
+      "games": "4-3"
+    },
+    {
+      "season": 2038,
+      "round": "conferenceFinals",
+      "highSeed": 1,
+      "lowSeed": 6,
+      "highTeamId": "LAL",
+      "lowTeamId": "MIN",
+      "winnerSeed": 1,
+      "winnerTeamId": "LAL",
+      "games": "4-1"
+    },
+    {
+      "season": 2038,
+      "round": "finals",
+      "highSeed": 1,
+      "lowSeed": 1,
+      "highTeamId": "LAL",
+      "lowTeamId": "PHI",
+      "winnerSeed": 1,
+      "winnerTeamId": "PHI",
+      "games": "1-4"
+    },
+    {
+      "season": 2039,
+      "round": "firstRound",
+      "highSeed": 1,
+      "lowSeed": 8,
+      "highTeamId": "PHI",
+      "lowTeamId": "BOS",
+      "winnerSeed": 8,
+      "winnerTeamId": "BOS",
+      "games": "3-4"
+    },
+    {
+      "season": 2039,
+      "round": "firstRound",
+      "highSeed": 4,
+      "lowSeed": 5,
+      "highTeamId": "ORL",
+      "lowTeamId": "CHA",
+      "winnerSeed": 5,
+      "winnerTeamId": "CHA",
+      "games": "3-4"
+    },
+    {
+      "season": 2039,
+      "round": "firstRound",
+      "highSeed": 3,
+      "lowSeed": 6,
+      "highTeamId": "CLE",
+      "lowTeamId": "WAS",
+      "winnerSeed": 3,
+      "winnerTeamId": "CLE",
+      "games": "4-0"
+    },
+    {
+      "season": 2039,
+      "round": "firstRound",
+      "highSeed": 2,
+      "lowSeed": 7,
+      "highTeamId": "NYK",
+      "lowTeamId": "DET",
+      "winnerSeed": 7,
+      "winnerTeamId": "DET",
+      "games": "0-4"
+    },
+    {
+      "season": 2039,
+      "round": "firstRound",
+      "highSeed": 1,
+      "lowSeed": 8,
+      "highTeamId": "LAL",
+      "lowTeamId": "PHX",
+      "winnerSeed": 1,
+      "winnerTeamId": "LAL",
+      "games": "4-1"
+    },
+    {
+      "season": 2039,
+      "round": "firstRound",
+      "highSeed": 4,
+      "lowSeed": 5,
+      "highTeamId": "MIN",
+      "lowTeamId": "GSW",
+      "winnerSeed": 4,
+      "winnerTeamId": "MIN",
+      "games": "4-1"
+    },
+    {
+      "season": 2039,
+      "round": "firstRound",
+      "highSeed": 3,
+      "lowSeed": 6,
+      "highTeamId": "DEN",
+      "lowTeamId": "OKC",
+      "winnerSeed": 6,
+      "winnerTeamId": "OKC",
+      "games": "3-4"
+    },
+    {
+      "season": 2039,
+      "round": "firstRound",
+      "highSeed": 2,
+      "lowSeed": 7,
+      "highTeamId": "SAS",
+      "lowTeamId": "POR",
+      "winnerSeed": 2,
+      "winnerTeamId": "SAS",
+      "games": "4-1"
+    },
+    {
+      "season": 2039,
+      "round": "conferenceSemis",
+      "highSeed": 5,
+      "lowSeed": 8,
       "highTeamId": "CHA",
+      "lowTeamId": "BOS",
+      "winnerSeed": 5,
+      "winnerTeamId": "CHA",
+      "games": "4-3"
+    },
+    {
+      "season": 2039,
+      "round": "conferenceSemis",
+      "highSeed": 3,
+      "lowSeed": 7,
+      "highTeamId": "CLE",
+      "lowTeamId": "DET",
+      "winnerSeed": 3,
+      "winnerTeamId": "CLE",
+      "games": "4-1"
+    },
+    {
+      "season": 2039,
+      "round": "conferenceSemis",
+      "highSeed": 1,
+      "lowSeed": 4,
+      "highTeamId": "LAL",
+      "lowTeamId": "MIN",
+      "winnerSeed": 1,
+      "winnerTeamId": "LAL",
+      "games": "4-2"
+    },
+    {
+      "season": 2039,
+      "round": "conferenceSemis",
+      "highSeed": 2,
+      "lowSeed": 6,
+      "highTeamId": "SAS",
+      "lowTeamId": "OKC",
+      "winnerSeed": 6,
+      "winnerTeamId": "OKC",
+      "games": "2-4"
+    },
+    {
+      "season": 2039,
+      "round": "conferenceFinals",
+      "highSeed": 3,
+      "lowSeed": 5,
+      "highTeamId": "CLE",
+      "lowTeamId": "CHA",
+      "winnerSeed": 3,
+      "winnerTeamId": "CLE",
+      "games": "4-2"
+    },
+    {
+      "season": 2039,
+      "round": "conferenceFinals",
+      "highSeed": 1,
+      "lowSeed": 6,
+      "highTeamId": "LAL",
+      "lowTeamId": "OKC",
+      "winnerSeed": 1,
+      "winnerTeamId": "LAL",
+      "games": "4-3"
+    },
+    {
+      "season": 2039,
+      "round": "finals",
+      "highSeed": 1,
+      "lowSeed": 3,
+      "highTeamId": "LAL",
+      "lowTeamId": "CLE",
+      "winnerSeed": 1,
+      "winnerTeamId": "LAL",
+      "games": "4-1"
+    },
+    {
+      "season": 2040,
+      "round": "firstRound",
+      "highSeed": 1,
+      "lowSeed": 8,
+      "highTeamId": "PHI",
+      "lowTeamId": "CHI",
+      "winnerSeed": 1,
+      "winnerTeamId": "PHI",
+      "games": "4-2"
+    },
+    {
+      "season": 2040,
+      "round": "firstRound",
+      "highSeed": 4,
+      "lowSeed": 5,
+      "highTeamId": "CLE",
+      "lowTeamId": "TOR",
+      "winnerSeed": 5,
+      "winnerTeamId": "TOR",
+      "games": "3-4"
+    },
+    {
+      "season": 2040,
+      "round": "firstRound",
+      "highSeed": 3,
+      "lowSeed": 6,
+      "highTeamId": "ORL",
       "lowTeamId": "MIA",
       "winnerSeed": 6,
       "winnerTeamId": "MIA",
-      "games": "0-4"
-    },
-    {
-      "season": 2038,
-      "round": "firstRound",
-      "highSeed": 2,
-      "lowSeed": 7,
-      "highTeamId": "PHI",
-      "lowTeamId": "TOR",
-      "winnerSeed": 2,
-      "winnerTeamId": "PHI",
-      "games": "4-1"
-    },
-    {
-      "season": 2038,
-      "round": "firstRound",
-      "highSeed": 1,
-      "lowSeed": 8,
-      "highTeamId": "LAL",
-      "lowTeamId": "PHX",
-      "winnerSeed": 1,
-      "winnerTeamId": "LAL",
-      "games": "4-2"
-    },
-    {
-      "season": 2038,
-      "round": "firstRound",
-      "highSeed": 4,
-      "lowSeed": 5,
-      "highTeamId": "SAS",
-      "lowTeamId": "OKC",
-      "winnerSeed": 5,
-      "winnerTeamId": "OKC",
-      "games": "0-4"
-    },
-    {
-      "season": 2038,
-      "round": "firstRound",
-      "highSeed": 3,
-      "lowSeed": 6,
-      "highTeamId": "GSW",
-      "lowTeamId": "MIN",
-      "winnerSeed": 6,
-      "winnerTeamId": "MIN",
-      "games": "3-4"
-    },
-    {
-      "season": 2038,
-      "round": "firstRound",
-      "highSeed": 2,
-      "lowSeed": 7,
-      "highTeamId": "DEN",
-      "lowTeamId": "POR",
-      "winnerSeed": 2,
-      "winnerTeamId": "DEN",
-      "games": "4-1"
-    },
-    {
-      "season": 2038,
-      "round": "conferenceSemis",
-      "highSeed": 1,
-      "lowSeed": 4,
-      "highTeamId": "DET",
-      "lowTeamId": "ORL",
-      "winnerSeed": 1,
-      "winnerTeamId": "DET",
-      "games": "4-0"
-    },
-    {
-      "season": 2038,
-      "round": "conferenceSemis",
-      "highSeed": 2,
-      "lowSeed": 6,
-      "highTeamId": "PHI",
-      "lowTeamId": "MIA",
-      "winnerSeed": 2,
-      "winnerTeamId": "PHI",
-      "games": "4-0"
-    },
-    {
-      "season": 2038,
-      "round": "conferenceSemis",
-      "highSeed": 1,
-      "lowSeed": 5,
-      "highTeamId": "LAL",
-      "lowTeamId": "OKC",
-      "winnerSeed": 1,
-      "winnerTeamId": "LAL",
-      "games": "4-1"
-    },
-    {
-      "season": 2038,
-      "round": "conferenceSemis",
-      "highSeed": 2,
-      "lowSeed": 6,
-      "highTeamId": "DEN",
-      "lowTeamId": "MIN",
-      "winnerSeed": 2,
-      "winnerTeamId": "DEN",
-      "games": "4-3"
-    },
-    {
-      "season": 2038,
-      "round": "conferenceFinals",
-      "highSeed": 1,
-      "lowSeed": 2,
-      "highTeamId": "DET",
-      "lowTeamId": "PHI",
-      "winnerSeed": 1,
-      "winnerTeamId": "DET",
-      "games": "4-2"
-    },
-    {
-      "season": 2038,
-      "round": "conferenceFinals",
-      "highSeed": 1,
-      "lowSeed": 2,
-      "highTeamId": "LAL",
-      "lowTeamId": "DEN",
-      "winnerSeed": 2,
-      "winnerTeamId": "DEN",
-      "games": "1-4"
-    },
-    {
-      "season": 2038,
-      "round": "finals",
-      "highSeed": 1,
-      "lowSeed": 2,
-      "highTeamId": "DET",
-      "lowTeamId": "DEN",
-      "winnerSeed": 2,
-      "winnerTeamId": "DEN",
-      "games": "4-1"
-    },
-    {
-      "season": 2039,
-      "round": "firstRound",
-      "highSeed": 1,
-      "lowSeed": 8,
-      "highTeamId": "PHI",
-      "lowTeamId": "CLE",
-      "winnerSeed": 1,
-      "winnerTeamId": "PHI",
-      "games": "4-0"
-    },
-    {
-      "season": 2039,
-      "round": "firstRound",
-      "highSeed": 4,
-      "lowSeed": 5,
-      "highTeamId": "DET",
-      "lowTeamId": "CHA",
-      "winnerSeed": 4,
-      "winnerTeamId": "DET",
-      "games": "4-1"
-    },
-    {
-      "season": 2039,
-      "round": "firstRound",
-      "highSeed": 3,
-      "lowSeed": 6,
-      "highTeamId": "BOS",
-      "lowTeamId": "TOR",
-      "winnerSeed": 6,
-      "winnerTeamId": "TOR",
-      "games": "3-4"
-    },
-    {
-      "season": 2039,
-      "round": "firstRound",
-      "highSeed": 2,
-      "lowSeed": 7,
-      "highTeamId": "NYK",
-      "lowTeamId": "ORL",
-      "winnerSeed": 7,
-      "winnerTeamId": "ORL",
       "games": "2-4"
     },
     {
-      "season": 2039,
+      "season": 2040,
+      "round": "firstRound",
+      "highSeed": 2,
+      "lowSeed": 7,
+      "highTeamId": "DET",
+      "lowTeamId": "BOS",
+      "winnerSeed": 2,
+      "winnerTeamId": "DET",
+      "games": "4-1"
+    },
+    {
+      "season": 2040,
       "round": "firstRound",
       "highSeed": 1,
       "lowSeed": 8,
+      "highTeamId": "LAL",
+      "lowTeamId": "HOU",
+      "winnerSeed": 1,
+      "winnerTeamId": "LAL",
+      "games": "4-2"
+    },
+    {
+      "season": 2040,
+      "round": "firstRound",
+      "highSeed": 4,
+      "lowSeed": 5,
+      "highTeamId": "OKC",
+      "lowTeamId": "UTA",
+      "winnerSeed": 5,
+      "winnerTeamId": "UTA",
+      "games": "3-4"
+    },
+    {
+      "season": 2040,
+      "round": "firstRound",
+      "highSeed": 3,
+      "lowSeed": 6,
+      "highTeamId": "SAS",
+      "lowTeamId": "PHX",
+      "winnerSeed": 3,
+      "winnerTeamId": "SAS",
+      "games": "4-3"
+    },
+    {
+      "season": 2040,
+      "round": "firstRound",
+      "highSeed": 2,
+      "lowSeed": 7,
+      "highTeamId": "DEN",
+      "lowTeamId": "GSW",
+      "winnerSeed": 2,
+      "winnerTeamId": "DEN",
+      "games": "4-1"
+    },
+    {
+      "season": 2040,
+      "round": "conferenceSemis",
+      "highSeed": 1,
+      "lowSeed": 5,
+      "highTeamId": "PHI",
+      "lowTeamId": "TOR",
+      "winnerSeed": 5,
+      "winnerTeamId": "TOR",
+      "games": "0-4"
+    },
+    {
+      "season": 2040,
+      "round": "conferenceSemis",
+      "highSeed": 2,
+      "lowSeed": 6,
+      "highTeamId": "DET",
+      "lowTeamId": "MIA",
+      "winnerSeed": 2,
+      "winnerTeamId": "DET",
+      "games": "4-3"
+    },
+    {
+      "season": 2040,
+      "round": "conferenceSemis",
+      "highSeed": 1,
+      "lowSeed": 5,
       "highTeamId": "LAL",
       "lowTeamId": "UTA",
       "winnerSeed": 1,
@@ -2886,685 +3117,454 @@
       "games": "4-1"
     },
     {
-      "season": 2039,
-      "round": "firstRound",
-      "highSeed": 4,
-      "lowSeed": 5,
-      "highTeamId": "MIN",
-      "lowTeamId": "GSW",
-      "winnerSeed": 4,
-      "winnerTeamId": "MIN",
-      "games": "4-2"
-    },
-    {
-      "season": 2039,
-      "round": "firstRound",
-      "highSeed": 3,
-      "lowSeed": 6,
-      "highTeamId": "DEN",
-      "lowTeamId": "OKC",
-      "winnerSeed": 3,
-      "winnerTeamId": "DEN",
-      "games": "4-2"
-    },
-    {
-      "season": 2039,
-      "round": "firstRound",
+      "season": 2040,
+      "round": "conferenceSemis",
       "highSeed": 2,
-      "lowSeed": 7,
-      "highTeamId": "SAS",
-      "lowTeamId": "HOU",
-      "winnerSeed": 2,
+      "lowSeed": 3,
+      "highTeamId": "DEN",
+      "lowTeamId": "SAS",
+      "winnerSeed": 3,
       "winnerTeamId": "SAS",
-      "games": "4-3"
+      "games": "1-4"
     },
     {
-      "season": 2039,
-      "round": "conferenceSemis",
-      "highSeed": 1,
-      "lowSeed": 4,
-      "highTeamId": "PHI",
-      "lowTeamId": "DET",
-      "winnerSeed": 1,
-      "winnerTeamId": "PHI",
-      "games": "4-3"
-    },
-    {
-      "season": 2039,
-      "round": "conferenceSemis",
-      "highSeed": 6,
-      "lowSeed": 7,
-      "highTeamId": "TOR",
-      "lowTeamId": "ORL",
-      "winnerSeed": 7,
-      "winnerTeamId": "ORL",
+      "season": 2040,
+      "round": "conferenceFinals",
+      "highSeed": 2,
+      "lowSeed": 5,
+      "highTeamId": "DET",
+      "lowTeamId": "TOR",
+      "winnerSeed": 5,
+      "winnerTeamId": "TOR",
       "games": "2-4"
     },
     {
-      "season": 2039,
-      "round": "conferenceSemis",
+      "season": 2040,
+      "round": "conferenceFinals",
       "highSeed": 1,
-      "lowSeed": 4,
+      "lowSeed": 3,
       "highTeamId": "LAL",
-      "lowTeamId": "MIN",
+      "lowTeamId": "SAS",
+      "winnerSeed": 1,
+      "winnerTeamId": "LAL",
+      "games": "4-3"
+    },
+    {
+      "season": 2040,
+      "round": "finals",
+      "highSeed": 1,
+      "lowSeed": 5,
+      "highTeamId": "LAL",
+      "lowTeamId": "TOR",
       "winnerSeed": 1,
       "winnerTeamId": "LAL",
       "games": "4-0"
     },
     {
-      "season": 2039,
-      "round": "conferenceSemis",
-      "highSeed": 2,
-      "lowSeed": 3,
-      "highTeamId": "SAS",
-      "lowTeamId": "DEN",
-      "winnerSeed": 2,
-      "winnerTeamId": "SAS",
-      "games": "4-3"
-    },
-    {
-      "season": 2039,
-      "round": "conferenceFinals",
-      "highSeed": 1,
-      "lowSeed": 7,
-      "highTeamId": "PHI",
-      "lowTeamId": "ORL",
-      "winnerSeed": 1,
-      "winnerTeamId": "PHI",
-      "games": "4-2"
-    },
-    {
-      "season": 2039,
-      "round": "conferenceFinals",
-      "highSeed": 1,
-      "lowSeed": 2,
-      "highTeamId": "LAL",
-      "lowTeamId": "SAS",
-      "winnerSeed": 1,
-      "winnerTeamId": "LAL",
-      "games": "4-1"
-    },
-    {
-      "season": 2039,
-      "round": "finals",
-      "highSeed": 1,
-      "lowSeed": 1,
-      "highTeamId": "LAL",
-      "lowTeamId": "PHI",
-      "winnerSeed": 1,
-      "winnerTeamId": "LAL",
-      "games": "4-2"
-    },
-    {
-      "season": 2040,
+      "season": 2041,
       "round": "firstRound",
       "highSeed": 1,
       "lowSeed": 8,
-      "highTeamId": "CLE",
-      "lowTeamId": "WAS",
-      "winnerSeed": 8,
-      "winnerTeamId": "WAS",
-      "games": "2-4"
+      "highTeamId": "PHI",
+      "lowTeamId": "MIA",
+      "winnerSeed": 1,
+      "winnerTeamId": "PHI",
+      "games": "4-1"
     },
     {
-      "season": 2040,
+      "season": 2041,
       "round": "firstRound",
       "highSeed": 4,
       "lowSeed": 5,
-      "highTeamId": "ORL",
-      "lowTeamId": "DET",
-      "winnerSeed": 5,
-      "winnerTeamId": "DET",
+      "highTeamId": "CLE",
+      "lowTeamId": "NYK",
+      "winnerSeed": 4,
+      "winnerTeamId": "CLE",
+      "games": "4-3"
+    },
+    {
+      "season": 2041,
+      "round": "firstRound",
+      "highSeed": 3,
+      "lowSeed": 6,
+      "highTeamId": "CHA",
+      "lowTeamId": "ORL",
+      "winnerSeed": 6,
+      "winnerTeamId": "ORL",
       "games": "2-4"
     },
     {
-      "season": 2040,
+      "season": 2041,
+      "round": "firstRound",
+      "highSeed": 2,
+      "lowSeed": 7,
+      "highTeamId": "DET",
+      "lowTeamId": "TOR",
+      "winnerSeed": 2,
+      "winnerTeamId": "DET",
+      "games": "4-1"
+    },
+    {
+      "season": 2041,
+      "round": "firstRound",
+      "highSeed": 1,
+      "lowSeed": 8,
+      "highTeamId": "LAL",
+      "lowTeamId": "PHX",
+      "winnerSeed": 8,
+      "winnerTeamId": "PHX",
+      "games": "0-4"
+    },
+    {
+      "season": 2041,
+      "round": "firstRound",
+      "highSeed": 4,
+      "lowSeed": 5,
+      "highTeamId": "MIN",
+      "lowTeamId": "OKC",
+      "winnerSeed": 5,
+      "winnerTeamId": "OKC",
+      "games": "1-4"
+    },
+    {
+      "season": 2041,
+      "round": "firstRound",
+      "highSeed": 3,
+      "lowSeed": 6,
+      "highTeamId": "SAS",
+      "lowTeamId": "GSW",
+      "winnerSeed": 3,
+      "winnerTeamId": "SAS",
+      "games": "4-1"
+    },
+    {
+      "season": 2041,
+      "round": "firstRound",
+      "highSeed": 2,
+      "lowSeed": 7,
+      "highTeamId": "DEN",
+      "lowTeamId": "DAL",
+      "winnerSeed": 2,
+      "winnerTeamId": "DEN",
+      "games": "4-1"
+    },
+    {
+      "season": 2041,
+      "round": "conferenceSemis",
+      "highSeed": 1,
+      "lowSeed": 4,
+      "highTeamId": "PHI",
+      "lowTeamId": "CLE",
+      "winnerSeed": 4,
+      "winnerTeamId": "CLE",
+      "games": "3-4"
+    },
+    {
+      "season": 2041,
+      "round": "conferenceSemis",
+      "highSeed": 2,
+      "lowSeed": 6,
+      "highTeamId": "DET",
+      "lowTeamId": "ORL",
+      "winnerSeed": 6,
+      "winnerTeamId": "ORL",
+      "games": "3-4"
+    },
+    {
+      "season": 2041,
+      "round": "conferenceSemis",
+      "highSeed": 5,
+      "lowSeed": 8,
+      "highTeamId": "OKC",
+      "lowTeamId": "PHX",
+      "winnerSeed": 8,
+      "winnerTeamId": "PHX",
+      "games": "1-4"
+    },
+    {
+      "season": 2041,
+      "round": "conferenceSemis",
+      "highSeed": 2,
+      "lowSeed": 3,
+      "highTeamId": "DEN",
+      "lowTeamId": "SAS",
+      "winnerSeed": 2,
+      "winnerTeamId": "DEN",
+      "games": "4-2"
+    },
+    {
+      "season": 2041,
+      "round": "conferenceFinals",
+      "highSeed": 4,
+      "lowSeed": 6,
+      "highTeamId": "CLE",
+      "lowTeamId": "ORL",
+      "winnerSeed": 4,
+      "winnerTeamId": "CLE",
+      "games": "4-0"
+    },
+    {
+      "season": 2041,
+      "round": "conferenceFinals",
+      "highSeed": 2,
+      "lowSeed": 8,
+      "highTeamId": "DEN",
+      "lowTeamId": "PHX",
+      "winnerSeed": 8,
+      "winnerTeamId": "PHX",
+      "games": "2-4"
+    },
+    {
+      "season": 2041,
+      "round": "finals",
+      "highSeed": 4,
+      "lowSeed": 8,
+      "highTeamId": "CLE",
+      "lowTeamId": "PHX",
+      "winnerSeed": 4,
+      "winnerTeamId": "CLE",
+      "games": "4-2"
+    },
+    {
+      "season": 2042,
+      "round": "firstRound",
+      "highSeed": 1,
+      "lowSeed": 8,
+      "highTeamId": "ORL",
+      "lowTeamId": "DET",
+      "winnerSeed": 1,
+      "winnerTeamId": "ORL",
+      "games": "4-2"
+    },
+    {
+      "season": 2042,
+      "round": "firstRound",
+      "highSeed": 4,
+      "lowSeed": 5,
+      "highTeamId": "TOR",
+      "lowTeamId": "NYK",
+      "winnerSeed": 5,
+      "winnerTeamId": "NYK",
+      "games": "0-4"
+    },
+    {
+      "season": 2042,
       "round": "firstRound",
       "highSeed": 3,
       "lowSeed": 6,
       "highTeamId": "PHI",
-      "lowTeamId": "BOS",
+      "lowTeamId": "CHA",
       "winnerSeed": 6,
-      "winnerTeamId": "BOS",
+      "winnerTeamId": "CHA",
       "games": "2-4"
     },
     {
-      "season": 2040,
+      "season": 2042,
       "round": "firstRound",
       "highSeed": 2,
       "lowSeed": 7,
-      "highTeamId": "TOR",
-      "lowTeamId": "NYK",
+      "highTeamId": "WAS",
+      "lowTeamId": "CLE",
       "winnerSeed": 2,
-      "winnerTeamId": "TOR",
+      "winnerTeamId": "WAS",
       "games": "4-3"
     },
     {
-      "season": 2040,
+      "season": 2042,
       "round": "firstRound",
       "highSeed": 1,
       "lowSeed": 8,
-      "highTeamId": "LAL",
+      "highTeamId": "SAS",
       "lowTeamId": "POR",
       "winnerSeed": 8,
       "winnerTeamId": "POR",
       "games": "3-4"
     },
     {
-      "season": 2040,
+      "season": 2042,
       "round": "firstRound",
       "highSeed": 4,
       "lowSeed": 5,
-      "highTeamId": "SAS",
+      "highTeamId": "MIN",
       "lowTeamId": "UTA",
-      "winnerSeed": 4,
-      "winnerTeamId": "SAS",
-      "games": "4-0"
-    },
-    {
-      "season": 2040,
-      "round": "firstRound",
-      "highSeed": 3,
-      "lowSeed": 6,
-      "highTeamId": "MIN",
-      "lowTeamId": "GSW",
-      "winnerSeed": 3,
-      "winnerTeamId": "MIN",
-      "games": "4-1"
-    },
-    {
-      "season": 2040,
-      "round": "firstRound",
-      "highSeed": 2,
-      "lowSeed": 7,
-      "highTeamId": "DEN",
-      "lowTeamId": "PHX",
-      "winnerSeed": 7,
-      "winnerTeamId": "PHX",
-      "games": "3-4"
-    },
-    {
-      "season": 2040,
-      "round": "conferenceSemis",
-      "highSeed": 5,
-      "lowSeed": 8,
-      "highTeamId": "DET",
-      "lowTeamId": "WAS",
-      "winnerSeed": 8,
-      "winnerTeamId": "WAS",
-      "games": "1-4"
-    },
-    {
-      "season": 2040,
-      "round": "conferenceSemis",
-      "highSeed": 2,
-      "lowSeed": 6,
-      "highTeamId": "TOR",
-      "lowTeamId": "BOS",
-      "winnerSeed": 2,
-      "winnerTeamId": "TOR",
-      "games": "4-1"
-    },
-    {
-      "season": 2040,
-      "round": "conferenceSemis",
-      "highSeed": 4,
-      "lowSeed": 8,
-      "highTeamId": "SAS",
-      "lowTeamId": "POR",
-      "winnerSeed": 4,
-      "winnerTeamId": "SAS",
-      "games": "4-0"
-    },
-    {
-      "season": 2040,
-      "round": "conferenceSemis",
-      "highSeed": 3,
-      "lowSeed": 7,
-      "highTeamId": "MIN",
-      "lowTeamId": "PHX",
-      "winnerSeed": 7,
-      "winnerTeamId": "PHX",
-      "games": "3-4"
-    },
-    {
-      "season": 2040,
-      "round": "conferenceFinals",
-      "highSeed": 2,
-      "lowSeed": 8,
-      "highTeamId": "TOR",
-      "lowTeamId": "WAS",
-      "winnerSeed": 2,
-      "winnerTeamId": "TOR",
-      "games": "4-3"
-    },
-    {
-      "season": 2040,
-      "round": "conferenceFinals",
-      "highSeed": 4,
-      "lowSeed": 7,
-      "highTeamId": "SAS",
-      "lowTeamId": "PHX",
-      "winnerSeed": 4,
-      "winnerTeamId": "SAS",
-      "games": "4-0"
-    },
-    {
-      "season": 2040,
-      "round": "finals",
-      "highSeed": 2,
-      "lowSeed": 4,
-      "highTeamId": "TOR",
-      "lowTeamId": "SAS",
-      "winnerSeed": 2,
-      "winnerTeamId": "TOR",
-      "games": "4-1"
-    },
-    {
-      "season": 2041,
-      "round": "firstRound",
-      "highSeed": 1,
-      "lowSeed": 8,
-      "highTeamId": "CLE",
-      "lowTeamId": "DET",
-      "winnerSeed": 8,
-      "winnerTeamId": "DET",
-      "games": "3-4"
-    },
-    {
-      "season": 2041,
-      "round": "firstRound",
-      "highSeed": 4,
-      "lowSeed": 5,
-      "highTeamId": "NYK",
-      "lowTeamId": "PHI",
-      "winnerSeed": 4,
-      "winnerTeamId": "NYK",
-      "games": "4-1"
-    },
-    {
-      "season": 2041,
-      "round": "firstRound",
-      "highSeed": 3,
-      "lowSeed": 6,
-      "highTeamId": "TOR",
-      "lowTeamId": "MIA",
-      "winnerSeed": 3,
-      "winnerTeamId": "TOR",
-      "games": "4-1"
-    },
-    {
-      "season": 2041,
-      "round": "firstRound",
-      "highSeed": 2,
-      "lowSeed": 7,
-      "highTeamId": "BOS",
-      "lowTeamId": "ORL",
-      "winnerSeed": 2,
-      "winnerTeamId": "BOS",
-      "games": "4-3"
-    },
-    {
-      "season": 2041,
-      "round": "firstRound",
-      "highSeed": 1,
-      "lowSeed": 8,
-      "highTeamId": "DEN",
-      "lowTeamId": "POR",
-      "winnerSeed": 1,
-      "winnerTeamId": "DEN",
-      "games": "4-1"
-    },
-    {
-      "season": 2041,
-      "round": "firstRound",
-      "highSeed": 4,
-      "lowSeed": 5,
-      "highTeamId": "GSW",
-      "lowTeamId": "MIN",
       "winnerSeed": 5,
-      "winnerTeamId": "MIN",
+      "winnerTeamId": "UTA",
       "games": "1-4"
     },
     {
-      "season": 2041,
+      "season": 2042,
       "round": "firstRound",
       "highSeed": 3,
       "lowSeed": 6,
-      "highTeamId": "SAS",
-      "lowTeamId": "PHX",
+      "highTeamId": "LAL",
+      "lowTeamId": "HOU",
       "winnerSeed": 3,
-      "winnerTeamId": "SAS",
-      "games": "4-0"
+      "winnerTeamId": "LAL",
+      "games": "4-1"
     },
     {
-      "season": 2041,
+      "season": 2042,
       "round": "firstRound",
       "highSeed": 2,
       "lowSeed": 7,
-      "highTeamId": "LAL",
-      "lowTeamId": "OKC",
-      "winnerSeed": 2,
-      "winnerTeamId": "LAL",
-      "games": "4-3"
-    },
-    {
-      "season": 2041,
-      "round": "conferenceSemis",
-      "highSeed": 4,
-      "lowSeed": 8,
-      "highTeamId": "NYK",
-      "lowTeamId": "DET",
-      "winnerSeed": 4,
-      "winnerTeamId": "NYK",
-      "games": "4-0"
-    },
-    {
-      "season": 2041,
-      "round": "conferenceSemis",
-      "highSeed": 2,
-      "lowSeed": 3,
-      "highTeamId": "BOS",
-      "lowTeamId": "TOR",
-      "winnerSeed": 3,
-      "winnerTeamId": "TOR",
-      "games": "1-4"
-    },
-    {
-      "season": 2041,
-      "round": "conferenceSemis",
-      "highSeed": 1,
-      "lowSeed": 5,
       "highTeamId": "DEN",
-      "lowTeamId": "MIN",
-      "winnerSeed": 1,
+      "lowTeamId": "PHX",
+      "winnerSeed": 2,
       "winnerTeamId": "DEN",
       "games": "4-1"
     },
     {
-      "season": 2041,
+      "season": 2042,
       "round": "conferenceSemis",
-      "highSeed": 2,
-      "lowSeed": 3,
-      "highTeamId": "LAL",
-      "lowTeamId": "SAS",
-      "winnerSeed": 2,
-      "winnerTeamId": "LAL",
-      "games": "4-3"
-    },
-    {
-      "season": 2041,
-      "round": "conferenceFinals",
-      "highSeed": 3,
-      "lowSeed": 4,
-      "highTeamId": "TOR",
-      "lowTeamId": "NYK",
-      "winnerSeed": 4,
-      "winnerTeamId": "NYK",
-      "games": "1-4"
-    },
-    {
-      "season": 2041,
-      "round": "conferenceFinals",
       "highSeed": 1,
-      "lowSeed": 2,
-      "highTeamId": "DEN",
-      "lowTeamId": "LAL",
-      "winnerSeed": 2,
-      "winnerTeamId": "LAL",
-      "games": "3-4"
-    },
-    {
-      "season": 2041,
-      "round": "finals",
-      "highSeed": 2,
-      "lowSeed": 4,
-      "highTeamId": "LAL",
-      "lowTeamId": "NYK",
-      "winnerSeed": 4,
-      "winnerTeamId": "NYK",
-      "games": "3-4"
-    },
-    {
-      "season": 2042,
-      "round": "firstRound",
-      "highSeed": 1,
-      "lowSeed": 8,
-      "highTeamId": "TOR",
-      "lowTeamId": "BOS",
-      "winnerSeed": 1,
-      "winnerTeamId": "TOR",
-      "games": "4-3"
-    },
-    {
-      "season": 2042,
-      "round": "firstRound",
-      "highSeed": 4,
       "lowSeed": 5,
       "highTeamId": "ORL",
-      "lowTeamId": "DET",
-      "winnerSeed": 4,
+      "lowTeamId": "NYK",
+      "winnerSeed": 1,
       "winnerTeamId": "ORL",
       "games": "4-1"
     },
     {
       "season": 2042,
-      "round": "firstRound",
-      "highSeed": 3,
-      "lowSeed": 6,
-      "highTeamId": "CLE",
-      "lowTeamId": "NYK",
-      "winnerSeed": 6,
-      "winnerTeamId": "NYK",
-      "games": "1-4"
-    },
-    {
-      "season": 2042,
-      "round": "firstRound",
-      "highSeed": 2,
-      "lowSeed": 7,
-      "highTeamId": "PHI",
-      "lowTeamId": "WAS",
-      "winnerSeed": 2,
-      "winnerTeamId": "PHI",
-      "games": "4-3"
-    },
-    {
-      "season": 2042,
-      "round": "firstRound",
-      "highSeed": 1,
-      "lowSeed": 8,
-      "highTeamId": "LAL",
-      "lowTeamId": "PHX",
-      "winnerSeed": 1,
-      "winnerTeamId": "LAL",
-      "games": "4-1"
-    },
-    {
-      "season": 2042,
-      "round": "firstRound",
-      "highSeed": 4,
-      "lowSeed": 5,
-      "highTeamId": "DEN",
-      "lowTeamId": "OKC",
-      "winnerSeed": 5,
-      "winnerTeamId": "OKC",
-      "games": "2-4"
-    },
-    {
-      "season": 2042,
-      "round": "firstRound",
-      "highSeed": 3,
-      "lowSeed": 6,
-      "highTeamId": "MIN",
-      "lowTeamId": "POR",
-      "winnerSeed": 3,
-      "winnerTeamId": "MIN",
-      "games": "4-0"
-    },
-    {
-      "season": 2042,
-      "round": "firstRound",
-      "highSeed": 2,
-      "lowSeed": 7,
-      "highTeamId": "SAS",
-      "lowTeamId": "GSW",
-      "winnerSeed": 2,
-      "winnerTeamId": "SAS",
-      "games": "4-1"
-    },
-    {
-      "season": 2042,
-      "round": "conferenceSemis",
-      "highSeed": 1,
-      "lowSeed": 4,
-      "highTeamId": "TOR",
-      "lowTeamId": "ORL",
-      "winnerSeed": 1,
-      "winnerTeamId": "TOR",
-      "games": "4-2"
-    },
-    {
-      "season": 2042,
       "round": "conferenceSemis",
       "highSeed": 2,
       "lowSeed": 6,
-      "highTeamId": "PHI",
-      "lowTeamId": "NYK",
+      "highTeamId": "WAS",
+      "lowTeamId": "CHA",
       "winnerSeed": 6,
-      "winnerTeamId": "NYK",
+      "winnerTeamId": "CHA",
       "games": "3-4"
     },
     {
       "season": 2042,
       "round": "conferenceSemis",
-      "highSeed": 1,
-      "lowSeed": 5,
-      "highTeamId": "LAL",
-      "lowTeamId": "OKC",
-      "winnerSeed": 1,
-      "winnerTeamId": "LAL",
-      "games": "4-2"
+      "highSeed": 5,
+      "lowSeed": 8,
+      "highTeamId": "UTA",
+      "lowTeamId": "POR",
+      "winnerSeed": 8,
+      "winnerTeamId": "POR",
+      "games": "3-4"
     },
     {
       "season": 2042,
       "round": "conferenceSemis",
       "highSeed": 2,
       "lowSeed": 3,
-      "highTeamId": "SAS",
-      "lowTeamId": "MIN",
-      "winnerSeed": 2,
-      "winnerTeamId": "SAS",
-      "games": "4-1"
+      "highTeamId": "DEN",
+      "lowTeamId": "LAL",
+      "winnerSeed": 3,
+      "winnerTeamId": "LAL",
+      "games": "2-4"
     },
     {
       "season": 2042,
       "round": "conferenceFinals",
       "highSeed": 1,
       "lowSeed": 6,
-      "highTeamId": "TOR",
-      "lowTeamId": "NYK",
-      "winnerSeed": 1,
-      "winnerTeamId": "TOR",
-      "games": "4-3"
+      "highTeamId": "ORL",
+      "lowTeamId": "CHA",
+      "winnerSeed": 6,
+      "winnerTeamId": "CHA",
+      "games": "3-4"
     },
     {
       "season": 2042,
       "round": "conferenceFinals",
-      "highSeed": 1,
-      "lowSeed": 2,
+      "highSeed": 3,
+      "lowSeed": 8,
       "highTeamId": "LAL",
-      "lowTeamId": "SAS",
-      "winnerSeed": 1,
+      "lowTeamId": "POR",
+      "winnerSeed": 3,
       "winnerTeamId": "LAL",
-      "games": "4-0"
+      "games": "4-2"
     },
     {
       "season": 2042,
       "round": "finals",
-      "highSeed": 1,
-      "lowSeed": 1,
+      "highSeed": 3,
+      "lowSeed": 6,
       "highTeamId": "LAL",
-      "lowTeamId": "TOR",
-      "winnerSeed": 1,
+      "lowTeamId": "CHA",
+      "winnerSeed": 3,
       "winnerTeamId": "LAL",
-      "games": "4-1"
+      "games": "4-0"
     },
     {
       "season": 2043,
       "round": "firstRound",
       "highSeed": 1,
       "lowSeed": 8,
-      "highTeamId": "ORL",
-      "lowTeamId": "DET",
+      "highTeamId": "PHI",
+      "lowTeamId": "CHA",
       "winnerSeed": 8,
-      "winnerTeamId": "DET",
-      "games": "2-4"
+      "winnerTeamId": "CHA",
+      "games": "3-4"
     },
     {
       "season": 2043,
       "round": "firstRound",
       "highSeed": 4,
       "lowSeed": 5,
-      "highTeamId": "MIA",
-      "lowTeamId": "CHA",
-      "winnerSeed": 5,
-      "winnerTeamId": "CHA",
-      "games": "1-4"
+      "highTeamId": "ORL",
+      "lowTeamId": "NYK",
+      "winnerSeed": 4,
+      "winnerTeamId": "ORL",
+      "games": "4-2"
     },
     {
       "season": 2043,
       "round": "firstRound",
       "highSeed": 3,
       "lowSeed": 6,
-      "highTeamId": "PHI",
-      "lowTeamId": "CLE",
+      "highTeamId": "MIA",
+      "lowTeamId": "TOR",
       "winnerSeed": 6,
+      "winnerTeamId": "TOR",
+      "games": "0-4"
+    },
+    {
+      "season": 2043,
+      "round": "firstRound",
+      "highSeed": 2,
+      "lowSeed": 7,
+      "highTeamId": "DET",
+      "lowTeamId": "CLE",
+      "winnerSeed": 7,
       "winnerTeamId": "CLE",
       "games": "3-4"
     },
     {
       "season": 2043,
       "round": "firstRound",
-      "highSeed": 2,
-      "lowSeed": 7,
-      "highTeamId": "NYK",
-      "lowTeamId": "TOR",
-      "winnerSeed": 7,
-      "winnerTeamId": "TOR",
-      "games": "2-4"
-    },
-    {
-      "season": 2043,
-      "round": "firstRound",
       "highSeed": 1,
       "lowSeed": 8,
-      "highTeamId": "SAS",
-      "lowTeamId": "GSW",
+      "highTeamId": "LAL",
+      "lowTeamId": "PHX",
       "winnerSeed": 1,
-      "winnerTeamId": "SAS",
-      "games": "4-2"
+      "winnerTeamId": "LAL",
+      "games": "4-1"
     },
     {
       "season": 2043,
       "round": "firstRound",
       "highSeed": 4,
       "lowSeed": 5,
-      "highTeamId": "DEN",
-      "lowTeamId": "MIN",
-      "winnerSeed": 4,
-      "winnerTeamId": "DEN",
-      "games": "4-1"
+      "highTeamId": "SAS",
+      "lowTeamId": "OKC",
+      "winnerSeed": 5,
+      "winnerTeamId": "OKC",
+      "games": "3-4"
     },
     {
       "season": 2043,
       "round": "firstRound",
       "highSeed": 3,
       "lowSeed": 6,
-      "highTeamId": "OKC",
+      "highTeamId": "MIN",
       "lowTeamId": "UTA",
       "winnerSeed": 3,
-      "winnerTeamId": "OKC",
+      "winnerTeamId": "MIN",
       "games": "4-1"
     },
     {
@@ -3572,286 +3572,286 @@
       "round": "firstRound",
       "highSeed": 2,
       "lowSeed": 7,
-      "highTeamId": "LAL",
-      "lowTeamId": "POR",
+      "highTeamId": "DEN",
+      "lowTeamId": "NOP",
       "winnerSeed": 2,
-      "winnerTeamId": "LAL",
-      "games": "4-2"
+      "winnerTeamId": "DEN",
+      "games": "4-0"
     },
     {
       "season": 2043,
       "round": "conferenceSemis",
-      "highSeed": 5,
+      "highSeed": 4,
       "lowSeed": 8,
-      "highTeamId": "CHA",
-      "lowTeamId": "DET",
-      "winnerSeed": 5,
+      "highTeamId": "ORL",
+      "lowTeamId": "CHA",
+      "winnerSeed": 8,
       "winnerTeamId": "CHA",
-      "games": "4-3"
+      "games": "3-4"
     },
     {
       "season": 2043,
       "round": "conferenceSemis",
       "highSeed": 6,
       "lowSeed": 7,
-      "highTeamId": "CLE",
-      "lowTeamId": "TOR",
-      "winnerSeed": 7,
+      "highTeamId": "TOR",
+      "lowTeamId": "CLE",
+      "winnerSeed": 6,
       "winnerTeamId": "TOR",
-      "games": "0-4"
+      "games": "4-0"
     },
     {
       "season": 2043,
       "round": "conferenceSemis",
       "highSeed": 1,
-      "lowSeed": 4,
-      "highTeamId": "SAS",
-      "lowTeamId": "DEN",
+      "lowSeed": 5,
+      "highTeamId": "LAL",
+      "lowTeamId": "OKC",
       "winnerSeed": 1,
-      "winnerTeamId": "SAS",
-      "games": "4-0"
+      "winnerTeamId": "LAL",
+      "games": "4-1"
     },
     {
       "season": 2043,
       "round": "conferenceSemis",
       "highSeed": 2,
       "lowSeed": 3,
-      "highTeamId": "LAL",
-      "lowTeamId": "OKC",
+      "highTeamId": "DEN",
+      "lowTeamId": "MIN",
       "winnerSeed": 2,
-      "winnerTeamId": "LAL",
-      "games": "4-3"
+      "winnerTeamId": "DEN",
+      "games": "4-1"
     },
     {
       "season": 2043,
       "round": "conferenceFinals",
-      "highSeed": 5,
-      "lowSeed": 7,
-      "highTeamId": "CHA",
-      "lowTeamId": "TOR",
-      "winnerSeed": 7,
-      "winnerTeamId": "TOR",
-      "games": "3-4"
+      "highSeed": 6,
+      "lowSeed": 8,
+      "highTeamId": "TOR",
+      "lowTeamId": "CHA",
+      "winnerSeed": 8,
+      "winnerTeamId": "CHA",
+      "games": "2-4"
     },
     {
       "season": 2043,
       "round": "conferenceFinals",
       "highSeed": 1,
       "lowSeed": 2,
-      "highTeamId": "SAS",
-      "lowTeamId": "LAL",
-      "winnerSeed": 2,
+      "highTeamId": "LAL",
+      "lowTeamId": "DEN",
+      "winnerSeed": 1,
       "winnerTeamId": "LAL",
-      "games": "1-4"
+      "games": "4-0"
     },
     {
       "season": 2043,
       "round": "finals",
-      "highSeed": 2,
-      "lowSeed": 7,
+      "highSeed": 1,
+      "lowSeed": 8,
       "highTeamId": "LAL",
-      "lowTeamId": "TOR",
-      "winnerSeed": 2,
-      "winnerTeamId": "LAL",
-      "games": "4-0"
+      "lowTeamId": "CHA",
+      "winnerSeed": 8,
+      "winnerTeamId": "CHA",
+      "games": "2-4"
     },
     {
       "season": 2044,
       "round": "firstRound",
       "highSeed": 1,
       "lowSeed": 8,
-      "highTeamId": "DET",
-      "lowTeamId": "MIA",
+      "highTeamId": "PHI",
+      "lowTeamId": "NYK",
       "winnerSeed": 1,
-      "winnerTeamId": "DET",
-      "games": "4-2"
+      "winnerTeamId": "PHI",
+      "games": "4-3"
     },
     {
       "season": 2044,
       "round": "firstRound",
       "highSeed": 4,
       "lowSeed": 5,
-      "highTeamId": "PHI",
+      "highTeamId": "ORL",
       "lowTeamId": "TOR",
       "winnerSeed": 4,
+      "winnerTeamId": "ORL",
+      "games": "4-3"
+    },
+    {
+      "season": 2044,
+      "round": "firstRound",
+      "highSeed": 3,
+      "lowSeed": 6,
+      "highTeamId": "CLE",
+      "lowTeamId": "CHA",
+      "winnerSeed": 3,
+      "winnerTeamId": "CLE",
+      "games": "4-2"
+    },
+    {
+      "season": 2044,
+      "round": "firstRound",
+      "highSeed": 2,
+      "lowSeed": 7,
+      "highTeamId": "DET",
+      "lowTeamId": "WAS",
+      "winnerSeed": 7,
+      "winnerTeamId": "WAS",
+      "games": "1-4"
+    },
+    {
+      "season": 2044,
+      "round": "firstRound",
+      "highSeed": 1,
+      "lowSeed": 8,
+      "highTeamId": "LAL",
+      "lowTeamId": "MIN",
+      "winnerSeed": 1,
+      "winnerTeamId": "LAL",
+      "games": "4-0"
+    },
+    {
+      "season": 2044,
+      "round": "firstRound",
+      "highSeed": 4,
+      "lowSeed": 5,
+      "highTeamId": "UTA",
+      "lowTeamId": "OKC",
+      "winnerSeed": 5,
+      "winnerTeamId": "OKC",
+      "games": "2-4"
+    },
+    {
+      "season": 2044,
+      "round": "firstRound",
+      "highSeed": 3,
+      "lowSeed": 6,
+      "highTeamId": "DEN",
+      "lowTeamId": "POR",
+      "winnerSeed": 6,
+      "winnerTeamId": "POR",
+      "games": "2-4"
+    },
+    {
+      "season": 2044,
+      "round": "firstRound",
+      "highSeed": 2,
+      "lowSeed": 7,
+      "highTeamId": "SAS",
+      "lowTeamId": "GSW",
+      "winnerSeed": 2,
+      "winnerTeamId": "SAS",
+      "games": "4-1"
+    },
+    {
+      "season": 2044,
+      "round": "conferenceSemis",
+      "highSeed": 1,
+      "lowSeed": 4,
+      "highTeamId": "PHI",
+      "lowTeamId": "ORL",
+      "winnerSeed": 1,
       "winnerTeamId": "PHI",
       "games": "4-1"
     },
     {
       "season": 2044,
-      "round": "firstRound",
+      "round": "conferenceSemis",
       "highSeed": 3,
-      "lowSeed": 6,
+      "lowSeed": 7,
       "highTeamId": "CLE",
-      "lowTeamId": "CHI",
+      "lowTeamId": "WAS",
       "winnerSeed": 3,
       "winnerTeamId": "CLE",
-      "games": "4-1"
+      "games": "4-3"
     },
     {
       "season": 2044,
-      "round": "firstRound",
-      "highSeed": 2,
-      "lowSeed": 7,
-      "highTeamId": "ORL",
-      "lowTeamId": "ATL",
-      "winnerSeed": 2,
-      "winnerTeamId": "ORL",
-      "games": "4-1"
-    },
-    {
-      "season": 2044,
-      "round": "firstRound",
+      "round": "conferenceSemis",
       "highSeed": 1,
-      "lowSeed": 8,
-      "highTeamId": "SAS",
-      "lowTeamId": "NOP",
-      "winnerSeed": 1,
-      "winnerTeamId": "SAS",
-      "games": "4-1"
-    },
-    {
-      "season": 2044,
-      "round": "firstRound",
-      "highSeed": 4,
       "lowSeed": 5,
       "highTeamId": "LAL",
       "lowTeamId": "OKC",
-      "winnerSeed": 4,
+      "winnerSeed": 1,
       "winnerTeamId": "LAL",
       "games": "4-2"
     },
     {
       "season": 2044,
-      "round": "firstRound",
-      "highSeed": 3,
+      "round": "conferenceSemis",
+      "highSeed": 2,
       "lowSeed": 6,
-      "highTeamId": "UTA",
-      "lowTeamId": "PHX",
-      "winnerSeed": 3,
-      "winnerTeamId": "UTA",
-      "games": "4-0"
-    },
-    {
-      "season": 2044,
-      "round": "firstRound",
-      "highSeed": 2,
-      "lowSeed": 7,
-      "highTeamId": "DEN",
-      "lowTeamId": "MIN",
-      "winnerSeed": 7,
-      "winnerTeamId": "MIN",
-      "games": "3-4"
-    },
-    {
-      "season": 2044,
-      "round": "conferenceSemis",
-      "highSeed": 1,
-      "lowSeed": 4,
-      "highTeamId": "DET",
-      "lowTeamId": "PHI",
-      "winnerSeed": 1,
-      "winnerTeamId": "DET",
-      "games": "4-3"
-    },
-    {
-      "season": 2044,
-      "round": "conferenceSemis",
-      "highSeed": 2,
-      "lowSeed": 3,
-      "highTeamId": "ORL",
-      "lowTeamId": "CLE",
+      "highTeamId": "SAS",
+      "lowTeamId": "POR",
       "winnerSeed": 2,
-      "winnerTeamId": "ORL",
+      "winnerTeamId": "SAS",
       "games": "4-1"
     },
     {
       "season": 2044,
-      "round": "conferenceSemis",
+      "round": "conferenceFinals",
       "highSeed": 1,
-      "lowSeed": 4,
-      "highTeamId": "SAS",
-      "lowTeamId": "LAL",
+      "lowSeed": 3,
+      "highTeamId": "PHI",
+      "lowTeamId": "CLE",
       "winnerSeed": 1,
-      "winnerTeamId": "SAS",
-      "games": "4-0"
-    },
-    {
-      "season": 2044,
-      "round": "conferenceSemis",
-      "highSeed": 3,
-      "lowSeed": 7,
-      "highTeamId": "UTA",
-      "lowTeamId": "MIN",
-      "winnerSeed": 3,
-      "winnerTeamId": "UTA",
-      "games": "4-3"
+      "winnerTeamId": "PHI",
+      "games": "4-2"
     },
     {
       "season": 2044,
       "round": "conferenceFinals",
       "highSeed": 1,
       "lowSeed": 2,
-      "highTeamId": "DET",
-      "lowTeamId": "ORL",
+      "highTeamId": "LAL",
+      "lowTeamId": "SAS",
       "winnerSeed": 1,
-      "winnerTeamId": "DET",
+      "winnerTeamId": "LAL",
       "games": "4-2"
-    },
-    {
-      "season": 2044,
-      "round": "conferenceFinals",
-      "highSeed": 1,
-      "lowSeed": 3,
-      "highTeamId": "SAS",
-      "lowTeamId": "UTA",
-      "winnerSeed": 1,
-      "winnerTeamId": "SAS",
-      "games": "4-1"
     },
     {
       "season": 2044,
       "round": "finals",
       "highSeed": 1,
       "lowSeed": 1,
-      "highTeamId": "SAS",
-      "lowTeamId": "DET",
+      "highTeamId": "PHI",
+      "lowTeamId": "LAL",
       "winnerSeed": 1,
-      "winnerTeamId": "DET",
-      "games": "1-4"
+      "winnerTeamId": "LAL",
+      "games": "0-4"
     },
     {
       "season": 2045,
       "round": "firstRound",
       "highSeed": 1,
       "lowSeed": 8,
-      "highTeamId": "BOS",
-      "lowTeamId": "WAS",
-      "winnerSeed": 8,
-      "winnerTeamId": "WAS",
-      "games": "2-4"
+      "highTeamId": "PHI",
+      "lowTeamId": "TOR",
+      "winnerSeed": 1,
+      "winnerTeamId": "PHI",
+      "games": "4-3"
     },
     {
       "season": 2045,
       "round": "firstRound",
       "highSeed": 4,
       "lowSeed": 5,
-      "highTeamId": "DET",
-      "lowTeamId": "TOR",
+      "highTeamId": "CHA",
+      "lowTeamId": "NYK",
       "winnerSeed": 4,
-      "winnerTeamId": "DET",
-      "games": "4-3"
+      "winnerTeamId": "CHA",
+      "games": "4-0"
     },
     {
       "season": 2045,
       "round": "firstRound",
       "highSeed": 3,
       "lowSeed": 6,
-      "highTeamId": "NYK",
-      "lowTeamId": "PHI",
-      "winnerSeed": 6,
-      "winnerTeamId": "PHI",
-      "games": "1-4"
+      "highTeamId": "DET",
+      "lowTeamId": "ORL",
+      "winnerSeed": 3,
+      "winnerTeamId": "DET",
+      "games": "4-0"
     },
     {
       "season": 2045,
@@ -3859,10 +3859,10 @@
       "highSeed": 2,
       "lowSeed": 7,
       "highTeamId": "CLE",
-      "lowTeamId": "CHA",
-      "winnerSeed": 2,
-      "winnerTeamId": "CLE",
-      "games": "4-3"
+      "lowTeamId": "WAS",
+      "winnerSeed": 7,
+      "winnerTeamId": "WAS",
+      "games": "2-4"
     },
     {
       "season": 2045,
@@ -3881,278 +3881,278 @@
       "highSeed": 4,
       "lowSeed": 5,
       "highTeamId": "PHX",
-      "lowTeamId": "NOP",
-      "winnerSeed": 4,
-      "winnerTeamId": "PHX",
-      "games": "4-3"
+      "lowTeamId": "OKC",
+      "winnerSeed": 5,
+      "winnerTeamId": "OKC",
+      "games": "0-4"
     },
     {
       "season": 2045,
       "round": "firstRound",
       "highSeed": 3,
       "lowSeed": 6,
-      "highTeamId": "DEN",
-      "lowTeamId": "UTA",
+      "highTeamId": "SAS",
+      "lowTeamId": "HOU",
       "winnerSeed": 3,
-      "winnerTeamId": "DEN",
-      "games": "4-0"
+      "winnerTeamId": "SAS",
+      "games": "4-3"
     },
     {
       "season": 2045,
       "round": "firstRound",
       "highSeed": 2,
       "lowSeed": 7,
-      "highTeamId": "SAS",
+      "highTeamId": "DEN",
       "lowTeamId": "MIN",
-      "winnerSeed": 7,
-      "winnerTeamId": "MIN",
-      "games": "3-4"
-    },
-    {
-      "season": 2045,
-      "round": "conferenceSemis",
-      "highSeed": 4,
-      "lowSeed": 8,
-      "highTeamId": "DET",
-      "lowTeamId": "WAS",
-      "winnerSeed": 4,
-      "winnerTeamId": "DET",
-      "games": "4-2"
-    },
-    {
-      "season": 2045,
-      "round": "conferenceSemis",
-      "highSeed": 2,
-      "lowSeed": 6,
-      "highTeamId": "CLE",
-      "lowTeamId": "PHI",
-      "winnerSeed": 6,
-      "winnerTeamId": "PHI",
-      "games": "2-4"
+      "winnerSeed": 2,
+      "winnerTeamId": "DEN",
+      "games": "4-1"
     },
     {
       "season": 2045,
       "round": "conferenceSemis",
       "highSeed": 1,
       "lowSeed": 4,
-      "highTeamId": "LAL",
-      "lowTeamId": "PHX",
+      "highTeamId": "PHI",
+      "lowTeamId": "CHA",
       "winnerSeed": 4,
-      "winnerTeamId": "PHX",
-      "games": "3-4"
+      "winnerTeamId": "CHA",
+      "games": "2-4"
     },
     {
       "season": 2045,
       "round": "conferenceSemis",
       "highSeed": 3,
       "lowSeed": 7,
-      "highTeamId": "DEN",
-      "lowTeamId": "MIN",
-      "winnerSeed": 7,
-      "winnerTeamId": "MIN",
-      "games": "2-4"
-    },
-    {
-      "season": 2045,
-      "round": "conferenceFinals",
-      "highSeed": 4,
-      "lowSeed": 6,
       "highTeamId": "DET",
-      "lowTeamId": "PHI",
-      "winnerSeed": 6,
-      "winnerTeamId": "PHI",
-      "games": "2-4"
+      "lowTeamId": "WAS",
+      "winnerSeed": 3,
+      "winnerTeamId": "DET",
+      "games": "4-0"
     },
     {
       "season": 2045,
-      "round": "conferenceFinals",
-      "highSeed": 4,
-      "lowSeed": 7,
-      "highTeamId": "PHX",
-      "lowTeamId": "MIN",
-      "winnerSeed": 4,
-      "winnerTeamId": "PHX",
+      "round": "conferenceSemis",
+      "highSeed": 1,
+      "lowSeed": 5,
+      "highTeamId": "LAL",
+      "lowTeamId": "OKC",
+      "winnerSeed": 1,
+      "winnerTeamId": "LAL",
       "games": "4-2"
     },
     {
       "season": 2045,
+      "round": "conferenceSemis",
+      "highSeed": 2,
+      "lowSeed": 3,
+      "highTeamId": "DEN",
+      "lowTeamId": "SAS",
+      "winnerSeed": 2,
+      "winnerTeamId": "DEN",
+      "games": "4-3"
+    },
+    {
+      "season": 2045,
+      "round": "conferenceFinals",
+      "highSeed": 3,
+      "lowSeed": 4,
+      "highTeamId": "DET",
+      "lowTeamId": "CHA",
+      "winnerSeed": 3,
+      "winnerTeamId": "DET",
+      "games": "4-2"
+    },
+    {
+      "season": 2045,
+      "round": "conferenceFinals",
+      "highSeed": 1,
+      "lowSeed": 2,
+      "highTeamId": "LAL",
+      "lowTeamId": "DEN",
+      "winnerSeed": 1,
+      "winnerTeamId": "LAL",
+      "games": "4-3"
+    },
+    {
+      "season": 2045,
       "round": "finals",
-      "highSeed": 4,
-      "lowSeed": 6,
-      "highTeamId": "PHX",
-      "lowTeamId": "PHI",
-      "winnerSeed": 6,
-      "winnerTeamId": "PHI",
-      "games": "1-4"
+      "highSeed": 1,
+      "lowSeed": 3,
+      "highTeamId": "LAL",
+      "lowTeamId": "DET",
+      "winnerSeed": 3,
+      "winnerTeamId": "DET",
+      "games": "2-4"
     }
   ],
   "seedChampionships": {
-    "1": 8,
-    "2": 6,
-    "3": 3,
-    "4": 1,
+    "1": 7,
+    "2": 4,
+    "3": 4,
+    "4": 2,
     "6": 1,
-    "7": 1
+    "8": 2
   },
   "seed1RegularSeason": {
-    "avgWins": 56.3,
+    "avgWins": 57.3,
     "wins": [
-      54,
-      53,
-      51,
       56,
-      55,
-      56,
-      51,
-      59,
-      56,
-      59,
-      55,
       57,
-      54,
-      63,
+      57,
+      74,
+      56,
+      65,
       53,
+      58,
+      54,
+      62,
+      53,
+      55,
+      56,
+      59,
+      54,
+      55,
+      54,
+      58,
+      57,
+      61,
       61,
       55,
-      57,
-      58,
-      56,
-      52,
-      58,
-      53,
-      61,
-      52,
       60,
-      53,
       57,
-      52,
-      55,
-      53,
       58,
-      55,
       63,
-      62,
+      55,
+      60,
+      51,
+      55,
       56,
-      53,
-      62,
-      61,
+      60,
+      51,
+      59,
+      51,
+      59,
+      56,
+      51,
+      63,
       57
     ],
-    "avgNetRating": 6.12,
+    "avgNetRating": 6.74,
     "netRating": [
-      6.35,
-      4.84,
-      4.28,
-      6.02,
-      3.98,
-      5.46,
-      3.26,
-      6.99,
-      5.8,
-      7.2,
-      4.3,
-      8.44,
-      5.23,
-      10.07,
-      4.94,
+      6.01,
+      7.05,
+      7.24,
+      14.29,
+      6.82,
+      10.73,
+      4.37,
+      7.98,
+      3.37,
+      8.1,
+      3.39,
+      8.16,
+      4.27,
+      6.56,
+      5.49,
+      4.27,
+      6.55,
+      9.52,
       7.04,
-      5.37,
-      5.94,
-      5.8,
+      9.04,
+      4.76,
       5.87,
-      5.17,
-      7.09,
-      5.13,
-      9.77,
-      4.89,
-      6.74,
-      3.8,
-      8.39,
-      3.83,
-      5.65,
-      4.8,
-      5.93,
-      7.01,
-      9.09,
-      6.26,
-      5.77,
-      6.89,
-      8.71,
+      6.56,
       6.38,
-      6.39
+      6,
+      11.17,
+      5.76,
+      9.23,
+      3.43,
+      7.59,
+      6.06,
+      8.7,
+      2.54,
+      6.29,
+      3.39,
+      7.91,
+      7.44,
+      5.73,
+      7.2,
+      7.23
     ]
   },
   "seriesWinRates": {
     "firstRound": {
       "1v8": {
         "series": 40,
-        "highSeedWins": 29,
-        "highSeedWinPct": 72.5
+        "highSeedWins": 27,
+        "highSeedWinPct": 67.5
       },
       "2v7": {
         "series": 40,
-        "highSeedWins": 28,
-        "highSeedWinPct": 70
+        "highSeedWins": 30,
+        "highSeedWinPct": 75
       },
       "3v6": {
         "series": 40,
-        "highSeedWins": 23,
-        "highSeedWinPct": 57.5
+        "highSeedWins": 24,
+        "highSeedWinPct": 60
       },
       "4v5": {
         "series": 40,
-        "highSeedWins": 22,
-        "highSeedWinPct": 55
+        "highSeedWins": 19,
+        "highSeedWinPct": 47.5
       }
     },
     "laterRounds": {
       "conferenceSemis": {
         "1v4": {
-          "series": 18,
-          "highSeedWins": 13,
-          "highSeedWinPct": 72.2
+          "series": 14,
+          "highSeedWins": 8,
+          "highSeedWinPct": 57.1
         },
         "1v5": {
-          "series": 11,
-          "highSeedWins": 9,
-          "highSeedWinPct": 81.8
+          "series": 13,
+          "highSeedWins": 12,
+          "highSeedWinPct": 92.3
         },
         "2v3": {
-          "series": 15,
-          "highSeedWins": 8,
-          "highSeedWinPct": 53.3
+          "series": 16,
+          "highSeedWins": 9,
+          "highSeedWinPct": 56.3
         },
         "2v6": {
-          "series": 13,
-          "highSeedWins": 9,
-          "highSeedWinPct": 69.2
+          "series": 14,
+          "highSeedWins": 8,
+          "highSeedWinPct": 57.1
         },
         "3v7": {
           "series": 8,
-          "highSeedWins": 4,
-          "highSeedWinPct": 50
+          "highSeedWins": 7,
+          "highSeedWinPct": 87.5
         },
         "4v8": {
-          "series": 4,
-          "highSeedWins": 4,
-          "highSeedWinPct": 100
+          "series": 5,
+          "highSeedWins": 2,
+          "highSeedWinPct": 40
         },
         "5v8": {
-          "series": 7,
-          "highSeedWins": 4,
-          "highSeedWinPct": 57.1
+          "series": 8,
+          "highSeedWins": 5,
+          "highSeedWinPct": 62.5
         },
         "6v7": {
-          "series": 4,
-          "highSeedWins": 1,
-          "highSeedWinPct": 25
+          "series": 2,
+          "highSeedWins": 2,
+          "highSeedWinPct": 100
         }
       },
       "conferenceFinals": {
         "1v2": {
-          "series": 10,
-          "highSeedWins": 4,
-          "highSeedWinPct": 40
+          "series": 8,
+          "highSeedWins": 7,
+          "highSeedWinPct": 87.5
         },
         "1v3": {
           "series": 6,
@@ -4160,64 +4160,54 @@
           "highSeedWinPct": 66.7
         },
         "1v6": {
-          "series": 3,
+          "series": 5,
           "highSeedWins": 3,
-          "highSeedWinPct": 100
+          "highSeedWinPct": 60
         },
         "1v7": {
-          "series": 3,
-          "highSeedWins": 3,
-          "highSeedWinPct": 100
+          "series": 1,
+          "highSeedWins": 0,
+          "highSeedWinPct": 0
         },
         "2v4": {
-          "series": 4,
-          "highSeedWins": 4,
-          "highSeedWinPct": 100
+          "series": 3,
+          "highSeedWins": 2,
+          "highSeedWinPct": 66.7
         },
         "2v5": {
-          "series": 2,
-          "highSeedWins": 2,
-          "highSeedWinPct": 100
+          "series": 3,
+          "highSeedWins": 1,
+          "highSeedWinPct": 33.3
         },
         "2v8": {
-          "series": 1,
+          "series": 3,
           "highSeedWins": 1,
-          "highSeedWinPct": 100
+          "highSeedWinPct": 33.3
         },
         "3v4": {
+          "series": 3,
+          "highSeedWins": 2,
+          "highSeedWinPct": 66.7
+        },
+        "3v5": {
+          "series": 3,
+          "highSeedWins": 2,
+          "highSeedWinPct": 66.7
+        },
+        "3v8": {
           "series": 2,
           "highSeedWins": 1,
           "highSeedWinPct": 50
         },
-        "3v5": {
-          "series": 3,
-          "highSeedWins": 3,
-          "highSeedWinPct": 100
-        },
         "4v6": {
-          "series": 1,
-          "highSeedWins": 0,
-          "highSeedWinPct": 0
-        },
-        "4v7": {
           "series": 2,
           "highSeedWins": 2,
           "highSeedWinPct": 100
-        },
-        "5v7": {
-          "series": 1,
-          "highSeedWins": 0,
-          "highSeedWinPct": 0
         },
         "6v8": {
           "series": 1,
           "highSeedWins": 0,
           "highSeedWinPct": 0
-        },
-        "7v8": {
-          "series": 1,
-          "highSeedWins": 1,
-          "highSeedWinPct": 100
         }
       },
       "finals": {
@@ -4226,20 +4216,20 @@
           "highSeedWins": 4,
           "highSeedWinPct": 100
         },
-        "1v2": {
-          "series": 4,
-          "highSeedWins": 3,
-          "highSeedWinPct": 75
-        },
         "1v3": {
-          "series": 2,
+          "series": 3,
           "highSeedWins": 1,
-          "highSeedWinPct": 50
+          "highSeedWinPct": 33.3
         },
-        "2v2": {
+        "1v5": {
           "series": 2,
           "highSeedWins": 2,
           "highSeedWinPct": 100
+        },
+        "1v8": {
+          "series": 1,
+          "highSeedWins": 0,
+          "highSeedWinPct": 0
         },
         "2v3": {
           "series": 1,
@@ -4248,25 +4238,40 @@
         },
         "2v4": {
           "series": 2,
-          "highSeedWins": 1,
-          "highSeedWinPct": 50
+          "highSeedWins": 2,
+          "highSeedWinPct": 100
         },
-        "2v7": {
-          "series": 2,
+        "2v6": {
+          "series": 1,
+          "highSeedWins": 0,
+          "highSeedWinPct": 0
+        },
+        "2v8": {
+          "series": 1,
           "highSeedWins": 1,
-          "highSeedWinPct": 50
+          "highSeedWinPct": 100
         },
         "3v3": {
           "series": 1,
           "highSeedWins": 1,
           "highSeedWinPct": 100
         },
-        "3v8": {
+        "3v6": {
           "series": 1,
           "highSeedWins": 1,
           "highSeedWinPct": 100
         },
-        "4v6": {
+        "4v5": {
+          "series": 1,
+          "highSeedWins": 1,
+          "highSeedWinPct": 100
+        },
+        "4v8": {
+          "series": 1,
+          "highSeedWins": 1,
+          "highSeedWinPct": 100
+        },
+        "7v8": {
           "series": 1,
           "highSeedWins": 0,
           "highSeedWinPct": 0
@@ -4280,74 +4285,69 @@
         "highSeedWinPct": 100
       },
       "1v2": {
-        "series": 14,
+        "series": 8,
         "highSeedWins": 7,
-        "highSeedWinPct": 50
+        "highSeedWinPct": 87.5
       },
       "1v3": {
-        "series": 8,
+        "series": 9,
         "highSeedWins": 5,
-        "highSeedWinPct": 62.5
+        "highSeedWinPct": 55.6
       },
       "1v4": {
-        "series": 18,
-        "highSeedWins": 13,
-        "highSeedWinPct": 72.2
+        "series": 14,
+        "highSeedWins": 8,
+        "highSeedWinPct": 57.1
       },
       "1v5": {
-        "series": 11,
-        "highSeedWins": 9,
-        "highSeedWinPct": 81.8
+        "series": 15,
+        "highSeedWins": 14,
+        "highSeedWinPct": 93.3
       },
       "1v6": {
-        "series": 3,
+        "series": 5,
         "highSeedWins": 3,
-        "highSeedWinPct": 100
+        "highSeedWinPct": 60
       },
       "1v7": {
-        "series": 3,
-        "highSeedWins": 3,
-        "highSeedWinPct": 100
+        "series": 1,
+        "highSeedWins": 0,
+        "highSeedWinPct": 0
       },
       "1v8": {
-        "series": 40,
-        "highSeedWins": 29,
-        "highSeedWinPct": 72.5
-      },
-      "2v2": {
-        "series": 2,
-        "highSeedWins": 2,
-        "highSeedWinPct": 100
+        "series": 41,
+        "highSeedWins": 27,
+        "highSeedWinPct": 65.9
       },
       "2v3": {
-        "series": 16,
-        "highSeedWins": 9,
-        "highSeedWinPct": 56.3
+        "series": 17,
+        "highSeedWins": 10,
+        "highSeedWinPct": 58.8
       },
       "2v4": {
-        "series": 6,
-        "highSeedWins": 5,
-        "highSeedWinPct": 83.3
+        "series": 5,
+        "highSeedWins": 4,
+        "highSeedWinPct": 80
       },
       "2v5": {
-        "series": 2,
-        "highSeedWins": 2,
-        "highSeedWinPct": 100
+        "series": 3,
+        "highSeedWins": 1,
+        "highSeedWinPct": 33.3
       },
       "2v6": {
-        "series": 13,
-        "highSeedWins": 9,
-        "highSeedWinPct": 69.2
+        "series": 15,
+        "highSeedWins": 8,
+        "highSeedWinPct": 53.3
       },
       "2v7": {
-        "series": 42,
-        "highSeedWins": 29,
-        "highSeedWinPct": 69
+        "series": 40,
+        "highSeedWins": 30,
+        "highSeedWinPct": 75
       },
       "2v8": {
-        "series": 1,
-        "highSeedWins": 1,
-        "highSeedWinPct": 100
+        "series": 4,
+        "highSeedWins": 2,
+        "highSeedWinPct": 50
       },
       "3v3": {
         "series": 1,
@@ -4355,64 +4355,54 @@
         "highSeedWinPct": 100
       },
       "3v4": {
-        "series": 2,
-        "highSeedWins": 1,
-        "highSeedWinPct": 50
+        "series": 3,
+        "highSeedWins": 2,
+        "highSeedWinPct": 66.7
       },
       "3v5": {
         "series": 3,
-        "highSeedWins": 3,
-        "highSeedWinPct": 100
+        "highSeedWins": 2,
+        "highSeedWinPct": 66.7
       },
       "3v6": {
-        "series": 40,
-        "highSeedWins": 23,
-        "highSeedWinPct": 57.5
+        "series": 41,
+        "highSeedWins": 25,
+        "highSeedWinPct": 61
       },
       "3v7": {
         "series": 8,
-        "highSeedWins": 4,
-        "highSeedWinPct": 50
+        "highSeedWins": 7,
+        "highSeedWinPct": 87.5
       },
       "3v8": {
-        "series": 1,
+        "series": 2,
         "highSeedWins": 1,
-        "highSeedWinPct": 100
+        "highSeedWinPct": 50
       },
       "4v5": {
-        "series": 40,
-        "highSeedWins": 22,
-        "highSeedWinPct": 55
+        "series": 41,
+        "highSeedWins": 20,
+        "highSeedWinPct": 48.8
       },
       "4v6": {
-        "series": 2,
-        "highSeedWins": 0,
-        "highSeedWinPct": 0
-      },
-      "4v7": {
         "series": 2,
         "highSeedWins": 2,
         "highSeedWinPct": 100
       },
       "4v8": {
-        "series": 4,
-        "highSeedWins": 4,
-        "highSeedWinPct": 100
-      },
-      "5v7": {
-        "series": 1,
-        "highSeedWins": 0,
-        "highSeedWinPct": 0
+        "series": 6,
+        "highSeedWins": 3,
+        "highSeedWinPct": 50
       },
       "5v8": {
-        "series": 7,
-        "highSeedWins": 4,
-        "highSeedWinPct": 57.1
+        "series": 8,
+        "highSeedWins": 5,
+        "highSeedWinPct": 62.5
       },
       "6v7": {
-        "series": 4,
-        "highSeedWins": 1,
-        "highSeedWinPct": 25
+        "series": 2,
+        "highSeedWins": 2,
+        "highSeedWinPct": 100
       },
       "6v8": {
         "series": 1,
@@ -4421,8 +4411,8 @@
       },
       "7v8": {
         "series": 1,
-        "highSeedWins": 1,
-        "highSeedWinPct": 100
+        "highSeedWins": 0,
+        "highSeedWinPct": 0
       }
     }
   },
@@ -4431,15 +4421,15 @@
       "pts": 112.6,
       "poss": 100.9,
       "fgPct": 48,
-      "threeAtt": 31.6,
+      "threeAtt": 31.5,
       "threePct": 35.9
     },
     "playoff": {
-      "pts": 110,
+      "pts": 110.1,
       "poss": 98.9,
       "fgPct": 47.4,
-      "threeAtt": 30.3,
-      "threePct": 35.5
+      "threeAtt": 30.6,
+      "threePct": 35.4
     }
   },
   "notes": [

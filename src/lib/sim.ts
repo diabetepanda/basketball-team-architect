@@ -2,7 +2,8 @@
  * 回合制比賽模擬（階段 2）
  * ============================================================
  * 用法：simulateGame(input, rng, { includePlayByPlay })。
- * - 回合制：每節先依 BALANCE.sim.possessionsBase 決定兩隊回合數，
+ * - 回合制：每場先依 BALANCE.sim.possessionsBase 決定兩隊共用的回合數
+ *   （真實籃球兩隊回合數基本相同；各自獨立抽會憑空放大分差變異），
  *   再逐回合模擬（持球 → 傳球／失誤 → 出手 → 籃板 → 犯規罰球 → 換人）。
  * - 亂數只用傳入的 Rng（createRng），絕不用 Math.random，
  *   同一種子、同一輸入 → 完全同一結果。
@@ -767,10 +768,12 @@ export function simulateGame(
   };
 
   // ---------------------------------------------------------- 整場流程
-  const homeTarget = targetPossessions();
-  const awayTarget = targetPossessions();
-  const homeQuarters = splitQuarters(homeTarget);
-  const awayQuarters = splitQuarters(awayTarget);
+  // 兩隊共用同一回合數與逐節拆分（真實籃球：兩隊輪流進攻，整場回合數基本相同，
+  // 只差收尾回合；各自獨立抽會讓回合數差憑空放大分差變異——3000 場隨機對戰實測
+  // 回合數差 SD 2.12、回合數相等時分差 SD 由 15.24 降至 15.01，見診斷報告
+  // §8.6 建議 (b) 與季後賽修正探測 /tmp/probe-margin.json）。延長賽回合數亦共用。
+  const sharedTarget = targetPossessions();
+  const sharedQuarters = splitQuarters(sharedTarget);
 
   let quarter = 1;
   let elapsedGameMin = 0;
@@ -783,12 +786,12 @@ export function simulateGame(
     const gameLengthMin = 48 + BALANCE.sim.overtimeMinutes * otPlayed;
     const qSeconds = isOT ? BALANCE.sim.overtimeMinutes * 60 : QUARTER_MINUTES * 60;
     const qIndex = quarter - 1;
-    const qPossHome = isOT
-      ? clamp(Math.round(homeTarget * BALANCE.sim.overtimeMinutes / 48 + rng.normal(0, 1)), 6, 14)
-      : homeQuarters[qIndex];
-    const qPossAway = isOT
-      ? clamp(Math.round(awayTarget * BALANCE.sim.overtimeMinutes / 48 + rng.normal(0, 1)), 6, 14)
-      : awayQuarters[qIndex];
+    // 延長賽回合數兩隊共用（與整場回合數同一道理，見上）；例行賽四節用共用的逐節拆分。
+    const qPossOT = isOT
+      ? clamp(Math.round(sharedTarget * BALANCE.sim.overtimeMinutes / 48 + rng.normal(0, 1)), 6, 14)
+      : 0;
+    const qPossHome = isOT ? qPossOT : sharedQuarters[qIndex];
+    const qPossAway = isOT ? qPossOT : sharedQuarters[qIndex];
     const totalPoss = qPossHome + qPossAway;
     const durations = quarterDurations(totalPoss, qSeconds);
     home.quarterStartScore = home.score;

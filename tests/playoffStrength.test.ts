@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRng } from '../src/lib/rng.ts';
 import { simulateGame, teamStrength, playerStrengthComposite, type RotationPlan, type SimGameInput } from '../src/lib/sim.ts';
+import { defaultRotation } from '../src/lib/rotation.ts';
 import { BALANCE } from '../src/config.ts';
 import type { Player } from '../src/types.ts';
 
@@ -50,6 +51,22 @@ function makeGame(homeId: string, awayId: string, seed: number): SimGameInput {
     season: 2026,
     home: { teamId: homeId, players: playersByTeam.get(homeId)!, rotation: makeRotation(playersByTeam.get(homeId)!), isBackToBack: false },
     away: { teamId: awayId, players: playersByTeam.get(awayId)!, rotation: makeRotation(playersByTeam.get(awayId)!), isBackToBack: false },
+  };
+}
+
+/**
+ * 真實預設輪替版對戰（與 §12.2 校準方法一致：PHI–BKN 受控對決以
+ * defaultRotation 為準）。測試專用的簡易輪替（先發 32／替補 16 分鐘）
+ * 會讓 PHI–BKN 勝率高出約 2–3 個百分點（slope 0.004 時 83.2% vs 80.8%），
+ * 與校準錨點對不上，故勝率類測試一律用此版。
+ */
+function makeGameDefault(homeId: string, awayId: string, seed: number): SimGameInput {
+  return {
+    gameId: `PSD-${homeId}-vs-${awayId}-${seed}`,
+    date: '2026-10-21',
+    season: 2026,
+    home: { teamId: homeId, players: playersByTeam.get(homeId)!, rotation: defaultRotation(playersByTeam.get(homeId)!), isBackToBack: false },
+    away: { teamId: awayId, players: playersByTeam.get(awayId)!, rotation: defaultRotation(playersByTeam.get(awayId)!), isBackToBack: false },
   };
 }
 
@@ -97,7 +114,7 @@ test('strengthSlope 真正被讀取：設定為 0 時對決回到修正前水準
     const n = 200;
     for (let i = 0; i < n; i++) {
       const aHome = i % 2 === 0;
-      const input = aHome ? makeGame('PHI', 'BKN', 61000 + i) : makeGame('BKN', 'PHI', 61000 + i);
+      const input = aHome ? makeGameDefault('PHI', 'BKN', 61000 + i) : makeGameDefault('BKN', 'PHI', 61000 + i);
       const { game } = simulateGame(input, createRng(61000 + i));
       const margin = aHome ? game.homeScore! - game.awayScore! : game.awayScore! - game.homeScore!;
       if (margin > 0) wins += 1;
@@ -116,7 +133,7 @@ test('受控對決：最強 PHI 對最弱 BKN，600 場單場勝率 70–83%、�
   const n = 600;
   for (let i = 0; i < n; i++) {
     const aHome = i % 2 === 0;
-    const input = aHome ? makeGame('PHI', 'BKN', 60000 + i) : makeGame('BKN', 'PHI', 60000 + i);
+    const input = aHome ? makeGameDefault('PHI', 'BKN', 60000 + i) : makeGameDefault('BKN', 'PHI', 60000 + i);
     const { game } = simulateGame(input, createRng(60000 + i));
     const margin = aHome ? game.homeScore! - game.awayScore! : game.awayScore! - game.homeScore!;
     if (margin > 0) wins += 1;
@@ -125,11 +142,54 @@ test('受控對決：最強 PHI 對最弱 BKN，600 場單場勝率 70–83%、�
   }
   const rate = wins / n;
   const mean = sum / n;
-  // 目標 75–80%；600 場標準誤約 1.8 個百分點，驗收帶放寬到 70–83%（約 ±3σ）
-  assert.ok(rate >= 0.7 && rate <= 0.83, `PHI 勝率應在 70–83%（目標 75–80%），實際 ${(rate * 100).toFixed(1)}%`);
+  // 目標 75–80%；slope 0.004 校準（見 config 註解）實測約 80.8%（1000 場），
+  // 600 場標準誤約 1.8 個百分點，驗收帶放寬到 70–83%（約 ±3σ）
+  assert.ok(rate >= 0.7 && rate <= 0.83, `PHI 勝率應在 70–83%（目標 75–80%，slope 0.004 校準約 80.8%），實際 ${(rate * 100).toFixed(1)}%`);
   assert.ok(mean >= 7 && mean <= 13, `PHI 平均分差應在 +7 至 +13 分（目標約 +10），實際 +${mean.toFixed(2)}`);
   const sd = Math.sqrt(Math.max(0, sumSq / n - mean * mean));
   assert.ok(sd >= 11 && sd <= 17, `分差標準差應約 14–15 分，實際 ${sd.toFixed(2)}`);
+});
+
+test('Doncic／Curry 單季三分出手統計：兩組 82 場樣本平均應在合理帶內（防飽和機制退化）', () => {
+  // 機制：threeSaturation（threshold 0.45／damp 0.5）把高三分傾向的模擬邊際壓低；
+  // 若飽和失效，Doncic 會回到約 13 顆／場（第 3 步水準）。本測試以兩組 82 場
+  // （主客各半、隨機對手、真實 defaultRotation）量兩人場均三分出手，取兩組平均
+  // （單組標準誤約 0.3，兩組平均約 0.21，帶寬 ±0.8 約 ±3.8σ）。
+  // 注意：本測試不等於「單季最高 9–11 顆」的驗收目標——10 季校準 Doncic 均值
+  // 10.78、單季最高 11.5，目標未達（見診斷報告 §9.4：任何只看佔比的飽和都會
+  // 同時壓到 Curry，且會把 FG% 推過 48% 上限、聯盟三分出手再壓低；本測試只防
+  // 大幅惡化，不為湊目標收緊帶寬）。
+  const teamIds = [...playersByTeam.keys()].sort();
+  const sample = (teamId: string, playerId: string, seedBase: number): number => {
+    const pick = createRng(seedBase);
+    let threeAtt = 0;
+    let gp = 0;
+    for (let i = 0; i < 82; i++) {
+      let oi = pick.nextInt(0, teamIds.length - 1);
+      while (teamIds[oi] === teamId) oi = pick.nextInt(0, teamIds.length - 1);
+      const homeFirst = i % 2 === 0;
+      const { game } = simulateGame(
+        {
+          gameId: `D3-${teamId}-${seedBase}-${i}`,
+          date: '2026-10-21',
+          season: 2026,
+          home: { teamId: homeFirst ? teamId : teamIds[oi], players: playersByTeam.get(homeFirst ? teamId : teamIds[oi])!, rotation: defaultRotation(playersByTeam.get(homeFirst ? teamId : teamIds[oi])!), isBackToBack: false },
+          away: { teamId: homeFirst ? teamIds[oi] : teamId, players: playersByTeam.get(homeFirst ? teamIds[oi] : teamId)!, rotation: defaultRotation(playersByTeam.get(homeFirst ? teamIds[oi] : teamId)!), isBackToBack: false },
+        },
+        createRng(seedBase + 1000 + i),
+      );
+      const row = game.boxScore.find((r) => r.playerId === playerId);
+      if (row) {
+        threeAtt += row.threeAtt;
+        gp += 1;
+      }
+    }
+    return threeAtt / Math.max(1, gp);
+  };
+  const doncic = (sample('LAL', 'LAL-luka-doncic', 910000) + sample('LAL', 'LAL-luka-doncic', 920000)) / 2;
+  const curry = (sample('GSW', 'GSW-stephen-curry', 910500) + sample('GSW', 'GSW-stephen-curry', 920500)) / 2;
+  assert.ok(doncic >= 9.5 && doncic <= 11.5, `Doncic 場均三分應在 9.5–11.5 顆（10 季校準均值 10.78），實際 ${doncic.toFixed(2)}`);
+  assert.ok(curry >= 9.0 && curry <= 12.0, `Curry 場均三分應在 9.0–12.0 顆（真實 11.3），實際 ${curry.toFixed(2)}`);
 });
 
 test('季後賽得分低於例行賽：同一批對戰，postseason 開／關各 400 場，季後賽低 1–7 分、回合較少', () => {

@@ -147,6 +147,26 @@ test('回合數：20 場每隊落在 90–108（延長賽每多一節放寬 12�
   }
 });
 
+test('共用回合數：兩隊整場回合數完全相等（真實籃球輪流進攻；2026-12-08 季後賽修正）', () => {
+  // 機制（sim.ts）：整場目標回合數與逐節拆分、延長賽回合數皆兩隊共用，
+  // 不再各自獨立抽。獨立抽時回合數差 SD 2.12、憑空放大分差變異
+  // （3000 場實測分差 SD 15.24；回合數相等子集 15.01）；共用後 2000 場
+  // 實測分差 SD 15.02、30+ 大勝 4.5%→3.5%，見診斷報告 §9.2。
+  // 延長賽也共用（同一 qPossOT），故含延長賽的場次回合差仍為 0。
+  const pickRng = createRng(20261209);
+  for (let i = 0; i < 100; i++) {
+    const hi = pickRng.nextInt(0, teamIds.length - 1);
+    let ai = pickRng.nextInt(0, teamIds.length - 1);
+    while (ai === hi) ai = pickRng.nextInt(0, teamIds.length - 1);
+    const { game } = simulateGame(makeGame(teamIds[hi], teamIds[ai], 2000 + i), createRng(2000 + i));
+    assert.equal(
+      game.possessions!.home,
+      game.possessions!.away,
+      `${game.id} 兩隊回合數應完全相等，實際主 ${game.possessions!.home}／客 ${game.possessions!.away}`,
+    );
+  }
+});
+
 test('單場煙霧測試：一場完整比賽能跑完、四節比分加總等於總分、兩隊各 10 人', () => {
   // 種子 43（原 42）：傾向改版後同一種子會打出不同比賽，種子 42 的 LAL–BOS 改為打延長賽；
   // 煙霧測試只驗「一場完整比賽跑完」，改用 4 節結束的種子 43，斷言本身不變。

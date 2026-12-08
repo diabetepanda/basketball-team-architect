@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T08:36:23.014Z",
+  "generatedAt": "2026-12-08T12:08:45.560Z",
   "seeds": [
     1,
     2,
@@ -16,294 +16,294 @@
     {
       "season": 2026,
       "seed": 1,
-      "champion": "CLE",
-      "championSeed": 5,
-      "runnerUp": "DEN",
-      "fmvp": "CLE-james-harden",
+      "champion": "LAL",
+      "championSeed": 1,
+      "runnerUp": "MIA",
+      "fmvp": "LAL-luka-doncic",
       "mvp": "LAL-luka-doncic",
       "roy": "SAC-darius-acuff-jr",
       "allStarMvp": "LAL-luka-doncic",
-      "gamesPlayed": 1325,
+      "gamesPlayed": 1327,
       "regularAvg": {
         "pts": 112.6,
-        "poss": 100.8,
-        "fgPct": 0.48149862320771564,
-        "threeAtt": 31.4
+        "poss": 100.9,
+        "fgPct": 0.4810190975787332,
+        "threeAtt": 31.5
       },
       "playoffAvg": {
-        "pts": 113.8,
-        "poss": 100.7,
-        "fgPct": 0.48496757712713695,
-        "threeAtt": 30.6
+        "pts": 109,
+        "poss": 98.8,
+        "fgPct": 0.47106473980947444,
+        "threeAtt": 31
       },
-      "archivedGames": 1326,
+      "archivedGames": 1328,
       "expiredContracts": 142,
-      "seconds": 5
+      "seconds": 5.2
     },
     {
       "season": 2027,
       "seed": 2,
-      "champion": "PHI",
+      "champion": "DET",
       "championSeed": 2,
-      "runnerUp": "OKC",
-      "fmvp": "PHI-jaylen-brown",
+      "runnerUp": "SAS",
+      "fmvp": "DET-cade-cunningham",
       "mvp": "LAL-luka-doncic",
       "roy": null,
-      "allStarMvp": "LAL-luka-doncic",
-      "gamesPlayed": 1323,
+      "allStarMvp": "NYK-jalen-brunson",
+      "gamesPlayed": 1319,
       "regularAvg": {
-        "pts": 112.8,
-        "poss": 100.8,
-        "fgPct": 0.4806720176413975,
+        "pts": 112.2,
+        "poss": 100.9,
+        "fgPct": 0.4792448071147316,
         "threeAtt": 31.4
       },
       "playoffAvg": {
-        "pts": 113.9,
-        "poss": 100.9,
-        "fgPct": 0.4827266710787558,
-        "threeAtt": 31.1
+        "pts": 109.9,
+        "poss": 99,
+        "fgPct": 0.4729739328077278,
+        "threeAtt": 30.3
       },
-      "archivedGames": 1324,
+      "archivedGames": 1320,
       "expiredContracts": 94,
-      "seconds": 4.5
+      "seconds": 4.2
     },
     {
       "season": 2028,
       "seed": 3,
-      "champion": "BOS",
-      "championSeed": 2,
+      "champion": "PHI",
+      "championSeed": 1,
       "runnerUp": "LAL",
-      "fmvp": "BOS-jayson-tatum",
+      "fmvp": "PHI-tyrese-maxey",
       "mvp": "LAL-luka-doncic",
       "roy": null,
-      "allStarMvp": "NYK-jalen-brunson",
+      "allStarMvp": "LAL-luka-doncic",
       "gamesPlayed": 1321,
       "regularAvg": {
         "pts": 112.6,
-        "poss": 100.9,
-        "fgPct": 0.4802822883654066,
-        "threeAtt": 31.5
+        "poss": 101,
+        "fgPct": 0.47987490561992563,
+        "threeAtt": 31.4
       },
       "playoffAvg": {
-        "pts": 113.1,
-        "poss": 100.6,
-        "fgPct": 0.4822535595067784,
-        "threeAtt": 30.5
+        "pts": 110,
+        "poss": 98.7,
+        "fgPct": 0.47128201549305604,
+        "threeAtt": 31.2
       },
       "archivedGames": 1322,
       "expiredContracts": 91,
-      "seconds": 4.5
+      "seconds": 4.3
     },
     {
       "season": 2029,
       "seed": 4,
-      "champion": "NYK",
-      "championSeed": 4,
-      "runnerUp": "OKC",
-      "fmvp": "NYK-jalen-brunson",
+      "champion": "CLE",
+      "championSeed": 7,
+      "runnerUp": "POR",
+      "fmvp": "CLE-donovan-mitchell",
       "mvp": "LAL-luka-doncic",
       "roy": null,
       "allStarMvp": "LAL-luka-doncic",
-      "gamesPlayed": 1311,
+      "gamesPlayed": 1326,
       "regularAvg": {
-        "pts": 112.5,
-        "poss": 101,
-        "fgPct": 0.47912734255207096,
+        "pts": 112.6,
+        "poss": 100.8,
+        "fgPct": 0.4805211202401717,
         "threeAtt": 31.5
       },
       "playoffAvg": {
-        "pts": 113.1,
-        "poss": 101,
-        "fgPct": 0.4790565893253695,
-        "threeAtt": 30.4
+        "pts": 108.9,
+        "poss": 98.8,
+        "fgPct": 0.46977660972404733,
+        "threeAtt": 30.3
       },
-      "archivedGames": 1312,
+      "archivedGames": 1327,
       "expiredContracts": 47,
-      "seconds": 4.2
+      "seconds": 4
     },
     {
       "season": 2030,
       "seed": 5,
-      "champion": "CHA",
-      "championSeed": 5,
-      "runnerUp": "PHX",
-      "fmvp": "CHA-coby-white",
+      "champion": "PHI",
+      "championSeed": 2,
+      "runnerUp": "SAS",
+      "fmvp": "PHI-joel-embiid",
       "mvp": "LAL-luka-doncic",
       "roy": null,
-      "allStarMvp": "LAL-luka-doncic",
-      "gamesPlayed": 1315,
+      "allStarMvp": "OKC-shai-gilgeous-alexander",
+      "gamesPlayed": 1319,
       "regularAvg": {
-        "pts": 112.7,
-        "poss": 101,
-        "fgPct": 0.479876594493426,
-        "threeAtt": 31.6
+        "pts": 112.5,
+        "poss": 100.9,
+        "fgPct": 0.4800222234672344,
+        "threeAtt": 31.4
       },
       "playoffAvg": {
-        "pts": 113.7,
-        "poss": 100.6,
-        "fgPct": 0.4822834645669291,
-        "threeAtt": 31.1
+        "pts": 109.9,
+        "poss": 98.8,
+        "fgPct": 0.47337864627584253,
+        "threeAtt": 30.5
       },
-      "archivedGames": 1316,
+      "archivedGames": 1320,
       "expiredContracts": 10,
-      "seconds": 4.4
+      "seconds": 3.9
     },
     {
       "season": 2031,
       "seed": 6,
-      "champion": "NYK",
-      "championSeed": 8,
-      "runnerUp": "MIN",
-      "fmvp": "NYK-jalen-brunson",
+      "champion": "SAS",
+      "championSeed": 2,
+      "runnerUp": "TOR",
+      "fmvp": "SAS-victor-wembanyama",
       "mvp": "LAL-luka-doncic",
       "roy": null,
-      "allStarMvp": "DET-cade-cunningham",
-      "gamesPlayed": 1324,
+      "allStarMvp": "NYK-jalen-brunson",
+      "gamesPlayed": 1330,
       "regularAvg": {
-        "pts": 112.5,
-        "poss": 101,
-        "fgPct": 0.47915492301600243,
-        "threeAtt": 31.6
+        "pts": 112.3,
+        "poss": 100.9,
+        "fgPct": 0.47847099561450523,
+        "threeAtt": 31.5
       },
       "playoffAvg": {
-        "pts": 113.7,
-        "poss": 100.7,
-        "fgPct": 0.4905163329820864,
-        "threeAtt": 31
+        "pts": 110.6,
+        "poss": 99.2,
+        "fgPct": 0.4799172880506297,
+        "threeAtt": 29.7
       },
-      "archivedGames": 1325,
+      "archivedGames": 1331,
       "expiredContracts": 2,
-      "seconds": 4.4
+      "seconds": 4.1
     },
     {
       "season": 2032,
       "seed": 7,
-      "champion": "GSW",
-      "championSeed": 8,
-      "runnerUp": "CLE",
-      "fmvp": "GSW-stephen-curry",
+      "champion": "DEN",
+      "championSeed": 3,
+      "runnerUp": "DET",
+      "fmvp": "DEN-nikola-jokic",
       "mvp": "LAL-luka-doncic",
       "roy": null,
-      "allStarMvp": "LAL-luka-doncic",
-      "gamesPlayed": 1324,
+      "allStarMvp": "NYK-jalen-brunson",
+      "gamesPlayed": 1312,
       "regularAvg": {
-        "pts": 112.8,
-        "poss": 101.1,
-        "fgPct": 0.47856657260730684,
-        "threeAtt": 31.7
+        "pts": 112.5,
+        "poss": 100.9,
+        "fgPct": 0.4795033264402878,
+        "threeAtt": 31.6
       },
       "playoffAvg": {
-        "pts": 115.8,
-        "poss": 101.1,
-        "fgPct": 0.4854407135362015,
-        "threeAtt": 32.4
+        "pts": 109.7,
+        "poss": 98.9,
+        "fgPct": 0.47701015740094593,
+        "threeAtt": 29.6
       },
-      "archivedGames": 1325,
+      "archivedGames": 1313,
       "expiredContracts": 0,
-      "seconds": 4.3
+      "seconds": 4
     },
     {
       "season": 2033,
       "seed": 8,
-      "champion": "DET",
-      "championSeed": 3,
-      "runnerUp": "MIN",
-      "fmvp": "DET-cade-cunningham",
-      "mvp": "DEN-nikola-jokic",
+      "champion": "LAL",
+      "championSeed": 2,
+      "runnerUp": "NYK",
+      "fmvp": "LAL-luka-doncic",
+      "mvp": "LAL-luka-doncic",
       "roy": null,
-      "allStarMvp": "DET-cade-cunningham",
-      "gamesPlayed": 1331,
+      "allStarMvp": "LAL-luka-doncic",
+      "gamesPlayed": 1328,
       "regularAvg": {
-        "pts": 112.3,
-        "poss": 100.9,
-        "fgPct": 0.47863112115960443,
-        "threeAtt": 31.5
+        "pts": 112.6,
+        "poss": 100.8,
+        "fgPct": 0.47977499743041085,
+        "threeAtt": 31.6
       },
       "playoffAvg": {
-        "pts": 113.5,
-        "poss": 101,
-        "fgPct": 0.4869986508033853,
-        "threeAtt": 29.7
+        "pts": 110.7,
+        "poss": 98.9,
+        "fgPct": 0.47559576908372625,
+        "threeAtt": 31.6
       },
-      "archivedGames": 1332,
+      "archivedGames": 1329,
       "expiredContracts": 0,
-      "seconds": 4.4
+      "seconds": 4.2
     },
     {
       "season": 2034,
       "seed": 9,
-      "champion": "PHI",
+      "champion": "ORL",
       "championSeed": 6,
-      "runnerUp": "OKC",
-      "fmvp": "PHI-jaylen-brown",
+      "runnerUp": "SAS",
+      "fmvp": "ORL-paolo-banchero",
       "mvp": "LAL-luka-doncic",
       "roy": null,
-      "allStarMvp": "LAL-luka-doncic",
-      "gamesPlayed": 1316,
+      "allStarMvp": "NYK-karl-anthony-towns",
+      "gamesPlayed": 1318,
       "regularAvg": {
-        "pts": 112.6,
-        "poss": 100.8,
-        "fgPct": 0.47979911235692596,
-        "threeAtt": 31.4
+        "pts": 112.4,
+        "poss": 101,
+        "fgPct": 0.4788287280456427,
+        "threeAtt": 31.5
       },
       "playoffAvg": {
-        "pts": 113.7,
-        "poss": 100.7,
-        "fgPct": 0.486184257990044,
-        "threeAtt": 30.4
+        "pts": 110.8,
+        "poss": 99,
+        "fgPct": 0.4782266150981235,
+        "threeAtt": 30
       },
-      "archivedGames": 1317,
+      "archivedGames": 1319,
       "expiredContracts": 0,
-      "seconds": 4.4
+      "seconds": 4
     },
     {
       "season": 2035,
       "seed": 10,
-      "champion": "ORL",
-      "championSeed": 3,
-      "runnerUp": "LAL",
-      "fmvp": "ORL-paolo-banchero",
+      "champion": "NYK",
+      "championSeed": 4,
+      "runnerUp": "MIN",
+      "fmvp": "NYK-jalen-brunson",
       "mvp": "LAL-luka-doncic",
       "roy": null,
-      "allStarMvp": "OKC-shai-gilgeous-alexander",
-      "gamesPlayed": 1318,
+      "allStarMvp": "DEN-nikola-jokic",
+      "gamesPlayed": 1317,
       "regularAvg": {
-        "pts": 112.6,
-        "poss": 100.9,
-        "fgPct": 0.4782794997787662,
+        "pts": 112.4,
+        "poss": 101.1,
+        "fgPct": 0.4771604995675746,
         "threeAtt": 31.7
       },
       "playoffAvg": {
-        "pts": 116,
-        "poss": 101.4,
-        "fgPct": 0.4885073580939033,
-        "threeAtt": 32.4
+        "pts": 110.4,
+        "poss": 98.9,
+        "fgPct": 0.4758332131005627,
+        "threeAtt": 30.4
       },
-      "archivedGames": 1319,
+      "archivedGames": 1318,
       "expiredContracts": 0,
-      "seconds": 4.3
+      "seconds": 3.9
     }
   ],
   "seedChampionships": {
-    "2": 2,
-    "3": 2,
+    "1": 2,
+    "2": 4,
+    "3": 1,
     "4": 1,
-    "5": 2,
     "6": 1,
-    "8": 2
+    "7": 1
   },
   "tenSeasonAvg": {
     "regular": {
-      "pts": 112.6,
+      "pts": 112.5,
       "poss": 100.9,
-      "fgPct": 48,
+      "fgPct": 47.9,
       "threeAtt": 31.5
     },
     "playoff": {
-      "pts": 114,
-      "poss": 100.9,
-      "fgPct": 48.5,
-      "threeAtt": 31
+      "pts": 110,
+      "poss": 98.9,
+      "fgPct": 47.5,
+      "threeAtt": 30.5
     }
   },
   "notes": [
