@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T12:54:15.125Z",
+  "generatedAt": "2026-12-09T13:04:21.877Z",
   "aggregate": {
     "overTaxPerSeason": [
       12,
@@ -14,8 +14,8 @@
       1
     ],
     "avgOverTax": 6.4,
-    "shortfallTeams10": 46,
-    "shortfallTotalM10": 907.7,
+    "shortfallTeams10": 18,
+    "shortfallTotalM10": 118.7,
     "shortfallPerSeason": [
       {
         "season": 2026,
@@ -49,29 +49,29 @@
       },
       {
         "season": 2032,
-        "teams": 7,
-        "totalM": 21.8
+        "teams": 4,
+        "totalM": 17.9
       },
       {
         "season": 2033,
-        "teams": 11,
-        "totalM": 116.8
+        "teams": 3,
+        "totalM": 21.9
       },
       {
         "season": 2034,
-        "teams": 12,
-        "totalM": 222.1
+        "teams": 4,
+        "totalM": 23.8
       },
       {
         "season": 2035,
-        "teams": 15,
-        "totalM": 545.1
+        "teams": 6,
+        "totalM": 53.2
       }
     ],
     "starRetention": {
-      "expiring": 186,
-      "retained": 149,
-      "rate": 80.1
+      "expiring": 185,
+      "retained": 148,
+      "rate": 80
     },
     "totalViolations": 0,
     "medianPayrollMPerSeason": [
@@ -84,7 +84,7 @@
       243.7,
       253,
       261.5,
-      278.5
+      273.2
     ],
     "totalPayrollMPerSeason": [
       5841.3,
@@ -96,7 +96,7 @@
       7653.1,
       7798.9,
       8140.5,
-      8661.3
+      8556.9
     ],
     "expectedMassMPerSeason": [
       5484.6,
@@ -108,7 +108,7 @@
       6769.4,
       6443.1,
       6341.4,
-      6109.2
+      6115.4
     ],
     "rosteredOverallMeanPerSeason": [
       78.1,
@@ -128,7 +128,7 @@
       "season": 2026,
       "seed": 1,
       "champion": "DEN",
-      "seconds": 36.7,
+      "seconds": 39.1,
       "capM": 165,
       "taxM": 200.4,
       "floorM": 148.5,
@@ -489,7 +489,7 @@
         "expiring": 14,
         "retained": 11
       },
-      "saveMB": 2.45,
+      "saveMB": 2.13,
       "trades": {
         "inSeason": 19,
         "offseason": 0
@@ -501,7 +501,7 @@
       "season": 2027,
       "seed": 2,
       "champion": "SAS",
-      "seconds": 43.8,
+      "seconds": 43.4,
       "capM": 176.5,
       "taxM": 214.5,
       "floorM": 158.9,
@@ -860,7 +860,7 @@
         "expiring": 17,
         "retained": 15
       },
-      "saveMB": 3.13,
+      "saveMB": 2.7,
       "trades": {
         "inSeason": 4,
         "offseason": 2
@@ -872,7 +872,7 @@
       "season": 2028,
       "seed": 3,
       "champion": "LAL",
-      "seconds": 48.1,
+      "seconds": 52.8,
       "capM": 188.9,
       "taxM": 229.5,
       "floorM": 170,
@@ -1236,7 +1236,7 @@
         "expiring": 16,
         "retained": 14
       },
-      "saveMB": 3.84,
+      "saveMB": 3.3,
       "trades": {
         "inSeason": 10,
         "offseason": 0
@@ -1248,7 +1248,7 @@
       "season": 2029,
       "seed": 4,
       "champion": "LAL",
-      "seconds": 51.1,
+      "seconds": 57.8,
       "capM": 202.1,
       "taxM": 245.5,
       "floorM": 181.9,
@@ -1622,7 +1622,7 @@
         "expiring": 18,
         "retained": 15
       },
-      "saveMB": 4.52,
+      "saveMB": 3.87,
       "trades": {
         "inSeason": 13,
         "offseason": 1
@@ -1634,7 +1634,7 @@
       "season": 2030,
       "seed": 5,
       "champion": "CHI",
-      "seconds": 51.4,
+      "seconds": 54,
       "capM": 216.2,
       "taxM": 262.7,
       "floorM": 194.6,
@@ -2013,7 +2013,7 @@
         "expiring": 33,
         "retained": 24
       },
-      "saveMB": 4.97,
+      "saveMB": 4.21,
       "trades": {
         "inSeason": 15,
         "offseason": 1
@@ -2025,7 +2025,7 @@
       "season": 2031,
       "seed": 6,
       "champion": "OKC",
-      "seconds": 48.7,
+      "seconds": 53.9,
       "capM": 231.4,
       "taxM": 281.1,
       "floorM": 208.2,
@@ -2406,7 +2406,7 @@
         "expiring": 17,
         "retained": 15
       },
-      "saveMB": 5.42,
+      "saveMB": 4.55,
       "trades": {
         "inSeason": 12,
         "offseason": 0
@@ -2418,7 +2418,7 @@
       "season": 2032,
       "seed": 7,
       "champion": "CHI",
-      "seconds": 43.3,
+      "seconds": 44.6,
       "capM": 247.6,
       "taxM": 300.8,
       "floorM": 222.8,
@@ -2808,7 +2808,7 @@
       },
       "fill": {
         "signed": 37,
-        "firstYearM": 122.9,
+        "firstYearM": 126.9,
         "byException": {
           "minimum": {
             "n": 34,
@@ -2816,13 +2816,13 @@
           },
           "capSpace": {
             "n": 3,
-            "firstYearM": 9.9
+            "firstYearM": 13.9
           }
         }
       },
       "shortfall": {
-        "teams": 7,
-        "totalM": 21.8
+        "teams": 4,
+        "totalM": 17.9
       },
       "end": {
         "totalM": 7798.9,
@@ -2889,7 +2889,7 @@
         },
         "capSpace": {
           "n": 115,
-          "firstYearM": 1859.4,
+          "firstYearM": 1863.4,
           "avgYears": null
         },
         "minimum": {
@@ -2912,7 +2912,7 @@
         "expiring": 18,
         "retained": 17
       },
-      "saveMB": 5.83,
+      "saveMB": 4.85,
       "trades": {
         "inSeason": 11,
         "offseason": 0
@@ -2924,7 +2924,7 @@
       "season": 2033,
       "seed": 8,
       "champion": "CHA",
-      "seconds": 17.2,
+      "seconds": 15.9,
       "capM": 264.9,
       "taxM": 321.8,
       "floorM": 238.4,
@@ -2995,7 +2995,7 @@
       "startRookieScaleM": 577.5,
       "startMinimumM": 334,
       "startBirdM": 4682.6,
-      "startCapSpaceM": 2091.4,
+      "startCapSpaceM": 2095.3,
       "startRosteredN": 450,
       "startRookieScaleN": 59,
       "startMinimumN": 87,
@@ -3344,7 +3344,7 @@
       },
       "fill": {
         "signed": 34,
-        "firstYearM": 117,
+        "firstYearM": 211.9,
         "byException": {
           "minimum": {
             "n": 26,
@@ -3352,13 +3352,13 @@
           },
           "capSpace": {
             "n": 8,
-            "firstYearM": 27.4
+            "firstYearM": 122.3
           }
         }
       },
       "shortfall": {
-        "teams": 11,
-        "totalM": 116.8
+        "teams": 3,
+        "totalM": 21.9
       },
       "end": {
         "totalM": 8140.5,
@@ -3420,7 +3420,7 @@
         },
         "capSpace": {
           "n": 138,
-          "firstYearM": 2719.1,
+          "firstYearM": 2814,
           "avgYears": null
         },
         "fullMLE": {
@@ -3438,7 +3438,7 @@
         "expiring": 25,
         "retained": 19
       },
-      "saveMB": 6.28,
+      "saveMB": 5.17,
       "trades": {
         "inSeason": 6,
         "offseason": 0
@@ -3449,8 +3449,8 @@
     {
       "season": 2034,
       "seed": 9,
-      "champion": "OKC",
-      "seconds": 16,
+      "champion": "CHA",
+      "seconds": 16.4,
       "capM": 283.4,
       "taxM": 344.4,
       "floorM": 255.1,
@@ -3508,20 +3508,20 @@
       "draftClass": {
         "year": 2035,
         "draftedN": 60,
-        "draftedMeanOverall": 65,
+        "draftedMeanOverall": 65.1,
         "topPickOverall": 73,
         "top5MeanOverall": 73.4,
         "potential85plusN": 9,
         "overall75plusN": 2,
         "undraftedN": 10,
-        "undraftedMeanOverall": 60.8
+        "undraftedMeanOverall": 60.5
       },
       "startExpectedMassM": 6341.4,
       "startActualPayrollM": 8140.5,
       "startRookieScaleM": 639.2,
       "startMinimumM": 263.4,
       "startBirdM": 4499.1,
-      "startCapSpaceM": 2719.9,
+      "startCapSpaceM": 2814.8,
       "startRosteredN": 450,
       "startRookieScaleN": 64,
       "startMinimumN": 68,
@@ -3569,45 +3569,45 @@
         },
         "19-24": {
           "n": 374,
-          "avgDelta": 0.9
+          "avgDelta": 1
         }
       },
       "marketStart": {
-        "poolN": 615,
+        "poolN": 616,
         "poolByBand": {
-          "<70": 323,
-          "70-74": 200,
-          "85+": 4,
-          "75-79": 80,
-          "80-84": 8
+          "<70": 321,
+          "70-74": 203,
+          "85+": 6,
+          "80-84": 7,
+          "75-79": 79
         },
-        "poolAsking75plusM": 1109.5,
+        "poolAsking75plusM": 1134.2,
         "teamsBelowFloor": 28,
-        "belowFloorGapTotalM": 3432.3,
+        "belowFloorGapTotalM": 3454.8,
         "belowFloorTeams": [
           {
             "teamId": "LAL",
-            "payrollM": 57.3,
-            "gapM": 215.6,
+            "payrollM": 58.5,
+            "gapM": 214.4,
             "rosterCount": 4
           },
           {
             "teamId": "MEM",
-            "payrollM": 60.4,
-            "gapM": 212.5,
+            "payrollM": 59.9,
+            "gapM": 213.1,
             "rosterCount": 4
+          },
+          {
+            "teamId": "CLE",
+            "payrollM": 71.4,
+            "gapM": 201.6,
+            "rosterCount": 7
           },
           {
             "teamId": "NOP",
-            "payrollM": 72,
-            "gapM": 200.9,
+            "payrollM": 76.4,
+            "gapM": 196.5,
             "rosterCount": 5
-          },
-          {
-            "teamId": "TOR",
-            "payrollM": 82.6,
-            "gapM": 190.4,
-            "rosterCount": 4
           },
           {
             "teamId": "BOS",
@@ -3616,16 +3616,22 @@
             "rosterCount": 5
           },
           {
+            "teamId": "WAS",
+            "payrollM": 104.6,
+            "gapM": 168.3,
+            "rosterCount": 6
+          },
+          {
             "teamId": "DET",
             "payrollM": 105.6,
             "gapM": 167.3,
             "rosterCount": 5
           },
           {
-            "teamId": "MIA",
-            "payrollM": 111.9,
-            "gapM": 161,
-            "rosterCount": 8
+            "teamId": "TOR",
+            "payrollM": 113.2,
+            "gapM": 159.7,
+            "rosterCount": 5
           },
           {
             "teamId": "CHI",
@@ -3641,45 +3647,39 @@
           },
           {
             "teamId": "MIN",
-            "payrollM": 118,
-            "gapM": 155,
+            "payrollM": 117.6,
+            "gapM": 155.4,
             "rosterCount": 8
           },
           {
             "teamId": "PHX",
-            "payrollM": 123.1,
-            "gapM": 149.9,
+            "payrollM": 120.4,
+            "gapM": 152.5,
             "rosterCount": 5
           },
           {
-            "teamId": "WAS",
-            "payrollM": 123.2,
-            "gapM": 149.7,
-            "rosterCount": 7
-          },
-          {
-            "teamId": "ORL",
-            "payrollM": 129.8,
-            "gapM": 143.1,
-            "rosterCount": 7
+            "teamId": "MIA",
+            "payrollM": 125.2,
+            "gapM": 147.8,
+            "rosterCount": 9
           },
           {
             "teamId": "HOU",
-            "payrollM": 129.8,
-            "gapM": 143.1,
+            "payrollM": 130.3,
+            "gapM": 142.6,
             "rosterCount": 8
+          },
+          {
+            "teamId": "ORL",
+            "payrollM": 131.5,
+            "gapM": 141.4,
+            "rosterCount": 7
           },
           {
             "teamId": "PHI",
-            "payrollM": 143.1,
-            "gapM": 129.9,
+            "payrollM": 145.6,
+            "gapM": 127.3,
             "rosterCount": 8
-          },
-          {
-            "teamId": "CLE",
-            "payrollM": 148.8,
-            "gapM": 124.2,
-            "rosterCount": 10
           },
           {
             "teamId": "GSW",
@@ -3688,28 +3688,22 @@
             "rosterCount": 8
           },
           {
-            "teamId": "NYK",
-            "payrollM": 162.1,
-            "gapM": 110.8,
-            "rosterCount": 7
-          },
-          {
             "teamId": "MIL",
-            "payrollM": 163.7,
-            "gapM": 109.2,
+            "payrollM": 153,
+            "gapM": 120,
             "rosterCount": 10
           },
           {
-            "teamId": "OKC",
-            "payrollM": 173.1,
-            "gapM": 99.8,
-            "rosterCount": 8
+            "teamId": "NYK",
+            "payrollM": 164.4,
+            "gapM": 108.6,
+            "rosterCount": 7
           },
           {
-            "teamId": "BKN",
-            "payrollM": 174.7,
-            "gapM": 98.2,
-            "rosterCount": 7
+            "teamId": "OKC",
+            "payrollM": 175.6,
+            "gapM": 97.3,
+            "rosterCount": 8
           },
           {
             "teamId": "DAL",
@@ -3718,15 +3712,21 @@
             "rosterCount": 8
           },
           {
+            "teamId": "BKN",
+            "payrollM": 206.7,
+            "gapM": 66.3,
+            "rosterCount": 8
+          },
+          {
             "teamId": "IND",
-            "payrollM": 221.8,
-            "gapM": 51.2,
+            "payrollM": 218.7,
+            "gapM": 54.3,
             "rosterCount": 10
           },
           {
             "teamId": "SAC",
-            "payrollM": 222.2,
-            "gapM": 50.7,
+            "payrollM": 222,
+            "gapM": 51,
             "rosterCount": 12
           },
           {
@@ -3737,53 +3737,53 @@
           },
           {
             "teamId": "DEN",
-            "payrollM": 242.8,
-            "gapM": 30.2,
+            "payrollM": 248.4,
+            "gapM": 24.5,
             "rosterCount": 10
           },
           {
             "teamId": "POR",
-            "payrollM": 266.8,
-            "gapM": 6.2,
+            "payrollM": 263.7,
+            "gapM": 9.2,
             "rosterCount": 11
           },
           {
             "teamId": "ATL",
-            "payrollM": 271.4,
-            "gapM": 1.5,
+            "payrollM": 269.1,
+            "gapM": 3.8,
             "rosterCount": 10
           }
         ]
       },
       "market": {
         "daysRun": 30,
-        "signed": 194,
-        "offersTotal": 3353,
-        "premiumOffers": 1586,
+        "signed": 185,
+        "offersTotal": 3546,
+        "premiumOffers": 1799,
         "premiumSignings": {
-          "n": 141,
-          "firstYearM": 3262.1
+          "n": 136,
+          "firstYearM": 3064.7
         },
         "signingsByException": {
           "capSpace": {
-            "n": 142,
-            "firstYearM": 3265.9
+            "n": 139,
+            "firstYearM": 3163.5
           },
           "fullMLE": {
-            "n": 1,
-            "firstYearM": 18.8
+            "n": 2,
+            "firstYearM": 38.7
           },
           "minimum": {
             "n": 12,
-            "firstYearM": 72.8
+            "firstYearM": 73.9
           },
           "nonBird": {
-            "n": 20,
-            "firstYearM": 105.3
+            "n": 16,
+            "firstYearM": 85
           },
           "earlyBird": {
-            "n": 17,
-            "firstYearM": 89.1
+            "n": 14,
+            "firstYearM": 75.2
           },
           "bird": {
             "n": 2,
@@ -3792,766 +3792,812 @@
         },
         "unsignedAtEnd": 400,
         "unsignedAtEndByBand": {
-          "75-79": 2,
-          "70-74": 108,
-          "<70": 290
+          "75-79": 1,
+          "70-74": 112,
+          "<70": 287
         }
       },
       "marketEnd": {
-        "belowFloorN": 13,
-        "belowFloorGapTotalM": 381.5,
-        "slotBlockedN": 0,
-        "slotBlockedGapM": 0,
+        "belowFloorN": 17,
+        "belowFloorGapTotalM": 433.9,
+        "slotBlockedN": 4,
+        "slotBlockedGapM": 23.8,
         "belowFloorTeams": [
           {
-            "teamId": "ORL",
-            "payrollM": 192.9,
-            "gapM": 80,
-            "rosterCount": 8
-          },
-          {
-            "teamId": "HOU",
-            "payrollM": 221.7,
-            "gapM": 51.2,
+            "teamId": "WAS",
+            "payrollM": 215.1,
+            "gapM": 57.8,
             "rosterCount": 9
           },
           {
-            "teamId": "DAL",
-            "payrollM": 237.4,
-            "gapM": 35.6,
-            "rosterCount": 12
+            "teamId": "BKN",
+            "payrollM": 223.3,
+            "gapM": 49.6,
+            "rosterCount": 10
           },
           {
             "teamId": "IND",
-            "payrollM": 240.3,
-            "gapM": 32.6,
+            "payrollM": 231.5,
+            "gapM": 41.5,
+            "rosterCount": 11
+          },
+          {
+            "teamId": "MIL",
+            "payrollM": 234.8,
+            "gapM": 38.1,
+            "rosterCount": 11
+          },
+          {
+            "teamId": "MIN",
+            "payrollM": 235.9,
+            "gapM": 37.1,
+            "rosterCount": 10
+          },
+          {
+            "teamId": "PHX",
+            "payrollM": 236.9,
+            "gapM": 36.1,
+            "rosterCount": 12
+          },
+          {
+            "teamId": "SAS",
+            "payrollM": 237.2,
+            "gapM": 35.8,
+            "rosterCount": 8
+          },
+          {
+            "teamId": "TOR",
+            "payrollM": 237.8,
+            "gapM": 35.2,
+            "rosterCount": 12
+          },
+          {
+            "teamId": "HOU",
+            "payrollM": 240.9,
+            "gapM": 32.1,
             "rosterCount": 12
           },
           {
             "teamId": "DEN",
-            "payrollM": 242.8,
-            "gapM": 30.2,
+            "payrollM": 248.4,
+            "gapM": 24.5,
             "rosterCount": 10
           },
           {
-            "teamId": "MIN",
-            "payrollM": 242.7,
-            "gapM": 30.2,
-            "rosterCount": 11
-          },
-          {
-            "teamId": "SAS",
-            "payrollM": 243.5,
-            "gapM": 29.4,
-            "rosterCount": 9
-          },
-          {
-            "teamId": "NYK",
-            "payrollM": 250.1,
-            "gapM": 22.9,
-            "rosterCount": 13
-          },
-          {
-            "teamId": "PHX",
-            "payrollM": 250.2,
-            "gapM": 22.8,
+            "teamId": "PHI",
+            "payrollM": 253.6,
+            "gapM": 19.3,
             "rosterCount": 14
+          },
+          {
+            "teamId": "MIA",
+            "payrollM": 259.4,
+            "gapM": 13.6,
+            "rosterCount": 15
           },
           {
             "teamId": "CLE",
-            "payrollM": 250.4,
-            "gapM": 22.6,
-            "rosterCount": 13
+            "payrollM": 266.8,
+            "gapM": 6.1,
+            "rosterCount": 15
           },
           {
-            "teamId": "MIL",
-            "payrollM": 260.9,
-            "gapM": 12.1,
-            "rosterCount": 14
+            "teamId": "GSW",
+            "payrollM": 269.8,
+            "gapM": 3.1,
+            "rosterCount": 15
           },
           {
-            "teamId": "PHI",
-            "payrollM": 261.8,
-            "gapM": 11.1,
-            "rosterCount": 14
+            "teamId": "POR",
+            "payrollM": 270.1,
+            "gapM": 2.9,
+            "rosterCount": 12
           },
           {
-            "teamId": "SAC",
-            "payrollM": 272.1,
-            "gapM": 0.8,
-            "rosterCount": 14
+            "teamId": "NYK",
+            "payrollM": 272,
+            "gapM": 1,
+            "rosterCount": 16
+          },
+          {
+            "teamId": "ATL",
+            "payrollM": 272.9,
+            "gapM": 0.1,
+            "rosterCount": 11
           }
         ]
       },
       "fill": {
-        "signed": 47,
-        "firstYearM": 178.1,
+        "signed": 52,
+        "firstYearM": 428.5,
         "byException": {
           "minimum": {
-            "n": 35,
-            "firstYearM": 135.7
+            "n": 41,
+            "firstYearM": 163.1
           },
           "capSpace": {
-            "n": 12,
-            "firstYearM": 42.4
+            "n": 11,
+            "firstYearM": 265.4
           }
         }
       },
       "shortfall": {
-        "teams": 12,
-        "totalM": 222.1
+        "teams": 4,
+        "totalM": 23.8
       },
       "end": {
-        "totalM": 8661.3,
-        "medianM": 278.5,
+        "totalM": 8556.9,
+        "medianM": 273.2,
         "p25M": 272.9,
-        "p75M": 290,
+        "p75M": 287.5,
         "minM": 272.9,
-        "maxM": 379,
+        "maxM": 396.1,
         "overTax": 1,
         "belowFloor": 0,
         "payrollsM": [
-          289.8,
-          298,
-          286.6,
-          379,
           287.5,
+          273.8,
           272.9,
-          278.1,
+          396.1,
+          289.3,
           272.9,
-          309.9,
-          272.9,
-          272.9,
-          272.9,
-          272.9,
-          289.8,
-          290,
+          291.5,
           272.9,
           272.9,
-          320.9,
           272.9,
-          278.5,
-          303.3,
-          303.3,
           272.9,
-          284.1,
-          277.2,
+          300.3,
           272.9,
-          286.9,
-          276.8,
           272.9,
-          346.4
+          272.9,
+          283.7,
+          272.9,
+          272.9,
+          272.9,
+          301.6,
+          288.6,
+          274.2,
+          272.9,
+          273.2,
+          277.9,
+          272.9,
+          283.4,
+          278,
+          272.9,
+          363.6
         ]
       },
       "newContracts": {
         "bird": {
-          "n": 34,
-          "firstYearM": 809.8,
-          "avgYears": null
-        },
-        "earlyBird": {
-          "n": 15,
-          "firstYearM": 82.7,
+          "n": 32,
+          "firstYearM": 768.1,
           "avgYears": null
         },
         "nonBird": {
-          "n": 31,
-          "firstYearM": 519.6,
+          "n": 30,
+          "firstYearM": 518.1,
+          "avgYears": null
+        },
+        "earlyBird": {
+          "n": 14,
+          "firstYearM": 80.2,
           "avgYears": null
         },
         "capSpace": {
-          "n": 152,
-          "firstYearM": 3286.7,
+          "n": 150,
+          "firstYearM": 3428.9,
           "avgYears": null
         },
         "fullMLE": {
-          "n": 1,
-          "firstYearM": 18.8,
+          "n": 2,
+          "firstYearM": 38.7,
           "avgYears": null
         },
         "minimum": {
-          "n": 46,
-          "firstYearM": 203.8,
+          "n": 52,
+          "firstYearM": 232.3,
           "avgYears": null
         }
       },
       "starRetention": {
         "expiring": 14,
-        "retained": 9
+        "retained": 8
       },
-      "saveMB": 6.72,
+      "saveMB": 5.49,
       "trades": {
         "inSeason": 8,
         "offseason": 0
       },
-      "waiverClaims": 4,
+      "waiverClaims": 3,
       "violations": 0
     },
     {
       "season": 2035,
       "seed": 10,
-      "champion": "UTA",
-      "seconds": 25.6,
+      "champion": "MIA",
+      "seconds": 36.8,
       "capM": 303.3,
       "taxM": 368.5,
       "floorM": 272.9,
       "start": {
-        "totalM": 8661.3,
-        "medianM": 278.5,
+        "totalM": 8556.9,
+        "medianM": 273.2,
         "p25M": 272.9,
-        "p75M": 290,
+        "p75M": 287.5,
         "minM": 272.9,
-        "maxM": 379,
+        "maxM": 396.1,
         "overTax": 1,
         "belowFloor": 0,
         "payrollsM": [
-          289.8,
-          298,
-          286.6,
-          379,
           287.5,
+          273.8,
           272.9,
-          278.1,
+          396.1,
+          289.3,
           272.9,
-          309.9,
-          272.9,
-          272.9,
-          272.9,
-          272.9,
-          289.8,
-          290,
+          291.5,
           272.9,
           272.9,
-          320.9,
           272.9,
-          278.5,
-          303.3,
-          303.3,
           272.9,
-          284.1,
-          277.2,
+          300.3,
           272.9,
-          286.9,
-          276.8,
           272.9,
-          346.4
+          272.9,
+          283.7,
+          272.9,
+          272.9,
+          272.9,
+          301.6,
+          288.6,
+          274.2,
+          272.9,
+          273.2,
+          277.9,
+          272.9,
+          283.4,
+          278,
+          272.9,
+          363.6
         ]
       },
       "startRosteredOverallMean": 75,
       "startRosteredOverallMedian": 75,
       "startRosteredBands": {
-        "85+": 36,
-        "80-84": 68,
+        "85+": 35,
+        "80-84": 69,
         "75-79": 134,
-        "70-74": 121,
-        "<70": 91
+        "70-74": 122,
+        "<70": 90
       },
       "draftClass": {
         "year": 2036,
         "draftedN": 60,
         "draftedMeanOverall": 64.2,
         "topPickOverall": 73,
-        "top5MeanOverall": 70,
+        "top5MeanOverall": 69.2,
         "potential85plusN": 6,
         "overall75plusN": 0,
         "undraftedN": 10,
-        "undraftedMeanOverall": 60.6
+        "undraftedMeanOverall": 61
       },
-      "startExpectedMassM": 6109.2,
-      "startActualPayrollM": 8661.3,
-      "startRookieScaleM": 740,
-      "startMinimumM": 254.2,
-      "startBirdM": 4211.1,
-      "startCapSpaceM": 3308.3,
+      "startExpectedMassM": 6115.4,
+      "startActualPayrollM": 8556.9,
+      "startRookieScaleM": 740.6,
+      "startMinimumM": 282.9,
+      "startBirdM": 4165.3,
+      "startCapSpaceM": 3450.3,
       "startRosteredN": 450,
-      "startRookieScaleN": 67,
-      "startMinimumN": 66,
+      "startRookieScaleN": 66,
+      "startMinimumN": 72,
       "retirements": {
-        "n": 72,
-        "salaryM": 77.7,
-        "avgOverall": 67.4,
-        "avgAge": 32.6,
+        "n": 73,
+        "salaryM": 101.3,
+        "avgOverall": 67.8,
+        "avgAge": 32.2,
         "byAge": {
           "35+": {
-            "n": 36,
-            "salaryM": 77.7
-          },
-          "30-34": {
-            "n": 11,
-            "salaryM": 0
+            "n": 34,
+            "salaryM": 101.3
           },
           "25-29": {
-            "n": 19,
+            "n": 26,
+            "salaryM": 0
+          },
+          "30-34": {
+            "n": 8,
             "salaryM": 0
           },
           "19-24": {
-            "n": 6,
+            "n": 5,
             "salaryM": 0
           }
         },
         "byBand": {
-          "<70": 52,
-          "70-74": 19,
-          "80-84": 1
+          "<70": 50,
+          "70-74": 21,
+          "80-84": 1,
+          "75-79": 1
         }
       },
       "growthByAge": {
         "30-34": {
-          "n": 184,
-          "avgDelta": -1.3
+          "n": 187,
+          "avgDelta": -1.2
         },
         "35+": {
-          "n": 72,
+          "n": 74,
           "avgDelta": -3
         },
         "25-29": {
-          "n": 210,
+          "n": 203,
           "avgDelta": 0
         },
         "19-24": {
-          "n": 382,
+          "n": 383,
           "avgDelta": 0.9
         }
       },
       "marketStart": {
-        "poolN": 635,
+        "poolN": 629,
         "poolByBand": {
-          "75-79": 72,
-          "<70": 325,
-          "70-74": 224,
-          "85+": 3,
-          "80-84": 11
+          "75-79": 77,
+          "<70": 320,
+          "70-74": 225,
+          "85+": 1,
+          "80-84": 6
         },
-        "poolAsking75plusM": 1091.1,
+        "poolAsking75plusM": 926.7,
         "teamsBelowFloor": 29,
-        "belowFloorGapTotalM": 4223.4,
+        "belowFloorGapTotalM": 4111.9,
         "belowFloorTeams": [
           {
+            "teamId": "LAL",
+            "payrollM": 58.9,
+            "gapM": 233.1,
+            "rosterCount": 4
+          },
+          {
             "teamId": "NOP",
-            "payrollM": 30.8,
-            "gapM": 261.2,
-            "rosterCount": 3
-          },
-          {
-            "teamId": "MEM",
-            "payrollM": 31.1,
-            "gapM": 260.9,
-            "rosterCount": 3
-          },
-          {
-            "teamId": "MIN",
             "payrollM": 63,
             "gapM": 229.1,
             "rosterCount": 4
           },
           {
-            "teamId": "TOR",
-            "payrollM": 69.1,
-            "gapM": 222.9,
-            "rosterCount": 4
-          },
-          {
             "teamId": "MIL",
-            "payrollM": 87,
-            "gapM": 205,
-            "rosterCount": 5
-          },
-          {
-            "teamId": "ORL",
-            "payrollM": 92.4,
-            "gapM": 199.6,
+            "payrollM": 75.9,
+            "gapM": 216.2,
             "rosterCount": 6
           },
           {
+            "teamId": "MEM",
+            "payrollM": 89.2,
+            "gapM": 202.9,
+            "rosterCount": 4
+          },
+          {
             "teamId": "PHX",
-            "payrollM": 104.8,
-            "gapM": 187.3,
+            "payrollM": 102,
+            "gapM": 190.1,
             "rosterCount": 4
           },
           {
             "teamId": "LAC",
-            "payrollM": 108.2,
-            "gapM": 183.9,
+            "payrollM": 105.7,
+            "gapM": 186.4,
             "rosterCount": 5
           },
           {
-            "teamId": "BKN",
-            "payrollM": 108.8,
-            "gapM": 183.2,
-            "rosterCount": 4
-          },
-          {
-            "teamId": "WAS",
-            "payrollM": 109.7,
-            "gapM": 182.3,
+            "teamId": "ORL",
+            "payrollM": 107.6,
+            "gapM": 184.5,
             "rosterCount": 7
           },
           {
             "teamId": "DET",
-            "payrollM": 111.8,
-            "gapM": 180.3,
-            "rosterCount": 6
-          },
-          {
-            "teamId": "BOS",
-            "payrollM": 112.3,
-            "gapM": 179.8,
-            "rosterCount": 6
-          },
-          {
-            "teamId": "CHI",
-            "payrollM": 112.4,
-            "gapM": 179.7,
-            "rosterCount": 5
-          },
-          {
-            "teamId": "LAL",
-            "payrollM": 127.5,
-            "gapM": 164.5,
+            "payrollM": 111.2,
+            "gapM": 180.8,
             "rosterCount": 6
           },
           {
             "teamId": "GSW",
-            "payrollM": 135.5,
-            "gapM": 156.6,
+            "payrollM": 116.6,
+            "gapM": 175.4,
+            "rosterCount": 5
+          },
+          {
+            "teamId": "CHI",
+            "payrollM": 119.2,
+            "gapM": 172.9,
+            "rosterCount": 4
+          },
+          {
+            "teamId": "CLE",
+            "payrollM": 121.4,
+            "gapM": 170.6,
+            "rosterCount": 6
+          },
+          {
+            "teamId": "WAS",
+            "payrollM": 137.5,
+            "gapM": 154.5,
+            "rosterCount": 7
+          },
+          {
+            "teamId": "TOR",
+            "payrollM": 141.6,
+            "gapM": 150.5,
             "rosterCount": 6
           },
           {
             "teamId": "DEN",
             "payrollM": 148.9,
-            "gapM": 143.1,
-            "rosterCount": 7
-          },
-          {
-            "teamId": "CLE",
-            "payrollM": 149.8,
-            "gapM": 142.2,
-            "rosterCount": 7
+            "gapM": 143.2,
+            "rosterCount": 6
           },
           {
             "teamId": "OKC",
-            "payrollM": 160.4,
-            "gapM": 131.6,
+            "payrollM": 151,
+            "gapM": 141.1,
+            "rosterCount": 8
+          },
+          {
+            "teamId": "MIA",
+            "payrollM": 152.8,
+            "gapM": 139.3,
+            "rosterCount": 12
+          },
+          {
+            "teamId": "HOU",
+            "payrollM": 153.8,
+            "gapM": 138.2,
+            "rosterCount": 6
+          },
+          {
+            "teamId": "MIN",
+            "payrollM": 155.8,
+            "gapM": 136.3,
+            "rosterCount": 8
+          },
+          {
+            "teamId": "BOS",
+            "payrollM": 156.4,
+            "gapM": 135.7,
+            "rosterCount": 7
+          },
+          {
+            "teamId": "BKN",
+            "payrollM": 167.2,
+            "gapM": 124.8,
+            "rosterCount": 6
+          },
+          {
+            "teamId": "PHI",
+            "payrollM": 172.6,
+            "gapM": 119.5,
+            "rosterCount": 9
+          },
+          {
+            "teamId": "IND",
+            "payrollM": 179.7,
+            "gapM": 112.3,
             "rosterCount": 8
           },
           {
             "teamId": "NYK",
-            "payrollM": 172.3,
-            "gapM": 119.7,
-            "rosterCount": 7
-          },
-          {
-            "teamId": "PHI",
-            "payrollM": 183.4,
-            "gapM": 108.7,
-            "rosterCount": 9
-          },
-          {
-            "teamId": "HOU",
-            "payrollM": 184.5,
-            "gapM": 107.6,
-            "rosterCount": 8
-          },
-          {
-            "teamId": "IND",
             "payrollM": 191.4,
             "gapM": 100.6,
-            "rosterCount": 9
-          },
-          {
-            "teamId": "MIA",
-            "payrollM": 195,
-            "gapM": 97.1,
-            "rosterCount": 11
+            "rosterCount": 7
           },
           {
             "teamId": "DAL",
-            "payrollM": 207.7,
-            "gapM": 84.4,
-            "rosterCount": 10
-          },
-          {
-            "teamId": "POR",
-            "payrollM": 208.1,
-            "gapM": 84,
-            "rosterCount": 11
-          },
-          {
-            "teamId": "SAS",
-            "payrollM": 239,
-            "gapM": 53,
-            "rosterCount": 7
+            "payrollM": 193.2,
+            "gapM": 98.8,
+            "rosterCount": 9
           },
           {
             "teamId": "SAC",
-            "payrollM": 243.5,
-            "gapM": 48.6,
-            "rosterCount": 12
+            "payrollM": 204.8,
+            "gapM": 87.2,
+            "rosterCount": 13
+          },
+          {
+            "teamId": "POR",
+            "payrollM": 213.4,
+            "gapM": 78.7,
+            "rosterCount": 13
+          },
+          {
+            "teamId": "SAS",
+            "payrollM": 227.6,
+            "gapM": 64.4,
+            "rosterCount": 6
           },
           {
             "teamId": "ATL",
-            "payrollM": 275.8,
-            "gapM": 16.3,
+            "payrollM": 269.3,
+            "gapM": 22.7,
             "rosterCount": 10
           },
           {
             "teamId": "UTA",
-            "payrollM": 281.9,
-            "gapM": 10.2,
-            "rosterCount": 11
+            "payrollM": 270,
+            "gapM": 22.1,
+            "rosterCount": 10
           }
         ]
       },
       "market": {
         "daysRun": 30,
-        "signed": 179,
-        "offersTotal": 3620,
-        "premiumOffers": 2145,
+        "signed": 187,
+        "offersTotal": 3357,
+        "premiumOffers": 2119,
         "premiumSignings": {
           "n": 140,
-          "firstYearM": 3459.4
+          "firstYearM": 3330.2
         },
         "signingsByException": {
           "capSpace": {
             "n": 140,
-            "firstYearM": 3459.4
+            "firstYearM": 3330.2
+          },
+          "fullMLE": {
+            "n": 1,
+            "firstYearM": 14.7
           },
           "nonBird": {
-            "n": 28,
-            "firstYearM": 158.9
-          },
-          "earlyBird": {
-            "n": 3,
-            "firstYearM": 18.9
+            "n": 29,
+            "firstYearM": 156.8
           },
           "bird": {
+            "n": 5,
+            "firstYearM": 32.8
+          },
+          "earlyBird": {
             "n": 6,
-            "firstYearM": 35.2
+            "firstYearM": 33.4
           },
           "minimum": {
-            "n": 2,
-            "firstYearM": 9.6
+            "n": 6,
+            "firstYearM": 41.6
           }
         },
-        "unsignedAtEnd": 398,
+        "unsignedAtEnd": 397,
         "unsignedAtEndByBand": {
-          "70-74": 132,
-          "<70": 266
+          "70-74": 124,
+          "<70": 273
         }
       },
       "marketEnd": {
-        "belowFloorN": 18,
-        "belowFloorGapTotalM": 809,
-        "slotBlockedN": 3,
-        "slotBlockedGapM": 23.4,
+        "belowFloorN": 20,
+        "belowFloorGapTotalM": 844,
+        "slotBlockedN": 6,
+        "slotBlockedGapM": 53.2,
         "belowFloorTeams": [
           {
-            "teamId": "CHI",
-            "payrollM": 179.2,
-            "gapM": 112.9,
-            "rosterCount": 7
-          },
-          {
-            "teamId": "TOR",
-            "payrollM": 190.2,
-            "gapM": 101.9,
+            "teamId": "ORL",
+            "payrollM": 162.4,
+            "gapM": 129.6,
             "rosterCount": 9
           },
           {
-            "teamId": "NOP",
-            "payrollM": 200.5,
-            "gapM": 91.6,
+            "teamId": "MIN",
+            "payrollM": 206.8,
+            "gapM": 85.2,
             "rosterCount": 9
           },
           {
-            "teamId": "LAC",
-            "payrollM": 204.2,
-            "gapM": 87.9,
-            "rosterCount": 10
-          },
-          {
-            "teamId": "HOU",
-            "payrollM": 206.3,
-            "gapM": 85.7,
-            "rosterCount": 9
+            "teamId": "DEN",
+            "payrollM": 206.9,
+            "gapM": 85.1,
+            "rosterCount": 11
           },
           {
             "teamId": "DAL",
-            "payrollM": 207.7,
-            "gapM": 84.4,
+            "payrollM": 226.8,
+            "gapM": 65.2,
+            "rosterCount": 11
+          },
+          {
+            "teamId": "SAS",
+            "payrollM": 227.6,
+            "gapM": 64.4,
+            "rosterCount": 6
+          },
+          {
+            "teamId": "BOS",
+            "payrollM": 233.4,
+            "gapM": 58.6,
+            "rosterCount": 12
+          },
+          {
+            "teamId": "LAC",
+            "payrollM": 235,
+            "gapM": 57,
+            "rosterCount": 11
+          },
+          {
+            "teamId": "LAL",
+            "payrollM": 235,
+            "gapM": 57,
+            "rosterCount": 12
+          },
+          {
+            "teamId": "NYK",
+            "payrollM": 239.2,
+            "gapM": 52.9,
+            "rosterCount": 12
+          },
+          {
+            "teamId": "CLE",
+            "payrollM": 243.7,
+            "gapM": 48.3,
+            "rosterCount": 12
+          },
+          {
+            "teamId": "OKC",
+            "payrollM": 255.1,
+            "gapM": 36.9,
+            "rosterCount": 12
+          },
+          {
+            "teamId": "ATL",
+            "payrollM": 269.3,
+            "gapM": 22.7,
+            "rosterCount": 10
+          },
+          {
+            "teamId": "UTA",
+            "payrollM": 270,
+            "gapM": 22.1,
             "rosterCount": 10
           },
           {
             "teamId": "MEM",
-            "payrollM": 228.7,
-            "gapM": 63.3,
-            "rosterCount": 12
+            "payrollM": 273.7,
+            "gapM": 18.3,
+            "rosterCount": 15
           },
           {
-            "teamId": "SAS",
-            "payrollM": 245.1,
-            "gapM": 47,
-            "rosterCount": 8
+            "teamId": "BKN",
+            "payrollM": 277.4,
+            "gapM": 14.7,
+            "rosterCount": 16
           },
           {
-            "teamId": "LAL",
-            "payrollM": 256,
-            "gapM": 36.1,
+            "teamId": "TOR",
+            "payrollM": 284.8,
+            "gapM": 7.3,
+            "rosterCount": 15
+          },
+          {
+            "teamId": "DET",
+            "payrollM": 286.2,
+            "gapM": 5.8,
             "rosterCount": 14
+          },
+          {
+            "teamId": "HOU",
+            "payrollM": 287,
+            "gapM": 5,
+            "rosterCount": 15
+          },
+          {
+            "teamId": "SAC",
+            "payrollM": 287.8,
+            "gapM": 4.2,
+            "rosterCount": 15
           },
           {
             "teamId": "WAS",
-            "payrollM": 258.8,
-            "gapM": 33.3,
-            "rosterCount": 10
-          },
-          {
-            "teamId": "ATL",
-            "payrollM": 275.8,
-            "gapM": 16.3,
-            "rosterCount": 10
-          },
-          {
-            "teamId": "BOS",
-            "payrollM": 276.8,
-            "gapM": 15.3,
-            "rosterCount": 16
-          },
-          {
-            "teamId": "UTA",
-            "payrollM": 281.9,
-            "gapM": 10.2,
-            "rosterCount": 11
-          },
-          {
-            "teamId": "MIA",
-            "payrollM": 285,
-            "gapM": 7,
-            "rosterCount": 14
-          },
-          {
-            "teamId": "DEN",
-            "payrollM": 286.9,
-            "gapM": 5.1,
-            "rosterCount": 14
-          },
-          {
-            "teamId": "ORL",
-            "payrollM": 287.4,
-            "gapM": 4.6,
-            "rosterCount": 19
-          },
-          {
-            "teamId": "PHI",
-            "payrollM": 288.5,
-            "gapM": 3.5,
-            "rosterCount": 16
-          },
-          {
-            "teamId": "POR",
-            "payrollM": 289.2,
-            "gapM": 2.9,
-            "rosterCount": 12
+            "payrollM": 288.4,
+            "gapM": 3.7,
+            "rosterCount": 15
           }
         ]
       },
       "fill": {
-        "signed": 66,
-        "firstYearM": 285.4,
+        "signed": 61,
+        "firstYearM": 799.6,
         "byException": {
           "minimum": {
-            "n": 54,
-            "firstYearM": 237.2
+            "n": 47,
+            "firstYearM": 204.8
           },
           "capSpace": {
-            "n": 12,
-            "firstYearM": 48.2
+            "n": 14,
+            "firstYearM": 594.8
           }
         }
       },
       "shortfall": {
-        "teams": 15,
-        "totalM": 545.1
+        "teams": 6,
+        "totalM": 53.2
       },
       "end": {
-        "totalM": 8926.8,
-        "medianM": 292.2,
+        "totalM": 8974.9,
+        "medianM": 292.1,
         "p25M": 292.1,
-        "p75M": 300.1,
+        "p75M": 303.4,
         "minM": 292.1,
-        "maxM": 329.6,
+        "maxM": 350.6,
         "overTax": 0,
         "belowFloor": 0,
         "payrollsM": [
+          292.1,
+          292.1,
+          292.1,
+          317.7,
+          303.4,
+          292.1,
+          292.1,
+          324.5,
+          350.6,
+          303.6,
+          292.1,
+          292.1,
+          321.3,
+          292.1,
+          292.1,
+          292.1,
+          292.1,
           296.1,
           292.1,
-          329.6,
-          308.9,
-          292.1,
-          294.3,
-          309.2,
-          292.2,
-          292.1,
-          294.1,
-          293.5,
           292.1,
           292.1,
           292.1,
           292.1,
+          311.1,
+          292.1,
+          294.8,
+          310.7,
           292.1,
           292.1,
-          299.1,
-          292.1,
-          292.1,
-          292.1,
-          292.1,
-          308.3,
-          292.1,
-          307.6,
-          296,
-          303.6,
-          313.3,
-          292.1,
-          300.1
+          292.1
         ]
       },
       "newContracts": {
         "bird": {
-          "n": 41,
-          "firstYearM": 1074.9,
-          "avgYears": null
-        },
-        "earlyBird": {
-          "n": 7,
-          "firstYearM": 76.8,
+          "n": 38,
+          "firstYearM": 1041.6,
           "avgYears": null
         },
         "nonBird": {
-          "n": 35,
-          "firstYearM": 402.6,
+          "n": 39,
+          "firstYearM": 472.5,
+          "avgYears": null
+        },
+        "earlyBird": {
+          "n": 9,
+          "firstYearM": 79,
           "avgYears": null
         },
         "capSpace": {
-          "n": 152,
-          "firstYearM": 3507.6,
+          "n": 154,
+          "firstYearM": 3925,
+          "avgYears": null
+        },
+        "fullMLE": {
+          "n": 1,
+          "firstYearM": 14.7,
           "avgYears": null
         },
         "minimum": {
-          "n": 56,
-          "firstYearM": 246.8,
+          "n": 53,
+          "firstYearM": 246.4,
           "avgYears": null
         }
       },
       "starRetention": {
-        "expiring": 14,
+        "expiring": 13,
         "retained": 10
       },
-      "saveMB": 7.18,
+      "saveMB": 5.82,
       "trades": {
-        "inSeason": 8,
+        "inSeason": 5,
         "offseason": 0
       },
-      "waiverClaims": 5,
+      "waiverClaims": 1,
       "violations": 0
     }
   ]

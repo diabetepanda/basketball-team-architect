@@ -965,7 +965,13 @@ export function aiFillRosters(league: League, rng: Rng, opts: { autoUserTeam?: b
         // 用完就往下一檔掉（空間 → 中產 → 空間中產 → 底薪）。
         if (space >= Math.min(entry.askingSalary, gap)) {
           exception = 'capSpace';
-          firstYear = Math.min(entry.askingSalary, gap);
+          // 階段 7 經濟調校 v3：補滿階段可溢價簽約——缺口按剩餘名額均攤
+          // （gap／剩餘名額），球隊為守住底線願意多付錢（真實 NBA 球隊亦如此；
+          // 舊版只付要價，池子剩下的都是底薪球員，缺口永遠補不上、只能走補發）。
+          // 上限為缺口與空間（不超付），1 年約、次年要價回到能力定價，不產生棘輪。
+          const spotsLeft = Math.max(1, BALANCE.salary.rosterMaxRegular - standardCountOf(team));
+          const gapShare = Math.floor(gap / spotsLeft);
+          firstYear = Math.min(Math.max(entry.askingSalary, gapShare), gap, space);
         } else if (!overTax && !exceptionUsed(team, 'fullMLE')) {
           exception = 'fullMLE';
           firstYear = Math.min(entry.askingSalary, gap, midLevelAmount('fullMLE', league.currentSeason));
