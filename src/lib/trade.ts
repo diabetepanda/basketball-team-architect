@@ -1,0 +1,1380 @@
+/**
+ * 交易規則模組（階段 5）
+ * ============================================================
+ * 只做「合法性」，不管價值判斷（AI 估價／接受與否是另一模組的事）。
+ *
+ * 規則來源：2023 CBA 基本款，無 apron（依任務書）。
+ * 數值全部放 BALANCE.trade（見 src/config.ts）；以下數字是「待查核的初值」，
+ * 研究員查核後按研究檔修正並註明來源，不得在程式各處寫死。
+ *
+ * 涵蓋：
+ * - 薪資匹配：有薪資空間的隊伍，交易後薪資不超過薪資帽即可直接吸收；
+ *   超帽隊伍換入上限分級（換出 $0–$7.5M：200%＋$25 萬；$7.5M–$29M：
+ *   換出＋$750 萬；$29M 以上：125%＋$25 萬）；超稅隊伍一律 125%＋$25 萬。
+ *   換入／換出以當季年薪計，雙向合約不計。
+ * - TPE（交易特例）：可用來吸收別隊球員（吸收額度 ≤ TPE 金額），不能與
+ *   其他球員薪資合併使用（TPE 吸收的部分不計入薪資匹配，剩餘部分才按換出
+ *   薪資算匹配；絕不把 TPE 額度加進換出薪資），也不能用來簽自由球員。
+ * - 名單限制：例行賽 14–15 人標準＋最多 3 雙向；休賽期最多 21 人。
+ * - 交易限制：剛簽約自由球員（簽約後 3 個月或 12 月 15 日，取較晚者）、
+ *   剛交易來的球員 60 天內不得與其他球員合併換出、剛續約加薪 ≥20% 者
+ *   6 個月內不得交易、不可交易條款（no-trade clause）、交易截止日後
+ *   到總冠軍賽結束前不得交易。
+ * - Stepien 規則：交易後任一隊不得連續兩年沒有第一輪選秀權。
+ * - 選秀權保護與順延：保護觸發時順延下一年（最多順延年數放設定檔，
+ *   預設 2 年），到期後轉第二輪（convertsToSecondRound 為 true 時）。
+ *   選秀尚未上線（階段 6），年份到了的選秀權先作廢（status 'expired'）
+ *   並寫進異動紀錄；順位先用該隊當季戰績排名推算（pickSlotForTeam，
+ *   階段 6 會接上真正的選秀）。
+ *
+ * 資料模型（見 src/types.ts）：
+ * - DraftPick：currentTeamId 為現持有者（舊欄位 ownerTeamId 為別名）；
+ *   owedTeamId 記下「因保護尚未移交、未來應移交的球隊」，保護觸發順延時
+ *   靠它記住債權；status 為 held／used／expired／conveyed。
+ * - League.draftPicks 與 League.picks 同步（同一批物件）；舊存檔只有 picks
+ *   時由 normalizeLeagueTradeFields 回填。
+ * - TPE 放在 Team.tradeExceptions（舊存檔缺失時補 []）。
+ * - Contract 記錄 signedDate／acquiredViaTradeDate／extensionDate／
+ *   extensionRaisePct（舊存檔缺失時補 null，signedDate 由 signedOn 回填、
+ *   acquiredViaTradeDate 由 acquiredOn 回填）。
+ */
+import { BALANCE } from '../config.ts';
+import type {
+  Contract,
+  DraftPick,
+  DraftPickProtection,
+  DraftPickStatus,
+  HistoryRecord,
+  League,
+  Player,
+  Team,
+  TradeException,
+  TradeProposal,
+  Transaction,
+} from '../types.ts';
+import {
+  checkRosterLimits,
+  minimumSalary,
+  playerCurrentSalary,
+  playerIsExpired,
+  salaryCapForSeason,
+  taxLineForSeason,
+  teamPayrollForSeason,
+  yearsOfServiceOf,
+} from './salary.ts';
+import {
+  addDaysISO,
+  contractCurrentSalary,
+  displayName,
+  findContract,
+  findPlayer,
+  findTeam,
+  syncPlayerContractSnapshot,
+} from './personnelUtil.ts';
+import { scheduleDatesForYear } from './schedule.ts';
+
+// ------------------------------------------------------------------ 型別
+
+export interface TradeValidation {
+  ok: boolean;
+  violations: string[];
+}
+
+export interface TradeResult extends TradeValidation {
+  transaction: Transaction | null;
+}
+
+export interface DraftPickOverviewEntry {
+  id: string;
+  season: number;
+  round: 1 | 2;
+  originalTeamId: string;
+  currentTeamId: string;
+  /** 保護條件中文說明；無保護為 null */
+  protection: string | null;
+  status: DraftPickStatus;
+  owedTeamId: string | null;
+}
+
+export interface DraftPickOverviewTeam {
+  teamId: string;
+  picks: DraftPickOverviewEntry[];
+}
+
+export interface DraftPickSettleAction {
+  pickId: string;
+  action: 'rollover' | 'convert' | 'convey' | 'expire';
+  note: string;
+}
+
+// ------------------------------------------------------------------ 日期工具
+
+function parseDate(s: string): Date {
+  const [y, m, d] = s.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d));
+}
+
+function formatDate(dt: Date): string {
+  return dt.toISOString().slice(0, 10);
+}
+
+/** YYYY-MM-DD 加 N 個月（月底溢出時夾到該月最後一天，如 10/31＋3 個月＝1/31）。 */
+export function addMonthsISO(date: string, months: number): string {
+  const d = parseDate(date);
+  const day = d.getUTCDate();
+  d.setUTCDate(1);
+  d.setUTCMonth(d.getUTCMonth() + months);
+  const lastDay = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
+  d.setUTCDate(Math.min(day, lastDay));
+  return formatDate(d);
+}
+
+/** 兩日期相差天數（b − a；YYYY-MM-DD 字串可直接相減比較，但天數須經 UTC 換算）。 */
+export function daysBetween(a: string, b: string): number {
+  return Math.round((parseDate(b).getTime() - parseDate(a).getTime()) / 86_400_000);
+}
+
+function isValidDateString(s: unknown): s is string {
+  return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(parseDate(s).getTime());
+}
+
+// ------------------------------------------------------------------ 選秀權：讀取／正規化
+
+/** 選秀權清單（draftPicks 優先，退回 picks；不寫回，純讀取用）。 */
+export function draftPickList(league: League): DraftPick[] {
+  if (Array.isArray(league.draftPicks)) return league.draftPicks;
+  if (Array.isArray(league.picks)) return league.picks;
+  return [];
+}
+
+/** 舊字串保護（如 'top-4 protected'／'lottery protected'）解析為物件；
+ * 解析不出者視為無保護（舊資料無從得知條件，不憑空捏造）。 */
+export function parseProtectionString(s: string): DraftPickProtection | null {
+  const top = s.match(/top[-\s]?(\d+)/i);
+  if (top) {
+    return {
+      topN: Math.max(1, Math.min(30, Number(top[1]))),
+      rolloverYears: BALANCE.trade.protectionMaxRolloverYears,
+      convertsToSecondRound: /second/i.test(s),
+    };
+  }
+  if (/lottery/i.test(s)) {
+    return {
+      topN: 14,
+      rolloverYears: BALANCE.trade.protectionMaxRolloverYears,
+      convertsToSecondRound: /second/i.test(s),
+    };
+  }
+  return null;
+}
+
+/** 單張選秀權正規化（舊存檔相容；冪等操作）。
+ * - currentTeamId 缺失 → 由 ownerTeamId 回填，再由 originalTeamId 回填。
+ * - protection 字串 → 解析為物件；物件缺欄位 → 補預設值。
+ * - status 缺失／非法 → 'held'；owedTeamId 缺失時，若現持有者不是原屬球隊，
+ *   視為該持有者即受讓球隊（交易出去的選秀權，債權人就是現持有者）。 */
+export function normalizeDraftPick(raw: unknown): DraftPick {
+  if (!raw || typeof raw !== 'object') {
+    throw new Error('選秀權資料不是物件，無法讀入');
+  }
+  const r = raw as Record<string, unknown>;
+  if (typeof r.id !== 'string' || r.id.length === 0) {
+    throw new Error('選秀權缺少 id，無法讀入');
+  }
+  const originalTeamId = typeof r.originalTeamId === 'string' && r.originalTeamId.length > 0
+    ? r.originalTeamId
+    : typeof r.currentTeamId === 'string' ? r.currentTeamId
+      : typeof r.ownerTeamId === 'string' ? r.ownerTeamId : '';
+  if (originalTeamId.length === 0) {
+    throw new Error(`選秀權 ${r.id} 缺少 originalTeamId，無法讀入`);
+  }
+  const currentTeamId = typeof r.currentTeamId === 'string' && r.currentTeamId.length > 0
+    ? r.currentTeamId
+    : typeof r.ownerTeamId === 'string' && r.ownerTeamId.length > 0
+      ? r.ownerTeamId
+      : originalTeamId;
+  const season = typeof r.season === 'number' && Number.isFinite(r.season) ? Math.floor(r.season) : 0;
+  const round = r.round === 2 ? 2 : 1;
+  let protection: DraftPickProtection | string | null = null;
+  if (r.protection && typeof r.protection === 'object') {
+    const p = r.protection as Record<string, unknown>;
+    const topN = typeof p.topN === 'number' && Number.isFinite(p.topN)
+      ? Math.max(1, Math.min(30, Math.floor(p.topN)))
+      : null;
+    if (topN !== null) {
+      protection = {
+        topN,
+        rolloverYears: typeof p.rolloverYears === 'number' && Number.isFinite(p.rolloverYears)
+          ? Math.max(0, Math.floor(p.rolloverYears))
+          : BALANCE.trade.protectionMaxRolloverYears,
+        convertsToSecondRound: p.convertsToSecondRound === true,
+      };
+    }
+  } else if (typeof r.protection === 'string' && r.protection.length > 0) {
+    // 字串寫法原樣保留（不解析為物件）：估價模組 protectionFactor 讀字串，
+    // 交易模組讀取時以 parseProtectionString 即時解析（見 settleDraftPicksForSeason）。
+    protection = r.protection;
+  }
+  const status: DraftPickStatus = r.status === 'held' || r.status === 'used'
+    || r.status === 'expired' || r.status === 'conveyed' || r.status === 'forfeited'
+    ? r.status
+    : 'held';
+  const owedTeamId = typeof r.owedTeamId === 'string' && r.owedTeamId.length > 0
+    ? r.owedTeamId
+    : currentTeamId !== originalTeamId ? currentTeamId : null;
+  return {
+    id: r.id,
+    currentTeamId,
+    originalTeamId,
+    season,
+    round,
+    protection,
+    status,
+    owedTeamId,
+    rolloversUsed: typeof r.rolloversUsed === 'number' && Number.isFinite(r.rolloversUsed)
+      ? Math.max(0, Math.floor(r.rolloversUsed))
+      : 0,
+    ownerTeamId: currentTeamId,
+    // 有條件持有（保護／互換池／條件轉讓）的選秀權 tradeable 為 false
+    // （見 applyDraftPickOwnership）：持有中但不可直接交易；未指定時按
+    // status 補齊（held 可交易，其餘不可）。
+    tradeable: typeof r.tradeable === 'boolean' ? r.tradeable : status === 'held',
+  };
+}
+
+/** 聯盟交易相關欄位正規化（舊存檔相容；就地寫回並回傳 league）：
+ * - draftPicks／picks 二者取其一為準同步為同一陣列（皆空時留空陣列，不憑空產生；
+ *   開局 420 張由 createInitialDraftPicks／ensureDraftPicks 建出）。
+ * - 每張選秀權走 normalizeDraftPick；每隊 tradeExceptions 缺失補 []。
+ * - 合約的交易限制日期缺失時由舊欄位回填（與 salary.normalizeContract 同規則）。 */
+export function normalizeLeagueTradeFields(league: League): League {
+  const raw = (Array.isArray(league.draftPicks) && league.draftPicks.length > 0
+    ? league.draftPicks
+    : Array.isArray(league.picks) ? league.picks : []) as unknown[];
+  const picks = raw.map((p) => normalizeDraftPick(p));
+  league.picks = picks;
+  league.draftPicks = picks;
+  for (const t of league.teams ?? []) {
+    if (!Array.isArray(t.tradeExceptions)) t.tradeExceptions = [];
+    t.tradeExceptions = (t.tradeExceptions as unknown[])
+      .filter((e) => e && typeof e === 'object' && typeof (e as Record<string, unknown>).id === 'string')
+      .map((e) => {
+        const r = e as Record<string, unknown>;
+        return {
+          id: r.id as string,
+          teamId: typeof r.teamId === 'string' ? r.teamId : t.id,
+          amount: typeof r.amount === 'number' && Number.isFinite(r.amount) ? Math.max(0, Math.floor(r.amount)) : 0,
+          createdDate: typeof r.createdDate === 'string' ? r.createdDate : league.season.currentDate,
+          expiresDate: typeof r.expiresDate === 'string'
+            ? r.expiresDate
+            : addDaysISO(typeof r.createdDate === 'string' ? r.createdDate : league.season.currentDate, BALANCE.trade.tpeExpiryDays),
+          sourcePlayerId: typeof r.sourcePlayerId === 'string' ? r.sourcePlayerId : null,
+        } as TradeException;
+      });
+  }
+  for (const c of league.contracts ?? []) {
+    const rec = c as unknown as Record<string, unknown>;
+    if (typeof rec.signedDate !== 'string') {
+      rec.signedDate = typeof rec.signedOn === 'string' ? rec.signedOn : null;
+    }
+    if (typeof rec.acquiredViaTradeDate !== 'string') {
+      rec.acquiredViaTradeDate = typeof rec.acquiredOn === 'string' ? rec.acquiredOn : null;
+    }
+    if (typeof rec.extensionDate !== 'string') rec.extensionDate = null;
+    if (typeof rec.extensionRaisePct !== 'number') rec.extensionRaisePct = null;
+  }
+  return league;
+}
+
+/** 開局選秀權：每隊未來 draftPickFutureYears 年的首輪＋次輪（30 隊共 420 張），
+ * 現屬球隊預設為原屬球隊；傳入 ownership（研究檔 draft-picks-2026-27.json
+ * 的真實歸屬）時一併套用（見 applyDraftPickOwnershipToPicks），
+ * 未傳時維持預設原屬持有。 */
+export function createInitialDraftPicks(
+  teams: Team[],
+  startSeason: number,
+  ownership?: DraftPickOwnershipData,
+): DraftPick[] {
+  const years = BALANCE.trade.draftPickFutureYears;
+  const picks: DraftPick[] = [];
+  for (const t of teams) {
+    for (let y = startSeason; y < startSeason + years; y++) {
+      for (const round of [1, 2] as const) {
+        picks.push({
+          id: `PICK-${t.id}-${y}-R${round}`,
+          currentTeamId: t.id,
+          originalTeamId: t.id,
+          season: y,
+          round,
+          protection: null,
+          status: 'held',
+          owedTeamId: null,
+          rolloversUsed: 0,
+          ownerTeamId: t.id,
+          tradeable: true,
+        });
+      }
+    }
+  }
+  if (ownership) applyDraftPickOwnershipToPicks(picks, ownership);
+  return picks;
+}
+
+/** 聯盟尚無任何選秀權時補建開局 420 張（賽季為 currentSeason＋1 起 7 年），
+ * 並同步 league.picks／draftPicks 與各隊 draftPickIds；已有選秀權時不動。
+ * 傳入 ownership 時一併套用真實歸屬（見 createInitialDraftPicks）。 */
+export function ensureDraftPicks(league: League, ownership?: DraftPickOwnershipData): DraftPick[] {
+  normalizeLeagueTradeFields(league);
+  if (league.picks.length > 0) return league.picks;
+  const picks = createInitialDraftPicks(league.teams, league.currentSeason + 1, ownership);
+  league.picks = picks;
+  league.draftPicks = picks;
+  syncDraftPickIds(league);
+  return picks;
+}
+
+/** 依 league.picks 重建各隊 draftPickIds（只列 status 為 held 的選秀權）。 */
+export function syncDraftPickIds(league: League): void {
+  const heldByTeam = new Map<string, string[]>();
+  for (const p of draftPickList(league)) {
+    if (p.status !== 'held') continue;
+    const list = heldByTeam.get(p.currentTeamId) ?? [];
+    list.push(p.id);
+    heldByTeam.set(p.currentTeamId, list);
+  }
+  for (const t of league.teams) {
+    t.draftPickIds = heldByTeam.get(t.id) ?? [];
+  }
+}
+
+// ------------------------------------------------------------------ 真實選秀權歸屬套用（階段 5 整合）
+
+/** 研究檔 draft-picks-2026-27.json 的一筆歸屬（來源：RealGM NBA Future Drafts
+ * Detailed，2026-12-09 查核；專案內副本見 data/draft-picks-2026-27.json，
+ * 程式用資料模組見 src/lib/draftPickOwnershipData.ts，由
+ * scripts/generate-draft-pick-ownership.ts 自研究檔產生）。 */
+export interface DraftPickOwnershipEntry {
+  /** 選秀權原屬球隊（單一球隊代碼，如 'DAL'；互換池為 'A/B/C' 形式）。 */
+  origin: string;
+  /** 持有球隊；forfeited 時為 null。 */
+  holder: string | null;
+  /** 保護條件原文（如 '1-4'、'31-55'、'MIN 1-5'），無保護為 null。 */
+  protection: string | null;
+  type: 'own' | 'direct' | 'conditional' | 'swap' | 'pool' | 'forfeited';
+  note: string;
+}
+
+/** 研究檔的 teams 結構：team → year → round → entries。 */
+export type DraftPickOwnershipData = Record<string, Record<string, Record<string, DraftPickOwnershipEntry[]>>>;
+
+export interface DraftPickOwnershipCoverage {
+  firstRound: { total: number; real: number; default: number; forfeited: number; noData: number; skippedTraded: number };
+  secondRound: { total: number; real: number; default: number; forfeited: number; noData: number; skippedTraded: number };
+  /** 無資料可對照的格（原屬球隊的選秀權在研究檔中完全沒出現，維持預設原屬持有）。 */
+  noDataSlots: string[];
+  /** 已在遊戲中被交易過、故未覆寫的選秀權 id。 */
+  skippedTradedPickIds: string[];
+}
+
+/** 研究檔的舊球隊代碼 → 專案代碼（RealGM 用 UTH／BRK，專案用 UTA／BKN）。 */
+function normalizeOwnershipTeamCode(code: string): string {
+  if (code === 'UTH') return 'UTA';
+  if (code === 'BRK') return 'BKN';
+  return code;
+}
+
+/** 保護條件原文 → 機器可用的保護物件；無法解析者回傳原文（字串形式保留，
+ * 供總覽顯示；結算時視為無保護，見 settleDraftPicksForSeason）。
+ * 可解析者只有「前 N 順位保護」一種寫法（'1-N'、可帶球隊前綴 'MIN 1-5'、
+ * 可帶年份 '1-5 in 2027/2028/2029'）；次輪區間保護（'31-55'，保護的是
+ * 31–55 順位區間、非前 N）與多方條件（'LAC 1-16; PHI 9-30'）皆保留原文。
+ * convertsToSecondRound 一律 false：研究檔的轉二輪案例（例：DEN 給 OKC，
+ * 未兌現時改給「另一支」2029 二輪）轉的是別支籤，不是本支籤，
+ * 本模型無法表達，列為階段 6 選秀結算的已知限制（見 phase5-design.md）。 */
+export function parseOwnershipProtection(
+  protection: string | null,
+): DraftPickProtection | string | null {
+  if (protection === null) return null;
+  const m = protection.match(/^(?:[A-Z]{3}\s+)?1(?:-(\d+))?(?:\s+in\s+\d{4}(?:\/\d{4})*)?$/);
+  if (m) {
+    return {
+      topN: m[1] ? Math.max(1, Math.min(30, Number(m[1]))) : 1,
+      rolloverYears: BALANCE.trade.protectionMaxRolloverYears,
+      convertsToSecondRound: false,
+    };
+  }
+  return protection;
+}
+
+/** 多方條件／互換池的簡短中文說明（寫入 protection 字串，供總覽顯示）。 */
+function conditionalSummary(entries: DraftPickOwnershipEntry[]): string {
+  const parts: string[] = [];
+  for (const e of entries) {
+    if (!e.origin.includes('/')) continue;
+    const kind = e.type === 'swap' ? '互換權' : e.type === 'pool' ? '互換池' : '條件轉讓';
+    parts.push(`${kind} ${e.origin}（${e.holder ?? '無人'}相關${e.protection ? `，保護 ${e.protection}` : ''}）`);
+  }
+  if (parts.length === 0) {
+    const holders = [...new Set(entries.map((e) => e.holder ?? '無'))].join('／');
+    parts.push(`多方條件轉讓（${holders}，依順位決定，見研究檔）`);
+  }
+  return parts.join('；');
+}
+
+interface OwnershipTarget {
+  currentTeamId: string;
+  owedTeamId: string | null;
+  protection: DraftPickProtection | string | null;
+  status: DraftPickStatus;
+  tradeable: boolean;
+  /** 分類：real＝按真實歸屬、default＝預設原屬持有、forfeited＝沒收、noData＝無資料 */
+  kind: 'real' | 'default' | 'forfeited' | 'noData';
+}
+
+/**
+ * 由研究檔歸屬算出某支選秀權的目標狀態（純函式，不寫回）。
+ * 映射規則（見 phase5-design.md §3）：
+ * - 沒收（任一 single-origin entry 為 forfeited）：status 'forfeited'，
+ *   不可交易（IND 2029 首輪縱有「給 LAC」的直送條目，仍以沒收為準）。
+ * - 單一 origin 的 direct／conditional：現持有者＝holder（direct 無保護者
+ *   tradeable true；有保護／條件者 tradeable false，保護條件解析後寫入）。
+ * - 單一 origin 的 own：預設原屬持有。
+ * - 互換池／多方條件（pool／swap／多個 single 條目並存，例：SAS 2027 首輪
+ *   同時欠 OKC 與 SAC）：不預判贏家，現持有者維持原屬球隊、
+ *   tradeable false、protection 寫入條件摘要字串。
+ * - 研究檔完全沒提及該原屬球隊的選秀權（共 9 格）：noData，維持預設。
+ */
+function ownershipTargetFor(
+  originalTeamId: string,
+  season: number,
+  round: 1 | 2,
+  entries: DraftPickOwnershipEntry[],
+): OwnershipTarget {
+  const def: OwnershipTarget = {
+    currentTeamId: originalTeamId, owedTeamId: null, protection: null,
+    status: 'held', tradeable: true, kind: 'default',
+  };
+  const mentioning = entries.filter((e) => e.origin.split('/').map(normalizeOwnershipTeamCode).includes(originalTeamId));
+  if (mentioning.length === 0) return { ...def, kind: 'noData' };
+  const singles = mentioning.filter((e) => !e.origin.includes('/'));
+  if (singles.some((e) => e.type === 'forfeited')) {
+    return {
+      currentTeamId: originalTeamId, owedTeamId: null, protection: null,
+      status: 'forfeited', tradeable: false, kind: 'forfeited',
+    };
+  }
+  const pools = mentioning.filter((e) => e.origin.includes('/'));
+  if (singles.length === 0) {
+    // 只有互換池：不預判贏家，有條件持有。
+    return {
+      currentTeamId: originalTeamId, owedTeamId: null,
+      protection: conditionalSummary(pools), status: 'held', tradeable: false, kind: 'real',
+    };
+  }
+  if (singles.length > 1) {
+    // 多個 single 條目並存（多方條件轉讓）：不預判，維持原屬、有條件持有。
+    return {
+      currentTeamId: originalTeamId, owedTeamId: null,
+      protection: conditionalSummary(mentioning), status: 'held', tradeable: false, kind: 'real',
+    };
+  }
+  const single = singles[0] as DraftPickOwnershipEntry;
+  const holder = single.holder ? normalizeOwnershipTeamCode(single.holder) : originalTeamId;
+  const parsed = parseOwnershipProtection(single.protection);
+  if (single.type === 'own' && holder === originalTeamId) {
+    // 自家未交易；但若同時在互換池中，仍為有條件持有。
+    if (pools.length > 0) {
+      return {
+        currentTeamId: originalTeamId, owedTeamId: null,
+        protection: conditionalSummary(pools), status: 'held', tradeable: false, kind: 'real',
+      };
+    }
+    return def;
+  }
+  // direct／conditional／swap（single）：歸屬給 holder；有保護或附互換池者不可直接交易。
+  const conditional = single.type !== 'direct' || parsed !== null || pools.length > 0;
+  return {
+    currentTeamId: holder,
+    owedTeamId: holder !== originalTeamId ? holder : null,
+    protection: parsed ?? (pools.length > 0 ? conditionalSummary(pools) : null),
+    status: 'held',
+    tradeable: !conditional,
+    kind: 'real',
+  };
+}
+
+/**
+ * 把研究檔的真實選秀權歸屬套用到一批選秀權（就地寫回，回傳覆蓋率）。
+ * 冪等：目標狀態只由（原屬球隊、年份、輪次）＋研究檔決定，重複套用結果相同；
+ * 已在遊戲中被交易過的選秀權（currentTeamId 既非原屬、亦非目標持有者）
+ * 不覆寫，計入 skippedTraded；非 held 狀態者（已結算／已沒收）不動，
+ * 覆蓋率仍按目標狀態分類計算。
+ */
+export function applyDraftPickOwnershipToPicks(
+  picks: DraftPick[],
+  ownership: DraftPickOwnershipData,
+): DraftPickOwnershipCoverage {
+  // 索引：(year, round) → entries（origin／holder 代碼正規化後）。
+  const bySlot = new Map<string, DraftPickOwnershipEntry[]>();
+  for (const teamKey of Object.keys(ownership)) {
+    const years = ownership[teamKey] ?? {};
+    for (const year of Object.keys(years)) {
+      const rounds = years[year] ?? {};
+      for (const round of Object.keys(rounds)) {
+        const key = `${year}-R${round}`;
+        const list = bySlot.get(key) ?? [];
+        for (const e of rounds[round] ?? []) {
+          list.push({
+            origin: e.origin.split('/').map(normalizeOwnershipTeamCode).join('/'),
+            holder: e.holder ? normalizeOwnershipTeamCode(e.holder) : null,
+            protection: e.protection,
+            type: e.type,
+            note: e.note,
+          });
+        }
+        bySlot.set(key, list);
+      }
+    }
+  }
+  const coverage: DraftPickOwnershipCoverage = {
+    firstRound: { total: 0, real: 0, default: 0, forfeited: 0, noData: 0, skippedTraded: 0 },
+    secondRound: { total: 0, real: 0, default: 0, forfeited: 0, noData: 0, skippedTraded: 0 },
+    noDataSlots: [],
+    skippedTradedPickIds: [],
+  };
+  for (const pick of picks) {
+    const bucket = pick.round === 1 ? coverage.firstRound : coverage.secondRound;
+    bucket.total += 1;
+    const entries = bySlot.get(`${pick.season}-R${pick.round}`) ?? [];
+    const target = ownershipTargetFor(pick.originalTeamId, pick.season, pick.round, entries);
+    if (target.kind === 'forfeited') bucket.forfeited += 1;
+    else if (target.kind === 'real') bucket.real += 1;
+    else if (target.kind === 'noData') {
+      bucket.noData += 1;
+      coverage.noDataSlots.push(`${pick.originalTeamId} ${pick.season} R${pick.round}`);
+    } else bucket.default += 1;
+    if (pick.status !== 'held') continue; // 已結算／已沒收者不動
+    const tradedAway = pick.currentTeamId !== pick.originalTeamId
+      && pick.currentTeamId !== target.currentTeamId;
+    if (tradedAway) {
+      bucket.skippedTraded += 1;
+      coverage.skippedTradedPickIds.push(pick.id);
+      continue;
+    }
+    pick.currentTeamId = target.currentTeamId;
+    pick.ownerTeamId = target.currentTeamId;
+    pick.owedTeamId = target.owedTeamId;
+    pick.protection = target.protection;
+    pick.status = target.status;
+    pick.tradeable = target.tradeable;
+  }
+  return coverage;
+}
+
+/** 把真實選秀權歸屬套用到聯盟（正規化 → 套用 → 同步各隊 draftPickIds）。 */
+export function applyDraftPickOwnership(
+  league: League,
+  ownership: DraftPickOwnershipData,
+): DraftPickOwnershipCoverage {
+  normalizeLeagueTradeFields(league);
+  const coverage = applyDraftPickOwnershipToPicks(draftPickList(league), ownership);
+  syncDraftPickIds(league);
+  return coverage;
+}
+
+// ------------------------------------------------------------------ TPE
+
+/** 某隊持有的交易特例（未排序；含已到期者，呼叫端自行過濾）。 */
+export function teamTradeExceptions(league: League, teamId: string): TradeException[] {
+  const team = findTeam(league, teamId);
+  if (!team) return [];
+  return Array.isArray(team.tradeExceptions) ? team.tradeExceptions : [];
+}
+
+export function findTradeException(
+  league: League,
+  teamId: string,
+  tpeId: string,
+): TradeException | undefined {
+  return teamTradeExceptions(league, teamId).find((e) => e.id === tpeId);
+}
+
+/** 移除全聯盟已到期的 TPE（expiresDate < date 當天仍可用，隔天才移除），回傳移除清單。 */
+export function removeExpiredTradeExceptions(league: League, date: string): TradeException[] {
+  const removed: TradeException[] = [];
+  for (const t of league.teams) {
+    if (!Array.isArray(t.tradeExceptions)) continue;
+    const kept: TradeException[] = [];
+    for (const e of t.tradeExceptions) {
+      if (e.expiresDate < date) removed.push(e);
+      else kept.push(e);
+    }
+    t.tradeExceptions = kept;
+  }
+  return removed;
+}
+
+/**
+ * TPE 不能用來簽自由球員（只能用來吸收別隊球員）。
+ * 本函式是該規則的唯一入口：永遠回傳不通過，供自由球員模組／UI 在有人
+ * 試圖以 TPE 簽人時呼叫，訊息即為拒絕原因。
+ */
+export function validateTpeFreeAgentSigning(
+  _league: League,
+  teamId: string,
+): TradeValidation {
+  return {
+    ok: false,
+    violations: [
+      `交易特例（TPE）不能用來簽自由球員：${teamId} 的交易特例只能用來吸收別隊球員（交易），不能作為簽約自由球員的薪資空間或例外`,
+    ],
+  };
+}
+
+// ------------------------------------------------------------------ 薪資
+
+/** 球員當季年薪（交易用；雙向合約不計為 0；合約已到期者為 0）。
+ * 優先讀正規合約 salaryByYear[0]，其次讀球員快照，無資料時以該年資底薪估算。 */
+export function playerTradeSalary(league: League, player: Player): number {
+  if (playerIsExpired(player)) return 0;
+  const contract = findContract(league, player.id);
+  if (contract) return contractCurrentSalary(contract);
+  const snap = playerCurrentSalary(player);
+  if (snap !== null) return snap;
+  return minimumSalary(yearsOfServiceOf(player, league.currentSeason));
+}
+
+/** 該球員對所屬球隊是否為雙向合約（雙向合約不計薪資、不佔標準名單）。 */
+export function isTwoWayPlayer(league: League, player: Player): boolean {
+  const team = player.teamId ? findTeam(league, player.teamId) : undefined;
+  if (team && (team.twoWayIds ?? []).includes(player.id)) return true;
+  const contract = findContract(league, player.id);
+  return contract?.type === 'twoWay';
+}
+
+/** 薪資匹配上限（超帽球隊；待查核初值，見 BALANCE.trade）：
+ * 換出 $0–$7.5M：200%＋$25 萬；$7.5M–$29M：換出＋$750 萬；
+ * $29M 以上：125%＋$25 萬；超稅球隊一律 125%＋$25 萬。 */
+export function maxIncomingSalary(outgoing: number, overTax: boolean): number {
+  const t = BALANCE.trade;
+  if (overTax) {
+    return Math.floor(outgoing * t.salaryMatchOverTaxPct) + t.salaryMatchOverTaxPlus;
+  }
+  if (outgoing <= t.salaryMatchTier1Max) {
+    return Math.floor(outgoing * t.salaryMatchTier1Pct) + t.salaryMatchTier1Plus;
+  }
+  if (outgoing <= t.salaryMatchTier2Max) {
+    return outgoing + t.salaryMatchTier2Plus;
+  }
+  return Math.floor(outgoing * t.salaryMatchTier3Pct) + t.salaryMatchTier3Plus;
+}
+
+// ------------------------------------------------------------------ 選秀順位推算
+
+/** 某隊當季選秀順位推算（階段 6 會接上真正的選秀）：
+ * 依當季戰績排名，勝率最低者為第 1 順位；勝率相同時勝場少者居前，
+ * 再相同時以球隊 id 排序（確定性）。戰績來源優先讀
+ * league.season.standings，缺失時讀 Team.wins／losses。 */
+export function pickSlotForTeam(league: League, teamId: string): number {
+  const rows = league.teams.map((t) => {
+    const s = league.season.standings?.[t.id];
+    const wins = s ? s.wins : t.wins;
+    const losses = s ? s.losses : t.losses;
+    const games = wins + losses;
+    return { teamId: t.id, wins, winPct: games > 0 ? wins / games : 0.5 };
+  });
+  rows.sort((a, b) => {
+    if (a.winPct !== b.winPct) return a.winPct - b.winPct;
+    if (a.wins !== b.wins) return a.wins - b.wins;
+    return a.teamId < b.teamId ? -1 : a.teamId > b.teamId ? 1 : 0;
+  });
+  const idx = rows.findIndex((r) => r.teamId === teamId);
+  return idx === -1 ? rows.length : idx + 1;
+}
+
+/** 保護條件中文說明（總覽／紀錄用）；無保護為 null。
+ * 字串寫法若解析不出 top-N（例：互換池說明「互換池 OKC/DEN/TOR…」、
+ * 次輪區間保護「31-55」），原樣回傳字串本身，讓總覽看得到條件文字；
+ * 只有解析得出者才轉為制式說明。 */
+export function protectionDescription(
+  protection: DraftPickProtection | string | null,
+  rolloversUsed = 0,
+): string | null {
+  if (typeof protection === 'string') {
+    const p = parseProtectionString(protection);
+    if (!p) return protection;
+    return `前 ${p.topN} 順位保護（可順延 ${p.rolloverYears} 年，已順延 ${rolloversUsed} 年，${
+      p.convertsToSecondRound ? '順延到期轉第二輪' : '順延到期直接移交'
+    }）`;
+  }
+  if (!protection) return null;
+  return `前 ${protection.topN} 順位保護（可順延 ${protection.rolloverYears} 年，已順延 ${rolloversUsed} 年，${
+    protection.convertsToSecondRound ? '順延到期轉第二輪' : '順延到期直接移交'
+  }）`;
+}
+
+/** 選秀權總覽：每隊擁有的選秀權（status 為 held 者，含別隊原屬的選秀權與保護條件），
+ * 依球隊 id、再依年份、輪次、原屬球隊排序。 */
+export function getDraftPickOverview(league: League): DraftPickOverviewTeam[] {
+  const byTeam = new Map<string, DraftPickOverviewEntry[]>();
+  for (const t of league.teams) byTeam.set(t.id, []);
+  for (const p of draftPickList(league)) {
+    if (p.status !== 'held') continue;
+    const list = byTeam.get(p.currentTeamId);
+    if (!list) continue;
+    list.push({
+      id: p.id,
+      season: p.season,
+      round: p.round,
+      originalTeamId: p.originalTeamId,
+      currentTeamId: p.currentTeamId,
+      protection: protectionDescription(p.protection, p.rolloversUsed ?? 0),
+      status: p.status,
+      owedTeamId: p.owedTeamId ?? null,
+    });
+  }
+  return league.teams
+    .map((t) => t.id)
+    .sort()
+    .map((teamId) => ({
+      teamId,
+      picks: (byTeam.get(teamId) ?? []).sort((a, b) => {
+        if (a.season !== b.season) return a.season - b.season;
+        if (a.round !== b.round) return a.round - b.round;
+        return a.originalTeamId < b.originalTeamId ? -1 : 1;
+      }),
+    }));
+}
+
+// ------------------------------------------------------------------ 交易截止日
+
+/** 某賽季的交易截止日（schedule.ts，隨年份平移）。 */
+export function tradeDeadlineForYear(year: number): string {
+  return scheduleDatesForYear(year).tradeDeadline;
+}
+
+/** 休賽期類階段（交易截止日規則下視為「已可交易」）。 */
+const OFFSEASON_PHASES = new Set(['offseason', 'draft', 'freeAgency', 'summerLeague', 'preseason']);
+
+/** 該日期是否落在「交易截止日後到總冠軍賽結束前」的禁交易區間。
+ * 截止日當天仍可交易；截止日之後、階段尚未進入休賽期者皆禁。 */
+export function isTradeDeadlineBlocked(league: League, date: string): boolean {
+  const deadline = tradeDeadlineForYear(league.currentSeason);
+  if (date <= deadline) return false;
+  return !OFFSEASON_PHASES.has(league.season.phase);
+}
+
+// ------------------------------------------------------------------ validateTrade
+
+/** 交易限制：剛簽約自由球員的解禁日（簽約後 3 個月與 12 月 15 日取較晚者）。
+ * 12 月 15 日取簽約所屬賽季的該日（7–12 月簽約取當年，1–6 月簽約取前一年 12 月）。 */
+export function freeAgentTradeUnlockDate(signedDate: string): string {
+  const [y, m] = signedDate.split('-').map(Number);
+  const seasonYear = m >= 7 ? y : y - 1;
+  const dec15 = `${seasonYear}-${BALANCE.trade.freeAgentTradeBlockMonthDay}`;
+  const plusMonths = addMonthsISO(signedDate, BALANCE.trade.freeAgentTradeBlockMonths);
+  return dec15 > plusMonths ? dec15 : plusMonths;
+}
+
+export function validateTrade(
+  league: League,
+  proposal: TradeProposal,
+  date: string,
+): TradeValidation {
+  const violations: string[] = [];
+  const fmt = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
+  const seasonYear = league.currentSeason;
+
+  if (!isValidDateString(date)) {
+    violations.push(`交易日期格式不正確：${date}，須為 YYYY-MM-DD`);
+    return { ok: false, violations };
+  }
+  const fromTeam = findTeam(league, proposal.fromTeamId);
+  const toTeam = findTeam(league, proposal.toTeamId);
+  if (!fromTeam) violations.push(`交易球隊不存在：${proposal.fromTeamId}`);
+  if (!toTeam) violations.push(`交易球隊不存在：${proposal.toTeamId}`);
+  if (proposal.fromTeamId === proposal.toTeamId) {
+    violations.push('交易雙方不能是同一隊：fromTeamId 與 toTeamId 相同');
+  }
+  if (!fromTeam || !toTeam) return { ok: false, violations };
+
+  const fromPlayers = proposal.fromPlayers ?? [];
+  const toPlayers = proposal.toPlayers ?? [];
+  const fromPicks = proposal.fromPicks ?? [];
+  const toPicks = proposal.toPicks ?? [];
+  const fromTpeId = proposal.fromTpeId ?? null;
+  const toTpeId = proposal.toTpeId ?? null;
+
+  // 雙方至少要出一樣東西（球員／選秀權／TPE 使用皆算）
+  const fromOfferCount = fromPlayers.length + fromPicks.length + (fromTpeId ? 1 : 0);
+  const toOfferCount = toPlayers.length + toPicks.length + (toTpeId ? 1 : 0);
+  if (fromOfferCount === 0) violations.push(`${fromTeam.id} 沒有提出任何籌碼（球員、選秀權或交易特例皆無）`);
+  if (toOfferCount === 0) violations.push(`${toTeam.id} 沒有提出任何籌碼（球員、選秀權或交易特例皆無）`);
+
+  // 同一球員／選秀權不得出現在雙方
+  for (const id of fromPlayers) {
+    if (toPlayers.includes(id)) violations.push(`球員 ${id} 同時出現在交易雙方`);
+  }
+  for (const id of fromPicks) {
+    if (toPicks.includes(id)) violations.push(`選秀權 ${id} 同時出現在交易雙方`);
+  }
+  if (new Set(fromPlayers).size !== fromPlayers.length) violations.push(`${fromTeam.id} 的球員名單有重複`);
+  if (new Set(toPlayers).size !== toPlayers.length) violations.push(`${toTeam.id} 的球員名單有重複`);
+  if (new Set(fromPicks).size !== fromPicks.length) violations.push(`${fromTeam.id} 的選秀權名單有重複`);
+  if (new Set(toPicks).size !== toPicks.length) violations.push(`${toTeam.id} 的選秀權名單有重複`);
+
+  // 球員存在與歸屬
+  const playerById = new Map(league.players.map((p) => [p.id, p]));
+  const checkPlayers = (ids: string[], team: Team, side: string): Player[] => {
+    const out: Player[] = [];
+    for (const id of ids) {
+      const p = playerById.get(id);
+      if (!p) {
+        violations.push(`球員不存在：${id}（${side}）`);
+        continue;
+      }
+      if (p.teamId !== team.id) {
+        violations.push(
+          `球員歸屬不符：${displayName(p)}（${id}）目前屬於 ${p.teamId ?? '自由球員'}，不在 ${team.id} 隊上，不能由 ${team.id} 交易出去`,
+        );
+        continue;
+      }
+      out.push(p);
+    }
+    return out;
+  };
+  const fromPlayerObjs = checkPlayers(fromPlayers, fromTeam, 'from');
+  const toPlayerObjs = checkPlayers(toPlayers, toTeam, 'to');
+
+  // 選秀權存在、歸屬與狀態
+  const pickById = new Map(draftPickList(league).map((p) => [p.id, p]));
+  const checkPicks = (ids: string[], team: Team): DraftPick[] => {
+    const out: DraftPick[] = [];
+    for (const id of ids) {
+      const p = pickById.get(id);
+      if (!p) {
+        violations.push(`選秀權不存在：${id}`);
+        continue;
+      }
+      if (p.currentTeamId !== team.id) {
+        violations.push(`選秀權歸屬不符：${id}（${p.season} 年第 ${p.round} 輪，原屬 ${p.originalTeamId}）目前由 ${p.currentTeamId} 持有，不在 ${team.id} 手上`);
+        continue;
+      }
+      if (p.status !== 'held') {
+        violations.push(`選秀權不能交易：${id}（${p.season} 年第 ${p.round} 輪）狀態為「${p.status}」，只有持有中（held）的選秀權可以交易`);
+        continue;
+      }
+      if (p.tradeable === false) {
+        violations.push(`選秀權不能直接交易：${id}（${p.season} 年第 ${p.round} 輪，原屬 ${p.originalTeamId}）為有條件持有（保護／互換池／條件轉讓，歸屬須待選秀順位確定，不可當成無條件可交易的首輪）`);
+        continue;
+      }
+      out.push(p);
+    }
+    return out;
+  };
+  const fromPickObjs = checkPicks(fromPicks, fromTeam);
+  const toPickObjs = checkPicks(toPicks, toTeam);
+
+  // TPE 存在、歸屬、未到期、有額度
+  const checkTpe = (tpeId: string | null, team: Team): TradeException | null => {
+    if (!tpeId) return null;
+    const tpe = findTradeException(league, team.id, tpeId);
+    if (!tpe) {
+      violations.push(`交易特例不存在：${tpeId} 不屬於 ${team.id}`);
+      return null;
+    }
+    if (tpe.amount <= 0) violations.push(`交易特例已用完：${tpeId}（${team.id}）剩餘額度為 ${fmt(tpe.amount)}`);
+    if (date > tpe.expiresDate) {
+      violations.push(`交易特例已到期：${tpeId}（${team.id}）已於 ${tpe.expiresDate} 到期（一年期），不能再使用`);
+    }
+    return tpe;
+  };
+  const fromTpe = checkTpe(fromTpeId, fromTeam);
+  const toTpe = checkTpe(toTpeId, toTeam);
+
+  // 交易截止日：截止日後到總冠軍賽結束前不能交易
+  if (isTradeDeadlineBlocked(league, date)) {
+    violations.push(
+      `交易截止日已過：${tradeDeadlineForYear(seasonYear)} 之後到總冠軍賽結束前不能交易（目前階段：${league.season.phase}，交易日 ${date}；須等到休賽期）`,
+    );
+  }
+
+  // 個別球員的交易限制（NTC／剛簽約／剛續約加薪／剛交易合併／合約到期）
+  const checkPlayerRestrictions = (players: Player[], team: Team): void => {
+    const packageSize = players.length;
+    for (const p of players) {
+      const c: Contract | undefined = findContract(league, p.id);
+      const label = `${displayName(p)}（${p.id}）`;
+      if (c?.noTradeClause) {
+        violations.push(`不可交易條款：${label} 的合約有不可交易條款（no-trade clause），不得被交易`);
+      }
+      if (playerIsExpired(p)) {
+        violations.push(`合約已到期：${label} 的合約已到期（目前為自由球員狀態），不能交易`);
+      }
+      const signedDate = c?.signedDate ?? c?.signedOn ?? null;
+      if (signedDate) {
+        const unlock = freeAgentTradeUnlockDate(signedDate);
+        if (date < unlock) {
+          violations.push(
+            `剛簽約限制：${label} 於 ${signedDate} 簽約，簽約後 3 個月或 12 月 15 日之前不能交易（取較晚者），解禁日為 ${unlock}，交易日 ${date} 尚在限制期內`,
+          );
+        }
+      }
+      const extDate = c?.extensionDate ?? null;
+      const extRaise = typeof c?.extensionRaisePct === 'number' ? c.extensionRaisePct : null;
+      if (extDate && extRaise !== null && extRaise >= BALANCE.trade.extensionTradeBlockRaisePct) {
+        const unlock = addMonthsISO(extDate, BALANCE.trade.extensionTradeBlockMonths);
+        if (date < unlock) {
+          violations.push(
+            `剛續約限制：${label} 於 ${extDate} 續約且加薪 ${Math.round(extRaise * 100)}%（≥20%），續約後 ${BALANCE.trade.extensionTradeBlockMonths} 個月內不能交易，解禁日為 ${unlock}，交易日 ${date} 尚在限制期內`,
+          );
+        }
+      }
+      const acquiredDate = c?.acquiredViaTradeDate ?? c?.acquiredOn ?? null;
+      if (acquiredDate && packageSize >= 2) {
+        const days = daysBetween(acquiredDate, date);
+        if (days < BALANCE.trade.acquiredTradeBlockDays) {
+          violations.push(
+            `剛交易合併限制：${label} 於 ${acquiredDate} 才經交易取得，${BALANCE.trade.acquiredTradeBlockDays} 天內不能與其他球員合併成一包換出（取得後僅 ${days} 天；單獨換出可以，但 ${team.id} 本次一併送出 ${packageSize} 名球員）`,
+          );
+        }
+      }
+    }
+  };
+  checkPlayerRestrictions(fromPlayerObjs, fromTeam);
+  checkPlayerRestrictions(toPlayerObjs, toTeam);
+
+  // 薪資匹配（雙向合約不計；TPE 吸收的部分不計入匹配，剩餘部分才按換出薪資算）
+  const salaryOf = (players: Player[]): number =>
+    players.reduce((sum, p) => sum + (isTwoWayPlayer(league, p) ? 0 : playerTradeSalary(league, p)), 0);
+  const checkSalary = (
+    team: Team,
+    outgoingPlayers: Player[],
+    incomingPlayers: Player[],
+    tpe: TradeException | null,
+  ): void => {
+    const outgoing = salaryOf(outgoingPlayers);
+    const incoming = salaryOf(incomingPlayers);
+    if (incoming === 0) return;
+    const payroll = teamPayrollForSeason(team, league.players, seasonYear, league.contracts).payroll;
+    const cap = salaryCapForSeason(seasonYear);
+    const tax = taxLineForSeason(seasonYear);
+    const tpeAmount = tpe ? tpe.amount : 0;
+    const toMatch = Math.max(0, incoming - tpeAmount);
+    if (toMatch === 0) return; // 全數由 TPE 吸收，不須薪資匹配
+    if (tpe && incoming > tpeAmount) {
+      // TPE 不能與換出薪資合併：剩餘部分只按換出薪資算匹配（見下方），不把 TPE 額度加進去。
+    }
+    if (payroll <= cap) {
+      // 有薪資空間：交易後薪資不超過薪資帽即可直接吸收（TPE 吸收的部分不佔空間檢查）。
+      const after = payroll - outgoing + toMatch;
+      if (after > cap) {
+        violations.push(
+          `薪資空間不足：${team.id} 交易後總薪資 ${fmt(after)} 超過薪資帽 ${fmt(cap)}（目前總薪資 ${fmt(payroll)}，送出 ${fmt(outgoing)}，換入 ${fmt(incoming)}${
+            tpe ? `，其中 ${fmt(Math.min(incoming, tpeAmount))} 由交易特例吸收` : ''
+          }）`,
+        );
+      }
+    } else {
+      // 超帽：分級匹配（超稅隊伍一律 125%＋$25 萬）
+      const overTax = payroll > tax;
+      const maxIn = maxIncomingSalary(outgoing, overTax);
+      if (toMatch > maxIn) {
+        const tier = overTax
+          ? '超稅球隊一律 125%＋$250,000'
+          : outgoing <= BALANCE.trade.salaryMatchTier1Max
+            ? '換出 $0–$7.5M：200%＋$250,000'
+            : outgoing <= BALANCE.trade.salaryMatchTier2Max
+              ? '換出 $7.5M–$29M：換出＋$7,500,000'
+              : '換出 $29M 以上：125%＋$250,000';
+        violations.push(
+          `薪資匹配不符：${team.id} 換入 ${fmt(toMatch)} 超過上限 ${fmt(maxIn)}（${tier}；換出 ${fmt(outgoing)}，目前總薪資 ${fmt(payroll)}，${overTax ? `已超過奢侈稅線 ${fmt(tax)}` : `未超過奢侈稅線 ${fmt(tax)}`}${
+            tpe ? `；其中 ${fmt(Math.min(incoming, tpeAmount))} 由交易特例吸收，不計入匹配` : ''
+          }）`,
+        );
+      }
+    }
+  };
+  // TPE 使用了卻沒有換入任何球員
+  if (fromTpe && toPlayerObjs.length === 0) {
+    violations.push(`交易特例使用不當：${fromTeam.id} 使用交易特例 ${fromTpe.id}，卻沒有換入任何球員（交易特例只能用來吸收別隊球員）`);
+  }
+  if (toTpe && fromPlayerObjs.length === 0) {
+    violations.push(`交易特例使用不當：${toTeam.id} 使用交易特例 ${toTpe.id}，卻沒有換入任何球員（交易特例只能用來吸收別隊球員）`);
+  }
+  checkSalary(fromTeam, fromPlayerObjs, toPlayerObjs, fromTpe);
+  checkSalary(toTeam, toPlayerObjs, fromPlayerObjs, toTpe);
+
+  // 名單限制（交易後雙方皆須在限制內）
+  const countAfter = (team: Team, outPlayers: Player[], inPlayers: Player[]): { standard: number; twoWay: number } => {
+    const outStandard = outPlayers.filter((p) => !isTwoWayPlayer(league, p)).length;
+    const outTwoWay = outPlayers.length - outStandard;
+    const inStandard = inPlayers.filter((p) => !isTwoWayPlayer(league, p)).length;
+    const inTwoWay = inPlayers.length - inStandard;
+    return {
+      standard: team.rosterIds.length - outStandard + inStandard,
+      twoWay: (team.twoWayIds ?? []).length - outTwoWay + inTwoWay,
+    };
+  };
+  const rosterPhase = OFFSEASON_PHASES.has(league.season.phase) ? 'offseason' : 'regular';
+  for (const [team, outP, inP] of [
+    [fromTeam, fromPlayerObjs, toPlayerObjs],
+    [toTeam, toPlayerObjs, fromPlayerObjs],
+  ] as const) {
+    const after = countAfter(team, outP, inP);
+    const check = checkRosterLimits(after.standard, after.twoWay, rosterPhase);
+    for (const issue of check.issues) {
+      violations.push(
+        `名單限制：交易後 ${team.id} ${issue}（標準名單 ${after.standard} 人、雙向 ${after.twoWay} 人；${rosterPhase === 'offseason' ? '休賽期標準名單上限 21 人' : '例行賽標準名單須為 14–15 人'}）`,
+      );
+    }
+  }
+
+  // Stepien 規則：交易後任一隊不得連續兩年沒有第一輪選秀權。
+  // 只擋「交易本身造成」的缺口：交易前該隊在該兩年至少有一年有首輪、
+  // 交易後兩年皆無，才違規（交易前已連續兩年無首輪者——例：選秀權被沒收的
+  // LAC 2030–2031——交易本身沒有造成缺口，不因此擋下該隊所有交易）。
+  // 持有數只計「無條件持有」的首輪（status held 且 tradeable 不是 false）：
+  // 有條件持有（保護／互換池）按研究檔 §4.2 以「可能無籤」的最壞情況計，
+  // 不算持有（見 trade-rules-2025-26.md §4.2）。
+  const allPicks = draftPickList(league);
+  if (allPicks.length > 0) {
+    const holderBefore = new Map<string, string>();
+    const holderAfter = new Map<string, string>();
+    for (const p of allPicks) {
+      if (p.status !== 'held' || p.tradeable === false) continue;
+      holderBefore.set(p.id, p.currentTeamId);
+      holderAfter.set(p.id, p.currentTeamId);
+    }
+    for (const pick of fromPickObjs) holderAfter.set(pick.id, toTeam.id);
+    for (const pick of toPickObjs) holderAfter.set(pick.id, fromTeam.id);
+    const futureSeasons = [...new Set(
+      allPicks.filter((p) => p.status === 'held' && p.season > seasonYear).map((p) => p.season),
+    )].sort((a, b) => a - b);
+    const holdsFirst = (holder: Map<string, string>, teamId: string, season: number): boolean =>
+      allPicks.some((p) => {
+        if (p.status !== 'held' || p.tradeable === false || p.round !== 1 || p.season !== season) return false;
+        return holder.get(p.id) === teamId;
+      });
+    for (const team of [fromTeam, toTeam]) {
+      for (let i = 0; i + 1 < futureSeasons.length; i++) {
+        const y1 = futureSeasons[i] as number;
+        const y2 = futureSeasons[i + 1] as number;
+        if (y2 !== y1 + 1) continue; // 只檢查連續兩年
+        const hadOne = holdsFirst(holderBefore, team.id, y1) || holdsFirst(holderBefore, team.id, y2);
+        const hasNoneAfter = !holdsFirst(holderAfter, team.id, y1) && !holdsFirst(holderAfter, team.id, y2);
+        if (hadOne && hasNoneAfter) {
+          violations.push(
+            `Stepien 規則：交易後 ${team.id} 在 ${y1} 年與 ${y2} 年連續兩年沒有第一輪選秀權（不得連續兩年沒有首輪）`,
+          );
+        }
+      }
+    }
+  }
+
+  return { ok: violations.length === 0, violations };
+}
+
+// ------------------------------------------------------------------ applyTrade
+
+let tpeCounter = 0;
+
+function nextTpeId(league: League, teamId: string, date: string): string {
+  tpeCounter += 1;
+  const n = league.teams.reduce((sum, t) => sum + (t.tradeExceptions ?? []).length, 0) + tpeCounter;
+  return `TPE-${teamId}-${date}-${n}`;
+}
+
+function describePick(p: DraftPick): string {
+  return `${p.season} 年第 ${p.round === 1 ? '首' : '次'}輪選秀權（原屬 ${p.originalTeamId}）`;
+}
+
+function describeSide(
+  players: Player[],
+  picks: DraftPick[],
+  tpeAbsorbed: number,
+): string {
+  const parts: string[] = [];
+  for (const p of players) parts.push(displayName(p));
+  for (const pk of picks) parts.push(describePick(pk));
+  if (tpeAbsorbed > 0) parts.push(`以交易特例吸收 $${tpeAbsorbed.toLocaleString('en-US')}`);
+  return parts.length > 0 ? parts.join('、') : '無';
+}
+
+/**
+ * 執行交易：先 validate，通過後才更新名單、薪資表（合約 teamId 與快照）、
+ * 選秀權歸屬、TPE（產生／消耗）、球員的交易取得日、輪替（被換走的人移出
+ * 輪替），並寫進異動／歷史紀錄；不通過時不動任何狀態。
+ * 回傳 { ok, violations, transaction }；不通過時 transaction 為 null。
+ */
+export function applyTrade(
+  league: League,
+  proposal: TradeProposal,
+  date: string,
+): TradeResult {
+  normalizeLeagueTradeFields(league);
+  const validation = validateTrade(league, proposal, date);
+  if (!validation.ok) {
+    return { ok: false, violations: validation.violations, transaction: null };
+  }
+  const seasonYear = league.currentSeason;
+  const fromTeam = findTeam(league, proposal.fromTeamId) as Team;
+  const toTeam = findTeam(league, proposal.toTeamId) as Team;
+  const fmt = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
+
+  const fromPlayers = (proposal.fromPlayers ?? []).map((id) => findPlayer(league, id) as Player);
+  const toPlayers = (proposal.toPlayers ?? []).map((id) => findPlayer(league, id) as Player);
+  const fromPicks = (proposal.fromPicks ?? []).map(
+    (id) => draftPickList(league).find((p) => p.id === id) as DraftPick,
+  );
+  const toPicks = (proposal.toPicks ?? []).map(
+    (id) => draftPickList(league).find((p) => p.id === id) as DraftPick,
+  );
+  const fromTpe = proposal.fromTpeId ? findTradeException(league, fromTeam.id, proposal.fromTpeId) ?? null : null;
+  const toTpe = proposal.toTpeId ? findTradeException(league, toTeam.id, proposal.toTpeId) ?? null : null;
+
+  // 交易前薪資（TPE 產生判定用：超帽隊伍送出多於換入時產生新 TPE）
+  const payrollBefore = new Map<string, number>();
+  for (const t of [fromTeam, toTeam]) {
+    payrollBefore.set(
+      t.id,
+      teamPayrollForSeason(t, league.players, seasonYear, league.contracts).payroll,
+    );
+  }
+  const cap = salaryCapForSeason(seasonYear);
+  const salaryOf = (players: Player[]): number =>
+    players.reduce((sum, p) => sum + (isTwoWayPlayer(league, p) ? 0 : playerTradeSalary(league, p)), 0);
+  const fromOut = salaryOf(fromPlayers);
+  const toOut = salaryOf(toPlayers);
+
+  // ---- 移動球員：名單、teamId、Bird 年數歸零、交易取得日、輪替移除 ----
+  const movePlayers = (players: Player[], from: Team, to: Team): void => {
+    for (const p of players) {
+      const twoWay = isTwoWayPlayer(league, p);
+      if (twoWay) {
+        from.twoWayIds = (from.twoWayIds ?? []).filter((id) => id !== p.id);
+        if (!to.twoWayIds) to.twoWayIds = [];
+        to.twoWayIds.push(p.id);
+      } else {
+        from.rosterIds = from.rosterIds.filter((id) => id !== p.id);
+        to.rosterIds.push(p.id);
+      }
+      p.teamId = to.id;
+      p.yearsInTeam = 0; // 換隊後連續在隊年數歸零（Bird 權利重新累計）
+      // 輪替：被換走的人移出原隊輪替（先發／板凳／目標分鐘皆清）
+      from.rotation.starters = (from.rotation.starters ?? []).filter((id) => id !== p.id);
+      from.rotation.benchOrder = (from.rotation.benchOrder ?? []).filter((id) => id !== p.id);
+      if (from.rotation.targetMinutes) delete from.rotation.targetMinutes[p.id];
+      const c = findContract(league, p.id);
+      if (c) {
+        c.teamId = to.id;
+        c.acquiredOn = date;
+        c.acquiredViaTradeDate = date;
+        c.birdYears = 0;
+        c.birdRights = 'none';
+        syncPlayerContractSnapshot(p, c);
+      }
+    }
+  };
+  movePlayers(fromPlayers, fromTeam, toTeam);
+  movePlayers(toPlayers, toTeam, fromTeam);
+
+  // ---- 移動選秀權：歸屬、債權人、draftPickIds 同步 ----
+  const movePicks = (picks: DraftPick[], to: Team): void => {
+    for (const p of picks) {
+      p.currentTeamId = to.id;
+      p.ownerTeamId = to.id;
+      p.owedTeamId = to.id !== p.originalTeamId ? to.id : null;
+    }
+  };
+  movePicks(fromPicks, toTeam);
+  movePicks(toPicks, fromTeam);
+  syncDraftPickIds(league);
+
+  // ---- TPE 消耗：吸收額度＝換入薪資與 TPE 金額取小者；用完即移除 ----
+  const consumeTpe = (team: Team, tpe: TradeException | null, incoming: number): number => {
+    if (!tpe) return 0;
+    const absorbed = Math.min(incoming, tpe.amount);
+    tpe.amount -= absorbed;
+    if (tpe.amount <= 0) {
+      team.tradeExceptions = (team.tradeExceptions ?? []).filter((e) => e.id !== tpe.id);
+    }
+    return absorbed;
+  };
+  const fromAbsorbed = consumeTpe(fromTeam, fromTpe, toOut);
+  const toAbsorbed = consumeTpe(toTeam, toTpe, fromOut);
+
+  // ---- TPE 產生：超帽隊伍送出薪資多於換入時，差額成為新 TPE（一年期） ----
+  const generated: Array<{ teamId: string; amount: number }> = [];
+  const maybeGenerate = (team: Team, outgoing: number, incoming: number): void => {
+    const before = payrollBefore.get(team.id) ?? 0;
+    if (before <= cap) return; // 薪資帽下隊伍不產生 TPE（直接以薪資空間吸收）
+    if (outgoing <= incoming) return;
+    const topPlayer = (team === fromTeam ? fromPlayers : toPlayers)
+      .filter((p) => !isTwoWayPlayer(league, p))
+      .sort((a, b) => playerTradeSalary(league, b) - playerTradeSalary(league, a))[0];
+    const tpe: TradeException = {
+      id: nextTpeId(league, team.id, date),
+      teamId: team.id,
+      amount: outgoing - incoming,
+      createdDate: date,
+      expiresDate: addDaysISO(date, BALANCE.trade.tpeExpiryDays),
+      sourcePlayerId: topPlayer ? topPlayer.id : null,
+    };
+    if (!team.tradeExceptions) team.tradeExceptions = [];
+    team.tradeExceptions.push(tpe);
+    generated.push({ teamId: team.id, amount: tpe.amount });
+  };
+  maybeGenerate(fromTeam, fromOut, toOut);
+  maybeGenerate(toTeam, toOut, fromOut);
+
+  // ---- 異動／歷史紀錄 ----
+  const description = `${fromTeam.id} 得到 ${describeSide(toPlayers, toPicks, fromAbsorbed)}；${toTeam.id} 得到 ${describeSide(fromPlayers, fromPicks, toAbsorbed)}`;
+  const txnId = `txn-${seasonYear}-trade-${league.transactions.length + 1}`;
+  const transaction: Transaction = {
+    id: txnId,
+    date,
+    season: seasonYear,
+    type: 'trade',
+    teamIds: [fromTeam.id, toTeam.id],
+    playerIds: [...fromPlayers.map((p) => p.id), ...toPlayers.map((p) => p.id)],
+    pickIds: [...fromPicks.map((p) => p.id), ...toPicks.map((p) => p.id)],
+    cashUsd: 0,
+    description,
+    aiEvaluation: null,
+  };
+  league.transactions.push(transaction);
+  const history: HistoryRecord = {
+    id: `hist-${seasonYear}-trade-${league.transactions.length}`,
+    season: seasonYear,
+    date,
+    kind: 'trade',
+    title: description,
+    detail: [
+      `${fromTeam.id} 送出 ${fmt(fromOut)}、換入 ${fmt(toOut)}`,
+      `${toTeam.id} 送出 ${fmt(toOut)}、換入 ${fmt(fromOut)}`,
+      ...generated.map((g) => `${g.teamId} 產生交易特例 ${fmt(g.amount)}（一年期）`),
+    ].join('；'),
+    teamId: fromTeam.id,
+    playerId: fromPlayers[0]?.id ?? toPlayers[0]?.id ?? null,
+  };
+  league.history.push(history);
+  league.updatedAt = new Date().toISOString();
+
+  return { ok: true, violations: [], transaction };
+}
+
+// ------------------------------------------------------------------ 選秀權結算（階段 6 前的暫行處理）
+
+function recordPickSettle(
+  league: League,
+  pick: DraftPick,
+  note: string,
+  kind: HistoryRecord['kind'],
+): void {
+  const date = league.season.currentDate;
+  league.transactions.push({
+    id: `txn-${league.currentSeason}-pick-${league.transactions.length + 1}`,
+    date,
+    season: league.currentSeason,
+    type: 'draft',
+    teamIds: [pick.originalTeamId, pick.currentTeamId].filter((v, i, a) => a.indexOf(v) === i),
+    playerIds: [],
+    pickIds: [pick.id],
+    cashUsd: 0,
+    description: note,
+    aiEvaluation: null,
+  });
+  league.history.push({
+    id: `hist-${league.currentSeason}-pick-${league.history.length + 1}`,
+    season: league.currentSeason,
+    date,
+    kind,
+    title: note,
+    detail: '',
+    teamId: pick.currentTeamId,
+    playerId: null,
+  });
+}
+
+/**
+ * 選秀權結算（階段 6 開放前的暫行處理；年份到了的選秀權在此處理）：
+ * - 保護觸發（原屬球隊順位 ≤ topN）且尚可順延 → 順延至下一年，持有者回到
+ *   原屬球隊，債權人（owedTeamId）保留，下一年再判定。
+ * - 保護觸發、順延用完、convertsToSecondRound 為 true → 轉為第二輪、
+ *   下一年選秀，移交給受讓球隊。
+ * - 保護觸發、順延用完、不轉第二輪 → 保護到期，選秀權直接移交給受讓球隊。
+ * - 未觸發保護：有受讓球隊者移交（status 'conveyed'，階段 6 選秀使用）；
+ *   自家選秀權則作廢（status 'expired'，選秀尚未開放）。
+ * 每筆處理皆寫進異動／歷史紀錄；回傳處理清單。
+ */
+export function settleDraftPicksForSeason(
+  league: League,
+  draftYear: number,
+): DraftPickSettleAction[] {
+  normalizeLeagueTradeFields(league);
+  const actions: DraftPickSettleAction[] = [];
+  const due = draftPickList(league).filter((p) => p.status === 'held' && p.season === draftYear);
+  for (const pick of due) {
+    const slot = pickSlotForTeam(league, pick.originalTeamId);
+    const protection = typeof pick.protection === 'string'
+      ? parseProtectionString(pick.protection)
+      : pick.protection;
+    const triggered = protection !== null && slot <= protection.topN;
+    if (triggered && protection) {
+      const maxRollover = protection.rolloverYears ?? BALANCE.trade.protectionMaxRolloverYears;
+      const used = pick.rolloversUsed ?? 0;
+      if (used < maxRollover) {
+        pick.season = draftYear + 1;
+        pick.rolloversUsed = used + 1;
+        pick.currentTeamId = pick.originalTeamId;
+        pick.ownerTeamId = pick.originalTeamId;
+        const note = `選秀權保護觸發：${pick.originalTeamId} ${draftYear} 年第 ${pick.round} 輪選秀權落在第 ${slot} 順位（前 ${protection.topN} 順位保護），順延至 ${draftYear + 1} 年（已順延 ${used + 1}/${maxRollover} 年）`;
+        recordPickSettle(league, pick, note, 'milestone');
+        actions.push({ pickId: pick.id, action: 'rollover', note });
+        continue;
+      }
+      if (protection.convertsToSecondRound) {
+        const to = pick.owedTeamId ?? pick.currentTeamId;
+        pick.round = 2;
+        pick.season = draftYear + 1;
+        pick.protection = null;
+        pick.currentTeamId = to;
+        pick.ownerTeamId = to;
+        pick.owedTeamId = null;
+        const note = `選秀權保護順延用完：${pick.originalTeamId} ${draftYear} 年首輪選秀權轉為 ${draftYear + 1} 年第二輪，移交給 ${to}`;
+        recordPickSettle(league, pick, note, 'trade');
+        actions.push({ pickId: pick.id, action: 'convert', note });
+        continue;
+      }
+      const to = pick.owedTeamId ?? pick.currentTeamId;
+      pick.status = 'conveyed';
+      pick.currentTeamId = to;
+      pick.ownerTeamId = to;
+      const note = `選秀權保護到期：${pick.originalTeamId} ${draftYear} 年第 ${pick.round} 輪選秀權保護順延已用完，直接移交給 ${to}`;
+      recordPickSettle(league, pick, note, 'trade');
+      actions.push({ pickId: pick.id, action: 'convey', note });
+      continue;
+    }
+    if (pick.owedTeamId) {
+      // 未觸發保護且有受讓球隊 → 移交（即使現持有者已是受讓球隊，狀態改為
+      // conveyed 表示本年選秀義務已履行；階段 6 選秀以此為使用對象）。
+      // 只有自家選秀權（無受讓球隊）才作廢：無人可移交、又無選秀可用。
+      const to = pick.owedTeamId;
+      pick.status = 'conveyed';
+      pick.currentTeamId = to;
+      pick.ownerTeamId = to;
+      const note = `選秀權移交：${pick.originalTeamId} ${draftYear} 年第 ${pick.round} 輪選秀權移交給 ${to}（原屬球隊第 ${slot} 順位，未觸發保護）`;
+      recordPickSettle(league, pick, note, 'trade');
+      actions.push({ pickId: pick.id, action: 'convey', note });
+      continue;
+    }
+    pick.status = 'expired';
+    const note = `選秀權到期作廢：${pick.originalTeamId} ${draftYear} 年第 ${pick.round} 輪選秀權年份已到，但選秀尚未開放（階段 6），先作廢`;
+    recordPickSettle(league, pick, note, 'milestone');
+    actions.push({ pickId: pick.id, action: 'expire', note });
+  }
+  syncDraftPickIds(league);
+  league.updatedAt = new Date().toISOString();
+  return actions;
+}

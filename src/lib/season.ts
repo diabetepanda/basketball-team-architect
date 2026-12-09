@@ -133,6 +133,7 @@ export function simulateUntil(
   endDate: string,
   rng: Rng,
   shouldStop?: () => boolean,
+  onDay?: (date: string) => void,
 ): { played: Game[]; stoppedEarly: boolean; lastDate: string } {
   const played: Game[] = [];
   let stoppedEarly = false;
@@ -145,6 +146,11 @@ export function simulateUntil(
     }
     played.push(...simulateDay(league, cursor, rng));
     lastDate = cursor;
+    // 每日鉤子（階段 5 整合：交易定期掃描、讓渡每日結算等流程層工作由此觸發；
+    // 在當天比賽模擬完、寫回前呼叫——鉤子內的操作（交易／認領）會影響之後
+    // 幾天的比賽名單，呼叫端須傳明確的 date，不得依賴 league.season.currentDate，
+    // 因為 runFullSeason 是整段模擬完才一次寫回 currentDate）。
+    onDay?.(cursor);
     cursor = addDays(cursor, 1);
   }
   return { played, stoppedEarly, lastDate };

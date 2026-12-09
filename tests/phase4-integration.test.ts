@@ -210,14 +210,26 @@ test('整合：舊存檔相容——舊形狀讀入補齊、新形狀 round-trip
     delete c.contractSource;
     delete c.birdRights;
     delete c.birdYears;
+    // 階段 5：交易限制日期拔掉後應由 signedOn／acquiredOn 回填或補 null
+    delete c.signedDate;
+    delete c.acquiredViaTradeDate;
+    delete c.extensionDate;
+    delete c.extensionRaisePct;
   }
   for (const t of oldShape.teams as Array<Record<string, unknown>>) {
     delete t.deadMoney;
     delete t.exceptionsUsed;
     delete t.repeaterTaxYears;
+    delete t.tradeExceptions;
   }
+  // 階段 5：draftPicks 拔掉後應由 picks 回填同步
+  delete oldShape.draftPicks;
   const oldBack = deserializeLeague(JSON.stringify(oldShape));
   assert.equal(oldBack.contracts.length, league.contracts.length);
   assert.ok(oldBack.contracts.every((c) => Array.isArray(c.salaryByYear) && c.salaryByYear.length >= 0));
   assert.ok(oldBack.teams.every((t) => Array.isArray(t.deadMoney)));
+  assert.ok(oldBack.contracts.every((c) => c.signedDate === null && c.acquiredViaTradeDate === null && c.extensionDate === null && c.extensionRaisePct === null));
+  assert.ok(oldBack.teams.every((t) => Array.isArray(t.tradeExceptions)));
+  assert.ok(Array.isArray(oldBack.draftPicks) && Array.isArray(oldBack.picks));
+  assert.equal(oldBack.draftPicks!.length, oldBack.picks.length);
 });

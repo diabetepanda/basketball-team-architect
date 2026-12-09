@@ -38,6 +38,7 @@ import type {
 } from '../types.ts';
 import type { PlayerSeasonLine } from './seasonStats.ts';
 import { BALANCE } from '../config.ts';
+import { seasonIdForYear } from './schedule.ts';
 
 /** 個人獎（得主唯一）；陣容獎（入選者全體皆算入選） */
 const TEAM_BALLOT_TYPES: AwardType[] = [
@@ -138,7 +139,7 @@ export function appendSeasonHistory(league: League, seasonHistory: SeasonHistory
       season,
       date,
       kind: 'championship',
-      title: `${seasonHistory.championTeamId} 奪得 ${season}-${String(season + 1).slice(2)} 賽季總冠軍`,
+      title: `${seasonHistory.championTeamId} 奪得 ${seasonIdForYear(season)} 賽季總冠軍`,
       detail: seasonHistory.runnerUpTeamId
         ? `總決賽擊敗 ${seasonHistory.runnerUpTeamId}`
         : '',

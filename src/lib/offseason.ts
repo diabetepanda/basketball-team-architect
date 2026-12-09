@@ -79,7 +79,8 @@ import {
   type FreeAgencyState,
 } from './freeAgency.ts';
 import { extensionDemand, negotiateExtension } from './negotiation.ts';
-import { payrollBelowFloor, waivePlayer, remainingGuaranteedSalary } from './waivers.ts';
+import { aiClaimWaivers, payrollBelowFloor, resolveWaivers, waivePlayer, remainingGuaranteedSalary } from './waivers.ts';
+import { addDays } from './season.ts';
 
 // ------------------------------------------------------------------ 定位
 
@@ -969,9 +970,11 @@ export interface TrimRostersResult {
  * 後球隊可能超過 15 人，須在開季檢查前裁到 15 人，否則開季檢查永遠不通過。
  * 裁員順序：先裁剩餘保障薪資最少者（死錢最少），再裁 Overall 最低者；
  * 同 Overall 者先裁年薪較高者。玩家球隊平時由玩家自己裁（開季檢查會列出），
- * 自動模式（autoUserTeam）才由 AI 代裁。裁員不走讓渡名單（viaWaivers: false），
- * 直接進入自由球員市場——開季前 48 小時讓渡期在無逐日推進的自動流程中
- * 無人處理認領，直接釋出才是可完成的流程。
+ * 自動模式（autoUserTeam）才由 AI 代裁。階段 5 整合：裁員走讓渡名單
+ * （viaWaivers: true，2 天讓渡期），不再直接釋出——舊版 viaWaivers: false
+ * 的理由是「自動流程無逐日推進、無人處理認領」，現 completeMarketTail
+ * 在裁員後即以認領日（＋2 天）跑 aiClaimWaivers、再以結算日（＋3 天）
+ * 跑 resolveWaivers（見下方），認領數由連跑腳本統計。
  */
 export function trimRostersToRegularLimit(
   league: League,
@@ -999,7 +1002,7 @@ export function trimRostersToRegularLimit(
         );
       const cut = candidates[0];
       if (!cut) break;
-      const result = waivePlayer(league, cut.player.id, { viaWaivers: false });
+      const result = waivePlayer(league, cut.player.id, { viaWaivers: true, date: league.season.currentDate });
       if (!result.ok) break;
       waived.push({ teamId: team.id, playerId: cut.player.id, deadMoneyTotal: result.deadMoneyTotal });
     }
@@ -1045,6 +1048,11 @@ export interface BeginOffseasonResult {
   expiring: ProcessExpiringResult;
   freeAgency: RunFreeAgencyResult;
   fill: FillRostersResult;
+  /** 階段 5 整合：開季前裁員（走讓渡名單）與其中被認領者
+   * （resumeOffseason 的 completeMarketTail 回傳；之前 beginOffseason
+   * 只挑部分欄位回傳，trim／claims 被丟掉，連跑腳本量不到裁員與認領）。 */
+  trim: TrimRostersResult;
+  claims: Array<{ playerId: string; claimedByTeamId: string }>;
   shortfall: ShortfallDistributionResult;
   gate: AdvanceGateResult;
   /** 玩家有待決事項時為 true：自由球員市場尚未跑，待玩家決定後呼叫 resumeOffseason 繼續。 */
@@ -1088,6 +1096,8 @@ export interface ResumeOffseasonResult {
   freeAgency: RunFreeAgencyResult;
   fill: FillRostersResult;
   trim: TrimRostersResult;
+  /** 階段 5 整合：開季前裁員走讓渡後，AI 在認領日認領的球員清單。 */
+  claims: Array<{ playerId: string; claimedByTeamId: string }>;
   shortfall: ShortfallDistributionResult;
   gate: AdvanceGateResult;
   waitingForUser: boolean;
@@ -1105,23 +1115,34 @@ function completeMarketTail(
   league: League,
   rng: Rng,
   opts: BeginOffseasonOptions,
-): { fill: FillRostersResult; trim: TrimRostersResult; shortfall: ShortfallDistributionResult; gate: AdvanceGateResult } {
+): { fill: FillRostersResult; trim: TrimRostersResult; claims: Array<{ playerId: string; claimedByTeamId: string }>; shortfall: ShortfallDistributionResult; gate: AdvanceGateResult } {
   const fill = aiFillRosters(league, rng, { autoUserTeam: opts.autoUserTeam });
   // 開季前裁員：自由球員市場後球隊可能超過例行賽 15 人上限（訓練營上限 21 人），
   // 須裁到 15 人開季檢查才會通過。
   const trim = trimRostersToRegularLimit(league, { autoUserTeam: opts.autoUserTeam });
+  // 讓渡結算（階段 5 整合）：裁員走讓渡名單（2 天期），須在期滿前讓 AI 認領——
+  // 認領日＝裁員日＋2 天（claimDeadline 當天，aiClaimWaivers 仍可認領），
+  // 結算日＝裁員日＋3 天（resolveWaivers 內部的 aiClaimWaivers 已認領不到，
+  // 因截止日已過；故認領須顯式先跑，不可只跑 resolveWaivers）。
+  // 認領走的球員直接入隊（不進自由球員市場），其餘期滿進市場。
+  const claimDate = addDays(league.season.currentDate, 2);
+  const settleDate = addDays(league.season.currentDate, 3);
+  const claims = aiClaimWaivers(league, { date: claimDate, autoUserTeam: opts.autoUserTeam });
+  resolveWaivers(league, { date: settleDate, autoUserTeam: opts.autoUserTeam });
   // 最低薪資線差額補發（階段 4b）：補滿＋裁員後仍低於底線的球隊，差額按真實規則
   // 補發給自家球員；停等時不補（名單未定，玩家決定後再次 resume 時再補）。
   const shortfall = distributeShortfall(league);
   getOrCreateState(league).freeAgencyDone = true;
   const gate = canAdvanceToNextSeason(league);
-  return { fill, trim, shortfall, gate };
+  return { fill, trim, claims, shortfall, gate };
 }
 
 export interface EndFreeAgencyResult {
   freeAgency: { daysRun: number; signed: number; remaining: number };
   fill: FillRostersResult;
   trim: TrimRostersResult;
+  /** 階段 5 整合：開季前裁員走讓渡後，AI 在認領日認領的球員清單。 */
+  claims: Array<{ playerId: string; claimedByTeamId: string }>;
   shortfall: ShortfallDistributionResult;
   gate: AdvanceGateResult;
   /** 玩家球隊的 RFA 報價單未決時為 true：市場不關閉，等玩家決定後再呼叫本函式。 */
@@ -1167,6 +1188,7 @@ export function endFreeAgencyMarket(
       freeAgency: { daysRun: fa.dayIndex, signed: Object.values(fa.players).filter((e) => e.decided).length, remaining: listUnsignedFreeAgents(fa, league).length },
       fill: { signed: [], stillShort: [], floorFixed: [] },
       trim: { waived: [] },
+      claims: [],
       shortfall: { distributed: [], stillBelow: [] },
       gate: canAdvanceToNextSeason(league),
       waitingForUser: true,
@@ -1230,6 +1252,7 @@ export function resumeOffseason(
       freeAgency,
       fill: { signed: [], stillShort: [], floorFixed: [] },
       trim: { waived: [] },
+      claims: [],
       shortfall: { distributed: [], stillBelow: [] },
       gate: canAdvanceToNextSeason(league),
       waitingForUser: true,
@@ -1257,6 +1280,8 @@ export function beginOffseason(
       expiring: started.expiring,
       freeAgency: { daysRun: 0, signed: 0, remaining: 0, stoppedForUserDecision: false },
       fill: { signed: [], stillShort: [], floorFixed: [] },
+      trim: { waived: [] },
+      claims: [],
       shortfall: { distributed: [], stillBelow: [] },
       gate: canAdvanceToNextSeason(league),
       waitingForUser: true,
@@ -1267,6 +1292,8 @@ export function beginOffseason(
     expiring: started.expiring,
     freeAgency: resumed.freeAgency,
     fill: resumed.fill,
+    trim: resumed.trim,
+    claims: resumed.claims,
     shortfall: resumed.shortfall,
     gate: resumed.gate,
     waitingForUser: resumed.waitingForUser,

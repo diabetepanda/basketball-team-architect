@@ -1,0 +1,4503 @@
+{
+ "meta": {
+  "title": "2026-27 開局選秀權歸屬（2027-2033 年首輪／次輪）",
+  "asOf": "2026-12-09",
+  "season": "2026-27",
+  "source": "RealGM NBA Future Drafts Detailed (basketball.realgm.com/nba/draft/future_drafts/detailed)，2026-12-09 查核",
+  "method": "逐隊逐年轉錄 RealGM traded pick 明細；每隊每年每輪列出該隊持有的選秀權（自家未交易、直接取得、互換權、條件／多隊池、沒收）。持有的選秀權為空陣列代表查核後確認該隊該年該輪無選秀權（已交易出、被沒收或在池中分不到），不是缺資料。",
+  "coverage": {
+   "firstRoundSlotsVerified": "210/210",
+   "secondRoundSlotsVerified": "210/210",
+   "firstRoundEntries": 224,
+   "secondRoundEntries": 237,
+   "firstRoundSlotsWithHoldings": 184,
+   "firstRoundSlotsWithNoHoldings": 26,
+   "secondRoundSlotsWithHoldings": 150,
+   "secondRoundSlotsWithNoHoldings": 60,
+   "firstRoundEntryTypes": {
+    "conditional": 17,
+    "swap": 29,
+    "own": 123,
+    "direct": 21,
+    "pool": 29,
+    "forfeited": 5
+   },
+   "caveat": "多隊互換池（type=pool/swap/conditional）的最終歸屬須待選秀順位確定才能結算，本檔只記錄池的組成與規則文字，不預判贏家；實作交易檢查時應把 pool/swap/conditional 視為『有條件持有』，不可當成無條件可交易的首輪。2027-2033 年次輪亦全數轉錄（非預設值），但次輪多隊池的文字較簡略，實作時以 note 為準。"
+  },
+  "teamCodes": "ATL BOS BRK CHA CHI CLE DAL DEN DET GSW HOU IND LAC LAL MEM MIA MIL MIN NOP NYK OKC ORL PHI PHX POR SAC SAS TOR UTH WAS",
+  "entryFields": {
+   "origin": "選秀權原屬球隊（或池的組成，如 UTH/CLE/MIN）",
+   "holder": "持有球隊（forfeited 時為 null）",
+   "protection": "保護條件（順位區間或 null）",
+   "type": "own=自家未交易 direct=直接取得 swap=互換權 conditional=條件轉讓 pool=多隊互換池 forfeited=聯盟沒收",
+   "note": "規則文字摘要（英文原文見 RealGM 明細）"
+  },
+  "notes": [
+   "LAC 2030-2033 首輪被聯盟沒收（NBA ruling 9/2/2026）；IND 2029 首輪同案被沒收給 LAC。",
+   "Stepien 規則下各隊首輪交易已由聯盟審核，本檔只記錄現況；實作新交易時須另做 Stepien 檢查（連續兩年未來首輪不可同時出清）。"
+  ]
+ },
+ "teams": {
+  "ATL": {
+   "2027": {
+    "1": [
+     {
+      "origin": "NOP/MIL",
+      "holder": "ATL",
+      "protection": "1-4",
+      "type": "conditional",
+      "note": "less favorable of NOP 2027 1st and MIL 2027 1st; if it falls 1-4, obligation extinguished and NOP keeps both picks"
+     }
+    ],
+    "2": []
+   },
+   "2028": {
+    "1": [
+     {
+      "origin": "ATL/UTH/CLE",
+      "holder": "ATL",
+      "protection": null,
+      "type": "swap",
+      "note": "ATL receives more favorable of (i) its own 2028 1st and (ii) less favorable of UTH/CLE 2028 1sts; CLE receives least favorable of the three (UTH/CLE/LAL pool)"
+     }
+    ],
+    "2": []
+   },
+   "2029": {
+    "1": [
+     {
+      "origin": "ATL",
+      "holder": "ATL",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "CLE",
+      "holder": "ATL",
+      "protection": null,
+      "type": "direct",
+      "note": "CLE 2029 2nd to ATL"
+     }
+    ]
+   },
+   "2030": {
+    "1": [
+     {
+      "origin": "ATL",
+      "holder": "ATL",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "NYK",
+      "holder": "ATL",
+      "protection": null,
+      "type": "direct",
+      "note": "NYK 2030 2nd to ATL (via POR)"
+     }
+    ]
+   },
+   "2031": {
+    "1": [
+     {
+      "origin": "ATL",
+      "holder": "ATL",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": []
+   },
+   "2032": {
+    "1": [
+     {
+      "origin": "ATL",
+      "holder": "ATL",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": []
+   },
+   "2033": {
+    "1": [
+     {
+      "origin": "ATL",
+      "holder": "ATL",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "SAC",
+      "holder": "ATL",
+      "protection": null,
+      "type": "direct",
+      "note": "SAC 2033 2nd to ATL"
+     }
+    ]
+   }
+  },
+  "BOS": {
+   "2027": {
+    "1": [
+     {
+      "origin": "BOS",
+      "holder": "BOS",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": []
+   },
+   "2028": {
+    "1": [
+     {
+      "origin": "LAC/PHI",
+      "holder": "BOS",
+      "protection": "LAC 1-16; PHI 9-30",
+      "type": "conditional",
+      "note": "LAC 2028 1st to BOS protected 1-16; if protected, BOS may swap less favorable of BOS/SAS 2028 1sts for more favorable of LAC/PHI 2028 1sts (PHI protected 9-30); further fallback swap for LAC pick only"
+     },
+     {
+      "origin": "BOS/SAS",
+      "holder": "BOS",
+      "protection": "1",
+      "type": "swap",
+      "note": "SAS may swap its 2028 1st for BOS 2028 1st protected 1; if BOS pick is 1, BOS instead conveys its 2028 2nd to SAS protected 46-60"
+     }
+    ],
+    "2": [
+     {
+      "origin": "BOS",
+      "holder": "BOS",
+      "protection": "31-45",
+      "type": "conditional",
+      "note": "BOS 2028 2nd to NYK protected 31-45; if it falls 31-45, BOS keeps it. Also: if BOS 2028 1st is #1 (SAS swap protection), BOS instead conveys this 2nd to SAS protected 46-60"
+     }
+    ]
+   },
+   "2029": {
+    "1": [],
+    "2": []
+   },
+   "2030": {
+    "1": [
+     {
+      "origin": "BOS",
+      "holder": "BOS",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "CHA",
+      "holder": "BOS",
+      "protection": "31-55",
+      "type": "direct",
+      "note": "CHA 2030 2nd to BOS protected 31-55; if in range, extinguished"
+     },
+     {
+      "origin": "PHX/POR/WAS",
+      "holder": "BOS",
+      "protection": null,
+      "type": "pool",
+      "note": "BOS receives most favorable of PHX, POR, WAS 2030 2nds; PHI gets less favorable of (more favorable of PHX/POR vs WAS); WAS gets less favorable of PHX/POR"
+     }
+    ]
+   },
+   "2031": {
+    "1": [
+     {
+      "origin": "BOS",
+      "holder": "BOS",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     },
+     {
+      "origin": "PHI",
+      "holder": "BOS",
+      "protection": null,
+      "type": "direct",
+      "note": "PHI 2031 1st to BOS"
+     }
+    ],
+    "2": [
+     {
+      "origin": "HOU",
+      "holder": "BOS",
+      "protection": "31-55",
+      "type": "direct",
+      "note": "HOU 2031 2nd to BOS protected 31-55; if in range, extinguished"
+     },
+     {
+      "origin": "BOS/CLE",
+      "holder": "BOS",
+      "protection": null,
+      "type": "swap",
+      "note": "UTH receives more favorable of BOS/CLE 2031 2nds; BOS receives less favorable"
+     }
+    ]
+   },
+   "2032": {
+    "1": [
+     {
+      "origin": "BOS",
+      "holder": "BOS",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": []
+   },
+   "2033": {
+    "1": [
+     {
+      "origin": "BOS",
+      "holder": "BOS",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": []
+   }
+  },
+  "BRK": {
+   "2027": {
+    "1": [
+     {
+      "origin": "NYK",
+      "holder": "BRK",
+      "protection": null,
+      "type": "direct",
+      "note": "NYK 2027 1st to BRK"
+     },
+     {
+      "origin": "BRK/HOU",
+      "holder": "BRK",
+      "protection": null,
+      "type": "swap",
+      "note": "HOU may swap its 2027 1st for BRK 2027 1st; BRK keeps less favorable"
+     }
+    ],
+    "2": [
+     {
+      "origin": "LAL",
+      "holder": "BRK",
+      "protection": null,
+      "type": "conditional",
+      "note": "LAL 2027 2nd to BRK only if LAL conveys a 1st to MEM in 2027; otherwise extinguished, MEM receives it"
+     }
+    ]
+   },
+   "2028": {
+    "1": [
+     {
+      "origin": "PHI",
+      "holder": "BRK",
+      "protection": "1-8",
+      "type": "conditional",
+      "note": "PHI 2028 1st to BRK protected 1-8; if protected, PHI instead conveys its 2028 2nd to BRK"
+     },
+     {
+      "origin": "PHI/BRK/PHX/NYK",
+      "holder": "BRK",
+      "protection": null,
+      "type": "pool",
+      "note": "complex 4-team pool: BRK receives most/two most favorable of PHI (if conveyed), BRK, PHX, NYK 2028 1sts; NYK/WAS/PHX split the rest; BRK may convey its share to PHX then WAS"
+     }
+    ],
+    "2": [
+     {
+      "origin": "ATL",
+      "holder": "BRK",
+      "protection": null,
+      "type": "direct",
+      "note": "ATL 2028 2nd to BRK (via GSW)"
+     },
+     {
+      "origin": "MEM",
+      "holder": "BRK",
+      "protection": null,
+      "type": "direct",
+      "note": "MEM 2028 2nd to BRK (via PHX)"
+     },
+     {
+      "origin": "BRK",
+      "holder": "BRK",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2029": {
+    "1": [
+     {
+      "origin": "BRK",
+      "holder": "BRK",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     },
+     {
+      "origin": "HOU/DAL/PHX",
+      "holder": "BRK",
+      "protection": null,
+      "type": "pool",
+      "note": "BRK receives least favorable of HOU, DAL, PHX 2029 1sts; HOU receives two most favorable"
+     },
+     {
+      "origin": "NYK",
+      "holder": "BRK",
+      "protection": null,
+      "type": "direct",
+      "note": "NYK 2029 1st to BRK"
+     }
+    ],
+    "2": [
+     {
+      "origin": "DAL",
+      "holder": "BRK",
+      "protection": null,
+      "type": "direct",
+      "note": "DAL 2029 2nd to BRK"
+     },
+     {
+      "origin": "GSW",
+      "holder": "BRK",
+      "protection": null,
+      "type": "direct",
+      "note": "GSW 2029 2nd to BRK"
+     },
+     {
+      "origin": "MEM",
+      "holder": "BRK",
+      "protection": null,
+      "type": "direct",
+      "note": "MEM 2029 2nd to BRK (via PHX)"
+     },
+     {
+      "origin": "BRK",
+      "holder": "BRK",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2030": {
+    "1": [
+     {
+      "origin": "BRK",
+      "holder": "BRK",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "BOS",
+      "holder": "BRK",
+      "protection": null,
+      "type": "direct",
+      "note": "BOS 2030 2nd to BRK (via HOU)"
+     },
+     {
+      "origin": "DAL",
+      "holder": "BRK",
+      "protection": null,
+      "type": "direct",
+      "note": "DAL 2030 2nd to BRK (via BOS to MEM)"
+     },
+     {
+      "origin": "LAL",
+      "holder": "BRK",
+      "protection": null,
+      "type": "direct",
+      "note": "LAL 2030 2nd to BRK"
+     },
+     {
+      "origin": "BRK",
+      "holder": "BRK",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2031": {
+    "1": [
+     {
+      "origin": "BRK",
+      "holder": "BRK",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     },
+     {
+      "origin": "NYK",
+      "holder": "BRK",
+      "protection": null,
+      "type": "direct",
+      "note": "NYK 2031 1st to BRK"
+     }
+    ],
+    "2": [
+     {
+      "origin": "LAL",
+      "holder": "BRK",
+      "protection": null,
+      "type": "direct",
+      "note": "LAL 2031 2nd to BRK"
+     },
+     {
+      "origin": "BRK",
+      "holder": "BRK",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2032": {
+    "1": [
+     {
+      "origin": "BRK",
+      "holder": "BRK",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     },
+     {
+      "origin": "DEN",
+      "holder": "BRK",
+      "protection": null,
+      "type": "direct",
+      "note": "DEN 2032 1st to BRK"
+     }
+    ],
+    "2": [
+     {
+      "origin": "DEN",
+      "holder": "BRK",
+      "protection": null,
+      "type": "direct",
+      "note": "DEN 2032 2nd to BRK"
+     },
+     {
+      "origin": "MIA",
+      "holder": "BRK",
+      "protection": null,
+      "type": "direct",
+      "note": "MIA 2032 2nd to BRK"
+     },
+     {
+      "origin": "TOR",
+      "holder": "BRK",
+      "protection": null,
+      "type": "direct",
+      "note": "TOR 2032 2nd to BRK"
+     },
+     {
+      "origin": "BRK",
+      "holder": "BRK",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2033": {
+    "1": [
+     {
+      "origin": "BRK",
+      "holder": "BRK",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "BRK",
+      "holder": "BRK",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   }
+  },
+  "CHA": {
+   "2027": {
+    "1": [
+     {
+      "origin": "CHA",
+      "holder": "CHA",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     },
+     {
+      "origin": "DAL",
+      "holder": "CHA",
+      "protection": "1-2",
+      "type": "conditional",
+      "note": "DAL 2027 1st to CHA protected 1-2; if protected, DAL instead conveys MIA 2028 2nd to CHA"
+     },
+     {
+      "origin": "MIA",
+      "holder": "CHA",
+      "protection": "1-14 in 2027, unprotected 2028",
+      "type": "conditional",
+      "note": "MIA 2027 1st protected 1-14; if not conveyed, rolls to unprotected 2028 1st"
+     }
+    ],
+    "2": [
+     {
+      "origin": "MEM",
+      "holder": "CHA",
+      "protection": null,
+      "type": "direct",
+      "note": "MEM 2027 2nd to CHA (via LAC to HOU)"
+     },
+     {
+      "origin": "NOP/POR",
+      "holder": "CHA",
+      "protection": null,
+      "type": "pool",
+      "note": "CHA receives more favorable of NOP/POR 2027 2nds; POR receives less favorable (may convey to HOU)"
+     }
+    ]
+   },
+   "2028": {
+    "1": [
+     {
+      "origin": "CHA/MIN",
+      "holder": "CHA",
+      "protection": null,
+      "type": "swap",
+      "note": "CHA may swap its 2028 1st for MIN 2028 1st; CHA keeps more favorable"
+     }
+    ],
+    "2": [
+     {
+      "origin": "HOU",
+      "holder": "CHA",
+      "protection": null,
+      "type": "direct",
+      "note": "HOU 2028 2nd to CHA"
+     },
+     {
+      "origin": "CHA/LAC",
+      "holder": "CHA",
+      "protection": null,
+      "type": "swap",
+      "note": "CHA receives more favorable of CHA/LAC 2028 2nds; DET receives less favorable"
+     },
+     {
+      "origin": "ORL",
+      "holder": "CHA",
+      "protection": null,
+      "type": "direct",
+      "note": "ORL 2028 2nd to CHA"
+     }
+    ]
+   },
+   "2029": {
+    "1": [
+     {
+      "origin": "CHA",
+      "holder": "CHA",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     },
+     {
+      "origin": "UTH/CLE/MIN",
+      "holder": "CHA",
+      "protection": "MIN 1-5",
+      "type": "pool",
+      "note": "UTH receives most/two most favorable of UTH/CLE/MIN 2029 1sts (MIN protected 1-5); CHA receives least/less favorable; if MIN pick falls 1-5, MIN instead conveys its 2029 2nd to UTH"
+     },
+     {
+      "origin": "CHA/MIN",
+      "holder": "CHA",
+      "protection": "MIN 6-30",
+      "type": "swap",
+      "note": "CHA may swap least favorable of CHA/CLE/UTH 2029 1sts for MIN 2029 1st protected 6-30; if MIN pick falls 6-30, swap extinguished"
+     }
+    ],
+    "2": [
+     {
+      "origin": "DEN",
+      "holder": "CHA",
+      "protection": null,
+      "type": "conditional",
+      "note": "DEN 2029 2nd to CHA only if DEN has conveyed a first potential 1st to OKC by 2029; otherwise OKC receives it"
+     },
+     {
+      "origin": "ATL/MIA",
+      "holder": "CHA",
+      "protection": null,
+      "type": "pool",
+      "note": "CHA receives more favorable of ATL/MIA 2029 2nds; OKC receives less favorable"
+     },
+     {
+      "origin": "MIN",
+      "holder": "CHA",
+      "protection": null,
+      "type": "conditional",
+      "note": "MIN 2029 2nd to CHA only if MIN conveys a 1st to UTH in 2029; otherwise UTH receives it"
+     },
+     {
+      "origin": "CHA",
+      "holder": "CHA",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2030": {
+    "1": [
+     {
+      "origin": "CHA/MIN/SAS/DAL",
+      "holder": "CHA",
+      "protection": null,
+      "type": "swap",
+      "note": "CHA may swap its 2030 1st for a 1st held by MIN (MIN, SAS or DAL pick) under complex conditions"
+     }
+    ],
+    "2": [
+     {
+      "origin": "LAC/UTH",
+      "holder": "CHA",
+      "protection": null,
+      "type": "pool",
+      "note": "CHA receives more favorable of LAC/UTH 2030 2nds; UTH receives less favorable"
+     }
+    ]
+   },
+   "2031": {
+    "1": [
+     {
+      "origin": "CHA",
+      "holder": "CHA",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "MIL",
+      "holder": "CHA",
+      "protection": null,
+      "type": "direct",
+      "note": "MIL 2031 2nd to CHA"
+     },
+     {
+      "origin": "PHX",
+      "holder": "CHA",
+      "protection": null,
+      "type": "direct",
+      "note": "PHX 2031 2nd to CHA"
+     },
+     {
+      "origin": "CHA",
+      "holder": "CHA",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2032": {
+    "1": [
+     {
+      "origin": "CHA",
+      "holder": "CHA",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "MIL",
+      "holder": "CHA",
+      "protection": null,
+      "type": "direct",
+      "note": "MIL 2032 2nd to CHA"
+     },
+     {
+      "origin": "MIN",
+      "holder": "CHA",
+      "protection": null,
+      "type": "direct",
+      "note": "MIN 2032 2nd to CHA"
+     },
+     {
+      "origin": "CHA",
+      "holder": "CHA",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2033": {
+    "1": [
+     {
+      "origin": "CHA",
+      "holder": "CHA",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     },
+     {
+      "origin": "MIN",
+      "holder": "CHA",
+      "protection": null,
+      "type": "direct",
+      "note": "MIN 2033 1st to CHA"
+     },
+     {
+      "origin": "PHX",
+      "holder": "CHA",
+      "protection": null,
+      "type": "direct",
+      "note": "PHX 2033 1st to CHA"
+     }
+    ],
+    "2": [
+     {
+      "origin": "HOU",
+      "holder": "CHA",
+      "protection": null,
+      "type": "direct",
+      "note": "HOU 2033 2nd to CHA"
+     },
+     {
+      "origin": "MIN",
+      "holder": "CHA",
+      "protection": null,
+      "type": "direct",
+      "note": "MIN 2033 2nd to CHA"
+     },
+     {
+      "origin": "CHA",
+      "holder": "CHA",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   }
+  },
+  "CHI": {
+   "2027": {
+    "1": [
+     {
+      "origin": "CHI",
+      "holder": "CHI",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "CLE",
+      "holder": "CHI",
+      "protection": null,
+      "type": "direct",
+      "note": "CLE 2027 2nd to CHI (via ATL to MIN)"
+     }
+    ]
+   },
+   "2028": {
+    "1": [
+     {
+      "origin": "CHI",
+      "holder": "CHI",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "CHI/IND/PHX",
+      "holder": "CHI",
+      "protection": null,
+      "type": "pool",
+      "note": "CHI receives most favorable of CHI/IND/PHX 2028 2nds; IND receives less favorable of (more favorable of IND/PHX vs CHI); NYK receives least favorable of IND/PHX"
+     }
+    ]
+   },
+   "2029": {
+    "1": [
+     {
+      "origin": "CHI",
+      "holder": "CHI",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "DET/MIL/NYK",
+      "holder": "CHI",
+      "protection": null,
+      "type": "pool",
+      "note": "CHI receives least favorable of DET/MIL/NYK 2029 2nds; DET receives two most favorable"
+     }
+    ]
+   },
+   "2030": {
+    "1": [
+     {
+      "origin": "CHI",
+      "holder": "CHI",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "CHI/IND",
+      "holder": "CHI",
+      "protection": null,
+      "type": "swap",
+      "note": "CHI may swap its 2030 2nd for IND 2030 2nd; CHI keeps more favorable"
+     }
+    ]
+   },
+   "2031": {
+    "1": [
+     {
+      "origin": "CHI",
+      "holder": "CHI",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "DEN",
+      "holder": "CHI",
+      "protection": null,
+      "type": "direct",
+      "note": "DEN 2031 2nd to CHI (via PHX to CHA)"
+     },
+     {
+      "origin": "MIN/GSW",
+      "holder": "CHI",
+      "protection": null,
+      "type": "pool",
+      "note": "CHI receives more favorable of MIN/GSW 2031 2nds; DET receives less favorable"
+     },
+     {
+      "origin": "NYK",
+      "holder": "CHI",
+      "protection": null,
+      "type": "direct",
+      "note": "NYK 2031 2nd to CHI (via CHA)"
+     },
+     {
+      "origin": "CHI",
+      "holder": "CHI",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2032": {
+    "1": [
+     {
+      "origin": "CHI",
+      "holder": "CHI",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "HOU/PHX",
+      "holder": "CHI",
+      "protection": null,
+      "type": "pool",
+      "note": "CHI receives more favorable of HOU/PHX 2032 2nds; PHX receives less favorable"
+     },
+     {
+      "origin": "CHI",
+      "holder": "CHI",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2033": {
+    "1": [
+     {
+      "origin": "CHI",
+      "holder": "CHI",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "CHI",
+      "holder": "CHI",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   }
+  },
+  "CLE": {
+   "2027": {
+    "1": [
+     {
+      "origin": "UTH/CLE/MIN",
+      "holder": "CLE",
+      "protection": "UTH 1-5",
+      "type": "pool",
+      "note": "CLE own 2027 1st is in a 3-team pool: MEM receives most favorable of UTH (protected 1-5)/CLE/MIN, UTH second most, PHX least favorable; CLE holds none of the three outright"
+     }
+    ],
+    "2": []
+   },
+   "2028": {
+    "1": [
+     {
+      "origin": "UTH/CLE/LAL",
+      "holder": "CLE",
+      "protection": null,
+      "type": "pool",
+      "note": "CLE receives least favorable of UTH/CLE/LAL 2028 1sts; UTH most favorable, LAL less favorable of (LAL vs more favorable of UTH/CLE), ATL more favorable of (ATL vs less favorable of UTH/CLE)"
+     }
+    ],
+    "2": []
+   },
+   "2029": {
+    "1": [],
+    "2": []
+   },
+   "2030": {
+    "1": [
+     {
+      "origin": "CLE",
+      "holder": "CLE",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": []
+   },
+   "2031": {
+    "1": [],
+    "2": []
+   },
+   "2032": {
+    "1": [
+     {
+      "origin": "CLE",
+      "holder": "CLE",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": []
+   },
+   "2033": {
+    "1": [
+     {
+      "origin": "CLE",
+      "holder": "CLE",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "CLE",
+      "holder": "CLE",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   }
+  },
+  "DAL": {
+   "2027": {
+    "1": [],
+    "2": [
+     {
+      "origin": "ATL",
+      "holder": "DAL",
+      "protection": "31-55",
+      "type": "direct",
+      "note": "ATL 2027 2nd to DAL protected 31-55; if in range, extinguished"
+     }
+    ]
+   },
+   "2028": {
+    "1": [
+     {
+      "origin": "DAL/OKC",
+      "holder": "DAL",
+      "protection": null,
+      "type": "swap",
+      "note": "OKC may swap its 2028 1st for DAL 2028 1st; DAL keeps less favorable"
+     }
+    ],
+    "2": []
+   },
+   "2029": {
+    "1": [
+     {
+      "origin": "LAL",
+      "holder": "DAL",
+      "protection": null,
+      "type": "direct",
+      "note": "LAL 2029 1st to DAL"
+     },
+     {
+      "origin": "HOU/DAL/PHX",
+      "holder": "DAL",
+      "protection": null,
+      "type": "pool",
+      "note": "DAL own 2029 1st is in a 3-team pool: HOU receives two most favorable of HOU/DAL/PHX, BRK least favorable"
+     }
+    ],
+    "2": []
+   },
+   "2030": {
+    "1": [
+     {
+      "origin": "SAS/DAL/MIN",
+      "holder": "DAL",
+      "protection": "MIN 1",
+      "type": "pool",
+      "note": "SAS receives most/more favorable of SAS/DAL/MIN (MIN protected 1); DAL receives less favorable of DAL/SAS; MIN receives less favorable of (MIN vs more favorable of SAS/DAL)"
+     }
+    ],
+    "2": []
+   },
+   "2031": {
+    "1": [
+     {
+      "origin": "DAL",
+      "holder": "DAL",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": []
+   },
+   "2032": {
+    "1": [
+     {
+      "origin": "DAL",
+      "holder": "DAL",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": []
+   },
+   "2033": {
+    "1": [
+     {
+      "origin": "DAL",
+      "holder": "DAL",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": []
+   }
+  },
+  "DEN": {
+   "2027": {
+    "1": [],
+    "2": []
+   },
+   "2028": {
+    "1": [
+     {
+      "origin": "DEN",
+      "holder": "DEN",
+      "protection": "1-5",
+      "type": "conditional",
+      "note": "DEN 2028 1st is own unless the 2027 obligation to OKC did not convey (protected 1-5 in 2027); if 2027 pick did not convey, 2028 pick (6-30) goes to OKC instead"
+     }
+    ],
+    "2": [
+     {
+      "origin": "MIN",
+      "holder": "DEN",
+      "protection": null,
+      "type": "direct",
+      "note": "MIN 2028 2nd to DEN (via SAS)"
+     }
+    ]
+   },
+   "2029": {
+    "1": [
+     {
+      "origin": "DEN",
+      "holder": "DEN",
+      "protection": "1-5 in 2029/2030",
+      "type": "conditional",
+      "note": "DEN 2029 1st to OKC only if and at least two years after DEN conveys a first potential 1st to OKC; protected 1-5 in 2029 and 2030; if not conveyed by 2030, DEN instead conveys its 2030 2nd to OKC"
+     }
+    ],
+    "2": []
+   },
+   "2030": {
+    "1": [
+     {
+      "origin": "DEN",
+      "holder": "DEN",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": []
+   },
+   "2031": {
+    "1": [
+     {
+      "origin": "DEN",
+      "holder": "DEN",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     },
+     {
+      "origin": "CLE",
+      "holder": "DEN",
+      "protection": null,
+      "type": "direct",
+      "note": "CLE 2031 1st to DEN"
+     }
+    ],
+    "2": [
+     {
+      "origin": "SAC",
+      "holder": "DEN",
+      "protection": null,
+      "type": "direct",
+      "note": "SAC 2031 2nd to DEN (via SAS)"
+     }
+    ]
+   },
+   "2032": {
+    "1": [],
+    "2": [
+     {
+      "origin": "SAC",
+      "holder": "DEN",
+      "protection": null,
+      "type": "direct",
+      "note": "SAC 2032 2nd to DEN (via CLE)"
+     }
+    ]
+   },
+   "2033": {
+    "1": [
+     {
+      "origin": "DEN",
+      "holder": "DEN",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "DEN",
+      "holder": "DEN",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   }
+  },
+  "DET": {
+   "2027": {
+    "1": [
+     {
+      "origin": "DET",
+      "holder": "DET",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "DET",
+      "holder": "DET",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2028": {
+    "1": [
+     {
+      "origin": "DET",
+      "holder": "DET",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "CHA/LAC",
+      "holder": "DET",
+      "protection": null,
+      "type": "pool",
+      "note": "DET receives less favorable of CHA/LAC 2028 2nds; CHA receives more favorable; DET may convey it to UTH"
+     },
+     {
+      "origin": "MIA",
+      "holder": "DET",
+      "protection": null,
+      "type": "conditional",
+      "note": "MIA 2028 2nd to DET only if DAL conveys a 1st to CHA in 2027; otherwise CHA receives it; DET may convey it to UTH"
+     },
+     {
+      "origin": "NYK",
+      "holder": "DET",
+      "protection": null,
+      "type": "direct",
+      "note": "NYK 2028 2nd to DET; DET may convey it to UTH"
+     },
+     {
+      "origin": "DET/UTH",
+      "holder": "DET",
+      "protection": "DET 56-60",
+      "type": "pool",
+      "note": "UTH receives least/less favorable of (DET 2028 2nd protected 56-60, less favorable of CHA/LAC, MIA 2nd if conveyable, NYK 2nd); DET keeps the rest"
+     }
+    ]
+   },
+   "2029": {
+    "1": [
+     {
+      "origin": "DET",
+      "holder": "DET",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "DET/MIL/NYK",
+      "holder": "DET",
+      "protection": null,
+      "type": "pool",
+      "note": "DET receives two most favorable of DET/MIL/NYK 2029 2nds; CHI receives least favorable"
+     }
+    ]
+   },
+   "2030": {
+    "1": [
+     {
+      "origin": "DET",
+      "holder": "DET",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "DET",
+      "holder": "DET",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2031": {
+    "1": [
+     {
+      "origin": "DET",
+      "holder": "DET",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "DAL",
+      "holder": "DET",
+      "protection": null,
+      "type": "direct",
+      "note": "DAL 2031 2nd to DET (via PHI to DET to MEM)"
+     },
+     {
+      "origin": "MIN/GSW",
+      "holder": "DET",
+      "protection": null,
+      "type": "pool",
+      "note": "DET receives less favorable of MIN/GSW 2031 2nds; CHI receives more favorable"
+     }
+    ]
+   },
+   "2032": {
+    "1": [
+     {
+      "origin": "DET",
+      "holder": "DET",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "DET",
+      "holder": "DET",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2033": {
+    "1": [
+     {
+      "origin": "DET",
+      "holder": "DET",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "DET",
+      "holder": "DET",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   }
+  },
+  "GSW": {
+   "2027": {
+    "1": [
+     {
+      "origin": "GSW",
+      "holder": "GSW",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "GSW/PHX",
+      "holder": "GSW",
+      "protection": null,
+      "type": "pool",
+      "note": "GSW own 2027 2nd is in a pool: PHI receives more favorable of GSW/PHX, WAS less favorable; PHI may convey to WAS"
+     }
+    ]
+   },
+   "2028": {
+    "1": [
+     {
+      "origin": "GSW",
+      "holder": "GSW",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "GSW/MIL/OKC",
+      "holder": "GSW",
+      "protection": null,
+      "type": "pool",
+      "note": "GSW own 2028 2nd is in a pool: BOS receives most favorable of GSW/MIL/OKC, PHI two least favorable"
+     }
+    ]
+   },
+   "2029": {
+    "1": [
+     {
+      "origin": "GSW",
+      "holder": "GSW",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": []
+   },
+   "2030": {
+    "1": [
+     {
+      "origin": "GSW",
+      "holder": "GSW",
+      "protection": "1-20",
+      "type": "conditional",
+      "note": "GSW 2030 1st to MEM protected 1-20; if it falls 1-20, GSW keeps it and instead conveys its 2030 2nd to MEM"
+     }
+    ],
+    "2": [
+     {
+      "origin": "GSW",
+      "holder": "GSW",
+      "protection": null,
+      "type": "conditional",
+      "note": "GSW 2030 2nd to MEM only if the 2030 1st is protected (1-20) and not conveyed"
+     }
+    ]
+   },
+   "2031": {
+    "1": [
+     {
+      "origin": "GSW",
+      "holder": "GSW",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "MIN/GSW",
+      "holder": "GSW",
+      "protection": null,
+      "type": "pool",
+      "note": "GSW own 2031 2nd is in a pool: CHI receives more favorable of MIN/GSW, DET less favorable (via MIN swap right for GSW)"
+     }
+    ]
+   },
+   "2032": {
+    "1": [
+     {
+      "origin": "GSW",
+      "holder": "GSW",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": []
+   },
+   "2033": {
+    "1": [
+     {
+      "origin": "GSW",
+      "holder": "GSW",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "GSW",
+      "holder": "GSW",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   }
+  },
+  "HOU": {
+   "2027": {
+    "1": [
+     {
+      "origin": "BRK/HOU",
+      "holder": "HOU",
+      "protection": null,
+      "type": "swap",
+      "note": "HOU may swap its 2027 1st for BRK 2027 1st; HOU keeps more favorable"
+     },
+     {
+      "origin": "PHX",
+      "holder": "HOU",
+      "protection": null,
+      "type": "direct",
+      "note": "PHX 2027 1st to HOU (via BRK)"
+     }
+    ],
+    "2": [
+     {
+      "origin": "POR/NOP",
+      "holder": "HOU",
+      "protection": "31-55",
+      "type": "pool",
+      "note": "HOU receives less favorable of POR/NOP 2027 2nds if outside protected range 31-55; if in range, POR obligation extinguished"
+     },
+     {
+      "origin": "OKC/HOU/IND/MIA",
+      "holder": "HOU",
+      "protection": null,
+      "type": "pool",
+      "note": "HOU own 2027 2nd is in a 4-team pool: PHI most favorable, NOP 2nd most, NYK 3rd most of OKC/HOU/IND/MIA; SAS gets more favorable of (SAS vs least favorable of the four); MIA gets least favorable of the five"
+     }
+    ]
+   },
+   "2028": {
+    "1": [
+     {
+      "origin": "HOU",
+      "holder": "HOU",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": []
+   },
+   "2029": {
+    "1": [
+     {
+      "origin": "HOU/DAL/PHX",
+      "holder": "HOU",
+      "protection": null,
+      "type": "pool",
+      "note": "HOU receives two most favorable of HOU/DAL/PHX 2029 1sts; BRK least favorable"
+     }
+    ],
+    "2": []
+   },
+   "2030": {
+    "1": [
+     {
+      "origin": "HOU",
+      "holder": "HOU",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "DEN/HOU/MIA",
+      "holder": "HOU",
+      "protection": null,
+      "type": "pool",
+      "note": "HOU own 2030 2nd is in a pool: MEM receives most favorable of DEN/HOU/MIA, OKC two least favorable"
+     }
+    ]
+   },
+   "2031": {
+    "1": [
+     {
+      "origin": "HOU",
+      "holder": "HOU",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "ATL/HOU",
+      "holder": "HOU",
+      "protection": "HOU 56-60",
+      "type": "pool",
+      "note": "OKC receives more favorable of ATL/HOU 2031 2nds (HOU protected 56-60); HOU receives less favorable; if HOU pick falls 56-60, OKC instead receives ATL pick"
+     }
+    ]
+   },
+   "2032": {
+    "1": [
+     {
+      "origin": "HOU",
+      "holder": "HOU",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "HOU/PHX",
+      "holder": "HOU",
+      "protection": null,
+      "type": "pool",
+      "note": "HOU own 2032 2nd is in a pool: CHI receives more favorable of HOU/PHX, PHX less favorable"
+     }
+    ]
+   },
+   "2033": {
+    "1": [
+     {
+      "origin": "HOU",
+      "holder": "HOU",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": []
+   }
+  },
+  "IND": {
+   "2027": {
+    "1": [
+     {
+      "origin": "IND",
+      "holder": "IND",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "UTH",
+      "holder": "IND",
+      "protection": null,
+      "type": "direct",
+      "note": "UTH 2027 2nd to IND (via CLE)"
+     },
+     {
+      "origin": "OKC/HOU/IND/MIA",
+      "holder": "IND",
+      "protection": null,
+      "type": "pool",
+      "note": "IND own 2027 2nd is in a 4-team pool: PHI most favorable, NOP 2nd most, NYK 3rd most of OKC/HOU/IND/MIA; SAS more favorable of (SAS vs least favorable); MIA least favorable"
+     }
+    ]
+   },
+   "2028": {
+    "1": [
+     {
+      "origin": "IND",
+      "holder": "IND",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "IND/PHX/CHI",
+      "holder": "IND",
+      "protection": null,
+      "type": "pool",
+      "note": "IND receives less favorable of (more favorable of IND/PHX vs CHI); CHI receives most favorable of CHI/IND/PHX; NYK receives least favorable of IND/PHX"
+     }
+    ]
+   },
+   "2029": {
+    "1": [
+     {
+      "origin": "IND",
+      "holder": null,
+      "protection": null,
+      "type": "forfeited",
+      "note": "IND 2029 1st forfeited by LAC to LAC (NBA ruling, 9/2/2026); IND holds none"
+     }
+    ],
+    "2": [
+     {
+      "origin": "IND/WAS",
+      "holder": "IND",
+      "protection": null,
+      "type": "swap",
+      "note": "IND receives more favorable of IND/WAS 2029 2nds; POR receives less favorable"
+     }
+    ]
+   },
+   "2030": {
+    "1": [
+     {
+      "origin": "IND",
+      "holder": "IND",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "IND/CHI",
+      "holder": "IND",
+      "protection": null,
+      "type": "swap",
+      "note": "CHI may swap its 2030 2nd for IND 2030 2nd; IND keeps less favorable"
+     }
+    ]
+   },
+   "2031": {
+    "1": [
+     {
+      "origin": "IND",
+      "holder": "IND",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "IND/MIA/MEM",
+      "holder": "IND",
+      "protection": null,
+      "type": "pool",
+      "note": "IND receives least favorable of IND/MIA/MEM 2031 2nds; WAS receives more favorable of IND/MIA; MEM receives more favorable of (MEM vs less favorable of IND/MIA)"
+     }
+    ]
+   },
+   "2032": {
+    "1": [
+     {
+      "origin": "IND",
+      "holder": "IND",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "IND",
+      "holder": "IND",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2033": {
+    "1": [
+     {
+      "origin": "IND",
+      "holder": "IND",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "IND",
+      "holder": "IND",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   }
+  },
+  "LAC": {
+   "2027": {
+    "1": [
+     {
+      "origin": "OKC/DEN/TOR",
+      "holder": "LAC",
+      "protection": "DEN 1-5",
+      "type": "swap",
+      "note": "OKC may swap its 2027 1st or DEN 2027 1st (protected 1-5) for LAC 2027 1st; LAC may then swap its pick / OKC pick / DEN pick for TOR 2027 1st"
+     }
+    ],
+    "2": []
+   },
+   "2028": {
+    "1": [],
+    "2": [
+     {
+      "origin": "DAL",
+      "holder": "LAC",
+      "protection": null,
+      "type": "direct",
+      "note": "DAL 2028 2nd to LAC (via SAC to IND)"
+     }
+    ]
+   },
+   "2029": {
+    "1": [
+     {
+      "origin": "IND",
+      "holder": "LAC",
+      "protection": null,
+      "type": "direct",
+      "note": "FORFEITED: IND 2029 1st to LAC (NBA ruling 9/2/2026)"
+     }
+    ],
+    "2": []
+   },
+   "2030": {
+    "1": [
+     {
+      "origin": "LAC",
+      "holder": null,
+      "protection": null,
+      "type": "forfeited",
+      "note": "LAC forfeited its 2030 1st round pick (NBA ruling, 9/2/2026)"
+     }
+    ],
+    "2": [
+     {
+      "origin": "TOR",
+      "holder": "LAC",
+      "protection": null,
+      "type": "direct",
+      "note": "TOR 2030 2nd to LAC"
+     }
+    ]
+   },
+   "2031": {
+    "1": [
+     {
+      "origin": "LAC",
+      "holder": null,
+      "protection": null,
+      "type": "forfeited",
+      "note": "LAC forfeited its 2031 1st round pick (NBA ruling, 9/2/2026)"
+     }
+    ],
+    "2": [
+     {
+      "origin": "LAC",
+      "holder": "LAC",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2032": {
+    "1": [
+     {
+      "origin": "LAC",
+      "holder": null,
+      "protection": null,
+      "type": "forfeited",
+      "note": "LAC forfeited its 2032 1st round pick (NBA ruling, 9/2/2026)"
+     }
+    ],
+    "2": [
+     {
+      "origin": "LAC",
+      "holder": "LAC",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2033": {
+    "1": [
+     {
+      "origin": "LAC",
+      "holder": null,
+      "protection": null,
+      "type": "forfeited",
+      "note": "LAC forfeited its 2033 1st round pick (NBA ruling, 9/2/2026)"
+     }
+    ],
+    "2": [
+     {
+      "origin": "TOR",
+      "holder": "LAC",
+      "protection": null,
+      "type": "direct",
+      "note": "TOR 2033 2nd to LAC"
+     },
+     {
+      "origin": "LAC",
+      "holder": "LAC",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   }
+  },
+  "LAL": {
+   "2027": {
+    "1": [],
+    "2": []
+   },
+   "2028": {
+    "1": [
+     {
+      "origin": "UTH/CLE/LAL",
+      "holder": "LAL",
+      "protection": null,
+      "type": "pool",
+      "note": "LAL receives less favorable of (LAL vs more favorable of UTH/CLE) 2028 1sts; UTH most favorable of UTH/CLE/LAL; ATL more favorable of (ATL vs less favorable of UTH/CLE); CLE least favorable"
+     }
+    ],
+    "2": []
+   },
+   "2029": {
+    "1": [],
+    "2": []
+   },
+   "2030": {
+    "1": [
+     {
+      "origin": "LAL/UTH",
+      "holder": "LAL",
+      "protection": null,
+      "type": "swap",
+      "note": "UTH may swap its 2030 1st for LAL 2030 1st; LAL keeps less favorable"
+     }
+    ],
+    "2": []
+   },
+   "2031": {
+    "1": [],
+    "2": [
+     {
+      "origin": "WAS",
+      "holder": "LAL",
+      "protection": null,
+      "type": "direct",
+      "note": "WAS 2031 2nd to LAL"
+     }
+    ]
+   },
+   "2032": {
+    "1": [
+     {
+      "origin": "LAL",
+      "holder": "LAL",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "WAS",
+      "holder": "LAL",
+      "protection": null,
+      "type": "direct",
+      "note": "WAS 2032 2nd to LAL"
+     }
+    ]
+   },
+   "2033": {
+    "1": [],
+    "2": [
+     {
+      "origin": "LAL",
+      "holder": "LAL",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   }
+  },
+  "MEM": {
+   "2027": {
+    "1": [
+     {
+      "origin": "MEM",
+      "holder": "MEM",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     },
+     {
+      "origin": "UTH/CLE/MIN",
+      "holder": "MEM",
+      "protection": "UTH 1-5",
+      "type": "pool",
+      "note": "MEM receives most favorable of UTH (protected 1-5)/CLE/MIN 2027 1sts; UTH second most, PHX least favorable"
+     },
+     {
+      "origin": "LAL",
+      "holder": "MEM",
+      "protection": "1-4",
+      "type": "conditional",
+      "note": "LAL 2027 1st to MEM protected 1-4; if protected, LAL instead conveys its 2027 2nd to MEM"
+     }
+    ],
+    "2": [
+     {
+      "origin": "LAL",
+      "holder": "MEM",
+      "protection": null,
+      "type": "conditional",
+      "note": "LAL 2027 2nd to MEM if LAL does not convey its 1st to MEM (see above); otherwise BRK receives it"
+     }
+    ]
+   },
+   "2028": {
+    "1": [
+     {
+      "origin": "MEM",
+      "holder": "MEM",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": []
+   },
+   "2029": {
+    "1": [
+     {
+      "origin": "MEM/ORL",
+      "holder": "MEM",
+      "protection": "ORL 1-2",
+      "type": "swap",
+      "note": "MEM may swap its 2029 1st for ORL 2029 1st protected 1-2; if ORL pick falls 1-2, ORL instead conveys its 2029 2nd to MEM"
+     }
+    ],
+    "2": [
+     {
+      "origin": "HOU",
+      "holder": "MEM",
+      "protection": null,
+      "type": "direct",
+      "note": "HOU 2029 2nd to MEM (via OKC to WAS to DAL)"
+     },
+     {
+      "origin": "LAL",
+      "holder": "MEM",
+      "protection": null,
+      "type": "direct",
+      "note": "LAL 2029 2nd to MEM (via WAS)"
+     },
+     {
+      "origin": "POR",
+      "holder": "MEM",
+      "protection": null,
+      "type": "direct",
+      "note": "POR 2029 2nd to MEM (via PHI to IND)"
+     }
+    ]
+   },
+   "2030": {
+    "1": [
+     {
+      "origin": "MEM",
+      "holder": "MEM",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     },
+     {
+      "origin": "GSW",
+      "holder": "MEM",
+      "protection": "1-20",
+      "type": "conditional",
+      "note": "GSW 2030 1st to MEM protected 1-20; if protected, GSW instead conveys its 2030 2nd to MEM"
+     },
+     {
+      "origin": "ORL",
+      "holder": "MEM",
+      "protection": null,
+      "type": "direct",
+      "note": "ORL 2030 1st to MEM"
+     },
+     {
+      "origin": "WAS/PHX/MEM",
+      "holder": "MEM",
+      "protection": null,
+      "type": "swap",
+      "note": "MEM receives more favorable of (MEM vs less favorable of WAS/PHX); WAS receives more favorable of WAS/PHX; PHX least favorable"
+     }
+    ],
+    "2": [
+     {
+      "origin": "DEN/HOU/MIA",
+      "holder": "MEM",
+      "protection": null,
+      "type": "pool",
+      "note": "MEM receives most favorable of DEN/HOU/MIA 2030 2nds; OKC two least favorable"
+     }
+    ]
+   },
+   "2031": {
+    "1": [
+     {
+      "origin": "MEM",
+      "holder": "MEM",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     },
+     {
+      "origin": "PHX",
+      "holder": "MEM",
+      "protection": null,
+      "type": "direct",
+      "note": "PHX 2031 1st to MEM (via UTH)"
+     }
+    ],
+    "2": [
+     {
+      "origin": "IND/MIA/MEM",
+      "holder": "MEM",
+      "protection": null,
+      "type": "pool",
+      "note": "MEM receives more favorable of (MEM vs less favorable of IND/MIA); WAS receives more favorable of IND/MIA; IND least favorable"
+     }
+    ]
+   },
+   "2032": {
+    "1": [
+     {
+      "origin": "MEM",
+      "holder": "MEM",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "GSW",
+      "holder": "MEM",
+      "protection": "31-50",
+      "type": "direct",
+      "note": "GSW 2032 2nd to MEM protected 31-50; if in range, extinguished"
+     },
+     {
+      "origin": "MEM/PHI/UTH",
+      "holder": "MEM",
+      "protection": null,
+      "type": "pool",
+      "note": "MEM receives most favorable of MEM/PHI/UTH 2032 2nds; WAS receives less favorable of (more favorable of MEM/PHI vs UTH); PHI receives less favorable of MEM/PHI"
+     }
+    ]
+   },
+   "2033": {
+    "1": [
+     {
+      "origin": "MEM",
+      "holder": "MEM",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "OKC",
+      "holder": "MEM",
+      "protection": null,
+      "type": "direct",
+      "note": "OKC 2033 2nd to MEM"
+     },
+     {
+      "origin": "WAS",
+      "holder": "MEM",
+      "protection": null,
+      "type": "direct",
+      "note": "WAS 2033 2nd to MEM"
+     },
+     {
+      "origin": "MEM",
+      "holder": "MEM",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   }
+  },
+  "MIA": {
+   "2027": {
+    "1": [],
+    "2": [
+     {
+      "origin": "OKC/HOU/IND/MIA",
+      "holder": "MIA",
+      "protection": null,
+      "type": "pool",
+      "note": "MIA receives least favorable of the five in the OKC/HOU/IND/MIA 2027 2nd pool (PHI most, NOP 2nd most, NYK 3rd most of the four; SAS more favorable of SAS vs least favorable of the four)"
+     }
+    ]
+   },
+   "2028": {
+    "1": [
+     {
+      "origin": "MIA",
+      "holder": "MIA",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "MIA",
+      "holder": "MIA",
+      "protection": null,
+      "type": "conditional",
+      "note": "MIA 2028 2nd to DET only if DAL conveys a 1st to CHA in 2027; otherwise CHA receives it"
+     }
+    ]
+   },
+   "2029": {
+    "1": [
+     {
+      "origin": "MIA",
+      "holder": "MIA",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "ATL/MIA",
+      "holder": "MIA",
+      "protection": null,
+      "type": "pool",
+      "note": "MIA own 2029 2nd is in a pool: CHA receives more favorable of ATL/MIA, OKC less favorable"
+     }
+    ]
+   },
+   "2030": {
+    "1": [
+     {
+      "origin": "MIL/POR/MIA",
+      "holder": "MIA",
+      "protection": null,
+      "type": "swap",
+      "note": "MIA own 2030 1st is in a swap chain: POR may swap for MIL; MIL may then swap less favorable of MIL/POR for MIA 1st; MIA keeps least favorable of MIL/POR/MIA"
+     }
+    ],
+    "2": [
+     {
+      "origin": "DEN/HOU/MIA",
+      "holder": "MIA",
+      "protection": null,
+      "type": "pool",
+      "note": "MIA own 2030 2nd is in a pool: MEM receives most favorable of DEN/HOU/MIA, OKC two least favorable"
+     }
+    ]
+   },
+   "2031": {
+    "1": [],
+    "2": [
+     {
+      "origin": "IND/MIA/MEM",
+      "holder": "MIA",
+      "protection": null,
+      "type": "pool",
+      "note": "MIA own 2031 2nd is in a pool: WAS receives more favorable of IND/MIA; MEM receives more favorable of (MEM vs less favorable of IND/MIA); IND least favorable"
+     }
+    ]
+   },
+   "2032": {
+    "1": [
+     {
+      "origin": "MIA",
+      "holder": "MIA",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": []
+   },
+   "2033": {
+    "1": [],
+    "2": []
+   }
+  },
+  "MIL": {
+   "2027": {
+    "1": [
+     {
+      "origin": "NOP/MIL",
+      "holder": "MIL",
+      "protection": null,
+      "type": "pool",
+      "note": "MIL own 2027 1st is in a pool: NOP receives more favorable of NOP/MIL, ATL less favorable protected 1-4 (if protected, NOP keeps both)"
+     }
+    ],
+    "2": [
+     {
+      "origin": "BRK/DAL",
+      "holder": "MIL",
+      "protection": null,
+      "type": "pool",
+      "note": "MIL receives less favorable of BRK/DAL 2027 2nds; WAS more favorable"
+     },
+     {
+      "origin": "MIL",
+      "holder": "MIL",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2028": {
+    "1": [
+     {
+      "origin": "POR/MIL/WAS",
+      "holder": "MIL",
+      "protection": null,
+      "type": "pool",
+      "note": "MIL receives least favorable of the POR/MIL/WAS/BRK/PHI/PHX 2028 1st pool (POR more favorable of POR/MIL; WAS more favorable of (more favorable of WAS/least of BRK/PHI/PHX vs less favorable of MIL/POR))"
+     }
+    ],
+    "2": [
+     {
+      "origin": "GSW/MIL/OKC",
+      "holder": "MIL",
+      "protection": null,
+      "type": "pool",
+      "note": "MIL own 2028 2nd is in a pool: BOS receives most favorable of GSW/MIL/OKC, PHI two least favorable"
+     }
+    ]
+   },
+   "2029": {
+    "1": [
+     {
+      "origin": "POR/BOS/MIL",
+      "holder": "MIL",
+      "protection": null,
+      "type": "pool",
+      "note": "MIL own 2029 1st is in a pool: POR receives most and least favorable of POR/BOS/MIL, WAS second most favorable"
+     }
+    ],
+    "2": [
+     {
+      "origin": "DET/MIL/NYK",
+      "holder": "MIL",
+      "protection": null,
+      "type": "pool",
+      "note": "MIL own 2029 2nd is in a pool: DET receives two most favorable of DET/MIL/NYK, CHI least favorable"
+     }
+    ]
+   },
+   "2030": {
+    "1": [
+     {
+      "origin": "POR/MIL/MIA",
+      "holder": "MIL",
+      "protection": null,
+      "type": "swap",
+      "note": "MIL receives more favorable of (less favorable of MIL/POR vs MIA) via swap chain: POR may swap for MIL; MIL may then swap less favorable of MIL/POR for MIA 1st"
+     }
+    ],
+    "2": []
+   },
+   "2031": {
+    "1": [
+     {
+      "origin": "MIL",
+      "holder": "MIL",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     },
+     {
+      "origin": "MIA",
+      "holder": "MIL",
+      "protection": null,
+      "type": "direct",
+      "note": "MIA 2031 1st to MIL"
+     }
+    ],
+    "2": []
+   },
+   "2032": {
+    "1": [
+     {
+      "origin": "MIL",
+      "holder": "MIL",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": []
+   },
+   "2033": {
+    "1": [
+     {
+      "origin": "MIL",
+      "holder": "MIL",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     },
+     {
+      "origin": "MIA",
+      "holder": "MIL",
+      "protection": null,
+      "type": "direct",
+      "note": "MIA 2033 1st to MIL"
+     }
+    ],
+    "2": [
+     {
+      "origin": "MIA",
+      "holder": "MIL",
+      "protection": null,
+      "type": "direct",
+      "note": "MIA 2033 2nd to MIL"
+     },
+     {
+      "origin": "MIL",
+      "holder": "MIL",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   }
+  },
+  "MIN": {
+   "2027": {
+    "1": [
+     {
+      "origin": "UTH/CLE/MIN",
+      "holder": "MIN",
+      "protection": "UTH 1-5",
+      "type": "pool",
+      "note": "MIN own 2027 1st is in a 3-team pool: MEM most favorable of UTH (protected 1-5)/CLE/MIN, UTH second most, PHX least favorable"
+     }
+    ],
+    "2": []
+   },
+   "2028": {
+    "1": [
+     {
+      "origin": "CHA/MIN",
+      "holder": "MIN",
+      "protection": null,
+      "type": "swap",
+      "note": "CHA may swap its 2028 1st for MIN 2028 1st; MIN keeps less favorable"
+     }
+    ],
+    "2": []
+   },
+   "2029": {
+    "1": [
+     {
+      "origin": "UTH/CLE/MIN",
+      "holder": "MIN",
+      "protection": "MIN 1-5",
+      "type": "pool",
+      "note": "MIN own 2029 1st is in a pool: UTH most/two most favorable of UTH/CLE/MIN (MIN protected 1-5), CHA least/less favorable; if MIN pick falls 1-5, MIN instead conveys its 2029 2nd to UTH"
+     },
+     {
+      "origin": "CHA/MIN",
+      "holder": "MIN",
+      "protection": "MIN 6-30",
+      "type": "swap",
+      "note": "CHA may swap least favorable of CHA/CLE/UTH 2029 1sts for MIN 2029 1st protected 6-30; if MIN pick falls 6-30, swap extinguished"
+     }
+    ],
+    "2": [
+     {
+      "origin": "MIN",
+      "holder": "MIN",
+      "protection": null,
+      "type": "conditional",
+      "note": "MIN 2029 2nd to CHA only if MIN conveys a 1st to UTH in 2029; otherwise UTH receives it"
+     }
+    ]
+   },
+   "2030": {
+    "1": [
+     {
+      "origin": "SAS/DAL/MIN",
+      "holder": "MIN",
+      "protection": "MIN 1",
+      "type": "pool",
+      "note": "MIN receives less favorable of (MIN vs more favorable of SAS/DAL); SAS most/more favorable of SAS/DAL/MIN (MIN protected 1); DAL less favorable of DAL/SAS; if MIN pick is 1, MIN obligation to SAS extinguished and SAS instead swaps for DAL pick; MIN may convey its pick to CHA via complex swap right"
+     }
+    ],
+    "2": [
+     {
+      "origin": "MEM",
+      "holder": "MIN",
+      "protection": "31-50",
+      "type": "direct",
+      "note": "MEM 2030 2nd to MIN protected 31-50; if in range, extinguished"
+     }
+    ]
+   },
+   "2031": {
+    "1": [],
+    "2": [
+     {
+      "origin": "MIN/GSW",
+      "holder": "MIN",
+      "protection": null,
+      "type": "pool",
+      "note": "MIN own 2031 2nd is in a pool: CHI receives more favorable of MIN/GSW, DET less favorable (via MIN swap right for GSW)"
+     }
+    ]
+   },
+   "2032": {
+    "1": [
+     {
+      "origin": "MIN",
+      "holder": "MIN",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": []
+   },
+   "2033": {
+    "1": [],
+    "2": []
+   }
+  },
+  "NOP": {
+   "2027": {
+    "1": [
+     {
+      "origin": "NOP/MIL",
+      "holder": "NOP",
+      "protection": null,
+      "type": "pool",
+      "note": "NOP receives more favorable of NOP/MIL 2027 1sts; ATL receives less favorable protected 1-4; if ATL pick falls 1-4, NOP keeps both"
+     }
+    ],
+    "2": [
+     {
+      "origin": "OKC/HOU/IND/MIA",
+      "holder": "NOP",
+      "protection": null,
+      "type": "pool",
+      "note": "NOP receives second most favorable of OKC/HOU/IND/MIA 2027 2nds; PHI most, NYK third most; SAS more favorable of (SAS vs least favorable); MIA least favorable"
+     },
+     {
+      "origin": "NOP/POR",
+      "holder": "NOP",
+      "protection": null,
+      "type": "pool",
+      "note": "NOP own 2027 2nd is in a pool: CHA receives more favorable of NOP/POR, POR less favorable (may convey to HOU)"
+     }
+    ]
+   },
+   "2028": {
+    "1": [
+     {
+      "origin": "NOP",
+      "holder": "NOP",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": []
+   },
+   "2029": {
+    "1": [
+     {
+      "origin": "NOP",
+      "holder": "NOP",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": []
+   },
+   "2030": {
+    "1": [
+     {
+      "origin": "NOP",
+      "holder": "NOP",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "NOP/ORL",
+      "holder": "NOP",
+      "protection": null,
+      "type": "swap",
+      "note": "ORL may swap its 2030 2nd for NOP 2030 2nd; NOP keeps less favorable"
+     }
+    ]
+   },
+   "2031": {
+    "1": [
+     {
+      "origin": "NOP",
+      "holder": "NOP",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "TOR",
+      "holder": "NOP",
+      "protection": null,
+      "type": "direct",
+      "note": "TOR 2031 2nd to NOP"
+     },
+     {
+      "origin": "NOP/ORL",
+      "holder": "NOP",
+      "protection": null,
+      "type": "pool",
+      "note": "NOP own 2031 2nd is in a pool: ORL receives more favorable of ORL/NOP, OKC less favorable (via ORL swap right for NOP)"
+     }
+    ]
+   },
+   "2032": {
+    "1": [
+     {
+      "origin": "NOP",
+      "holder": "NOP",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "NOP/PHX",
+      "holder": "NOP",
+      "protection": null,
+      "type": "swap",
+      "note": "Unspecified 2032 2nd round pick swap from NOP to PHX [NOP-PHX, 12/3/2026]"
+     }
+    ]
+   },
+   "2033": {
+    "1": [
+     {
+      "origin": "NOP",
+      "holder": "NOP",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": []
+   }
+  },
+  "NYK": {
+   "2027": {
+    "1": [],
+    "2": [
+     {
+      "origin": "OKC/HOU/IND/MIA",
+      "holder": "NYK",
+      "protection": null,
+      "type": "pool",
+      "note": "NYK receives third most favorable of OKC/HOU/IND/MIA 2027 2nds; PHI most, NOP second most; SAS more favorable of (SAS vs least favorable); MIA least favorable"
+     },
+     {
+      "origin": "WAS",
+      "holder": "NYK",
+      "protection": null,
+      "type": "direct",
+      "note": "WAS 2027 2nd to NYK (via HOU to OKC)"
+     },
+     {
+      "origin": "NYK",
+      "holder": "NYK",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2028": {
+    "1": [
+     {
+      "origin": "PHI/BRK/PHX/NYK",
+      "holder": "NYK",
+      "protection": null,
+      "type": "pool",
+      "note": "NYK own 2028 1st is in a complex 4-team pool with PHI (protected 1-8), BRK, PHX: BRK receives most/two most favorable; NYK receives least favorable of NYK/BRK/PHX if PHI/NYK less favorable than BRK/PHX, otherwise second most favorable of the three; WAS/PHX split the rest"
+     }
+    ],
+    "2": [
+     {
+      "origin": "BOS",
+      "holder": "NYK",
+      "protection": "31-45",
+      "type": "direct",
+      "note": "BOS 2028 2nd to NYK protected 31-45; if in range, extinguished (via ORL to PHX)"
+     },
+     {
+      "origin": "IND/PHX",
+      "holder": "NYK",
+      "protection": null,
+      "type": "pool",
+      "note": "NYK receives less favorable of IND/PHX 2028 2nds; CHI most favorable of CHI/IND/PHX; IND less favorable of (more favorable of IND/PHX vs CHI)"
+     }
+    ]
+   },
+   "2029": {
+    "1": [],
+    "2": [
+     {
+      "origin": "PHX",
+      "holder": "NYK",
+      "protection": null,
+      "type": "direct",
+      "note": "PHX 2029 2nd to NYK"
+     },
+     {
+      "origin": "SAC",
+      "holder": "NYK",
+      "protection": null,
+      "type": "direct",
+      "note": "SAC 2029 2nd to NYK (via WAS to HOU)"
+     }
+    ]
+   },
+   "2030": {
+    "1": [
+     {
+      "origin": "NYK",
+      "holder": "NYK",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "PHI",
+      "holder": "NYK",
+      "protection": null,
+      "type": "direct",
+      "note": "PHI 2030 2nd to NYK (via DAL)"
+     }
+    ]
+   },
+   "2031": {
+    "1": [],
+    "2": []
+   },
+   "2032": {
+    "1": [
+     {
+      "origin": "NYK",
+      "holder": "NYK",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "DAL",
+      "holder": "NYK",
+      "protection": null,
+      "type": "direct",
+      "note": "DAL 2032 2nd to NYK"
+     },
+     {
+      "origin": "NYK",
+      "holder": "NYK",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2033": {
+    "1": [
+     {
+      "origin": "NYK",
+      "holder": "NYK",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "PHX",
+      "holder": "NYK",
+      "protection": null,
+      "type": "direct",
+      "note": "PHX 2033 2nd to NYK"
+     },
+     {
+      "origin": "NYK",
+      "holder": "NYK",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   }
+  },
+  "OKC": {
+   "2027": {
+    "1": [
+     {
+      "origin": "OKC",
+      "holder": "OKC",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     },
+     {
+      "origin": "DEN",
+      "holder": "OKC",
+      "protection": "1-5 in 2027/2028/2029",
+      "type": "conditional",
+      "note": "DEN 2027 1st to OKC protected 1-5 in 2027, 2028, 2029; if not conveyed by 2029, DEN instead conveys its 2029 2nd to OKC; OKC may convey the 2027 pick to LAC then TOR"
+     },
+     {
+      "origin": "SAS",
+      "holder": "OKC",
+      "protection": "1-16",
+      "type": "conditional",
+      "note": "SAS 2027 1st to OKC protected 1-16 (to SAC if 17-30); if it falls 1-16, SAC instead conveys its 2027 2nd and CHA 2027 2nd to OKC"
+     },
+     {
+      "origin": "OKC/DEN/LAC",
+      "holder": "OKC",
+      "protection": "DEN 1-5",
+      "type": "swap",
+      "note": "OKC may swap its 2027 1st or DEN 2027 1st (protected 1-5) for LAC 2027 1st; LAC may then swap for TOR 2027 1st"
+     }
+    ],
+    "2": [
+     {
+      "origin": "CHI",
+      "holder": "OKC",
+      "protection": null,
+      "type": "direct",
+      "note": "CHI 2027 2nd to OKC (via WAS to NOP to WAS to DAL)"
+     },
+     {
+      "origin": "OKC/HOU/IND/MIA",
+      "holder": "OKC",
+      "protection": null,
+      "type": "pool",
+      "note": "OKC own 2027 2nd is in a 4-team pool: PHI most favorable, NOP 2nd most, NYK 3rd most of OKC/HOU/IND/MIA; SAS more favorable of (SAS vs least favorable); MIA least favorable"
+     }
+    ]
+   },
+   "2028": {
+    "1": [
+     {
+      "origin": "OKC/DAL",
+      "holder": "OKC",
+      "protection": null,
+      "type": "swap",
+      "note": "OKC may swap its 2028 1st for DAL 2028 1st; OKC keeps more favorable"
+     }
+    ],
+    "2": [
+     {
+      "origin": "GSW/MIL/OKC",
+      "holder": "OKC",
+      "protection": null,
+      "type": "pool",
+      "note": "OKC own 2028 2nd is in a pool: BOS receives most favorable of GSW/MIL/OKC, PHI two least favorable"
+     }
+    ]
+   },
+   "2029": {
+    "1": [
+     {
+      "origin": "OKC",
+      "holder": "OKC",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     },
+     {
+      "origin": "DEN",
+      "holder": "OKC",
+      "protection": "1-5 in 2029/2030",
+      "type": "conditional",
+      "note": "DEN next potential 1st to OKC only if and at least two years after DEN conveys a first potential 1st to OKC; protected 1-5 in 2029/2030; if not conveyed by 2030, DEN instead conveys its 2030 2nd to OKC"
+     }
+    ],
+    "2": [
+     {
+      "origin": "BOS",
+      "holder": "OKC",
+      "protection": null,
+      "type": "direct",
+      "note": "BOS 2029 2nd to OKC"
+     },
+     {
+      "origin": "ATL/MIA",
+      "holder": "OKC",
+      "protection": null,
+      "type": "pool",
+      "note": "OKC receives less favorable of ATL/MIA 2029 2nds; CHA more favorable"
+     },
+     {
+      "origin": "OKC",
+      "holder": "OKC",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2030": {
+    "1": [
+     {
+      "origin": "OKC",
+      "holder": "OKC",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "ATL",
+      "holder": "OKC",
+      "protection": null,
+      "type": "direct",
+      "note": "ATL 2030 2nd to OKC"
+     },
+     {
+      "origin": "DEN/HOU/MIA",
+      "holder": "OKC",
+      "protection": null,
+      "type": "pool",
+      "note": "OKC receives two least favorable of DEN/HOU/MIA 2030 2nds; MEM most favorable"
+     },
+     {
+      "origin": "OKC",
+      "holder": "OKC",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2031": {
+    "1": [
+     {
+      "origin": "OKC",
+      "holder": "OKC",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "DET",
+      "holder": "OKC",
+      "protection": null,
+      "type": "direct",
+      "note": "DET 2031 2nd to OKC"
+     },
+     {
+      "origin": "ATL/HOU",
+      "holder": "OKC",
+      "protection": "HOU 56-60",
+      "type": "pool",
+      "note": "OKC receives more favorable of ATL/HOU 2031 2nds (HOU protected 56-60); HOU less favorable; if HOU pick falls 56-60, OKC instead receives ATL pick"
+     },
+     {
+      "origin": "ORL/NOP",
+      "holder": "OKC",
+      "protection": null,
+      "type": "pool",
+      "note": "OKC receives less favorable of ORL/NOP 2031 2nds; ORL more favorable"
+     },
+     {
+      "origin": "OKC",
+      "holder": "OKC",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2032": {
+    "1": [
+     {
+      "origin": "OKC",
+      "holder": "OKC",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "ATL",
+      "holder": "OKC",
+      "protection": null,
+      "type": "direct",
+      "note": "ATL 2032 2nd to OKC (via LAL)"
+     },
+     {
+      "origin": "LAL",
+      "holder": "OKC",
+      "protection": null,
+      "type": "direct",
+      "note": "LAL 2032 2nd to OKC (via ATL)"
+     },
+     {
+      "origin": "OKC",
+      "holder": "OKC",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2033": {
+    "1": [
+     {
+      "origin": "OKC",
+      "holder": "OKC",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": []
+   }
+  },
+  "ORL": {
+   "2027": {
+    "1": [
+     {
+      "origin": "ORL",
+      "holder": "ORL",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "BOS/ORL",
+      "holder": "ORL",
+      "protection": null,
+      "type": "pool",
+      "note": "ORL own 2027 2nd is in a pool: UTH receives more favorable of BOS/ORL, PHX less favorable"
+     }
+    ]
+   },
+   "2028": {
+    "1": [],
+    "2": [
+     {
+      "origin": "LAL/WAS",
+      "holder": "ORL",
+      "protection": null,
+      "type": "pool",
+      "note": "ORL receives more favorable of LAL/WAS 2028 2nds; WAS less favorable"
+     }
+    ]
+   },
+   "2029": {
+    "1": [
+     {
+      "origin": "ORL/MEM",
+      "holder": "ORL",
+      "protection": "ORL 1-2",
+      "type": "swap",
+      "note": "MEM may swap its 2029 1st for ORL 2029 1st protected 1-2; if ORL pick falls 1-2, ORL instead conveys its 2029 2nd to MEM; ORL keeps less favorable"
+     }
+    ],
+    "2": []
+   },
+   "2030": {
+    "1": [],
+    "2": [
+     {
+      "origin": "MIL",
+      "holder": "ORL",
+      "protection": null,
+      "type": "direct",
+      "note": "MIL 2030 2nd to ORL"
+     },
+     {
+      "origin": "NOP/ORL",
+      "holder": "ORL",
+      "protection": null,
+      "type": "swap",
+      "note": "ORL may swap its 2030 2nd for NOP 2030 2nd; ORL keeps more favorable"
+     }
+    ]
+   },
+   "2031": {
+    "1": [
+     {
+      "origin": "ORL",
+      "holder": "ORL",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "ORL/NOP",
+      "holder": "ORL",
+      "protection": null,
+      "type": "pool",
+      "note": "ORL receives more favorable of ORL/NOP 2031 2nds; OKC less favorable (via ORL swap right for NOP)"
+     }
+    ]
+   },
+   "2032": {
+    "1": [
+     {
+      "origin": "ORL",
+      "holder": "ORL",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "ORL",
+      "holder": "ORL",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2033": {
+    "1": [
+     {
+      "origin": "ORL",
+      "holder": "ORL",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "ORL",
+      "holder": "ORL",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   }
+  },
+  "PHI": {
+   "2027": {
+    "1": [
+     {
+      "origin": "PHI",
+      "holder": "PHI",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "GSW/PHX",
+      "holder": "PHI",
+      "protection": null,
+      "type": "pool",
+      "note": "PHI receives more favorable of GSW/PHX 2027 2nds; WAS less favorable; PHI may convey it to WAS"
+     },
+     {
+      "origin": "OKC/HOU/IND/MIA",
+      "holder": "PHI",
+      "protection": null,
+      "type": "pool",
+      "note": "PHI receives most favorable of OKC/HOU/IND/MIA 2027 2nds; NOP 2nd most, NYK 3rd most; SAS more favorable of (SAS vs least favorable); MIA least favorable; PHI may convey it to WAS"
+     },
+     {
+      "origin": "PHI",
+      "holder": "PHI",
+      "protection": null,
+      "type": "conditional",
+      "note": "PHI own 2027 2nd: WAS receives second most favorable of (PHI 2nd, more favorable of GSW/PHX, most favorable of OKC/HOU/IND/MIA); PHI keeps the rest"
+     }
+    ]
+   },
+   "2028": {
+    "1": [
+     {
+      "origin": "LAC",
+      "holder": "PHI",
+      "protection": null,
+      "type": "direct",
+      "note": "LAC 2028 1st to PHI; PHI may convey it to BOS (see BOS incoming)"
+     },
+     {
+      "origin": "PHI/BRK",
+      "holder": "PHI",
+      "protection": "PHI 1-8",
+      "type": "conditional",
+      "note": "PHI own 2028 1st to BRK protected 1-8; if protected, PHI instead conveys its 2028 2nd to BRK"
+     }
+    ],
+    "2": [
+     {
+      "origin": "DET",
+      "holder": "PHI",
+      "protection": "31-55",
+      "type": "direct",
+      "note": "DET 2028 2nd to PHI protected 31-55; if in range, extinguished"
+     },
+     {
+      "origin": "GSW/MIL/OKC",
+      "holder": "PHI",
+      "protection": null,
+      "type": "pool",
+      "note": "PHI receives two least favorable of GSW/MIL/OKC 2028 2nds; BOS most favorable"
+     }
+    ]
+   },
+   "2029": {
+    "1": [
+     {
+      "origin": "PHI/LAC",
+      "holder": "PHI",
+      "protection": "LAC 1-3",
+      "type": "swap",
+      "note": "PHI may swap its 2029 1st for LAC 2029 1st protected 1-3; if LAC pick falls 1-3, LAC obligation extinguished; PHI keeps more favorable"
+     }
+    ],
+    "2": [
+     {
+      "origin": "PHI",
+      "holder": "PHI",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2030": {
+    "1": [
+     {
+      "origin": "PHI",
+      "holder": "PHI",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "PHX/POR/WAS",
+      "holder": "PHI",
+      "protection": null,
+      "type": "pool",
+      "note": "PHI receives less favorable of (more favorable of PHX/POR vs WAS) 2030 2nds; BOS most favorable of PHX/POR/WAS; WAS less favorable of PHX/POR"
+     },
+     {
+      "origin": "WAS",
+      "holder": "PHI",
+      "protection": null,
+      "type": "direct",
+      "note": "WAS 2030 2nd to PHI; PHI may convey it to BOS"
+     }
+    ]
+   },
+   "2031": {
+    "1": [],
+    "2": [
+     {
+      "origin": "PHI",
+      "holder": "PHI",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2032": {
+    "1": [
+     {
+      "origin": "PHI",
+      "holder": "PHI",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "MEM/PHI/UTH",
+      "holder": "PHI",
+      "protection": null,
+      "type": "pool",
+      "note": "PHI receives less favorable of MEM/PHI 2032 2nds; MEM most favorable of MEM/PHI/UTH; WAS less favorable of (more favorable of MEM/PHI vs UTH)"
+     }
+    ]
+   },
+   "2033": {
+    "1": [
+     {
+      "origin": "PHI",
+      "holder": "PHI",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "PHI",
+      "holder": "PHI",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   }
+  },
+  "PHX": {
+   "2027": {
+    "1": [
+     {
+      "origin": "UTH/CLE/MIN",
+      "holder": "PHX",
+      "protection": "UTH 1-5",
+      "type": "pool",
+      "note": "PHX receives least favorable of UTH (protected 1-5)/CLE/MIN 2027 1sts; MEM most favorable, UTH second most"
+     }
+    ],
+    "2": [
+     {
+      "origin": "BOS/ORL",
+      "holder": "PHX",
+      "protection": null,
+      "type": "pool",
+      "note": "PHX receives less favorable of BOS/ORL 2027 2nds; UTH more favorable"
+     },
+     {
+      "origin": "GSW/PHX",
+      "holder": "PHX",
+      "protection": null,
+      "type": "pool",
+      "note": "PHX own 2027 2nd is in a pool: PHI receives more favorable of GSW/PHX, WAS less favorable"
+     }
+    ]
+   },
+   "2028": {
+    "1": [
+     {
+      "origin": "PHI/BRK/PHX/NYK",
+      "holder": "PHX",
+      "protection": null,
+      "type": "pool",
+      "note": "PHX own 2028 1st is in a complex 4-team pool with PHI (protected 1-8), BRK, NYK: BRK receives most/two most favorable; WAS/PHX/NYK split the rest; WAS may swap for MIL/POR"
+     }
+    ],
+    "2": [
+     {
+      "origin": "CHI/IND/PHX",
+      "holder": "PHX",
+      "protection": null,
+      "type": "pool",
+      "note": "PHX own 2028 2nd is in a pool: CHI most favorable of CHI/IND/PHX; IND less favorable of (more favorable of IND/PHX vs CHI); NYK least favorable of IND/PHX"
+     }
+    ]
+   },
+   "2029": {
+    "1": [
+     {
+      "origin": "CHA/CLE/UTH/MIN",
+      "holder": "PHX",
+      "protection": "MIN 6-30",
+      "type": "conditional",
+      "note": "PHX may receive the pick CHA gets from its swap of least favorable of CHA/CLE/UTH for MIN 2029 1st (protected 6-30); if MIN pick falls 6-30, swap extinguished"
+     },
+     {
+      "origin": "HOU/DAL/PHX",
+      "holder": "PHX",
+      "protection": null,
+      "type": "pool",
+      "note": "PHX own 2029 1st is in a 3-team pool: HOU receives two most favorable of HOU/DAL/PHX, BRK least favorable"
+     }
+    ],
+    "2": []
+   },
+   "2030": {
+    "1": [
+     {
+      "origin": "WAS/PHX/MEM",
+      "holder": "PHX",
+      "protection": null,
+      "type": "pool",
+      "note": "PHX receives least favorable of WAS/PHX/MEM 2030 1sts; WAS more favorable of WAS/PHX; MEM more favorable of (MEM vs less favorable of WAS/PHX)"
+     }
+    ],
+    "2": [
+     {
+      "origin": "PHX/POR/WAS",
+      "holder": "PHX",
+      "protection": null,
+      "type": "pool",
+      "note": "PHX own 2030 2nd is in a pool: BOS most favorable of PHX/POR/WAS; PHI less favorable of (more favorable of PHX/POR vs WAS); WAS less favorable of PHX/POR"
+     }
+    ]
+   },
+   "2031": {
+    "1": [],
+    "2": []
+   },
+   "2032": {
+    "1": [
+     {
+      "origin": "PHX",
+      "holder": "PHX",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "NOP/PHX",
+      "holder": "PHX",
+      "protection": null,
+      "type": "swap",
+      "note": "Unspecified 2032 2nd round pick swap from NOP to PHX [NOP-PHX, 12/3/2026]"
+     },
+     {
+      "origin": "HOU/PHX",
+      "holder": "PHX",
+      "protection": null,
+      "type": "pool",
+      "note": "PHX receives less favorable of HOU/PHX 2032 2nds; CHI more favorable (via PHX to MIN)"
+     }
+    ]
+   },
+   "2033": {
+    "1": [],
+    "2": [
+     {
+      "origin": "NOP",
+      "holder": "PHX",
+      "protection": null,
+      "type": "direct",
+      "note": "NOP 2033 2nd to PHX"
+     }
+    ]
+   }
+  },
+  "POR": {
+   "2027": {
+    "1": [
+     {
+      "origin": "POR",
+      "holder": "POR",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "MIN",
+      "holder": "POR",
+      "protection": null,
+      "type": "direct",
+      "note": "MIN 2027 2nd to POR (via HOU to OKC to NYK)"
+     },
+     {
+      "origin": "NOP/POR",
+      "holder": "POR",
+      "protection": null,
+      "type": "pool",
+      "note": "POR receives less favorable of NOP/POR 2027 2nds; CHA more favorable; POR may convey its pick to HOU"
+     },
+     {
+      "origin": "POR/NOP",
+      "holder": "POR",
+      "protection": "31-55",
+      "type": "conditional",
+      "note": "POR own 2027 2nd also pledged to HOU: HOU receives less favorable of POR/NOP 2027 2nds if outside protected range 31-55; if in range, POR obligation to HOU extinguished (overlaps with CHA pool)"
+     }
+    ]
+   },
+   "2028": {
+    "1": [
+     {
+      "origin": "POR",
+      "holder": "POR",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     },
+     {
+      "origin": "POR/MIL",
+      "holder": "POR",
+      "protection": null,
+      "type": "swap",
+      "note": "POR receives more favorable of POR/MIL 2028 1sts; WAS more favorable of (more favorable of WAS/least of BRK/PHI/PHX vs less favorable of MIL/POR); MIL least favorable"
+     },
+     {
+      "origin": "ORL",
+      "holder": "POR",
+      "protection": null,
+      "type": "direct",
+      "note": "ORL 2028 1st to POR (via MEM)"
+     }
+    ],
+    "2": [
+     {
+      "origin": "SAC",
+      "holder": "POR",
+      "protection": null,
+      "type": "direct",
+      "note": "SAC 2028 2nd to POR (via CHI to SAC to MEM)"
+     },
+     {
+      "origin": "POR",
+      "holder": "POR",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2029": {
+    "1": [
+     {
+      "origin": "POR/BOS/MIL",
+      "holder": "POR",
+      "protection": null,
+      "type": "pool",
+      "note": "POR receives most and least favorable of POR/BOS/MIL 2029 1sts; WAS second most favorable"
+     }
+    ],
+    "2": [
+     {
+      "origin": "IND/WAS",
+      "holder": "POR",
+      "protection": null,
+      "type": "pool",
+      "note": "POR receives less favorable of IND/WAS 2029 2nds; IND more favorable"
+     }
+    ]
+   },
+   "2030": {
+    "1": [
+     {
+      "origin": "POR/MIL",
+      "holder": "POR",
+      "protection": null,
+      "type": "swap",
+      "note": "POR may swap its 2030 1st for MIL 2030 1st; MIL may then swap less favorable of MIL/POR for MIA 1st; POR keeps more favorable of POR/MIL"
+     }
+    ],
+    "2": [
+     {
+      "origin": "PHX/POR/WAS",
+      "holder": "POR",
+      "protection": null,
+      "type": "pool",
+      "note": "POR own 2030 2nd is in a pool: BOS most favorable of PHX/POR/WAS; PHI less favorable of (more favorable of PHX/POR vs WAS); WAS less favorable of PHX/POR"
+     }
+    ]
+   },
+   "2031": {
+    "1": [
+     {
+      "origin": "POR",
+      "holder": "POR",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "POR",
+      "holder": "POR",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2032": {
+    "1": [
+     {
+      "origin": "POR",
+      "holder": "POR",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "POR",
+      "holder": "POR",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2033": {
+    "1": [
+     {
+      "origin": "POR",
+      "holder": "POR",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "POR",
+      "holder": "POR",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   }
+  },
+  "SAC": {
+   "2027": {
+    "1": [
+     {
+      "origin": "SAC",
+      "holder": "SAC",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     },
+     {
+      "origin": "SAS",
+      "holder": "SAC",
+      "protection": "17-30 (to SAC) / 1-16 (to OKC)",
+      "type": "conditional",
+      "note": "SAS 2027 1st to SAC if 17-30, to OKC if 1-16; if 1-16, SAC instead conveys its 2027 2nd and CHA 2027 2nd to OKC"
+     }
+    ],
+    "2": [
+     {
+      "origin": "CHA",
+      "holder": "SAC",
+      "protection": null,
+      "type": "direct",
+      "note": "CHA 2027 2nd to SAC; SAC may convey it to OKC (see SAS pick above)"
+     },
+     {
+      "origin": "SAC",
+      "holder": "SAC",
+      "protection": null,
+      "type": "conditional",
+      "note": "SAC own 2027 2nd goes to OKC if SAS 2027 1st falls 1-16 (see above)"
+     }
+    ]
+   },
+   "2028": {
+    "1": [
+     {
+      "origin": "SAC",
+      "holder": "SAC",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "UTH",
+      "holder": "SAC",
+      "protection": null,
+      "type": "direct",
+      "note": "UTH 2028 2nd to SAC (via OKC)"
+     }
+    ]
+   },
+   "2029": {
+    "1": [
+     {
+      "origin": "SAC",
+      "holder": "SAC",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": []
+   },
+   "2030": {
+    "1": [
+     {
+      "origin": "SAC",
+      "holder": "SAC",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "MIN",
+      "holder": "SAC",
+      "protection": null,
+      "type": "direct",
+      "note": "MIN 2030 2nd to SAC (via DET to OKC)"
+     }
+    ]
+   },
+   "2031": {
+    "1": [
+     {
+      "origin": "SAC",
+      "holder": "SAC",
+      "protection": null,
+      "type": "swap",
+      "note": "SAS may swap its 2031 1st for SAC 2031 1st; SAC keeps less favorable"
+     },
+     {
+      "origin": "MIN",
+      "holder": "SAC",
+      "protection": null,
+      "type": "direct",
+      "note": "MIN 2031 1st to SAC (via SAS)"
+     }
+    ],
+    "2": []
+   },
+   "2032": {
+    "1": [
+     {
+      "origin": "SAC",
+      "holder": "SAC",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": []
+   },
+   "2033": {
+    "1": [
+     {
+      "origin": "SAC",
+      "holder": "SAC",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": []
+   }
+  },
+  "SAS": {
+   "2027": {
+    "1": [
+     {
+      "origin": "SAS",
+      "holder": "SAS",
+      "protection": null,
+      "type": "conditional",
+      "note": "SAS own 2027 1st: to SAC if 17-30, to OKC if 1-16; if 1-16, SAC instead conveys its 2027 2nd and CHA 2027 2nd to OKC"
+     },
+     {
+      "origin": "ATL",
+      "holder": "SAS",
+      "protection": null,
+      "type": "direct",
+      "note": "ATL 2027 1st to SAS"
+     }
+    ],
+    "2": [
+     {
+      "origin": "SAS/OKC/HOU/IND/MIA",
+      "holder": "SAS",
+      "protection": null,
+      "type": "pool",
+      "note": "SAS receives more favorable of (SAS 2nd vs least favorable of OKC/HOU/IND/MIA 2027 2nds); MIA receives least favorable of the five; PHI most, NOP 2nd most, NYK 3rd most of the four"
+     }
+    ]
+   },
+   "2028": {
+    "1": [
+     {
+      "origin": "SAS/BOS",
+      "holder": "SAS",
+      "protection": "BOS 1",
+      "type": "swap",
+      "note": "SAS may swap its 2028 1st for BOS 2028 1st protected 1; if BOS pick is 1, BOS instead conveys its 2028 2nd to SAS protected 46-60"
+     }
+    ],
+    "2": [
+     {
+      "origin": "NOP",
+      "holder": "SAS",
+      "protection": null,
+      "type": "direct",
+      "note": "NOP 2028 2nd to SAS"
+     },
+     {
+      "origin": "SAS",
+      "holder": "SAS",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2029": {
+    "1": [
+     {
+      "origin": "SAS",
+      "holder": "SAS",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "LAC",
+      "holder": "SAS",
+      "protection": null,
+      "type": "direct",
+      "note": "LAC 2029 2nd to SAS (via PHI)"
+     },
+     {
+      "origin": "NOP",
+      "holder": "SAS",
+      "protection": null,
+      "type": "direct",
+      "note": "NOP 2029 2nd to SAS"
+     },
+     {
+      "origin": "SAS",
+      "holder": "SAS",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2030": {
+    "1": [
+     {
+      "origin": "SAS/DAL/MIN",
+      "holder": "SAS",
+      "protection": "MIN 1",
+      "type": "pool",
+      "note": "SAS receives most/more favorable of SAS/DAL/MIN (MIN protected 1); DAL less favorable of DAL/SAS; MIN less favorable of (MIN vs more favorable of SAS/DAL); if MIN pick is 1, SAS instead swaps for DAL pick; MIN may convey its pick to CHA"
+     }
+    ],
+    "2": [
+     {
+      "origin": "CLE",
+      "holder": "SAS",
+      "protection": null,
+      "type": "direct",
+      "note": "CLE 2030 2nd to SAS"
+     },
+     {
+      "origin": "SAC",
+      "holder": "SAS",
+      "protection": null,
+      "type": "direct",
+      "note": "SAC 2030 2nd to SAS (via IND)"
+     },
+     {
+      "origin": "SAS",
+      "holder": "SAS",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2031": {
+    "1": [
+     {
+      "origin": "SAS/SAC",
+      "holder": "SAS",
+      "protection": null,
+      "type": "swap",
+      "note": "SAS may swap its 2031 1st for SAC 2031 1st; SAS keeps more favorable"
+     }
+    ],
+    "2": [
+     {
+      "origin": "SAS",
+      "holder": "SAS",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2032": {
+    "1": [
+     {
+      "origin": "SAS",
+      "holder": "SAS",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "SAS",
+      "holder": "SAS",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2033": {
+    "1": [
+     {
+      "origin": "SAS",
+      "holder": "SAS",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "SAS",
+      "holder": "SAS",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   }
+  },
+  "TOR": {
+   "2027": {
+    "1": [
+     {
+      "origin": "OKC/DEN/LAC/TOR",
+      "holder": "TOR",
+      "protection": "DEN 1-5",
+      "type": "swap",
+      "note": "TOR own 2027 1st is in a swap chain: OKC may swap OKC/DEN (protected 1-5) pick for LAC 1st; LAC may then swap its pick / OKC pick / DEN pick for TOR 2027 1st"
+     }
+    ],
+    "2": [
+     {
+      "origin": "TOR",
+      "holder": "TOR",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2028": {
+    "1": [
+     {
+      "origin": "TOR",
+      "holder": "TOR",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "TOR",
+      "holder": "TOR",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2029": {
+    "1": [
+     {
+      "origin": "TOR",
+      "holder": "TOR",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "TOR",
+      "holder": "TOR",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2030": {
+    "1": [
+     {
+      "origin": "TOR",
+      "holder": "TOR",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": []
+   },
+   "2031": {
+    "1": [],
+    "2": []
+   },
+   "2032": {
+    "1": [
+     {
+      "origin": "TOR",
+      "holder": "TOR",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": []
+   },
+   "2033": {
+    "1": [],
+    "2": []
+   }
+  },
+  "UTH": {
+   "2027": {
+    "1": [
+     {
+      "origin": "UTH/CLE/MIN",
+      "holder": "UTH",
+      "protection": "UTH 1-5",
+      "type": "pool",
+      "note": "UTH receives second most favorable of UTH (protected 1-5)/CLE/MIN 2027 1sts; MEM most favorable, PHX least favorable"
+     }
+    ],
+    "2": [
+     {
+      "origin": "DEN",
+      "holder": "UTH",
+      "protection": null,
+      "type": "direct",
+      "note": "DEN 2027 2nd to UTH (via CLE to CHI to BOS)"
+     },
+     {
+      "origin": "LAC",
+      "holder": "UTH",
+      "protection": null,
+      "type": "direct",
+      "note": "LAC 2027 2nd to UTH (via ATL)"
+     },
+     {
+      "origin": "BOS/ORL",
+      "holder": "UTH",
+      "protection": null,
+      "type": "pool",
+      "note": "UTH receives more favorable of BOS/ORL 2027 2nds; PHX less favorable"
+     }
+    ]
+   },
+   "2028": {
+    "1": [
+     {
+      "origin": "UTH/CLE/LAL",
+      "holder": "UTH",
+      "protection": null,
+      "type": "pool",
+      "note": "UTH receives most favorable of UTH/CLE/LAL 2028 1sts; LAL less favorable of (LAL vs more favorable of UTH/CLE); ATL more favorable of (ATL vs less favorable of UTH/CLE); CLE least favorable"
+     }
+    ],
+    "2": [
+     {
+      "origin": "CLE",
+      "holder": "UTH",
+      "protection": null,
+      "type": "direct",
+      "note": "CLE 2028 2nd to UTH"
+     },
+     {
+      "origin": "DET/CHA/LAC/MIA/NYK",
+      "holder": "UTH",
+      "protection": "DET 56-60",
+      "type": "pool",
+      "note": "UTH receives least/less favorable of (DET 2028 2nd protected 56-60, less favorable of CHA/LAC, MIA 2nd if conveyable, NYK 2nd)"
+     }
+    ]
+   },
+   "2029": {
+    "1": [
+     {
+      "origin": "UTH/CLE/MIN",
+      "holder": "UTH",
+      "protection": "MIN 1-5",
+      "type": "pool",
+      "note": "UTH receives most/two most favorable of UTH/CLE/MIN 2029 1sts (MIN protected 1-5); CHA least/less favorable; if MIN pick falls 1-5, MIN instead conveys its 2029 2nd to UTH"
+     }
+    ],
+    "2": [
+     {
+      "origin": "MIN",
+      "holder": "UTH",
+      "protection": null,
+      "type": "conditional",
+      "note": "MIN 2029 2nd to UTH if MIN does not convey a 1st to UTH in 2029; otherwise CHA receives it"
+     },
+     {
+      "origin": "UTH",
+      "holder": "UTH",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2030": {
+    "1": [
+     {
+      "origin": "UTH/LAL",
+      "holder": "UTH",
+      "protection": null,
+      "type": "swap",
+      "note": "UTH may swap its 2030 1st for LAL 2030 1st; UTH keeps more favorable"
+     }
+    ],
+    "2": [
+     {
+      "origin": "LAC/UTH",
+      "holder": "UTH",
+      "protection": null,
+      "type": "pool",
+      "note": "UTH receives less favorable of LAC/UTH 2030 2nds; CHA more favorable (via LAC to UTH)"
+     }
+    ]
+   },
+   "2031": {
+    "1": [
+     {
+      "origin": "UTH",
+      "holder": "UTH",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     },
+     {
+      "origin": "LAL",
+      "holder": "UTH",
+      "protection": null,
+      "type": "direct",
+      "note": "LAL 2031 1st to UTH"
+     }
+    ],
+    "2": [
+     {
+      "origin": "BOS/CLE",
+      "holder": "UTH",
+      "protection": null,
+      "type": "pool",
+      "note": "UTH receives more favorable of BOS/CLE 2031 2nds; BOS less favorable"
+     },
+     {
+      "origin": "UTH",
+      "holder": "UTH",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   },
+   "2032": {
+    "1": [
+     {
+      "origin": "UTH",
+      "holder": "UTH",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "CLE",
+      "holder": "UTH",
+      "protection": null,
+      "type": "direct",
+      "note": "CLE 2032 2nd to UTH"
+     },
+     {
+      "origin": "MEM/PHI/UTH",
+      "holder": "UTH",
+      "protection": null,
+      "type": "pool",
+      "note": "UTH own 2032 2nd is in a pool: MEM most favorable of MEM/PHI/UTH; WAS less favorable of (more favorable of MEM/PHI vs UTH); PHI less favorable of MEM/PHI"
+     }
+    ]
+   },
+   "2033": {
+    "1": [
+     {
+      "origin": "UTH",
+      "holder": "UTH",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     },
+     {
+      "origin": "LAL",
+      "holder": "UTH",
+      "protection": null,
+      "type": "direct",
+      "note": "LAL 2033 1st to UTH"
+     }
+    ],
+    "2": [
+     {
+      "origin": "UTH",
+      "holder": "UTH",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ]
+   }
+  },
+  "WAS": {
+   "2027": {
+    "1": [
+     {
+      "origin": "WAS",
+      "holder": "WAS",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "BRK/DAL",
+      "holder": "WAS",
+      "protection": null,
+      "type": "pool",
+      "note": "WAS receives more favorable of BRK/DAL 2027 2nds; MIL less favorable"
+     },
+     {
+      "origin": "GSW/PHX",
+      "holder": "WAS",
+      "protection": null,
+      "type": "pool",
+      "note": "WAS receives less favorable of GSW/PHX 2027 2nds; PHI more favorable; PHI may convey its pick to WAS"
+     },
+     {
+      "origin": "PHI/GSW/PHX/OKC/HOU/IND/MIA",
+      "holder": "WAS",
+      "protection": null,
+      "type": "pool",
+      "note": "WAS receives second most favorable of (PHI 2nd, more favorable of GSW/PHX, most favorable of OKC/HOU/IND/MIA)"
+     }
+    ]
+   },
+   "2028": {
+    "1": [
+     {
+      "origin": "WAS/MIL/POR",
+      "holder": "WAS",
+      "protection": null,
+      "type": "swap",
+      "note": "WAS receives more favorable of (more favorable of WAS/least of BRK/PHI/PHX vs less favorable of MIL/POR); POR more favorable of POR/MIL; MIL least favorable"
+     },
+     {
+      "origin": "WAS/PHI/BRK/PHX",
+      "holder": "WAS",
+      "protection": null,
+      "type": "pool",
+      "note": "WAS receives more favorable of (WAS vs least/less favorable of PHI if conveyed, BRK, PHX); PHX less favorable; WAS may swap its pick for MIL/POR (see above)"
+     }
+    ],
+    "2": [
+     {
+      "origin": "DEN",
+      "holder": "WAS",
+      "protection": "31-33",
+      "type": "direct",
+      "note": "DEN 2028 2nd to WAS protected 31-33; if in range, extinguished (via SAS to SAC)"
+     },
+     {
+      "origin": "LAL/WAS",
+      "holder": "WAS",
+      "protection": null,
+      "type": "pool",
+      "note": "WAS receives less favorable of LAL/WAS 2028 2nds; ORL more favorable"
+     }
+    ]
+   },
+   "2029": {
+    "1": [
+     {
+      "origin": "POR/BOS/MIL",
+      "holder": "WAS",
+      "protection": null,
+      "type": "pool",
+      "note": "WAS receives second most favorable of POR/BOS/MIL 2029 1sts; POR most and least favorable"
+     }
+    ],
+    "2": [
+     {
+      "origin": "IND/WAS",
+      "holder": "WAS",
+      "protection": null,
+      "type": "pool",
+      "note": "WAS own 2029 2nd is in a pool: IND receives more favorable of IND/WAS, POR less favorable"
+     }
+    ]
+   },
+   "2030": {
+    "1": [
+     {
+      "origin": "WAS/PHX",
+      "holder": "WAS",
+      "protection": null,
+      "type": "swap",
+      "note": "WAS receives more favorable of WAS/PHX 2030 1sts; MEM more favorable of (MEM vs less favorable of WAS/PHX); PHX least favorable"
+     }
+    ],
+    "2": [
+     {
+      "origin": "PHX/POR/WAS",
+      "holder": "WAS",
+      "protection": null,
+      "type": "pool",
+      "note": "WAS receives less favorable of PHX/POR 2030 2nds; BOS most favorable of PHX/POR/WAS; PHI less favorable of (more favorable of PHX/POR vs WAS)"
+     }
+    ]
+   },
+   "2031": {
+    "1": [
+     {
+      "origin": "WAS",
+      "holder": "WAS",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "IND/MIA",
+      "holder": "WAS",
+      "protection": null,
+      "type": "pool",
+      "note": "WAS receives more favorable of IND/MIA 2031 2nds; MEM more favorable of (MEM vs less favorable of IND/MIA); IND least favorable"
+     }
+    ]
+   },
+   "2032": {
+    "1": [
+     {
+      "origin": "WAS",
+      "holder": "WAS",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "MEM/PHI/UTH",
+      "holder": "WAS",
+      "protection": null,
+      "type": "pool",
+      "note": "WAS receives less favorable of (more favorable of MEM/PHI vs UTH) 2032 2nds; MEM most favorable of MEM/PHI/UTH; PHI less favorable of MEM/PHI"
+     }
+    ]
+   },
+   "2033": {
+    "1": [
+     {
+      "origin": "WAS",
+      "holder": "WAS",
+      "protection": null,
+      "type": "own",
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "origin": "DAL",
+      "holder": "WAS",
+      "protection": null,
+      "type": "direct",
+      "note": "DAL 2033 2nd to WAS"
+     }
+    ]
+   }
+  }
+ }
+}

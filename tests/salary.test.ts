@@ -105,8 +105,9 @@ function mkContract(playerId: string, teamId: string, over: Partial<Contract> = 
     id: `contract-${playerId}`, playerId, teamId, type: 'standard',
     annualSalaries: [10_000_000], salaryByYear: [10_000_000], yearsRemaining: 1,
     guaranteed: [true], guaranteeDate: null,
-    playerOption: false, teamOption: false, optionYear: null, noTradeClause: false,
+    playerOption: false, teamOption: false, optionYear: null, optionExercised: false, noTradeClause: false,
     signedOn: null, acquiredOn: null, deadMoney: 0,
+    signedDate: null, acquiredViaTradeDate: null, extensionDate: null, extensionRaisePct: null,
     signingException: null, birdRights: 'none', birdYears: 0, contractSource: 'real',
     ...over,
   };

@@ -7,8 +7,10 @@
  *   取決於他能否在別隊拿到合約——市場價值高者願意接受較大折扣
  *   （去別隊再賺回來），市場價值低者只接受小折扣。
  * - 讓渡名單（waivers）：被裁球員先進讓渡名單 2 天，期間他隊可認領；
- *   認領方須能吸收整張合約（薪資空間或例外＋名單空間，呼叫同一批
- *   validate 函式）；無人認領才進自由球員市場。
+ *   認領方承接既有合約（只驗首年年薪能否被吸收＋名單空間，不套用新簽約
+ *   的年限／加薪上限——承接合約簽下時已合法，新秀合約加薪常超過 5%，
+ *   舊版以 validateOffer 驗整份承接合約，幾乎所有多年合約都被擋下，
+ *   導致 10 季連跑認領數恆為 0，階段 5 整合修正）；無人認領才進自由球員市場。
  *   讓渡期間以 waiverStatus 查詢剩幾天；期滿結果以 getWaiverOutcome／
  *   listWaiverOutcomes 查詢（被哪隊認領，或轉自由球員），並寫入異動紀錄。
  * - 不保障合約：在保障日（預設當季 1 月 10 日）前裁掉，該年薪資不產生死錢。
@@ -26,7 +28,6 @@ import {
   minimumSalaryForSeason,
   stretchDeadMoney,
   teamPayroll,
-  validateOffer,
   type ExceptionKind,
 } from './salary.ts';
 import {
@@ -41,6 +42,8 @@ import {
   findPlayer,
   findTeam,
   noteWaived,
+  optionYearExercised,
+  optionYearIndex,
   recordPersonnelMove,
   standardCountOf,
   syncPlayerContractSnapshot,
@@ -85,7 +88,9 @@ function getWaiverList(league: League): Map<string, WaiverEntry> {
   return m;
 }
 
-/** 讓渡期滿結果：被哪隊認領，或無人認領成為自由球員。 */
+/** 讓渡期滿結果：被哪隊認領，或無人認領成為自由球員。
+ * 階段 5 遺留修復：附帶被裁時資訊（waivedByTeamId／firstYearSalary／
+ * yearsRemaining，皆取自讓渡名單的合約快照），供 10 季連跑統計 AI 認領用。 */
 export interface WaiverOutcome {
   playerId: string;
   outcome: 'claimed' | 'freeAgent';
@@ -93,6 +98,12 @@ export interface WaiverOutcome {
   claimedByTeamId: string | null;
   /** 認領或期滿的日期（YYYY-MM-DD）。 */
   date: string;
+  /** 裁掉該球員的球隊。 */
+  waivedByTeamId: string | null;
+  /** 被裁時合約首年年薪（讓渡快照）；認領者承接的即為此合約。 */
+  firstYearSalary: number | null;
+  /** 被裁時合約剩餘年數（讓渡快照）。 */
+  yearsRemaining: number | null;
 }
 
 const waiverOutcomes = new WeakMap<League, Map<string, WaiverOutcome>>();
@@ -149,13 +160,46 @@ export function listWaiverOutcomes(league: League): WaiverOutcome[] {
   return [...(waiverOutcomes.get(league)?.values() ?? [])];
 }
 
-/** 該年薪資是否保障（保障日前裁掉不保障年分不產生死錢）。 */
+/** AI／手動認領讓渡球員的紀錄（階段 5 遺留修復，10 季連跑統計用）：
+ * 只列 outcome 為 'claimed' 者，附球員顯示名、原隊、認領隊、承接合約
+ * （首年年薪／剩餘年數）。無人認領者不在此列（見 listWaiverOutcomes）。 */
+export interface WaiverClaimRecord {
+  playerId: string;
+  playerName: string;
+  waivedByTeamId: string | null;
+  claimedByTeamId: string;
+  firstYearSalary: number | null;
+  yearsRemaining: number | null;
+  date: string;
+}
+
+export function listWaiverClaims(league: League): WaiverClaimRecord[] {
+  return listWaiverOutcomes(league)
+    .filter((o) => o.outcome === 'claimed' && o.claimedByTeamId !== null)
+    .map((o) => {
+      const player = findPlayer(league, o.playerId);
+      return {
+        playerId: o.playerId,
+        playerName: player ? displayName(player) : o.playerId,
+        waivedByTeamId: o.waivedByTeamId,
+        claimedByTeamId: o.claimedByTeamId as string,
+        firstYearSalary: o.firstYearSalary,
+        yearsRemaining: o.yearsRemaining,
+        date: o.date,
+      };
+    });
+}
+
+/** 該年薪資是否保障（保障日前裁掉不保障年分不產生死錢）。
+ * 階段 5 遺留修復：未執行的選項年不算保障薪資（Grimes 案：2029-30 球員選項年
+ * 未執行，死錢不計該年 $16,046,511；已執行選項年視為保障年，照常計入）。 */
 function guaranteedAmountForYear(
   contract: Contract,
   yearIndex: number,
   waiveDate: string,
   seasonYear: number,
 ): number {
+  if (optionYearIndex(contract, seasonYear) === yearIndex && !optionYearExercised(contract)) return 0;
   const guaranteed = contractGuaranteedYears(contract);
   if (guaranteed[yearIndex] === true) return contractSalaries(contract)[yearIndex] ?? 0;
   // 不保障：保障日前裁掉 → 該年不付；保障日後裁掉 → 已轉保障，全額付。
@@ -168,6 +212,9 @@ function guaranteedAmountForYear(
  * 剩餘保障薪資總額（裁員死錢的基礎）：
  * 之後各年按保障狀態與保障日計算；當季（第 0 年）一律視為已保障
  * （賽季中裁員，當季薪資已開始支付——簡化：當季全額計入死錢）。
+ * 階段 5 遺留修復：未執行的選項年（球員選項／球隊選項皆同）不計入——
+ * 選項年只有在已執行時才算保障薪資；Grimes 案總額為前三年
+ * $43,953,489，而非四年 $60,000,000。
  */
 export function remainingGuaranteedSalary(
   contract: Contract,
@@ -175,8 +222,11 @@ export function remainingGuaranteedSalary(
   seasonYear: number,
 ): number {
   const salaries = contractSalaries(contract);
+  const optIdx = optionYearIndex(contract, seasonYear);
   let total = 0;
   for (let i = 0; i < salaries.length; i++) {
+    // 未執行的選項年不計（第 0 年亦同：選項年若為當季且未執行，該年薪資亦非保障）。
+    if (optIdx === i && !optionYearExercised(contract)) continue;
     if (i === 0) {
       total += salaries[0];
       continue;
@@ -184,6 +234,29 @@ export function remainingGuaranteedSalary(
     total += guaranteedAmountForYear(contract, i, waiveDate, seasonYear);
   }
   return total;
+}
+
+/**
+ * 計入死錢的保障年數（階段 5 遺留修復）：
+ * remainingGuaranteedSalary 中實際貢獻 > 0 的年數——未執行的選項年與
+ * 保障日前裁掉的不保障年皆不計。裁員死錢的分攤年數以此為準（非合約
+ * yearsRemaining）：Grimes 案為 3 年，每年 floor(43,953,489 / 3) ＝
+ * $14,651,163；Stretch 攤提的 N 亦為此數（2N+1 ＝ 7 年）。
+ */
+export function guaranteedYearsRemaining(
+  contract: Contract,
+  waiveDate: string,
+  seasonYear: number,
+): number {
+  const salaries = contractSalaries(contract);
+  const optIdx = optionYearIndex(contract, seasonYear);
+  let n = 0;
+  for (let i = 0; i < salaries.length; i++) {
+    if (optIdx === i && !optionYearExercised(contract)) continue;
+    const amt = i === 0 ? salaries[0] : guaranteedAmountForYear(contract, i, waiveDate, seasonYear);
+    if (amt > 0) n += 1;
+  }
+  return n;
 }
 
 /** 把死錢加入球隊清單（就地修改 team 物件；amount 為該年認列金額）。 */
@@ -260,15 +333,19 @@ export function waivePlayer(
   let deadMoneySeasons = 0;
   if (contract) {
     deadMoneyTotal = remainingGuaranteedSalary(contract, date, seasonYear);
-    const yearsRemaining = Math.max(1, contract.yearsRemaining);
+    // 階段 5 遺留修復：分攤年數＝計入死錢的保障年數（排除未執行的選項年），
+    // 非合約 yearsRemaining——Grimes 案為 3 年（非 4 年），每年
+    // floor(43,953,489 / 3) ＝ $14,651,163；Stretch 的 N 亦為此數。
+    const guaranteedYears = Math.max(1, guaranteedYearsRemaining(contract, date, seasonYear));
     if (opts.stretch && deadMoneyTotal > 0) {
-      const stretched = stretchDeadMoney(deadMoneyTotal, yearsRemaining);
+      const stretched = stretchDeadMoney(deadMoneyTotal, guaranteedYears);
       deadMoneyPerYear = stretched.annual;
       deadMoneySeasons = stretched.seasons;
     } else {
-      deadMoneyPerYear = Math.floor(deadMoneyTotal / yearsRemaining);
-      deadMoneySeasons = yearsRemaining;
+      deadMoneyPerYear = Math.floor(deadMoneyTotal / guaranteedYears);
+      deadMoneySeasons = guaranteedYears;
     }
+    // Stretch 與非 Stretch 互斥、只寫一筆 entry（見下方 addDeadMoney 唯一呼叫點）。
     addDeadMoney(league, teamId, playerId, deadMoneyPerYear, deadMoneySeasons);
   }
 
@@ -298,8 +375,15 @@ export function waivePlayer(
     type: 'waive',
     teamIds: [teamId],
     playerIds: [playerId],
-    description: `${teamId} 裁掉 ${displayName(player)}（死錢 $${deadMoneyTotal.toLocaleString('en-US')}${opts.stretch ? '，Stretch 攤提' : ''}${viaWaivers ? '，進入讓渡名單' : ''}）`,
+    // 階段 5 遺留修復：死錢寫法與薪資表頁同一口徑——同時寫明當年認列金額
+    // （$／年）與剩餘總額，並在 Transaction 欄位保留 annualDeadMoney／
+    // totalDeadMoney。舊版只寫總額（Grimes 案 $60M），與薪資表當年 $15M
+    // 口徑不同、看似打架；現 Grimes 案為「死錢 $14,651,163／年，共 3 年，
+    // 剩餘總額 $43,953,489」。
+    description: `${teamId} 裁掉 ${displayName(player)}（死錢 $${deadMoneyPerYear.toLocaleString('en-US')}／年，共 ${deadMoneySeasons} 年，剩餘總額 $${deadMoneyTotal.toLocaleString('en-US')}${opts.stretch ? '，Stretch 攤提' : ''}${viaWaivers ? '，進入讓渡名單' : ''}）`,
     date,
+    annualDeadMoney: deadMoneyPerYear,
+    totalDeadMoney: deadMoneyTotal,
   });
   if (!viaWaivers) {
     // 直接進市場：裁員即終止合約，前東家 Bird 權利消滅、不佔 cap hold
@@ -373,16 +457,21 @@ export function buyoutPlayer(
       reason: `${displayName(player)}拒絕買斷：折扣 ${(discountPct * 100).toFixed(0)}% 太高（他最多接受 ${(maxDiscount * 100).toFixed(0)}%——市場價值約 $${marketValue.toLocaleString('en-US')}，買斷後能在別隊賺回來的有限）`,
     };
   }
-  const yearsRemaining = Math.max(1, contract.yearsRemaining);
-  addDeadMoney(league, teamId, playerId, Math.floor(buyoutAmount / yearsRemaining), yearsRemaining);
+  const yearsRemaining = Math.max(1, guaranteedYearsRemaining(contract, date, league.currentSeason));
+  const deadMoneyPerYear = Math.floor(buyoutAmount / yearsRemaining);
+  // 買斷與裁員同一口徑：只寫一筆 entry（互斥、無重複）；分攤年數＝保障年數
+  // （排除未執行的選項年，見 waivePlayer 的同款修正）。
+  addDeadMoney(league, teamId, playerId, deadMoneyPerYear, yearsRemaining);
   detachPlayer(league, player, contract);
   noteWaived(league, playerId, teamId, date);
   recordPersonnelMove(league, {
     type: 'buyout',
     teamIds: [teamId],
     playerIds: [playerId],
-    description: `${teamId} 以 $${buyoutAmount.toLocaleString('en-US')} 買斷 ${displayName(player)}（原剩餘保障薪資 $${remaining.toLocaleString('en-US')}，省下 $${savedAmount.toLocaleString('en-US')}）`,
+    description: `${teamId} 以 $${buyoutAmount.toLocaleString('en-US')} 買斷 ${displayName(player)}（原剩餘保障薪資 $${remaining.toLocaleString('en-US')}，省下 $${savedAmount.toLocaleString('en-US')}；死錢 $${deadMoneyPerYear.toLocaleString('en-US')}／年，共 ${yearsRemaining} 年）`,
     date,
+    annualDeadMoney: deadMoneyPerYear,
+    totalDeadMoney: buyoutAmount,
   });
   return {
     ok: true,
@@ -403,9 +492,22 @@ export interface ClaimResult {
 }
 
 /**
- * 認領讓渡名單上的球員：認領方承接整張合約（年薪與年限不變），
- * 須能吸收合約：薪資空間夠（總薪資＋首年年薪 ≤ 薪資帽）或有適用的例外，
- * 且有名單空間。檢查呼叫同一批 validate 函式（validateOffer＋名單檢查）。
+ * 認領讓渡名單上的球員：認領方承接整張既有合約（剩餘年限與年薪不變）。
+ * 驗證只做認領時真正要驗的三件事（階段 5 整合修正）：
+ * 1. 未過讓渡期；
+ * 2. 不是原裁隊伍（原裁隊不得認領自己裁掉的球員）；
+ * 3. 名單有空間（賽季進行中用例行賽上限 15 人，休賽期用 21 人）＋
+ *    首年年薪可被吸收：capSpace 例外須薪資空間 ≥ 首年年薪，
+ *    minimum 例外須首年年薪 ≤ 該年資底薪。
+ * 不套用新簽約規則：年限上限（底薪新簽最多 2 年、一般最多 4 年）與
+ * 加薪上限（非 Bird 5%）只管「新簽的報價」，承接合約簽下時已合法
+ * （例：新秀合約第 2 年加薪常 >5%、3 年底薪承接亦合法）；舊版以
+ * validateOffer 驗整份承接合約，幾乎所有多年合約都被加薪／年限擋下，
+ * 導致自動流程的認領數恆為 0（2026-12-09 實測：Veesaar 3 年約
+ * 第 2 年加薪 $399,993 > 首年 5% 上限 $114,719，CHI／IND／NOP
+ * 明明有空間與薪資空間卻無人認領）。
+ * 其他例外（fullMLE／taxpayerMLE／room／Bird）不供認領用，傳入即擋下。
+ * 例外本身不標記「已使用」（底薪可重複用、薪資空間非一次性例外）。
  * 認領成功：球員直接加入認領方名單，不進自由球員市場。
  */
 export function claimOffWaivers(
@@ -427,22 +529,39 @@ export function claimOffWaivers(
   if (date > entry.claimDeadline) {
     return { ok: false, violations: [`讓渡期已過（截止日 ${entry.claimDeadline}），${displayName(player)}已進入自由球員市場`] };
   }
+  if (claimingTeamId === entry.waivedByTeamId) {
+    return { ok: false, violations: [`${displayName(player)}是 ${claimingTeamId} 自己裁掉的球員，原裁隊不得認領`] };
+  }
   const exception = opts.exception ?? 'capSpace';
-  const offer = {
-    playerId,
-    teamId: claimingTeamId,
-    years: entry.contractSnapshot.annualSalaries.length,
-    annualSalaries: [...entry.contractSnapshot.annualSalaries],
-    exception,
-  };
-  const validation = validateOffer(
-    { team, players: teamPlayers(league, claimingTeamId), seasonYear: league.currentSeason },
-    offer,
-  );
-  const rosterCheck = checkRosterLimits(standardCountOf(team) + 1, team.twoWayIds.length, 'offseason');
-  const violations = [...validation.violations, ...(!rosterCheck.ok ? rosterCheck.issues : [])];
+  const firstYear = entry.contractSnapshot.annualSalaries[0] ?? 0;
+  const fmt = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
+  const violations: string[] = [];
+  // 首年吸收：只看首年年薪（未來年份到時再吸收，與交易只驗當年匹配同理）。
+  if (exception === 'capSpace') {
+    const capSpace = teamPayroll(team, teamPlayers(league, claimingTeamId), league.currentSeason).capSpace;
+    if (firstYear > capSpace) {
+      violations.push(`薪資空間不足以承接讓渡合約：首年年薪 ${fmt(firstYear)}，球隊薪資空間僅 ${fmt(capSpace)}`);
+    }
+  } else if (exception === 'minimum') {
+    const min = minimumSalaryForSeason(yearsOfService(player, league.currentSeason), league.currentSeason);
+    if (firstYear > min) {
+      violations.push(`底薪例外不足以承接讓渡合約：首年年薪 ${fmt(firstYear)}，該年資底薪為 ${fmt(min)}`);
+    }
+  } else {
+    violations.push(`讓渡認領只能用薪資空間或底薪例外，不得使用 ${exception}`);
+  }
+  // 名單空間：賽季進行中（例行賽／截止日／明星賽／附加賽／季後賽／總冠軍賽／
+  // 頒獎）用例行賽上限 15 人；休賽期／選秀／自由球員／夏季聯賽／訓練營用 21 人。
+  const inSeasonPhase = ['regular', 'tradeDeadline', 'allStar', 'playIn', 'playoffs', 'finals', 'awards'].includes(league.season.phase);
+  const rosterCheck = checkRosterLimits(standardCountOf(team) + 1, team.twoWayIds.length, inSeasonPhase ? 'regular' : 'offseason');
+  if (!rosterCheck.ok) violations.push(...rosterCheck.issues);
   if (violations.length > 0) return { ok: false, violations };
 
+  // 認領是「承接既有合約」：新合約沿用原合約的 signingException（快照值），
+  // 不寫入認領時用來吸收首年年薪的例外（capSpace／minimum 只是吸收工具，
+  // 不是這張合約的簽約例外）。舊版把認領例外寫進合約，3 年約以底薪認領
+  // 即產生「底薪合約 3 年」的假違規（Diop 案：原約 4 年新秀約、首年
+  // $2,294,370 ≤ 底薪，認領後合約被標 minimum＋3 年）。
   const contract = buildContract({
     id: `contract-${playerId}-${claimingTeamId}-claim-${league.currentSeason}`,
     playerId,
@@ -452,7 +571,7 @@ export function claimOffWaivers(
     playerOption: entry.contractSnapshot.playerOption,
     teamOption: entry.contractSnapshot.teamOption,
     noTradeClause: entry.contractSnapshot.noTradeClause,
-    exception,
+    exception: entry.contractSnapshot.exception,
     signedOn: date,
   });
   if (!league.contracts) league.contracts = [];
@@ -464,12 +583,21 @@ export function claimOffWaivers(
   getWaiverList(league).delete(playerId);
   // 讓渡結果：認領方與日期寫入期滿結果紀錄（期滿結算時可查是被誰認領），
   // 同時寫入異動紀錄（Transaction type 'signing'、描述註明「從讓渡名單認領」）。
-  getOutcomeMap(league).set(playerId, { playerId, outcome: 'claimed', claimedByTeamId: claimingTeamId, date });
+  // 階段 5 遺留修復：附帶被裁時資訊（原隊／首年年薪／剩餘年數），供 10 季連跑統計用。
+  getOutcomeMap(league).set(playerId, {
+    playerId,
+    outcome: 'claimed',
+    claimedByTeamId: claimingTeamId,
+    date,
+    waivedByTeamId: entry.waivedByTeamId,
+    firstYearSalary: entry.contractSnapshot.annualSalaries[0] ?? null,
+    yearsRemaining: entry.contractSnapshot.yearsRemaining,
+  });
   recordPersonnelMove(league, {
     type: 'signing',
     teamIds: [claimingTeamId],
     playerIds: [playerId],
-    description: `${claimingTeamId} 從讓渡名單認領 ${displayName(player)}（承接合約，首年 $${entry.contractSnapshot.annualSalaries[0].toLocaleString('en-US')}）`,
+    description: `${claimingTeamId} 從讓渡名單認領 ${displayName(player)}（承接合約，首年 $${entry.contractSnapshot.annualSalaries[0].toLocaleString('en-US')}，以${exception === 'minimum' ? '底薪例外' : '薪資空間'}吸收）`,
     date,
   });
   return { ok: true, violations: [], contract };
@@ -559,7 +687,15 @@ export function resolveWaivers(
     getWaiverList(league).delete(playerId);
     const player = findPlayer(league, playerId);
     if (!player) continue;
-    getOutcomeMap(league).set(playerId, { playerId, outcome: 'freeAgent', claimedByTeamId: null, date });
+    getOutcomeMap(league).set(playerId, {
+      playerId,
+      outcome: 'freeAgent',
+      claimedByTeamId: null,
+      date,
+      waivedByTeamId: entry.waivedByTeamId,
+      firstYearSalary: entry.contractSnapshot.annualSalaries[0] ?? null,
+      yearsRemaining: entry.contractSnapshot.yearsRemaining,
+    });
     league.history.push({
       id: `hist-${league.currentSeason}-waiver-${league.history.length + 1}`,
       season: league.currentSeason,

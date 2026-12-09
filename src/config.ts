@@ -564,6 +564,250 @@ export const BALANCE = {
     starPremium: 1.35, // Overall ≥ 90 的球星價值乘數
     repeatTradeFatigueDays: 30,
     recentSigningTradeBlockDays: 60,
+    // ---- 交易規則（階段 5，見 src/lib/trade.ts；數字來源見
+    // ~/workspace/research_notes/basketball-sim-phase1/trade-rules-2025-26.md）----
+    // 薪資匹配分級（超帽球隊換入上限；換入／換出以當季年薪計，雙向合約不計）：
+    // 換出 $0–$7.5M：200%＋$250,000；$7.5M–$29M：換出＋$7,500,000；
+    // $29M 以上：125%＋$250,000；超稅球隊一律 125%＋$250,000。
+    // 官方／簡化標示（研究檔 §1 查核結果）：
+    // - 三級制（Tier 1–3）：官方（2023 CBA），三家以上來源一致。
+    // - 超稅隊一律 125%＋$250,000：簡化、與真實 CBA 不同——真實 2023 CBA
+    //   不以「是否超稅」區分，改以土豪線（apron）區分：第一土豪線以下
+    //   （含超稅但未超線）仍適用三級制，第一土豪線以上 2024-25 起為 100%
+    //   （不得多拿）。遊戲不實作 apron，故採此簡化。
+    // - $7.5M 緩衝（Tier 2）：固定值、真實隨薪資帽成長——Hoops Rumors 註明
+    //   緩衝與薪資帽同幅成長（2024-25 約 $7.75M）；Reign Creative 推算
+    //   2026-27 約 $9.096M，該數字未經聯盟公布、標「估算」，遊戲採固定 $7.5M。
+    // 已知未實作的 ＋$250,000 細節（研究檔 §1.1／§2.1，見 phase5-design.md
+    // 已知限制）：有薪資空間隊伍換入上限實為「空間 ＋ $250,000」（遊戲只算到
+    // 空間）；TPE 產生額度實為「換出薪資 ＋ $250,000」（遊戲只算換出減換入的差額）。
+    salaryMatchTier1Max: 7_500_000,
+    salaryMatchTier2Max: 29_000_000,
+    salaryMatchTier1Pct: 2.0,
+    salaryMatchTier1Plus: 250_000,
+    salaryMatchTier2Plus: 7_500_000,
+    salaryMatchTier3Pct: 1.25,
+    salaryMatchTier3Plus: 250_000,
+    salaryMatchOverTaxPct: 1.25,
+    salaryMatchOverTaxPlus: 250_000,
+    // 交易限制：
+    // 剛簽約自由球員：簽約後 freeAgentTradeBlockMonths 個月或 12 月 15 日之前
+    // 不能交易（取較晚者；12 月 15 日取簽約所屬賽季的該日）。
+    freeAgentTradeBlockMonths: 3,
+    freeAgentTradeBlockMonthDay: '12-15',
+    // 剛交易來的球員：acquiredTradeBlockDays 天內不能與其他球員合併成一包換出（單獨換出可以）。
+    acquiredTradeBlockDays: 60,
+    // 剛續約且加薪 ≥ extensionTradeBlockRaisePct 的球員：續約後
+    // extensionTradeBlockMonths 個月內不能交易。
+    // 注意（研究檔 §3.3 查核）：真實 CBA 的續約限制分兩條——(a) Bird／Early Bird
+    // 續約且加薪 ＞20% 者為「3 個月或當季 1 月 15 日孰晚」（BYC）；(b) 續約超出
+    // 「先續約後交易」上限者才是 6 個月（Art. VII §8(f)(i)），且 (b) 須先有
+    // 續約上限判定邏輯（階段 5 未做，見 phase5-design.md 已知限制）。
+    // 遊戲現行做法為簡化：不分 (a)(b)，一律以 6 個月擋下 ≥20% 加薪的續約者。
+    extensionTradeBlockMonths: 6,
+    extensionTradeBlockRaisePct: 0.20,
+    // 選秀權保護：最多順延年數（protection.rolloverYears 未指定時取此值）。
+    protectionMaxRolloverYears: 2,
+    // 交易特例（TPE）有效期：建立日起 365 天。
+    tpeExpiryDays: 365,
+    // 開局每隊未來選秀權年數（首輪＋次輪各 1 張／年，30 隊共 420 張）。
+    draftPickFutureYears: 7,
+  },
+  // 交易 AI（階段 5，見 src/lib/tradeAi.ts）：接受門檻／核心保護／交易疲勞／
+  // 反作弊護欄的全部數值。合法性一律先走 trade.ts 的 validateTrade，
+  // 此處只做價值與意願判斷。
+  tradeAi: {
+    // AI 接受門檻：收到包裹價值須比送出包裹價值高出此比例才接受。
+    // 玩家對 AI 的報價（evaluateOffer）與 AI 主動提案皆用此門檻（12%）。
+    acceptSurplusPct: 0.12,
+    // AI 對 AI 交易的接受門檻（階段 5 整合，見 tradeAi.ts）：
+    // AI 之間的交易沒有人類可佔便宜的對象，門檻可比玩家面低——真實交易多為
+    // 位置互補／時間線互換的近似等價交易，雙邊盈餘通常只有幾個百分點
+    // （2026-12-09 實測：60 對樣本中互利 ≥0% 者僅 18 筆、≥2% 者 10 筆；
+    // 12% 門檻下全聯盟掃描 0 筆機會）。中立價值護欄（neutralFloorPct −10%）
+    // 仍對雙方生效，擋下明顯吃虧的交易；玩家面門檻維持 12% 不變。
+    aiTradeAiAcceptSurplusPct: 0.02,
+    // AI 對 AI 交易掃描（階段 5 整合，見 tradeAi.ts findAiTradeOpportunities）：
+    // 每次掃描最多掃此數量的隊伍對（隨機抽樣、rng 決定，覆蓋率靠多次掃描累積；
+    // 全對 406 對掃一次約 100 秒，抽樣是為了讓每 7 天一次的定期掃描可負擔）；
+    // 每隊候選球員上限（交易區塊優先，不足時以非核心標準名單球員補齊）。
+    aiTradeMaxPairsPerScan: 40,
+    aiTradeCandidatesPerTeam: 10,
+    // 核心球員放人門檻：只有重建隊、且報價盈餘 ≥ 此比例時才考慮交易核心球員。
+    coreReleaseSurplusPct: 0.40,
+    // 核心球員判定：Overall 前 2 名且年齡 < 此值（Team.cores 指定時以指定為準）。
+    coreMaxAge: 33,
+    // 交易限制折價（估價用）：剛簽約者價值 ×0.8（簽約後此天數內）、
+    // 剛交易來者 ×0.9（交易後此天數內）、剛選入者 ×0.9（選秀當季）。
+    recentlySignedDiscount: 0.8,
+    recentlySignedDays: 180,
+    recentlyTradedDiscount: 0.9,
+    recentlyTradedDays: 60,
+    recentlyDraftedDiscount: 0.9,
+    // 交易疲勞：每提議一次，接受門檻 ＋此比例；連續被拒達此次數後，
+    // 暫時拒絕所有提議此天數；每過此天數，累計提議次數 −1（衰減）。
+    fatiguePerProposalPct: 0.03,
+    fatigueBlockAfterRejections: 5,
+    fatigueBlockDays: 7,
+    fatigueDecayDaysPerProposal: 30,
+    // 薪資垃圾：合約價值 ≤ 此點數（負值愈大愈毒）且剩餘年限 ≥ 此年數者為薪資垃圾；
+    // 吃下時須拿到相當於毒藥合約絕對值 × 此比例的補償（選秀權或年輕球員）。
+    dumpContractValueThreshold: -50,
+    dumpMinYearsRemaining: 2,
+    dumpCompensationRatio: 0.5,
+    // 還價區間：盈餘高於此比例（負值表示還差一點）時 AI 還價，低於此值直接拒絕。
+    counterCloseThresholdPct: -0.05,
+    // 中立價值護欄（反作弊）：以 valuePlayerNeutral 計，AI 的盈餘不得低於此比例——
+    // 即使某隊因位置需求／定位偏好很想要某球員，也不能接受中立價值上明顯吃虧的交易。
+    neutralFloorPct: -0.10,
+    // AI 主動提案頻率：每隊每季最多此次數；全聯盟每此天數最多 1 次（不要太煩）。
+    aiProposalMaxPerTeamPerSeason: 2,
+    aiProposalCooldownDays: 30,
+    // AI 對 AI 交易頻率：每日每個機會的執行機率；交易截止日前此天數內提高到此機率。
+    aiTradeBaseChance: 0.05,
+    aiTradeDeadlineBoostDays: 14,
+    aiTradeDeadlineChance: 0.25,
+    aiTradeMaxPerRun: 3,
+    // 定期掃描間隔（階段 5 整合，見 tradeFlow.ts runScheduledAiTrades）：
+    // 賽季中每此天數掃一次，交易截止日前此天數內改為每此天數掃一次；
+    // 休賽期亦每 aiTradeScanIntervalDays 天掃一次（由呼叫端按日呼叫，
+    // 間隔由 WeakMap 記錄的上次掃描日控制）。
+    aiTradeScanIntervalDays: 7,
+    aiTradeDeadlineScanIntervalDays: 2,
+    // AI 主動提案對玩家的公平上限：中立價值上玩家吃虧不得超過此比例。
+    playerFairnessMaxPct: 0.25,
+  },
+  // 估價（階段 5，見 src/lib/valuation.ts）：球員／選秀權／交易包的抽象價值點。
+  // 價值點與薪資的等價換算只供參考（見 valueToSalary），交易判斷一律用價值點比較。
+  valuation: {
+    // 1 價值點 ≈ $100,000（等價換算參考值）
+    valuePointUsd: 100_000,
+    // ---- 能力基礎值 ----
+    // talent = talentScale × ((overall − talentFloor) / talentDivisor) ^ talentExponent
+    // 75 分 ≈ 100 點、80 分 ≈ 144 點、93 分 ≈ 296 點（未計明星加成）。
+    talentScale: 100,
+    talentFloor: 50,
+    talentDivisor: 25,
+    talentExponent: 2,
+    // 非線性明星加成（可疊加）：85+ ×1.9、90+ 再 ×1.6、93+ 再 ×1.5；
+    // 93+ 總計 ×4.56，一個 93+ 明星（約 1350 點）遠高於三個 76–79 球員總和（約 380 點）。
+    starBonus85: 1.9,
+    starBonus90: 1.6,
+    starBonus93: 1.5,
+    // 關鍵細項調整：adj = 1 + keyRatingWeight × clamp((keyAvg − overall) / 10, −1, 1)，
+    // 關鍵細項見 valuation.ts KEY_RATINGS_BY_POSITION（依位置取 3–4 項）。
+    keyRatingWeight: 0.1,
+    // ---- 年齡曲線 ----
+    // 剩餘巔峰年數的價值：年輕有潛力加成、30 歲後遞減（查表，取第一個 maxAge ≥ age 者）。
+    ageCurve: [
+      { maxAge: 21, factor: 1.08 },
+      { maxAge: 24, factor: 1.05 },
+      { maxAge: 29, factor: 1.0 },
+      { maxAge: 30, factor: 0.95 },
+      { maxAge: 31, factor: 0.9 },
+      { maxAge: 32, factor: 0.85 },
+      { maxAge: 33, factor: 0.78 },
+      { maxAge: 34, factor: 0.7 },
+      { maxAge: 35, factor: 0.6 },
+      { maxAge: 99, factor: 0.5 },
+    ],
+    // 36 歲以上每年再 × 此係數（下限見 ageFloor）
+    ageDeclinePerYearOver35: 0.95,
+    ageFloor: 0.3,
+    // 潛力加成：每 1 點 potential − overall ＋3%，上限 ＋15%
+    upsidePerPotentialPoint: 0.03,
+    upsideMax: 0.15,
+    // ---- 傷病風險（簡化版，階段 7 接真實傷病模型）----
+    // 現階段只用 durability 能力值與上季出賽場次（stats2025_26.gp）作 proxy，
+    // 加上當前受傷狀態；年齡造成的衰退已由年齡曲線處理，此處不再重複扣。
+    injury: {
+      durabilityHigh: 80, // ≥80 不扣
+      durabilityMid: 70, // 70–79 ×0.97
+      durabilityLow: 60, // 60–69 ×0.93，<60 ×0.88
+      durabilityMidFactor: 0.97,
+      durabilityLowFactor: 0.93,
+      durabilityPoorFactor: 0.88,
+      gamesPlayedLow: 41, // gp <41 ×0.95
+      gamesPlayedMid: 65, // 41–64 ×0.98，≥65 不扣
+      gamesPlayedLowFactor: 0.95,
+      gamesPlayedMidFactor: 0.98,
+      currentInjuryFactor: 0.85, // 當前受傷中
+    },
+    // ---- 合約價值 ----
+    // contractValue = (expectedSalary − 當季年薪) / valuePointUsd × 年限因子，
+    // 年限因子 = 1 + contractYearsPerYear × (yearsRemaining − 1)，上限 contractYearsFactorMax；
+    // 到期約（剩 1 年）因子為 1，好壞合約的影響都最小。
+    // 夾取：合約價值不超過能力價值的 [−6 倍，＋2 倍]（避免一紙合約把總價值撐爆；
+    // 負向放寬到 6 倍是為了讓「多年毒藥約比到期毒藥約更負」的年限差異不被夾取吃掉）。
+    contractYearsPerYear: 0.35,
+    contractYearsFactorMax: 2.2,
+    contractClampNegative: 6,
+    contractClampPositive: 2,
+    // ---- 位置需求（隊內該位置前二平均 Overall 查表；目標球員本人不計入）----
+    needByTop2Avg: [
+      { maxAvg: 0, factor: 1.2 }, // 該位置完全沒人
+      { maxAvg: 69, factor: 1.18 },
+      { maxAvg: 73, factor: 1.12 },
+      { maxAvg: 77, factor: 1.05 },
+      { maxAvg: 81, factor: 1.0 },
+      { maxAvg: 84, factor: 0.95 },
+      { maxAvg: 99, factor: 0.9 }, // 已經人滿為患
+    ],
+    // ---- 體系適配（簡化版，階段 8 接戰術適配）----
+    // 位置先驗（現代 NBA 側翼略溢價、中鋒略折價）＋多位置適應性加成；
+    // 中立價值不套用（見 valuePlayerNeutral）。
+    positionPrior: { PG: 1.0, SG: 1.0, SF: 1.03, PF: 1.0, C: 0.97 } as Record<string, number>,
+    versatilityPerSecondaryPosition: 0.02, // 每多一個副位置 ＋2%
+    versatilityMax: 0.04,
+    // ---- 球隊定位偏好（只改變「對該隊的價值」，不改變中立價值）----
+    // 爭冠隊：即戰力加成（85+ ＋15%、80–84 ＋8%）；選秀權 ×0.85。
+    // 重建隊：年輕加成（≤25 歲 ＋20%、26–27 歲 ＋10%）、老將折價（≥32 歲 −15%）；
+    // 選秀權 ×1.25；到期約另有薪資空間彈性加成（見 capFlexExpiringBonus）。
+    // 中段隊：78–84 分、25–30 歲 ＋5%。
+    contenderStarBonus: 0.15,
+    contenderStarterBonus: 0.08,
+    rebuildingYoungBonus: 0.2,
+    rebuildingPrimeBonus: 0.1,
+    rebuildingVeteranPenalty: -0.15,
+    competitiveSweetSpotBonus: 0.05,
+    // 個性調整（與定位加成相加後一次夾取）：激進＋球星、保守＋選秀權、
+    // 偏好年輕／偏好老將對應年齡段加減；balanced 不動。
+    personalityStarBonus: 0.1, // aggressive：90+ 球星
+    personalityStarPenalty: -0.05, // conservative：90+ 球星
+    personalityPickBonus: 0.1, // conservative：選秀權
+    personalityPickPenalty: -0.1, // aggressive：選秀權
+    personalityYouthBonus: 0.15, // youthFirst：≤25 歲
+    personalityYouthPenalty: -0.15, // youthFirst：≥32 歲
+    personalityVeteranBonus: 0.1, // veteranFirst：≥30 歲
+    personalityVeteranPenalty: -0.1, // veteranFirst：≤24 歲
+    // 偏好乘數夾取範圍（talent 部分）
+    preferenceMultMin: 0.5,
+    preferenceMultMax: 1.6,
+    // 選秀權的定位／個性乘數（與球員偏好分開算，一樣夾取）
+    pickArchetypeMult: { contender: 0.85, competitive: 1.0, rebuilding: 1.25 } as Record<string, number>,
+    pickPersonalityMult: {
+      conservative: 1.1, aggressive: 0.9, youthFirst: 1.1, veteranFirst: 0.9, balanced: 1.0,
+    } as Record<string, number>,
+    // 重建隊對到期約的薪資空間彈性加成（價值點）
+    capFlexExpiringBonus: 10,
+    // ---- 選秀權價值 ----
+    // 首輪：round1Top × slot ^ (−round1Decay)；次輪：round2Top × ((61 − slot) / 30) ^ round2Pow。
+    // 狀元約 700 點（約等於一名 88–90 分球員）、首輪末約 170 點、次輪初約 95 點、次輪末約 5 點。
+    pickRound1Top: 700,
+    pickRound1Decay: 0.42,
+    pickRound2Top: 95,
+    pickRound2Pow: 1.0,
+    pickRound2Min: 5,
+    // 年份折現：每往後一年 ×0.85（當年選秀權不折現）
+    pickYearDiscount: 0.85,
+    // 保護折扣：top-N protected，factor = 1 − 0.25 × (15 − N) / 14（N 越小保護越強、折扣越大）；
+    // 無法解析的保護字串一律 ×0.95；lottery protected 視為 top-14。
+    pickProtectionBase: 0.25,
+    pickProtectionUnknown: 0.95,
+    // ---- 交易包 ----
+    // TPE 額度價值：每 $1M 額度 2 點，上限 30 點（小額正價值：可吸收球員的選擇權）。
+    tpePointsPerMillion: 2,
+    tpeMaxPoints: 30,
   },
   // 成長（階段 7 用，階段 1 先定區間）
   growth: {

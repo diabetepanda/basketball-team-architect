@@ -13,6 +13,7 @@
  */
 import type { Contract, League, Player, Team, Transaction } from '../types.ts';
 import type { BirdRights, ExceptionKind } from './salary.ts';
+import { contractYearLabels } from './salary.ts';
 import { seasonIdForYear } from './schedule.ts';
 
 type Rec = Record<string, unknown>;
@@ -35,12 +36,20 @@ export function contractCurrentSalary(c: Contract): number {
   return contractSalaries(c)[0] ?? 0;
 }
 
+/** 合約每年薪資列的一列（球員視窗／薪資表頁／談判視窗共用）。 */
+export interface ContractSalaryRow {
+  seasonYear: number;
+  seasonLabel: string;
+  salary: number;
+  guaranteed: boolean;
+}
+
 /**
  * 合約每年薪資列（階段 4 第二輪修正，合約年份標籤的正規來源）：
  * salaryByYear[i] 永遠是「當季起算第 i 年」的年薪（rollover.ts 維護此不變量：
  * 換季時移出已打完的一年；休賽期新簽者第一年即為下季，不提前移出），
- * 故第 i 列的賽季標籤一律為 seasonIdForYear(league.currentSeason + i)——
- * 年份標題跟著當季走，已過去的年度不顯示。UI（球員視窗／薪資表／談判視窗）
+ * 故第 i 列的賽季標籤一律為 contractYearLabels(league.currentSeason, …)[i]
+ * ——年份標題跟著當季走，已過去的年度不顯示。UI（球員視窗／薪資表／談判視窗）
  * 與異動紀錄顯示合約年份時應讀此函式，不得自行以固定起始年推算。
  * 保證：回傳列數 ＝ salaryByYear 長度；guaranteed 與 salaryByYear 對齊，
  * 缺失時視為保障。
@@ -48,14 +57,128 @@ export function contractCurrentSalary(c: Contract): number {
 export function contractSalaryRows(
   league: League,
   c: Contract,
-): Array<{ seasonYear: number; seasonLabel: string; salary: number; guaranteed: boolean }> {
+): ContractSalaryRow[] {
   const salaries = contractSalaries(c);
   const guaranteed = contractGuaranteedYears(c);
+  const labels = contractYearLabels(league.currentSeason, salaries.length);
   return salaries.map((salary, i) => ({
     seasonYear: league.currentSeason + i,
-    seasonLabel: seasonIdForYear(league.currentSeason + i),
+    seasonLabel: labels[i] as string,
     salary,
     guaranteed: guaranteed[i] ?? true,
+  }));
+}
+
+/** 合約總額（唯一權威）：salaryByYear 加總。不得以「首年年薪 × 年數」估算——
+ * Grimes 案：首年 $13,953,489 × 4 ＝ $55,813,956（≈ 使用者回報的 $55.8M），
+ * 與正確總額 $60,000,000 不符，該數字在 repo 內無其他出處。 */
+export function contractTotalSalary(c: Contract): number {
+  return contractSalaries(c).reduce((s, v) => s + v, 0);
+}
+
+// ------------------------------------------------------------------ 球員視窗／薪資表頁／談判視窗資料
+//
+// 階段 5 遺留修復（任務一）：球員視窗、談判視窗、薪資表頁三處的年份標籤
+// 皆由此處產出，全部以 contractSalaryRows／contractYearLabels 為唯一來源。
+// 視窗端不得自行拼年份；2027-28 球員視窗仍從「2026-27」開始，即是視窗端
+// 手寫年份所致——邏輯層的 contractSalaryRows 在 2027-28 對 Curry
+// （rollover 後 salaryByYear [55,700,000、60,156,000]）本就回傳
+// ['2027-28', '2028-29']，見 tests/phase5-legacy-fixes.test.ts。
+
+/** 球員視窗合約資料：球員＋合約＋每年薪資列（標籤從當季開始、與薪資陣列對齊）。 */
+export interface PlayerContractView {
+  playerId: string;
+  playerName: string;
+  contractId: string | null;
+  rows: ContractSalaryRow[];
+  totalSalary: number;
+}
+
+export function playerContractView(league: League, playerId: string): PlayerContractView | null {
+  const player = findPlayer(league, playerId);
+  if (!player) return null;
+  const contract = findContract(league, playerId) ?? null;
+  const rows = contract ? contractSalaryRows(league, contract) : [];
+  return {
+    playerId,
+    playerName: displayName(player),
+    contractId: contract?.id ?? null,
+    rows,
+    totalSalary: contract ? contractTotalSalary(contract) : 0,
+  };
+}
+
+/** 薪資表頁資料：每名球員的合約薪資列＋球隊死錢（當年認列金額與剩餘認列年數的標籤）。 */
+export interface TeamSalaryTableEntry {
+  playerId: string;
+  playerName: string;
+  rows: ContractSalaryRow[];
+  totalSalary: number;
+}
+
+export interface TeamSalaryTableDeadMoney {
+  playerId: string;
+  /** 當年認列金額（與 teamPayroll 的死錢口徑一致）。 */
+  amount: number;
+  seasonsRemaining: number;
+  /** 剩餘認列年度的標籤（從當季開始）。 */
+  seasonLabels: string[];
+}
+
+export interface TeamSalaryTable {
+  teamId: string;
+  seasonYear: number;
+  seasonLabel: string;
+  players: TeamSalaryTableEntry[];
+  deadMoney: TeamSalaryTableDeadMoney[];
+}
+
+export function teamSalaryTable(league: League, teamId: string): TeamSalaryTable | null {
+  const team = findTeam(league, teamId);
+  if (!team) return null;
+  const players = teamPlayers(league, teamId)
+    .map((p) => {
+      const view = playerContractView(league, p.id);
+      return view
+        ? { playerId: p.id, playerName: view.playerName, rows: view.rows, totalSalary: view.totalSalary }
+        : null;
+    })
+    .filter((e): e is TeamSalaryTableEntry => e !== null);
+  const deadMoney = teamDeadMoneyList(team).map((e) => ({
+    playerId: e.playerId,
+    amount: e.amount,
+    seasonsRemaining: e.seasonsRemaining,
+    seasonLabels: contractYearLabels(league.currentSeason, e.seasonsRemaining),
+  }));
+  return {
+    teamId,
+    seasonYear: league.currentSeason,
+    seasonLabel: seasonIdForYear(league.currentSeason),
+    players,
+    deadMoney,
+  };
+}
+
+/** 談判視窗報價預覽列：報價 annualSalaries 每年的賽季標籤。
+ * 自由球員報價首年即當季（startsNextSeason 預設 false）；續約延長報價的
+ * 年薪自下一季起算，傳入 startsNextSeason: true（首列標籤為下季）。 */
+export interface OfferYearRow {
+  seasonYear: number;
+  seasonLabel: string;
+  salary: number;
+}
+
+export function negotiationOfferYearRows(
+  seasonYear: number,
+  annualSalaries: number[],
+  opts: { startsNextSeason?: boolean } = {},
+): OfferYearRow[] {
+  const start = seasonYear + (opts.startsNextSeason === true ? 1 : 0);
+  const labels = contractYearLabels(start, annualSalaries.length);
+  return annualSalaries.map((salary, i) => ({
+    seasonYear: start + i,
+    seasonLabel: labels[i] as string,
+    salary,
   }));
 }
 
@@ -77,6 +200,33 @@ export function contractGuaranteedYears(c: Contract): boolean[] {
 export function setContractGuaranteedYears(c: Contract, guaranteed: boolean[]): void {
   const rec = asRec(c);
   rec.guaranteed = [...guaranteed];
+}
+
+/**
+ * 選項年在 salaryByYear 內的索引（第 0 年＝當季；階段 5 遺留修復，死錢口徑用）：
+ * - 無球員／球隊選項 → null（沒有選項年可排除）。
+ * - optionYear 為 'YYYY-YY' 字串時，索引 ＝ 該年起始年 − 當季起始年；
+ *   選項年已過去（索引 < 0）或超出合約範圍（索引 ≥ 長度）時回傳 null——
+ *   該年已不在剩餘年薪內，無須排除。
+ * - 有選項旗標但未標明年份時，視選項年為最後一年（型別註解：optionYear
+ *   即 salaryByYear 陣列末年）。
+ * 注意：只定位選項年，不判斷是否執行——執行狀態見 optionYearExercised。
+ */
+export function optionYearIndex(c: Contract, seasonYear: number): number | null {
+  if (!c.playerOption && !c.teamOption) return null;
+  const len = contractSalaries(c).length;
+  if (len === 0) return null;
+  if (typeof c.optionYear === 'string' && /^\d{4}-\d{2}$/.test(c.optionYear)) {
+    const idx = parseInt(c.optionYear.slice(0, 4), 10) - seasonYear;
+    return idx >= 0 && idx < len ? idx : null;
+  }
+  return len - 1;
+}
+
+/** 選項是否已被執行（球員選項由球員執行、球隊選項由球隊執行）。
+ * 缺失／false＝未執行：選項年薪資不算保障薪資（見 waivers.ts）。 */
+export function optionYearExercised(c: Contract): boolean {
+  return c.optionExercised === true;
 }
 
 /** 不保障合約的保障日（新欄位；無則預設為當季 1 月 10 日）。 */
@@ -126,12 +276,19 @@ export function buildContract(opts: {
   playerOption?: boolean;
   teamOption?: boolean;
   optionYear?: string | null;
+  /** 階段 5 遺留修復：選項已執行時傳 true（預設 false＝未執行）。 */
+  optionExercised?: boolean;
   noTradeClause?: boolean;
   exception?: ExceptionKind | null;
   birdRights?: BirdRights;
   birdYears?: number;
   contractSource?: 'real' | 'estimated';
   signedOn?: string | null;
+  /** 階段 5：交易限制日期（未傳時 signedDate 由 signedOn 回填，其餘補 null） */
+  signedDate?: string | null;
+  acquiredViaTradeDate?: string | null;
+  extensionDate?: string | null;
+  extensionRaisePct?: number | null;
 }): Contract {
   const years = opts.annualSalaries.length;
   const guaranteed = opts.guaranteed ?? Array.from({ length: years }, () => true);
@@ -148,9 +305,15 @@ export function buildContract(opts: {
     playerOption: opts.playerOption ?? false,
     teamOption: opts.teamOption ?? false,
     optionYear: opts.optionYear ?? null,
+    optionExercised: opts.optionExercised ?? false,
     noTradeClause: opts.noTradeClause ?? false,
     signedOn: opts.signedOn ?? null,
     acquiredOn: null,
+    // 階段 5：簽約日未另傳時由 signedOn 回填（自由球員簽約的交易限制以此判定）
+    signedDate: opts.signedDate ?? opts.signedOn ?? null,
+    acquiredViaTradeDate: opts.acquiredViaTradeDate ?? null,
+    extensionDate: opts.extensionDate ?? null,
+    extensionRaisePct: opts.extensionRaisePct ?? null,
     deadMoney: 0,
     signingException: (opts.exception ?? null) as Contract['signingException'],
     birdRights: opts.birdRights ?? 'none',
@@ -366,6 +529,10 @@ export function recordPersonnelMove(
     playerIds: string[];
     description: string;
     date?: string;
+    /** 裁員／買斷的死錢口徑（階段 5 遺留修復）：當年認列金額與剩餘保障總額，
+     * 與薪資表頁同一口徑；不含死錢的異動不傳。 */
+    annualDeadMoney?: number;
+    totalDeadMoney?: number;
   },
 ): Transaction {
   const date = move.date ?? league.season.currentDate;
@@ -381,6 +548,8 @@ export function recordPersonnelMove(
     cashUsd: 0,
     description: move.description,
     aiEvaluation: null,
+    annualDeadMoney: move.annualDeadMoney ?? null,
+    totalDeadMoney: move.totalDeadMoney ?? null,
   };
   league.transactions.push(txn);
   const historyKind =

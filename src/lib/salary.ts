@@ -43,6 +43,7 @@
  *   不傳時行為與舊版完全一致（預設 0，不影響既有測試）。
  */
 import { BALANCE } from '../config.ts';
+import { seasonIdForYear } from './schedule.ts';
 import type { Contract, Player, Team } from '../types.ts';
 
 // ------------------------------------------------------------------ 型別
@@ -174,6 +175,19 @@ export function yearsOfServiceOf(player: Player, seasonYear: number = BALANCE.se
 }
 
 // ------------------------------------------------------------------ 薪資帽／稅線
+
+/** 合約年份標籤（唯一權威，階段 5 遺留修復）：
+ * 從 seasonYear 起算 count 年的賽季標籤（例：contractYearLabels(2027, 2)
+ * → ['2027-28', '2028-29']）。球員視窗、談判視窗、薪資表頁、異動紀錄
+ * 顯示合約年份時一律呼叫本函式（或 personnelUtil.contractSalaryRows，
+ * 其內部即呼叫本函式），不得自行以固定起始年或手寫模板推算——
+ * 2027-28 球員視窗仍從「2026-27」開始，即是視窗端手寫年份所致；
+ * 已過去的年度不顯示（salaryByYear 長度已由 rollover 維護，呼叫端傳入
+ * 剩餘年數即可）。count ≤ 0 時回傳空陣列。 */
+export function contractYearLabels(seasonYear: number, count: number): string[] {
+  const n = Math.max(0, Math.floor(count));
+  return Array.from({ length: n }, (_, i) => seasonIdForYear(seasonYear + i));
+}
 
 /** 薪資帽（seasonYear 為起始年，如 2026 代表 2026-27 賽季）。
  * 2026 錨定官方數字 $164,961,000；2025 為實際值 $154,647,000；
@@ -508,7 +522,7 @@ export function validateOffer(
     const amount = midLevelAmount(kind, seasonYear);
     if (firstYear > amount) {
       violations.push(
-        `${label}額度不足：首年年薪 ${fmt(firstYear)}，${seasonYear}-${String(seasonYear + 1).slice(2)} 賽季${label}額度為 ${fmt(amount)}`,
+        `${label}額度不足：首年年薪 ${fmt(firstYear)}，${seasonIdForYear(seasonYear)} 賽季${label}額度為 ${fmt(amount)}`,
       );
     }
     if (kind === 'fullMLE' && summary.roomBelowTax <= 0) {
@@ -740,9 +754,23 @@ export function normalizeContract(raw: unknown): Contract {
     playerOption: r.playerOption === true,
     teamOption: r.teamOption === true,
     optionYear: typeof r.optionYear === 'string' ? r.optionYear : null,
+    // 階段 5 遺留修復：選項執行狀態（缺失＝未執行，不計入保障薪資）。
+    optionExercised: r.optionExercised === true,
     noTradeClause: r.noTradeClause === true,
     signedOn: typeof r.signedOn === 'string' ? r.signedOn : null,
     acquiredOn: typeof r.acquiredOn === 'string' ? r.acquiredOn : null,
+    // 階段 5 交易限制日期：新欄位缺失時由舊欄位回填（signedOn／acquiredOn），
+    // 續約欄位無舊對應者補 null。
+    signedDate: typeof r.signedDate === 'string'
+      ? r.signedDate
+      : typeof r.signedOn === 'string' ? r.signedOn : null,
+    acquiredViaTradeDate: typeof r.acquiredViaTradeDate === 'string'
+      ? r.acquiredViaTradeDate
+      : typeof r.acquiredOn === 'string' ? r.acquiredOn : null,
+    extensionDate: typeof r.extensionDate === 'string' ? r.extensionDate : null,
+    extensionRaisePct: typeof r.extensionRaisePct === 'number' && Number.isFinite(r.extensionRaisePct)
+      ? r.extensionRaisePct
+      : null,
     deadMoney: typeof r.deadMoney === 'number' && Number.isFinite(r.deadMoney) ? Math.max(0, r.deadMoney) : 0,
     signingException,
     birdRights,
@@ -771,5 +799,7 @@ export function normalizeTeam(raw: unknown): Team {
     .filter((e) => e.playerId.length > 0 && e.seasonsRemaining >= 1);
   if (typeof t.exceptionsUsed !== 'object' || t.exceptionsUsed === null) t.exceptionsUsed = {};
   if (typeof t.repeaterTaxYears !== 'number' || !Number.isFinite(t.repeaterTaxYears)) t.repeaterTaxYears = 0;
+  // 階段 5：交易特例清單缺失時補 []（舊存檔相容）
+  if (!Array.isArray(t.tradeExceptions)) t.tradeExceptions = [];
   return t;
 }

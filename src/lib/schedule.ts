@@ -391,7 +391,7 @@ function tryGenerate(year: number, rng: Rng): Game[] | null {
 
   if (gamesLeft > 0) return null;
 
-  const seasonLabel = `${year}-${String(year + 1).slice(2)}`;
+  const seasonLabel = seasonIdForYear(year);
   const games: Game[] = scheduled.map((g, idx) => ({
     id: `${seasonLabel}-${String(idx + 1).padStart(4, '0')}`,
     season: year,

@@ -369,6 +369,16 @@ export function negotiateExtension(
     birdRights: offer.exception === 'bird' ? 'full' : 'none',
     birdYears: player.yearsInTeam,
     signedOn: league.season.currentDate,
+    // 階段 5 整合：續約的交易限制以此判定（見 trade.ts extensionTradeBlockMonths）：
+    // extensionDate＝續約日，extensionRaisePct＝（延長首年年薪 − 本季年薪）／本季年薪。
+    // 加薪 ≥20% 者續約後 6 個月內不得交易。之前 negotiateExtension 未寫這兩個
+    // 欄位，6 個月規則在真實流程中永遠觸發不了。
+    extensionDate: league.season.currentDate,
+    extensionRaisePct: (() => {
+      const current = contractCurrentSalary(contract);
+      const first = offer.annualSalaries[0] ?? current;
+      return current > 0 ? (first - current) / current : 0;
+    })(),
   });
   const contracts = league.contracts ?? [];
   const idx = contracts.findIndex((c) => c.id === contract.id);

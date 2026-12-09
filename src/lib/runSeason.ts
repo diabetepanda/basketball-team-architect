@@ -62,6 +62,9 @@ import { allStarMvpScore, simulateAllStarGame, type AllStarResult } from './alls
 import { ballotsToAwards, selectAwards } from './awards.ts';
 import { appendSeasonHistory, recordSeason } from './history.ts';
 import { contractsFromRoster, rolloverSeason, type RolloverResult } from './rollover.ts';
+import { classifyTeam } from './offseason.ts';
+import { createInitialDraftPicks, type DraftPickOwnershipData } from './trade.ts';
+import { DRAFT_PICK_OWNERSHIP } from './draftPickOwnershipData.ts';
 import type { PlayoffRunner, PlayInResult as FlowPlayInResult, PlayoffSeries as FlowPlayoffSeries, PlayoffBracket as FlowPlayoffBracket } from './seasonFlow.ts';
 import type { RotationPlan } from './sim.ts';
 
@@ -93,6 +96,13 @@ export interface SeasonSummary {
 }
 
 export interface RunFullSeasonOptions {
+  /**
+   * 每日鉤子（階段 5 整合）：例行賽每模擬完一天呼叫一次（date 為當天日期，
+   * 在當天比賽模擬完之後、寫回前；呼叫端不得依賴 league.season.currentDate，
+   * 因為 runFullSeason 是整段模擬完才一次寫回）。用途：AI 交易定期掃描、
+   * 讓渡每日結算等流程層工作（見 tradeFlow.runDailyTradeDuties）。
+   */
+  onDay?: (date: string) => void;
   /** 每輪前手動改輪替：key = teamId（附加賽與季後賽皆用） */
   rotationOverrides?: Record<string, RotationPlan>;
   /** 跳過明星賽（預設 false：明星賽週內打一場） */
@@ -226,6 +236,11 @@ export function buildLeagueFromRoster(
      * 見 data/roster-2026-27.json 頂層 deadMoney；未傳時各隊死錢為空）。
      * 寫入 Team.deadMoney，換季時認列年數 −1（見 rollover.ts）。 */
     deadMoney?: Array<{ teamId: string; playerId: string; amount: number; seasonsRemaining: number }>;
+    /** 不套用真實選秀權歸屬（預設套用；見上方 initialPicks 說明）。 */
+    skipRealDraftPickOwnership?: boolean;
+    /** 開局球隊定位覆寫（階段 5 整合：未傳時以 classifyTeam 按輪替前 8 人
+     * 平均 Overall 推算——開季尚無戰績；傳入時直接採用，供測試固定定位用）。 */
+    teamPhases?: Record<string, 'contender' | 'competitive' | 'rebuilding'>;
   } = {},
 ): League {
   // 階段 4b：名單匯入的真實球員沒有 targetMinutes／satisfaction／morale 欄位
@@ -284,6 +299,18 @@ export function buildLeagueFromRoster(
     losses: 0,
   }));
   const dates = scheduleDatesForYear(BALANCE.season.startYear);
+  // 階段 5：開局每隊自己未來 7 年的首輪＋次輪共 420 張（2027–2033 年），
+  // 真實已交易出去的歸屬按研究檔套用（見 trade.ts applyDraftPickOwnership，
+  // 資料見 src/lib/draftPickOwnershipData.ts；opts.skipRealDraftPickOwnership
+  // 可關閉，回到全數原屬持有——供不需要真實歸屬的舊測試／對照用）。
+  const initialPicks = createInitialDraftPicks(
+    teams,
+    BALANCE.season.startYear + 1,
+    opts.skipRealDraftPickOwnership ? undefined : DRAFT_PICK_OWNERSHIP,
+  );
+  for (const t of teams) {
+    t.draftPickIds = initialPicks.filter((p) => p.currentTeamId === t.id).map((p) => p.id);
+  }
   return {
     id: opts.id ?? 'league',
     name: opts.name ?? 'League',
@@ -300,7 +327,8 @@ export function buildLeagueFromRoster(
     teams,
     players,
     prospects: [],
-    picks: [],
+    picks: initialPicks,
+    draftPicks: initialPicks,
     staff: [],
     games: [],
     transactions: [],
@@ -314,7 +342,16 @@ export function buildLeagueFromRoster(
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
     version: 1,
-  };
+  } as League;
+  // 階段 5 整合：開局定位由 classifyTeam 按輪替前 8 人平均 Overall 推算
+  // （開季尚無戰績；14 隊 contender／16 隊 competitive，尚無 rebuilding——
+  // 戰績出來後 tradeFlow 每次掃描前會按當季戰績重算）。opts.teamPhases
+  // 可直接指定（供測試固定定位）。定位影響估價的偏好加成與交易區塊，
+  // 之前全隊皆為 'competitive'，定位機制等於休眠。
+  for (const t of league.teams) {
+    t.phase = opts.teamPhases?.[t.id] ?? classifyTeam(league, t);
+  }
+  return league;
 }
 
 // ------------------------------------------------------------------ 完整賽季
@@ -338,6 +375,14 @@ export function runFullSeason(league: League, rng: Rng, opts: RunFullSeasonOptio
   const dates = scheduleDatesForYear(season);
   const teamIds = league.teams.map((t) => t.id);
   const meta = league.teams.map((t) => ({ id: t.id, conference: t.conference, division: t.division }));
+
+  // 階段 5 整合修正：開季即把階段設為例行賽。換季後階段停在 'offseason'，
+  // 連跑下一季時若不重設，onDay 內的 runScheduledAiTrades 會把整季誤判為
+  // 休賽期窗口、跳過交易截止日檢查（第一輪 10 季連跑實測：第 2–10 季
+  // 截止日後仍成交 50 筆，皆為此因；第 1 季因開局 phase='regular' 不受影響）。
+  // 季後賽／總冠軍賽階段不在此細分：截止日規則只分「休賽期」與「非休賽期」，
+  // 'regular' 已能正確擋下截止日後交易；賽季末仍由下方收尾設為 awards／offseason。
+  league.season.phase = 'regular';
 
   // ---- 例行賽（明星賽週前停一次、打明星賽、再打完）----
   if (league.games.length === 0) {
@@ -375,6 +420,7 @@ export function runFullSeason(league: League, rng: Rng, opts: RunFullSeasonOptio
     addDays(dates.allStarBreakStart, -1),
     rng,
     opts.shouldStop,
+    opts.onDay,
   );
   applySimulatedGames(league, played, lastDate);
   if (stoppedEarly) return partialSummary();
@@ -409,7 +455,7 @@ export function runFullSeason(league: League, rng: Rng, opts: RunFullSeasonOptio
     }
   }
 
-  ({ played, stoppedEarly, lastDate } = simulateUntil(league, dates.seasonEnd, rng, opts.shouldStop));
+  ({ played, stoppedEarly, lastDate } = simulateUntil(league, dates.seasonEnd, rng, opts.shouldStop, opts.onDay));
   applySimulatedGames(league, played, lastDate);
   if (stoppedEarly) return partialSummary();
 

@@ -31,6 +31,7 @@ import {
   contractCurrentSalary,
   standardCountOf,
 } from '../src/lib/personnelUtil.ts';
+import { listWaiverClaims, type WaiverClaimRecord } from '../src/lib/waivers.ts';
 import type { League, Player } from '../src/types.ts';
 
 // 階段 4c：任務指定分級（93+、85–89、80–84、76–79、72–75、68–71）。
@@ -120,6 +121,12 @@ interface SeasonRow {
     violations: string[];
     gateOk: boolean;
   };
+  /** 階段 5 遺留修復：本季 AI／手動認領讓渡球員的次數與例子
+   * （球員、原隊、認領隊、承接合約），由 waivers.listWaiverClaims 收集。
+   * 注意：自動流程的裁員走 viaWaivers:false（offseason.trimRostersToRegularLimit）、
+   * 且季中無每日讓渡結算，故自動連跑的認領數預期為 0——欄位本身已就緒，
+   * 待流程改走讓渡名單後即有數字。 */
+  waiverClaims: { count: number; claims: WaiverClaimRecord[] };
   saveMB: number;
 }
 
@@ -172,6 +179,9 @@ function main(): void {
     });
 
     // ---- 打完整季 ----
+    // 階段 5 遺留修復：讓渡認領統計——開季前快照已認領筆數（Map 依插入順序累積，
+    // 以筆數切片 diff，同一球員多季重複被認領亦不漏）。
+    const waiverClaimsBefore = listWaiverClaims(league).length;
     const s: SeasonSummary = runFullSeason(league, createRng(seed));
     if (s.stoppedEarly) throw new Error(`第 ${s.season} 季提早停止，10 季連跑中止`);
     const playoffTeams = new Set(s.standings.filter((r) => r.seed <= 8).map((r) => r.teamId));
@@ -269,6 +279,8 @@ function main(): void {
     totalViolations += violations.length;
     const saveMB = Math.round((serializeLeague(league).length / 1024 / 1024) * 100) / 100;
     const seconds = Math.round(((performance.now() - t0) / 1000) * 10) / 10;
+    // 階段 5 遺留修復：本季新增的讓渡認領（開季前快照之後的筆數）。
+    const waiverClaims = listWaiverClaims(league).slice(waiverClaimsBefore);
 
     rows.push({
       season: s.season,
@@ -305,6 +317,7 @@ function main(): void {
         violations,
         gateOk: gate.ok,
       },
+      waiverClaims: { count: waiverClaims.length, claims: waiverClaims },
       saveMB,
     });
     console.log(
@@ -312,6 +325,7 @@ function main(): void {
       `超稅 ${overTaxTeams.length} 隊、低於最低薪資線 ${belowFloorTeams.length} 隊｜` +
       `薪資中位 $${(median(payrollValues) / 1e6).toFixed(1)}M｜` +
       `休賽期成交 ${off.freeAgency.signed} 人（市場 ${off.freeAgency.signed}／補滿 ${off.fill.signed.length}）、前 10 自由球員第一波簽約 ${topFreeAgents.filter((f) => f.signedTeamId !== null && (f.firstWave || f.renewed)).length}/10、明星留人 ${starDetails.filter((d) => d.retained).length}/${starDetails.length}｜` +
+      `讓渡認領 ${waiverClaims.length} 人｜` +
       `補發 ${off.shortfall.distributed.length} 隊（$${(off.shortfall.distributed.reduce((a, d) => a + d.total, 0) / 1e6).toFixed(1)}M）、生成 ${generatedCount} 人｜` +
       `違規 ${violations.length} 項｜存檔 ${saveMB} MB`,
     );
@@ -349,6 +363,11 @@ function main(): void {
       shortfallDistributedTotalUsd: rows.reduce((a, r) => a + r.offseason.shortfallDistributed.reduce((s, d) => s + d.total, 0), 0),
       shortfallStillBelowTeams10Seasons: rows.reduce((a, r) => a + r.offseason.shortfallStillBelow.length, 0),
       generatedPerSeason: rows.map((r) => r.offseason.generatedCount),
+      // 階段 5 遺留修復：10 季讓渡認領合計（自動流程預期為 0，見 SeasonRow.waiverClaims 註解）。
+      waiverClaims10Seasons: {
+        total: rows.reduce((a, r) => a + r.waiverClaims.count, 0),
+        perSeason: rows.map((r) => r.waiverClaims.count),
+      },
       starRetention10Seasons: {
         expiring: allStars.length,
         retained: allStars.filter((d) => d.retained).length,
@@ -375,10 +394,11 @@ function main(): void {
       '第 2 季起沒有新秀加入（選秀是階段 6），名單逐季老化、到期球員由生成補位自由球員（標 generated，每年約 60 人）與既有自由球員補充。',
       '存檔大小以 serializeLeague 的 JSON 字串長度計；階段 3 對照值見 scripts/save-measure.json（0 季 0.97 MB、3 季 2.73 MB）。',
       '最低薪資線補發（shortfall distribution）：開季前仍低於底線的球隊，差額按年薪比例補發給自家球員，計入總薪資；shortfallStillBelow 應為 0。',
+      '讓渡認領（waiverClaims）：每季新增的讓渡認領筆數與例子（球員、原隊、認領隊、承接合約首年年薪／年限）。自動流程的裁員走 viaWaivers:false 且季中無每日讓渡結算，故自動連跑的認領數預期為 0；欄位已就緒，待流程改走讓渡名單後即有數字。',
     ],
   };
   writeFileSync('scripts/phase4c-ten-season-results.json', JSON.stringify(out, null, 2));
-  console.log(`\n10 季完成：違規總計 ${totalViolations} 項；頂級 FA 去向 ${JSON.stringify(destCounts)}；前 10 自由球員第一波簽約 ${out.aggregate.topFreeAgentsFirstWaveSigned}/${out.aggregate.topFreeAgentsTotal}；明星留人 ${out.aggregate.starRetention10Seasons.retained}/${out.aggregate.starRetention10Seasons.expiring}；補發 ${out.aggregate.shortfallDistributedTeams10Seasons} 隊次、補發後仍低於底線 ${out.aggregate.shortfallStillBelowTeams10Seasons} 隊次；存檔 ${rows[0]?.saveMB} → ${rows.at(-1)?.saveMB} MB；結果已寫入 scripts/phase4c-ten-season-results.json`);
+  console.log(`\n10 季完成：違規總計 ${totalViolations} 項；頂級 FA 去向 ${JSON.stringify(destCounts)}；前 10 自由球員第一波簽約 ${out.aggregate.topFreeAgentsFirstWaveSigned}/${out.aggregate.topFreeAgentsTotal}；明星留人 ${out.aggregate.starRetention10Seasons.retained}/${out.aggregate.starRetention10Seasons.expiring}；讓渡認領 ${out.aggregate.waiverClaims10Seasons.total} 人；補發 ${out.aggregate.shortfallDistributedTeams10Seasons} 隊次、補發後仍低於底線 ${out.aggregate.shortfallStillBelowTeams10Seasons} 隊次；存檔 ${rows[0]?.saveMB} → ${rows.at(-1)?.saveMB} MB；結果已寫入 scripts/phase4c-ten-season-results.json`);
 }
 
 main();

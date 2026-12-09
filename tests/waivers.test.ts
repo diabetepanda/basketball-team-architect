@@ -165,6 +165,46 @@ test('讓渡認領：超帽球隊無空間認領時被拒', () => {
   __clearWaiverStateForTests(league);
 });
 
+test('讓渡認領（階段 5 修正）：承接合約不套新簽約的加薪／年限上限', () => {
+  const { league, t2 } = buildLeague();
+  // 新秀型 3 年約：第 2 年加薪 $399,993（首年 17%）、第 3 年再加 $223,789，
+  // 皆超過新簽約的 5% 加薪上限；舊版以 validateOffer 驗整份承接合約，
+  // 此類合約一律被擋，導致自動流程認領數恆為 0（Veesaar 案實測）。
+  const { p } = addStar(league, 'T1', [2_294_370, 2_694_363, 2_918_152]);
+  waivePlayer(league, p.id, { viaWaivers: true, rng: createRng(1) });
+  const claimed = claimOffWaivers(league, 'T2', p.id, { exception: 'capSpace' });
+  assert.equal(claimed.ok, true, claimed.violations.join('；'));
+  assert.deepEqual(claimed.contract!.annualSalaries, [2_294_370, 2_694_363, 2_918_152], '承接整張合約，年薪與年限不變');
+  assert.equal(p.teamId, 'T2');
+  assert.ok(t2.rosterIds.includes(p.id));
+  __clearWaiverStateForTests(league);
+});
+
+test('讓渡認領（階段 5 修正）：底薪例外可承接 3 年約（首年 ≤ 底薪即可）', () => {
+  const { league } = buildLeague();
+  // 28 歲（年資 9 年）底薪約 $3.3M：首年 $2.5M ≤ 底薪，但 3 年超過
+  // 底薪「新簽」最多 2 年的上限——承接合約不應被此限擋下。
+  const { p } = addStar(league, 'T1', [2_500_000, 3_000_000, 3_500_000]);
+  waivePlayer(league, p.id, { viaWaivers: true, rng: createRng(1) });
+  const claimed = claimOffWaivers(league, 'T2', p.id, { exception: 'minimum' });
+  assert.equal(claimed.ok, true, claimed.violations.join('；'));
+  assert.deepEqual(claimed.contract!.annualSalaries, [2_500_000, 3_000_000, 3_500_000]);
+  __clearWaiverStateForTests(league);
+});
+
+test('讓渡認領（階段 5 修正）：原裁隊不得認領；底薪例外首年超底薪仍被拒', () => {
+  const { league } = buildLeague();
+  const { p } = addStar(league, 'T1', [5_000_000, 5_250_000]);
+  waivePlayer(league, p.id, { viaWaivers: true, rng: createRng(1) });
+  const selfClaim = claimOffWaivers(league, 'T1', p.id, { exception: 'capSpace' });
+  assert.equal(selfClaim.ok, false);
+  assert.ok(selfClaim.violations.some((v) => v.includes('原裁隊')), selfClaim.violations.join('；'));
+  const minClaim = claimOffWaivers(league, 'T2', p.id, { exception: 'minimum' });
+  assert.equal(minClaim.ok, false, '首年 $5M 超過底薪，底薪例外應拒絕');
+  assert.ok(minClaim.violations.some((v) => v.includes('底薪')), minClaim.violations.join('；'));
+  __clearWaiverStateForTests(league);
+});
+
 test('讓渡期結算：逾期無人認領者進自由球員市場', () => {
   const { league } = buildLeague();
   const { p } = addStar(league, 'T1', [5_000_000]);

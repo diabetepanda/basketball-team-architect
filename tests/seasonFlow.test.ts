@@ -239,9 +239,9 @@ test('getPhaseInfo：中文標籤、下一個事件、可做／不可做', () =>
   assert.deepEqual(nextDay.nextEvent, { date: '2027-02-08', name: '交易截止日' });
   assert.ok(actionIds(info.allowedActions).includes('editRegularRotation'));
   assert.ok(actionIds(info.blockedActions).includes('editPlayoffRotation'));
-  assert.ok(actionIds(info.blockedActions).includes('trade'));
-  const trade = info.blockedActions.find((a) => a.id === 'trade')!;
-  assert.match(trade.reason ?? '', /階段 5/);
+  // 階段 5：例行賽期間交易開放
+  assert.ok(actionIds(info.allowedActions).includes('trade'));
+  assert.ok(!actionIds(info.blockedActions).includes('trade'));
 });
 
 test('getNextEvent：各日期的下一個事件', () => {
@@ -283,10 +283,15 @@ test('各階段操作清單：例行賽結束後不能改例行賽輪替，季�
     assert.match(blocked.reason ?? '', /例行賽已結束/);
   }
 
-  // 交易全階段鎖定（階段 5 才開）
-  for (const s of FLOW_STAGES) {
-    const a = actionsForStage(s.id);
-    assert.ok(actionIds(a.blocked).includes('trade'), s.id);
+  // 交易（階段 5）：季前／例行賽／截止日／明星賽／休賽期開放；
+  // 附加賽／季後賽／總冠軍賽／頒獎／下一季鎖定（截止日後到總冠軍賽結束前禁交易）
+  for (const s of ['preseason', 'regular', 'tradeDeadline', 'allStar', 'regularLate', 'offseason'] as const) {
+    const a = actionsForStage(s);
+    assert.ok(actionIds(a.allowed).includes('trade'), s);
+  }
+  for (const s of ['playIn', 'playoffs', 'finals', 'awards', 'nextSeason'] as const) {
+    const a = actionsForStage(s);
+    assert.ok(actionIds(a.blocked).includes('trade'), s);
   }
 
   // 頒獎階段：可看頒獎、不可改任何輪替

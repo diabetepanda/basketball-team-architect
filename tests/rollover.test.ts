@@ -54,6 +54,7 @@ function mkTeam(id: string, players: Player[]): Team {
     staffIds: [], draftPickIds: [], phase: 'competitive', aiPersonality: 'balanced',
     wins: 40, losses: 42,
     deadMoney: [], exceptionsUsed: {}, repeaterTaxYears: 0,
+    tradeExceptions: [],
   };
 }
 
@@ -96,8 +97,10 @@ function mkContract(playerId: string, teamId: string, yearsRemaining: number): C
     // guaranteed 長度 = yearsRemaining（0 年者為空陣列，與 normalizeContract 一致）。
     guaranteed: Array.from({ length: yearsRemaining }, () => true),
     guaranteeDate: null,
-    playerOption: false, teamOption: false, optionYear: null, noTradeClause: false,
+    playerOption: false, teamOption: false, optionYear: null, optionExercised: false, noTradeClause: false,
     signedOn: null, acquiredOn: null, deadMoney: 0,
+    // 階段 5 交易限制日期（新形狀須帶齊，見 serialize／deserialize round-trip 測試）
+    signedDate: null, acquiredViaTradeDate: null, extensionDate: null, extensionRaisePct: null,
     signingException: null, birdRights: 'none', birdYears: 0, contractSource: 'estimated',
   };
 }
@@ -118,7 +121,7 @@ function buildLeague(): League {
     },
     teams: [mkTeam('T1', [p1, p2]), mkTeam('T2', [p3, p4])],
     players,
-    prospects: [], picks: [], staff: [],
+    prospects: [], picks: [], draftPicks: [], staff: [],
     games: [
       mkGame('g1', '2026-10-21', 'T1', 'T2'),
       mkGame('g2', '2026-10-22', 'T2', 'T1'),

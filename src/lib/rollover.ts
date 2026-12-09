@@ -42,6 +42,7 @@
 import { generateSchedule, scheduleDatesForYear, seasonIdForYear } from './schedule.ts';
 import { addDays } from './season.ts';
 import { normalizeContract, normalizeTeam, taxLineForSeason, teamPayrollForSeason } from './salary.ts';
+import { normalizeLeagueTradeFields } from './trade.ts';
 import type { ArchivedGame, Contract, ExpiredContract, League } from '../types.ts';
 import type { Rng } from './rng.ts';
 
@@ -105,6 +106,10 @@ export function deserializeLeague(json: string): League {
     rec.contracts = (rec.contracts as unknown[]).map((c) => normalizeContract(c));
   }
   rec.teams = (rec.teams as unknown[]).map((t) => normalizeTeam(t));
+  // 舊存檔相容（階段 5）：選秀權新形狀／draftPicks 與 picks 同步／球隊 TPE 清單補齊。
+  // normalizeLeagueTradeFields 只補缺失欄位、不憑空產生選秀權（開局 420 張
+  // 由 buildLeagueFromRoster 建出，見 trade.ts createInitialDraftPicks）。
+  normalizeLeagueTradeFields(data as League);
   return data as League;
 }
 
@@ -286,6 +291,8 @@ export function contractsFromRoster(
       playerOption?: boolean | null;
       teamOption?: boolean | null;
       optionYear?: string | null;
+      /** 階段 5 遺留修復：選項已執行時快照帶此旗標（預設未執行）。 */
+      optionExercised?: boolean | null;
       noTradeClause?: boolean | null;
       guaranteed?: boolean | boolean[] | null;
       contractSource?: 'real' | 'estimated' | null;
@@ -334,9 +341,15 @@ export function contractsFromRoster(
       playerOption: p.contract?.playerOption === true,
       teamOption: p.contract?.teamOption === true,
       optionYear: p.contract?.optionYear ?? null,
+      optionExercised: p.contract?.optionExercised === true,
       noTradeClause: p.contract?.noTradeClause === true,
       signedOn: null,
       acquiredOn: null,
+      // 階段 5：匯入合約無交易限制日期資料，全部補 null（不憑空捏造限制日）
+      signedDate: null,
+      acquiredViaTradeDate: null,
+      extensionDate: null,
+      extensionRaisePct: null,
       deadMoney: 0,
       signingException: isTwoWay ? 'twoWay' : null,
       birdRights: birdYears >= 3 ? 'full' : birdYears === 2 ? 'early' : birdYears === 1 ? 'nonBird' : 'none',

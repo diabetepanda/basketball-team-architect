@@ -78,6 +78,8 @@ export interface MkContractOpts {
   playerOption?: boolean;
   teamOption?: boolean;
   optionYear?: string | null;
+  /** 階段 5 遺留修復：選項已執行時傳 true（預設 false＝未執行）。 */
+  optionExercised?: boolean;
   type?: Contract['type'];
   exception?: string | null;
 }
@@ -100,6 +102,7 @@ export function mkContract(
     playerOption: opts.playerOption ?? false,
     teamOption: opts.teamOption ?? false,
     optionYear: opts.optionYear ?? null,
+    optionExercised: opts.optionExercised ?? false,
     exception: (opts.exception ?? null) as never,
   });
   (c as unknown as Record<string, unknown>).yearsRemaining = opts.yearsRemaining ?? annualSalaries.length;

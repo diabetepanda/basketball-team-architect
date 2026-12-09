@@ -48,6 +48,7 @@ import { scheduleDatesForYear } from './schedule.ts';
 import type { RotationPlan } from './sim.ts';
 import type { Rng } from './rng.ts';
 import { getOffseasonPendingDecisions, getOffseasonProgress } from './offseason.ts';
+import { runDailyTradeDuties, type AiTradeProposalPayload } from './tradeFlow.ts';
 
 export type SeasonPhase = Season['phase'];
 
@@ -69,7 +70,7 @@ export interface FlowStageDef {
 export const FLOW_STAGES: FlowStageDef[] = [
   { id: 'preseason', phase: 'preseason', labelZh: '季前賽', description: '開幕前準備期，只做標記，可略過。' },
   { id: 'regular', phase: 'regular', labelZh: '例行賽', description: '82 場例行賽上半季（開幕至明星賽週末前）。' },
-  { id: 'tradeDeadline', phase: 'tradeDeadline', labelZh: '交易截止日', description: '交易截止日當天；交易系統（階段 5）尚未開放，只做標記。' },
+  { id: 'tradeDeadline', phase: 'tradeDeadline', labelZh: '交易截止日', description: '交易截止日當天；當天仍可交易，截止日後到總冠軍賽結束前禁止交易（階段 5）。' },
   { id: 'allStar', phase: 'allStar', labelZh: '明星賽週末', description: '明星賽週空檔，無例行賽。' },
   { id: 'regularLate', phase: 'regular', labelZh: '例行賽後段', description: '明星賽週末之後的例行賽。' },
   { id: 'playIn', phase: 'playIn', labelZh: '附加賽', description: '例行賽結束後，各聯盟第 7–10 名打附加賽。' },
@@ -267,7 +268,7 @@ function action(id: FlowActionId, reason?: string): FlowAction {
   return reason ? { id, labelZh: ACTION_LABELS[id], reason } : { id, labelZh: ACTION_LABELS[id] };
 }
 
-const TRADE_LOCKED = '交易系統（階段 5）尚未開放';
+const TRADE_LOCKED = '此階段不開放交易（交易截止日已過或季後賽／頒獎期間）';
 const AWARDS_NOT_READY = '賽季尚未結束，獎項未定';
 const OFFSEASON_NOT_STARTED = '休賽期尚未開始';
 
@@ -292,12 +293,12 @@ export function actionsForStage(stage: FlowStageId): { allowed: FlowAction[]; bl
           action('editRegularRotation'),
           action('editTactics'),
           action('signFreeAgent'),
+          action('trade'),
           action('simulate'),
           action('viewStandings'),
         ],
         blocked: [
           action('editPlayoffRotation', '季後賽尚未開打'),
-          action('trade', TRADE_LOCKED),
           action('viewAwards', AWARDS_NOT_READY),
           action('viewOffseasonSteps', OFFSEASON_NOT_STARTED),
         ],
@@ -338,11 +339,12 @@ export function actionsForStage(stage: FlowStageId): { allowed: FlowAction[]; bl
         ],
       };
     case 'offseason':
-      // 休賽期：自由球員市場開放（階段 4），可簽自由球員
+      // 休賽期：自由球員市場開放（階段 4），可簽自由球員；交易亦開放（階段 5）
       return {
         allowed: [
           action('editTactics'),
           action('signFreeAgent'),
+          action('trade'),
           action('simulate'),
           action('viewStandings'),
           action('viewAwards'),
@@ -351,7 +353,6 @@ export function actionsForStage(stage: FlowStageId): { allowed: FlowAction[]; bl
         blocked: [
           action('editRegularRotation', '例行賽已結束，例行賽輪替已鎖定'),
           action('editPlayoffRotation', '季後賽已結束，季後賽輪替已鎖定'),
-          action('trade', TRADE_LOCKED),
         ],
       };
   }
@@ -439,6 +440,7 @@ export type PauseReason =
   | 'playIn' // 附加賽開打前暫停（讓玩家調輪替）
   | 'playoffRound' // 季後賽每輪開打前暫停（讓玩家調輪替）
   | 'tradeDeadlineReminder' // 交易截止日前一天自動暫停（預設；stopOnTradeDeadlineReminder=false 時只提醒不暫停）
+  | 'aiTradeProposal' // AI 主動向玩家隊提案：自動暫停讓玩家決定（階段 5）
   | 'seasonEnd' // 例行賽結束
   | 'waitingForPlayoffs' // 例行賽結束、季後賽程尚未產生（等待季後賽模組接線）
   | 'awards' // 頒獎階段：等待玩家確認後呼叫 enterOffseason 進入休賽期
@@ -455,6 +457,14 @@ export interface AdvanceOptions {
    * 設為 false 時只提醒（reminder='tradeDeadlineTomorrow'）、比賽照打不暫停。
    */
   stopOnTradeDeadlineReminder?: boolean;
+  /**
+   * 階段 5：開啟 AI 交易流程（預設 false，現有測試與 UI 流程不受影響）：
+   * 每日讓渡結算（無論是否開啟都跑——季中 UI 裁員進讓渡名單者亦須結算，
+   * 無讓渡條目時為空操作）＋定期 AI 對 AI 交易掃描＋AI 主動向玩家隊提案
+   * （有提案時自動暫停，pauseReason='aiTradeProposal'，提案附於
+   * AdvanceResult.aiTradeProposal）。連跑腳本與交易開啟的 UI 流程傳 true。
+   */
+  enableAiTrades?: boolean;
 }
 
 export interface AdvanceResult {
@@ -474,6 +484,11 @@ export interface AdvanceResult {
   reachedEvent: NextEvent | null;
   /** 推進後的階段 */
   phase: SeasonPhase;
+  /** 階段 5：本日 AI 主動向玩家隊的提案（無提案時為 null；有提案時
+   * pauseReason='aiTradeProposal'，流程自動暫停等玩家決定）。 */
+  aiTradeProposal: AiTradeProposalPayload | null;
+  /** 階段 5：本日定期掃描執行的 AI 對 AI 交易筆數（未到掃描間隔時為 0）。 */
+  aiTradesExecuted: number;
 }
 
 interface BoundaryHit {
@@ -542,6 +557,8 @@ export function advanceDay(league: League, rng: Rng, opts: AdvanceOptions = {}):
     reminder: null,
     reachedEvent: null,
     phase: derivePhase(league),
+    aiTradeProposal: null,
+    aiTradesExecuted: 0,
     ...over,
   });
 
@@ -625,11 +642,32 @@ export function advanceDay(league: League, rng: Rng, opts: AdvanceOptions = {}):
   applySimulatedGames(league, played, nextDate);
   syncPhase(league);
 
+  // 7b. 每日交易流程工作（階段 5）：讓渡每日結算（無讓渡條目時為空操作）
+  // ＋定期 AI 交易掃描＋AI 主動向玩家隊提案（opts.enableAiTrades 時）。
+  // 在當天比賽寫回後執行——交易／認領會影響之後幾天的比賽名單。
+  const duties = runDailyTradeDuties(league, nextDate, rng, { enableAiTrades: opts.enableAiTrades });
+  const aiTradesExecuted = duties.trades?.executed.length ?? 0;
+
   const result = finish({
     played,
     reminder,
     reachedEvent: milestoneOnDate(league, nextDate),
+    aiTradeProposal: duties.proposal,
+    aiTradesExecuted,
   });
+
+  // 7c. AI 主動提案：自動暫停讓玩家決定（優先於截止日提醒與賽季結束暫停——
+  // 提案已寫入提案紀錄、30 天內不會重提，若被其他暫停蓋掉玩家就看不到；
+  // 截止日提醒仍保留在 result.reminder，賽季結束則在玩家決定後下一日
+  // 以 waitingForPlayoffs 暫停接住）。
+  if (duties.proposal) {
+    const extra = reminder ? '（提醒：明天是交易截止日）' : '';
+    return {
+      ...result,
+      pauseReason: 'aiTradeProposal',
+      pauseDetail: `${duties.proposal.fromTeamId} 向你提議交易：${duties.proposal.explanation}（${duties.proposal.reasonText}）${extra}`,
+    };
+  }
 
   // 8. 交易截止日自動暫停（預設開啟）：比賽照打，但推進到此為止
   if (reminder && (opts.stopOnTradeDeadlineReminder ?? true)) {
@@ -658,6 +696,8 @@ interface LoopOutcome {
   pauseReason: PauseReason | null;
   pauseDetail: string | null;
   reminder: AdvanceResult['reminder'];
+  aiTradeProposal: AiTradeProposalPayload | null;
+  aiTradesExecuted: number;
 }
 
 /** 共用推進迴圈：每天呼叫 advanceDay，直到 shouldContinue 為 false、shouldStop 或暫停點 */
@@ -672,10 +712,14 @@ function advanceLoop(
   let pauseReason: PauseReason | null = null;
   let pauseDetail: string | null = null;
   let reminder: AdvanceResult['reminder'] = null;
+  let aiTradeProposal: AiTradeProposalPayload | null = null;
+  let aiTradesExecuted = 0;
   while (shouldContinue()) {
     const r = advanceDay(league, rng, opts);
     played.push(...r.played);
     if (r.reminder) reminder = r.reminder;
+    aiTradesExecuted += r.aiTradesExecuted;
+    if (r.aiTradeProposal) aiTradeProposal = r.aiTradeProposal;
     if (r.stoppedEarly) {
       stoppedEarly = true;
       break;
@@ -686,7 +730,7 @@ function advanceLoop(
       break;
     }
   }
-  return { played, stoppedEarly, pauseReason, pauseDetail, reminder };
+  return { played, stoppedEarly, pauseReason, pauseDetail, reminder, aiTradeProposal, aiTradesExecuted };
 }
 
 function packResult(league: League, outcome: LoopOutcome, reachedEvent: NextEvent | null): AdvanceResult {
@@ -699,6 +743,8 @@ function packResult(league: League, outcome: LoopOutcome, reachedEvent: NextEven
     reminder: outcome.reminder,
     reachedEvent,
     phase: derivePhase(league),
+    aiTradeProposal: outcome.aiTradeProposal,
+    aiTradesExecuted: outcome.aiTradesExecuted,
   };
 }
 
@@ -733,20 +779,20 @@ export function advanceToNextEvent(league: League, rng: Rng, opts: AdvanceOption
     if (phase === 'offseason') {
       return packResult(
         league,
-        { played: [], stoppedEarly: false, pauseReason: 'offseasonLocked', pauseDetail: '已進入休賽期；請由休賽期流程繼續（合約到期 → 自由球員市場 → 補滿名單 → 開季檢查），完成後即可換季', reminder: null },
+        { played: [], stoppedEarly: false, pauseReason: 'offseasonLocked', pauseDetail: '已進入休賽期；請由休賽期流程繼續（合約到期 → 自由球員市場 → 補滿名單 → 開季檢查），完成後即可換季', reminder: null, aiTradeProposal: null, aiTradesExecuted: 0 },
         null,
       );
     }
     if (phase === 'awards') {
       return packResult(
         league,
-        { played: [], stoppedEarly: false, pauseReason: 'awards', pauseDetail: '頒獎階段：請玩家確認獎項後呼叫 enterOffseason 進入休賽期', reminder: null },
+        { played: [], stoppedEarly: false, pauseReason: 'awards', pauseDetail: '頒獎階段：請玩家確認獎項後呼叫 enterOffseason 進入休賽期', reminder: null, aiTradeProposal: null, aiTradesExecuted: 0 },
         null,
       );
     }
     return packResult(
       league,
-      { played: [], stoppedEarly: false, pauseReason: 'waitingForPlayoffs', pauseDetail: '沒有下一個事件：季後賽賽程尚未產生，等待季後賽模組接線', reminder: null },
+      { played: [], stoppedEarly: false, pauseReason: 'waitingForPlayoffs', pauseDetail: '沒有下一個事件：季後賽賽程尚未產生，等待季後賽模組接線', reminder: null, aiTradeProposal: null, aiTradesExecuted: 0 },
       null,
     );
   }

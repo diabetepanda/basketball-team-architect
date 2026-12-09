@@ -109,9 +109,25 @@ export interface Contract {
    * 2026-12-08 逐人查核後寫入（見 options-audit-2026-12-08.md）；休賽期選項邏輯
    * 仍以 yearsRemaining===2 認定選項年，本欄位供顯示與稽核。 */
   optionYear?: string | null;
+  /** 選項是否已被執行（球員選項由球員執行、球隊選項由球隊執行）。
+   * 未執行（false／缺失）時，選項年的薪資不算保障薪資，裁員死錢不計入
+   * （見 waivers.ts remainingGuaranteedSalary；Grimes 案：2029-30 球員選項年
+   * 未執行，死錢基礎為前三年 $43,953,489）。已執行者該年視為保障年。
+   * 目前聯盟內尚無選項執行流程，匯入合約皆為 false。 */
+  optionExercised?: boolean;
   noTradeClause: boolean;
   /** 簽約日 / 最近交易日，用來算交易限制（階段 5） */
   signedOn: string | null; acquiredOn: string | null;
+  // ---- 階段 5 新增（交易限制相關日期；舊存檔缺失時 normalizeContract 補 null，
+  //   signedDate 優先由 signedOn 回填、acquiredViaTradeDate 由 acquiredOn 回填）----
+  /** 自由球員簽約日（YYYY-MM-DD）：簽約後 3 個月或 12 月 15 日之前不能交易（取較晚者） */
+  signedDate: string | null;
+  /** 交易取得日（YYYY-MM-DD）：取得後 60 天內不能與其他球員合併換出 */
+  acquiredViaTradeDate: string | null;
+  /** 最近一次續約日（YYYY-MM-DD）；加薪 ≥20% 者續約後 6 個月內不能交易 */
+  extensionDate: string | null;
+  /** 最近一次續約的加薪幅度（相對上一季年薪的比例，如 0.25 = ＋25%）；null = 未知／無續約 */
+  extensionRaisePct: number | null;
   /** 買斷 / Stretch 後剩餘要認的金額（階段 4） */
   deadMoney: number;
   // ---- 階段 4 新增 ----
@@ -153,6 +169,8 @@ export interface Player {
   trainingFocus: RatingKey | 'balanced' | null;
   targetMinutes: number; /** 目標上場時間 */
   isUntouchable: boolean; /** 玩家標記「不可觸碰」（階段 5 交易用） */
+  /** 掛上交易名單（階段 5 交易用）：AI 主動提案與估價時優先考慮此球員 */
+  onTradeBlock?: boolean;
   /** 2025-26 真實場均數據（名單匯入時帶入；遊戲內只供傾向推算等參考用） */
   stats2025_26?: SeasonStats | null;
   /** 出手傾向（見 PlayerTendencies）；無此欄位時模擬端即時補算 */
@@ -215,6 +233,12 @@ export interface Team {
     total: number;
     entries: Array<{ playerId: string; amount: number }>;
   } | null;
+  // ---- 階段 5 新增（交易特例，見 src/lib/trade.ts）----
+  /** 持有的交易特例（Traded Player Exception，TPE）：舊存檔缺失時補 [] */
+  tradeExceptions?: TradeException[];
+  /** 核心球員（階段 5 交易 AI 用）：指定者為核心；未指定時由 tradeAi.ts
+   * 以 Overall 前 2 名且年齡 < BALANCE.tradeAi.coreMaxAge 推算 */
+  cores?: string[];
 }
 
 export interface Tactics {
@@ -232,18 +256,81 @@ export interface Rotation {
   auto: boolean;
 }
 
-// ------------------------------------------------------------------ 選秀權 / 新秀
+// ------------------------------------------------------------------ 選秀權 / 交易（階段 5）
+
+/** 選秀權保護條件（階段 5，見 src/lib/trade.ts）。
+ * topN：順位落在前 topN 名時保護觸發（選秀權不移交，順延下一年）；
+ * rolloverYears：最多可順延年數（預設取 BALANCE.trade.protectionMaxRolloverYears）；
+ * convertsToSecondRound：順延用完後是否轉為第二輪選秀權（true 時轉輪，
+ * false 時保護到期、選秀權直接移交）。 */
+export interface DraftPickProtection {
+  topN: number;
+  rolloverYears: number;
+  convertsToSecondRound: boolean;
+}
+
+/** 選秀權狀態：held＝持有中、used＝已在選秀使用（階段 6）、
+ * expired＝年份到了但選秀未開放而作廢（階段 5）、conveyed＝已移交給受讓球隊、
+ * forfeited＝被聯盟沒收（階段 5，例：LAC 2030–2033 首輪、IND 2029 首輪；
+ * 沒收的選秀權不計入持有、不可交易，Stepien 檢查亦不計入）。 */
+export type DraftPickStatus = 'held' | 'used' | 'expired' | 'conveyed' | 'forfeited';
+
 export interface DraftPick {
   id: string;
-  ownerTeamId: string; /** 現在持有者 */
+  /** 現在持有者（階段 5 正規欄位；舊欄位 ownerTeamId 為其別名，讀檔時同步） */
+  currentTeamId: string;
   originalTeamId: string;
   season: number; /** 例：2027 = 2027 年選秀 */
   round: 1 | 2;
-  /** 保護條件，例：top-4 protected；無保護 = null（階段 6） */
-  protection: string | null;
-  /** Stepien 規則檢查用：是否可交易（階段 5） */
-  tradeable: boolean;
+  /** 保護條件；無保護 = null。舊存檔的字串寫法（如 'top-4 protected'）原樣保留，
+   * 交易模組讀取時以 parseProtectionString 即時解析（見 trade.ts）。 */
+  protection: DraftPickProtection | string | null;
+  /** 狀態（階段 5 新增；舊存檔缺失時補 'held'） */
+  status: DraftPickStatus;
+  /** 受讓球隊（選秀權被交易出去、但因保護尚未移交時，記下未來應移交的球隊；
+   * 無交易／已移交／自家選秀權為 null）。保護觸發順延時靠此欄位記住債權。 */
+  owedTeamId?: string | null;
+  /** 已順延次數（保護觸發時＋1；上限為 protection.rolloverYears） */
+  rolloversUsed?: number;
+  /** @deprecated 舊欄位，ownerTeamId ＝ currentTeamId 的別名，僅供舊存檔相容 */
+  ownerTeamId?: string;
+  /** 是否可無條件交易（階段 5 整合）：
+   * - 自家無條件持有的選秀權為 true；
+   * - 有條件持有（保護／互換池／條件轉讓，見 trade.ts applyDraftPickOwnership）
+   *   的選秀權為 false：持有中（status 'held'）但不可直接交易，
+   *   validateTrade 會擋下；狀態非 held 者（used／expired／conveyed／forfeited）
+   *   一律不可交易。舊存檔缺失時由 normalizeDraftPick 按 status 補齊。 */
+  tradeable?: boolean;
 }
+
+/** 交易特例（Traded Player Exception，TPE；階段 5）：
+ * 球隊把球員交易出去、換回薪資較少時產生的額度，一年內可用來吸收別隊球員，
+ * 不能與其他球員薪資合併使用，也不能用來簽自由球員。 */
+export interface TradeException {
+  id: string;
+  teamId: string;
+  amount: number; /** 剩餘可用額度（USD） */
+  createdDate: string; /** YYYY-MM-DD */
+  expiresDate: string; /** YYYY-MM-DD（建立日＋一年） */
+  /** 產生此特例的交易出去的球員（多名時取年薪最高者）；無則 null */
+  sourcePlayerId?: string | null;
+}
+
+/** 雙邊交易提案（階段 5 只做雙邊，三方交易不做）。
+ * fromTpeId／toTpeId：該隊用來吸收對方球員的 TPE（須屬於該隊、未到期）；
+ * 用 TPE 吸收的球員薪資計入該 TPE 額度，不與換出球員薪資合併計算薪資匹配。 */
+export interface TradeProposal {
+  fromTeamId: string;
+  toTeamId: string;
+  fromPlayers: string[];
+  toPlayers: string[];
+  fromPicks: string[];
+  toPicks: string[];
+  fromTpeId?: string | null;
+  toTpeId?: string | null;
+}
+
+// ------------------------------------------------------------------ 選秀權 / 新秀（舊段落標題保留於下方，DraftProspect 等不變）
 
 export type ProspectArchetype =
   | 'threeAndDWing' | 'stretchBig' | 'ballHandler' | 'rimProtector'
@@ -458,6 +545,11 @@ export interface Transaction {
   cashUsd: number;
   description: string; /** 例：LAL 得到 Luka Doncic；DAL 得到 Anthony Davis */
   aiEvaluation: string | null; /** 階段 5：AI 評價說明／拒絕原因 */
+  /** 裁員／買斷的死錢口徑（階段 5 遺留修復）：annualDeadMoney＝當年認列金額
+   * （薪資表頁同一口徑），totalDeadMoney＝剩餘保障總額；皆為 null 時此筆
+   * 異動不含死錢。描述文字亦須同時寫明兩數（見 waivers.ts）。 */
+  annualDeadMoney?: number | null;
+  totalDeadMoney?: number | null;
 }
 
 export interface HistoryRecord {
@@ -476,6 +568,9 @@ export interface League {
   players: Player[];
   prospects: DraftProspect[]; /** 當年選秀池 */
   picks: DraftPick[];
+  /** 階段 5 正規欄位：與 picks 同步的選秀權清單（同一批物件；舊存檔只有 picks
+   * 時由 normalizeLeagueTradeFields 回填，新聯盟由 buildLeagueFromRoster 建出） */
+  draftPicks?: DraftPick[];
   staff: Staff[];
   games: Game[]; /** 當季賽程，階段 2 才生成 */
   transactions: Transaction[];
@@ -493,6 +588,31 @@ export interface League {
   seed: number; /** 可設種子的亂數（階段 2 以後用） */
   createdAt: string; updatedAt: string;
   version: number; /** 存檔格式版本，升級時用 */
+  /** 階段 5 交易疲勞（見 src/lib/tradeAi.ts）：每對球隊的提議歷史，純資料、可序列化進存檔 */
+  tradeFatigue?: TradeFatigueRecord[];
+  /** 階段 5 AI 主動向玩家提案的紀錄（見 src/lib/tradeAi.ts）：控管每隊每季／全聯盟每月頻率 */
+  aiTradeProposalLog?: AiTradeProposalLogEntry[];
+}
+
+/** 交易疲勞紀錄（階段 5，見 src/lib/tradeAi.ts）：一對球隊（teamA < teamB
+ * 字典序，方向無關）之間的提議歷史。proposals 為累計提議次數（隨時間衰減
+ * 後的有效值由 fatigueFor 計算）；consecutiveRejections 為連續被拒次數，
+ * 達 BALANCE.tradeAi.fatigueBlockAfterRejections 時 blockedUntil 之前拒絕一切。 */
+export interface TradeFatigueRecord {
+  teamA: string;
+  teamB: string;
+  proposals: number;
+  consecutiveRejections: number;
+  lastDate: string; /** YYYY-MM-DD：最近一次提議的日期 */
+  blockedUntil: string | null; /** YYYY-MM-DD：暫停談判到此日（含當天）；null＝未暫停 */
+}
+
+/** AI 主動向玩家提案的紀錄（階段 5，見 src/lib/tradeAi.ts）。 */
+export interface AiTradeProposalLogEntry {
+  date: string; /** YYYY-MM-DD */
+  fromTeamId: string; /** 提議的 AI 球隊 */
+  toTeamId: string; /** 玩家球隊 */
+  season: number;
 }
 
 /** 匯入檔格式（階段 1）：JSON 或 CSV，見 data/IMPORT_FORMAT.md */
