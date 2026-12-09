@@ -43,13 +43,15 @@
  * - 下一季：須由整合層建立新 Season，本模組不開新季。
  */
 import type { Game, League, Season } from '../types.ts';
-import { addDays, applySimulatedGames, simulateDay } from './season.ts';
+import { addDays, applySimulatedGames, simulateDayDetailed } from './season.ts';
 import { scheduleDatesForYear } from './schedule.ts';
 import type { RotationPlan } from './sim.ts';
 import type { Rng } from './rng.ts';
 import { enforceOpeningDayRosters, getOffseasonPendingDecisions, getOffseasonProgress, type OpeningDayEnforcementResult } from './offseason.ts';
 import { getDraftProgress } from './draft.ts';
 import { runDailyTradeDuties, type AiTradeProposalPayload } from './tradeFlow.ts';
+import { advanceInjuries, applyGameInjuries, severityZh, teamsPlayedOn, type GameInjury } from './injuries.ts';
+import { findPlayer } from './personnelUtil.ts';
 
 export type SeasonPhase = Season['phase'];
 
@@ -479,6 +481,7 @@ export type PauseReason =
   | 'awards' // 頒獎階段：等待玩家確認後呼叫 enterOffseason 進入休賽期
   | 'offseasonExpiring' // 休賽期：玩家球隊有未決定的到期球員事項
   | 'rfaMatch' // 休賽期：玩家球隊的 RFA 收到別隊報價單，待決定配對與否
+  | 'injury' // 階段 7：玩家球隊有人受傷（比賽中受傷或復發），自動暫停通知
   | 'offseasonLocked'; // 已進入休賽期：自動推進在此停止，請由休賽期流程繼續（階段 4）
 
 export interface AdvanceOptions {
@@ -498,6 +501,11 @@ export interface AdvanceOptions {
    * AdvanceResult.aiTradeProposal）。連跑腳本與交易開啟的 UI 流程傳 true。
    */
   enableAiTrades?: boolean;
+  /**
+   * 階段 7：玩家球隊有人受傷時自動暫停（pauseReason='injury'，預設 true）；
+   * 設為 false 時只把傷病寫入球員與通知列表、不暫停（連跑腳本用）。
+   */
+  pauseOnInjury?: boolean;
 }
 
 export interface AdvanceResult {
@@ -681,11 +689,20 @@ export function advanceDay(league: League, rng: Rng, opts: AdvanceOptions = {}):
     openingDayTrim = enforceOpeningDayRosters(league, { date: nextDate, autoUserTeam: true });
   }
   let played: Game[] = [];
+  let dayInjuries: GameInjury[] = [];
   if (nextDate >= s.seasonStart && nextDate <= s.seasonEnd) {
-    played = simulateDay(league, nextDate, rng);
+    // 階段 7：用詳細版（帶當日比賽傷病清單），供下方 7a2 套用。
+    const day = simulateDayDetailed(league, nextDate, rng);
+    played = day.played;
+    dayInjuries = day.injuries;
   }
   applySimulatedGames(league, played, nextDate);
   syncPhase(league);
+
+  // 7a2. 階段 7 傷病：把本日比賽傷病套用到聯盟球員（玩家隊傷病另見 7d 暫停），
+  // 再做每日推進（復出／復發／缺席場數計數；gamesToday 供缺席計數用）。
+  const injuryApply = applyGameInjuries(league, dayInjuries, nextDate);
+  advanceInjuries(league, nextDate, rng, { gamesToday: teamsPlayedOn(played, nextDate) });
 
   // 7b. 每日交易流程工作（階段 5）：讓渡每日結算（無讓渡條目時為空操作）
   // ＋定期 AI 交易掃描＋AI 主動向玩家隊提案（opts.enableAiTrades 時）。
@@ -712,6 +729,23 @@ export function advanceDay(league: League, rng: Rng, opts: AdvanceOptions = {}):
       ...result,
       pauseReason: 'aiTradeProposal',
       pauseDetail: `${duties.proposal.fromTeamId} 向你提議交易：${duties.proposal.explanation}（${duties.proposal.reasonText}）${extra}`,
+    };
+  }
+
+  // 7d. 階段 7：玩家球隊本日有人受傷 → 自動暫停並通知（預設開啟；
+  // pauseOnInjury=false 時只寫入不暫停）。通知含傷病名稱與預計復出日。
+  // 優先順序在 AI 提案之後、交易截止日提醒之前：受傷是當天發生的事，
+  // 截止日提醒仍保留在 result.reminder。
+  if (injuryApply.userTeamInjuries.length > 0 && (opts.pauseOnInjury ?? true)) {
+    const lines = injuryApply.userTeamInjuries.map((gi) => {
+      const p = findPlayer(league, gi.playerId);
+      const expected = gi.injury.expectedReturnOn ?? '整季報銷';
+      return `- ${p?.name ?? gi.playerId}：${gi.injury.injuryName}（${severityZh(gi.injury.severity)}），預計 ${expected} 復出`;
+    });
+    return {
+      ...result,
+      pauseReason: 'injury',
+      pauseDetail: `你的球隊有人受傷：\n${lines.join('\n')}`,
     };
   }
 
@@ -890,6 +924,9 @@ export interface PlayInResult {
   eliminatedTeamIds?: string[];
   /** 本步產生的比賽（已打完，status='final'） */
   games?: Game[];
+  /** 階段 7：本步產生的傷病（只回傳；runPostseasonStage 以
+   * injuries.ts applyGameInjuries 套用到聯盟）。 */
+  injuries?: GameInjury[];
 }
 
 export interface PlayoffSeries {
@@ -901,6 +938,8 @@ export interface PlayoffSeries {
   awayWins?: number;
   /** 本系列產生的比賽（已打完，status='final'） */
   games?: Game[];
+  /** 階段 7：本系列產生的傷病（只回傳；runPostseasonStage 套用到聯盟）。 */
+  injuries?: GameInjury[];
 }
 
 export interface PlayoffBracket {
@@ -934,7 +973,7 @@ interface InProgressBracket {
 const inProgressBrackets = new WeakMap<League, InProgressBracket>();
 
 export interface PlayoffRunner {
-  runPlayIn(league: League, rng: Rng): PlayInResult;
+  runPlayIn(league: League, rng: Rng, opts?: Record<string, unknown>): PlayInResult;
   runSeries(
     league: League,
     homeTeamId: string,
@@ -986,6 +1025,34 @@ export interface PostseasonStepResult {
 /** 季後賽步驟選項：每輪前玩家手動改的輪替（key = teamId），傳給 runner */
 export interface PostseasonStepOptions {
   rotationOverrides?: Record<string, RotationPlan>;
+  /** 階段 7：帶傷上陣決定（playerId → true 硬上／false 不硬上；玩家隊
+   * 由 UI 傳入明確決定；未傳入者走 decidePlayThroughInjury——玩家隊
+   * 預設不硬上、AI 依情況自動決定）。 */
+  playThroughDecisions?: Record<string, boolean>;
+}
+
+/**
+ * 階段 7：季後賽步驟的傷病收尾（runPostseasonStage 每步呼叫一次）：
+ * 把本步傷病套用到聯盟（applyGameInjuries），再對本步各比賽日逐日推進
+ * （advanceInjuries：復出／復發／缺席場數計數）。輪間空檔日的推進由
+ * 下一步開打前、或 runFullSeason 的輪間推進處理；本函式只推本步比賽日，
+ * 不猜下一輪開打日。
+ */
+function applyPostseasonStepInjuries(
+  league: League,
+  injuries: GameInjury[],
+  games: Game[],
+  rng: Rng,
+): void {
+  if (injuries.length === 0 && games.length === 0) return;
+  const lastDate = games.length > 0
+    ? games.map((g) => g.date).sort().at(-1)!
+    : league.season.currentDate;
+  if (injuries.length > 0) applyGameInjuries(league, injuries, lastDate);
+  const dates = [...new Set(games.map((g) => g.date))].sort();
+  for (const d of dates) {
+    advanceInjuries(league, d, rng, { gamesToday: teamsPlayedOn(games, d) });
+  }
 }
 
 /**
@@ -1025,7 +1092,9 @@ export function runPostseasonStage(
         detail: '等待季後賽模組接線：附加賽尚未執行（PlayoffRunner 為 null）',
       };
     }
-    const result = runner.runPlayIn(league, rng);
+    const result = runner.runPlayIn(league, rng, {
+      playThroughDecisions: opts.playThroughDecisions,
+    });
     const games = result.games ?? [];
     // 保存附加賽結果：季後賽建表時以此決定第 7／8 種子（見 inProgressBrackets）
     inProgressBrackets.set(league, {
@@ -1039,6 +1108,8 @@ export function runPostseasonStage(
         ? games.map((g) => g.date).sort().at(-1)!
         : league.season.currentDate;
     applySimulatedGames(league, games, lastDate);
+    // 階段 7：附加賽傷病套用到聯盟、再逐日推進（附加賽各比賽日）。
+    applyPostseasonStepInjuries(league, result.injuries ?? [], games, rng);
     syncPhase(league);
     return {
       ...base,
@@ -1083,6 +1154,7 @@ export function runPostseasonStage(
       const round = PLAYOFF_ROUNDS[prog.roundIndex];
       const series = runner.runBracketRound(league, prog.bracketState, round, rng, {
         rotationOverrides: opts.rotationOverrides,
+        playThroughDecisions: opts.playThroughDecisions,
       });
       const games = series.flatMap((s) => s.games ?? []);
       prog.roundIndex += 1;
@@ -1097,6 +1169,13 @@ export function runPostseasonStage(
           ? games.map((g) => g.date).sort().at(-1)!
           : league.season.currentDate;
       applySimulatedGames(league, games, lastDate);
+      // 階段 7：本輪傷病套用到聯盟、再逐日推進（本輪各比賽日）。
+      applyPostseasonStepInjuries(
+        league,
+        series.flatMap((s) => s.injuries ?? []),
+        games,
+        rng,
+      );
       syncPhase(league);
       return {
         ...base,
@@ -1121,6 +1200,13 @@ export function runPostseasonStage(
         ? games.map((g) => g.date).sort().at(-1)!
         : league.season.currentDate;
     applySimulatedGames(league, games, lastDate);
+    // 階段 7：整包季後賽傷病套用到聯盟、再逐日推進（各比賽日）。
+    applyPostseasonStepInjuries(
+      league,
+      (bracket.series ?? []).flatMap((s) => s.injuries ?? []),
+      games,
+      rng,
+    );
     syncPhase(league);
     return {
       ...base,

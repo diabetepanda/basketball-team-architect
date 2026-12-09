@@ -75,6 +75,7 @@ import { scheduleDatesForYear } from './schedule.ts';
 import { settleWaiversAfterCut, trimTeamToRegularLimits } from './waivers.ts';
 import { normalizeDraftPickSource } from './draftPickSource.ts';
 import { formatDraftPick, formatDraftPickWithOrigin } from './draftPickDisplay.ts';
+import { findDpe, useDpe } from './injuries.ts';
 
 // ------------------------------------------------------------------ 型別
 
@@ -1178,13 +1179,16 @@ export function validateTrade(
   const toPicks = proposal.toPicks ?? [];
   const fromTpeId = proposal.fromTpeId ?? null;
   const toTpeId = proposal.toTpeId ?? null;
+  // 階段 7：傷病特例（DPE）換入球員（見 types.ts TradeProposal）。
+  const fromDpeId = proposal.fromDpeId ?? null;
+  const toDpeId = proposal.toDpeId ?? null;
   // 階段 6 第二波：未簽約新秀的簽約權（無薪資、不佔名單，見 types.ts TradeProposal）。
   const fromRights = proposal.fromRights ?? [];
   const toRights = proposal.toRights ?? [];
 
-  // 雙方至少要出一樣東西（球員／選秀權／簽約權／TPE 使用皆算）
-  const fromOfferCount = fromPlayers.length + fromPicks.length + fromRights.length + (fromTpeId ? 1 : 0);
-  const toOfferCount = toPlayers.length + toPicks.length + toRights.length + (toTpeId ? 1 : 0);
+  // 雙方至少要出一樣東西（球員／選秀權／簽約權／TPE／DPE 使用皆算）
+  const fromOfferCount = fromPlayers.length + fromPicks.length + fromRights.length + (fromTpeId ? 1 : 0) + (fromDpeId ? 1 : 0);
+  const toOfferCount = toPlayers.length + toPicks.length + toRights.length + (toTpeId ? 1 : 0) + (toDpeId ? 1 : 0);
   if (fromOfferCount === 0) violations.push(`${fromTeam.id} 沒有提出任何籌碼（球員、選秀權、簽約權或交易特例皆無）`);
   if (toOfferCount === 0) violations.push(`${toTeam.id} 沒有提出任何籌碼（球員、選秀權、簽約權或交易特例皆無）`);
 
@@ -1307,6 +1311,46 @@ export function validateTrade(
   const fromTpe = checkTpe(fromTpeId, fromTeam);
   const toTpe = checkTpe(toTpeId, toTeam);
 
+  // 階段 7：傷病特例（DPE）存在、歸屬、未使用、未到期；DPE 只能吸收
+  // 第一名換入球員的薪資（不可合併多名球員、不可與換出薪資合併），
+  // 該球員薪資不得超過特例額度。
+  const checkDpe = (
+    dpeId: string | null,
+    team: Team,
+    incomingPlayers: Player[],
+  ): { id: string; amount: number } | null => {
+    if (!dpeId) return null;
+    const dpe = findDpe(league, dpeId);
+    if (!dpe) {
+      violations.push(`傷病特例不存在：${dpeId} 不屬於 ${team.id}`);
+      return null;
+    }
+    if (dpe.teamId !== team.id) {
+      violations.push(`傷病特例歸屬不符：${dpeId} 屬於 ${dpe.teamId}，${team.id} 不能使用`);
+      return null;
+    }
+    if (dpe.used) {
+      violations.push(`傷病特例已使用過：${dpeId}（${team.id}）每筆特例只能用一次`);
+    }
+    if (date > dpe.expiryDate) {
+      violations.push(`傷病特例已到期：${dpeId}（${team.id}）已於 ${dpe.expiryDate} 到期，不能再使用`);
+    }
+    if (incomingPlayers.length === 0) {
+      violations.push(`傷病特例使用不當：${team.id} 使用傷病特例 ${dpeId}，卻沒有換入任何球員（傷病特例只能用來換入一名球員）`);
+      return dpe;
+    }
+    const first = incomingPlayers[0]!;
+    const firstSalary = isTwoWayPlayer(league, first) ? 0 : playerTradeSalary(league, first);
+    if (firstSalary > dpe.amount) {
+      violations.push(
+        `傷病特例（DPE）額度不足：${team.id} 用特例 ${dpeId} 換入 ${displayName(first)}，其薪資 ${fmt(firstSalary)} 超過特例額度 ${fmt(dpe.amount)}（DPE 只能換入薪資不超過額度的一名球員）`,
+      );
+    }
+    return dpe;
+  };
+  const fromDpe = checkDpe(fromDpeId, fromTeam, toPlayerObjs);
+  const toDpe = checkDpe(toDpeId, toTeam, fromPlayerObjs);
+
   // 交易截止日：截止日後到總冠軍賽結束前不能交易
   if (isTradeDeadlineBlocked(league, date)) {
     violations.push(
@@ -1359,7 +1403,7 @@ export function validateTrade(
   checkPlayerRestrictions(fromPlayerObjs, fromTeam);
   checkPlayerRestrictions(toPlayerObjs, toTeam);
 
-  // 薪資匹配（雙向合約不計；TPE 吸收的部分不計入匹配，剩餘部分才按換出薪資算）
+  // 薪資匹配（雙向合約不計；TPE／DPE 吸收的部分不計入匹配，剩餘部分才按換出薪資算）
   const salaryOf = (players: Player[]): number =>
     players.reduce((sum, p) => sum + (isTwoWayPlayer(league, p) ? 0 : playerTradeSalary(league, p)), 0);
   const checkSalary = (
@@ -1367,6 +1411,7 @@ export function validateTrade(
     outgoingPlayers: Player[],
     incomingPlayers: Player[],
     tpe: TradeException | null,
+    dpe: { id: string; amount: number } | null = null,
   ): void => {
     const outgoing = salaryOf(outgoingPlayers);
     const incoming = salaryOf(incomingPlayers);
@@ -1375,8 +1420,12 @@ export function validateTrade(
     const cap = salaryCapForSeason(seasonYear);
     const tax = taxLineForSeason(seasonYear);
     const tpeAmount = tpe ? tpe.amount : 0;
-    const toMatch = Math.max(0, incoming - tpeAmount);
-    if (toMatch === 0) return; // 全數由 TPE 吸收，不須薪資匹配
+    // 階段 7：DPE 只吸收第一名換入球員的薪資（上限為特例額度）。
+    const dpeAbsorbed = dpe && incomingPlayers.length > 0
+      ? Math.min(salaryOf([incomingPlayers[0]!]), dpe.amount)
+      : 0;
+    const toMatch = Math.max(0, incoming - tpeAmount - dpeAbsorbed);
+    if (toMatch === 0) return; // 全數由 TPE／DPE 吸收，不須薪資匹配
     if (tpe && incoming > tpeAmount) {
       // TPE 不能與換出薪資合併：剩餘部分只按換出薪資算匹配（見下方），不把 TPE 額度加進去。
     }
@@ -1410,15 +1459,21 @@ export function validateTrade(
       }
     }
   };
-  // TPE 使用了卻沒有換入任何球員
+  // TPE／DPE 使用了卻沒有換入任何球員
   if (fromTpe && toPlayerObjs.length === 0) {
     violations.push(`交易特例使用不當：${fromTeam.id} 使用交易特例 ${fromTpe.id}，卻沒有換入任何球員（交易特例只能用來吸收別隊球員）`);
   }
   if (toTpe && fromPlayerObjs.length === 0) {
     violations.push(`交易特例使用不當：${toTeam.id} 使用交易特例 ${toTpe.id}，卻沒有換入任何球員（交易特例只能用來吸收別隊球員）`);
   }
-  checkSalary(fromTeam, fromPlayerObjs, toPlayerObjs, fromTpe);
-  checkSalary(toTeam, toPlayerObjs, fromPlayerObjs, toTpe);
+  if (fromDpe && toPlayerObjs.length === 0) {
+    violations.push(`傷病特例使用不當：${fromTeam.id} 使用傷病特例 ${fromDpe.id}，卻沒有換入任何球員（傷病特例只能用來換入一名球員）`);
+  }
+  if (toDpe && fromPlayerObjs.length === 0) {
+    violations.push(`傷病特例使用不當：${toTeam.id} 使用傷病特例 ${toDpe.id}，卻沒有換入任何球員（傷病特例只能用來換入一名球員）`);
+  }
+  checkSalary(fromTeam, fromPlayerObjs, toPlayerObjs, fromTpe, fromDpe);
+  checkSalary(toTeam, toPlayerObjs, fromPlayerObjs, toTpe, toDpe);
 
   // 名單限制（交易後雙方皆須在限制內）
   const countAfter = (team: Team, outPlayers: Player[], inPlayers: Player[]): { standard: number; twoWay: number } => {
@@ -1640,6 +1695,11 @@ export function applyTrade(
   };
   const fromAbsorbed = consumeTpe(fromTeam, fromTpe, toOut);
   const toAbsorbed = consumeTpe(toTeam, toTpe, fromOut);
+
+  // ---- 階段 7：DPE 消耗——每筆特例只能用一次，成交即標 used=true
+  // （validateTrade 已驗證特例歸屬、未使用、未過期、額度足夠）。
+  if (proposal.fromDpeId) useDpe(league, proposal.fromDpeId, date);
+  if (proposal.toDpeId) useDpe(league, proposal.toDpeId, date);
 
   // ---- TPE 產生：超帽隊伍送出薪資多於換入時，差額成為新 TPE（一年期） ----
   const generated: Array<{ teamId: string; amount: number }> = [];

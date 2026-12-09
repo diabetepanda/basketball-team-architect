@@ -89,9 +89,13 @@ test('完整賽季換季後：年齡、合約年數、歷史紀錄正確', () =>
   assert.equal(hist.fmvpPlayerId, summary.fmvp);
   assert.equal(hist.awards.length, 13);
   assert.equal(hist.teamRecords.length, 30);
-  // 有出賽紀錄者正好 300 人（30 隊 × 預設 10 人輪替；第 11 人之後整季不上場，
-  // 故 aggregateSeasonStats 只回傳這 300 人，recordSeason 的 playerSeasons 同此數）
-  assert.equal(hist.playerSeasons.length, 300);
+  // 有出賽紀錄者：階段 7 之前正好 300 人（30 隊 × 預設 10 人輪替；
+  // 第 11 人之後整季不上場）。階段 7 傷病讓輪替遞補上場（受傷者缺陣時
+  // 第 11／12 人遞補進輪替），故人數 > 300；上限為名單總人數。
+  assert.ok(
+    hist.playerSeasons.length > 300 && hist.playerSeasons.length <= league.players.length,
+    `出賽人數應 >300（傷病遞補）且 ≤ 名單人數，實際 ${hist.playerSeasons.length}`,
+  );
   // 歸檔：舊賽季比賽全數歸檔、只留比分
   assert.equal(league.archivedGames?.length, summary.rollover.archivedGames);
   assert.ok(league.archivedGames!.every((g) => !('boxScore' in g)));

@@ -22,7 +22,9 @@
 
 import { BALANCE } from '../config.ts';
 import type { Game, GameEvent, Player, PlayerBoxScore, PlayerTendencies, Position, Ratings } from '../types.ts';
+import { rollInjury, type GameInjury } from './injuries.ts';
 import { computeTendencies, estimateTeamPpg } from './ratings.ts';
+import { createRng, hashSeed } from './rng.ts';
 import { validateTargetMinutes } from './rotation.ts';
 import type { Rng } from './rng.ts';
 
@@ -57,6 +59,11 @@ export interface SimGameInput {
 export interface SimResult {
   game: Game;
   playByPlay: string[];
+  /** 階段 7：本場比賽中受傷的球員（退場時間與傷病內容；流程層據此套用
+   * 到聯盟，見 injuries.ts applyGameInjuries）。無受傷時為空陣列。
+   * 注意：Game.events 只在 includePlayByPlay 時寫入（舊行為不變），
+   * 機器可讀的傷病紀錄以此欄位為準。 */
+  injuries: GameInjury[];
 }
 
 // ------------------------------------------------------------------ 內部型別與小工具
@@ -206,6 +213,8 @@ interface TeamState {
   score: number;
   possessions: number;
   quarterStartScore: number;
+  /** 階段 7：本場因傷退場的球員 id（退場後不再上場，換人邏輯須排除） */
+  injuredOut: Set<string>;
 }
 
 function emptyBox(playerId: string): PlayerBoxScore {
@@ -287,11 +296,36 @@ export function canSimulate(plan: RotationPlan): { ok: boolean; issues: string[]
 export function simulateGame(
   input: SimGameInput,
   rng: Rng,
-  opts?: { includePlayByPlay?: boolean; postseason?: boolean },
+  opts?: {
+    includePlayByPlay?: boolean;
+    postseason?: boolean;
+    /** 階段 7：開啟比賽中受傷判定（預設 false；例行賽／季後賽流程層開啟）。
+     * 預設關閉是為了舊測試的決定性：舊測試的比賽不受傷病亂數影響。 */
+    injuries?: boolean;
+    /** 階段 7：帶傷上陣的能力打折（playerId → 扣減點數，見 injuries.ts
+     * playThroughPenalty；只影響表現能力值，不影響 durability）。 */
+    playThrough?: Record<string, number>;
+  },
 ): SimResult {
   const includePbp = opts?.includePlayByPlay ?? false;
   /** 季後賽／附加賽：回合數與命中率依 BALANCE.playoffs.pace／defense 調整（見下） */
   const postseason = opts?.postseason ?? false;
+
+  // 階段 7：帶傷上陣的能力打折——只複製受影響球員的 ratings（不動原物件），
+  // 其餘球員直接沿用；durability 不扣（打折是表現，不是體質）。
+  const applyPlayThrough = (players: Player[]): Player[] => {
+    if (!opts?.playThrough) return players;
+    return players.map((p) => {
+      const pen = opts.playThrough![p.id];
+      if (!pen) return p;
+      const ratings = { ...p.ratings };
+      for (const k of Object.keys(ratings) as (keyof Ratings)[]) {
+        if (k === 'durability') continue;
+        ratings[k] = Math.max(25, ratings[k] - pen);
+      }
+      return { ...p, ratings };
+    });
+  };
 
   // 輪替硬性把關：任一隊目標分鐘總和 ≠ 240 就拒絕執行（不靜默湊數、不開打才發現）
   for (const side of [input.home, input.away]) {
@@ -301,13 +335,65 @@ export function simulateGame(
     }
   }
 
-  const home = makeTeamState(input.home, true);
-  const away = makeTeamState(input.away, false);
+  const home = makeTeamState(
+    { ...input.home, players: applyPlayThrough(input.home.players) },
+    true,
+  );
+  const away = makeTeamState(
+    { ...input.away, players: applyPlayThrough(input.away.players) },
+    false,
+  );
 
   const events: GameEvent[] = [];
   const playByPlay: string[] = [];
   if (includePbp) playByPlay.push('逐回合文字轉播（簡易版，之後加強）');
   let eventSeq = 0;
+
+  // ---------------------------------------------------------- 階段 7：比賽中受傷預抽
+  // 傷病亂數以 gameId＋日期派生獨立亂數流（mulberry32，見 rng.ts），
+  // 不消耗主模擬亂數流——舊比賽的比分／數據完全不受影響；
+  // 同一 gameId＋日期＋同一輸入 → 完全同一傷病結果（決定性）。
+  // 順序固定：主隊輪替順序（先發→替補），再客隊。
+  const gameInjuries: GameInjury[] = [];
+  const exitPlan = new Map<string, { injury: GameInjury['injury']; exitMinute: number; teamId: string }>();
+  if (opts?.injuries) {
+    const injuryRng = createRng(hashSeed(`${input.gameId}:${input.date}`));
+    const rollForTeam = (team: TeamState): void => {
+      const order = [...team.input.rotation.starters, ...team.input.rotation.benchOrder];
+      for (const id of order) {
+        const p = team.byId.get(id);
+        if (!p) continue;
+        const injury = rollInjury(
+          p,
+          {
+            date: input.date,
+            seasonYear: input.season,
+            minutes: team.input.rotation.targetMinutes[id] ?? 0,
+            fatigue: p.fatigue,
+            isBackToBack: team.input.isBackToBack,
+          },
+          injuryRng,
+        );
+        if (!injury) continue;
+        const target = team.input.rotation.targetMinutes[id] ?? 24;
+        const exitMinute = Math.min(
+          injuryRng.nextInt(BALANCE.injury.exitMinuteMin, BALANCE.injury.exitMinuteMax),
+          target,
+        );
+        const gi: GameInjury = {
+          playerId: id,
+          teamId: team.input.teamId,
+          injury,
+          exitMinute,
+          quarter: Math.min(4, Math.floor(exitMinute / 12) + 1),
+        };
+        gameInjuries.push(gi);
+        exitPlan.set(id, { injury, exitMinute, teamId: team.input.teamId });
+      }
+    };
+    rollForTeam(home);
+    rollForTeam(away);
+  }
 
   // ---------------------------------------------------------- 轉播工具
   const quarterZh = (q: number): string =>
@@ -723,9 +809,10 @@ export function simulateGame(
     const allRotation = [...team.input.rotation.starters, ...team.input.rotation.benchOrder];
     const foulsOf = (id: string): number => team.box.get(id)?.fouls ?? 0;
     // 6 犯離場：強制換人（不受本節剩餘時間限制），換上未犯滿且目標分鐘最高者
+    // 階段 7：因傷退場者（injuredOut）不列入換人候選。
     for (let i = 0; i < team.onCourt.length; i++) {
       if (foulsOf(team.onCourt[i]) < 6) continue;
-      const cands = allRotation.filter(id => !team.onCourt.includes(id) && foulsOf(id) < 6)
+      const cands = allRotation.filter(id => !team.onCourt.includes(id) && foulsOf(id) < 6 && !team.injuredOut.has(id))
         .sort((a, b) => (team.input.rotation.targetMinutes[b] ?? 0) - (team.input.rotation.targetMinutes[a] ?? 0));
       if (cands.length === 0) break;
       const outPlayer = team.byId.get(team.onCourt[i])!;
@@ -734,7 +821,8 @@ export function simulateGame(
       logEvent('substitution', q, quarterRemainingSec, `換人：${outPlayer.name} 六犯離場，${inPlayer.name} 上場`, cands[0], team.input.teamId, 0);
     }
     if (quarterRemainingSec < MIN_QUARTER_REMAINING_FOR_SUB_SEC) return;
-    const offCourt = allRotation.filter(id => !team.onCourt.includes(id) && foulsOf(id) < 6);
+    // 階段 7：因傷退場者不列入換人候選（退場後不再上場）。
+    const offCourt = allRotation.filter(id => !team.onCourt.includes(id) && foulsOf(id) < 6 && !team.injuredOut.has(id));
     if (offCourt.length === 0) return;
     const scale = gameLengthMin / 48;
     const expected = (id: string): number => (team.input.rotation.targetMinutes[id] ?? 0) * scale * (elapsedMin / gameLengthMin);
@@ -764,6 +852,34 @@ export function simulateGame(
       const outPlayer = team.byId.get(outId)!;
       const inPlayer = team.byId.get(inId)!;
       logEvent('substitution', q, quarterRemainingSec, `換人：${inPlayer.name} 上場，${outPlayer.name} 下場`, inId, team.input.teamId, 0);
+    }
+  };
+
+  // ---------------------------------------------------------- 階段 7：比賽中受傷退場
+  // 預抽的傷病在球員打到 exitMinute 時退場（該場不再上場）：換上未受傷、
+  // 未犯滿、目標分鐘最高者；無人可換時（小聯盟測試）仍記退場、留在場上
+  // （不讓比賽因人數不足崩潰，見 rotationWithoutInjured 的退路說明）。
+  const checkInjuryExits = (team: TeamState, elapsedMin: number, q: number, remainingSec: number): void => {
+    if (exitPlan.size === 0) return;
+    const allRotation = [...team.input.rotation.starters, ...team.input.rotation.benchOrder];
+    for (let i = 0; i < team.onCourt.length; i++) {
+      const id = team.onCourt[i];
+      const plan = exitPlan.get(id);
+      if (!plan || team.injuredOut.has(id)) continue;
+      if (plan.teamId !== team.input.teamId) continue;
+      if (elapsedMin < plan.exitMinute) continue;
+      team.injuredOut.add(id);
+      const outPlayer = team.byId.get(id)!;
+      const cands = allRotation
+        .filter(c => !team.onCourt.includes(c) && !team.injuredOut.has(c) && !exitPlan.has(c) && (team.box.get(c)?.fouls ?? 0) < 6)
+        .sort((a, b) => (team.input.rotation.targetMinutes[b] ?? 0) - (team.input.rotation.targetMinutes[a] ?? 0));
+      if (cands.length > 0) {
+        team.onCourt[i] = cands[0];
+        const inPlayer = team.byId.get(cands[0])!;
+        logEvent('injury', q, remainingSec, `${outPlayer.name} ${plan.injury.injuryName}受傷退場，${inPlayer.name} 上場`, id, team.input.teamId, 0);
+      } else {
+        logEvent('injury', q, remainingSec, `${outPlayer.name} ${plan.injury.injuryName}受傷退場（無人可換）`, id, team.input.teamId, 0);
+      }
     }
   };
 
@@ -840,6 +956,9 @@ export function simulateGame(
       const remainingSec = qSeconds - elapsedInQuarter;
       rotationCheck(home, elapsedGameMin, gameLengthMin, quarter, remainingSec);
       rotationCheck(away, elapsedGameMin, gameLengthMin, quarter, remainingSec);
+      // 階段 7：比賽中受傷退場（在換人檢查之後，確保退場者不被換回場上）
+      checkInjuryExits(home, elapsedGameMin, quarter, remainingSec);
+      checkInjuryExits(away, elapsedGameMin, quarter, remainingSec);
     }
 
     qHomeScores.push(home.score - home.quarterStartScore);
@@ -887,7 +1006,12 @@ export function simulateGame(
     quarterScores: { home: qHomeScores, away: qAwayScores },
     possessions: { home: home.possessions, away: away.possessions },
   };
-  return { game, playByPlay: includePbp ? playByPlay : [] };
+  // 階段 7：只回傳真正上場過的受傷者——預抽時替補球員可能整場沒被換上場
+  // （exitMinute 到了但人還在板凳上），那種「沒上場卻受傷」不應記入。
+  const playedInjuries = gameInjuries.filter(
+    (gi) => (home.minutes.get(gi.playerId) ?? 0) > 0 || (away.minutes.get(gi.playerId) ?? 0) > 0,
+  );
+  return { game, playByPlay: includePbp ? playByPlay : [], injuries: playedInjuries };
 }
 
 // ------------------------------------------------------------------ 內部建構
@@ -930,5 +1054,6 @@ function makeTeamState(input: SimTeamInput, isHome: boolean): TeamState {
     input, isHome, byId, tendencies, strength: teamStrength(input.players, input.rotation),
     onCourt: [...input.rotation.starters],
     minutes, box: new Map(), score: 0, possessions: 0, quarterStartScore: 0,
+    injuredOut: new Set<string>(),
   };
 }

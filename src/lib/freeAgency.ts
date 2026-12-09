@@ -64,6 +64,7 @@ import {
   yearsOfService,
   type DeadMoneyEntry,
 } from './personnelUtil.ts';
+import { findDpe, injurySalaryDiscount, useDpe } from './injuries.ts';
 
 // ------------------------------------------------------------------ 型別
 
@@ -177,7 +178,9 @@ export function expectedSalary(
 ): number {
   const cap = salaryCapForSeason(seasonYear);
   const yos = yearsOfService(player, seasonYear);
-  const raw = baseSalaryCapPct(player.overall) * cap * ageFactor(player.age, player.overall);
+  // 階段 7：傷病折扣（injurySalaryDiscount：傷病史＋當前受傷；無傷病史且
+  // 健康者為 1.0，舊測試與舊經濟數字不受影響）。
+  const raw = baseSalaryCapPct(player.overall) * cap * ageFactor(player.age, player.overall) * injurySalaryDiscount(player);
   const hard = opts.difficulty === 'hard' ? 1.15 : 1;
   return Math.round(
     Math.max(minimumSalaryForSeason(yos, seasonYear), Math.min(maxSalary(yos, cap), raw * hard)),
@@ -684,11 +687,34 @@ export function submitOffer(
     }
   }
 
+  // 階段 7：傷病特例（DPE）報價——須指定該隊未使用、未過期的特例，
+  // 額度檢查交給 validateOffer（ctx.dpe）；未指定或特例不合法者直接擋下。
+  let dpeCtx: { id: string; amount: number } | undefined;
+  if (offer.exception === 'dpe') {
+    if (!offer.dpeId) {
+      return { ok: false, violations: ['用傷病特例（DPE）簽約須指定特例 id（offer.dpeId），未指定無法驗證'] };
+    }
+    const dpe = findDpe(league, offer.dpeId);
+    if (!dpe) {
+      return { ok: false, violations: [`找不到傷病特例 ${offer.dpeId}`] };
+    }
+    if (dpe.teamId !== offer.teamId) {
+      return { ok: false, violations: [`傷病特例 ${offer.dpeId} 屬於 ${dpe.teamId}，${offer.teamId} 不能使用`] };
+    }
+    if (dpe.used) {
+      return { ok: false, violations: [`傷病特例 ${offer.dpeId} 已經使用過了，每筆特例只能用一次`] };
+    }
+    if (league.season.currentDate > dpe.expiryDate) {
+      return { ok: false, violations: [`傷病特例 ${offer.dpeId} 已於 ${dpe.expiryDate} 到期，不能再使用`] };
+    }
+    dpeCtx = { id: dpe.id, amount: dpe.amount };
+  }
+
   // 薪資規則＋名單上限（標準名單部分；雙向超編不擋標準簽約，見 standardRosterIssues）
   // 階段 4 第二輪修正：Bird 例外須傳入該隊對此球員的權利等級（前東家對照），
   // 否則 validateOffer 對自由球員的 Bird 報價直接擋下（fail closed）。
   const validation = validateOffer(
-    { team, players: teamPlayers(league, team.id), seasonYear: state.seasonYear, birdRights: birdRightsOnFreeAgent(state, league, offer.teamId, player), phase: rosterPhaseForSeasonPhase(league.season.phase) },
+    { team, players: teamPlayers(league, team.id), seasonYear: state.seasonYear, birdRights: birdRightsOnFreeAgent(state, league, offer.teamId, player), phase: rosterPhaseForSeasonPhase(league.season.phase), dpe: dpeCtx },
     offer,
   );
   const violations = [...validation.violations, ...standardRosterIssues(team, league.season.phase)];
@@ -751,8 +777,30 @@ export function signPlayerFromOffer(
       return { ok: false, violations: ['薪資空間不足（含自家自由球員 cap hold），無法成交'] };
     }
   }
+  // 階段 7：DPE 成交——特例須仍未使用、未過期（報價後、成交前被用掉
+  // 或過期者在此擋下）；額度檢查交給 validateOffer（ctx.dpe）。
+  let dpeCtx: { id: string; amount: number } | undefined;
+  if (offer.exception === 'dpe') {
+    if (!offer.dpeId) {
+      return { ok: false, violations: ['用傷病特例（DPE）簽約須指定特例 id（offer.dpeId），未指定無法驗證'] };
+    }
+    const dpe = findDpe(league, offer.dpeId);
+    if (!dpe) {
+      return { ok: false, violations: [`找不到傷病特例 ${offer.dpeId}`] };
+    }
+    if (dpe.teamId !== offer.teamId) {
+      return { ok: false, violations: [`傷病特例 ${offer.dpeId} 屬於 ${dpe.teamId}，${offer.teamId} 不能使用`] };
+    }
+    if (dpe.used) {
+      return { ok: false, violations: [`傷病特例 ${offer.dpeId} 已經使用過了，每筆特例只能用一次`] };
+    }
+    if (league.season.currentDate > dpe.expiryDate) {
+      return { ok: false, violations: [`傷病特例 ${offer.dpeId} 已於 ${dpe.expiryDate} 到期，不能再使用`] };
+    }
+    dpeCtx = { id: dpe.id, amount: dpe.amount };
+  }
   const validation = validateOffer(
-    { team, players: teamPlayers(league, team.id), seasonYear: state.seasonYear, birdRights: birdRightsOnFreeAgent(state, league, offer.teamId, player), phase: rosterPhaseForSeasonPhase(league.season.phase) },
+    { team, players: teamPlayers(league, team.id), seasonYear: state.seasonYear, birdRights: birdRightsOnFreeAgent(state, league, offer.teamId, player), phase: rosterPhaseForSeasonPhase(league.season.phase), dpe: dpeCtx },
     offer,
   );
   const violations = [...validation.violations, ...standardRosterIssues(team, league.season.phase)];
@@ -787,6 +835,11 @@ export function signPlayerFromOffer(
   syncPlayerContractSnapshot(player, contract);
   if (offer.exception === 'fullMLE' || offer.exception === 'taxpayerMLE' || offer.exception === 'room') {
     markExceptionUsed(team, offer.exception);
+  }
+  // 階段 7：DPE 成交即標記用掉（每筆特例只能用一次；用掉後 validateOffer
+  // 與 submitOffer 都會擋下重複使用）。
+  if (offer.exception === 'dpe' && offer.dpeId) {
+    useDpe(league, offer.dpeId, league.season.currentDate);
   }
   entry.decided = true;
   entry.signedTeamId = team.id;

@@ -22,6 +22,12 @@
  * 把 Game 寫回 league.games、更新 standings 與 season.currentDate，
  * 都由呼叫端（seasonFlow，階段 3 流程模組）決定。seasonFlow 以注入
  * runner 方式呼叫本模組的 simulatePlayIn／simulateSeries／simulatePlayoffs。
+ * 階段 7 補充：傷病亦只回傳、不直接套用（PlayoffSeries.injuries／
+ * PlayInResult.injuries，呼叫端以 injuries.ts applyGameInjuries 套用到
+ * 聯盟——本模組若在系列賽內直接改 league，同一聯盟跑兩次同一系列賽
+ * 結果會不同，決定性測試即以此為準）。系列賽內受傷者之後幾場缺席，
+ * 以本地 injuredSoFar 名單＋rotationWithoutInjured 的 excludeIds 實現
+ * （不動聯盟物件）；復出／缺席計數由呼叫端在輪次結束後逐日推進。
  * 接線點：
  *   - simulatePlayIn(league, rng, opts?) → { games, seeds, eliminated }
  *   - simulatePlayoffs(league, rng, opts?) → PlayoffBracket
@@ -42,11 +48,12 @@
 import { BALANCE } from '../config.ts';
 import type { Game, League, Player, Team } from '../types.ts';
 import { simulateGame, type RotationPlan } from './sim.ts';
-import { defaultRotation, validateTargetMinutes } from './rotation.ts';
+import { applyMinutesCap, defaultRotation, rotationWithoutInjured, validateTargetMinutes } from './rotation.ts';
 import { computeStandings, rankConference, type StandingRow } from './standings.ts';
 import { aggregateSeasonStats, type PlayerSeasonLine } from './seasonStats.ts';
 import { addDays } from './season.ts';
 import type { Rng } from './rng.ts';
+import { decidePlayThroughInjury, maybeWorsenPlayThrough, playThroughPenalty, type GameInjury } from './injuries.ts';
 
 // ------------------------------------------------------------------ 型別
 
@@ -68,6 +75,11 @@ export interface PlayoffSeries {
   games: Game[];
   winnerTeamId: string;
   status: 'complete';
+  /** 階段 7：本系列賽產生的傷病（比賽中受傷＋帶傷上陣惡化）。
+   * 只回傳、不直接套用到聯盟（本模組不改 league，見模組開頭說明）；
+   * 呼叫端（runFullSeason／seasonFlow）以 injuries.ts applyGameInjuries
+   * 套用，並在輪次結束後逐日推進復出／缺席計數。 */
+  injuries: GameInjury[];
 }
 
 /** 附加賽結果 */
@@ -75,6 +87,8 @@ export interface PlayInResult {
   games: Game[];
   seeds: { east: { 7: string; 8: string }; west: { 7: string; 8: string } };
   eliminated: string[];
+  /** 階段 7：附加賽產生的傷病（同上；只回傳，呼叫端套用到聯盟）。 */
+  injuries: GameInjury[];
 }
 
 /** 完整季後賽對戰表 */
@@ -119,6 +133,10 @@ export interface PlayInOptions {
   startDate?: string;
   /** 每輪前手動改輪替：key = teamId */
   rotationOverrides?: Record<string, RotationPlan>;
+  /** 階段 7：帶傷上陣決定（playerId → true 硬上／false 不硬上；玩家隊
+   * 由 UI 傳入明確決定；未傳入者走 decidePlayThroughInjury——玩家隊
+   * 預設不硬上、AI 依情況自動決定）。 */
+  playThroughDecisions?: Record<string, boolean>;
 }
 
 export interface PlayoffSeriesOptions {
@@ -126,6 +144,8 @@ export interface PlayoffSeriesOptions {
   startDate?: string;
   /** 每輪前手動改輪替：key = teamId */
   rotationOverrides?: Record<string, RotationPlan>;
+  /** 階段 7：帶傷上陣決定（同 PlayInOptions）。 */
+  playThroughDecisions?: Record<string, boolean>;
 }
 
 export interface PlayoffsOptions {
@@ -135,6 +155,8 @@ export interface PlayoffsOptions {
   startDate?: string;
   /** 每輪前手動改輪替：key = teamId */
   rotationOverrides?: Record<string, RotationPlan>;
+  /** 階段 7：帶傷上陣決定（同 PlayInOptions）。 */
+  playThroughDecisions?: Record<string, boolean>;
 }
 
 // ------------------------------------------------------------------ 常數
@@ -338,16 +360,118 @@ interface PostseasonGameOptions {
   gameNumber: number | null;
   isPlayIn: boolean;
   rotationOverrides?: Record<string, RotationPlan>;
+  /** 階段 7：帶傷上陣決定（playerId → true／false；未傳入者走 AI／預設規則） */
+  playThroughDecisions?: Record<string, boolean>;
+  /** 階段 7：系列賽內已受傷的球員 id（本地名單，不動聯盟；見模組開頭說明）。
+   * 這些球員之後幾場比賽不進輪替、也不再抽受傷。 */
+  excludeIds?: string[];
+  /** 階段 7：系列賽當前勝場（供 AI 帶傷上陣決策：落後／淘汰賽加權；
+   * 附加賽單場淘汰不傳，視為淘汰賽）。 */
+  homeSeriesWins?: number;
+  awaySeriesWins?: number;
+}
+
+/**
+ * 階段 7：某隊本場帶傷上陣的球員 id（輕傷者才可硬上）：
+ * - 明確決定（opts.playThroughDecisions[playerId]）優先；
+ * - 未決定者：玩家隊預設不硬上，AI 依 decidePlayThroughInjury 自動決定
+ *   （球星／淘汰賽／系列賽落後／後段場次較可能硬上）。
+ * 惡化判定（maybeWorsenPlayThrough）在本函式內、開打前先抽：惡化者
+ * 不上場，惡化傷病以 GameInjury（worsened=true）回傳，呼叫端套用到聯盟。
+ */
+function resolvePlayThrough(
+  league: League,
+  players: Player[],
+  teamId: string,
+  opts: PostseasonGameOptions,
+  rng: Rng,
+): { playIds: string[]; worsened: GameInjury[] } {
+  const playIds: string[] = [];
+  const worsened: GameInjury[] = [];
+  const isHome = teamId === opts.homeTeamId;
+  const teamWins = isHome ? (opts.homeSeriesWins ?? 0) : (opts.awaySeriesWins ?? 0);
+  const teamLosses = isHome ? (opts.awaySeriesWins ?? 0) : (opts.homeSeriesWins ?? 0);
+  const isElimination = opts.isPlayIn || teamLosses >= 3;
+  const excluded = new Set(opts.excludeIds ?? []);
+  for (const p of players) {
+    // 系列賽內已受傷者（本地名單）不再帶傷上陣
+    if (excluded.has(p.id)) continue;
+    if (!p.injury || p.injury.severity !== 'minor') continue;
+    const explicit = opts.playThroughDecisions?.[p.id];
+    const play = decidePlayThroughInjury(
+      p,
+      {
+        isPlayoff: true,
+        seriesWins: teamWins,
+        seriesLosses: teamLosses,
+        isEliminationGame: isElimination,
+        gameNumber: opts.gameNumber ?? 1,
+      },
+      rng,
+      { playerChoice: explicit, isUserTeam: teamId === league.userTeamId },
+    );
+    if (!play) continue;
+    const worse = maybeWorsenPlayThrough(p, opts.date, rng);
+    if (worse) {
+      worsened.push({
+        playerId: p.id,
+        teamId,
+        injury: worse,
+        exitMinute: 0,
+        quarter: 1,
+        worsened: true,
+      });
+      continue;
+    }
+    playIds.push(p.id);
+  }
+  return { playIds, worsened };
 }
 
 /** 打一場季後賽／附加賽：走 simulateGame，季後賽不背靠背，賽後補上旗標。
  * postseason: true 讓 simulateGame 套用 BALANCE.playoffs.pace／defense
- * （季後賽回合略慢、防守略強，見 config 註解）；例行賽不傳此旗標。 */
-function playPostseasonGame(league: League, rng: Rng, opts: PostseasonGameOptions): Game {
+ * （季後賽回合略慢、防守略強，見 config 註解）；例行賽不傳此旗標。
+ * 階段 7：比賽中受傷判定開啟（injuries: true），帶傷上陣者以
+ * rotationWithoutInjured 納入輪替、applyMinutesCap 限分鐘、playThrough
+ * 能力打折傳入 simulateGame；本場傷病（比賽中受傷＋惡化）一併回傳，
+ * 呼叫端以 injuries.ts applyGameInjuries 套用到聯盟。 */
+function playPostseasonGame(
+  league: League,
+  rng: Rng,
+  opts: PostseasonGameOptions,
+): { game: Game; injuries: GameInjury[] } {
   const homeTeam = findTeam(league, opts.homeTeamId);
   const awayTeam = findTeam(league, opts.awayTeamId);
   const homePlayers = teamPlayers(league, opts.homeTeamId);
   const awayPlayers = teamPlayers(league, opts.awayTeamId);
+
+  // 階段 7：帶傷上陣決策＋惡化預抽（惡化者不打，傷病回傳給呼叫端套用）
+  const homePT = resolvePlayThrough(league, homePlayers, opts.homeTeamId, opts, rng);
+  const awayPT = resolvePlayThrough(league, awayPlayers, opts.awayTeamId, opts, rng);
+  const injuries: GameInjury[] = [...homePT.worsened, ...awayPT.worsened];
+
+  // 階段 7：硬上者納入輪替（季後賽輪替 8 人：先發 5＋替補 3）並限分鐘；
+  // 系列賽內已受傷者（excludeIds）排除在外。
+  const rotationFor = (team: Team, players: Player[], playIds: string[]): RotationPlan => {
+    let plan = resolveRotation(team, players, opts.rotationOverrides);
+    const excludeIds = opts.excludeIds ?? [];
+    if (playIds.length > 0 || excludeIds.length > 0) {
+      plan = rotationWithoutInjured(plan, players, playIds, { benchSize: 3, excludeIds });
+      if (playIds.length > 0) {
+        const caps: Record<string, number> = {};
+        for (const id of playIds) caps[id] = playThroughPenalty().minutesCap;
+        plan = applyMinutesCap(plan, caps, players);
+      }
+    }
+    return plan;
+  };
+  const homeRotation = rotationFor(homeTeam, homePlayers, homePT.playIds);
+  const awayRotation = rotationFor(awayTeam, awayPlayers, awayPT.playIds);
+  const playThroughMap: Record<string, number> = {};
+  for (const id of [...homePT.playIds, ...awayPT.playIds]) {
+    playThroughMap[id] = playThroughPenalty().ratingPenalty;
+  }
+
   const result = simulateGame(
     {
       gameId: opts.gameId,
@@ -356,25 +480,26 @@ function playPostseasonGame(league: League, rng: Rng, opts: PostseasonGameOption
       home: {
         teamId: homeTeam.id,
         players: structuredClone(homePlayers),
-        rotation: resolveRotation(homeTeam, homePlayers, opts.rotationOverrides),
+        rotation: homeRotation,
         isBackToBack: false,
       },
       away: {
         teamId: awayTeam.id,
         players: structuredClone(awayPlayers),
-        rotation: resolveRotation(awayTeam, awayPlayers, opts.rotationOverrides),
+        rotation: awayRotation,
         isBackToBack: false,
       },
     },
     rng,
-    { includePlayByPlay: false, postseason: true },
+    { includePlayByPlay: false, postseason: true, injuries: true, playThrough: playThroughMap },
   );
+  injuries.push(...result.injuries);
   const game = result.game;
   game.isPlayoff = !opts.isPlayIn;
   game.isPlayIn = opts.isPlayIn;
   game.playoffRound = opts.round;
   game.playoffGame = opts.gameNumber;
-  return game;
+  return { game, injuries };
 }
 
 function gameWinner(game: Game): string {
@@ -399,6 +524,9 @@ export function simulatePlayIn(league: League, rng: Rng, opts: PlayInOptions = {
   const deciderDate = addDays(startDate, BALANCE.playoffs.playIn.deciderGapDays);
   const season = league.currentSeason;
   const games: Game[] = [];
+  const injuries: GameInjury[] = [];
+  // 階段 7：附加賽內已受傷名單（本地，不動聯盟；同系列賽邏輯）。
+  const injuredSoFar = new Set<string>();
 
   const seeds: PlayInResult['seeds'] = {
     east: { 7: '', 8: '' },
@@ -424,7 +552,10 @@ export function simulatePlayIn(league: League, rng: Rng, opts: PlayInOptions = {
       gameNumber: null,
       isPlayIn: true,
       rotationOverrides: opts.rotationOverrides,
+      playThroughDecisions: opts.playThroughDecisions,
+      excludeIds: [...injuredSoFar],
     });
+    injuries.push(...game78.injuries);
     const game910 = playPostseasonGame(league, rng, {
       gameId: `PI-${season}-${prefix}910`,
       date: startDate,
@@ -434,12 +565,17 @@ export function simulatePlayIn(league: League, rng: Rng, opts: PlayInOptions = {
       gameNumber: null,
       isPlayIn: true,
       rotationOverrides: opts.rotationOverrides,
+      playThroughDecisions: opts.playThroughDecisions,
+      excludeIds: [...injuredSoFar],
     });
-    games.push(game78, game910);
+    injuries.push(...game910.injuries);
+    games.push(game78.game, game910.game);
+    // 階段 7：本日受傷者記入本地名單，決定戰不再上場（聯盟物件不動）。
+    for (const gi of [...game78.injuries, ...game910.injuries]) injuredSoFar.add(gi.playerId);
 
-    const winner78 = gameWinner(game78);
+    const winner78 = gameWinner(game78.game);
     const loser78 = winner78 === t7 ? t8 : t7;
-    const winner910 = gameWinner(game910);
+    const winner910 = gameWinner(game910.game);
     const loser910 = winner910 === t9 ? t10 : t9;
     eliminated.push(loser910);
 
@@ -452,17 +588,20 @@ export function simulatePlayIn(league: League, rng: Rng, opts: PlayInOptions = {
       gameNumber: null,
       isPlayIn: true,
       rotationOverrides: opts.rotationOverrides,
+      playThroughDecisions: opts.playThroughDecisions,
+      excludeIds: [...injuredSoFar],
     });
-    games.push(decider);
+    injuries.push(...decider.injuries);
+    games.push(decider.game);
 
-    const winnerDecider = gameWinner(decider);
+    const winnerDecider = gameWinner(decider.game);
     const loserDecider = winnerDecider === loser78 ? winner910 : loser78;
     eliminated.push(loserDecider);
 
     seeds[conf] = { 7: winner78, 8: winnerDecider };
   }
 
-  return { games, seeds, eliminated };
+  return { games, seeds, eliminated, injuries };
 }
 
 // ------------------------------------------------------------------ 系列賽
@@ -493,6 +632,9 @@ export function simulateSeries(
   const startDate = opts.startDate ?? defaultStartDate(league);
   const season = league.currentSeason;
   const games: Game[] = [];
+  const injuries: GameInjury[] = [];
+  // 階段 7：系列賽內已受傷名單（本地，不動聯盟；同附加賽邏輯）。
+  const injuredSoFar = new Set<string>();
   let homeWins = 0;
   let awayWins = 0;
   let n = 0;
@@ -501,17 +643,26 @@ export function simulateSeries(
     const higherSeedHome = cfg.homePattern[n - 1];
     const gameHome = higherSeedHome ? homeTeamId : awayTeamId;
     const gameAway = higherSeedHome ? awayTeamId : homeTeamId;
-    const game = playPostseasonGame(league, rng, {
+    const gameDate = addDays(startDate, (n - 1) * cfg.gameGapDays);
+    const played = playPostseasonGame(league, rng, {
       gameId: `PO-${season}-${round}-${homeTeamId}-vs-${awayTeamId}-G${n}`,
-      date: addDays(startDate, (n - 1) * cfg.gameGapDays),
+      date: gameDate,
       homeTeamId: gameHome,
       awayTeamId: gameAway,
       round,
       gameNumber: n,
       isPlayIn: false,
       rotationOverrides: opts.rotationOverrides,
+      playThroughDecisions: opts.playThroughDecisions,
+      excludeIds: [...injuredSoFar],
+      homeSeriesWins: homeWins,
+      awaySeriesWins: awayWins,
     });
+    const game = played.game;
+    injuries.push(...played.injuries);
     games.push(game);
+    // 階段 7：本場受傷者記入本地名單，之後幾場不再上場（聯盟物件不動）。
+    for (const gi of played.injuries) injuredSoFar.add(gi.playerId);
     if (gameWinner(game) === homeTeamId) homeWins += 1;
     else awayWins += 1;
   }
@@ -527,6 +678,7 @@ export function simulateSeries(
     games,
     winnerTeamId,
     status: 'complete',
+    injuries,
   };
 }
 
@@ -645,6 +797,7 @@ function playRound(
     const s = simulateSeries(league, high, low, round, rng, {
       startDate: roundStart,
       rotationOverrides: opts.rotationOverrides,
+      playThroughDecisions: opts.playThroughDecisions,
     });
     series.push(s);
     const sLast = addDays(roundStart, (s.games.length - 1) * BALANCE.playoffs.series.gameGapDays);

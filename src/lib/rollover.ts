@@ -43,7 +43,8 @@ import { contractStartsNextSeason, generateSchedule, scheduleDatesForYear, seaso
 import { addDays } from './season.ts';
 import { normalizeContract, normalizeTeam, taxLineForSeason, teamPayrollForSeason } from './salary.ts';
 import { normalizeLeagueTradeFields } from './trade.ts';
-import type { ArchivedGame, AwardType, Contract, ExpiredContract, League, PlayerSeasonHistory } from '../types.ts';
+import { recoverInjury, removeExpiredDpes } from './injuries.ts';
+import type { ArchivedGame, AwardType, Contract, ExpiredContract, GrowthSeasonRecord, GrowthSeasonReport, League, PlayerSeasonHistory, RatingKey } from '../types.ts';
 import type { PlayerSeasonLine } from './seasonStats.ts';
 import type { Rng } from './rng.ts';
 
@@ -98,6 +99,56 @@ export function archiveSeasonGames(league: League, seasonYear: number): Archived
 //     選秀結果（results）與樂透完整保留。
 //  6. draftPicks：不寫出（與 picks 完全重複；讀入時 normalizeLeagueTradeFields
 //     會由 picks 回填）。
+//  7. growthReports（階段 7）：每筆摘要編為元組 [playerId, overallDelta,
+//     reason, [[key, delta] × ≤3]]，每季報告編為 [season, entries]；
+//     Player.growthHistory 每筆編為 [season, overallDelta, reason]。
+//     10 季約 4500 筆摘要，物件形約 500KB、元組形約 200KB。
+//     記憶體內的聯盟物件不受影響（serialize 不修改原物件）；舊形狀
+//     （物件陣列）讀入時直接沿用；壓縮是冪等的（見 tests/growth.test.ts）。
+type GrowthReportEntryTuple = [string, number, string, Array<[string, number]>];
+type GrowthSeasonReportTuple = [number, GrowthReportEntryTuple[]];
+type GrowthHistoryTuple = [number, number, string];
+
+function encodeGrowthReport(r: GrowthSeasonReport): GrowthSeasonReportTuple {
+  return [
+    r.season,
+    r.entries.map((e) => [e.playerId, e.overallDelta, e.reason, e.topChanges.map(([k, d]) => [k, d] as [string, number])]),
+  ];
+}
+
+function decodeGrowthReport(r: unknown): GrowthSeasonReport {
+  if (Array.isArray(r)) {
+    const [season, entries] = r as unknown[];
+    return {
+      season: season as number,
+      entries: ((entries as unknown[]) ?? []).map((e) => {
+        const [playerId, overallDelta, reason, topChanges] = e as unknown[];
+        return {
+          playerId: playerId as string,
+          overallDelta: overallDelta as number,
+          reason: reason as GrowthSeasonReport['entries'][number]['reason'],
+          topChanges: ((topChanges as unknown[]) ?? []).map(([k, d]) => [k as RatingKey, d as number] as [RatingKey, number]),
+        };
+      }),
+    };
+  }
+  return r as GrowthSeasonReport;
+}
+
+function encodeGrowthHistory(h: GrowthSeasonRecord[]): GrowthHistoryTuple[] {
+  return h.map((r) => [r.season, r.overallDelta, r.reason]);
+}
+
+function decodeGrowthHistory(h: unknown): GrowthSeasonRecord[] {
+  if (!Array.isArray(h)) return h as GrowthSeasonRecord[];
+  return (h as unknown[]).map((r) => {
+    if (Array.isArray(r)) {
+      const [season, overallDelta, reason] = r as unknown[];
+      return { season: season as number, overallDelta: overallDelta as number, reason: reason as GrowthSeasonRecord['reason'] };
+    }
+    return r as GrowthSeasonRecord;
+  });
+}
 const SAVE_HISTORY_KEEP_SEASONS = 3;
 const SAVE_TRANSACTION_KEEP_SEASONS = 3;
 
@@ -215,6 +266,17 @@ export function serializeLeague(league: League): string {
       return { ...d, summerLeague: d.summerLeague.filter((l) => drafted.has(l.playerId)) };
     });
   }
+  // 階段 7：成長報告與球員成長紀錄以元組編碼（見本檔開頭第 7 項）。
+  if (Array.isArray(league.growthReports)) {
+    out.growthReports = league.growthReports.map((r) => encodeGrowthReport(r));
+  }
+  if (Array.isArray(league.players)) {
+    out.players = league.players.map((p) =>
+      Array.isArray(p.growthHistory) && p.growthHistory.length > 0
+        ? { ...p, growthHistory: encodeGrowthHistory(p.growthHistory) }
+        : p,
+    );
+  }
   out.draftPicks = undefined;
   return JSON.stringify(out);
 }
@@ -250,6 +312,19 @@ export function deserializeLeague(json: string): League {
         sh.playerSeasons = (sh.playerSeasons as unknown[]).map((r) => decodePlayerSeasonHistory(r));
       }
       return sh;
+    });
+  }
+  // 階段 7 成長報告／成長紀錄的元組還原（物件形舊存檔直接沿用）。
+  if (Array.isArray(rec.growthReports)) {
+    rec.growthReports = (rec.growthReports as unknown[]).map((r) => decodeGrowthReport(r));
+  }
+  if (Array.isArray(rec.players)) {
+    rec.players = (rec.players as unknown[]).map((p) => {
+      const rec2 = p as Record<string, unknown>;
+      if (Array.isArray(rec2.growthHistory)) {
+        rec2.growthHistory = decodeGrowthHistory(rec2.growthHistory);
+      }
+      return rec2;
     });
   }
   // 舊存檔相容（階段 4）：合約與球隊缺新欄位時補預設值（normalize 為冪等操作，
@@ -357,6 +432,20 @@ export function rolloverSeason(league: League, rng: Rng): RolloverResult {
     // salary.ts 讀快照的 yearsRemaining 會與合約脫節）。
     if (!startsNextSeasonPlayerIds.has(p.id)) decrementPlayerContractSnapshot(p);
   }
+
+  // 階段 7：換季時把新賽季開幕日前已到復出日的傷病結案（recoverInjury，
+  // 含復發抽籤與重傷永久下降）；仍未到復出日者繼續帶傷進新賽季
+  // （跨季重傷，例：6 月阿基里斯腱斷裂、復出日在次年 3 月）。
+  // 傷病特例（DPE）為單季有效，換季時全部清除（未用完亦不保留）。
+  const newSeasonStart = dates.seasonStart;
+  for (const p of league.players) {
+    if (!p.injury) continue;
+    if (p.injury.expectedReturnOn !== null && p.injury.expectedReturnOn <= newSeasonStart) {
+      recoverInjury(p, newSeasonStart, rng);
+    }
+  }
+  removeExpiredDpes(league, newSeasonStart);
+  league.disabledPlayerExceptions = [];
 
   // 階段 4：合約的 Bird 年數與球員 yearsInTeam 同步（連續在隊年數）。
   for (const c of league.contracts ?? []) {

@@ -1,0 +1,41 @@
+{
+  "latest": true,
+  "rows": [
+    {
+      "seed": 1,
+      "incidents": 196,
+      "incidentsPerTeam": 6.5,
+      "avgGamesMissed": 4.4,
+      "majorCount": 30,
+      "majorPerTeam": 1,
+      "permanentDeclineCount": 30,
+      "playersMissed10Plus": 55,
+      "playersMissed10PlusPct": 10.4,
+      "seasonEndingCount": 30
+    },
+    {
+      "seed": 2,
+      "incidents": 196,
+      "incidentsPerTeam": 6.5,
+      "avgGamesMissed": 4.8,
+      "majorCount": 32,
+      "majorPerTeam": 1.1,
+      "permanentDeclineCount": 32,
+      "playersMissed10Plus": 58,
+      "playersMissed10PlusPct": 11,
+      "seasonEndingCount": 32
+    },
+    {
+      "seed": 3,
+      "incidents": 210,
+      "incidentsPerTeam": 7,
+      "avgGamesMissed": 5,
+      "majorCount": 34,
+      "majorPerTeam": 1.1,
+      "permanentDeclineCount": 34,
+      "playersMissed10Plus": 65,
+      "playersMissed10PlusPct": 12.3,
+      "seasonEndingCount": 34
+    }
+  ]
+}

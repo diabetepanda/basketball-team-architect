@@ -196,6 +196,26 @@ export const BALANCE = {
     // 缺口越大、待補名額越少，加碼越多；簽下人後缺口與名額同步縮小，
     // 加碼自然遞減。仍以可用空間與頂薪為上限。
     floorPremiumPct: 1.3,
+    // 底線溢價合約年限（階段 7，見 offseason.aiTeamsMakeOffers）：
+    // 溢價報價（首年高於要價 ×1.3，即含底線缺口分攤者）只簽 1 年。
+    // 階段 7 探針（scripts/phase7-tax-probe-results.json）：2027 休賽期
+    // 市場簽約超要價總額 $192.5M，最高 3.08 倍（Javonte Green 要價
+    // $4.5M、實簽 $14M），且多為 2–3 年約——溢價鎖進多年合約、逐年複利，
+    // 是薪資中位數一季 ＋$11M（$198.7M→$209.8M）的主因。1 年約仍能
+    // 當季補到最低薪資線（補發維持 0），到期後球員重回市場按正常要價
+    // 簽約，不再把溢價帶進下一年；做法與真實 NBA 的 1 年底線填充約一致。
+    floorPremiumDealYears: 1,
+    // 超稅隊續約門檻（階段 7，見 offseason.processExpiringContracts／
+    // aiTeamsMakeOffers 的 Bird 分支）：球隊薪資已超稅線時，AI 只以 Bird
+    // 權利續留 Overall ≥ 本值的球星；78–84 的中段球員放走（進市場由有
+    // 空間的球隊按要價簽走，薪資由超稅隊向有空間隊轉移、而非憑空消失）。
+    // 階段 7 探針：2028 休賽期超稅隊 Bird 續約 31 張、首年合計 $909.9M
+    // （Jarrett Allen $35.1M、Markkanen $32.3M 等皆為要價 1.0 倍——要價
+    // 本身合理，問題是超稅隊無差別全留），且聯盟從無避稅機制（真實 NBA
+    // 2025-26：季中 14 隊超稅，交易截止日避稅後只剩 7 隊完稅，見
+    // Hoops Rumors／Bobby Marks）。明星留人指標只計 Overall ≥85 者，
+    // 本門檻不影響該指標。玩家隊不受限（由玩家自己決定）。
+    taxAwareRenewalMinOverall: 85,
     // 綜合滿意度（freeAgency.scoreOffer）薪水項上限：報價高於要價時薪水項
     // 可超過 100（舊版封頂 100，溢價報價與要價報價同分、搶人無效），
     // 上限 500（要價 5 倍封頂）。階段 6b：150 的上限在低要價球員身上仍會
@@ -846,11 +866,300 @@ export const BALANCE = {
     tpePointsPerMillion: 2,
     tpeMaxPoints: 30,
   },
-  // 成長（階段 7 用，階段 1 先定區間）
+  // 成長（階段 7，見 src/lib/growth.ts／training.ts／retirement.ts）：
+  // 每年休賽期結算一次（offseason.startOffseason 呼叫）；賽季中只做
+  // applyInSeasonGrowthMicro 的極小變動。全部數值放這裡，不散在程式各處。
+  // 單位：ageBaseDelta 為「該年齡的基準 Overall 變化」（正＝成長、負＝衰退），
+  // 其餘乘數皆為無因次係數；細項能力變化由 growth.ts 按權重分配後重算 Overall。
   growth: {
     highGrowthAge: [19, 24],
     primeAge: [25, 29],
     declineStartAge: 30,
+    // ---- 年齡基準變化（Overall 點數／季；取第一個 maxAge ≥ age 者）----
+    // 19 歲新秀平均 ＋3，24 歲 ＋1，25–29 歲持平微升，30 歲起每年衰退遞增。
+    // 校準錨點：狀元（73 分、上限 85）約 4 季到 82–84；30+ 球星每年約 −1～−2
+    // （明星有 declineStarFactor 減幅）；角色球員 35 歲後每年約 −2.5～−3。
+    ageBaseDelta: [
+      { maxAge: 19, delta: 3.0 },
+      { maxAge: 20, delta: 2.6 },
+      { maxAge: 21, delta: 2.2 },
+      { maxAge: 22, delta: 1.8 },
+      { maxAge: 23, delta: 1.4 },
+      { maxAge: 24, delta: 1.0 },
+      { maxAge: 25, delta: 0.6 },
+      { maxAge: 26, delta: 0.4 },
+      { maxAge: 27, delta: 0.25 },
+      { maxAge: 28, delta: 0.15 },
+      { maxAge: 29, delta: 0.05 },
+      { maxAge: 30, delta: -0.4 },
+      { maxAge: 31, delta: -0.8 },
+      { maxAge: 32, delta: -1.2 },
+      { maxAge: 33, delta: -1.7 },
+      { maxAge: 34, delta: -2.2 },
+      { maxAge: 35, delta: -2.7 },
+      { maxAge: 36, delta: -3.2 },
+      { maxAge: 37, delta: -3.7 },
+      { maxAge: 38, delta: -4.2 },
+      { maxAge: 39, delta: -4.7 },
+      { maxAge: 99, delta: -5.2 },
+    ],
+    // ---- 明星衰退減幅（Overall 越高衰退越慢；取第一個 minOverall ≤ overall 者）----
+    declineStarFactor: [
+      { minOverall: 90, factor: 0.55 },
+      { minOverall: 80, factor: 0.75 },
+      { minOverall: 0, factor: 1.0 },
+    ],
+    // ---- 成長曲線特質（見 DraftProspect.hiddenTraits；無特質者為 steady）----
+    // earlyBloomer：19–21 歲加速、24 歲後減速；lateBloomer：23 歲前減速、23–26 歲加速；
+    // steady：全程 ×1。區間以 [minAge, maxAge] 表示，區間外為 outFactor。
+    curveFactors: {
+      earlyBloomer: { fastRange: [19, 21] as const, fastFactor: 1.35, slowRange: [24, 99] as const, slowFactor: 0.6 },
+      lateBloomer: { slowRange: [19, 22] as const, slowFactor: 0.6, fastRange: [23, 26] as const, fastFactor: 1.35 },
+    },
+    // ---- 工作態度（hiddenTraits；無特質者 ×1）----
+    workEthicFactor: { high: 1.25, low: 0.7 },
+    // 低工作態度者衰退加速（僅衰退期）。
+    lowWorkEthicDeclineFactor: 1.2,
+    // ---- 上場時間（以 Player.targetMinutes 計；取第一個 minMinutes ≤ minutes 者）----
+    // 打不上球長不起來；先發級（30+ 分鐘）小幅加成。衰退期不看上場時間（老將
+    // 坐板凳一樣老），故 minutesFactor 只乘在成長側。
+    minutesFactor: [
+      { minMinutes: 30, factor: 1.15 },
+      { minMinutes: 20, factor: 1.0 },
+      { minMinutes: 10, factor: 0.8 },
+      { minMinutes: 1, factor: 0.6 },
+      { minMinutes: 0, factor: 0.5 },
+    ],
+    // 下放 G League 者上場時間因子（不論 targetMinutes，以發展聯盟強度計）。
+    gLeagueMinutesFactor: 0.6,
+    // ---- 傷病（見 Player.injuryHistoryCount／health／injury）----
+    // 當前受傷：成長 ×0.6；傷病史：每 1 次成長 −0.15 Overall 點；
+    // 當前受傷另使衰退多 −0.5 Overall 點；傷病史使衰退 ×(1＋0.05×次數)。
+    currentInjuryGrowthFactor: 0.6,
+    injuryHistoryPerCount: 0.15,
+    currentInjuryExtraDecline: 0.5,
+    injuryHistoryDeclinePerCount: 0.05,
+    // injuryProne 特質：成長 ×0.9、衰退 ×1.15。
+    injuryProneGrowthFactor: 0.9,
+    injuryProneDeclineFactor: 1.15,
+    // ---- 隨機波動（常態分布 sd，Overall 點數）----
+    // 成長隨機性大：sd 0.9 意味約 16% 的年輕球員單季成長比基準少 1 分以上、
+    // 約 2.5% 比基準少 2 分以上——高順位新秀要有一定比例沒長起來。
+    growthRandomSd: 0.9,
+    // bust：年輕＋高潛力差（上限 − 現值 ≥ bustHeadroom）者，每季有 bustChance
+    // 機率幾乎不成長（成長 ×bustMultiplier，當季主因記為 bust）。
+    bustChance: 0.12,
+    bustHeadroom: 7,
+    bustMultiplier: 0.15,
+    // breakout：低順位／落選＋年輕＋高工作態度者，每季有 breakoutChance 機率
+    // 成長加倍（成長 ×breakoutMultiplier，當季主因記為 breakout）。
+    breakoutChance: 0.06,
+    breakoutMultiplier: 1.8,
+    // ---- 細項分配權重 ----
+    // 成長：權重 ∝ 該項距上限的空間（上限＝潛力上限＋growthHeadroomBonus），
+    // 弱項長得快；高工作態度／高爆發特質另有細項加權（見下）。
+    growthHeadroomBonus: 10,
+    // 訓練重點加權（見 training.ts TRAINING_FOCUS_RATINGS）：重點類能力權重
+    // ×focusBoost，其餘 ×focusOther；總量不變（分配後再正規化回目標總量）。
+    focusBoost: 1.6,
+    focusOther: 0.85,
+    // 特質細項加權：highMotor 者 hustle／stamina 權重 ×motorBoost；
+    // highBbiqGrowth 者心理五項權重 ×bbiqBoost；lowBbiqGrowth 者 ×bbiqLowFactor。
+    motorBoost: 1.5,
+    motorKeys: ['hustle', 'stamina'] as const,
+    bbiqBoost: 1.5,
+    bbiqLowFactor: 0.5,
+    bbiqKeys: ['passingIQ', 'intangibles', 'helpDefenseIQ', 'offensiveConsistency', 'defensiveConsistency'] as const,
+    // ---- 不同能力衰退速度（衰退期各細項的權重乘數；1.0＝平均速度）----
+    // 速度／彈跳／爆發力最快；投籃／罰球／籃球智商最慢，老將甚至能小幅進步
+    // （declineSlowGain：慢速項在衰退期仍可 ＋N 點，見 growth.ts——以總衰退量
+    // 的一小部分回補給慢速項，總量不變）。
+    declineSpeed: {
+      speed: 1.6, acceleration: 1.6, vertical: 1.7, lateralQuickness: 1.4,
+      drivingDunk: 1.3, stamina: 1.2, layup: 1.1, standingDunk: 1.1,
+      ballHandle: 1.0, speedWithBall: 1.1, closeShot: 0.7, midRange: 0.6,
+      postControl: 0.7, hands: 0.8, strength: 0.9, hustle: 0.9, durability: 1.0,
+      passingAccuracy: 0.7, passingVision: 0.6, interiorDefense: 0.8,
+      perimeterDefense: 0.9, steal: 0.9, block: 0.9, offensiveRebound: 0.8,
+      defensiveRebound: 0.8, offensiveConsistency: 0.6, defensiveConsistency: 0.6,
+      threePoint: 0.4, freeThrow: 0.3, passingIQ: 0.5, helpDefenseIQ: 0.6,
+      intangibles: 0.3,
+    } as Record<string, number>,
+    // 慢速項回補：衰退總量（絕對值）的此比例，以正成長分給 threePoint／
+    // freeThrow／passingIQ／intangibles（老將投籃與球商小幅進步）。
+    declineSlowGainShare: 0.15,
+    declineSlowGainKeys: ['threePoint', 'freeThrow', 'passingIQ', 'intangibles'] as const,
+    // ---- Overall ↔ 細項換算 ----
+    // 1 Overall 點 ≈ 此數值的細項平均分（calibrateOverall 中段斜率約 1.4，
+    // 倒數約 0.7）；分配總量＝目標 Overall 變化 × ratingPointsPerOverall × 32 項。
+    // 這只是一階近似：applyPlayerGrowth 會以公式變化量為準二分搜尋縮放細項
+    // 倍率（分段斜率 1.0–1.45 且成長權重集中低細項時，固定換算會讓實際變化
+    // 偏離目標數倍——實測目標 +2.6 曾跑出 +8 或 0）。
+    ratingPointsPerOverall: 0.7,
+    // ---- 賽季中微幅變動（applyInSeasonGrowthMicro；每月一次）----
+    // 每月幅度＝休賽期基準 × microMonthlyShare：0.02 時 12 個月累計約為
+    // 休賽期基準的 24%，Overall 變化絕對值超過 microMaxOverallMonthly 者截斷；
+    // 四捨五入後多為 0，不影響賽季平衡。
+    microMonthlyShare: 0.02,
+    microMaxOverallMonthly: 0.2,
+    // ---- 成長報告（League.growthReports）----
+    // 只存 |overallDelta| ≥ reportMinAbsDelta 者；每位球員 growthHistory 只留
+    // 最近 reportHistoryKeep 季。存檔壓縮見 rollover.ts（元組編碼）。
+    reportMinAbsDelta: 1,
+    reportHistoryKeep: 5,
+  },
+  // 訓練（階段 7，見 src/lib/training.ts）：
+  // 訓練重點只改「成長方向」，不改總量上限（見 growth.ts 的分配正規化）。
+  training: {
+    focuses: ['shooting', 'playmaking', 'defense', 'rebounding', 'conditioning', 'inside', 'balanced'] as const,
+    intensities: ['light', 'normal', 'high'] as const,
+    // 強度成長乘數（乘在成長側；衰退期不乘）。
+    intensityGrowthFactor: { light: 0.8, normal: 1.0, high: 1.25 },
+    // 強度受傷係數（供傷病模組用：受傷機率 × 此係數；階段 7 只提供係數函式，
+    // 實際受傷判定由傷病工作員接）。
+    intensityInjuryFactor: { light: 0.8, normal: 1.0, high: 1.4 },
+    // 強度疲勞係數（供疲勞模組參考；階段 7 只提供數字，不接疲勞結算）。
+    intensityFatigueFactor: { light: 0.7, normal: 1.0, high: 1.5 },
+    // AI 自動設定：年輕高潛力球員採高強度的機率（其餘為正常強度）。
+    aiHighIntensityChanceYoung: 0.2,
+    // AI 自動設定：高潛力門檻（潛力 − 現值 ≥ 此值視為高潛力）。
+    aiHighPotentialGap: 6,
+    // AI 自動設定：老將／傷病史多者改輕強度的年齡與傷病史門檻。
+    aiLightIntensityAge: 32,
+    aiLightIntensityInjuryCount: 2,
+  },
+  // 退休（階段 7，見 src/lib/retirement.ts）：
+  // 每年休賽期判定一次；機率查表＋修正，夾在 [0, maxProbability]。
+  // 無合約且能力低於輪替水準（rotationLevel）者退休機率高；
+  // 40+ 且 overall < 75 強制高機率退休（見 retirementForce）。
+  retirement: {
+    // 輪替水準：低於此 Overall 視為低於輪替水準。
+    rotationLevel: 72,
+    // 年齡／能力查表（取第一個符合者；條件為 age ≥ minAge 且 overall < maxOverall）。
+    probabilityTable: [
+      { minAge: 40, maxOverall: 75, probability: 0.9 },
+      { minAge: 38, maxOverall: 78, probability: 0.45 },
+      { minAge: 36, maxOverall: 70, probability: 0.35 },
+      { minAge: 33, maxOverall: 68, probability: 0.2 },
+      { minAge: 30, maxOverall: 65, probability: 0.1 },
+      { minAge: 0, maxOverall: 60, probability: 0.15 },
+      // 兜底：38 歲以上高能力者（未命中以上各列者）仍有小機率退休，
+      // 否則 40 歲 90 分球星的退休機率會是 0、永遠不退休。
+      { minAge: 38, maxOverall: 99, probability: 0.1 },
+    ],
+    // 無合約（自由球員）加成：低於輪替水準者 ＋此值。
+    freeAgentBelowRotationBonus: 0.15,
+    // 無合約且能力極低（< freeAgentLowOverall）者再 ＋此值。
+    freeAgentLowOverall: 62,
+    freeAgentLowBonus: 0.1,
+    // 傷病史加成：每 1 次 ＋此值（以 injuryHistoryCount 計）。
+    injuryHistoryPerCount: 0.07,
+    // 球星保護：overall ≥ starOverall 者機率 × 此係數（40 歲以上強制條款除外）。
+    starOverall: 85,
+    starFactor: 0.3,
+    // 40+ 年齡下限：球星保護不得把高齡球星的退休機率壓到接近 0
+    // （否則 42 歲 88 分球星每年只剩 3%、幾乎永遠不退休）。
+    // 下限＝(age − oldAgeFloorAge + 1) × oldAgeFloorPerYear，上限 oldAgeFloorCap。
+    oldAgeFloorAge: 40,
+    oldAgeFloorPerYear: 0.15,
+    oldAgeFloorCap: 0.6,
+    // 年輕保護：年齡 < youngAge 且 overall ≥ youngOverall 者不退休。
+    youngAge: 28,
+    youngOverall: 80,
+    // 機率上限（再老的球員也有小機率再打一年；強制條款見下）。
+    maxProbability: 0.95,
+    // 強制退休：年齡 ≥ forceAge 且 overall < forceOverall 者，機率視為 1
+    // （真實球星不能 40 歲還打主力；此條款不受球星保護影響）。
+    forceAge: 40,
+    forceOverall: 75,
+  },
+  // ---- 傷病（階段 7，見 src/lib/injuries.ts）----
+  // 校準錨：真實 NBA 每季約 15–20% 球員缺席 10+ 場；本遊戲目標為每隊
+  // 每季約 5–8 人次受傷、重傷約 1–2 人／隊。機率為「每場每人」：
+  // 基準球員（耐久 75、30 分鐘、疲勞 30、非背靠背、27 歲、無傷病史、
+  // 正常訓練）每場約 1.1%——實際球員多半疲勞較低（疲勞 0 時係數 0.76）、
+  // 上場時間不足 30 分鐘，實測 3 季平均約 5.4 人次／隊（見
+  // scripts/phase7-injury-probe-results.json；基線 0.0085 時僅約 4 人次／隊，
+  // 故調高到 0.011）。
+  injury: {
+    basePerGame: 0.011,
+    // 耐久度：因子 = 1 + (75 − durability) × durabilityPerPoint，夾在
+    // [durabilityFactorMin, durabilityFactorMax]（耐久 90→0.7、60→1.3、50→1.5）。
+    durabilityPerPoint: 0.02,
+    durabilityFactorMin: 0.5,
+    durabilityFactorMax: 2.0,
+    // 上場時間：因子 = minutes／minutesReference，夾在
+    // [minutesFactorMin, minutesFactorMax]（36 分鐘→1.2、20 分鐘→0.67）。
+    minutesReference: 30,
+    minutesFactorMin: 0.2,
+    minutesFactorMax: 1.6,
+    // 疲勞：因子 = 1 + (fatigue − fatigueReference) × fatiguePerPoint，
+    // 夾在 [fatigueFactorMin, fatigueFactorMax]（疲勞 80→1.4、疲勞 0→0.76）。
+    fatigueReference: 30,
+    fatiguePerPoint: 0.008,
+    fatigueFactorMin: 0.6,
+    fatigueFactorMax: 1.8,
+    // 背靠背第二場全隊機率 × 此係數。
+    backToBackFactor: 1.25,
+    // 年齡：≤25 歲 young、26–29 歲 prime、30–32 歲 age30、33–34 歲 age33、35+ 歲 age35。
+    ageYoungMax: 25,
+    ageYoung: 0.9,
+    agePrime: 1.0,
+    age30Max: 32,
+    age30: 1.15,
+    age33Max: 34,
+    age33: 1.3,
+    age35: 1.5,
+    // 傷病傾向（DraftProspect.hiddenTraits 的 injuryProne）：機率 × 此係數。
+    injuryProneFactor: 1.6,
+    // 傷病史：每 1 次舊傷 ＋historyPerInjury、每 1 次重傷再 ＋historyPerMajor，
+    // 總因子夾在 1–historyFactorMax（復發風險，見 injuries.ts）。
+    historyPerInjury: 0.12,
+    historyPerMajor: 0.25,
+    historyFactorMax: 2.0,
+    // 訓練強度係數（由成長／訓練工作員的 training.ts 提供，
+    // trainingInjuryCoefficient(player)；BALANCE.training.intensityInjuryFactor
+    // 為唯一來源，本模組不另設係數，避免兩處數字打架）。
+    // 嚴重程度分布（輕傷／中傷／重傷；傷病傾向者或 33 歲以上者重傷機率
+    // 再 ＋majorProbBonusProneOrOld，由輕傷機率扣抵）。
+    // 重傷佔 15%：以每隊約 7 人次／季計，重傷約 1.05 人／隊（目標 1–2 人／隊）。
+    severityProb: { minor: 0.55, moderate: 0.3, major: 0.15 },
+    majorProbBonusProneOrOld: 0.04,
+    // 比賽中受傷退場時間（受傷後再打幾分鐘退場，見 sim.ts；上限不超過
+    // 該球員本場目標分鐘）。
+    exitMinuteMin: 2,
+    exitMinuteMax: 24,
+    // 帶傷上陣（季後賽輕傷硬上，見 playoffs.ts／injuries.ts）：
+    // 能力打折 ratingPenalty 點、目標分鐘上限 minutesCap、
+    // 每場惡化機率 worsenProbPerGame（惡化即升級為中傷、當場退場）。
+    playThrough: { ratingPenalty: 6, minutesCap: 20, worsenProbPerGame: 0.2 },
+    // 傷病特例（DPE，見 injuries.ts／salary.ts／trade.ts）：
+    // 金額 = min(受傷球員年薪 × dpeSalaryPct，全額中產 fullMLE)；
+    // expiryDays：申請日起的有效天數；簽約只可簽 dpeMaxYears 年。
+    dpeSalaryPct: 0.5,
+    dpeExpiryDays: 180,
+    dpeMaxYears: 1,
+    // 傷病目錄（部位＋名稱＋恢復天數範圍＋復發率＋永久下降能力）：
+    // 永久下降為復出後能力值 −N（只在重傷明顯；十字韌帶／阿基里斯腱
+    // 的速度／彈跳下降最明顯，見 injuries.ts applyPermanentDecline）。
+    catalog: [
+      { bodyPart: '腳踝', name: '腳踝扭傷', severity: 'minor', recoveryDaysMin: 1, recoveryDaysMax: 7, recurrenceRate: 0.08, permanentDecline: {} },
+      { bodyPart: '膝蓋', name: '膝蓋挫傷', severity: 'minor', recoveryDaysMin: 2, recoveryDaysMax: 7, recurrenceRate: 0.05, permanentDecline: {} },
+      { bodyPart: '手指', name: '手指扭傷', severity: 'minor', recoveryDaysMin: 1, recoveryDaysMax: 5, recurrenceRate: 0.03, permanentDecline: {} },
+      { bodyPart: '背部', name: '背部痙攣', severity: 'minor', recoveryDaysMin: 2, recoveryDaysMax: 7, recurrenceRate: 0.06, permanentDecline: {} },
+      { bodyPart: '大腿', name: '輕微腿筋拉傷', severity: 'minor', recoveryDaysMin: 3, recoveryDaysMax: 7, recurrenceRate: 0.1, permanentDecline: { speed: -1 } },
+      { bodyPart: '腿筋', name: '腿筋拉傷', severity: 'moderate', recoveryDaysMin: 14, recoveryDaysMax: 28, recurrenceRate: 0.18, permanentDecline: { speed: -1, acceleration: -1 } },
+      { bodyPart: '膝蓋', name: '膝蓋半月板撕裂', severity: 'moderate', recoveryDaysMin: 21, recoveryDaysMax: 42, recurrenceRate: 0.15, permanentDecline: { speed: -1, lateralQuickness: -1 } },
+      { bodyPart: '腳踝', name: '高位腳踝扭傷', severity: 'moderate', recoveryDaysMin: 14, recoveryDaysMax: 35, recurrenceRate: 0.12, permanentDecline: { speed: -1 } },
+      { bodyPart: '肩膀', name: '肩膀脫臼', severity: 'moderate', recoveryDaysMin: 21, recoveryDaysMax: 42, recurrenceRate: 0.1, permanentDecline: { strength: -1 } },
+      { bodyPart: '腹股溝', name: '腹股溝拉傷', severity: 'moderate', recoveryDaysMin: 14, recoveryDaysMax: 28, recurrenceRate: 0.12, permanentDecline: { acceleration: -1 } },
+      { bodyPart: '手掌', name: '手掌骨折', severity: 'moderate', recoveryDaysMin: 28, recoveryDaysMax: 42, recurrenceRate: 0.08, permanentDecline: { hands: -1 } },
+      { bodyPart: '背部', name: '背部椎間盤突出', severity: 'moderate', recoveryDaysMin: 21, recoveryDaysMax: 42, recurrenceRate: 0.12, permanentDecline: { strength: -1 } },
+      { bodyPart: '膝蓋', name: '膝蓋十字韌帶撕裂', severity: 'major', recoveryDaysMin: 240, recoveryDaysMax: 300, recurrenceRate: 0.12, permanentDecline: { speed: -4, vertical: -4, acceleration: -3, lateralQuickness: -3 } },
+      { bodyPart: '阿基里斯腱', name: '阿基里斯腱斷裂', severity: 'major', recoveryDaysMin: 270, recoveryDaysMax: 330, recurrenceRate: 0.15, permanentDecline: { speed: -5, vertical: -5, acceleration: -4, lateralQuickness: -2 } },
+      { bodyPart: '髖關節', name: '髖關節手術', severity: 'major', recoveryDaysMin: 210, recoveryDaysMax: 270, recurrenceRate: 0.1, permanentDecline: { speed: -3, vertical: -3 } },
+      { bodyPart: '脛骨', name: '脛骨骨折', severity: 'major', recoveryDaysMin: 180, recoveryDaysMax: 240, recurrenceRate: 0.1, permanentDecline: { speed: -2, vertical: -2 } },
+    ],
   },
   draft: {
     // ---- 樂透（階段 6 第二波，見 src/lib/lottery.ts）----
@@ -869,6 +1178,25 @@ export const BALANCE = {
     summerLeagueDaysAfterSeasonEnd: 90,
     /** 夏季聯賽每隊打幾場（簡化版：用現有 sim 引擎打，無比賽畫面）。 */
     summerLeagueGames: 5,
+    /** 夏季聯賽參賽資格（階段 7，見 rookieContracts.ts isSummerLeagueEligible）：
+     * 只放新秀、第二年球員與邊緣年輕球員，主力絕不能出現（例：Wembanyama
+     * 96 分、22 歲，舊版「年齡 ≤24」會把他放進夏季聯賽）。
+     * - 本屆新秀（draftYear＝當屆選秀年）一律可參加（夏季聯賽的主體，
+     *   其新秀級距合約剩 4 年，不受 maxContractYearsRemaining 限制）；
+     * - 其餘者須同時滿足：年資 ≤ maxServiceYears（以 draftYear 計，
+     *   無 draftYear 者以 yearsInTeam 計）、合約剩餘 ≤ maxContractYearsRemaining
+     *   年（新秀級距合約第二年者剩 3 年，以「合約第 2 年內」認定，不在此限——
+     *   否則第二年首輪新秀會被自己的級距合約排除）、Overall < maxOverall
+     *   （低於先發水準；聯盟前 150 名門檻為 79，取 80 為界）。
+     * - 每隊名單：minSquadSize 人以下不參賽（舊版以最年輕者補滿到 8 人，
+     *   會把主力拉進來）；上限 maxSquadSize 人。 */
+    summerLeague: {
+      maxServiceYears: 3,
+      maxContractYearsRemaining: 2,
+      maxOverall: 80,
+      minSquadSize: 5,
+      maxSquadSize: 8,
+    },
     /** 夏季聯賽後球探誤差縮小：誤差半寬 × 此係數（打完夏季聯賽多看 5 場，
      * 誤差縮小 20%）。見 scouting.ts estimateProspect 的 summerLeagueShrink。 */
     summerLeagueErrorShrink: 0.8,

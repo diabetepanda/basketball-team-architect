@@ -51,7 +51,7 @@ import type { Contract, Player, Team } from '../types.ts';
 /** 簽約時可用的例外／空間種類（不含 rookieScale／twoWay／tenDay，那三種不在 Offer 內） */
 export type ExceptionKind =
   | 'capSpace' | 'fullMLE' | 'taxpayerMLE' | 'room' | 'minimum'
-  | 'bird' | 'earlyBird' | 'nonBird';
+  | 'bird' | 'earlyBird' | 'nonBird' | 'dpe';
 
 /** 報價（自由球員模組傳入 validateOffer） */
 export interface Offer {
@@ -62,6 +62,10 @@ export interface Offer {
   exception: ExceptionKind;
   playerOption?: boolean;
   teamOption?: boolean;
+  /** 階段 7：用傷病特例（DPE）簽約時，指定要使用的特例 id
+   * （見 injuries.ts DisabledPlayerException；未指定時 validateOffer
+   * 對 dpe 例外直接擋下）。 */
+  dpeId?: string;
 }
 
 export type BirdRights = 'full' | 'early' | 'nonBird' | 'none';
@@ -431,7 +435,7 @@ export function teamPayroll(
  *   （fail closed），呼叫端須補傳 birdRights。舊版只在目標仍在該隊名單內
  *   時檢查，自由球員的 Bird 報價一律放行，是已知漏洞（見 phase4-design.md）。 */
 export function validateOffer(
-  ctx: { team: Team; players: Player[]; seasonYear: number; targetPlayer?: Player; capHolds?: number; birdRights?: BirdRights; phase?: 'offseason' | 'regular' },
+  ctx: { team: Team; players: Player[]; seasonYear: number; targetPlayer?: Player; capHolds?: number; birdRights?: BirdRights; phase?: 'offseason' | 'regular'; dpe?: { id: string; amount: number } },
   offer: Offer,
 ): OfferValidation {
   const violations: string[] = [];
@@ -487,10 +491,11 @@ export function validateOffer(
     taxpayerMLE: 2,
     room: 3,
     minimum: 2,
+    dpe: BALANCE.injury.dpeMaxYears,
   };
   const excMax = exceptionMaxYears[offer.exception];
   if (typeof excMax === 'number' && offer.years > excMax) {
-    const label = offer.exception === 'fullMLE' ? '全額中產' : offer.exception === 'taxpayerMLE' ? '縮水中產' : offer.exception === 'room' ? '空間中產' : '底薪';
+    const label = offer.exception === 'fullMLE' ? '全額中產' : offer.exception === 'taxpayerMLE' ? '縮水中產' : offer.exception === 'room' ? '空間中產' : offer.exception === 'dpe' ? '傷病特例（DPE）' : '底薪';
     violations.push(`年限超過上限：報價 ${offer.years} 年，${label}合約最多 ${excMax} 年`);
   }
 
@@ -560,6 +565,19 @@ export function validateOffer(
     if (firstYear > min) {
       violations.push(
         `底薪超過上限：報價首年 ${fmt(firstYear)}，${yos === null ? '底薪最高為' : `年資 ${yos} 年的底薪為`} ${fmt(min)}`,
+      );
+    }
+  } else if (offer.exception === 'dpe') {
+    // 階段 7：傷病特例（DPE）簽約——須由呼叫端傳入 ctx.dpe（該筆特例的
+    // id 與剩餘額度，見 freeAgency.submitOffer）；首年年薪不得超過額度，
+    // 且不得超過稅線限制（DPE 不受超稅限制，與全額中產不同）。
+    if (!ctx.dpe) {
+      violations.push(
+        '傷病特例（DPE）簽約須指定特例：呼叫端須傳入 ctx.dpe（特例 id 與額度），未傳入者無法驗證',
+      );
+    } else if (firstYear > ctx.dpe.amount) {
+      violations.push(
+        `傷病特例（DPE）額度不足：報價首年 ${fmt(firstYear)}，特例 ${ctx.dpe.id} 額度為 ${fmt(ctx.dpe.amount)}（用 DPE 簽約者年薪不得超過額度）`,
       );
     }
   } else if (offer.exception === 'bird' || offer.exception === 'earlyBird' || offer.exception === 'nonBird') {

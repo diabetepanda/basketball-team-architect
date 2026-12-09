@@ -28,6 +28,7 @@
 import { BALANCE } from '../config.ts';
 import type { DraftPick, DraftPickProtection, League, Player, Position, Team } from '../types.ts';
 import { expectedSalary } from './freeAgency.ts';
+import { injuryHistoryDiscount } from './injuries.ts';
 import { playerCurrentSalary, playerYearsRemaining } from './salary.ts';
 import { contractCurrentSalary, findContract } from './personnelUtil.ts';
 
@@ -124,9 +125,12 @@ export function ageFactor(age: number): number {
   return Math.max(V.ageFloor, f);
 }
 
-/** 傷病風險係數（簡化版，階段 7 接真實傷病模型）：
- * durability 能力值＋上季出賽場次（stats2025_26.gp）＋當前受傷狀態；
- * 年齡造成的衰退已由年齡曲線處理，此處不再重複扣。 */
+/** 傷病風險係數（階段 7，接真實傷病模型）：
+ * durability 能力值＋上季出賽場次（stats2025_26.gp）＋當前受傷狀態，
+ * 再 × 傷病史折扣（injuries.ts injuryHistoryDiscount：每 1 次舊傷輕傷
+ * ×0.99、中傷 ×0.96、重傷 ×0.88，下限 0.5）；年齡造成的衰退已由
+ * 年齡曲線處理，此處不再重複扣。無傷病史者折扣為 1.0，舊測試與舊
+ * 經濟數字不受影響。 */
 export function injuryRiskFactor(player: Player): number {
   const inj = V.injury;
   let f = 1;
@@ -140,6 +144,7 @@ export function injuryRiskFactor(player: Player): number {
     else if (gp < inj.gamesPlayedMid) f *= inj.gamesPlayedMidFactor;
   }
   if (player.health === 'injured' || player.injury !== null) f *= inj.currentInjuryFactor;
+  f *= injuryHistoryDiscount(player);
   return f;
 }
 

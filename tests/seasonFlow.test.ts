@@ -328,7 +328,9 @@ test('applySimulatedGames（season.ts 擴充）：寫回比賽、推日期、重
 
 test('advanceDay：推進一天、打比賽、寫回、更新排名與階段', () => {
   const league = buildMiniLeague('2026-10-20');
-  const r = advanceDay(league, createRng(7));
+  // 階段 7：小聯盟 g1 會讓 T1 球員受傷、觸發 injury 暫停；本測試測的是
+  // 推進／寫回／排名本身，故關掉受傷暫停（受傷暫停另見 injuries.test.ts）。
+  const r = advanceDay(league, createRng(7), { pauseOnInjury: false });
   assert.equal(r.played.length, 1);
   assert.equal(r.played[0].id, 'g1');
   assert.equal(r.stoppedEarly, false);
@@ -341,9 +343,28 @@ test('advanceDay：推進一天、打比賽、寫回、更新排名與階段', (
   assert.deepEqual(r.reachedEvent, { date: '2026-10-21', name: '例行賽開幕' });
 });
 
+test('階段 7：玩家球隊有人受傷時 advanceDay 自動暫停（pauseReason=injury），通知含傷病名稱與預計復出日', () => {
+  const league = buildMiniLeague('2026-10-20');
+  const r = advanceDay(league, createRng(7));
+  assert.equal(r.played.length, 1);
+  assert.equal(r.pauseReason, 'injury');
+  assert.match(r.pauseDetail ?? '', /你的球隊有人受傷/);
+  assert.match(r.pauseDetail ?? '', /預計 .* 復出/);
+  // 受傷者已掛上 injury、下一場輪替排除他
+  const injured = league.players.filter((p) => p.injury);
+  assert.ok(injured.length >= 1);
+  assert.ok(injured.every((p) => p.teamId === 'T1'));
+  // pauseOnInjury=false 時只寫入不暫停
+  const league2 = buildMiniLeague('2026-10-20');
+  const r2 = advanceDay(league2, createRng(7), { pauseOnInjury: false });
+  assert.equal(r2.pauseReason, null);
+  assert.ok(league2.players.some((p) => p.injury));
+});
+
 test('advanceWeek：推進一週（7 天），打完當週比賽', () => {
   const league = buildMiniLeague('2026-10-20');
-  const r = advanceWeek(league, createRng(7));
+  // 階段 7：同上，關掉受傷暫停（受傷暫停另見 injuries.test.ts）。
+  const r = advanceWeek(league, createRng(7), { pauseOnInjury: false });
   assert.equal(r.played.length, 4); // g1–g4 在 10/21–10/24
   assert.equal(r.pausedAt, '2026-10-27');
   assert.equal(r.pauseReason, null);
@@ -352,7 +373,8 @@ test('advanceWeek：推進一週（7 天），打完當週比賽', () => {
 
 test('advanceToDate：推進到指定日期（含當天），目標已過則不推進', () => {
   const league = buildMiniLeague('2026-10-20');
-  const r = advanceToDate(league, '2026-10-23', createRng(7));
+  // 階段 7：同上，關掉受傷暫停（受傷暫停另見 injuries.test.ts）。
+  const r = advanceToDate(league, '2026-10-23', createRng(7), { pauseOnInjury: false });
   assert.equal(r.played.length, 3);
   assert.deepEqual(r.played.map((g) => g.id), ['g1', 'g2', 'g3']);
   assert.equal(league.season.currentDate, '2026-10-23');
@@ -365,38 +387,40 @@ test('advanceToDate：推進到指定日期（含當天），目標已過則不�
 test('advanceToNextEvent：依序停在開幕→交易截止日→明星賽週末→例行賽最後一天→等待季後賽模組', () => {
   const league = buildMiniLeague('2026-10-20');
   const rng = createRng(7);
+  // 階段 7：同上，關掉受傷暫停（受傷暫停另見 injuries.test.ts）。
+  const opts = { pauseOnInjury: false } as const;
 
-  const r1 = advanceToNextEvent(league, rng);
+  const r1 = advanceToNextEvent(league, rng, opts);
   assert.deepEqual(r1.reachedEvent, { date: '2026-10-21', name: '例行賽開幕' });
   assert.equal(league.season.currentDate, '2026-10-21');
   assert.equal(r1.pauseReason, null);
 
   // 交易截止日：先在前一天（02-07）自動暫停，再呼叫一次才到截止日當天
-  const r2 = advanceToNextEvent(league, rng);
+  const r2 = advanceToNextEvent(league, rng, opts);
   assert.deepEqual(r2.reachedEvent, { date: '2027-02-08', name: '交易截止日' });
   assert.equal(r2.reminder, 'tradeDeadlineTomorrow'); // 02-07 推進時提醒過
   assert.equal(r2.pauseReason, 'tradeDeadlineReminder');
   assert.equal(r2.pausedAt, '2027-02-07');
   assert.equal(league.season.currentDate, '2027-02-07');
 
-  const r2b = advanceToNextEvent(league, rng);
+  const r2b = advanceToNextEvent(league, rng, opts);
   assert.deepEqual(r2b.reachedEvent, { date: '2027-02-08', name: '交易截止日' });
   assert.equal(league.season.currentDate, '2027-02-08');
   assert.equal(league.season.phase, 'tradeDeadline');
   assert.equal(r2b.pauseReason, null);
 
-  const r3 = advanceToNextEvent(league, rng);
+  const r3 = advanceToNextEvent(league, rng, opts);
   assert.deepEqual(r3.reachedEvent, { date: '2027-02-12', name: '明星賽週末' });
   assert.equal(league.season.currentDate, '2027-02-12');
   assert.equal(league.season.phase, 'allStar');
 
-  const r4 = advanceToNextEvent(league, rng);
+  const r4 = advanceToNextEvent(league, rng, opts);
   assert.deepEqual(r4.reachedEvent, { date: '2027-04-11', name: '例行賽最後一天' });
   assert.equal(r4.pauseReason, 'seasonEnd');
   assert.equal(league.season.currentDate, '2027-04-11');
 
   // 沒有季後賽程：不再推進空日子，直接回報等待接線
-  const r5 = advanceToNextEvent(league, rng);
+  const r5 = advanceToNextEvent(league, rng, opts);
   assert.equal(r5.pauseReason, 'waitingForPlayoffs');
   assert.equal(r5.played.length, 0);
   assert.equal(league.season.currentDate, '2027-04-11');
@@ -404,13 +428,13 @@ test('advanceToNextEvent：依序停在開幕→交易截止日→明星賽週�
 
 test('advanceToSeasonEnd：推進到例行賽最後一天並停下（中途先在交易截止日前一天自動暫停，再呼叫繼續）', () => {
   const league = buildMiniLeague('2026-10-20');
-  const r1 = advanceToSeasonEnd(league, createRng(7));
+  const r1 = advanceToSeasonEnd(league, createRng(7), { pauseOnInjury: false });
   assert.equal(r1.pauseReason, 'tradeDeadlineReminder');
   assert.equal(r1.pausedAt, '2027-02-07');
   assert.equal(league.season.currentDate, '2027-02-07');
   assert.equal(r1.played.length, 4); // 小聯盟 4 場都在第一段推進內打完
 
-  const r = advanceToSeasonEnd(league, createRng(7));
+  const r = advanceToSeasonEnd(league, createRng(7), { pauseOnInjury: false });
   assert.equal(r.pauseReason, 'seasonEnd');
   assert.equal(r.pausedAt, '2027-04-11');
   assert.deepEqual(r.reachedEvent, { date: '2027-04-11', name: '例行賽最後一天' });
@@ -419,7 +443,7 @@ test('advanceToSeasonEnd：推進到例行賽最後一天並停下（中途先�
 
   // 不想中途停時傳 stopOnTradeDeadlineReminder:false，可一次推到底
   const league2 = buildMiniLeague('2026-10-20');
-  const r2 = advanceToSeasonEnd(league2, createRng(7), { stopOnTradeDeadlineReminder: false });
+  const r2 = advanceToSeasonEnd(league2, createRng(7), { stopOnTradeDeadlineReminder: false, pauseOnInjury: false });
   assert.equal(r2.pauseReason, 'seasonEnd');
   assert.equal(r2.pausedAt, '2027-04-11');
   assert.equal(r2.reminder, 'tradeDeadlineTomorrow');
@@ -428,7 +452,7 @@ test('advanceToSeasonEnd：推進到例行賽最後一天並停下（中途先�
 test('shouldStop 回呼：推進中可停止，回傳 stoppedEarly', () => {
   const league = buildMiniLeague('2026-10-20');
   let checks = 0;
-  const r = advanceWeek(league, createRng(7), { shouldStop: () => ++checks >= 3 });
+  const r = advanceWeek(league, createRng(7), { shouldStop: () => ++checks >= 3, pauseOnInjury: false });
   assert.equal(r.stoppedEarly, true);
   assert.equal(r.played.length, 2); // 只推進 2 天（10/21、10/22）
   assert.equal(r.pausedAt, '2026-10-22');
@@ -438,7 +462,7 @@ test('shouldStop 回呼：推進中可停止，回傳 stoppedEarly', () => {
   // advanceToDate 也吃 shouldStop
   const league2 = buildMiniLeague('2026-10-20');
   let c2 = 0;
-  const r2 = advanceToDate(league2, '2026-10-24', createRng(7), { shouldStop: () => ++c2 >= 2 });
+  const r2 = advanceToDate(league2, '2026-10-24', createRng(7), { shouldStop: () => ++c2 >= 2, pauseOnInjury: false });
   assert.equal(r2.stoppedEarly, true);
   assert.equal(r2.played.length, 1);
   assert.equal(league2.season.currentDate, '2026-10-21');
@@ -478,7 +502,7 @@ test('停止推進：simulateUntil 中途停止，停在當天結束、比賽完
 test('停止推進：advanceToDate 中途停止，停在當天結束、狀態可存檔、可繼續推進', () => {
   const league = buildMiniLeague('2026-10-20');
   let checks = 0;
-  const r = advanceToDate(league, '2026-10-24', createRng(7), { shouldStop: () => ++checks >= 3 });
+  const r = advanceToDate(league, '2026-10-24', createRng(7), { shouldStop: () => ++checks >= 3, pauseOnInjury: false });
   assert.equal(r.stoppedEarly, true);
   assert.equal(r.pauseReason, null);
   assert.equal(r.pausedAt, '2026-10-22');
@@ -493,7 +517,7 @@ test('停止推進：advanceToDate 中途停止，停在當天結束、狀態可
   assert.equal(wins, finals.length, 'standings 快取勝場總和應等於已打場數');
 
   // 可繼續推進到原目標
-  const r2 = advanceToDate(league, '2026-10-24', createRng(7));
+  const r2 = advanceToDate(league, '2026-10-24', createRng(7), { pauseOnInjury: false });
   assert.equal(r2.stoppedEarly, false);
   assert.equal(league.season.currentDate, '2026-10-24');
   assert.ok(league.games.every((g) => g.status === 'final'));

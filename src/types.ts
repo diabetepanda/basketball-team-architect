@@ -85,6 +85,56 @@ export interface Injury {
   gamesMissed: number;
   /** 重傷永久影響：復出後哪些能力永久 -N，階段 7 用 */
   permanentEffect: Partial<Record<RatingKey, number>>;
+  /** 階段 7 新增：受傷部位（例：腳踝、膝蓋、阿基里斯腱） */
+  bodyPart: string;
+  /** 階段 7 新增：傷病名稱（例：腳踝扭傷、膝蓋十字韌帶撕裂） */
+  injuryName: string;
+  /** 階段 7 新增：復出時復發機率（0–1；見 injuries.ts recoverInjury） */
+  recurrenceRate: number;
+  /** 階段 7 新增：是否賽季報銷（預計復出日在本季例行賽結束日之後） */
+  isSeasonEnding: boolean;
+}
+
+/** 歷次傷病摘要（階段 7，Player.injuryHistory 的一筆；輕量存檔用，
+ * 只留摘要、不留完整 Injury 物件）。 */
+export interface InjuryHistoryEntry {
+  bodyPart: string;
+  injuryName: string;
+  severity: InjurySeverity;
+  gamesMissed: number;
+  /** 復出時實際套用的永久下降（能力值 −N；無下降為空物件） */
+  permanentDecline: Partial<Record<RatingKey, number>>;
+  /** 受傷賽季（開季年，例：2026）與受傷日期，供風險與退休機率判定新舊用 */
+  seasonYear: number;
+  date: string; /** YYYY-MM-DD */
+}
+
+/** 傷病特例（Disabled Player Exception，DPE；階段 7）：
+ * 球員重傷且預計缺席到賽季結束時球隊可申請，金額 = min(受傷球員年薪 50%，
+ * 全額中產 fullMLE)；只能簽約或交易換來一名球員，每筆特例只能用一次。 */
+export interface DisabledPlayerException {
+  id: string;
+  teamId: string;
+  playerId: string;
+  /** 受傷球員的傷病 id（申請當下的傷病） */
+  injuryId: string;
+  amount: number; /** 剩餘可用額度（USD）；用掉即 used=true，不做部分消耗 */
+  createdDate: string; /** YYYY-MM-DD：申請日 */
+  expiryDate: string; /** YYYY-MM-DD：申請日＋BALANCE.injury.dpeExpiryDays */
+  used: boolean;
+}
+
+/** 傷病通知（階段 7，League.injuryNotices 的一筆）：其他球隊重大傷病
+ * （中傷以上）的資訊事件列表資料結構，供 UI 的資訊事件列表顯示；
+ * 自家球隊受傷走 seasonFlow 的 pauseReason='injury' 暫停通知，不進此表。 */
+export interface InjuryNotice {
+  id: string;
+  date: string; /** YYYY-MM-DD */
+  teamId: string;
+  playerId: string;
+  injuryName: string;
+  severity: InjurySeverity;
+  expectedReturnOn: string | null;
 }
 
 export interface Contract {
@@ -134,7 +184,7 @@ export interface Contract {
   /** 簽約時使用的例外；null = 例外未知（舊存檔／匯入資料） */
   signingException:
     | 'capSpace' | 'fullMLE' | 'taxpayerMLE' | 'room' | 'minimum'
-    | 'bird' | 'earlyBird' | 'nonBird' | 'rookieScale' | 'twoWay' | 'tenDay' | null;
+    | 'bird' | 'earlyBird' | 'nonBird' | 'rookieScale' | 'twoWay' | 'tenDay' | 'dpe' | null;
   /** Bird 權利種類：full = 連續在隊 ≥3 年、early = 2 年、nonBird = 1 年、none = 無 */
   birdRights: 'full' | 'early' | 'nonBird' | 'none';
   /** 連續在隊年數（與 Player.yearsInTeam 同步） */
@@ -172,11 +222,38 @@ export interface Player {
   satisfaction: number; /** 0–100：上場時間、角色、球隊表現、合約綜合 */
   injury: Injury | null;
   coachRelationship: number; /** -100–100，負值 = 不合 */
-  trainingFocus: RatingKey | 'balanced' | null;
+  /** 訓練重點（階段 7）：'shooting'|'playmaking'|'defense'|'rebounding'|
+   * 'conditioning'|'inside'|'balanced'；只改成長方向，不改總量上限。
+   * 舊版型別為 RatingKey | 'balanced' | null（階段 1 預留，從未寫入非 null 值），
+   * 階段 7 起改為 TrainingFocus，舊存檔的 null 沿用、舊的 RatingKey 值
+   * （若有）由 training.ts 的 focusRatingKeys 退回 'balanced' 處理。 */
+  trainingFocus: TrainingFocus | null;
+  /** 訓練強度（階段 7）：'light'|'normal'|'high'；缺失時視為 'normal'。 */
+  trainingIntensity?: TrainingIntensity;
+  /** 每季成長紀錄（階段 7，輕量：只存 Overall 變化與主因；只留最近 5 季）。 */
+  growthHistory?: GrowthSeasonRecord[];
+  /** 傷病史次數（階段 7）：生涯受傷次數（Injury 紀錄的計數）；缺失時視為 0。
+   * 傷病模組接手後由其維護；成長／退休只讀此數。 */
+  injuryHistoryCount?: number;
+  /** 真實潛力上限（階段 7，隱藏）：新秀由 DraftProspect.truePotentialCeiling
+   * 轉入；真實球員無此欄位（以 Player.potential 為上限）。
+   * 絕不能進玩家可見視圖（沿用階段 6 資訊隱藏做法，潛力顯示一律用
+   * Player.potential 估計值＋potentialRange 區間）。 */
+  truePotentialCeiling?: number;
+  /** 隱藏特質（階段 7）：新秀由 DraftProspect.hiddenTraits 轉入；成長曲線／
+   * 工作態度／傷病傾向的依據。絕不進玩家可見視圖。 */
+  hiddenTraits?: ProspectTrait[];
+  /** 已退休（階段 7）：退休判定後設為 true，球員留在聯盟內供生涯查詢，
+   * 不再進名單／市場／成長結算。 */
+  retired?: boolean;
+  /** 退休賽季（開季年；retired 為 true 時才有）。 */
+  retiredSeason?: number;
   targetMinutes: number; /** 目標上場時間 */
   isUntouchable: boolean; /** 玩家標記「不可觸碰」（階段 5 交易用） */
   /** 掛上交易名單（階段 5 交易用）：AI 主動提案與估價時優先考慮此球員 */
   onTradeBlock?: boolean;
+  /** 歷次傷病摘要（階段 7，見 InjuryHistoryEntry；舊存檔缺失時視為空陣列） */
+  injuryHistory?: InjuryHistoryEntry[];
   /** 2025-26 真實場均數據（名單匯入時帶入；遊戲內只供傾向推算等參考用） */
   stats2025_26?: SeasonStats | null;
   /** 出手傾向（見 PlayerTendencies）；無此欄位時模擬端即時補算 */
@@ -364,6 +441,12 @@ export interface TradeProposal {
   toPicks: string[];
   fromTpeId?: string | null;
   toTpeId?: string | null;
+  /** 階段 7：用傷病特例（DPE）換入球員（特例 id；DPE 只能吸收一名換入
+   * 球員的薪資，且該球員薪資不得超過特例額度，見 trade.ts validateTrade）。
+   * fromDpeId＝fromTeam 用 DPE 吸收 toTeam 送來的第一名球員；
+   * toDpeId 反之。 */
+  fromDpeId?: string | null;
+  toDpeId?: string | null;
   /** 階段 6 第二波：交易未簽約新秀的簽約權（playerIds；該球員須以
    * draftRights 持有於出讓方、teamId 為 null，見 trade.ts validateTrade）。
    * 簽約權無薪資、不佔名單；價值按順位與球探評估算（見 valuation.ts
@@ -433,13 +516,45 @@ export interface ScoutState {
 }
 
 // ------------------------------------------------------------------ 職員
-export type StaffRole = 'headCoach' | 'assistantCoach' | 'cfo' | 'gm' | 'scout' | 'trainer';
+/** 訓練重點（階段 7，見 src/lib/training.ts）：只改成長方向，不改總量上限。 */
+export type TrainingFocus = 'shooting' | 'playmaking' | 'defense' | 'rebounding' | 'conditioning' | 'inside' | 'balanced';
+/** 訓練強度（階段 7）：成長乘數與受傷係數見 BALANCE.training。 */
+export type TrainingIntensity = 'light' | 'normal' | 'high';
+
+/** 單季成長紀錄（輕量：只存 Overall 變化與主因，見 Player.growthHistory）。 */
+export interface GrowthSeasonRecord {
+  season: number;
+  overallDelta: number;
+  reason: GrowthReason;
+}
+
+/** 成長主因（見 src/lib/growth.ts）：年齡／訓練／上場時間／傷病／bust／breakout／衰退。 */
+export type GrowthReason = 'age' | 'training' | 'minutes' | 'injury' | 'bust' | 'breakout' | 'decline';
+
+/** 單季成長報告的一筆摘要（見 League.growthReports）：只存摘要數字。 */
+export interface GrowthReportEntry {
+  playerId: string;
+  overallDelta: number;
+  /** 各能力變化前 3 項（變化絕對值最大者，[能力鍵, 變化點數]）。 */
+  topChanges: Array<[RatingKey, number]>;
+  reason: GrowthReason;
+}
+
+/** 單季成長報告（按季存，供校準頁與訓練頁讀取）。 */
+export interface GrowthSeasonReport {
+  season: number;
+  entries: GrowthReportEntry[];
+}
 export interface Staff {
   id: string; teamId: string | null;
   name: string; role: StaffRole;
   salary: number; /** 年薪 USD */
   skills: Record<string, StaffGrade>; /** 依 role 而定，例：headCoach={offense, defense, potential}；trainer 欄位先留空物件，階段 8 補 */
   potential: StaffGrade;
+  /** 階段 7 預留（階段 8 才接）：主教練成長加成（乘數，現階段固定 1.0 中性）；
+   * 訓練員受傷加成（乘數，現階段固定 1.0 中性——值越小受傷越少，見 training.ts）。 */
+  coachGrowthBonus?: number;
+  trainerInjuryBonus?: number;
 }
 
 // ------------------------------------------------------------------ 比賽 / 賽季
@@ -607,9 +722,11 @@ export interface PlayerCareerSeason {
 }
 
 // ------------------------------------------------------------------ 交易 / 歷史
+export type TransactionType = 'trade' | 'signing' | 'waive' | 'buyout' | 'draft' | 'extension' | 'retirement';
+
 export interface Transaction {
   id: string; date: string; season: number;
-  type: 'trade' | 'signing' | 'waive' | 'buyout' | 'draft' | 'extension';
+  type: TransactionType;
   teamIds: string[];
   playerIds: string[];
   pickIds: string[];
@@ -682,6 +799,16 @@ export interface League {
   /** 階段 6 第二波：歷屆選秀結果（只含球探估計值，不含真實值；
    * 見 src/lib/draft.ts DraftResult）。 */
   draftHistory?: DraftResult[];
+  /** 階段 7：按季成長報告（只存摘要：playerId、overallDelta、各能力變化
+   * 前 3 項、主因；|overallDelta| < BALANCE.growth.reportMinAbsDelta 者不存。
+   * 供校準頁與訓練頁讀取；存檔壓縮見 rollover.ts）。 */
+  growthReports?: GrowthSeasonReport[];
+  /** 階段 7：傷病特例（DPE）清單（見 DisabledPlayerException）；
+   * 舊存檔缺失時視為空陣列。 */
+  disabledPlayerExceptions?: DisabledPlayerException[];
+  /** 階段 7：其他球隊重大傷病的資訊事件列表（見 InjuryNotice）；
+   * 舊存檔缺失時視為空陣列。 */
+  injuryNotices?: InjuryNotice[];
 }
 
 /** 樂透參賽隊伍（階段 6 第二波，見 src/lib/lottery.ts）：
@@ -738,6 +865,10 @@ export interface DraftPickResult {
   estimatedOverall: number;
   overallRange: [number, number];
   estimatedPotential: number;
+  /** 潛力估計的整數區間（中心＝estimatedPotential；階段 7 補上，與
+   * scouting.ts 的 signedRookieAbilityView／PublicProspectView 同格式，
+   * 選秀結果頁與其他頁面一致顯示「估計值（範圍）」）。 */
+  potentialRange: [number, number];
   source: DraftProspect['source'];
   dataSource: 'real' | 'estimated';
 }

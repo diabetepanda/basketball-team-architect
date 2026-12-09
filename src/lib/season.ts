@@ -26,6 +26,7 @@ import { computeStandings } from './standings.ts';
 import type { Game, League, Player, Team } from '../types.ts';
 import type { Rng } from './rng.ts';
 import type { RotationPlan } from './sim.ts';
+import type { GameInjury } from './injuries.ts';
 
 /** YYYY-MM-DD 加減天數（用 UTC 避開時區問題） */
 export function addDays(dateStr: string, days: number): string {
@@ -65,11 +66,25 @@ function findTeam(league: League, teamId: string): Team {
   return team;
 }
 
+/** 階段 7：當日比賽的詳細結果（played＋本日比賽中受傷清單）。
+ * simulateDay 為舊介面（只回傳 played），新流程用 simulateDayDetailed。 */
+export interface DayResult {
+  played: Game[];
+  injuries: GameInjury[];
+}
+
 export function simulateDay(league: League, date: string, rng: Rng): Game[] {
+  return simulateDayDetailed(league, date, rng).played;
+}
+
+/** 階段 7：當日比賽＋傷病（比賽中受傷判定開啟，見 sim.ts；傷病亂數
+ * 以 gameId＋日期派生，不動主模擬亂數流）。 */
+export function simulateDayDetailed(league: League, date: string, rng: Rng): DayResult {
   const todays = gamesOnDate(league.games, date).filter((g) => g.status === 'scheduled');
-  if (todays.length === 0) return [];
+  if (todays.length === 0) return { played: [], injuries: [] };
 
   const played: Game[] = [];
+  const injuries: GameInjury[] = [];
   for (const scheduled of todays) {
     const homeTeam = findTeam(league, scheduled.homeTeamId);
     const awayTeam = findTeam(league, scheduled.awayTeamId);
@@ -96,10 +111,11 @@ export function simulateDay(league: League, date: string, rng: Rng): Game[] {
         isBackToBack: isBackToBack(league.games, awayTeam.id, date),
       },
     };
-    const result = simulateGame(input, rng, { includePlayByPlay: false });
+    const result = simulateGame(input, rng, { includePlayByPlay: false, injuries: true });
     if (!result || typeof result !== 'object' || !result.game) {
       throw new Error(`推進失敗：simulateGame 未回傳比賽結果（${scheduled.id}）`);
     }
+    injuries.push(...result.injuries);
     // 以排定比賽的身分欄位為準；events 固定清空（快速模擬不存逐回合文字）
     played.push({
       ...scheduled,
@@ -118,7 +134,7 @@ export function simulateDay(league: League, date: string, rng: Rng): Game[] {
       events: [],
     });
   }
-  return played;
+  return { played, injuries };
 }
 
 /**
@@ -133,7 +149,7 @@ export function simulateUntil(
   endDate: string,
   rng: Rng,
   shouldStop?: () => boolean,
-  onDay?: (date: string) => void,
+  onDay?: (date: string, played?: Game[], injuries?: GameInjury[]) => void,
 ): { played: Game[]; stoppedEarly: boolean; lastDate: string } {
   const played: Game[] = [];
   let stoppedEarly = false;
@@ -144,13 +160,16 @@ export function simulateUntil(
       stoppedEarly = true;
       break;
     }
-    played.push(...simulateDay(league, cursor, rng));
+    // 階段 7：用詳細版（帶傷病清單），onDay 收到當天比賽＋傷病；
+    // 舊鉤子只看 date 參數，不受影響。
+    const day = simulateDayDetailed(league, cursor, rng);
+    played.push(...day.played);
     lastDate = cursor;
     // 每日鉤子（階段 5 整合：交易定期掃描、讓渡每日結算等流程層工作由此觸發；
     // 在當天比賽模擬完、寫回前呼叫——鉤子內的操作（交易／認領）會影響之後
     // 幾天的比賽名單，呼叫端須傳明確的 date，不得依賴 league.season.currentDate，
     // 因為 runFullSeason 是整段模擬完才一次寫回 currentDate）。
-    onDay?.(cursor);
+    onDay?.(cursor, day.played, day.injuries);
     cursor = addDays(cursor, 1);
   }
   return { played, stoppedEarly, lastDate };

@@ -39,7 +39,13 @@ function canPlayPosition(p: Player, pos: Position): boolean {
  */
 export function defaultRotation(players: Player[]): RotationPlan {
   // 階段 6 第二波：下放發展聯盟者（gLeagueAssigned）不進輪替（仍佔名單與薪資）。
-  const eligible = players.filter((p) => !p.gLeagueAssigned);
+  // 階段 7：受傷者（health='injured' 或 injury 非空）也不進輪替。
+  // 注意：真實名單球員的 injury 為 undefined（非 null），須用 == null 同時
+  // 覆蓋 null／undefined，否則全部真實球員都會被排除、輪替為空（階段 7 修復
+  // 工作員補：此為協調員 injury 模組的寫法問題，見 growth.ts:115 的正確寫法）。
+  const eligible = players.filter(
+    (p) => !p.gLeagueAssigned && p.health !== 'injured' && p.injury == null,
+  );
   const sorted = [...eligible].sort(byOverallDesc);
   const used = new Set<string>();
   const starters: string[] = [];
@@ -204,4 +210,114 @@ export function validateTargetMinutes(
 /** 查某球員在輪替計畫中的目標分鐘；不在輪替內為 0。 */
 export function minutesForPlayer(plan: RotationPlan, playerId: string): number {
   return plan.targetMinutes[playerId] ?? 0;
+}
+
+/**
+ * 傷病遞補輪替（階段 7）：把 plan 中受傷（或 includeIds 以外）的球員移除，
+ * 空出的先發位置由剩餘球員依 Overall 遞補（先按原先發位置、再按 Overall），
+ * 空出的分鐘按 Overall 權重比例重分配給留下的輪替球員，總和仍為 240。
+ * 合格球員不足 5 人時回傳原計畫（避免小聯盟測試崩潰；呼叫端須檢查）。
+ *
+ * @param plan 原輪替計畫
+ * @param players 該隊全部球員（用於找遞補者；受傷者以 health/injury 判定）
+ * @param includeIds 額外納入的球員 id（例如帶傷上陣的輕傷球員；預設不納入）
+ */
+export function rotationWithoutInjured(
+  plan: RotationPlan,
+  players: Player[],
+  includeIds: string[] = [],
+  opts: { benchSize?: number; excludeIds?: string[] } = {},
+): RotationPlan {
+  const benchSize = opts.benchSize ?? 5;
+  // 階段 7：季後賽系列賽內的本地傷病名單（playoffs.ts 的 injuredSoFar：
+  // 聯盟物件未改、故 health／injury 旗標看不出來，以 id 明確排除）。
+  const exclude = new Set(opts.excludeIds ?? []);
+  const include = new Set(includeIds);
+  const byId = new Map(players.map((p) => [p.id, p]));
+  const isOut = (id: string): boolean => {
+    if (include.has(id)) return false;
+    if (exclude.has(id)) return true;
+    const p = byId.get(id);
+    if (!p) return true;
+    return p.health === 'injured' || p.injury != null || p.gLeagueAssigned === true;
+  };
+  const remainingStarters = plan.starters.filter((id) => !isOut(id));
+  const remainingBench = plan.benchOrder.filter((id) => !isOut(id));
+  const used = new Set([...remainingStarters, ...remainingBench]);
+  const outside = [...players]
+    .filter((p) => !used.has(p.id) && !isOut(p.id))
+    .sort(byOverallDesc);
+  // 先發不足 5 人：先從替補提拔（按原替補順序），再由名單外依 Overall 遞補
+  const starters = [...remainingStarters];
+  const benchPool = [...remainingBench];
+  while (starters.length < 5 && benchPool.length > 0) {
+    const promoted = benchPool.shift()!;
+    starters.push(promoted);
+    used.add(promoted);
+  }
+  for (const c of outside) {
+    if (starters.length >= 5) break;
+    starters.push(c.id);
+    used.add(c.id);
+  }
+  if (starters.length < 5) return plan;
+  // 替補補到 benchSize 人（例行賽 5 人、季後賽 3 人）：先留原替補，
+  // 再由名單外依 Overall 遞補
+  const benchOrder = [...benchPool];
+  for (const c of outside) {
+    if (benchOrder.length >= benchSize) break;
+    if (used.has(c.id)) continue;
+    benchOrder.push(c.id);
+    used.add(c.id);
+  }
+  const rotationIds = [...starters, ...benchOrder];
+  const targetMinutes = allocateMinutes(
+    rotationIds.map((id) => ({
+      id,
+      starter: starters.includes(id),
+      overall: byId.get(id)?.overall ?? 0,
+    })),
+  );
+  return { starters, benchOrder, targetMinutes };
+}
+
+/**
+ * 帶傷上陣分鐘上限（階段 7）：把 plan 中指定球員的目標分鐘夾到上限
+ * （見 BALANCE.injury.playThrough.minutesCap），多出來的分鐘按 Overall
+ * 權重比例分給其他輪替球員，總和仍為 240；上限內者不動。
+ */
+export function applyMinutesCap(
+  plan: RotationPlan,
+  caps: Record<string, number>,
+  players: Player[],
+): RotationPlan {
+  const byId = new Map(players.map((p) => [p.id, p]));
+  const targetMinutes: Record<string, number> = { ...plan.targetMinutes };
+  let freed = 0;
+  for (const [id, cap] of Object.entries(caps)) {
+    const cur = targetMinutes[id];
+    if (cur === undefined || cur <= cap) continue;
+    freed += cur - cap;
+    targetMinutes[id] = cap;
+  }
+  if (freed <= 0) return { ...plan, targetMinutes };
+  const others = Object.keys(targetMinutes).filter((id) => !(id in caps) || targetMinutes[id] < (caps[id] ?? Infinity));
+  // 依 Overall 權重分掉空出的分鐘（最大餘數法取整）
+  const weights = others.map((id) => Math.max(1, byId.get(id)?.overall ?? 70));
+  const wSum = weights.reduce((a, b) => a + b, 0) || 1;
+  const raw = weights.map((w) => (freed * w) / wSum);
+  const add = raw.map((r) => Math.floor(r));
+  let left = freed - add.reduce((a, b) => a + b, 0);
+  const order = raw
+    .map((r, i) => ({ i, frac: r - Math.floor(r) }))
+    .sort((a, b) => b.frac - a.frac);
+  for (const { i } of order) {
+    if (left <= 0) break;
+    add[i]++;
+    left--;
+  }
+  for (let i = 0; i < others.length; i++) {
+    targetMinutes[others[i]] = Math.min(48, (targetMinutes[others[i]] ?? 0) + add[i]);
+  }
+  return { ...plan, targetMinutes };
 }
