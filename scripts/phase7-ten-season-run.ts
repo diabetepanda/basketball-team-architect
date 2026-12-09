@@ -130,6 +130,12 @@ interface SeasonRow {
   offseason: {
     signed: number;
     fillSigned: number;
+    /** 補滿簽約首年最高金額（階段 7 收尾新增：驗收補滿溢價單張上限）。 */
+    fillMaxFirstYear: number;
+    /** 首年最高的補滿合約（球員／球隊／金額／例外種類）。 */
+    fillMaxContract: { teamId: string; playerId: string; playerName: string; overall: number; firstYear: number; exception: string } | null;
+    /** 空間例外補滿（v3 溢價簽約）的張數與首年總額。 */
+    fillCapSpace: { n: number; totalUsd: number };
     shortfallDistributed: Array<{ teamId: string; total: number }>;
     shortfallStillBelow: Array<{ teamId: string; payroll: number; floor: number }>;
     starRetention: { expiring: number; retained: number; left: number };
@@ -591,6 +597,30 @@ function main(): void {
 
     // ---- 休賽期（選秀已補人，不再生成替補自由球員）----
     const off = runOffseasonAuto(league, createRng(seed * 1000 + 11), { generateCount: 0 });
+    // ---- 補滿合約統計（階段 7 收尾新增）：在休賽期 AI 交易前量測——
+    // 交易後合約可能轉隊，屆時再查會失真。首年取合約 annualSalaries[0]。
+    const fillContracts = off.fill.signed
+      .map((s) => {
+        const player = findPlayer(league, s.playerId);
+        const c = findContract(league, s.playerId);
+        return {
+          teamId: s.teamId,
+          playerId: s.playerId,
+          playerName: player?.name ?? s.playerId,
+          overall: player?.overall ?? 0,
+          firstYear: c?.annualSalaries[0] ?? 0,
+          exception: c?.signingException ?? '',
+        };
+      })
+      .filter((f) => f.firstYear > 0);
+    const fillMaxContract = fillContracts.length > 0
+      ? fillContracts.reduce((a, b) => (b.firstYear > a.firstYear ? b : a))
+      : null;
+    const fillCapSpaceList = fillContracts.filter((f) => f.exception === 'capSpace');
+    const fillCapSpace = {
+      n: fillCapSpaceList.length,
+      totalUsd: fillCapSpaceList.reduce((a, f) => a + f.firstYear, 0),
+    };
     syncTeamPhases(league);
     let offseasonTrades = 0;
     for (const back of [14, 7, 0]) {
@@ -675,6 +705,9 @@ function main(): void {
       offseason: {
         signed: off.freeAgency.signed,
         fillSigned: off.fill.signed.length,
+        fillMaxFirstYear: fillMaxContract?.firstYear ?? 0,
+        fillMaxContract,
+        fillCapSpace,
         shortfallDistributed: off.shortfall.distributed.map((d) => ({ teamId: d.teamId, total: d.total })),
         shortfallStillBelow: off.shortfall.stillBelow,
         starRetention: {
@@ -704,6 +737,7 @@ function main(): void {
       `交易 ${inSeasonTrades}＋${offseasonTrades} 筆、違規 ${validationsFailed} 項｜` +
       `讓渡認領 ${waiverClaims.length} 人｜逐日名單違規 ${violationDays} 天／${rosterViolations} 項｜` +
       `補發 ${off.shortfall.distributed.length} 隊（$${(off.shortfall.distributed.reduce((a, d) => a + d.total, 0) / 1e6).toFixed(1)}M）｜` +
+      `補滿單張最高 $${((fillMaxContract?.firstYear ?? 0) / 1e6).toFixed(1)}M（${fillMaxContract ? `${fillMaxContract.playerName}／${fillMaxContract.teamId}／${fillMaxContract.exception}` : '無'}）、空間例外 ${fillCapSpace.n} 張 $${(fillCapSpace.totalUsd / 1e6).toFixed(1)}M｜` +
       `傷病 ${injuryRow.incidents} 人次（重傷 ${injuryRow.majorIncidents}、均缺 ${injuryRow.avgGamesMissedPerIncident} 場）｜` +
       `退休 ${retirementRow.n} 人（均齡 ${retirementRow.avgAge}）｜` +
       `違規 ${violations.length} 項｜存檔 ${saveMB} MB`,
@@ -989,6 +1023,26 @@ function main(): void {
         floorMPerSeason: rows.map((r) => ({ season: r.season, floorM: Math.round((r.minLine / 1e6) * 10) / 10 })),
         taxMPerSeason: rows.map((r) => ({ season: r.season, taxM: Math.round((r.taxLine / 1e6) * 10) / 10 })),
       },
+      // 階段 7 收尾：補滿合約（單張上限驗收——v3 無上限時 2035 年空間例外
+      // 14 張共 $594.8M、平均 $42.5M／張；修法後上限為 max(期望薪資 ×1.5，全額中產））。
+      fillContracts10Seasons: (() => {
+        const all = rows.map((r) => ({ season: r.season, ...(r.offseason.fillMaxContract ?? { teamId: '', playerId: '', playerName: '', overall: 0, firstYear: 0, exception: '' }) }));
+        const max = all.reduce((a, b) => (b.firstYear > a.firstYear ? b : a), all[0] ?? { season: 0, teamId: '', playerId: '', playerName: '', overall: 0, firstYear: 0, exception: '' });
+        return {
+          maxFirstYearUsd: max.firstYear,
+          maxContract: max,
+          perSeason: rows.map((r) => ({
+            season: r.season,
+            fillSigned: r.offseason.fillSigned,
+            maxFirstYearUsd: r.offseason.fillMaxFirstYear,
+            maxPlayer: r.offseason.fillMaxContract ? `${r.offseason.fillMaxContract.playerName}（${r.offseason.fillMaxContract.teamId}，OVR ${r.offseason.fillMaxContract.overall}，${r.offseason.fillMaxContract.exception}）` : null,
+            capSpaceN: r.offseason.fillCapSpace.n,
+            capSpaceTotalUsd: r.offseason.fillCapSpace.totalUsd,
+          })),
+          capSpaceTotalN10Seasons: rows.reduce((a, r) => a + r.offseason.fillCapSpace.n, 0),
+          capSpaceTotalUsd10Seasons: rows.reduce((a, r) => a + r.offseason.fillCapSpace.totalUsd, 0),
+        };
+      })(),
     },
   };
   writeFileSync('scripts/phase7-ten-season-results.json', JSON.stringify(out, null, 2));

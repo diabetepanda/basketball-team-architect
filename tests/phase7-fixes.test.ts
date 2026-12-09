@@ -11,10 +11,15 @@ import { isSummerLeagueEligible, runSummerLeague } from '../src/lib/rookieContra
 import { runDraftPhase, summerLeagueLineForPlayer } from '../src/lib/draft.ts';
 import {
   aiTeamsMakeOffers,
+  aiFillRosters,
   processExpiringContracts,
   __clearOffseasonStateForTests,
 } from '../src/lib/offseason.ts';
-import { createFreeAgencyState, __clearFreeAgencyStateForTests } from '../src/lib/freeAgency.ts';
+import { createFreeAgencyState, expectedSalary, generateReplacementFreeAgents, __clearFreeAgencyStateForTests } from '../src/lib/freeAgency.ts';
+import { generateDraftClass } from '../src/lib/draftProspects.ts';
+import { findContract } from '../src/lib/personnelUtil.ts';
+import { midLevelAmount, minSalaryLineForSeason, teamPayroll } from '../src/lib/salary.ts';
+import { fillRoster } from './phase4-helpers.ts';
 import { buildThirtyTeamLeague } from './phase6-helpers.ts';
 import { mkContract, mkLeague, mkPlayer, mkTeam } from './phase4-helpers.ts';
 import type { League, Player } from '../src/types.ts';
@@ -262,6 +267,53 @@ test('底線溢價：首年高於要價 1.3 倍者只簽 1 年', () => {
   assert.equal(offer!.annualSalaries.length, 1);
   __clearFreeAgencyStateForTests(league);
   __clearOffseasonStateForTests(league);
+});
+
+// ------------------------------------------------------------------ 階段 7 收尾：補滿溢價單張上限
+
+test('補滿溢價單張有上限：缺口大、名額少時底薪球員不再拿到 $42.5M 大約', () => {
+  const t1 = mkTeam('T1', [], { wins: 41, losses: 41 });
+  const t2 = mkTeam('T2', [], { wins: 41, losses: 41 });
+  const league = mkLeague([t1, t2], [], { userTeamId: 'T1' });
+  fillRoster(league, t1, 14, 70);
+  fillRoster(league, t2, 14, 70); // T2：14 人 × $1.27M ≈ $17.8M，距底線缺口約 $130M，只剩 1 個名額
+  const fa = mkPlayer('fa-cheap', null, { overall: 60, age: 25, pool: 'freeAgent' });
+  league.players.push(fa);
+  const faState = createFreeAgencyState(league, { rng: createRng(1) });
+  const asking = faState.players['fa-cheap']!.askingSalary;
+  const floor = minSalaryLineForSeason(2026);
+  const before = teamPayroll(t2, league.players.filter((p) => p.teamId === 'T2'), 2026).payroll;
+  assert.ok(floor - before > 100_000_000, `缺口應超過 $100M，實際 $${(floor - before).toLocaleString('en-US')}`);
+  const fill = aiFillRosters(league, createRng(2), { autoUserTeam: true });
+  assert.ok(fill.signed.some((s) => s.playerId === 'fa-cheap'), '補滿應簽下池中唯一的自由球員');
+  const contract = findContract(league, 'fa-cheap');
+  assert.ok(contract, '應有合約');
+  const firstYear = contract!.annualSalaries[0]!;
+  const cap = Math.max(
+    Math.round(expectedSalary(fa, 2026) * BALANCE.salary.fillPremiumCapExpectedMultiplier),
+    midLevelAmount('fullMLE', 2026),
+  );
+  assert.ok(firstYear <= cap, `補滿首年應 ≤ 上限 $${cap.toLocaleString('en-US')}（max(期望薪資 ×1.5，全額中產）），實際 $${firstYear.toLocaleString('en-US')}`);
+  assert.equal(firstYear, midLevelAmount('fullMLE', 2026), '本例期望薪資 ×1.5 低於全額中產，上限應為全額中產 $15,044,000');
+  assert.ok(firstYear >= asking, `上限不應低於要價（要價 $${asking.toLocaleString('en-US')}，首年 $${firstYear.toLocaleString('en-US')}），否則球員不會接受`);
+  const after = teamPayroll(t2, league.players.filter((p) => p.teamId === 'T2'), 2026).payroll;
+  assert.ok(after < floor, '超過上限的部分不硬簽：簽完仍低於底線，剩餘缺口留給補發');
+  __clearFreeAgencyStateForTests(league);
+  __clearOffseasonStateForTests(league);
+});
+
+// ------------------------------------------------------------------ 階段 7 收尾：生成球員耐久下限
+
+test('生成球員耐久有下限：補位自由球員與選秀新秀的 durability 不低於設定值', () => {
+  const league = mkLeague([mkTeam('T1', [])], [], { userTeamId: 'T1' });
+  const gen = generateReplacementFreeAgents(league, createRng(42));
+  const floor = BALANCE.injury.generatedDurabilityFloor;
+  assert.ok(gen.every((p) => p.ratings.durability >= floor), `補位自由球員 durability 皆應 ≥ ${floor}`);
+  assert.equal(Math.min(...gen.map((p) => p.ratings.durability)), floor, '下限應確實發生作用（有人正好落在下限值）');
+  const { prospects } = generateDraftClass(2027, createRng(1));
+  assert.ok(prospects.length >= 60, '選秀班應有 60 人以上');
+  assert.ok(prospects.every((p) => p.trueRatings.durability >= floor), `選秀新秀 durability 皆應 ≥ ${floor}`);
+  assert.equal(Math.min(...prospects.map((p) => p.trueRatings.durability)), floor, '選秀班下限應確實發生作用');
 });
 
 // ------------------------------------------------------------------ 任務 1：保護條款校準資料

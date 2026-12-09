@@ -968,10 +968,20 @@ export function aiFillRosters(league: League, rng: Rng, opts: { autoUserTeam?: b
           // 階段 7 經濟調校 v3：補滿階段可溢價簽約——缺口按剩餘名額均攤
           // （gap／剩餘名額），球隊為守住底線願意多付錢（真實 NBA 球隊亦如此；
           // 舊版只付要價，池子剩下的都是底薪球員，缺口永遠補不上、只能走補發）。
-          // 上限為缺口與空間（不超付），1 年約、次年要價回到能力定價，不產生棘輪。
+          // 階段 7 收尾（2026-12-09）：單張報價加合理上限——取缺口均攤額與
+          // max(期望薪資 × fillPremiumCapExpectedMultiplier，全額中產）較小者。
+          // 無上限時缺口大、名額少的球隊會給底薪球員開出遠超能力的大約
+          // （2035 年 14 張共 $594.8M、平均 $42.5M／張）；超過上限的部分不硬簽，
+          // 留給最低薪資線補發（真實 NBA 規則本來就是差額發給隊上球員）。
+          // 上限仍不低於要價（要價 ≤ 期望薪資 ≤ 上限），故不影響簽約意願；
+          // 1 年約、次年要價回到能力定價，不產生棘輪。
           const spotsLeft = Math.max(1, BALANCE.salary.rosterMaxRegular - standardCountOf(team));
           const gapShare = Math.floor(gap / spotsLeft);
-          firstYear = Math.min(Math.max(entry.askingSalary, gapShare), gap, space);
+          const fillCap = Math.max(
+            Math.round(expectedSalary(player, league.currentSeason) * BALANCE.salary.fillPremiumCapExpectedMultiplier),
+            midLevelAmount('fullMLE', league.currentSeason),
+          );
+          firstYear = Math.min(Math.max(entry.askingSalary, gapShare), fillCap, gap, space);
         } else if (!overTax && !exceptionUsed(team, 'fullMLE')) {
           exception = 'fullMLE';
           firstYear = Math.min(entry.askingSalary, gap, midLevelAmount('fullMLE', league.currentSeason));

@@ -265,6 +265,12 @@ export function buildRatings(
       ratings[k] = clamp(Math.round(ratings[k] + delta * 0.7), 25, 99);
     }
   }
+  // 階段 7 收尾（2026-12-09）：耐久不跟著整體平移被拖低——低順位新秀的
+  // 目標 Overall 約 60，平移會把 durability 一起壓到 58 左右（新鮮選秀班
+  // 均值 58.1、93.1% ≤65，遠低於真實名單 68.2），是晚季傷病率偏高的推手
+  // 之一。durability 不計入 Overall（見 ratings.ts RATING_CATEGORIES），
+  // 下限不影響目標 Overall 校準。
+  ratings.durability = Math.max(ratings.durability, BALANCE.injury.generatedDurabilityFloor);
   return { ratings, athleticism: ath };
 }
 

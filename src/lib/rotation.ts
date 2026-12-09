@@ -270,6 +270,50 @@ export function rotationWithoutInjured(
     benchOrder.push(c.id);
     used.add(c.id);
   }
+  // 階段 7 修正：includeIds（帶傷上陣者）必須出現在回傳的輪替中。
+  // 上述遞補只在「先發／替補有缺額」時才由名單外補人；底層輪替若本來就
+  // 不含該球員（例：playoffRotation 以 defaultRotation 為底、而
+  // defaultRotation 排除所有受傷者——自動化流程中 team.rotation 為空、
+  // 永遠走這條 fallback），先發與替補皆已滿額、無缺可補，硬上者會被
+  // 靜默排除、整場 0 分鐘（2026-12-09 階段 7 流程實跑：3 位候選人
+  // 12 種子全數 0 分鐘）。改為：滿額時依 Overall 把硬上者擠進去——
+  // 先發級（Overall 不低於最弱先發）擠掉最弱先發、被擠者落到替補並擠掉
+  // 最弱替補；其餘擠掉最弱替補。總人數與先發／替補結構不變。
+  const inPlan = new Set([...starters, ...benchOrder]);
+  const missing = includeIds
+    .filter((id) => !inPlan.has(id) && byId.has(id) && !exclude.has(id))
+    .sort((a, b) => (byId.get(b)?.overall ?? 0) - (byId.get(a)?.overall ?? 0) || (a < b ? -1 : 1));
+  const lowestOverall = (ids: string[]): string =>
+    ids.reduce(
+      (low, id) => ((byId.get(id)?.overall ?? 0) < (byId.get(low)?.overall ?? 0) ? id : low),
+      ids[0]!,
+    );
+  for (const id of missing) {
+    const ovr = byId.get(id)?.overall ?? 0;
+    const lowestStarter = lowestOverall(starters);
+    if (ovr >= (byId.get(lowestStarter)?.overall ?? 0)) {
+      starters.splice(starters.indexOf(lowestStarter), 1, id);
+      inPlan.delete(lowestStarter);
+      inPlan.add(id);
+      if (benchOrder.length >= benchSize) {
+        const lowestBench = lowestOverall(benchOrder);
+        benchOrder.splice(benchOrder.indexOf(lowestBench), 1, lowestStarter);
+        inPlan.delete(lowestBench);
+        inPlan.add(lowestStarter);
+      } else {
+        benchOrder.push(lowestStarter);
+        inPlan.add(lowestStarter);
+      }
+    } else if (benchOrder.length === 0) {
+      benchOrder.push(id);
+      inPlan.add(id);
+    } else {
+      const lowestBench = lowestOverall(benchOrder);
+      benchOrder.splice(benchOrder.indexOf(lowestBench), 1, id);
+      inPlan.delete(lowestBench);
+      inPlan.add(id);
+    }
+  }
   const rotationIds = [...starters, ...benchOrder];
   const targetMinutes = allocateMinutes(
     rotationIds.map((id) => ({

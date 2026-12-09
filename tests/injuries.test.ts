@@ -99,6 +99,17 @@ describe('injuryProbability：機率隨風險因子變化', () => {
     assert.ok(pj > pm);
   });
 
+  it('傷病史因子有上限（階段 7 收尾：上限 1.4，舊傷再多也不超過）', () => {
+    const p = mkPlayer('p-history-cap', 'T1', { overall: 75 });
+    p.ratings.durability = 75;
+    p.injuryHistory = Array.from({ length: 30 }, () => historyEntry('minor'));
+    // 其餘因子皆為 1（27 歲 prime、30 分鐘、疲勞 30、非背靠背、正常訓練），
+    // 機率應等於基線 × 上限；舊值上限 2.0 時此值為基線 × 2.0。
+    const got = injuryProbability(p, baseCtx());
+    const want = BALANCE.injury.basePerGame * BALANCE.injury.historyFactorMax;
+    assert.ok(Math.abs(got - want) < 1e-12, `30 次舊傷者機率應為基線 × ${BALANCE.injury.historyFactorMax}＝${want}，實際 ${got}`);
+  });
+
   it('訓練強度越高機率越高（light < normal < high）', () => {
     const p = mkPlayer('p', 'T1', { overall: 75 });
     const light = injuryProbability(p, baseCtx({ trainingIntensity: 'light' }));
@@ -610,6 +621,65 @@ describe('比賽中受傷與遞補', () => {
     assert.ok(!next.starters.includes(starId));
     assert.ok(!next.benchOrder.includes(starId));
     assert.equal(next.starters.length, 5);
+    const sum = Object.values(next.targetMinutes).reduce((a, b) => a + b, 0);
+    assert.equal(sum, 240);
+  });
+
+  it('rotationWithoutInjured：帶傷上陣者不在底層輪替時仍須被擠進去（非靜默排除）', () => {
+    // 2026-12-09 真 bug：底層輪替由 defaultRotation 產生（排除所有受傷者），
+    // 先發／替補皆已滿額、無缺可補，includeIds 的硬上者整場 0 分鐘。
+    const players: Player[] = [];
+    const positions = ['PG', 'SG', 'SF', 'PF', 'C'] as const;
+    for (let i = 0; i < 15; i++) {
+      players.push(mkPlayer(`p${i}`, 'T1', { overall: 80 - i, position: positions[i % 5] }));
+    }
+    // 受傷球星（Overall 95，全隊最高）不在底層輪替內。
+    const star = mkPlayer('star', 'T1', { overall: 95, position: 'C' });
+    star.health = 'injured';
+    star.injury = {
+      id: 'inj-star', playerId: 'star', description: 'x', severity: 'minor',
+      startedOn: DATE, expectedReturnOn: '2026-11-20', gamesMissed: 0, permanentEffect: {},
+      bodyPart: '腳踝', injuryName: '腳踝扭傷', recurrenceRate: 0.1, isSeasonEnding: false,
+    };
+    const all = [...players, star];
+    const rawPlan = defaultRotation(all);
+    assert.ok(!rawPlan.starters.includes('star'), '底層輪替（defaultRotation）本來就不含受傷球星');
+    assert.ok(!rawPlan.benchOrder.includes('star'));
+    // 季後賽底層輪替的替補為 3 人（playoffRotation 已裁到 rotationSize−5），
+    // 此處比照裁掉，讓 benchSize=3 的語意與正式路徑一致。
+    const plan = { ...rawPlan, benchOrder: rawPlan.benchOrder.slice(0, 3) };
+    const next = rotationWithoutInjured(plan, all, ['star'], { benchSize: 3 });
+    assert.ok(next.starters.includes('star'), 'Overall 最高的硬上者應被擠進先發');
+    assert.equal(next.starters.length, 5);
+    assert.equal(next.benchOrder.length, 3);
+    assert.equal(new Set([...next.starters, ...next.benchOrder]).size, 8);
+    const sum = Object.values(next.targetMinutes).reduce((a, b) => a + b, 0);
+    assert.equal(sum, 240);
+    // 被擠掉者為最弱先發／最弱替補，其餘健康球員皆仍在輪替內。
+    assert.ok(!next.starters.includes(plan.starters[4]!) || next.benchOrder.includes(plan.starters[4]!));
+  });
+
+  it('rotationWithoutInjured：帶傷上陣者 Overall 低於先發時擠進替補', () => {
+    const players: Player[] = [];
+    const positions = ['PG', 'SG', 'SF', 'PF', 'C'] as const;
+    for (let i = 0; i < 15; i++) {
+      players.push(mkPlayer(`p${i}`, 'T1', { overall: 85 - i, position: positions[i % 5] }));
+    }
+    const role = mkPlayer('role', 'T1', { overall: 74, position: 'SG' });
+    role.health = 'injured';
+    role.injury = {
+      id: 'inj-role', playerId: 'role', description: 'x', severity: 'minor',
+      startedOn: DATE, expectedReturnOn: '2026-11-20', gamesMissed: 0, permanentEffect: {},
+      bodyPart: '腳踝', injuryName: '腳踝扭傷', recurrenceRate: 0.1, isSeasonEnding: false,
+    };
+    const all = [...players, role];
+    const rawPlan = defaultRotation(all);
+    const plan = { ...rawPlan, benchOrder: rawPlan.benchOrder.slice(0, 3) };
+    const next = rotationWithoutInjured(plan, all, ['role'], { benchSize: 3 });
+    assert.ok(!next.starters.includes('role'), 'Overall 低於先發者不應進先發');
+    assert.ok(next.benchOrder.includes('role'), '硬上者應被擠進替補');
+    assert.equal(next.starters.length, 5);
+    assert.equal(next.benchOrder.length, 3);
     const sum = Object.values(next.targetMinutes).reduce((a, b) => a + b, 0);
     assert.equal(sum, 240);
   });

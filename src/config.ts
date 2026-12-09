@@ -200,6 +200,11 @@ export const BALANCE = {
     // 缺口越大、待補名額越少，加碼越多；簽下人後缺口與名額同步縮小，
     // 加碼自然遞減。仍以可用空間與頂薪為上限。
     floorPremiumPct: 1.3,
+    // 補滿溢價單張上限倍數（階段 7 收尾，2026-12-09，見 offseason.aiFillRosters）：
+    // 補滿階段空間例外簽約的首年＝min(缺口均攤額，max(期望薪資 × 本倍數，全額中產））。
+    // 舊版無上限，缺口大、名額少時底薪球員可拿到 $42.5M／張（2035 年 14 張共 $594.8M）；
+    // 超過上限的部分不硬簽，留給最低薪資線補發（真實 NBA 規則本來就是差額發給隊上球員）。
+    fillPremiumCapExpectedMultiplier: 1.5,
     // 底線溢價合約年限（階段 7，見 offseason.aiTeamsMakeOffers）：
     // 溢價報價（首年高於要價 ×1.3，即含底線缺口分攤者）只簽 1 年。
     // 階段 7 探針（scripts/phase7-tax-probe-results.json）：2027 休賽期
@@ -1121,15 +1126,30 @@ export const BALANCE = {
     age30Max: 32,
     age30: 1.15,
     age33Max: 34,
-    age33: 1.3,
-    age35: 1.5,
+    // 階段 7 收尾微調（2026-12-09）：30+ 佔比 18.9%→34.2% 亦推高晚季傷病率，
+    // 但年齡因子貢獻較小（反事實僅 −1.7%），故只小幅下調、不動年齡分段。
+    age33: 1.2,
+    age35: 1.35,
     // 傷病傾向（DraftProspect.hiddenTraits 的 injuryProne）：機率 × 此係數。
     injuryProneFactor: 1.6,
+    // 生成球員耐久下限（階段 7 收尾，2026-12-09，見 draftProspects.buildRatings／
+    // freeAgency.generateReplacementFreeAgents）：生成球員的 durability 不得低於此值。
+    // 探針：新鮮選秀班 durability 均值僅 58.1（93.1% ≤65），主因是 buildRatings
+    // 把全部能力值（含 durability）一起往目標 Overall 平移——低順位新秀的耐久被
+    // 整體平移拖低；補位自由球員均值 63.9 亦低於真實名單 68.2。durability 不計入
+    // Overall（見 ratings.ts RATING_CATEGORIES），加下限不影響能力校準。
+    generatedDurabilityFloor: 65,
     // 傷病史：每 1 次舊傷 ＋historyPerInjury、每 1 次重傷再 ＋historyPerMajor，
     // 總因子夾在 1–historyFactorMax（復發風險，見 injuries.ts）。
-    historyPerInjury: 0.12,
-    historyPerMajor: 0.25,
-    historyFactorMax: 2.0,
+    // 階段 7 收尾（2026-12-09，探針 scripts/phase7-injury-diagnosis-results.json）：
+    // 舊值（0.12／0.25／上限 2.0）下傷病史只增不減，10 季後名單均值 3.8 次、
+    // 24.7% 球員頂到上限 2.0、平均傷病史因子 1.419，是受傷人次 6.3→11.4
+    // 的主因；新值把上限壓到 1.4、斜率減半，反事實重算 2036 均值機率為舊值
+    // 的 83%（再疊年齡微調為 82%），首季幾乎不受影響（傷病史為 0，僅年齡
+    // 項動到 99%），10 季平均目標 5–8 人次／隊。
+    historyPerInjury: 0.06,
+    historyPerMajor: 0.12,
+    historyFactorMax: 1.4,
     // 訓練強度係數（由成長／訓練工作員的 training.ts 提供，
     // trainingInjuryCoefficient(player)；BALANCE.training.intensityInjuryFactor
     // 為唯一來源，本模組不另設係數，避免兩處數字打架）。

@@ -1,0 +1,562 @@
+{
+  "generatedAt": "2026-12-09T13:46:40.348Z",
+  "seeds": {
+    "season2026_27": 1,
+    "draft2027": 2027,
+    "offseason2027": 1011,
+    "season2027_28": 2,
+    "offseasonTrades": 3011
+  },
+  "champion2026_27": "TOR",
+  "champion2027_28": "DET",
+  "initialOverage": [
+    {
+      "teamId": "MIL",
+      "standard": 16,
+      "twoWay": 2
+    },
+    {
+      "teamId": "LAC",
+      "standard": 16,
+      "twoWay": 3
+    },
+    {
+      "teamId": "MEM",
+      "standard": 15,
+      "twoWay": 4
+    }
+  ],
+  "advanceDayCalls": 173,
+  "injuryPauses": 8,
+  "firstInjuryPause": {
+    "date": "2026-10-24",
+    "detail": "你的球隊有人受傷：\n- Jake LaRavia：輕微腿筋拉傷（輕傷），預計 2026-10-30 復出"
+  },
+  "openingDayTrim": {
+    "waived": [],
+    "stillOver": [],
+    "belowMin": []
+  },
+  "playThrough": {
+    "minutesCap": 20,
+    "ratingPenalty": 6,
+    "candidates": [
+      {
+        "playerId": "DEN-nikola-jokic",
+        "name": "Nikola Jokic",
+        "teamId": "DEN",
+        "overall": 95,
+        "forced": true,
+        "injuryName": "腳踝扭傷",
+        "startedOn": "2027-04-11",
+        "expectedReturnOn": "2027-04-21"
+      },
+      {
+        "playerId": "DET-cade-cunningham",
+        "name": "Cade Cunningham",
+        "teamId": "DET",
+        "overall": 98,
+        "forced": true,
+        "injuryName": "腳踝扭傷",
+        "startedOn": "2027-04-11",
+        "expectedReturnOn": "2027-04-21"
+      },
+      {
+        "playerId": "SAS-victor-wembanyama",
+        "name": "Victor Wembanyama",
+        "teamId": "SAS",
+        "overall": 98,
+        "forced": true,
+        "injuryName": "腳踝扭傷",
+        "startedOn": "2027-04-11",
+        "expectedReturnOn": "2027-04-21"
+      }
+    ],
+    "evidence": [
+      {
+        "playerId": "DEN-nikola-jokic",
+        "name": "Nikola Jokic",
+        "teamId": "DEN",
+        "games": [],
+        "worsened": true
+      },
+      {
+        "playerId": "DET-cade-cunningham",
+        "name": "Cade Cunningham",
+        "teamId": "DET",
+        "games": [
+          {
+            "gameId": "PO-2026-firstRound-DET-vs-NYK-G1",
+            "date": "2027-04-15",
+            "round": "firstRound",
+            "minutes": 19
+          },
+          {
+            "gameId": "PO-2026-firstRound-DET-vs-NYK-G2",
+            "date": "2027-04-17",
+            "round": "firstRound",
+            "minutes": 22
+          },
+          {
+            "gameId": "PO-2026-firstRound-DET-vs-NYK-G3",
+            "date": "2027-04-19",
+            "round": "firstRound",
+            "minutes": 19
+          },
+          {
+            "gameId": "PO-2026-firstRound-DET-vs-NYK-G4",
+            "date": "2027-04-21",
+            "round": "firstRound",
+            "minutes": 18
+          },
+          {
+            "gameId": "PO-2026-firstRound-DET-vs-NYK-G5",
+            "date": "2027-04-23",
+            "round": "firstRound",
+            "minutes": 19
+          },
+          {
+            "gameId": "PO-2026-firstRound-DET-vs-NYK-G6",
+            "date": "2027-04-25",
+            "round": "firstRound",
+            "minutes": 20
+          }
+        ],
+        "worsened": false
+      },
+      {
+        "playerId": "SAS-victor-wembanyama",
+        "name": "Victor Wembanyama",
+        "teamId": "SAS",
+        "games": [
+          {
+            "gameId": "PO-2026-firstRound-SAS-vs-UTA-G1",
+            "date": "2027-04-15",
+            "round": "firstRound",
+            "minutes": 19
+          },
+          {
+            "gameId": "PO-2026-firstRound-SAS-vs-UTA-G2",
+            "date": "2027-04-17",
+            "round": "firstRound",
+            "minutes": 19
+          },
+          {
+            "gameId": "PO-2026-firstRound-SAS-vs-UTA-G3",
+            "date": "2027-04-19",
+            "round": "firstRound",
+            "minutes": 24
+          },
+          {
+            "gameId": "PO-2026-firstRound-SAS-vs-UTA-G4",
+            "date": "2027-04-21",
+            "round": "firstRound",
+            "minutes": 20
+          },
+          {
+            "gameId": "PO-2026-firstRound-SAS-vs-UTA-G5",
+            "date": "2027-04-23",
+            "round": "firstRound",
+            "minutes": 20
+          },
+          {
+            "gameId": "PO-2026-firstRound-SAS-vs-UTA-G6",
+            "date": "2027-04-25",
+            "round": "firstRound",
+            "minutes": 26
+          }
+        ],
+        "worsened": false
+      }
+    ],
+    "playedCount": 2
+  },
+  "draft": {
+    "year": 2027,
+    "firstPick": {
+      "pick": 1,
+      "teamId": "WAS",
+      "name": "Luigi Suigo",
+      "estimatedOverall": 70
+    },
+    "lotteryFirstPickTeamId": "WAS",
+    "lotteryFirstPickSeed": 12,
+    "signedRound1": 30,
+    "signedRound2": 29,
+    "rightsHeld": 1,
+    "undraftedToFreeAgency": 10,
+    "summerLeaguePlayers": 140,
+    "summerLeagueMaxOverall": 79,
+    "summerLeagueIneligible": 0,
+    "aiDraftDayTrades": 1,
+    "restoredPicks": 0,
+    "lostPicks": 0,
+    "settleActions": 60,
+    "slotDuplicates": 0
+  },
+  "training": {
+    "playerId": "LAL-jaden-hardy",
+    "name": "Jaden Hardy",
+    "teamId": "LAL",
+    "age": 24,
+    "focus": "shooting",
+    "intensity": "high",
+    "overallBefore": 76,
+    "overallAfter": 78,
+    "growthReason": "training",
+    "growthDelta": 2,
+    "counterfactualHigh": 1.0018058924957212,
+    "counterfactualNormal": 0.7618058924957212,
+    "growthReportEntries": 437,
+    "missingGrowthHistoryPlayers": 0,
+    "overCeilingPlayers": 0
+  },
+  "marketDaysBeforeEnd": 5,
+  "marketSignedBeforeEnd": 12,
+  "endMarket": {
+    "marketSigned": 55,
+    "fillSigned": 43,
+    "shortfallDistributed": [
+      {
+        "teamId": "BKN",
+        "total": 13380882
+      }
+    ],
+    "shortfallStillBelow": [],
+    "gateOk": true
+  },
+  "offseasonTrades": {
+    "date": "2027-06-04",
+    "trades": 3,
+    "autoWaived": 0,
+    "postTradeTrimWaived": 0,
+    "gateOk": true
+  },
+  "rostersAfterTrades": [
+    {
+      "teamId": "ATL",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "BOS",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "BKN",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "CHA",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "CHI",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "CLE",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "DET",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "IND",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "MIA",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "MIL",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "NYK",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "ORL",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "PHI",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "TOR",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "WAS",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "DAL",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "DEN",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "GSW",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "HOU",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "LAC",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "LAL",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "MEM",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "MIN",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "NOP",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "OKC",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "PHX",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "POR",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "SAC",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "SAS",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "UTA",
+      "standard": 15,
+      "twoWay": 0
+    }
+  ],
+  "rostersAtSeasonStart2027_28": [
+    {
+      "teamId": "ATL",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "BOS",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "BKN",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "CHA",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "CHI",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "CLE",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "DET",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "IND",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "MIA",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "MIL",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "NYK",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "ORL",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "PHI",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "TOR",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "WAS",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "DAL",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "DEN",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "GSW",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "HOU",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "LAC",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "LAL",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "MEM",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "MIN",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "NOP",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "OKC",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "PHX",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "POR",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "SAC",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "SAS",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "UTA",
+      "standard": 15,
+      "twoWay": 0
+    }
+  ],
+  "rolloverExpiredContracts": 0,
+  "contractsCount": 431,
+  "transactionsCount": 231,
+  "historyCount": 426,
+  "picksCount": 420,
+  "draftHistoryCount": 1,
+  "saveMB": 2.2,
+  "secondRoundTripIdentical": true,
+  "seconds": 13.6,
+  "checks": [
+    "開局超編（資料現況）：MIL 標準 16 人／雙向 2 人、LAC 標準 16 人／雙向 3 人、MEM 標準 15 人／雙向 4 人",
+    "2026-27 例行賽逐日推進完成（advanceDay 173 次）：玩家隊受傷自動暫停 8 次，首次 2026-10-24——你的球隊有人受傷：／- Jake LaRavia：輕微腿筋拉傷（輕傷），預計 2026-10-30 復出；例行賽 1230 場打完",
+    "帶傷上陣候選 3 人：Nikola Jokic（DEN，OVR 95，腳踝扭傷，2027-04-11→2027-04-21，人工輕傷）、Cade Cunningham（DET，OVR 95，腳踝扭傷，2027-04-11→2027-04-21，人工輕傷）、Victor Wembanyama（SAS，OVR 98，腳踝扭傷，2027-04-11→2027-04-21，人工輕傷）；已傳入 playThroughDecisions=true（能力打折 6 點、分鐘上限 20 分鐘）",
+    "2026-27 賽季完成，冠軍 TOR，停在休賽期未換季；開季強制裁員 0 人；帶傷上陣實證 2/3 人：Cade Cunningham（DET）硬上 6 場（firstRound 2027-04-15 19 分鐘、firstRound 2027-04-17 22 分鐘、firstRound 2027-04-19 19 分鐘、firstRound 2027-04-21 18 分鐘、firstRound 2027-04-23 19 分鐘、firstRound 2027-04-25 20 分鐘，單場最高 22 分鐘≤30、平均 19.5 分鐘≤26）、Victor Wembanyama（SAS）硬上 6 場（firstRound 2027-04-15 19 分鐘、firstRound 2027-04-17 19 分鐘、firstRound 2027-04-19 24 分鐘、firstRound 2027-04-21 20 分鐘、firstRound 2027-04-23 20 分鐘、firstRound 2027-04-25 26 分鐘，單場最高 26 分鐘≤30、平均 21.3 分鐘≤26）；能力打折 6 點由 simulateGame 的 playThrough 路徑套用（單元測試見 tests/injuries.test.ts 帶傷上陣段）",
+    "選秀 2027 完成：樂透狀元 WAS（種子 #12）、狀元 Luigi Suigo（WAS，球探評估 70）→ $15,780,000／年；首輪簽約 30 人、次輪簽約 29 人、保留簽約權 1 人、落選進市場 10 人；夏季聯賽 140 人有數據，最高 Overall 79、不符資格 0 人（無主力）；選秀日 AI 交易 1 筆",
+    "訓練頁設定：Jaden Hardy（LAL，24 歲、OVR 76→78）訓練重點 shooting、強度 high 已寫入且未被自動設定覆寫；反事實對照（同一種子）：高強度成長目標 1.0018058924957212 vs 正常強度 0.7618058924957212；休賽期第一段完成：成長結算 437 人 Overall 變化 ≥1、訓練對象主因「training」（應為 training）、全聯盟結算時在聯盟的未退休球員皆有 2026 季成長紀錄（結算後新生成 60 位補位自由球員無本季紀錄為正確）、無人超過潛力上限；到期處理 279 項、生成補位自由球員 60 人",
+    "自由球員市場推進 5 天，成交 12 人、市場仍進行中",
+    "結束市場按一次即完成：市場成交 55 人、AI 補滿 43 人、補發 1 隊，開季檢查通過，全隊 14–15 人",
+    "休賽期 AI 交易 1 輪（2027-06-04，強制掃描）：成交 3 筆、交易中自動裁員 0 人、補裁員 0 人（應為 0）、開季檢查通過，全隊 14–15 人",
+    "換季到 2027：到期合約 0 張，進入 2027-28 賽季時每隊標準 14–15 人、雙向最多 0 人；狀元新秀合約剩 4 年",
+    "2027-28 賽季完成，冠軍 DET，換季到 2028；狀元新秀合約剩 3 年",
+    "存檔讀檔語義一致：名單／合約／死錢／異動／歷史／選秀權／選秀結果／各隊薪資／傷病史／成長報告／球員成長紀錄讀檔後皆一致（存檔 2.2 MB）；第二次 round-trip 逐字一致：true"
+  ]
+}

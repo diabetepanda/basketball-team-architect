@@ -1351,6 +1351,11 @@ export function generateReplacementFreeAgents(
     const ratings = Object.fromEntries(
       RATING_KEYS.map((k) => [k, Math.max(25, Math.min(99, overall + rng.nextInt(-8, 8)))]),
     ) as Player['ratings'];
+    // 階段 7 收尾（2026-12-09）：耐久不跟著 Overall 走——55–64 分球員的
+    // durability 會被抽到 55 左右（新鮮生成均值 63.9，低於真實名單 68.2），
+    // 是晚季傷病率偏高的推手之一；下限見 BALANCE.injury.generatedDurabilityFloor，
+    // durability 不計入 Overall，不影響能力校準。
+    ratings.durability = Math.max(ratings.durability, BALANCE.injury.generatedDurabilityFloor);
     const player = {
       id,
       teamId: null,

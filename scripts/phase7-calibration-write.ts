@@ -18,7 +18,7 @@ function main(): void {
   cal.phase7Economy = {
     source: 'scripts/phase7-ten-season-run.ts（種子 1–10，10 季）',
     generatedAt: now,
-    note: '階段 7 經濟調校終版（v3）：人才管線（選秀上限＋2／新秀均值＋1／年輕成長加速約 20%）＋補滿缺口均攤溢價。v1 薪資帽 7%→4% 證偽（補發僅 \$1,575M→\$1,345M，薪資中位數 10 年僅 ＋6%）；v2 管線修復後補發 \$908M；v3 補滿溢價後 \$119M。',
+    note: '階段 7 經濟調校收尾版：v3 補滿缺口均攤溢價＋收尾單張上限（max(期望薪資 ×1.5，全額中產），超過部分留給最低薪資線補發）。v1 薪資帽 7%→4% 證偽（補發僅 \$1,575M→\$1,345M，薪資中位數 10 年僅 ＋6%）；v2 管線修復後補發 \$908M；v3 補滿溢價後 \$119M，但 2035 年空間例外 14 張共 \$594.8M、平均 \$42.5M／張（底薪球員拿大約）；收尾加單張上限後見 fillMaxFirstYearUsd／shortfallTotalM。',
     keyNumbers: {
       overTaxPerSeason: agg.overTaxTeamsPerSeason,
       avgOverTaxTeams: agg.avgOverTaxTeams,
@@ -28,8 +28,13 @@ function main(): void {
       starRetentionRatePct: agg.starRetention10Seasons.rate,
       starRetention: `${agg.starRetention10Seasons.retained}/${agg.starRetention10Seasons.expiring}`,
       medianPayrollMPerSeason: agg.economy10Seasons.medianPayrollMPerSeason,
+      fillMaxFirstYearUsd: agg.fillContracts10Seasons.maxFirstYearUsd,
+      fillMaxContract: agg.fillContracts10Seasons.maxContract,
+      fillCapSpaceN10Seasons: agg.fillContracts10Seasons.capSpaceTotalN10Seasons,
+      fillCapSpaceTotalM10Seasons: Math.round((agg.fillContracts10Seasons.capSpaceTotalUsd10Seasons as number) / 1e5) / 10,
+      fillPerSeason: agg.fillContracts10Seasons.perSeason,
       totalViolations: agg.totalViolations,
-      targets: { avgOverTaxTeams: '5-8', shortfall: '接近 0', starRetentionRatePct: '>=80', violations: 0 },
+      targets: { avgOverTaxTeams: '5-8', shortfall: '<$300M', starRetentionRatePct: '>=80', violations: 0 },
     },
   };
 
@@ -48,7 +53,7 @@ function main(): void {
   cal.phase7Injuries = {
     source: 'scripts/phase7-ten-season-run.ts（種子 1–10，10 季）＋ scripts/phase7-injury-probe.ts（單季探針）',
     generatedAt: now,
-    note: '傷病口徑與 injury-probe 一致：人次＝已結案＋季末仍在養傷者；平均缺席只計已結案者；永久下降只計任一能力 ≤ −2 者。現實對照：每隊每季約 5–8 人次、重傷約 1–2 人／隊、缺席 10+ 場約 15–20% 球員（後者含輪休，本模型只計傷病）。',
+    note: '傷病口徑與 injury-probe 一致：人次＝已結案＋季末仍在養傷者；平均缺席只計已結案者；永久下降只計任一能力 ≤ −2 者。現實對照：每隊每季約 5–8 人次、重傷約 1–2 人／隊、缺席 10+ 場約 15–20% 球員（後者含輪休，本模型只計傷病）。階段 7 收尾修正（2026-12-09）：傷病史回饋上限 2.0→1.4、每傷 0.12→0.06、每重傷 0.25→0.12、年齡 33–34／35+ 因子 1.3／1.5→1.2／1.35、生成球員耐久下限 65（診斷見 scripts/phase7-injury-diagnosis-results.json）。',
     keyNumbers: {
       totalIncidents: agg.injuries10Seasons.totalIncidents,
       incidentsPerTeamPerSeason: agg.injuries10Seasons.incidentsPerTeamPerSeason,

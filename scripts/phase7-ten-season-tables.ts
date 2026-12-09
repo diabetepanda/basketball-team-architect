@@ -74,7 +74,15 @@ export function renderPhase7Tables(data: TenSeasonResults): string {
   lines.push('');
   lines.push('現實 NBA 對照：每隊每季約 5–8 人次受傷、重傷約 1–2 人／隊、缺席 10+ 場約 15–20% 球員。注意：現實的缺席 10+ 場含輪休，本模型只計傷病，兩者差距須註明。');
   lines.push('');
-  lines.push('註：本表平均缺席場數只計已結案者（與 phase7-injury-probe 同口徑；探針單季 4.4–5.0 場）。傷病率逐季上升：每隊人次由 2026 年 6.3 升至 2035 年 11.4、缺席 10+ 場由 11.2% 升至 24.2%——主因疑為傷病史回饋（每次舊傷提高日後受傷機率）與生成球員耐久較低，10 季平均 9.7 人次／隊、缺席 10+ 場 20.9% 已超出真實區間，屬待追蹤的校準問題（本次未調傷病機率）。');
+  lines.push('註：本表平均缺席場數只計已結案者（與 phase7-injury-probe 同口徑；探針單季 4.4–5.0 場）。階段 7 收尾修正（2026-12-09）：傷病史回饋上限 2.0→1.4、每傷 0.12→0.06、每重傷 0.25→0.12、年齡 33–34／35+ 因子 1.3／1.5→1.2／1.35、生成球員耐久下限 65（診斷探針見 scripts/phase7-injury-diagnosis-results.json：10 季後傷病史均值 3.8 次、24.7% 球員頂到舊上限 2.0、新鮮選秀班耐久均值僅 58.1）。');
+  lines.push('');
+  {
+    const per = inj.perSeason as Array<Record<string, any>>;
+    const first = per[0]!;
+    const last = per[per.length - 1]!;
+    lines.push(`每隊人次由 ${first.season} 年 ${first.incidentsPerTeam} 升至 ${last.season} 年 ${last.incidentsPerTeam}、缺席 10+ 場由 ${first.playersMissed10PlusPct}% 升至 ${last.playersMissed10PlusPct}%；10 季平均 ${inj.incidentsPerTeamPerSeason} 人次／隊、缺席 10+ 場 ${inj.playersMissed10PlusPctAvg}%（目標 5–8 人次／隊、15–20%）。`);
+    lines.push('');
+  }
   lines.push('');
   lines.push(`10 季總計：受傷 ${inj.totalIncidents} 人次（每隊每季 ${inj.incidentsPerTeamPerSeason} 人次）、重傷 ${inj.totalMajor} 人次（每隊每季 ${inj.majorPerTeamPerSeason} 人）、平均每起缺席 ${inj.avgGamesMissedPerIncident} 場、永久下降 ${inj.permanentDeclinePlayers} 人、缺席 10+ 場球員平均 ${inj.playersMissed10PlusPctAvg}%。`);
   lines.push('');
@@ -189,14 +197,23 @@ export function renderPhase7Tables(data: TenSeasonResults): string {
   const medBySeason = new Map<number, number>((econ.medianPayrollMPerSeason as Array<{ season: number; medianM: number }>).map((r) => [r.season, r.medianM]));
   const capBySeason = new Map<number, number>((econ.capMPerSeason as Array<{ season: number; capM: number }>).map((r) => [r.season, r.capM]));
   const floorBySeason = new Map<number, number>((econ.floorMPerSeason as Array<{ season: number; floorM: number }>).map((r) => [r.season, r.floorM]));
-  lines.push('| 賽季 | 薪資帽 | 底線 | 薪資中位數 | 超稅隊數 | 補發隊數 | 補發金額 | 明星留人 |');
-  lines.push('|---|---|---|---|---|---|---|---|');
+  lines.push('| 賽季 | 薪資帽 | 底線 | 薪資中位數 | 超稅隊數 | 補發隊數 | 補發金額 | 明星留人 | 補滿單張最高 |');
+  lines.push('|---|---|---|---|---|---|---|---|---|');
   for (const r of rows) {
     const off = r.offseason as any;
     const shortTotal = (off.shortfallDistributed as Array<{ total: number }>).reduce((a, d) => a + d.total, 0);
-    lines.push(`| ${r.season} | $${capBySeason.get(r.season as number)}M | $${floorBySeason.get(r.season as number)}M | $${medBySeason.get(r.season as number)}M | ${(r.overTaxTeams as string[]).length} | ${off.shortfallDistributed.length} | ${moneyM(shortTotal)} | ${off.starRetention.retained}/${off.starRetention.expiring} |`);
+    const fillMax = typeof off.fillMaxFirstYear === 'number' && off.fillMaxFirstYear > 0 ? moneyM(off.fillMaxFirstYear) : '—';
+    lines.push(`| ${r.season} | $${capBySeason.get(r.season as number)}M | $${floorBySeason.get(r.season as number)}M | $${medBySeason.get(r.season as number)}M | ${(r.overTaxTeams as string[]).length} | ${off.shortfallDistributed.length} | ${moneyM(shortTotal)} | ${off.starRetention.retained}/${off.starRetention.expiring} | ${fillMax} |`);
   }
   lines.push('');
+  {
+    const fill = agg.fillContracts10Seasons as any;
+    if (fill) {
+      const max = fill.maxContract as { season: number; playerName: string; teamId: string; overall: number; firstYear: number; exception: string };
+      lines.push(`補滿單張最高（10 季）：${moneyM(fill.maxFirstYearUsd)}（${max.season} 季 ${max.playerName}／${max.teamId}，OVR ${max.overall}，${max.exception}）；空間例外補滿共 ${fill.capSpaceTotalN10Seasons} 張、${moneyM(fill.capSpaceTotalUsd10Seasons)}。階段 7 收尾前（v3 無上限）2035 年空間例外 14 張共 $594.8M、平均 $42.5M／張；修法後單張上限為 max(期望薪資 ×1.5，全額中產），超過部分留給最低薪資線補發。`);
+      lines.push('');
+    }
+  }
 
   // ---- 表八：存檔 ----
   lines.push('## 表八：存檔大小與選秀摘要');

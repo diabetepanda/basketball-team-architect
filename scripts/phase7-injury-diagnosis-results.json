@@ -1,0 +1,109 @@
+{
+  "generatedAt": "2026-12-09T13:25:16.131Z",
+  "method": "標準情境（30 分鐘、疲勞 30、非背靠背、正常訓練）逐人算 injuryProbability；2036 終態取自 scripts/phase7-economy-probe-final-league.json。",
+  "baseline10Season": {
+    "incidentsPerTeam2026": 6.3,
+    "incidentsPerTeam2035": 11.4,
+    "avgPerTeam": 9.7,
+    "missed10PlusPctAvg": 20.9
+  },
+  "cohorts": {
+    "roster2026": {
+      "label": "2026 開季名單（真實，傷病史 0）",
+      "n": 528,
+      "meanProbPerGamePct": 1.234,
+      "meanDurabilityFactor": 1.136,
+      "meanAgeFactor": 0.995,
+      "meanHistoryFactor": 1,
+      "meanProneFactor": 1,
+      "durabilityMean": 68.2,
+      "durabilityPctLe60": 33.3,
+      "durabilityPctLe65": 38.1,
+      "ageMean": 25.8,
+      "agePct35plus": 4,
+      "agePct30plus": 18.9
+    },
+    "roster2036": {
+      "label": "2036 開季名單（10 季後）",
+      "n": 450,
+      "meanProbPerGamePct": 1.923,
+      "meanDurabilityFactor": 1.178,
+      "meanAgeFactor": 1.034,
+      "meanHistoryFactor": 1.419,
+      "meanProneFactor": 1,
+      "durabilityMean": 66.1,
+      "durabilityPctLe60": 26.7,
+      "durabilityPctLe65": 52,
+      "ageMean": 26,
+      "agePct35plus": 5.6,
+      "agePct30plus": 34.2
+    },
+    "roster2036_real": {
+      "label": "2036 名單：real",
+      "n": 166,
+      "meanProbPerGamePct": 2.74,
+      "meanDurabilityFactor": 1.097,
+      "meanAgeFactor": 1.228,
+      "meanHistoryFactor": 1.849,
+      "meanProneFactor": 1,
+      "durabilityMean": 70.1,
+      "durabilityPctLe60": 28.3,
+      "durabilityPctLe65": 34.9,
+      "ageMean": 32.2,
+      "agePct35plus": 15.1,
+      "agePct30plus": 91.6
+    },
+    "roster2036_drafted": {
+      "label": "2036 名單：drafted",
+      "n": 284,
+      "meanProbPerGamePct": 1.445,
+      "meanDurabilityFactor": 1.226,
+      "meanAgeFactor": 0.921,
+      "meanHistoryFactor": 1.168,
+      "meanProneFactor": 1,
+      "durabilityMean": 63.7,
+      "durabilityPctLe60": 25.7,
+      "durabilityPctLe65": 62,
+      "ageMean": 22.4,
+      "agePct35plus": 0,
+      "agePct30plus": 0.7
+    }
+  },
+  "historyDist2036": {
+    "meanHistoryCount": 3.8,
+    "meanMajorCount": 0.6,
+    "pctWithHistory": 62.7,
+    "pctHistoryGe3": 44.7,
+    "pctHistoryGe5": 33.8,
+    "pctAtCap2": 24.7,
+    "meanHistoryFactor": 1.419,
+    "maxHistoryCount": 23
+  },
+  "freshGenerated": {
+    "replacementFreeAgents": {
+      "n": 600,
+      "durabilityMean": 63.9,
+      "durabilityPctLe60": 34.8,
+      "durabilityPctLe65": 57
+    },
+    "draftClass": {
+      "n": 350,
+      "durabilityMean": 58.1,
+      "durabilityPctLe60": 70.3,
+      "durabilityPctLe65": 93.1
+    }
+  },
+  "counterfactual2036MeanProbPctOfBase": {
+    "historyFactorMax 2.0→1.5": 88.344,
+    "historyPerInjury 0.12→0.08、historyPerMajor 0.25→0.15": 94.852,
+    "historyFactorMax 1.5＋perInjury 0.08／perMajor 0.15": 86.58,
+    "historyFactorMax 1.4＋perInjury 0.06／perMajor 0.12": 83.14,
+    "age35 1.5→1.35、age33 1.3→1.2": 98.318,
+    "history 1.5＋0.08／0.15＋age35 1.35／age33 1.2": 85.269,
+    "history 1.4＋0.06／0.12＋age35 1.35／age33 1.2": 81.914
+  },
+  "firstSeasonEffectPctOfBase": {
+    "history 1.5＋0.08／0.15＋age35 1.35／age33 1.2": 99.02,
+    "history 1.4＋0.06／0.12＋age35 1.35／age33 1.2": 99.02
+  }
+}
