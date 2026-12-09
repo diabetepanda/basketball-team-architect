@@ -347,22 +347,34 @@ export type ProspectArchetype =
   | 'threeAndDWing' | 'stretchBig' | 'ballHandler' | 'rimProtector'
   | 'scoringGuard' | 'playmakingWing' | 'energyBig' | 'shooter' | 'twoWayGuard' | 'unknown';
 
-export type ProspectTrait = 'highMotor' | 'injuryProne' | 'earlyBloomer' | 'lateBloomer' | 'steady' | 'highBbiqGrowth' | 'lowBbiqGrowth';
+export type ProspectTrait = 'highMotor' | 'injuryProne' | 'earlyBloomer' | 'lateBloomer' | 'steady' | 'highBbiqGrowth' | 'lowBbiqGrowth' | 'highWorkEthic' | 'lowWorkEthic';
 
 export interface DraftProspect {
   id: string;
   name: string; nameZh: string | null;
   position: Position; secondaryPositions: Position[];
   age: number; heightCm: number; weightKg: number; wingspanCm: number | null; standingReachCm: number | null;
+  nationality: string;
   source: 'college' | 'overseas' | 'highSchool' | 'gLeague';
   sourceTeam: string; /** 大學 / 海外球隊名 */
   archetype: ProspectArchetype;
+  /** 資料來源：real＝2027 真實預測名單（名字／位置／來源為公開榜單，見 draftData2027.ts）；
+   * estimated＝隨機生成（含 2027 年 60 名以外的落選者與 2028 年以後全部）。
+   * 注意：real 僅指名字／位置／來源真實；身高體重未查到者、能力值、統計皆為估算。 */
+  dataSource: 'real' | 'estimated';
   /** 三層數值：真實值（隱藏）、潛力上限（隱藏）、球探評估值（玩家看到的） */
   trueRatings: Ratings;
   truePotentialCeiling: number; /** 0–99，隱藏 */
-  scoutedRatings: Ratings; /** = 真實值 ± 誤差 */
-  scoutError: number; /** ±N，球探等級越高越小 */
+  scoutedRatings: Ratings; /** = 真實值 ± 誤差（生成時以預設球探狀態估算的快照；即時視圖見 scouting.ts） */
+  scoutError: number; /** ±N，球探等級越高越小（生成時快照的誤差半寬） */
   scoutedPotential: number;
+  /** 固定的球探偏差（OVR 點數，生成時決定，正＝被高估、負＝被低估，夾 ±6）：
+   * 玩家與 AI 各自的評估皆圍繞「真實值＋此偏差」波動，偏差方向終身不變，
+   * 如此才會有撿到寶與選錯人。絕不進玩家可見視圖。 */
+  scoutBias: number;
+  /** 曝光度 0–1（大學明星高、海外／高中低）：誤差大小的輸入之一。
+   * 玩家可見視圖只顯示 high／medium／low 三檔，不顯示原始數字。 */
+  exposure: number;
   combine: { verticalCm: number | null; sprintSec: number | null; agilitySec: number | null; benchReps: number | null; bodyFatPct: number | null };
   /** 學院／海外數據 × 對手強度係數（階段 6） */
   collegeStats: { ppg: number; rpg: number; apg: number; fgPct: number; threePct: number; opponentStrength: number } | null;
@@ -370,6 +382,19 @@ export interface DraftProspect {
   scoutReport: { strengths: string[]; weaknesses: string[]; riskTags: string[] };
   draftYear: number; projectedPick: number | null;
   draftedByTeamId: string | null; draftedPick: number | null;
+}
+
+/**
+ * 球探狀態（階段 6，見 src/lib/scouting.ts）：
+ * 玩家球探等級現階段固定為 C（BALANCE.draft.scout.grade），階段 8 再接職員系統；
+ * focusedProspectIds 為重點觀察名單（上限 BALANCE.draft.scout.focusSlots）；
+ * daysToDraft 為距選秀日天數（誤差隨時間縮小）。
+ * 存放在 League.draftScoutState，隨存檔序列化。
+ */
+export interface ScoutState {
+  grade: StaffGrade;
+  focusedProspectIds: string[];
+  daysToDraft: number;
 }
 
 // ------------------------------------------------------------------ 職員
@@ -603,6 +628,12 @@ export interface League {
   tradeFatigue?: TradeFatigueRecord[];
   /** 階段 5 AI 主動向玩家提案的紀錄（見 src/lib/tradeAi.ts）：控管每隊每季／全聯盟每月頻率 */
   aiTradeProposalLog?: AiTradeProposalLogEntry[];
+  /** 階段 6：當年選秀班後設資料（強度與年份標籤；選秀池本身在 prospects）。
+   * 生成時由 generateDraftClass 回填；舊存檔缺失時為 undefined，下一波選秀大會
+   * 生成新班時補上。 */
+  draftClassMeta?: { year: number; classStrength: number; label: string };
+  /** 階段 6：玩家球探狀態（重點觀察名單與距選秀日天數，見 ScoutState） */
+  draftScoutState?: ScoutState;
 }
 
 /** 交易疲勞紀錄（階段 5，見 src/lib/tradeAi.ts）：一對球隊（teamA < teamB

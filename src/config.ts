@@ -844,6 +844,75 @@ export const BALANCE = {
   draft: {
     lotteryOdds: [14, 14, 14, 12.5, 10.5, 9, 7.5, 6, 4.5, 3, 2, 1.5, 1, 0.5] as const, // 14 支樂透隊，第 1 順位機率 %
     picksPerDraft: 60,
+    // ---- 階段 6：選秀班生成（見 src/lib/draftProspects.ts）----
+    // 合理性目標（實測聯盟分布，data/roster-2026-27.json，528 名名單球員）：
+    // Overall 中位數 76、p25 72、p75 80、最低 68；聯盟前 150 名門檻為 79；
+    // 輪替帶約 68–75（251 人）、先發帶 76+（277 人）。
+    // 據此：狀元目標帶 68–78（平均 73，約 11% 機率 ≥76 直接先發、約 1% 機率 ≥79
+    // 進前 150 名）；首輪後段與次輪平均 60–66，大多低於聯盟平均、須靠成長（階段 7）。
+    // 每屆第一年即進前 150 名者預期 0–1 人（多數年份 0 人）。
+    classSize: 70, // 每屆生成人數（60 順位＋10 落選者進自由市場）
+    sourceMix: { college: 0.55, overseas: 0.20, highSchool: 0.15, gLeague: 0.10 },
+    // 選秀班強弱：每屆抽一個強度（常態 mean 1.0、sd 0.10，夾 [0.75, 1.30]）；
+    // 以 OVR 點數體現：trueOvr ＋round((strength−1)×10)、潛力上限 ＋round((strength−1)×8)，
+    // 弱年約 −2～−3 分、強年約 ＋2～＋3 分；長期平均維持 1.0。
+    classStrengthMean: 1.0,
+    classStrengthSd: 0.1,
+    classStrengthMin: 0.75,
+    classStrengthMax: 1.3,
+    classStrengthOvrPerUnit: 10,
+    classStrengthCeilingPerUnit: 8,
+    // 真實能力目標（依預測順位 band；常態分布，夾 [55, 85]）。
+    // 參照：近年 2K 新秀狀元約 72–80（2024 狀元 Risacher 約 72、Wembanyama 84 為特例），
+    // 本遊戲聯盟中位數 76、輪替帶 68–75，故狀元平均取 73（大多為輪替、少數直接先發）。
+    overallByPickBand: [
+      { maxPick: 1, mean: 73, sd: 2.5 },
+      { maxPick: 5, mean: 70, sd: 2.5 },
+      { maxPick: 10, mean: 68, sd: 2.5 },
+      { maxPick: 14, mean: 66.5, sd: 2.5 },
+      { maxPick: 20, mean: 65, sd: 2.5 },
+      { maxPick: 30, mean: 63.5, sd: 2.5 },
+      { maxPick: 45, mean: 62, sd: 2.5 },
+      { maxPick: 60, mean: 60.5, sd: 2.5 },
+      { maxPick: 70, mean: 59, sd: 2.5 },
+    ],
+    // 潛力上限目標（同 band；狀元平均 85、約 8% 機率 ≥90，約 1% 機率 ≥93）。
+    ceilingByPickBand: [
+      { maxPick: 1, mean: 85, sd: 3.5 },
+      { maxPick: 5, mean: 83, sd: 3.5 },
+      { maxPick: 10, mean: 81, sd: 3.5 },
+      { maxPick: 14, mean: 79, sd: 3.5 },
+      { maxPick: 20, mean: 78, sd: 3.5 },
+      { maxPick: 30, mean: 76, sd: 3.5 },
+      { maxPick: 45, mean: 74, sd: 3.5 },
+      { maxPick: 60, mean: 72, sd: 3.5 },
+      { maxPick: 70, mean: 70, sd: 3.5 },
+    ],
+    trueOverallMin: 55,
+    trueOverallMax: 85,
+    ceilingMinGap: 2, // 潛力上限至少比當前能力高 N 分
+    ceilingMax: 96,
+    // 對手強度係數（學院／海外統計的解讀折扣：高中與弱聯盟數據打折）。
+    opponentStrength: { college: 1.0, overseasEuroLeague: 0.95, overseasNbl: 0.9, overseasOther: 0.8, highSchool: 0.55, gLeague: 0.9 },
+    // 年齡範圍（依來源；開季日年齡）
+    ageRange: { college: [18, 23], overseas: [18, 22], highSchool: [18, 19], gLeague: [19, 22] },
+    // ---- 球探評估（見 src/lib/scouting.ts）----
+    scout: {
+      grade: 'C', // 玩家球探等級（現階段固定 C；階段 8 接職員系統）
+      // 各球探等級的基準誤差半寬（OVR 點數；選秀日、平均曝光度時）。
+      baseHalfWidthByGrade: { 'A+': 2.0, A: 2.5, B: 3.5, C: 5.0, D: 6.5, F: 8.0 },
+      // 曝光度乘數：曝光 1 → 0.8、曝光 0 → 1.6（線性內插）。
+      exposureFactorLow: 1.6,
+      exposureFactorHigh: 0.8,
+      // 時間乘數：選秀日前 daysToDraftFull 天以上誤差 ×timeFactorMax，選秀日 ×1.0（線性收斂）。
+      daysToDraftFull: 240,
+      timeFactorMax: 1.5,
+      focusSlots: 10, // 玩家重點觀察名額
+      focusFactor: 0.55, // 被重點觀察者誤差 ×0.55
+      biasSd: 3.0, // 每名新秀固定球探偏差（常態 sd 3，夾 ±biasMax；正＝高估、負＝低估）
+      biasMax: 6,
+      teamBiasSd: 3.0, // AI 各隊對同一名新秀的偏差 sd（與玩家偏差獨立）
+    },
   },
 } as const;
 

@@ -50,6 +50,9 @@ const PRIOR: Record<Position, Partial<Ratings>> = {
   C:   { closeShot: 74, midRange: 58, threePoint: 50, freeThrow: 66, layup: 72, standingDunk: 76, drivingDunk: 62, postControl: 70, hands: 68, ballHandle: 50, speedWithBall: 50, passingAccuracy: 58, passingVision: 55, passingIQ: 60, interiorDefense: 72, perimeterDefense: 55, steal: 55, block: 70, helpDefenseIQ: 68, lateralQuickness: 58, offensiveRebound: 70, defensiveRebound: 74, speed: 62, acceleration: 62, strength: 80, vertical: 68, stamina: 72, hustle: 70, durability: 70, offensiveConsistency: 68, defensiveConsistency: 66, intangibles: 68 },
 };
 
+/** 位置先驗的公開別名（階段 6 選秀生成共用：新秀能力值以此為底，再加原型傾向與亂數） */
+export const POSITION_PRIOR = PRIOR;
+
 export function ratingsFromStats(pos: Position, s: SeasonStats, age: number): Ratings {
   const p = PRIOR[pos];
   const w = sampleWeight(s);
