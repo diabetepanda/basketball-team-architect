@@ -225,6 +225,14 @@ export const BALANCE = {
     // Hoops Rumors／Bobby Marks）。明星留人指標只計 Overall ≥85 者，
     // 本門檻不影響該指標。玩家隊不受限（由玩家自己決定）。
     taxAwareRenewalMinOverall: 85,
+    // 重建隊球星留人年齡上限（階段 7 收尾，見 offseason.processExpiringContracts）：
+    // 重建隊一般只留 28 歲以下的核心（年長者放走）；但 Overall ≥
+    // taxAwareRenewalMinOverall 的球星留到年齡 < 本值（30 歲）——28–29 歲
+    // 正值巔峰（成長模型 25–29 為巔峰期），放走等於白白流失當打球星，
+    // 且留人後仍可交易（非鎖死）。診斷探針（scripts/phase7-star-retention-
+    // probe-results.json）：10 季離隊明星 46 人中 38 人是重建隊 28 歲以上
+    // 球星，其中 9 人為 28–29 歲當打球星；30 歲以上仍放走。
+    rebuildingStarRenewalMaxAge: 30,
     // 綜合滿意度（freeAgency.scoreOffer）薪水項上限：報價高於要價時薪水項
     // 可超過 100（舊版封頂 100，溢價報價與要價報價同分、搶人無效），
     // 上限 500（要價 5 倍封頂）。階段 6b：150 的上限在低要價球員身上仍會
@@ -1071,7 +1079,15 @@ export const BALANCE = {
     // 不因「低於輪替水準」而退休（見上：19 歲落選新秀每年 15–40% 退休的滲漏）。
     freeAgentYoungAge: 24,
     // 傷病史加成：每 1 次 ＋此值（以 injuryHistoryCount 計）。
-    injuryHistoryPerCount: 0.07,
+    // 階段 7 收尾（2026-12-09）：0.07 → 0.01——0.07 是 injuryHistoryCount
+    // 恆為 0（傷病模組未維護計數）時的死碼，從未以真實計數校準過；
+    // 計數修復後生涯累計可達 5–8 次，0.07 使傷病史成為多數球員（年齡／
+    // 能力表機率為 0 的中生代）唯一的退休驅動，每季 ＋0.35–0.56，10 季
+    // 退休 380 → 653 人、均齡 33.1 → 29.8 歲，薪資總量失血、補發
+    // $190.8M → $5,122M（見 scripts/phase7-ten-season-results.json 對照）。
+    // 0.01 使傷病史回到「微調」量級（生涯 5 次約 ＋0.05，低於自由球員
+    // 加成 0.10–0.15），成長／訓練側的傷病係數不動（十季數字幾無變化）。
+    injuryHistoryPerCount: 0.01,
     // 球星保護：overall ≥ starOverall 者機率 × 此係數（40 歲以上強制條款除外）。
     starOverall: 85,
     starFactor: 0.3,

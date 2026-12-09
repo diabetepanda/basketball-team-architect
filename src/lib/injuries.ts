@@ -121,6 +121,21 @@ export function injuryHistoryOf(player: Player): InjuryHistoryEntry[] {
   return Array.isArray(player.injuryHistory) ? player.injuryHistory : [];
 }
 
+/**
+ * 記一次新傷病事件（階段 7 收尾修正）：把新 Injury 掛為當前傷病，同時
+ * injuryHistoryCount ＋1。計數規則：每一個新的 Injury 物件成為當前傷病時
+ * 計 1 次——比賽新傷、帶傷上陣惡化（舊輕傷結案、新中傷取而代之）、復發
+ * （同一部位再傷一次）皆各計 1 次；同一傷病在養傷期間不重複計。
+ * 修法前已結案的舊傷（injuryHistory 陣列內）不追溯補計，計數自修法起累積；
+ * 成長／退休／訓練讀此數時，未受過新傷者仍為 0（與修法前一致）。
+ * 呼叫端一律走本函式掛傷病，不得直接寫 player.injury（否則計數漏記）。
+ */
+function recordNewInjury(player: Player, injury: Injury): void {
+  player.injury = injury;
+  player.health = 'injured';
+  player.injuryHistoryCount = (player.injuryHistoryCount ?? 0) + 1;
+}
+
 function isInjuryProne(player: Player, ctx: InjuryRollContext): boolean {
   if (typeof ctx.injuryProne === 'boolean') return ctx.injuryProne;
   return (player as unknown as Record<string, unknown>).injuryProne === true;
@@ -318,8 +333,7 @@ export function recoverInjury(player: Player, date: string, rng: Rng): RecoveryR
     }
     const next = buildInjury(player, catalogEntry, date, rng);
     next.gamesMissed = 0;
-    player.injury = next;
-    player.health = 'injured';
+    recordNewInjury(player, next);
     return { recovered: false, recurred: true, appliedDecline: {} };
   }
   const appliedDecline = applyPermanentDecline(player, injury);
@@ -480,8 +494,7 @@ export function applyGameInjuries(
         date: old.startedOn,
       });
     }
-    player.injury = gi.injury;
-    player.health = 'injured';
+    recordNewInjury(player, gi.injury);
     applied.push(gi);
     if (player.teamId === league.userTeamId) {
       userTeamInjuries.push(gi);

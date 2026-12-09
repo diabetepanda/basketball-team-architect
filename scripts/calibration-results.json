@@ -9119,24 +9119,24 @@
   },
   "phase7Economy": {
     "source": "scripts/phase7-ten-season-run.ts（種子 1–10，10 季）",
-    "generatedAt": "2026-12-09T13:54:15.202Z",
-    "note": "階段 7 經濟調校收尾版：v3 補滿缺口均攤溢價＋收尾單張上限（max(期望薪資 ×1.5，全額中產），超過部分留給最低薪資線補發）。v1 薪資帽 7%→4% 證偽（補發僅 $1,575M→$1,345M，薪資中位數 10 年僅 ＋6%）；v2 管線修復後補發 $908M；v3 補滿溢價後 $119M，但 2035 年空間例外 14 張共 $594.8M、平均 $42.5M／張（底薪球員拿大約）；收尾加單張上限後見 fillMaxFirstYearUsd／shortfallTotalM。",
+    "generatedAt": "2026-12-09T14:42:12.881Z",
+    "note": "階段 7 經濟調校收尾版：v3 補滿缺口均攤溢價＋收尾單張上限（max(期望薪資 ×1.5，全額中產），超過部分留給最低薪資線補發）。v1 薪資帽 7%→4% 證偽（補發僅 $1,575M→$1,345M，薪資中位數 10 年僅 ＋6%）；v2 管線修復後補發 $908M；v3 補滿溢價後 $119M，但 2035 年空間例外 14 張共 $594.8M、平均 $42.5M／張（底薪球員拿大約）；收尾加單張上限後見 fillMaxFirstYearUsd／shortfallTotalM。明星留人收尾（2026-12-09，診斷見 scripts/phase7-star-retention-probe-results.json）：留人 75.3%→84.2%——超稅隊門檻改看季末 Overall（成長後掉到 83–84 的季末球星不再被誤擋，8 人）、重建隊球星留到 29 歲（28–29 歲當打球星，9 人）；傷病史計數修復（injuryHistoryCount 受傷時 ＋1）＋退休傷病加成 0.07→0.01（舊係數是計數恆為 0 時的死碼，未校準；修復後 0.07 使退休 380→653 人、補發 $5,122M，0.01 後 463 人、補發 $1,557M）。未達標：超稅平均 4.5 隊（目標 5–8）、補發 $1,557M（目標 <$300M）——計數修復的成長／退休下游效應待協調員決定是否再調。",
     "keyNumbers": {
       "overTaxPerSeason": [
         12,
-        11,
-        11,
-        9,
+        12,
         8,
-        9,
         5,
+        3,
         2,
+        1,
         0,
-        0
+        1,
+        1
       ],
-      "avgOverTaxTeams": 6.7,
-      "shortfallTeams10Seasons": 17,
-      "shortfallTotalM": 190.8,
+      "avgOverTaxTeams": 4.5,
+      "shortfallTeams10Seasons": 56,
+      "shortfallTotalM": 1556.9,
       "shortfallPerSeason": [
         {
           "season": 2026,
@@ -9160,37 +9160,37 @@
         },
         {
           "season": 2030,
-          "teams": 0,
-          "totalUsd": 0
+          "teams": 1,
+          "totalUsd": 4958445
         },
         {
           "season": 2031,
-          "teams": 0,
-          "totalUsd": 0
+          "teams": 2,
+          "totalUsd": 3734646
         },
         {
           "season": 2032,
-          "teams": 1,
-          "totalUsd": 132082
+          "teams": 9,
+          "totalUsd": 154969415
         },
         {
           "season": 2033,
-          "teams": 2,
-          "totalUsd": 6879750
+          "teams": 15,
+          "totalUsd": 244081160
         },
         {
           "season": 2034,
-          "teams": 5,
-          "totalUsd": 58591008
+          "teams": 12,
+          "totalUsd": 386491856
         },
         {
           "season": 2035,
-          "teams": 9,
-          "totalUsd": 125214446
+          "teams": 17,
+          "totalUsd": 762669799
         }
       ],
-      "starRetentionRatePct": 75.3,
-      "starRetention": "140/186",
+      "starRetentionRatePct": 84.2,
+      "starRetention": "117/139",
       "medianPayrollMPerSeason": [
         {
           "season": 2026,
@@ -9198,133 +9198,133 @@
         },
         {
           "season": 2027,
-          "medianM": 197.9
+          "medianM": 197.4
         },
         {
           "season": 2028,
-          "medianM": 213.3
+          "medianM": 209.2
         },
         {
           "season": 2029,
-          "medianM": 233
+          "medianM": 210.5
         },
         {
           "season": 2030,
-          "medianM": 235.7
+          "medianM": 216.1
         },
         {
           "season": 2031,
-          "medianM": 228.3
+          "medianM": 222.7
         },
         {
           "season": 2032,
-          "medianM": 247.9
+          "medianM": 237
         },
         {
           "season": 2033,
-          "medianM": 254.1
+          "medianM": 240.7
         },
         {
           "season": 2034,
-          "medianM": 265.7
+          "medianM": 255.1
         },
         {
           "season": 2035,
-          "medianM": 280.6
+          "medianM": 272.9
         }
       ],
       "fillMaxFirstYearUsd": 29595000,
       "fillMaxContract": {
         "season": 2035,
-        "teamId": "CHA",
-        "playerId": "p-draft-2028-gen-6",
-        "playerName": "Marquis Moore",
+        "teamId": "BKN",
+        "playerId": "SAC-emanuel-sharp",
+        "playerName": "Emanuel Sharp",
         "overall": 72,
         "firstYear": 29595000,
         "exception": "capSpace"
       },
-      "fillCapSpaceN10Seasons": 26,
-      "fillCapSpaceTotalM10Seasons": 521.1,
+      "fillCapSpaceN10Seasons": 67,
+      "fillCapSpaceTotalM10Seasons": 1430.1,
       "fillPerSeason": [
         {
           "season": 2026,
-          "fillSigned": 21,
+          "fillSigned": 25,
           "maxFirstYearUsd": 2809000,
-          "maxPlayer": "Rayan Rupert（PHX，OVR 72，minimum）",
+          "maxPlayer": "Felix Okpara（LAC，OVR 72，minimum）",
           "capSpaceN": 0,
           "capSpaceTotalUsd": 0
         },
         {
           "season": 2027,
-          "fillSigned": 32,
-          "maxFirstYearUsd": 2905000,
-          "maxPlayer": "Rocco Zikarsky（UTA，OVR 70，minimum）",
+          "fillSigned": 30,
+          "maxFirstYearUsd": 2804000,
+          "maxPlayer": "Cameron Boozer（POR，OVR 73，minimum）",
           "capSpaceN": 0,
           "capSpaceTotalUsd": 0
         },
         {
           "season": 2028,
-          "fillSigned": 36,
+          "fillSigned": 33,
           "maxFirstYearUsd": 3001000,
-          "maxPlayer": "Stefan Joksimovic（NYK，OVR 73，minimum）",
+          "maxPlayer": "Stefan Joksimovic（PHI，OVR 69，minimum）",
           "capSpaceN": 0,
           "capSpaceTotalUsd": 0
         },
         {
           "season": 2029,
-          "fillSigned": 26,
+          "fillSigned": 25,
           "maxFirstYearUsd": 3211000,
-          "maxPlayer": "Logan Johnson（GSW，OVR 73，minimum）",
+          "maxPlayer": "Jalen Adams（DEN，OVR 63，minimum）",
           "capSpaceN": 0,
           "capSpaceTotalUsd": 0
         },
         {
           "season": 2030,
-          "fillSigned": 32,
-          "maxFirstYearUsd": 3435000,
-          "maxPlayer": "Tariq White（HOU，OVR 73，minimum）",
-          "capSpaceN": 0,
-          "capSpaceTotalUsd": 0
+          "fillSigned": 44,
+          "maxFirstYearUsd": 7887463,
+          "maxPlayer": "Malachi Carter（NOP，OVR 73，capSpace）",
+          "capSpaceN": 3,
+          "capSpaceTotalUsd": 17331687
         },
         {
           "season": 2031,
-          "fillSigned": 27,
-          "maxFirstYearUsd": 3676000,
-          "maxPlayer": "Max Kovac（IND，OVR 71，minimum）",
-          "capSpaceN": 1,
-          "capSpaceTotalUsd": 2111278
+          "fillSigned": 47,
+          "maxFirstYearUsd": 20680452,
+          "maxPlayer": "Dailyn Swain（CLE，OVR 73，capSpace）",
+          "capSpaceN": 4,
+          "capSpaceTotalUsd": 45927639
         },
         {
           "season": 2032,
-          "fillSigned": 29,
-          "maxFirstYearUsd": 10887691,
-          "maxPlayer": "Cameron Lewis（IND，OVR 73，capSpace）",
-          "capSpaceN": 1,
-          "capSpaceTotalUsd": 10887691
+          "fillSigned": 64,
+          "maxFirstYearUsd": 24158000,
+          "maxPlayer": "Ivica Zubac（BOS，OVR 72，capSpace）",
+          "capSpaceN": 11,
+          "capSpaceTotalUsd": 195192200
         },
         {
           "season": 2033,
-          "fillSigned": 34,
+          "fillSigned": 88,
           "maxFirstYearUsd": 25849000,
-          "maxPlayer": "Jaylen Davis（ATL，OVR 73，capSpace）",
-          "capSpaceN": 3,
-          "capSpaceTotalUsd": 39534637
+          "maxPlayer": "Noah Brown（CHI，OVR 73，capSpace）",
+          "capSpaceN": 16,
+          "capSpaceTotalUsd": 347395428
         },
         {
           "season": 2034,
-          "fillSigned": 42,
+          "fillSigned": 79,
           "maxFirstYearUsd": 27659000,
-          "maxPlayer": "Jordan Morgan（ATL，OVR 73，capSpace）",
-          "capSpaceN": 9,
-          "capSpaceTotalUsd": 205512261
+          "maxPlayer": "Gui Santos（BOS，OVR 72，capSpace）",
+          "capSpaceN": 15,
+          "capSpaceTotalUsd": 385911136
         },
         {
           "season": 2035,
-          "fillSigned": 41,
+          "fillSigned": 99,
           "maxFirstYearUsd": 29595000,
-          "maxPlayer": "Marquis Moore（CHA，OVR 72，capSpace）",
-          "capSpaceN": 12,
-          "capSpaceTotalUsd": 263091196
+          "maxPlayer": "Emanuel Sharp（BKN，OVR 72，capSpace）",
+          "capSpaceN": 18,
+          "capSpaceTotalUsd": 438348372
         }
       ],
       "totalViolations": 0,
@@ -9338,14 +9338,14 @@
   },
   "phase7Playoffs": {
     "source": "scripts/phase7-ten-season-run.ts（種子 1–10，10 季）",
-    "generatedAt": "2026-12-09T13:54:15.202Z",
+    "generatedAt": "2026-12-09T14:42:12.881Z",
     "note": "季後賽系列賽勝率與奪冠分布，對照階段 3（20 季驗收 1v8 67.5%、2v7 75%、奪冠 1 種子 7 次；repeat-200：1v8 82.0%、2v7 74.8%）。",
     "keyNumbers": {
       "firstRoundWinRateByMatchup": [
         {
           "matchup": "1v8",
           "n": 20,
-          "highSeedWinRatePct": 80
+          "highSeedWinRatePct": 85
         },
         {
           "matchup": "2v7",
@@ -9355,12 +9355,12 @@
         {
           "matchup": "3v6",
           "n": 20,
-          "highSeedWinRatePct": 60
+          "highSeedWinRatePct": 70
         },
         {
           "matchup": "4v5",
           "n": 20,
-          "highSeedWinRatePct": 55
+          "highSeedWinRatePct": 45
         }
       ],
       "champions": [
@@ -9376,38 +9376,38 @@
         },
         {
           "season": 2028,
-          "champion": "ATL",
+          "champion": "LAL",
           "championSeed": 1
         },
         {
           "season": 2029,
-          "champion": "TOR",
-          "championSeed": 5
+          "champion": "LAL",
+          "championSeed": 1
         },
         {
           "season": 2030,
-          "champion": "CHA",
+          "champion": "DAL",
           "championSeed": 3
         },
         {
           "season": 2031,
           "champion": "POR",
-          "championSeed": 3
+          "championSeed": 2
         },
         {
           "season": 2032,
-          "champion": "DET",
-          "championSeed": 4
+          "champion": "OKC",
+          "championSeed": 2
         },
         {
           "season": 2033,
           "champion": "CHA",
-          "championSeed": 2
+          "championSeed": 1
         },
         {
           "season": 2034,
-          "champion": "ATL",
-          "championSeed": 5
+          "champion": "CHA",
+          "championSeed": 1
         },
         {
           "season": 2035,
@@ -9416,11 +9416,9 @@
         }
       ],
       "championSeeds": {
-        "1": 3,
-        "2": 1,
-        "3": 2,
-        "4": 1,
-        "5": 2,
+        "1": 6,
+        "2": 2,
+        "3": 1,
         "7": 1
       },
       "phase3Reference": {
@@ -9438,16 +9436,16 @@
   },
   "phase7Injuries": {
     "source": "scripts/phase7-ten-season-run.ts（種子 1–10，10 季）＋ scripts/phase7-injury-probe.ts（單季探針）",
-    "generatedAt": "2026-12-09T13:54:15.202Z",
+    "generatedAt": "2026-12-09T14:42:12.881Z",
     "note": "傷病口徑與 injury-probe 一致：人次＝已結案＋季末仍在養傷者；平均缺席只計已結案者；永久下降只計任一能力 ≤ −2 者。現實對照：每隊每季約 5–8 人次、重傷約 1–2 人／隊、缺席 10+ 場約 15–20% 球員（後者含輪休，本模型只計傷病）。階段 7 收尾修正（2026-12-09）：傷病史回饋上限 2.0→1.4、每傷 0.12→0.06、每重傷 0.25→0.12、年齡 33–34／35+ 因子 1.3／1.5→1.2／1.35、生成球員耐久下限 65（診斷見 scripts/phase7-injury-diagnosis-results.json）。",
     "keyNumbers": {
-      "totalIncidents": 2323,
-      "incidentsPerTeamPerSeason": 7.7,
-      "totalMajor": 382,
-      "majorPerTeamPerSeason": 1.3,
-      "avgGamesMissedPerIncident": 10.8,
-      "permanentDeclinePlayers": 354,
-      "playersMissed10PlusPctAvg": 16.6,
+      "totalIncidents": 2084,
+      "incidentsPerTeamPerSeason": 6.9,
+      "totalMajor": 327,
+      "majorPerTeamPerSeason": 1.1,
+      "avgGamesMissedPerIncident": 10.5,
+      "permanentDeclinePlayers": 302,
+      "playersMissed10PlusPctAvg": 14.5,
       "perSeason": [
         {
           "season": 2026,
@@ -9463,111 +9461,111 @@
         },
         {
           "season": 2027,
-          "incidents": 208,
-          "incidentsPerTeam": 6.9,
-          "majorIncidents": 31,
-          "majorPerTeam": 1,
-          "avgGamesMissedPerIncident": 10.4,
-          "permanentDeclinePlayers": 28,
+          "incidents": 202,
+          "incidentsPerTeam": 6.7,
+          "majorIncidents": 37,
+          "majorPerTeam": 1.2,
+          "avgGamesMissedPerIncident": 12.2,
+          "permanentDeclinePlayers": 36,
           "playersMissed10Plus": 75,
           "playersMissed10PlusPct": 16.6,
           "rosteredPlayers": 451
         },
         {
           "season": 2028,
-          "incidents": 211,
-          "incidentsPerTeam": 7,
-          "majorIncidents": 40,
-          "majorPerTeam": 1.3,
-          "avgGamesMissedPerIncident": 10.3,
-          "permanentDeclinePlayers": 39,
-          "playersMissed10Plus": 67,
-          "playersMissed10PlusPct": 14.9,
+          "incidents": 174,
+          "incidentsPerTeam": 5.8,
+          "majorIncidents": 26,
+          "majorPerTeam": 0.9,
+          "avgGamesMissedPerIncident": 9.3,
+          "permanentDeclinePlayers": 24,
+          "playersMissed10Plus": 49,
+          "playersMissed10PlusPct": 10.9,
           "rosteredPlayers": 451
         },
         {
           "season": 2029,
-          "incidents": 228,
-          "incidentsPerTeam": 7.6,
-          "majorIncidents": 38,
-          "majorPerTeam": 1.3,
-          "avgGamesMissedPerIncident": 12.7,
-          "permanentDeclinePlayers": 36,
-          "playersMissed10Plus": 81,
-          "playersMissed10PlusPct": 18,
+          "incidents": 226,
+          "incidentsPerTeam": 7.5,
+          "majorIncidents": 32,
+          "majorPerTeam": 1.1,
+          "avgGamesMissedPerIncident": 9.4,
+          "permanentDeclinePlayers": 31,
+          "playersMissed10Plus": 68,
+          "playersMissed10PlusPct": 15.1,
           "rosteredPlayers": 451
         },
         {
           "season": 2030,
-          "incidents": 234,
-          "incidentsPerTeam": 7.8,
-          "majorIncidents": 36,
-          "majorPerTeam": 1.2,
-          "avgGamesMissedPerIncident": 9.7,
-          "permanentDeclinePlayers": 33,
-          "playersMissed10Plus": 76,
-          "playersMissed10PlusPct": 16.9,
+          "incidents": 202,
+          "incidentsPerTeam": 6.7,
+          "majorIncidents": 26,
+          "majorPerTeam": 0.9,
+          "avgGamesMissedPerIncident": 8.6,
+          "permanentDeclinePlayers": 22,
+          "playersMissed10Plus": 55,
+          "playersMissed10PlusPct": 12.2,
           "rosteredPlayers": 451
         },
         {
           "season": 2031,
-          "incidents": 242,
-          "incidentsPerTeam": 8.1,
-          "majorIncidents": 38,
-          "majorPerTeam": 1.3,
-          "avgGamesMissedPerIncident": 12.2,
-          "permanentDeclinePlayers": 33,
-          "playersMissed10Plus": 84,
-          "playersMissed10PlusPct": 18.6,
+          "incidents": 221,
+          "incidentsPerTeam": 7.4,
+          "majorIncidents": 37,
+          "majorPerTeam": 1.2,
+          "avgGamesMissedPerIncident": 13.2,
+          "permanentDeclinePlayers": 32,
+          "playersMissed10Plus": 77,
+          "playersMissed10PlusPct": 17.1,
           "rosteredPlayers": 451
         },
         {
           "season": 2032,
-          "incidents": 244,
-          "incidentsPerTeam": 8.1,
-          "majorIncidents": 34,
-          "majorPerTeam": 1.1,
-          "avgGamesMissedPerIncident": 10,
-          "permanentDeclinePlayers": 33,
+          "incidents": 219,
+          "incidentsPerTeam": 7.3,
+          "majorIncidents": 29,
+          "majorPerTeam": 1,
+          "avgGamesMissedPerIncident": 9.4,
+          "permanentDeclinePlayers": 26,
+          "playersMissed10Plus": 64,
+          "playersMissed10PlusPct": 14.2,
+          "rosteredPlayers": 451
+        },
+        {
+          "season": 2033,
+          "incidents": 206,
+          "incidentsPerTeam": 6.9,
+          "majorIncidents": 40,
+          "majorPerTeam": 1.3,
+          "avgGamesMissedPerIncident": 12.7,
+          "permanentDeclinePlayers": 37,
+          "playersMissed10Plus": 74,
+          "playersMissed10PlusPct": 16.4,
+          "rosteredPlayers": 451
+        },
+        {
+          "season": 2034,
+          "incidents": 225,
+          "incidentsPerTeam": 7.5,
+          "majorIncidents": 37,
+          "majorPerTeam": 1.2,
+          "avgGamesMissedPerIncident": 11.6,
+          "permanentDeclinePlayers": 34,
           "playersMissed10Plus": 79,
           "playersMissed10PlusPct": 17.5,
           "rosteredPlayers": 451
         },
         {
-          "season": 2033,
-          "incidents": 234,
-          "incidentsPerTeam": 7.8,
-          "majorIncidents": 45,
-          "majorPerTeam": 1.5,
-          "avgGamesMissedPerIncident": 11.2,
-          "permanentDeclinePlayers": 41,
-          "playersMissed10Plus": 72,
-          "playersMissed10PlusPct": 16,
-          "rosteredPlayers": 451
-        },
-        {
-          "season": 2034,
-          "incidents": 264,
-          "incidentsPerTeam": 8.8,
-          "majorIncidents": 45,
-          "majorPerTeam": 1.5,
-          "avgGamesMissedPerIncident": 11.8,
-          "permanentDeclinePlayers": 43,
-          "playersMissed10Plus": 87,
-          "playersMissed10PlusPct": 19.3,
-          "rosteredPlayers": 451
-        },
-        {
           "season": 2035,
-          "incidents": 278,
-          "incidentsPerTeam": 9.3,
-          "majorIncidents": 49,
-          "majorPerTeam": 1.6,
-          "avgGamesMissedPerIncident": 11.1,
-          "permanentDeclinePlayers": 44,
-          "playersMissed10Plus": 86,
-          "playersMissed10PlusPct": 19.1,
-          "rosteredPlayers": 451
+          "incidents": 229,
+          "incidentsPerTeam": 7.6,
+          "majorIncidents": 37,
+          "majorPerTeam": 1.2,
+          "avgGamesMissedPerIncident": 9.6,
+          "permanentDeclinePlayers": 36,
+          "playersMissed10Plus": 70,
+          "playersMissed10PlusPct": 15.6,
+          "rosteredPlayers": 450
         }
       ],
       "nbaReference": {
@@ -9579,29 +9577,29 @@
   },
   "phase7Growth": {
     "source": "scripts/phase7-ten-season-run.ts（種子 1–10，10 季）",
-    "generatedAt": "2026-12-09T13:54:15.202Z",
+    "generatedAt": "2026-12-09T14:42:12.881Z",
     "note": "成長：各年齡層平均單季 Overall 變化、聯盟 OVR 前 10 名逐季、10 年後能力分布 vs 初始（初始名單中位數 75／均值約 77）。",
     "keyNumbers": {
       "byAge": [
         {
           "band": "19-24",
-          "n": 3233,
-          "avgDelta": 1.1
+          "n": 3225,
+          "avgDelta": 1.02
         },
         {
           "band": "25-29",
-          "n": 2214,
-          "avgDelta": 0.15
+          "n": 2152,
+          "avgDelta": 0.03
         },
         {
           "band": "30-34",
-          "n": 1702,
-          "avgDelta": -1.11
+          "n": 1535,
+          "avgDelta": -1.25
         },
         {
           "band": "35+",
-          "n": 448,
-          "avgDelta": -2.92
+          "n": 337,
+          "avgDelta": -3.27
         }
       ],
       "initialOverallDist": {
@@ -9619,18 +9617,18 @@
       },
       "finalOverallDist": {
         "season": 2036,
-        "mean": 74.5,
-        "median": 74,
-        "p25": 71,
-        "p75": 79,
+        "mean": 72.3,
+        "median": 73,
+        "p25": 68,
+        "p75": 76,
         "bands": {
-          "85+": 25,
-          "80-84": 68,
-          "75-79": 126,
-          "70-74": 138,
-          "<70": 94
+          "80-84": 38,
+          "75-79": 98,
+          "70-74": 161,
+          "85+": 14,
+          "<70": 139
         },
-        "n": 451
+        "n": 450
       },
       "rosteredMeanPerSeason": [
         {
@@ -9640,7 +9638,7 @@
         },
         {
           "season": 2027,
-          "mean": 77.2,
+          "mean": 77,
           "median": 77
         },
         {
@@ -9650,45 +9648,45 @@
         },
         {
           "season": 2029,
-          "mean": 76.5,
-          "median": 77
-        },
-        {
-          "season": 2030,
-          "mean": 76.7,
-          "median": 77
-        },
-        {
-          "season": 2031,
           "mean": 76.2,
           "median": 77
         },
         {
-          "season": 2032,
+          "season": 2030,
           "mean": 76.1,
           "median": 76
         },
         {
-          "season": 2033,
-          "mean": 76,
+          "season": 2031,
+          "mean": 75.3,
           "median": 76
         },
         {
-          "season": 2034,
-          "mean": 75.4,
+          "season": 2032,
+          "mean": 74.9,
           "median": 75
         },
         {
+          "season": 2033,
+          "mean": 74.4,
+          "median": 74
+        },
+        {
+          "season": 2034,
+          "mean": 73.6,
+          "median": 74
+        },
+        {
           "season": 2035,
-          "mean": 74.7,
-          "median": 75
+          "mean": 72.9,
+          "median": 73
         }
       ]
     }
   },
   "phase7Rookies": {
     "source": "scripts/phase7-ten-season-run.ts（種子 1–10，10 季；2027–2031 屆，5 年後量測）",
-    "generatedAt": "2026-12-09T13:54:15.202Z",
+    "generatedAt": "2026-12-09T14:42:12.881Z",
     "note": "新秀 5 年後 OVR 與順位關係。bust＝前 5 順位、5 年後 OVR < 75；steal＝15 順位以後 5 年後 OVR ≥ 78，或落選 5 年後 OVR ≥ 75。",
     "keyNumbers": {
       "definitions": {
@@ -9696,81 +9694,81 @@
         "steal": "15 順位以後 5 年後 OVR ≥ 78，或落選 5 年後 OVR ≥ 75"
       },
       "n": 350,
-      "bustRateTop5Pct": 39.1,
-      "bustNTop5": 9,
-      "top5N": 23,
-      "stealRate15PlusPct": 0.9,
-      "stealN15Plus": 2,
-      "pick15PlusN": 229,
+      "bustRateTop5Pct": 48,
+      "bustNTop5": 12,
+      "top5N": 25,
+      "stealRate15PlusPct": 1.3,
+      "stealN15Plus": 3,
+      "pick15PlusN": 228,
       "undraftedStealN": 0,
       "undraftedN": 53,
       "byBand": [
         {
           "band": "1-5",
-          "n": 23,
-          "meanOverall5y": 75.5,
-          "meanOverallAtDraft": 69.4
+          "n": 25,
+          "meanOverall5y": 74.9,
+          "meanOverallAtDraft": 69.8
         },
         {
           "band": "6-14",
-          "n": 45,
-          "meanOverall5y": 74.7,
-          "meanOverallAtDraft": 68.9
+          "n": 44,
+          "meanOverall5y": 72.3,
+          "meanOverallAtDraft": 68.2
         },
         {
           "band": "15-30",
-          "n": 79,
-          "meanOverall5y": 70.1,
-          "meanOverallAtDraft": 64.9
+          "n": 78,
+          "meanOverall5y": 70,
+          "meanOverallAtDraft": 65
         },
         {
           "band": "31-60",
           "n": 150,
-          "meanOverall5y": 67.8,
+          "meanOverall5y": 67.2,
           "meanOverallAtDraft": 62
         },
         {
           "band": "undrafted",
           "n": 53,
-          "meanOverall5y": 65.1,
-          "meanOverallAtDraft": 60.6
+          "meanOverall5y": 65.4,
+          "meanOverallAtDraft": 60.7
         }
       ],
       "bustExamples": [
+        {
+          "name": "Caleb Gaskins",
+          "draftYear": 2027,
+          "pick": 1,
+          "overallAtDraft": 67,
+          "overall5y": 73
+        },
         {
           "name": "Thomas Haugh",
           "draftYear": 2027,
           "pick": 4,
           "overallAtDraft": 69,
-          "overall5y": 70
+          "overall5y": 71
         },
         {
-          "name": "Elias Markovic",
+          "name": "Stefan Joksimovic",
+          "draftYear": 2027,
+          "pick": 5,
+          "overallAtDraft": 67,
+          "overall5y": 71
+        },
+        {
+          "name": "Quentin Williams",
           "draftYear": 2028,
-          "pick": 2,
-          "overallAtDraft": 68,
-          "overall5y": 70
-        },
-        {
-          "name": "Mason Martin",
-          "draftYear": 2028,
-          "pick": 3,
-          "overallAtDraft": 66,
-          "overall5y": 70
-        },
-        {
-          "name": "Noah Walker",
-          "draftYear": 2029,
           "pick": 1,
-          "overallAtDraft": 66,
-          "overall5y": 65
+          "overallAtDraft": 72,
+          "overall5y": 72
         },
         {
-          "name": "Jaylen Davis",
-          "draftYear": 2029,
-          "pick": 2,
-          "overallAtDraft": 69,
-          "overall5y": 73
+          "name": "Emil Nagy",
+          "draftYear": 2028,
+          "pick": 4,
+          "overallAtDraft": 70,
+          "overall5y": 72
         }
       ],
       "stealExamples": [
@@ -9779,12 +9777,19 @@
           "draftYear": 2027,
           "pick": 16,
           "overallAtDraft": 66,
-          "overall5y": 78
+          "overall5y": 80
         },
         {
-          "name": "Keon Wilson",
-          "draftYear": 2031,
-          "pick": 26,
+          "name": "Rashad Davis",
+          "draftYear": 2030,
+          "pick": 19,
+          "overallAtDraft": 69,
+          "overall5y": 79
+        },
+        {
+          "name": "Owen Anderson",
+          "draftYear": 2030,
+          "pick": 23,
           "overallAtDraft": 67,
           "overall5y": 78
         }
@@ -9843,7 +9848,7 @@
   },
   "phase7Exploits": {
     "source": "tests/phase7-exploits.test.ts",
-    "generatedAt": "2026-12-09T13:54:15.202Z",
+    "generatedAt": "2026-12-09T14:42:12.881Z",
     "passed": "6/6",
     "note": "階段 7 漏洞測試（任務書第七節第 4 項）：(a) 高強度訓練套利、(b) 坐板凳壓合約、(c) 賣受傷球員估價、(d) 讀檔重抽決定性。",
     "items": [
@@ -9888,127 +9893,127 @@
   },
   "phase7Retirements": {
     "source": "scripts/phase7-ten-season-run.ts（種子 1–10，10 季）",
-    "generatedAt": "2026-12-09T13:54:15.202Z",
+    "generatedAt": "2026-12-09T14:42:12.881Z",
     "note": "退休：每季人數與平均年齡。24 歲以下自由球員不因低於輪替水準退休（v2 滲漏修復）。",
     "keyNumbers": {
-      "total": 380,
-      "avgAge": 33.1,
+      "total": 463,
+      "avgAge": 32.2,
       "perSeason": [
         {
           "season": 2026,
           "n": 4,
-          "avgAge": 40.3,
-          "avgOverall": 77.5,
+          "avgAge": 34.8,
+          "avgOverall": 77.8,
           "byAge": {
-            "35+": 4
+            "25-29": 1,
+            "35+": 2,
+            "30-34": 1
           }
         },
         {
           "season": 2027,
-          "n": 15,
+          "n": 25,
           "avgAge": 32.9,
-          "avgOverall": 70.5,
+          "avgOverall": 72.7,
           "byAge": {
-            "35+": 8,
-            "25-29": 5,
+            "35+": 13,
             "30-34": 1,
-            "19-24": 1
+            "25-29": 11
           }
         },
         {
           "season": 2028,
-          "n": 31,
-          "avgAge": 32.4,
-          "avgOverall": 69,
+          "n": 33,
+          "avgAge": 30.5,
+          "avgOverall": 69.5,
           "byAge": {
-            "35+": 16,
-            "25-29": 7,
+            "35+": 11,
+            "25-29": 11,
             "30-34": 5,
-            "19-24": 3
+            "19-24": 6
           }
         },
         {
           "season": 2029,
-          "n": 26,
-          "avgAge": 34.4,
-          "avgOverall": 70.5,
+          "n": 34,
+          "avgAge": 34.2,
+          "avgOverall": 70.2,
           "byAge": {
-            "35+": 17,
-            "30-34": 2,
-            "25-29": 5,
-            "19-24": 2
+            "35+": 19,
+            "30-34": 7,
+            "25-29": 8
           }
         },
         {
           "season": 2030,
-          "n": 30,
-          "avgAge": 32.1,
-          "avgOverall": 67,
+          "n": 33,
+          "avgAge": 31.8,
+          "avgOverall": 69.8,
           "byAge": {
             "35+": 14,
-            "30-34": 6,
+            "30-34": 8,
             "25-29": 6,
-            "19-24": 4
-          }
-        },
-        {
-          "season": 2031,
-          "n": 39,
-          "avgAge": 31.2,
-          "avgOverall": 68.7,
-          "byAge": {
-            "35+": 14,
-            "25-29": 8,
-            "30-34": 9,
-            "19-24": 8
-          }
-        },
-        {
-          "season": 2032,
-          "n": 51,
-          "avgAge": 31.7,
-          "avgOverall": 67.9,
-          "byAge": {
-            "35+": 22,
-            "30-34": 10,
-            "25-29": 9,
-            "19-24": 10
-          }
-        },
-        {
-          "season": 2033,
-          "n": 51,
-          "avgAge": 31.9,
-          "avgOverall": 67.9,
-          "byAge": {
-            "35+": 20,
-            "30-34": 13,
-            "25-29": 13,
             "19-24": 5
           }
         },
         {
-          "season": 2034,
-          "n": 63,
-          "avgAge": 31,
-          "avgOverall": 67.3,
+          "season": 2031,
+          "n": 43,
+          "avgAge": 32.2,
+          "avgOverall": 70,
+          "byAge": {
+            "35+": 15,
+            "30-34": 16,
+            "25-29": 7,
+            "19-24": 5
+          }
+        },
+        {
+          "season": 2032,
+          "n": 66,
+          "avgAge": 31.6,
+          "avgOverall": 67.9,
+          "byAge": {
+            "30-34": 15,
+            "35+": 27,
+            "25-29": 16,
+            "19-24": 8
+          }
+        },
+        {
+          "season": 2033,
+          "n": 66,
+          "avgAge": 31.3,
+          "avgOverall": 69,
           "byAge": {
             "35+": 27,
-            "30-34": 8,
+            "30-34": 10,
+            "25-29": 23,
+            "19-24": 6
+          }
+        },
+        {
+          "season": 2034,
+          "n": 80,
+          "avgAge": 31.4,
+          "avgOverall": 69.3,
+          "byAge": {
+            "30-34": 23,
+            "35+": 29,
             "25-29": 17,
             "19-24": 11
           }
         },
         {
           "season": 2035,
-          "n": 70,
-          "avgAge": 32.9,
-          "avgOverall": 67.4,
+          "n": 79,
+          "avgAge": 31.2,
+          "avgOverall": 67.9,
           "byAge": {
-            "35+": 35,
-            "30-34": 15,
-            "25-29": 15,
-            "19-24": 5
+            "35+": 26,
+            "30-34": 21,
+            "25-29": 24,
+            "19-24": 8
           }
         }
       ]
@@ -10016,20 +10021,20 @@
   },
   "phase7Save": {
     "source": "scripts/phase7-ten-season-run.ts（種子 1–10，10 季）＋ src/lib/rollover.ts 階段 7 再壓縮",
-    "generatedAt": "2026-12-09T13:54:15.202Z",
+    "generatedAt": "2026-12-09T14:42:12.881Z",
     "note": "存檔大小須 < 6 MB。階段 7 再壓縮：能力值元組＋場均／命中率重算＋topChanges 下標，10 季 7.19MB→約 5.9MB。",
     "keyNumbers": {
-      "saveMBLastSeason": 5.74,
+      "saveMBLastSeason": 5.81,
       "saveBreakdownMB": {
-        "players": 2.56,
+        "players": 2.54,
         "games": 0.36,
         "history": 1.33,
         "contracts": 0.26,
-        "seasonHistory": 2.73,
-        "transactions": 1.43,
-        "archivedGames": 2.36,
+        "seasonHistory": 2.69,
+        "transactions": 1.48,
+        "archivedGames": 2.35,
         "prospects": 0,
-        "draftHistory": 0.31
+        "draftHistory": 0.32
       }
     }
   }

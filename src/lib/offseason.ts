@@ -149,6 +149,15 @@ export interface OffseasonState {
   released: Array<{ playerId: string; prevTeamId: string | null; prevSalary: number | null; isRfa: boolean; qualifyingOffer: number | null; renounced?: boolean }>;
   expiringResult: ProcessExpiringResult | null;
   log: string[];
+  /**
+   * 成長結算前（季末）的 Overall 快照（階段 7 收尾，見 startOffseason）：
+   * 續約門檻（超稅隊球星門檻、重建隊球星認定）以季末 Overall 為準——
+   * 明星留人指標本身即以季末 Overall ≥85 定義，門檻若用成長後 Overall，
+   * 季末 85 分、成長後掉到 83–84 的球星會被誤當非球星放走（診斷探針：
+   * 10 季離隊明星 46 人中有 8 人屬此類）。首次呼叫 startOffseason 時寫入，
+   * 同季重入不覆寫（否則會拍到成長後的數值）。
+   */
+  preGrowthOverall: Map<string, number> | null;
 }
 
 const states = new WeakMap<League, OffseasonState>();
@@ -163,7 +172,7 @@ function getOrCreateState(league: League): OffseasonState {
   // 必須丟棄，否則下一季的 beginOffseason 會直接回傳舊季結果、
   // 到期合約永遠不處理（階段 4 整合修正；WeakMap 本身不進存檔，見設計文件）。
   if (!s || s.seasonYear !== league.currentSeason) {
-    s = { seasonYear: league.currentSeason, started: false, contractsDone: false, freeAgencyDone: false, generatedCount: 0, pending: [], released: [], expiringResult: null, log: [] };
+    s = { seasonYear: league.currentSeason, started: false, contractsDone: false, freeAgencyDone: false, generatedCount: 0, pending: [], released: [], expiringResult: null, log: [], preGrowthOverall: null };
     states.set(league, s);
   }
   return s;
@@ -369,7 +378,7 @@ export function processExpiringContracts(
     // AI 續約（階段 4b 重寫）：
     // 爭冠／中段隊：核心球員（Overall ≥78）用 Bird 權利留人，就算會超過稅線
     // 也一樣——Bird 續約本來就是超帽／超稅也能用的例外，超稅限制只擋
-    // capSpace／全額中產／空間中產，不擋 Bird。重建隊只留 28 歲以下的核心，
+    // capSpace／全額中產／空間中產，不擋 Bird。重建隊只留年輕核心，
     // 年長者放走（去市場找爭冠隊）。
     // 階段 7 但書（見 config taxAwareRenewalMinOverall）：球隊「已經」超稅
     // 時，只留 Overall ≥85 的球星；78–84 的中段球員放走（進市場由有空間
@@ -377,18 +386,33 @@ export function processExpiringContracts(
     // （探針：2028 休賽期超稅隊 Bird 續約 31 張、首年合計 $909.9M；
     // 真實 NBA 2025-26 季中 14 隊超稅、截止日避稅後只剩 7 隊完稅）。
     // 判定用續約前薪資（含該球員到期年年薪；續約價≈要價≈舊薪，近似足夠）。
-    // 明星留人指標只計 Overall ≥85 者，本門檻不影響該指標；玩家隊不受限。
+    // 階段 7 收尾（見 config rebuildingStarRenewalMaxAge／
+    // OffseasonState.preGrowthOverall；診斷探針 scripts/phase7-star-retention-
+    // probe-results.json：10 季離隊明星 46 人中 38 人是重建隊 28 歲以上球星、
+    // 8 人是超稅隊季末 85 分、成長後掉到 83–84 被門檻擋掉）：
+    // (1) 門檻看的 Overall 是季末（成長結算前）Overall——明星留人指標本身
+    // 即以季末 Overall ≥85 定義，成長後的一季衰退不應把季末球星降級為非球星；
+    // (2) 重建隊球星留到 29 歲（年齡 < 30）：28–29 歲正值巔峰，放走等於白白
+    // 流失當打球星；30 歲以上仍放走，非球星仍維持 28 歲線。
     // 「價值大於合約」的判斷不在這裡比舊合約：續約價就是球員要價（期望薪資），
     // 新合約等於價值本身，不存在「用舊高薪續約」的問題；舊版拿期望薪資比
     // 舊合約（頂薪球星期望／真實僅約 0.82、老將僅 0.5）當續約門檻，
     // 加上 negotiateExtension 只認 yearsRemaining === 1、真正到期的核心
     // 續約必敗，兩者合起來把明星留人率壓到 31.7%。
+    // 傷病折扣不列為續約門檻：探針顯示離隊與留人明星的傷病史折扣幾無差異
+    // （均值 0.84 vs 0.85、重傷史占比 41% vs 40%），傷病只經由成長衰退
+    // 間接影響 Overall，不再疊加懲罰。
     const position = classifyTeam(league, findTeam(league, teamId)!);
     const teamPayrollNow = teamPayroll(findTeam(league, teamId)!, teamPlayers(league, teamId), league.currentSeason).payroll;
     const teamOverTax = teamPayrollNow > taxLineForSeason(league.currentSeason);
+    // 季末 Overall（成長結算前；直接呼叫本函式的測試／舊流程無快照時退回現值）。
+    const seasonEndOverall = state.preGrowthOverall?.get(player.id) ?? player.overall;
+    const isStar = seasonEndOverall >= BALANCE.salary.taxAwareRenewalMinOverall;
     const tryRenew =
-      player.overall >= 78 && (position !== 'rebuilding' || player.age < 28) &&
-      !(teamOverTax && player.overall < BALANCE.salary.taxAwareRenewalMinOverall);
+      player.overall >= 78 &&
+      (position !== 'rebuilding' ||
+        player.age < (isStar ? BALANCE.salary.rebuildingStarRenewalMaxAge : 28)) &&
+      !(teamOverTax && !isStar);
     if (tryRenew) {
       const rights = contractBirdRights(contract, player);
       const exception: ExceptionKind = rights !== 'none' ? (rights === 'full' ? 'bird' : rights === 'early' ? 'earlyBird' : 'nonBird') : 'capSpace';
@@ -1230,6 +1254,11 @@ export function startOffseason(
 ): StartOffseasonResult {
   const state = getOrCreateState(league);
   state.started = true;
+  // 階段 7 收尾：先拍季末 Overall 快照（續約門檻用，見 OffseasonState
+  // preGrowthOverall 說明），再結算成長——順序不可顛倒。
+  if (!state.preGrowthOverall) {
+    state.preGrowthOverall = new Map(league.players.map((p) => [p.id, p.overall]));
+  }
   // 階段 7：成長結算＋退休判定（在合約到期處理前）。
   // AI 球隊先自動設定訓練（玩家球隊保留手動設定），再結算成長（能力值影響
   // 後續續約／自由球員期望薪資），最後判定退休（退休者直接離隊、不再參與

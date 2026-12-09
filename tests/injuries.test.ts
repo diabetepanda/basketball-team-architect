@@ -44,6 +44,7 @@ import { validateOffer, midLevelAmount } from '../src/lib/salary.ts';
 import { applyTrade, validateTrade } from '../src/lib/trade.ts';
 import { mkContract, mkLeague, mkPlayer, mkTeam } from './phase4-helpers.ts';
 import { computeOverall } from '../src/lib/ratings.ts';
+import { serializeLeague, deserializeLeague } from '../src/lib/rollover.ts';
 import type { Injury, Player } from '../src/types.ts';
 
 const DATE = '2026-10-21';
@@ -707,6 +708,59 @@ describe('比賽中受傷與遞補', () => {
     assert.equal(p.injury, null);
     assert.equal(p.injuryHistory!.length, 1);
     assert.equal(p.injuryHistory![0]!.injuryName, '腳踝扭傷');
+  });
+});
+
+describe('injuryHistoryCount：受傷時遞增、讀檔後保留（階段 7 收尾）', () => {
+  function leagueWithPlayer(count?: number): { league: ReturnType<typeof mkLeague>; player: Player } {
+    const p = mkPlayer('P1', 'T1', { overall: 85, position: 'PG', age: 28 });
+    if (count !== undefined) p.injuryHistoryCount = count;
+    const league = mkLeague(
+      [mkTeam('T1', [p])],
+      [p],
+      { userTeamId: 'T1', currentDate: DATE },
+    );
+    return { league, player: p };
+  }
+
+  function gameInjury(playerId: string, date: string): GameInjury {
+    return {
+      playerId, teamId: 'T1',
+      injury: {
+        id: `inj-${playerId}-${date}`, playerId, description: '膝蓋十字韌帶撕裂（重傷）',
+        severity: 'major', startedOn: date, expectedReturnOn: '2027-06-01',
+        gamesMissed: 0, permanentEffect: {}, bodyPart: '膝蓋',
+        injuryName: '膝蓋十字韌帶撕裂', recurrenceRate: 0.1, isSeasonEnding: true,
+      },
+      exitMinute: 5, quarter: 1,
+    };
+  }
+
+  it('比賽新傷掛上時 injuryHistoryCount ＋1（缺失視為 0）；重複套用同一傷病不重複計', () => {
+    const { league, player } = leagueWithPlayer();
+    assert.equal(player.injuryHistoryCount, undefined);
+    const applied = applyGameInjuries(league, [gameInjury('P1', DATE)], DATE);
+    assert.equal(applied.applied.length, 1);
+    assert.equal(player.injuryHistoryCount, 1);
+    // 養傷期間再次套用同一傷病應被跳過（不覆蓋舊傷），計數不變。
+    const again = applyGameInjuries(league, [gameInjury('P1', DATE)], DATE);
+    assert.equal(again.applied.length, 0);
+    assert.equal(player.injuryHistoryCount, 1);
+  });
+
+  it('傷癒後再次受傷計數再 ＋1；存檔讀檔後保留', () => {
+    const { league: lg, player } = leagueWithPlayer();
+    applyGameInjuries(lg, [gameInjury('P1', DATE)], DATE);
+    assert.equal(player.injuryHistoryCount, 1);
+    // 傷癒（清掉當前傷病，模擬復出），再受一次新傷。
+    player.injury = null;
+    player.health = 'healthy';
+    applyGameInjuries(lg, [gameInjury('P1', '2026-12-01')], '2026-12-01');
+    assert.equal(player.injuryHistoryCount, 2);
+    // 讀檔後保留（舊存檔缺失時視為 0，見 types.ts 註解）。
+    const restored = deserializeLeague(serializeLeague(lg));
+    const restoredPlayer = restored.players.find((x) => x.id === 'P1')!;
+    assert.equal(restoredPlayer.injuryHistoryCount, 2);
   });
 });
 

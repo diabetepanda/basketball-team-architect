@@ -18,7 +18,7 @@ function main(): void {
   cal.phase7Economy = {
     source: 'scripts/phase7-ten-season-run.ts（種子 1–10，10 季）',
     generatedAt: now,
-    note: '階段 7 經濟調校收尾版：v3 補滿缺口均攤溢價＋收尾單張上限（max(期望薪資 ×1.5，全額中產），超過部分留給最低薪資線補發）。v1 薪資帽 7%→4% 證偽（補發僅 \$1,575M→\$1,345M，薪資中位數 10 年僅 ＋6%）；v2 管線修復後補發 \$908M；v3 補滿溢價後 \$119M，但 2035 年空間例外 14 張共 \$594.8M、平均 \$42.5M／張（底薪球員拿大約）；收尾加單張上限後見 fillMaxFirstYearUsd／shortfallTotalM。',
+    note: '階段 7 經濟調校收尾版：v3 補滿缺口均攤溢價＋收尾單張上限（max(期望薪資 ×1.5，全額中產），超過部分留給最低薪資線補發）。v1 薪資帽 7%→4% 證偽（補發僅 \$1,575M→\$1,345M，薪資中位數 10 年僅 ＋6%）；v2 管線修復後補發 \$908M；v3 補滿溢價後 \$119M，但 2035 年空間例外 14 張共 \$594.8M、平均 \$42.5M／張（底薪球員拿大約）；收尾加單張上限後見 fillMaxFirstYearUsd／shortfallTotalM。明星留人收尾（2026-12-09，診斷見 scripts/phase7-star-retention-probe-results.json）：留人 75.3%→84.2%——超稅隊門檻改看季末 Overall（成長後掉到 83–84 的季末球星不再被誤擋，8 人）、重建隊球星留到 29 歲（28–29 歲當打球星，9 人）；傷病史計數修復（injuryHistoryCount 受傷時 ＋1）＋退休傷病加成 0.07→0.01（舊係數是計數恆為 0 時的死碼，未校準；修復後 0.07 使退休 380→653 人、補發 \$5,122M，0.01 後 463 人、補發 \$1,557M）。未達標：超稅平均 4.5 隊（目標 5–8）、補發 \$1,557M（目標 <\$300M）——計數修復的成長／退休下游效應待協調員決定是否再調。',
     keyNumbers: {
       overTaxPerSeason: agg.overTaxTeamsPerSeason,
       avgOverTaxTeams: agg.avgOverTaxTeams,
