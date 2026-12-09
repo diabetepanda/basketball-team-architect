@@ -8,12 +8,14 @@ import {
   extensionDemand,
   negotiateExtension,
   negotiationCooldownUntil,
+  negotiationSeasonLabel,
+  negotiationSeasonLabelForYear,
   proposeOffer,
   signTenDayContract,
   signTwoWayContract,
   __clearNegotiationStateForTests,
 } from '../src/lib/negotiation.ts';
-import { minimumSalary } from '../src/lib/salary.ts';
+import { minimumSalaryForSeason } from '../src/lib/salary.ts';
 import { fillRoster, mkContract, mkLeague, mkPlayer, mkTeam } from './phase4-helpers.ts';
 
 function buildLeague() {
@@ -125,14 +127,17 @@ test('續約要價（簡化版士氣）：戰績差、滿意度低會提高要�
   __clearNegotiationStateForTests(league2);
 });
 
-test('10 天合約：金額＝底薪 ×10/177，每隊每季最多 2 張', () => {
+test('10 天合約：金額＝當季底薪 ×10/177，每隊每季最多 2 張', () => {
   const { league, t1 } = buildLeague();
   // 騰出名單空間：T1 目前 14 人，10 天合約佔 1 人名額，仍可簽
   const fa = mkPlayer('fa-tenday', null, { overall: 68, age: 24, pool: 'freeAgent' });
   league.players.push(fa);
   const first = signTenDayContract(league, 'T1', fa.id);
   assert.equal(first.ok, true, first.violations.join('；'));
-  const expected = Math.round((minimumSalary(5) / 177) * 10); // 年齡 24 → 年資 5
+  // 階段 5 修正回合：底薪按當季表（minimumSalaryForSeason，取整到千位），
+  // 不再沿用 2026 年表——2026-27 年資 5 年底薪 $2,846,000（表值 $2,845,883
+  // 取整），10 天約 $160,791；2027-28 起隨薪資帽成長（約 7%/年）。
+  const expected = Math.round((minimumSalaryForSeason(5, league.currentSeason) / 177) * 10); // 年齡 24 → 年資 5
   assert.equal(first.contract!.annualSalaries[0], expected);
   assert.equal(first.contract!.type, 'tenDay');
   assert.ok(t1.rosterIds.includes(fa.id));
@@ -220,4 +225,23 @@ test('續約談判原因：未到最後一季／冷卻期內亦回傳 decisionRe
   assert.equal(tooEarly.accepted, false);
   assert.equal(tooEarly.decisionReason.code, 'notEligible');
   __clearNegotiationStateForTests(league);
+});
+
+// ------------------------------------------------------------------ 階段 5 修正回合：談判視窗標題賽季標籤
+test('談判視窗標題賽季標籤：依目前賽季動態產生，不得寫死 2026-27', () => {
+  // 純函式版
+  assert.equal(negotiationSeasonLabelForYear(2026), '2026-27');
+  assert.equal(negotiationSeasonLabelForYear(2027), '2027-28');
+  assert.equal(negotiationSeasonLabelForYear(2028), '2028-29');
+  // 聯盟版：2026 賽季 → 2026-27
+  const league2026 = mkLeague([], [], { seasonYear: 2026 });
+  assert.equal(negotiationSeasonLabel(league2026), '2026-27');
+  // 2027 年休賽期（換季後 currentSeason 已為 2027）→ 2027-28：
+  // 過去談判視窗標題寫死 '2026-27' 的 bug 即在此現形。
+  const league2027 = mkLeague([], [], { seasonYear: 2027, phase: 'offseason', currentDate: '2027-06-15' });
+  assert.equal(league2027.currentSeason, 2027);
+  assert.equal(negotiationSeasonLabel(league2027), '2027-28');
+  assert.notEqual(negotiationSeasonLabel(league2027), '2026-27');
+  // 與合約年份標籤同一權威：談判視窗的報價首年標籤亦為該季
+  assert.equal(negotiationSeasonLabel(league2027), league2027.season.id);
 });

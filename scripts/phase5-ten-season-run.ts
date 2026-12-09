@@ -7,13 +7,14 @@
  * - AI 主動向玩家隊的提案次數與例子（腳本無玩家可決定，僅記錄提案）；
  * - 讓渡認領：休賽期裁員已改走讓渡名單（trimRostersToRegularLimit viaWaivers
  *   true）＋賽季中每日讓渡結算（onDay 鉤子），認領數應不再是 0。
- * 結果寫入 scripts/phase5-ten-season-results.json（註明最新）。
+ * 結果寫入 scripts/phase5b-ten-season-results.json（階段 5 修正回合重跑，註明最新；
+ * 修正前的階段 5 結果保留在 scripts/phase5-ten-season-results.json，僅供對照）。
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { performance } from 'node:perf_hooks';
 import { createRng } from '../src/lib/rng.ts';
 import { buildLeagueFromRoster, runFullSeason, type SeasonSummary } from '../src/lib/runSeason.ts';
-import { runOffseasonAuto, canAdvanceToNextSeason } from '../src/lib/offseason.ts';
+import { runOffseasonAuto, canAdvanceToNextSeason, trimRostersToRegularLimit } from '../src/lib/offseason.ts';
 import { expectedSalary, getFreeAgencyState } from '../src/lib/freeAgency.ts';
 import { serializeLeague } from '../src/lib/rollover.ts';
 import {
@@ -221,6 +222,9 @@ interface SeasonRow {
     /** 休賽期開季前裁員人數（走讓渡名單者）與其中被認領人數。 */
     offseasonTrimWaived: number;
     offseasonTrimClaimed: number;
+    /** 階段 5 修正回合：3 輪休賽期交易後補裁員的人數（applyTrade 已自動裁員，
+     * 此處應為 0；>0 表示有交易繞過自動裁員，須追查）。 */
+    postTradeTrimWaived: number;
   };
   saveMB: number;
 }
@@ -352,6 +356,10 @@ function main(): void {
       for (const det of r.details) offseasonTrades.push(toTradeRecord(league, det, date));
       validationsFailed += r.validations.filter((v) => !v.ok).length;
     }
+    // 階段 5 修正回合：休賽期交易後補裁員＋開季檢查——交易用 21 人上限可把
+    // 球隊推到 16–17 人，applyTrade 雖已自動裁員，此處再補一次 trim 當作
+    // 收尾檢查點（之後的 gate 檢查若仍失敗，違規計入本季）。
+    const postTradeTrim = trimRostersToRegularLimit(league, { autoUserTeam: true });
     // 休賽期開季前裁員（走讓渡名單）與其中被認領者：beginOffseason 已把
     // trim／claims 帶回（階段 5 整合修正，之前被丟掉）。
     const offseasonTrimWaived = off.trim.waived.length;
@@ -462,6 +470,7 @@ function main(): void {
         validationsFailed,
         offseasonTrimWaived,
         offseasonTrimClaimed,
+        postTradeTrimWaived: postTradeTrim.waived.length,
       },
       saveMB,
     });
@@ -640,8 +649,8 @@ function main(): void {
       '存檔拆解（saveSizeMB.breakdownMB）：最後一季 serializeLeague 各大陣列的 JSON 大小；若 10 季超過 10 MB，以此判斷哪部分最大（通常為 games／archivedGames 比賽逐場紀錄，可壓縮為只留彙總或刪舊季明細）。',
     ],
   };
-  writeFileSync('scripts/phase5-ten-season-results.json', JSON.stringify(out, null, 2));
-  console.log(`\n10 季完成：違規總計 ${totalViolations} 項；頂級 FA 去向 ${JSON.stringify(destCounts)}；前 10 自由球員第一波簽約 ${out.aggregate.topFreeAgentsFirstWaveSigned}/${out.aggregate.topFreeAgentsTotal}；明星留人 ${out.aggregate.starRetention10Seasons.retained}/${out.aggregate.starRetention10Seasons.expiring}；讓渡認領 ${out.aggregate.waiverClaims10Seasons.total} 人；交易 ${out.aggregate.trades10Seasons.total} 筆（季中 ${out.aggregate.trades10Seasons.inSeason}／休賽期 ${out.aggregate.trades10Seasons.offseason}）、交易違規 ${out.aggregate.trades10Seasons.validationsFailed} 項；補發 ${out.aggregate.shortfallDistributedTeams10Seasons} 隊次、補發後仍低於底線 ${out.aggregate.shortfallStillBelowTeams10Seasons} 隊次；存檔 ${rows[0]?.saveMB} → ${rows.at(-1)?.saveMB} MB；結果已寫入 scripts/phase5-ten-season-results.json`);
+  writeFileSync('scripts/phase5b-ten-season-results.json', JSON.stringify(out, null, 2));
+  console.log(`\n10 季完成：違規總計 ${totalViolations} 項；頂級 FA 去向 ${JSON.stringify(destCounts)}；前 10 自由球員第一波簽約 ${out.aggregate.topFreeAgentsFirstWaveSigned}/${out.aggregate.topFreeAgentsTotal}；明星留人 ${out.aggregate.starRetention10Seasons.retained}/${out.aggregate.starRetention10Seasons.expiring}；讓渡認領 ${out.aggregate.waiverClaims10Seasons.total} 人；交易 ${out.aggregate.trades10Seasons.total} 筆（季中 ${out.aggregate.trades10Seasons.inSeason}／休賽期 ${out.aggregate.trades10Seasons.offseason}）、交易違規 ${out.aggregate.trades10Seasons.validationsFailed} 項；補發 ${out.aggregate.shortfallDistributedTeams10Seasons} 隊次、補發後仍低於底線 ${out.aggregate.shortfallStillBelowTeams10Seasons} 隊次；存檔 ${rows[0]?.saveMB} → ${rows.at(-1)?.saveMB} MB；結果已寫入 scripts/phase5b-ten-season-results.json`);
 }
 
 main();

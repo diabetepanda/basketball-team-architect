@@ -79,7 +79,7 @@ import {
   type FreeAgencyState,
 } from './freeAgency.ts';
 import { extensionDemand, negotiateExtension } from './negotiation.ts';
-import { aiClaimWaivers, payrollBelowFloor, resolveWaivers, waivePlayer, remainingGuaranteedSalary } from './waivers.ts';
+import { aiClaimWaivers, payrollBelowFloor, resolveWaivers, settleWaiversAfterCut, trimTeamToRegularLimits } from './waivers.ts';
 import { addDays } from './season.ts';
 
 // ------------------------------------------------------------------ 定位
@@ -975,39 +975,78 @@ export interface TrimRostersResult {
  * 的理由是「自動流程無逐日推進、無人處理認領」，現 completeMarketTail
  * 在裁員後即以認領日（＋2 天）跑 aiClaimWaivers、再以結算日（＋3 天）
  * 跑 resolveWaivers（見下方），認領數由連跑腳本統計。
+ * 階段 5 修正回合：裁員邏輯抽到 waivers.trimTeamToRegularLimits 共用
+ * （本函式僅保留「逐隊呼叫＋玩家球隊跳過」的外殼），雙向名單 >3 人時亦裁
+ * （舊版只裁標準名單，雙向超編者開季檢查永遠不通過）。
  */
 export function trimRostersToRegularLimit(
   league: League,
   opts: { autoUserTeam?: boolean } = {},
 ): TrimRostersResult {
   const waived: TrimRostersResult['waived'] = [];
-  const max = BALANCE.salary.rosterMaxRegular;
+  const date = league.season.currentDate;
   for (const team of league.teams) {
     if (team.id === league.userTeamId && !opts.autoUserTeam) continue;
-    while (standardCountOf(team) > max) {
-      const candidates = teamPlayers(league, team.id)
-        .filter((p) => !team.twoWayIds.includes(p.id))
-        .map((p) => {
-          const contract = findContract(league, p.id);
-          const guaranteed = contract
-            ? remainingGuaranteedSalary(contract, league.season.currentDate, league.currentSeason)
-            : 0;
-          const salary = contract ? contractCurrentSalary(contract) : 0;
-          return { player: p, guaranteed, salary };
-        })
-        .sort((a, b) =>
-          a.guaranteed - b.guaranteed ||
-          a.player.overall - b.player.overall ||
-          b.salary - a.salary,
-        );
-      const cut = candidates[0];
-      if (!cut) break;
-      const result = waivePlayer(league, cut.player.id, { viaWaivers: true, date: league.season.currentDate });
-      if (!result.ok) break;
-      waived.push({ teamId: team.id, playerId: cut.player.id, deadMoneyTotal: result.deadMoneyTotal });
-    }
+    const trimmed = trimTeamToRegularLimits(league, team, date);
+    waived.push(...trimmed.waived);
   }
   return { waived };
+}
+
+export interface OpeningDayEnforcementResult {
+  /** 本次裁掉的球員（走讓渡；已立即結算，見 settleWaiversAfterCut）。 */
+  waived: Array<{ teamId: string; playerId: string; deadMoneyTotal: number }>;
+  /** 讓渡結算中被認領的球員。 */
+  claims: Array<{ playerId: string; claimedByTeamId: string }>;
+  /** 讓渡期滿無人認領、進入自由球員市場的球員。 */
+  cleared: string[];
+  /** 裁員後仍超編的球隊（理論上不應發生：裁員失敗時才列入）。 */
+  stillOver: Array<{ teamId: string; standardCount: number; twoWayCount: number; issues: string[] }>;
+  /** 標準名單低於 14 人的球隊（裁員修不了，須由補滿流程處理；列出供呼叫端檢查）。 */
+  belowMin: Array<{ teamId: string; standardCount: number }>;
+}
+
+/**
+ * 開季強制裁員（階段 5 修正回合）：
+ * 進入例行賽時，每隊標準名單須為 14–15 人、雙向 ≤3 人。休賽期／季前交易
+ * 用 21 人上限合法地把球隊推到 16–17 人，之後若無裁員或開季檢查，球隊會
+ * 帶著 16 人開季、例行賽規則反而把他鎖死在 16 人；開局資料本身亦超編
+ * （MIL／LAC 標準 16 人、MEM 雙向 4 人，見 options-audit-2026-12-08.md）。
+ * 本函式在開季第一天前把超編球隊裁回 15 人（雙向裁回 3 人），沿用既有裁員
+ * 邏輯（死錢最少、價值最低者先裁，走讓渡名單），並立即結算讓渡
+ * （認領日＋2 天、結算日＋3 天，與 completeMarketTail 同一寫法），避免被裁
+ * 球員在無逐日推進的流程裡一直停在讓渡名單上。
+ * 適用全部球隊（含玩家球隊：UI 流程的開季檢查已先擋下玩家超編，故玩家隊
+ * 在此通常為空操作；腳本流程以此接住開局資料超編）。冪等：名單已合法時
+ * 不做任何事，可重複呼叫（中途停止後再次呼叫 runFullSeason 繼續推進時亦然）。
+ * 本函式只裁員、不動 phase（上一輪整合修掉的「換季後階段殘留」教訓：
+ * 開季檢查不得順手改階段）。
+ */
+export function enforceOpeningDayRosters(
+  league: League,
+  opts: { date?: string; autoUserTeam?: boolean } = {},
+): OpeningDayEnforcementResult {
+  const date = opts.date ?? league.season.currentDate;
+  const waived: OpeningDayEnforcementResult['waived'] = [];
+  for (const team of league.teams) {
+    const trimmed = trimTeamToRegularLimits(league, team, date);
+    waived.push(...trimmed.waived);
+  }
+  const { claims, cleared } = settleWaiversAfterCut(league, date, { autoUserTeam: opts.autoUserTeam });
+  const stillOver: OpeningDayEnforcementResult['stillOver'] = [];
+  const belowMin: OpeningDayEnforcementResult['belowMin'] = [];
+  for (const team of league.teams) {
+    const sc = standardCountOf(team);
+    const tw = (team.twoWayIds ?? []).length;
+    if (sc > BALANCE.salary.rosterMaxRegular || tw > BALANCE.salary.twoWayMax) {
+      const check = checkRosterLimits(sc, tw, 'regular');
+      stillOver.push({ teamId: team.id, standardCount: sc, twoWayCount: tw, issues: check.issues });
+    }
+    if (sc < BALANCE.salary.rosterMinRegular) {
+      belowMin.push({ teamId: team.id, standardCount: sc });
+    }
+  }
+  return { waived, claims, cleared, stillOver, belowMin };
 }
 
 // ------------------------------------------------------------------ 開季檢查

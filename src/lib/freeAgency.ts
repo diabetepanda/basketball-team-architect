@@ -565,9 +565,15 @@ function avgAnnualOf(offer: Offer): number {
  * 補滿流程空轉（見 phase4b-diagnosis.md D8b）。雙向超編仍由
  * checkRosterLimits／canAdvanceToNextSeason 在開季檢查時擋下，
  * 不是在每一張標準報價上重複擋。
+ * 階段 5 修正回合：上限依當下階段取——例行賽 15 人、休賽期／訓練營 21 人。
+ * 舊版寫死 'offseason'，例行賽簽人時只擋 >21 人（validateOffer 另有 15 人
+ * 上限故實務上未漏簽，但兩處口徑不一致）。休賽期類階段與 trade.ts 的
+ * OFFSEASON_PHASES 同一組（此處本地對照，避免 freeAgency→trade→waivers→
+ * freeAgency 的循環 import）。
  */
-function standardRosterIssues(team: Team): string[] {
-  const check = checkRosterLimits(standardCountOf(team) + 1, team.twoWayIds.length, 'offseason');
+function standardRosterIssues(team: Team, seasonPhase: League['season']['phase']): string[] {
+  const inSeason = !['offseason', 'draft', 'freeAgency', 'summerLeague', 'preseason'].includes(seasonPhase);
+  const check = checkRosterLimits(standardCountOf(team) + 1, team.twoWayIds.length, inSeason ? 'regular' : 'offseason');
   return check.issues.filter((issue) => issue.includes('標準名單'));
 }
 
@@ -672,7 +678,7 @@ export function submitOffer(
     { team, players: teamPlayers(league, team.id), seasonYear: state.seasonYear, birdRights: birdRightsOnFreeAgent(state, league, offer.teamId, player) },
     offer,
   );
-  const violations = [...validation.violations, ...standardRosterIssues(team)];
+  const violations = [...validation.violations, ...standardRosterIssues(team, league.season.phase)];
   if (violations.length > 0) return { ok: false, violations };
 
   const record: OfferRecord = { ...offer, dayIndex: state.dayIndex, date: league.season.currentDate, avgAnnual: avgAnnualOf(offer) };
@@ -736,7 +742,7 @@ export function signPlayerFromOffer(
     { team, players: teamPlayers(league, team.id), seasonYear: state.seasonYear, birdRights: birdRightsOnFreeAgent(state, league, offer.teamId, player) },
     offer,
   );
-  const violations = [...validation.violations, ...standardRosterIssues(team)];
+  const violations = [...validation.violations, ...standardRosterIssues(team, league.season.phase)];
   if (violations.length > 0) return { ok: false, violations };
 
   const rights: ReturnType<typeof contractBirdRights> =

@@ -1,0 +1,415 @@
+{
+  "generatedAt": "2026-12-09T05:47:10.879Z",
+  "latest": true,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "initialOverage": [
+    {
+      "teamId": "MIL",
+      "standard": 16,
+      "twoWay": 2
+    },
+    {
+      "teamId": "LAC",
+      "standard": 16,
+      "twoWay": 3
+    },
+    {
+      "teamId": "MEM",
+      "standard": 15,
+      "twoWay": 4
+    }
+  ],
+  "totalSeconds": 500.3,
+  "totalDaysChecked": 1703,
+  "totalViolationDays": 0,
+  "totalViolations": 0,
+  "seasons": [
+    {
+      "season": 2026,
+      "seed": 1,
+      "seconds": 105.2,
+      "daysChecked": 170,
+      "violationDays": 0,
+      "violations": [],
+      "offseasonCheckpoints": [
+        {
+          "label": "offseason-before",
+          "violations": []
+        },
+        {
+          "label": "offseason-after-market",
+          "violations": []
+        },
+        {
+          "label": "offseason-trades-14d-before-opening",
+          "violations": []
+        },
+        {
+          "label": "offseason-trades-7d-before-opening",
+          "violations": []
+        },
+        {
+          "label": "offseason-trades-0d-before-opening",
+          "violations": []
+        },
+        {
+          "label": "offseason-after-post-trade-trim",
+          "violations": []
+        }
+      ],
+      "tradesInSeason": 17,
+      "tradesOffseason": 1,
+      "openingDayTrimWaived": 3
+    },
+    {
+      "season": 2027,
+      "seed": 2,
+      "seconds": 41.7,
+      "daysChecked": 171,
+      "violationDays": 0,
+      "violations": [],
+      "offseasonCheckpoints": [
+        {
+          "label": "offseason-before",
+          "violations": []
+        },
+        {
+          "label": "offseason-after-market",
+          "violations": []
+        },
+        {
+          "label": "offseason-trades-14d-before-opening",
+          "violations": []
+        },
+        {
+          "label": "offseason-trades-7d-before-opening",
+          "violations": []
+        },
+        {
+          "label": "offseason-trades-0d-before-opening",
+          "violations": []
+        },
+        {
+          "label": "offseason-after-post-trade-trim",
+          "violations": []
+        }
+      ],
+      "tradesInSeason": 9,
+      "tradesOffseason": 0,
+      "openingDayTrimWaived": 0
+    },
+    {
+      "season": 2028,
+      "seed": 3,
+      "seconds": 34.9,
+      "daysChecked": 170,
+      "violationDays": 0,
+      "violations": [],
+      "offseasonCheckpoints": [
+        {
+          "label": "offseason-before",
+          "violations": []
+        },
+        {
+          "label": "offseason-after-market",
+          "violations": []
+        },
+        {
+          "label": "offseason-trades-14d-before-opening",
+          "violations": []
+        },
+        {
+          "label": "offseason-trades-7d-before-opening",
+          "violations": []
+        },
+        {
+          "label": "offseason-trades-0d-before-opening",
+          "violations": []
+        },
+        {
+          "label": "offseason-after-post-trade-trim",
+          "violations": []
+        }
+      ],
+      "tradesInSeason": 14,
+      "tradesOffseason": 0,
+      "openingDayTrimWaived": 0
+    },
+    {
+      "season": 2029,
+      "seed": 4,
+      "seconds": 50.9,
+      "daysChecked": 170,
+      "violationDays": 0,
+      "violations": [],
+      "offseasonCheckpoints": [
+        {
+          "label": "offseason-before",
+          "violations": []
+        },
+        {
+          "label": "offseason-after-market",
+          "violations": []
+        },
+        {
+          "label": "offseason-trades-14d-before-opening",
+          "violations": []
+        },
+        {
+          "label": "offseason-trades-7d-before-opening",
+          "violations": []
+        },
+        {
+          "label": "offseason-trades-0d-before-opening",
+          "violations": []
+        },
+        {
+          "label": "offseason-after-post-trade-trim",
+          "violations": []
+        }
+      ],
+      "tradesInSeason": 15,
+      "tradesOffseason": 1,
+      "openingDayTrimWaived": 0
+    },
+    {
+      "season": 2030,
+      "seed": 5,
+      "seconds": 37.1,
+      "daysChecked": 170,
+      "violationDays": 0,
+      "violations": [],
+      "offseasonCheckpoints": [
+        {
+          "label": "offseason-before",
+          "violations": []
+        },
+        {
+          "label": "offseason-after-market",
+          "violations": []
+        },
+        {
+          "label": "offseason-trades-14d-before-opening",
+          "violations": []
+        },
+        {
+          "label": "offseason-trades-7d-before-opening",
+          "violations": []
+        },
+        {
+          "label": "offseason-trades-0d-before-opening",
+          "violations": []
+        },
+        {
+          "label": "offseason-after-post-trade-trim",
+          "violations": []
+        }
+      ],
+      "tradesInSeason": 18,
+      "tradesOffseason": 0,
+      "openingDayTrimWaived": 0
+    },
+    {
+      "season": 2031,
+      "seed": 6,
+      "seconds": 43.2,
+      "daysChecked": 171,
+      "violationDays": 0,
+      "violations": [],
+      "offseasonCheckpoints": [
+        {
+          "label": "offseason-before",
+          "violations": []
+        },
+        {
+          "label": "offseason-after-market",
+          "violations": []
+        },
+        {
+          "label": "offseason-trades-14d-before-opening",
+          "violations": []
+        },
+        {
+          "label": "offseason-trades-7d-before-opening",
+          "violations": []
+        },
+        {
+          "label": "offseason-trades-0d-before-opening",
+          "violations": []
+        },
+        {
+          "label": "offseason-after-post-trade-trim",
+          "violations": []
+        }
+      ],
+      "tradesInSeason": 16,
+      "tradesOffseason": 1,
+      "openingDayTrimWaived": 0
+    },
+    {
+      "season": 2032,
+      "seed": 7,
+      "seconds": 41.6,
+      "daysChecked": 170,
+      "violationDays": 0,
+      "violations": [],
+      "offseasonCheckpoints": [
+        {
+          "label": "offseason-before",
+          "violations": []
+        },
+        {
+          "label": "offseason-after-market",
+          "violations": []
+        },
+        {
+          "label": "offseason-trades-14d-before-opening",
+          "violations": []
+        },
+        {
+          "label": "offseason-trades-7d-before-opening",
+          "violations": []
+        },
+        {
+          "label": "offseason-trades-0d-before-opening",
+          "violations": []
+        },
+        {
+          "label": "offseason-after-post-trade-trim",
+          "violations": []
+        }
+      ],
+      "tradesInSeason": 17,
+      "tradesOffseason": 0,
+      "openingDayTrimWaived": 0
+    },
+    {
+      "season": 2033,
+      "seed": 8,
+      "seconds": 46.5,
+      "daysChecked": 170,
+      "violationDays": 0,
+      "violations": [],
+      "offseasonCheckpoints": [
+        {
+          "label": "offseason-before",
+          "violations": []
+        },
+        {
+          "label": "offseason-after-market",
+          "violations": []
+        },
+        {
+          "label": "offseason-trades-14d-before-opening",
+          "violations": []
+        },
+        {
+          "label": "offseason-trades-7d-before-opening",
+          "violations": []
+        },
+        {
+          "label": "offseason-trades-0d-before-opening",
+          "violations": []
+        },
+        {
+          "label": "offseason-after-post-trade-trim",
+          "violations": []
+        }
+      ],
+      "tradesInSeason": 19,
+      "tradesOffseason": 0,
+      "openingDayTrimWaived": 0
+    },
+    {
+      "season": 2034,
+      "seed": 9,
+      "seconds": 50.7,
+      "daysChecked": 170,
+      "violationDays": 0,
+      "violations": [],
+      "offseasonCheckpoints": [
+        {
+          "label": "offseason-before",
+          "violations": []
+        },
+        {
+          "label": "offseason-after-market",
+          "violations": []
+        },
+        {
+          "label": "offseason-trades-14d-before-opening",
+          "violations": []
+        },
+        {
+          "label": "offseason-trades-7d-before-opening",
+          "violations": []
+        },
+        {
+          "label": "offseason-trades-0d-before-opening",
+          "violations": []
+        },
+        {
+          "label": "offseason-after-post-trade-trim",
+          "violations": []
+        }
+      ],
+      "tradesInSeason": 20,
+      "tradesOffseason": 1,
+      "openingDayTrimWaived": 0
+    },
+    {
+      "season": 2035,
+      "seed": 10,
+      "seconds": 48.6,
+      "daysChecked": 171,
+      "violationDays": 0,
+      "violations": [],
+      "offseasonCheckpoints": [
+        {
+          "label": "offseason-before",
+          "violations": []
+        },
+        {
+          "label": "offseason-after-market",
+          "violations": []
+        },
+        {
+          "label": "offseason-trades-14d-before-opening",
+          "violations": []
+        },
+        {
+          "label": "offseason-trades-7d-before-opening",
+          "violations": []
+        },
+        {
+          "label": "offseason-trades-0d-before-opening",
+          "violations": []
+        },
+        {
+          "label": "offseason-after-post-trade-trim",
+          "violations": []
+        }
+      ],
+      "tradesInSeason": 15,
+      "tradesOffseason": 0,
+      "openingDayTrimWaived": 0
+    }
+  ],
+  "notes": [
+    "上限口徑：例行賽標準 14–15 人、雙向 ≤3 人；休賽期／季前標準 ≤21 人、雙向 ≤3 人（與 checkRosterLimits 同一規則）。",
+    "開局超編（MIL／LAC 標準 16 人、MEM 雙向 4 人）為資料現況（Nance／Miller 依 BRef 改判為標準合約所致），由 runFullSeason 開季前強制裁員接住，不計入違規；第一天檢查時應已無超編。",
+    "休賽期檢查點在 runOffseasonAuto 前後、每輪 AI 交易後、補裁員後各檢查一次；gate 未通過另計一項違規（原因寫在 issues）。",
+    "逐日檢查只讀 rosterIds.length／twoWayIds.length，成本可忽略；耗時主要為 runFullSeason 本身。"
+  ]
+}

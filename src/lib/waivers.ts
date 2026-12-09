@@ -18,8 +18,8 @@
  * - 讓渡狀態存在模組層 WeakMap，不進 league 存檔。
  */
 import { BALANCE } from '../config.ts';
-import type { Contract, League, Player } from '../types.ts';
-import { createRng } from './rng.ts';
+import type { Contract, League, Player, Team } from '../types.ts';
+import { createRng, hashSeed } from './rng.ts';
 import type { Rng } from './rng.ts';
 import {
   checkRosterLimits,
@@ -148,6 +148,14 @@ export function waiverStatus(
     waivedByTeamId: entry.waivedByTeamId,
     waivedOn: entry.waivedOn,
   };
+}
+
+/** 讓渡狀態的顯示文字（供 UI／測試讀取）：讓渡中回傳「讓渡中（剩 N 天，截止 YYYY-MM-DD）」，
+ * 不在讓渡名單上回傳 null。天數以 league.season.currentDate 起算。 */
+export function describeWaiverStatus(league: League, playerId: string): string | null {
+  const s = waiverStatus(league, playerId);
+  if (!s.onWaivers) return null;
+  return `讓渡中（剩 ${s.daysRemaining ?? 0} 天，截止 ${s.claimDeadline ?? ''}）`;
 }
 
 /** 查詢某球員的讓渡期滿結果（認領／轉自由球員）；尚未期滿或無紀錄時回傳 null。 */
@@ -371,6 +379,22 @@ export function waivePlayer(
 
   detachPlayer(league, player, contract);
   noteWaived(league, playerId, teamId, date);
+  if (viaWaivers && contract) {
+    // 讓渡期間不進自由球員市場（階段 5 修正回合）：
+    // detachPlayer 已把 pool 設為 'freeAgent'，此處改隱藏——自由球員市場的
+    // pool 掃入（createFreeAgencyState）與簽約路徑（submitOffer／
+    // signPlayerFromOffer 皆須市場登記）都不會看到讓渡中的球員；
+    // 期滿無人認領時 resolveWaivers 再把 pool 設回 'freeAgent'。
+    // 同時把既有市場登記與在外報價一併移除，否則舊報價會在期滿重進市場時
+    // 復活、球員能在讓渡期內成交（報價單路徑見 submitOffer 的市場登記檢查）。
+    player.pool = undefined;
+    const faState = getFreeAgencyState(league);
+    if (faState) {
+      delete faState.players[playerId];
+      delete faState.offers[playerId];
+      delete faState.rfa[playerId];
+    }
+  }
   recordPersonnelMove(league, {
     type: 'waive',
     teamIds: [teamId],
@@ -391,6 +415,90 @@ export function waivePlayer(
     addFreeAgentToMarket(getFreeAgencyState(league), league, playerId, teamId, opts.rng ?? defaultRng(), null, true);
   }
   return { ok: true, violations: [], deadMoneyTotal, deadMoneyPerYear, deadMoneySeasons, viaWaivers };
+}
+
+export interface TrimTeamResult {
+  waived: Array<{ teamId: string; playerId: string; deadMoneyTotal: number }>;
+}
+
+/**
+ * 單隊裁員到例行賽上限（階段 5 修正回合）：
+ * 標準名單 >15 人或雙向 >3 人時，依「死錢最少、價值最低」順序裁員
+ * （剩餘保障薪資少者先、同死錢 Overall 低者先、同 Overall 年薪高者先，
+ * 與 offseason.trimRostersToRegularLimit 原有順序一致），走讓渡名單。
+ * 供 trade.applyTrade（交易後自動裁員）、offseason.trimRostersToRegularLimit、
+ * offseason.enforceOpeningDayRosters（開季強制裁員）共用。
+ * 注意：本函式只裁員、不結算讓渡；呼叫端須在適當時機以
+ * settleWaiversAfterCut 結算（認領日＋2 天、結算日＋3 天），否則被裁球員
+ * 會一直停在讓渡名單上（pool 已隱藏、進不了自由球員市場）。
+ */
+export function trimTeamToRegularLimits(
+  league: League,
+  team: Team,
+  date: string,
+): TrimTeamResult {
+  const waived: TrimTeamResult['waived'] = [];
+  const pickCut = (candidates: Player[]): { player: Player; guaranteed: number; salary: number } | undefined =>
+    candidates
+      .map((p) => {
+        const contract = findContract(league, p.id);
+        return {
+          player: p,
+          guaranteed: contract ? remainingGuaranteedSalary(contract, date, league.currentSeason) : 0,
+          salary: contract ? contractCurrentSalary(contract) : 0,
+        };
+      })
+      .sort((a, b) => a.guaranteed - b.guaranteed || a.player.overall - b.player.overall || b.salary - a.salary)[0];
+  while (standardCountOf(team) > BALANCE.salary.rosterMaxRegular) {
+    const cut = pickCut(
+      teamPlayers(league, team.id).filter((p) => !(team.twoWayIds ?? []).includes(p.id)),
+    );
+    if (!cut) break;
+    const result = waivePlayer(league, cut.player.id, { viaWaivers: true, date });
+    if (!result.ok) break;
+    waived.push({ teamId: team.id, playerId: cut.player.id, deadMoneyTotal: result.deadMoneyTotal });
+  }
+  while ((team.twoWayIds ?? []).length > BALANCE.salary.twoWayMax) {
+    const cut = pickCut(
+      (team.twoWayIds ?? [])
+        .map((id) => findPlayer(league, id))
+        .filter((p): p is Player => !!p),
+    );
+    if (!cut) break;
+    const result = waivePlayer(league, cut.player.id, { viaWaivers: true, date });
+    if (!result.ok) break;
+    waived.push({ teamId: team.id, playerId: cut.player.id, deadMoneyTotal: result.deadMoneyTotal });
+  }
+  return { waived };
+}
+
+export interface SettleWaiversResult {
+  claims: Array<{ playerId: string; claimedByTeamId: string }>;
+  cleared: string[];
+}
+
+/**
+ * 裁員後的讓渡結算（階段 5 修正回合）：
+ * 認領日＝裁員日＋2 天（claimDeadline 當天仍可認領）、結算日＝裁員日＋3 天，
+ * 與 offseason.completeMarketTail 同一寫法。供 trade.applyTrade（交易後
+ * 自動裁員）與 offseason.enforceOpeningDayRosters（開季強制裁員）呼叫——
+ * 這兩條路徑沒有逐日推進保證會跑 resolveWaivers，不立即結算會讓被裁球員
+ * 一直停在讓渡名單上（pool 已隱藏、進不了自由球員市場）。
+ */
+export function settleWaiversAfterCut(
+  league: League,
+  cutDate: string,
+  opts: { autoUserTeam?: boolean; rng?: Rng } = {},
+): SettleWaiversResult {
+  const claimDate = addDaysISO(cutDate, WAIVER_PERIOD_DAYS);
+  const settleDate = addDaysISO(cutDate, WAIVER_PERIOD_DAYS + 1);
+  const claims = aiClaimWaivers(league, { date: claimDate, autoUserTeam: opts.autoUserTeam });
+  // 決定性：結算用的 rng 以聯盟種子＋裁員日設種，不用模組共用 defaultRng——
+  // 同種子跑兩次整季時，共用 rng 的狀態會接續、第二次的市場登記 decisionDay
+  // 全部不同（resolveWaivers → addFreeAgentToMarket → entryFor 用 rng 抽決定日）。
+  const rng = opts.rng ?? createRng(hashSeed(`${league.seed}:settle-waivers:${cutDate}`));
+  const cleared = resolveWaivers(league, { date: settleDate, rng, autoUserTeam: opts.autoUserTeam });
+  return { claims, cleared };
 }
 
 // 測試與呼叫端未傳 rng 時的退回：以固定種子產生決定性結果。
@@ -550,10 +658,16 @@ export function claimOffWaivers(
   } else {
     violations.push(`讓渡認領只能用薪資空間或底薪例外，不得使用 ${exception}`);
   }
-  // 名單空間：賽季進行中（例行賽／截止日／明星賽／附加賽／季後賽／總冠軍賽／
-  // 頒獎）用例行賽上限 15 人；休賽期／選秀／自由球員／夏季聯賽／訓練營用 21 人。
+  // 名單空間：雙向合約認領走雙向名額（≤3 人），標準合約認領走標準名單
+  // （賽季進行中上限 15 人；休賽期／選秀／自由球員／夏季聯賽／訓練營用 21 人）。
+  // 舊版不分合約種類一律加進 rosterIds：雙向球員被認領後佔標準名額、
+  // standardCountOf（rosterIds 長度）與 isTwoWayPlayer（合約種類）計數口徑打架，
+  // 交易驗證會少算 1 名標準球員、簽約驗證（validateOffer）亦然。
+  const isTwoWayClaim = entry.contractSnapshot.type === 'twoWay';
   const inSeasonPhase = ['regular', 'tradeDeadline', 'allStar', 'playIn', 'playoffs', 'finals', 'awards'].includes(league.season.phase);
-  const rosterCheck = checkRosterLimits(standardCountOf(team) + 1, team.twoWayIds.length, inSeasonPhase ? 'regular' : 'offseason');
+  const rosterCheck = isTwoWayClaim
+    ? checkRosterLimits(standardCountOf(team), (team.twoWayIds ?? []).length + 1, inSeasonPhase ? 'regular' : 'offseason')
+    : checkRosterLimits(standardCountOf(team) + 1, (team.twoWayIds ?? []).length, inSeasonPhase ? 'regular' : 'offseason');
   if (!rosterCheck.ok) violations.push(...rosterCheck.issues);
   if (violations.length > 0) return { ok: false, violations };
 
@@ -578,7 +692,14 @@ export function claimOffWaivers(
   league.contracts.push(contract);
   player.teamId = claimingTeamId;
   player.pool = undefined;
-  team.rosterIds.push(playerId);
+  // 認領歸位（階段 5 修正回合）：雙向合約進雙向名單、標準合約進標準名單，
+  // 與上方的名單檢查同一口徑（舊版一律進 rosterIds，見上方說明）。
+  if (isTwoWayClaim) {
+    if (!team.twoWayIds) team.twoWayIds = [];
+    team.twoWayIds.push(playerId);
+  } else {
+    team.rosterIds.push(playerId);
+  }
   syncPlayerContractSnapshot(player, contract);
   getWaiverList(league).delete(playerId);
   // 讓渡結果：認領方與日期寫入期滿結果紀錄（期滿結算時可查是被誰認領），
@@ -643,7 +764,18 @@ export function aiClaimWaivers(
     for (const team of order) {
       if (team.id === entry.waivedByTeamId) continue;
       if (team.id === league.userTeamId && !opts.autoUserTeam) continue;
-      if (standardCountOf(team) >= BALANCE.salary.rosterMaxRegular) continue;
+      // 名單須有空間：標準合約認領須標準名單 <15 人（休賽期裁員後認領亦以
+      // 15 人為上限——認領發生在 trim 之後、開季檢查之前，超過 15 人會讓
+      // gate 失敗，故休賽期亦不放寬到 21 人；手動認領 claimOffWaivers
+      // 仍可用 21 人上限，超編時由開季檢查／開季強制裁員接住）；
+      // 雙向合約認領須雙向名額 <3 人（舊版一律看標準名單：標準滿 15 人時
+      // 雙向認領亦被擋、雙向滿 3 人時標準認領誤放——皆已修正）。
+      const isTwoWayEntry = entry.contractSnapshot.type === 'twoWay';
+      if (isTwoWayEntry) {
+        if ((team.twoWayIds ?? []).length >= BALANCE.salary.twoWayMax) continue;
+      } else if (standardCountOf(team) >= BALANCE.salary.rosterMaxRegular) {
+        continue;
+      }
       const r = claimOffWaivers(league, team.id, entry.playerId, { exception: 'capSpace', date });
       if (r.ok) {
         claimed.push({ playerId: entry.playerId, claimedByTeamId: team.id });
@@ -687,6 +819,10 @@ export function resolveWaivers(
     getWaiverList(league).delete(playerId);
     const player = findPlayer(league, playerId);
     if (!player) continue;
+    // 讓渡期滿：恢復自由球員身分（waivePlayer 在讓渡期間把 pool 隱藏，
+    // 此處設回，否則之後建市場時 pool 掃入找不到他；addFreeAgentToMarket
+    // 只寫市場登記、不寫 pool）。
+    player.pool = 'freeAgent';
     getOutcomeMap(league).set(playerId, {
       playerId,
       outcome: 'freeAgent',

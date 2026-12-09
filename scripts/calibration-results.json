@@ -7,7 +7,8 @@
     "statusLines": [
       "合約已是正式版（真實薪資＋Bird 權利＋中產／底薪例外），不再是簡化版簽約",
       "自由球員市場已開放（休賽期 30 天市場＋續約談判＋讓渡認領）",
-      "十季連跑違規 0 項；頂級自由球員 100/100 簽約；明星留人 80%"
+      "十季連跑違規 0 項；頂級自由球員 100/100 簽約；明星留人 80%",
+      "階段 5 修正回合 10 季連跑：違規 0 項；交易 164 筆（截止日後 0 筆）；頂級自由球員 100/100 簽約；明星留人 88.1%；表 A／表 B 見 phase5bTenSeasonTables"
     ],
     "stage4Validation": {
       "source": "scripts/phase4b-ten-season-results.json",
@@ -15,6 +16,36 @@
       "starRetention": "80%（148/185）",
       "totalViolations": 0,
       "shortfallStillBelowTeams": 0
+    },
+    "phase5bValidation": {
+      "source": "scripts/phase5b-ten-season-results.json",
+      "generatedAt": "2026-12-09T05:57:51.197Z",
+      "totalViolations": 0,
+      "topFreeAgentsSigned": "100/100",
+      "topFreeAgentsFirstWaveSigned": "100/100",
+      "starRetention": "88.1%（163/185）",
+      "tradesTotal": 164,
+      "tradesInSeason": 160,
+      "tradesOffseason": 4,
+      "tradesAfterDeadline": 0,
+      "tradesValidationsFailed": 0,
+      "avgOverTaxTeams": 6.1,
+      "shortfallDistributedTeams": 52,
+      "shortfallDistributedTotalUsd": 2327523463,
+      "shortfallStillBelowTeams": 0,
+      "waiverClaimsTotal": 25,
+      "saveMB": [
+        2.44,
+        3.07,
+        3.77,
+        4.45,
+        5.17,
+        5.86,
+        6.58,
+        7.27,
+        7.98,
+        8.68
+      ]
     }
   },
   "seeds": [
@@ -6307,5 +6338,1566 @@
       "before": "10 季舊版（第 5 步）：Doncic 11.05 顆／場（906.2 顆／季）、Curry 12.03（986.1 顆／季）、SGA 5.42、Kessler 26.1、Lopez 311.9、Duren 5.7、Towns 278.8；聯盟三分出手 32.7（目標 33–40，差 0.3）、FG% 47.7%、助攻王 8.7；估算路徑 C 球員 16 人三分佔比皆為硬上限 0.01。",
       "after": "10 季新版：Doncic 10.78 顆／場（884.3 顆／季，各季 839–929，有效佔比 0.475 vs 傾向 0.477）、Curry 10.74（880.4 顆／季，0.528 vs 傾向 0.586，飽和所致）、SGA 5.41、Kessler 26.3、Lopez 313.1、Duren 6.3、Towns 277.3（3.38／場，真實 4.1）、Jokic 342.9——有效佔比與傾向誤差：門檻以下者皆 ≤0.009，門檻以上者為飽和設計值；13/15 指標在範圍，未達：三分出手 31.5（目標 33–40，差 1.5；飽和的代價，全聯盟 215 名球員三分傾向 >0.45，角色射手的三分也被壓低，見 §9.8 續續續取捨）、助攻王 8.8（目標 9–11，差 0.2，與第 5 步相同）；FG% 47.98%（目標上限 48%，原 47.7%，三分轉兩分所致，恰在邊緣）；30+ 3.0%（目標 3–5%，下限邊緣）、40+ 0.5%、最大 65 分、主場勝率合計 56.0%（逐季 9/10 在 54–58%，seed 7 為 59.9% 超出，屬季間波動）；估算路徑 C 球員三分佔比改為同類型平均：threePoint 50／51 者 0.142（±10 帶內 60／61 人）、Skal Labissiere 0.234、Colin Castleton 0.269。"
     }
-  ]
+  ],
+  "phase5bTenSeasonTables": {
+    "source": "scripts/phase5b-ten-season-results.json",
+    "generatedAt": "2026-12-09T05:57:51.197Z",
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "note": "階段 5 修正回合 10 季連跑的表 A（分級年薪中位數＋佔薪資帽比）與表 B（每年前 10 名自由球員去向），供校準頁渲染；Markdown 版見 scripts/phase5b-ten-season-tables.md。",
+    "tableA": [
+      {
+        "season": 2026,
+        "cap": 164961000,
+        "bands": [
+          {
+            "band": "93+",
+            "n": 13,
+            "median": 50105628,
+            "medianCapPct": 30.4
+          },
+          {
+            "band": "85-89",
+            "n": 33,
+            "median": 39491282,
+            "medianCapPct": 23.9
+          },
+          {
+            "band": "80-84",
+            "n": 78,
+            "median": 19506098,
+            "medianCapPct": 11.8
+          },
+          {
+            "band": "76-79",
+            "n": 139,
+            "median": 6822000,
+            "medianCapPct": 4.1
+          },
+          {
+            "band": "72-75",
+            "n": 122,
+            "median": 3599580,
+            "medianCapPct": 2.2
+          },
+          {
+            "band": "68-71",
+            "n": 41,
+            "median": 2537526,
+            "medianCapPct": 1.5
+          }
+        ]
+      },
+      {
+        "season": 2027,
+        "cap": 176508000,
+        "bands": [
+          {
+            "band": "93+",
+            "n": 13,
+            "median": 52585263,
+            "medianCapPct": 29.8
+          },
+          {
+            "band": "85-89",
+            "n": 33,
+            "median": 37919213,
+            "medianCapPct": 21.5
+          },
+          {
+            "band": "80-84",
+            "n": 78,
+            "median": 20404789,
+            "medianCapPct": 11.6
+          },
+          {
+            "band": "76-79",
+            "n": 145,
+            "median": 6827625,
+            "medianCapPct": 3.9
+          },
+          {
+            "band": "72-75",
+            "n": 125,
+            "median": 3516000,
+            "medianCapPct": 2
+          },
+          {
+            "band": "68-71",
+            "n": 28,
+            "median": 2715000,
+            "medianCapPct": 1.5
+          }
+        ]
+      },
+      {
+        "season": 2028,
+        "cap": 188864000,
+        "bands": [
+          {
+            "band": "93+",
+            "n": 13,
+            "median": 56659200,
+            "medianCapPct": 30
+          },
+          {
+            "band": "85-89",
+            "n": 33,
+            "median": 39815173,
+            "medianCapPct": 21.1
+          },
+          {
+            "band": "80-84",
+            "n": 78,
+            "median": 21100707,
+            "medianCapPct": 11.2
+          },
+          {
+            "band": "76-79",
+            "n": 148,
+            "median": 7253359,
+            "medianCapPct": 3.8
+          },
+          {
+            "band": "72-75",
+            "n": 105,
+            "median": 4438000,
+            "medianCapPct": 2.3
+          },
+          {
+            "band": "68-71",
+            "n": 25,
+            "median": 2804000,
+            "medianCapPct": 1.5
+          }
+        ]
+      },
+      {
+        "season": 2029,
+        "cap": 202084000,
+        "bands": [
+          {
+            "band": "93+",
+            "n": 13,
+            "median": 59492160,
+            "medianCapPct": 29.4
+          },
+          {
+            "band": "85-89",
+            "n": 33,
+            "median": 45481025,
+            "medianCapPct": 22.5
+          },
+          {
+            "band": "80-84",
+            "n": 78,
+            "median": 22340954,
+            "medianCapPct": 11.1
+          },
+          {
+            "band": "76-79",
+            "n": 149,
+            "median": 7474048,
+            "medianCapPct": 3.7
+          },
+          {
+            "band": "72-75",
+            "n": 87,
+            "median": 4749000,
+            "medianCapPct": 2.4
+          },
+          {
+            "band": "68-71",
+            "n": 20,
+            "median": 3109000,
+            "medianCapPct": 1.5
+          }
+        ]
+      },
+      {
+        "season": 2030,
+        "cap": 216230000,
+        "bands": [
+          {
+            "band": "93+",
+            "n": 13,
+            "median": 63215108,
+            "medianCapPct": 29.2
+          },
+          {
+            "band": "85-89",
+            "n": 33,
+            "median": 46132671,
+            "medianCapPct": 21.3
+          },
+          {
+            "band": "80-84",
+            "n": 78,
+            "median": 23666622,
+            "medianCapPct": 10.9
+          },
+          {
+            "band": "76-79",
+            "n": 152,
+            "median": 8151871,
+            "medianCapPct": 3.8
+          },
+          {
+            "band": "72-75",
+            "n": 83,
+            "median": 5081000,
+            "medianCapPct": 2.3
+          },
+          {
+            "band": "68-71",
+            "n": 17,
+            "median": 3326000,
+            "medianCapPct": 1.5
+          }
+        ]
+      },
+      {
+        "season": 2031,
+        "cap": 231366000,
+        "bands": [
+          {
+            "band": "93+",
+            "n": 13,
+            "median": 66949997,
+            "medianCapPct": 28.9
+          },
+          {
+            "band": "85-89",
+            "n": 33,
+            "median": 48775325,
+            "medianCapPct": 21.1
+          },
+          {
+            "band": "80-84",
+            "n": 78,
+            "median": 22581322,
+            "medianCapPct": 9.8
+          },
+          {
+            "band": "76-79",
+            "n": 156,
+            "median": 8523453,
+            "medianCapPct": 3.7
+          },
+          {
+            "band": "72-75",
+            "n": 75,
+            "median": 5437000,
+            "medianCapPct": 2.3
+          },
+          {
+            "band": "68-71",
+            "n": 17,
+            "median": 3559000,
+            "medianCapPct": 1.5
+          }
+        ]
+      },
+      {
+        "season": 2032,
+        "cap": 247562000,
+        "bands": [
+          {
+            "band": "93+",
+            "n": 13,
+            "median": 70861166,
+            "medianCapPct": 28.6
+          },
+          {
+            "band": "85-89",
+            "n": 33,
+            "median": 48702461,
+            "medianCapPct": 19.7
+          },
+          {
+            "band": "80-84",
+            "n": 78,
+            "median": 23922105,
+            "medianCapPct": 9.7
+          },
+          {
+            "band": "76-79",
+            "n": 157,
+            "median": 9333087,
+            "medianCapPct": 3.8
+          },
+          {
+            "band": "72-75",
+            "n": 79,
+            "median": 5818000,
+            "medianCapPct": 2.4
+          },
+          {
+            "band": "68-71",
+            "n": 17,
+            "median": 3808000,
+            "medianCapPct": 1.5
+          }
+        ]
+      },
+      {
+        "season": 2033,
+        "cap": 264891000,
+        "bands": [
+          {
+            "band": "93+",
+            "n": 13,
+            "median": 76500521,
+            "medianCapPct": 28.9
+          },
+          {
+            "band": "85-89",
+            "n": 33,
+            "median": 52809756,
+            "medianCapPct": 19.9
+          },
+          {
+            "band": "80-84",
+            "n": 78,
+            "median": 25596657,
+            "medianCapPct": 9.7
+          },
+          {
+            "band": "76-79",
+            "n": 160,
+            "median": 9217954,
+            "medianCapPct": 3.5
+          },
+          {
+            "band": "72-75",
+            "n": 65,
+            "median": 6225000,
+            "medianCapPct": 2.4
+          },
+          {
+            "band": "68-71",
+            "n": 18,
+            "median": 4075000,
+            "medianCapPct": 1.5
+          }
+        ]
+      },
+      {
+        "season": 2034,
+        "cap": 283434000,
+        "bands": [
+          {
+            "band": "93+",
+            "n": 13,
+            "median": 81129037,
+            "medianCapPct": 28.6
+          },
+          {
+            "band": "85-89",
+            "n": 33,
+            "median": 55450243,
+            "medianCapPct": 19.6
+          },
+          {
+            "band": "80-84",
+            "n": 78,
+            "median": 25934211,
+            "medianCapPct": 9.2
+          },
+          {
+            "band": "76-79",
+            "n": 164,
+            "median": 10485710,
+            "medianCapPct": 3.7
+          },
+          {
+            "band": "72-75",
+            "n": 74,
+            "median": 6661000,
+            "medianCapPct": 2.4
+          },
+          {
+            "band": "68-71",
+            "n": 19,
+            "median": 4360000,
+            "medianCapPct": 1.5
+          }
+        ]
+      },
+      {
+        "season": 2035,
+        "cap": 303274000,
+        "bands": [
+          {
+            "band": "93+",
+            "n": 13,
+            "median": 85948525,
+            "medianCapPct": 28.3
+          },
+          {
+            "band": "85-89",
+            "n": 33,
+            "median": 62331905,
+            "medianCapPct": 20.6
+          },
+          {
+            "band": "80-84",
+            "n": 78,
+            "median": 27749571,
+            "medianCapPct": 9.2
+          },
+          {
+            "band": "76-79",
+            "n": 167,
+            "median": 10366256,
+            "medianCapPct": 3.4
+          },
+          {
+            "band": "72-75",
+            "n": 63,
+            "median": 7127000,
+            "medianCapPct": 2.4
+          },
+          {
+            "band": "68-71",
+            "n": 18,
+            "median": 4665000,
+            "medianCapPct": 1.5
+          }
+        ]
+      }
+    ],
+    "tableB": [
+      {
+        "season": 2026,
+        "overTaxTeams": 12,
+        "belowFloorTeams": 1,
+        "shortfallTeams": 2,
+        "shortfallTotalUsd": 47906772,
+        "topFreeAgents": [
+          {
+            "playerId": "MIA-giannis-antetokounmpo",
+            "overall": 97,
+            "fromTeamId": "MIA",
+            "signedTeamId": "MIA",
+            "firstYearSalary": 52585263,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "DEN-nikola-jokic",
+            "overall": 95,
+            "fromTeamId": "DEN",
+            "signedTeamId": "DEN",
+            "firstYearSalary": 52585263,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "NYK-karl-anthony-towns",
+            "overall": 93,
+            "fromTeamId": "NYK",
+            "signedTeamId": "NYK",
+            "firstYearSalary": 52585263,
+            "years": 4,
+            "destination": "other",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "WAS-anthony-davis",
+            "overall": 92,
+            "fromTeamId": "WAS",
+            "signedTeamId": "WAS",
+            "firstYearSalary": 51363828,
+            "years": 4,
+            "destination": "other",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "HOU-kevin-durant",
+            "overall": 92,
+            "fromTeamId": "HOU",
+            "signedTeamId": "HOU",
+            "firstYearSalary": 50304780,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "PHI-lebron-james",
+            "overall": 90,
+            "fromTeamId": "PHI",
+            "signedTeamId": "PHI",
+            "firstYearSalary": 50304780,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "POR-deni-avdija",
+            "overall": 89,
+            "fromTeamId": "POR",
+            "signedTeamId": "POR",
+            "firstYearSalary": 46518683,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "IND-pascal-siakam",
+            "overall": 88,
+            "fromTeamId": "IND",
+            "signedTeamId": "LAC",
+            "firstYearSalary": 51835104,
+            "years": 4,
+            "destination": "other",
+            "returnedToOriginal": false
+          },
+          {
+            "playerId": "SAS-stephon-castle",
+            "overall": 88,
+            "fromTeamId": "SAS",
+            "signedTeamId": "SAS",
+            "firstYearSalary": 44127000,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "DAL-kyrie-irving",
+            "overall": 87,
+            "fromTeamId": "DAL",
+            "signedTeamId": "MEM",
+            "firstYearSalary": 48955377,
+            "years": 4,
+            "destination": "capSpace",
+            "returnedToOriginal": false
+          }
+        ]
+      },
+      {
+        "season": 2027,
+        "overTaxTeams": 11,
+        "belowFloorTeams": 0,
+        "shortfallTeams": 2,
+        "shortfallTotalUsd": 36543192,
+        "topFreeAgents": [
+          {
+            "playerId": "LAL-luka-doncic",
+            "overall": 97,
+            "fromTeamId": "LAL",
+            "signedTeamId": "LAL",
+            "firstYearSalary": 57414656,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "GSW-stephen-curry",
+            "overall": 95,
+            "fromTeamId": "GSW",
+            "signedTeamId": "GSW",
+            "firstYearSalary": 66102399,
+            "years": 4,
+            "destination": "other",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "MIN-anthony-edwards",
+            "overall": 95,
+            "fromTeamId": "MIN",
+            "signedTeamId": "MIN",
+            "firstYearSalary": 56659200,
+            "years": 4,
+            "destination": "other",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "PHI-tyrese-maxey",
+            "overall": 93,
+            "fromTeamId": "PHI",
+            "signedTeamId": "PHI",
+            "firstYearSalary": 56659200,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "TOR-kawhi-leonard",
+            "overall": 93,
+            "fromTeamId": "TOR",
+            "signedTeamId": "TOR",
+            "firstYearSalary": 54543923,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "PHI-jaylen-brown",
+            "overall": 91,
+            "fromTeamId": "PHI",
+            "signedTeamId": "PHI",
+            "firstYearSalary": 55526016,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "DAL-cooper-flagg",
+            "overall": 91,
+            "fromTeamId": "DAL",
+            "signedTeamId": "DAL",
+            "firstYearSalary": 47216000,
+            "years": 4,
+            "destination": "capSpace",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "DEN-jamal-murray",
+            "overall": 91,
+            "fromTeamId": "DEN",
+            "signedTeamId": "DEN",
+            "firstYearSalary": 55526016,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "IND-tyrese-haliburton",
+            "overall": 90,
+            "fromTeamId": "IND",
+            "signedTeamId": "DAL",
+            "firstYearSalary": 56659200,
+            "years": 4,
+            "destination": "capSpace",
+            "returnedToOriginal": false
+          },
+          {
+            "playerId": "PHI-joel-embiid",
+            "overall": 90,
+            "fromTeamId": "PHI",
+            "signedTeamId": "PHI",
+            "firstYearSalary": 54959424,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          }
+        ]
+      },
+      {
+        "season": 2028,
+        "overTaxTeams": 9,
+        "belowFloorTeams": 0,
+        "shortfallTeams": 5,
+        "shortfallTotalUsd": 70771954,
+        "topFreeAgents": [
+          {
+            "playerId": "DET-cade-cunningham",
+            "overall": 95,
+            "fromTeamId": "DET",
+            "signedTeamId": "DET",
+            "firstYearSalary": 60625200,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "BOS-jayson-tatum",
+            "overall": 94,
+            "fromTeamId": "BOS",
+            "signedTeamId": "BOS",
+            "firstYearSalary": 60204865,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "PHX-devin-booker",
+            "overall": 92,
+            "fromTeamId": "PHX",
+            "signedTeamId": "PHX",
+            "firstYearSalary": 59412696,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "TOR-scottie-barnes",
+            "overall": 91,
+            "fromTeamId": "TOR",
+            "signedTeamId": "TOR",
+            "firstYearSalary": 60625200,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "ORL-franz-wagner",
+            "overall": 89,
+            "fromTeamId": "ORL",
+            "signedTeamId": "ORL",
+            "firstYearSalary": 50723084,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "LAL-austin-reaves",
+            "overall": 89,
+            "fromTeamId": "LAL",
+            "signedTeamId": "LAL",
+            "firstYearSalary": 48186930,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "ATL-jalen-johnson",
+            "overall": 87,
+            "fromTeamId": "ATL",
+            "signedTeamId": "ATL",
+            "firstYearSalary": 53259238,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "CLE-evan-mobley",
+            "overall": 87,
+            "fromTeamId": "CLE",
+            "signedTeamId": "CLE",
+            "firstYearSalary": 50723084,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "MIN-jaden-mcdaniels",
+            "overall": 86,
+            "fromTeamId": "MIN",
+            "signedTeamId": "MIN",
+            "firstYearSalary": 37587624,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "UTA-jaren-jackson-jr",
+            "overall": 86,
+            "fromTeamId": "UTA",
+            "signedTeamId": "UTA",
+            "firstYearSalary": 37587624,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          }
+        ]
+      },
+      {
+        "season": 2029,
+        "overTaxTeams": 4,
+        "belowFloorTeams": 0,
+        "shortfallTeams": 4,
+        "shortfallTotalUsd": 35021315,
+        "topFreeAgents": [
+          {
+            "playerId": "MIA-giannis-antetokounmpo",
+            "overall": 97,
+            "fromTeamId": "MIA",
+            "signedTeamId": "MIA",
+            "firstYearSalary": 62447224,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "OKC-shai-gilgeous-alexander",
+            "overall": 97,
+            "fromTeamId": "OKC",
+            "signedTeamId": "OKC",
+            "firstYearSalary": 64419242,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "NYK-jalen-brunson",
+            "overall": 95,
+            "fromTeamId": "NYK",
+            "signedTeamId": "NYK",
+            "firstYearSalary": 63761902,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "DEN-nikola-jokic",
+            "overall": 95,
+            "fromTeamId": "DEN",
+            "signedTeamId": "DEN",
+            "firstYearSalary": 62447224,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "NYK-karl-anthony-towns",
+            "overall": 93,
+            "fromTeamId": "NYK",
+            "signedTeamId": "NYK",
+            "firstYearSalary": 63761902,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "CLE-donovan-mitchell",
+            "overall": 92,
+            "fromTeamId": "CLE",
+            "signedTeamId": "CLE",
+            "firstYearSalary": 62922930,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "WAS-anthony-davis",
+            "overall": 92,
+            "fromTeamId": "WAS",
+            "signedTeamId": "WAS",
+            "firstYearSalary": 61625550,
+            "years": 4,
+            "destination": "capSpace",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "HOU-kevin-durant",
+            "overall": 92,
+            "fromTeamId": "HOU",
+            "signedTeamId": "HOU",
+            "firstYearSalary": 61625550,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "PHI-lebron-james",
+            "overall": 90,
+            "fromTeamId": "PHI",
+            "signedTeamId": "PHI",
+            "firstYearSalary": 61625550,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "POR-deni-avdija",
+            "overall": 89,
+            "fromTeamId": "POR",
+            "signedTeamId": "MIL",
+            "firstYearSalary": 70555849,
+            "years": 4,
+            "destination": "capSpace",
+            "returnedToOriginal": false
+          }
+        ]
+      },
+      {
+        "season": 2030,
+        "overTaxTeams": 5,
+        "belowFloorTeams": 0,
+        "shortfallTeams": 6,
+        "shortfallTotalUsd": 134725292,
+        "topFreeAgents": [
+          {
+            "playerId": "LAL-luka-doncic",
+            "overall": 97,
+            "fromTeamId": "LAL",
+            "signedTeamId": "LAL",
+            "firstYearSalary": 68928559,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "GSW-stephen-curry",
+            "overall": 95,
+            "fromTeamId": "GSW",
+            "signedTeamId": "GSW",
+            "firstYearSalary": 66818501,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "MIN-anthony-edwards",
+            "overall": 95,
+            "fromTeamId": "MIN",
+            "signedTeamId": "MIN",
+            "firstYearSalary": 70335264,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "PHI-tyrese-maxey",
+            "overall": 93,
+            "fromTeamId": "PHI",
+            "signedTeamId": "PHI",
+            "firstYearSalary": 70335264,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "TOR-kawhi-leonard",
+            "overall": 93,
+            "fromTeamId": "TOR",
+            "signedTeamId": "TOR",
+            "firstYearSalary": 66818501,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "PHI-jaylen-brown",
+            "overall": 91,
+            "fromTeamId": "PHI",
+            "signedTeamId": "PHI",
+            "firstYearSalary": 67327506,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "DAL-cooper-flagg",
+            "overall": 91,
+            "fromTeamId": "DAL",
+            "signedTeamId": "DAL",
+            "firstYearSalary": 57841500,
+            "years": 4,
+            "destination": "other",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "DEN-jamal-murray",
+            "overall": 91,
+            "fromTeamId": "DEN",
+            "signedTeamId": "DEN",
+            "firstYearSalary": 67327506,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "HOU-alperen-sengun",
+            "overall": 91,
+            "fromTeamId": "HOU",
+            "signedTeamId": "HOU",
+            "firstYearSalary": 69409800,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "IND-tyrese-haliburton",
+            "overall": 90,
+            "fromTeamId": "DAL",
+            "signedTeamId": "MEM",
+            "firstYearSalary": 80978100,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": false
+          }
+        ]
+      },
+      {
+        "season": 2031,
+        "overTaxTeams": 5,
+        "belowFloorTeams": 0,
+        "shortfallTeams": 6,
+        "shortfallTotalUsd": 148195816,
+        "topFreeAgents": [
+          {
+            "playerId": "DET-cade-cunningham",
+            "overall": 95,
+            "fromTeamId": "DET",
+            "signedTeamId": "DET",
+            "firstYearSalary": 73753671,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "BOS-jayson-tatum",
+            "overall": 94,
+            "fromTeamId": "BOS",
+            "signedTeamId": "BOS",
+            "firstYearSalary": 73001083,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "PHX-devin-booker",
+            "overall": 92,
+            "fromTeamId": "PHX",
+            "signedTeamId": "PHX",
+            "firstYearSalary": 70555170,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "TOR-scottie-barnes",
+            "overall": 91,
+            "fromTeamId": "TOR",
+            "signedTeamId": "TOR",
+            "firstYearSalary": 72783228,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "ORL-franz-wagner",
+            "overall": 89,
+            "fromTeamId": "ORL",
+            "signedTeamId": "ORL",
+            "firstYearSalary": 59031159,
+            "years": 4,
+            "destination": "other",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "LAL-austin-reaves",
+            "overall": 89,
+            "fromTeamId": "LAL",
+            "signedTeamId": "LAL",
+            "firstYearSalary": 55924256,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "ATL-jalen-johnson",
+            "overall": 87,
+            "fromTeamId": "ATL",
+            "signedTeamId": "ATL",
+            "firstYearSalary": 62138062,
+            "years": 4,
+            "destination": "other",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "CLE-evan-mobley",
+            "overall": 87,
+            "fromTeamId": "CLE",
+            "signedTeamId": "CLE",
+            "firstYearSalary": 59031159,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "MIN-jaden-mcdaniels",
+            "overall": 86,
+            "fromTeamId": "MIN",
+            "signedTeamId": "MIN",
+            "firstYearSalary": 43744205,
+            "years": 4,
+            "destination": "other",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "UTA-jaren-jackson-jr",
+            "overall": 86,
+            "fromTeamId": "UTA",
+            "signedTeamId": "UTA",
+            "firstYearSalary": 41441879,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          }
+        ]
+      },
+      {
+        "season": 2032,
+        "overTaxTeams": 4,
+        "belowFloorTeams": 0,
+        "shortfallTeams": 8,
+        "shortfallTotalUsd": 366358954,
+        "topFreeAgents": [
+          {
+            "playerId": "SAS-victor-wembanyama",
+            "overall": 98,
+            "fromTeamId": "SAS",
+            "signedTeamId": "SAS",
+            "firstYearSalary": 80526864,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "MIA-giannis-antetokounmpo",
+            "overall": 97,
+            "fromTeamId": "MIA",
+            "signedTeamId": "MIA",
+            "firstYearSalary": 76500521,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "OKC-shai-gilgeous-alexander",
+            "overall": 97,
+            "fromTeamId": "OKC",
+            "signedTeamId": "OKC",
+            "firstYearSalary": 76500521,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "NYK-jalen-brunson",
+            "overall": 95,
+            "fromTeamId": "NYK",
+            "signedTeamId": "NYK",
+            "firstYearSalary": 76500521,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "DEN-nikola-jokic",
+            "overall": 95,
+            "fromTeamId": "DEN",
+            "signedTeamId": "DEN",
+            "firstYearSalary": 76500521,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "NYK-karl-anthony-towns",
+            "overall": 93,
+            "fromTeamId": "NYK",
+            "signedTeamId": "NYK",
+            "firstYearSalary": 76500521,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "CLE-donovan-mitchell",
+            "overall": 92,
+            "fromTeamId": "CLE",
+            "signedTeamId": "CLE",
+            "firstYearSalary": 75493935,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "WAS-anthony-davis",
+            "overall": 92,
+            "fromTeamId": "WAS",
+            "signedTeamId": "DAL",
+            "firstYearSalary": 92711850,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": false
+          },
+          {
+            "playerId": "HOU-kevin-durant",
+            "overall": 92,
+            "fromTeamId": "HOU",
+            "signedTeamId": "HOU",
+            "firstYearSalary": 75493935,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "PHI-lebron-james",
+            "overall": 90,
+            "fromTeamId": "PHI",
+            "signedTeamId": "PHI",
+            "firstYearSalary": 75493935,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          }
+        ]
+      },
+      {
+        "season": 2033,
+        "overTaxTeams": 4,
+        "belowFloorTeams": 0,
+        "shortfallTeams": 6,
+        "shortfallTotalUsd": 380463223,
+        "topFreeAgents": [
+          {
+            "playerId": "LAL-luka-doncic",
+            "overall": 97,
+            "fromTeamId": "LAL",
+            "signedTeamId": "LAL",
+            "firstYearSalary": 81855739,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "GSW-stephen-curry",
+            "overall": 95,
+            "fromTeamId": "GSW",
+            "signedTeamId": "UTA",
+            "firstYearSalary": 99201900,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": false
+          },
+          {
+            "playerId": "MIN-anthony-edwards",
+            "overall": 95,
+            "fromTeamId": "MIN",
+            "signedTeamId": "MIN",
+            "firstYearSalary": 83579018,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "PHI-tyrese-maxey",
+            "overall": 93,
+            "fromTeamId": "PHI",
+            "signedTeamId": "PHI",
+            "firstYearSalary": 83579018,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "TOR-kawhi-leonard",
+            "overall": 93,
+            "fromTeamId": "TOR",
+            "signedTeamId": "TOR",
+            "firstYearSalary": 81855739,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "PHI-jaylen-brown",
+            "overall": 91,
+            "fromTeamId": "PHI",
+            "signedTeamId": "PHI",
+            "firstYearSalary": 80778690,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "DAL-cooper-flagg",
+            "overall": 91,
+            "fromTeamId": "DAL",
+            "signedTeamId": "DAL",
+            "firstYearSalary": 85030200,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "DEN-jamal-murray",
+            "overall": 91,
+            "fromTeamId": "DEN",
+            "signedTeamId": "DEN",
+            "firstYearSalary": 80778690,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "HOU-alperen-sengun",
+            "overall": 91,
+            "fromTeamId": "HOU",
+            "signedTeamId": "HOU",
+            "firstYearSalary": 83329596,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "IND-tyrese-haliburton",
+            "overall": 90,
+            "fromTeamId": "MEM",
+            "signedTeamId": "MEM",
+            "firstYearSalary": 99201900,
+            "years": 4,
+            "destination": "capSpace",
+            "returnedToOriginal": true
+          }
+        ]
+      },
+      {
+        "season": 2034,
+        "overTaxTeams": 3,
+        "belowFloorTeams": 0,
+        "shortfallTeams": 7,
+        "shortfallTotalUsd": 593225801,
+        "topFreeAgents": [
+          {
+            "playerId": "DET-cade-cunningham",
+            "overall": 95,
+            "fromTeamId": "DET",
+            "signedTeamId": "DET",
+            "firstYearSalary": 89429437,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "BOS-jayson-tatum",
+            "overall": 94,
+            "fromTeamId": "BOS",
+            "signedTeamId": "BOS",
+            "firstYearSalary": 87585531,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "PHX-devin-booker",
+            "overall": 92,
+            "fromTeamId": "PHX",
+            "signedTeamId": "PHX",
+            "firstYearSalary": 86433090,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "TOR-scottie-barnes",
+            "overall": 91,
+            "fromTeamId": "TOR",
+            "signedTeamId": "TOR",
+            "firstYearSalary": 88252734,
+            "years": 4,
+            "destination": "other",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "ORL-franz-wagner",
+            "overall": 89,
+            "fromTeamId": "ORL",
+            "signedTeamId": "ORL",
+            "firstYearSalary": 68509597,
+            "years": 4,
+            "destination": "other",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "LAL-austin-reaves",
+            "overall": 89,
+            "fromTeamId": "LAL",
+            "signedTeamId": "LAL",
+            "firstYearSalary": 64703508,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "ATL-jalen-johnson",
+            "overall": 87,
+            "fromTeamId": "ATL",
+            "signedTeamId": "ATL",
+            "firstYearSalary": 68509597,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "CLE-evan-mobley",
+            "overall": 87,
+            "fromTeamId": "CLE",
+            "signedTeamId": "CLE",
+            "firstYearSalary": 68509597,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "MIN-jaden-mcdaniels",
+            "overall": 86,
+            "fromTeamId": "MIN",
+            "signedTeamId": "MIN",
+            "firstYearSalary": 47947619,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "UTA-jaren-jackson-jr",
+            "overall": 86,
+            "fromTeamId": "UTA",
+            "signedTeamId": "PHX",
+            "firstYearSalary": 62331905,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": false
+          }
+        ]
+      },
+      {
+        "season": 2035,
+        "overTaxTeams": 4,
+        "belowFloorTeams": 0,
+        "shortfallTeams": 6,
+        "shortfallTotalUsd": 514311144,
+        "topFreeAgents": [
+          {
+            "playerId": "SAS-victor-wembanyama",
+            "overall": 98,
+            "fromTeamId": "SAS",
+            "signedTeamId": "SAS",
+            "firstYearSalary": 96675934,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "MIA-giannis-antetokounmpo",
+            "overall": 97,
+            "fromTeamId": "PHI",
+            "signedTeamId": "PHI",
+            "firstYearSalary": 93716466,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "OKC-shai-gilgeous-alexander",
+            "overall": 97,
+            "fromTeamId": "OKC",
+            "signedTeamId": "OKC",
+            "firstYearSalary": 93716466,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "NYK-jalen-brunson",
+            "overall": 95,
+            "fromTeamId": "NYK",
+            "signedTeamId": "NYK",
+            "firstYearSalary": 93716466,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "DEN-nikola-jokic",
+            "overall": 95,
+            "fromTeamId": "DEN",
+            "signedTeamId": "DEN",
+            "firstYearSalary": 93716466,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "NYK-karl-anthony-towns",
+            "overall": 93,
+            "fromTeamId": "NYK",
+            "signedTeamId": "NYK",
+            "firstYearSalary": 93716466,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "CLE-donovan-mitchell",
+            "overall": 92,
+            "fromTeamId": "CLE",
+            "signedTeamId": "CLE",
+            "firstYearSalary": 92483355,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "WAS-anthony-davis",
+            "overall": 92,
+            "fromTeamId": "DAL",
+            "signedTeamId": "DAL",
+            "firstYearSalary": 92483355,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "HOU-kevin-durant",
+            "overall": 92,
+            "fromTeamId": "HOU",
+            "signedTeamId": "HOU",
+            "firstYearSalary": 92483355,
+            "years": 4,
+            "destination": "contender",
+            "returnedToOriginal": true
+          },
+          {
+            "playerId": "PHI-lebron-james",
+            "overall": 90,
+            "fromTeamId": "TOR",
+            "signedTeamId": "TOR",
+            "firstYearSalary": 92483355,
+            "years": 4,
+            "destination": "other",
+            "returnedToOriginal": true
+          }
+        ]
+      }
+    ]
+  },
+  "phase5bValidation": {
+    "source": "scripts/phase5b-ten-season-results.json",
+    "generatedAt": "2026-12-09T05:57:51.197Z",
+    "totalViolations": 0,
+    "topFreeAgentsSigned": "100/100",
+    "topFreeAgentsFirstWaveSigned": "100/100",
+    "starRetention": "88.1%（163/185）",
+    "tradesTotal": 164,
+    "tradesInSeason": 160,
+    "tradesOffseason": 4,
+    "tradesAfterDeadline": 0,
+    "tradesValidationsFailed": 0,
+    "avgOverTaxTeams": 6.1,
+    "shortfallDistributedTeams": 52,
+    "shortfallDistributedTotalUsd": 2327523463,
+    "shortfallStillBelowTeams": 0,
+    "waiverClaimsTotal": 25,
+    "saveMB": [
+      2.44,
+      3.07,
+      3.77,
+      4.45,
+      5.17,
+      5.86,
+      6.58,
+      7.27,
+      7.98,
+      8.68
+    ]
+  }
 }

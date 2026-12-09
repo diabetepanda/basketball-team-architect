@@ -62,7 +62,7 @@ import { allStarMvpScore, simulateAllStarGame, type AllStarResult } from './alls
 import { ballotsToAwards, selectAwards } from './awards.ts';
 import { appendSeasonHistory, recordSeason } from './history.ts';
 import { contractsFromRoster, rolloverSeason, type RolloverResult } from './rollover.ts';
-import { classifyTeam } from './offseason.ts';
+import { classifyTeam, enforceOpeningDayRosters, type OpeningDayEnforcementResult } from './offseason.ts';
 import { createInitialDraftPicks, type DraftPickOwnershipData } from './trade.ts';
 import { DRAFT_PICK_OWNERSHIP } from './draftPickOwnershipData.ts';
 import type { PlayoffRunner, PlayInResult as FlowPlayInResult, PlayoffSeries as FlowPlayoffSeries, PlayoffBracket as FlowPlayoffBracket } from './seasonFlow.ts';
@@ -93,6 +93,10 @@ export interface SeasonSummary {
   rollover: RolloverResult;
   /** 是否因 shouldStop 回呼而提早停止（只在例行賽推進段發生；true 時本季未打完，獎項／季後賽／換季皆未執行） */
   stoppedEarly: boolean;
+  /** 階段 5 修正回合：開季前強制裁員結果（第一天開打前執行；名單已合法時
+   * waived 為空陣列；中途停止後再次呼叫 runFullSeason 繼續推進時亦會再執行，
+   * 但名單已合法故為空操作）。 */
+  openingDayTrim: OpeningDayEnforcementResult | null;
 }
 
 export interface RunFullSeasonOptions {
@@ -384,6 +388,14 @@ export function runFullSeason(league: League, rng: Rng, opts: RunFullSeasonOptio
   // 'regular' 已能正確擋下截止日後交易；賽季末仍由下方收尾設為 awards／offseason。
   league.season.phase = 'regular';
 
+  // 階段 5 修正回合：開季前名單檢查＋強制裁員——休賽期／季前交易用 21 人上限
+  // 把球隊推到 16–17 人、或開局資料本身超編（MIL／LAC 標準 16 人、MEM 雙向
+  // 4 人），若無開季檢查會帶著 16 人打完整季。本函式在第一天開打前把超編球隊
+  // 裁回 15 人（雙向 3 人），走讓渡並立即結算；名單已合法時為空操作、可重複
+  // 呼叫（中途停止後再次呼叫 runFullSeason 繼續推進時亦然）。
+  // 注意：沿用上一輪整合修掉的「換季後階段殘留」教訓——此處只裁員、不動 phase。
+  const openingDayTrim = enforceOpeningDayRosters(league);
+
   // ---- 例行賽（明星賽週前停一次、打明星賽、再打完）----
   if (league.games.length === 0) {
     league.games = generateSchedule(season, rng);
@@ -412,6 +424,7 @@ export function runFullSeason(league: League, rng: Rng, opts: RunFullSeasonOptio
       gamesPlayed: finalRegular.length,
       rollover: { fromSeason: season, toSeason: season, archivedGames: 0, expiredContracts: [], newSeasonStart: '' },
       stoppedEarly: true,
+      openingDayTrim,
     };
   };
 
@@ -549,6 +562,7 @@ export function runFullSeason(league: League, rng: Rng, opts: RunFullSeasonOptio
     gamesPlayed,
     rollover: { fromSeason: season, toSeason: season, archivedGames: 0, expiredContracts: [], newSeasonStart: '' },
     stoppedEarly: false,
+    openingDayTrim,
   };
 
   // ---- 換季（歸檔舊賽季、新賽程、新賽季游標）----

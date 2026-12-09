@@ -511,7 +511,8 @@ export function standardCountOf(team: Team): number {
 
 // ------------------------------------------------------------------ 異動紀錄
 
-let txnCounter = 0;
+// 異動序號：按聯盟計數（WeakMap，見 recordPersonnelMove 說明）。
+const txnCounters = new WeakMap<League, number>();
 
 /**
  * 簽約／續約／裁員／買斷／認領寫入 Transaction＋HistoryRecord
@@ -520,6 +521,10 @@ let txnCounter = 0;
  * record／milestone／trade／signing／injury／retirement——裁員與買斷
  * 在 HistoryRecord 記為 milestone，因為沒有專屬 kind）。
  * id 以聯盟既有筆數＋序號生成，同一聯盟內不重複（不依賴亂數與時間）。
+ * 序號按聯盟計數（WeakMap）：舊版用模組共用計數器，同一進程跑兩個聯盟時
+ * 第二個聯盟的異動 id 會接續第一個、決定性測試（同種子兩次整季逐字相同）
+ * 失敗——階段 5 修正回合修復（runFullSeason 開季強制裁員首次在整季流程內
+ * 產生異動紀錄，暴露此問題）。
  */
 export function recordPersonnelMove(
   league: League,
@@ -536,7 +541,8 @@ export function recordPersonnelMove(
   },
 ): Transaction {
   const date = move.date ?? league.season.currentDate;
-  txnCounter += 1;
+  const txnCounter = (txnCounters.get(league) ?? 0) + 1;
+  txnCounters.set(league, txnCounter);
   const txn: Transaction = {
     id: `txn-${league.currentSeason}-${league.transactions.length + 1}-${txnCounter}`,
     date,

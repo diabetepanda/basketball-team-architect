@@ -16,7 +16,7 @@ import { BALANCE } from '../config.ts';
 import type { Contract, League, Player } from '../types.ts';
 import {
   maxSalary,
-  minimumSalary,
+  minimumSalaryForSeason,
   playerIsExpired,
   salaryCapForSeason,
   teamPayroll,
@@ -24,6 +24,7 @@ import {
   type ExceptionKind,
   type Offer,
 } from './salary.ts';
+import { seasonIdForYear } from './schedule.ts';
 import {
   addDaysISO,
   buildContract,
@@ -47,6 +48,24 @@ import { birdRightsOnFreeAgent, expectedSalary, getFreeAgencyState, teamCapHolds
 
 /** 談判破裂冷卻期（天），取自 BALANCE.salary.negotiationCooldownDays。 */
 export const NEGOTIATION_COOLDOWN_DAYS = BALANCE.salary.negotiationCooldownDays;
+
+/**
+ * 談判視窗標題的賽季標籤（階段 5 修正回合，唯一來源）：
+ * 依目前賽季動態產生，例：2026 賽季 → '2026-27'，2027 年休賽期
+ * （換季後 league.currentSeason 已為 2027）→ '2027-28'。
+ * 談判視窗標題一律讀本函式，不得寫死 '2026-27'——2027 年休賽期的
+ * 自由球員談判視窗標題仍寫 '2026-27'，即是視窗端寫死年份所致。
+ * 與合約年份標籤共用同一權威（schedule.seasonIdForYear，salary.ts
+ * 的 contractYearLabels 內部亦呼叫它），兩處標籤不會再各說各話。
+ */
+export function negotiationSeasonLabel(league: League): string {
+  return seasonIdForYear(league.currentSeason);
+}
+
+/** 談判視窗標題的賽季標籤（純函式版：開季年 → 'YYYY-YY'）。 */
+export function negotiationSeasonLabelForYear(seasonYear: number): string {
+  return seasonIdForYear(seasonYear);
+}
 
 /** 10 天合約：每位球員每隊每季最多 2 張。 */
 export const TEN_DAY_MAX_PER_SEASON = 2;
@@ -430,7 +449,9 @@ export function signTenDayContract(
     return { ok: false, violations: [`名單已滿 ${BALANCE.season.rosterMax} 人，無法簽 10 天合約`] };
   }
   const yos = yearsOfService(player, league.currentSeason);
-  const amount = Math.round((minimumSalary(yos) / TEN_DAY_SEASON_DAYS) * 10);
+  // 階段 5 修正回合：底薪按當季表（minimumSalaryForSeason，隨薪資帽成長）。
+  // 舊版用 minimumSalary(yos)（2026 年表），2027 年以後 10 天約會少算約 7%/年。
+  const amount = Math.round((minimumSalaryForSeason(yos, league.currentSeason) / TEN_DAY_SEASON_DAYS) * 10);
   const contract = buildContract({
     id: `contract-${playerId}-tenday-${league.currentSeason}-${used + 1}`,
     playerId,

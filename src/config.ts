@@ -4,6 +4,32 @@
  * 薪資數字來源：NBA 2026-27 官方公布（經 Hoops Rumors / Hoopswire 等多家報導交叉確認）。
  * 本遊戲不做 apron（依使用者規格），apron 數字只留作參考，不進規則檢查。
  */
+
+/**
+ * 版本設定（階段 5 修正回合，唯一來源）：
+ * 首頁／說明頁／校準頁顯示的階段文字一律讀 VERSION.label（或 phaseLabel()），
+ * 不得在介面端寫死「階段 4 第二輪修正」等字串——舊版首頁仍寫階段 4 即是
+ * 寫死所致。baseCommit 為本修正回合所基於的 commit；整合提交時由整合代理
+ * 更新為該次提交的 commit。
+ */
+export const VERSION = {
+  phase: '階段 5',
+  phaseNumber: 5,
+  round: '修正回合',
+  /** 介面顯示用的完整階段文字，例：「階段 5 修正回合」。 */
+  label: '階段 5 修正回合',
+  baseCommit: '99b9f5a',
+  updated: '2026-12-09',
+} as const;
+
+/** 階段名稱（VERSION.phase 的別名，供介面端簡寫引用）。 */
+export const PHASE = VERSION.phase;
+
+/** 介面顯示用的完整階段文字（＝ VERSION.label）。 */
+export function phaseLabel(): string {
+  return VERSION.label;
+}
+
 export const BALANCE = {
   season: {
     startYear: 2026,

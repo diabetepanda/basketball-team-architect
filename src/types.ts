@@ -301,6 +301,17 @@ export interface DraftPick {
    *   validateTrade 會擋下；狀態非 held 者（used／expired／conveyed／forfeited）
    *   一律不可交易。舊存檔缺失時由 normalizeDraftPick 按 status 補齊。 */
   tradeable?: boolean;
+  /** 選秀權歸屬來源（階段 5 修正回合，見 src/lib/draftPickSource.ts）：
+   * - 'real'：RealGM 查核確認——研究檔 draft-picks-2026-27.json
+   *   （RealGM NBA Future Drafts Detailed，2026-12-09 查核，首輪／次輪
+   *   各 210/210 格）有該原屬球隊此年份此輪次的條目（含自家未交易、
+   *   直接取得、條件／互換池，以及聯盟沒收的 5 張：IND 2029 首輪、
+   *   LAC 2030–2033 首輪）。
+   * - 'estimated'：研究檔完全沒提及該原屬球隊此年份此輪次的選秀權
+   *   （共 9 格研究缺口，見 DRAFT_PICK_NO_DATA_SLOTS，勿自編歸屬），
+   *   或舊存檔缺此欄位時的預設。舊存檔缺欄位時以 'estimated' 補齊
+   *   並標示，不破壞舊存檔。 */
+  source?: 'real' | 'estimated';
 }
 
 /** 交易特例（Traded Player Exception，TPE；階段 5）：

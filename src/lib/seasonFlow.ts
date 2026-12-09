@@ -47,7 +47,7 @@ import { addDays, applySimulatedGames, simulateDay } from './season.ts';
 import { scheduleDatesForYear } from './schedule.ts';
 import type { RotationPlan } from './sim.ts';
 import type { Rng } from './rng.ts';
-import { getOffseasonPendingDecisions, getOffseasonProgress } from './offseason.ts';
+import { enforceOpeningDayRosters, getOffseasonPendingDecisions, getOffseasonProgress, type OpeningDayEnforcementResult } from './offseason.ts';
 import { runDailyTradeDuties, type AiTradeProposalPayload } from './tradeFlow.ts';
 
 export type SeasonPhase = Season['phase'];
@@ -489,6 +489,9 @@ export interface AdvanceResult {
   aiTradeProposal: AiTradeProposalPayload | null;
   /** 階段 5：本日定期掃描執行的 AI 對 AI 交易筆數（未到掃描間隔時為 0）。 */
   aiTradesExecuted: number;
+  /** 階段 5 修正回合：本日為開幕日（例行賽第一天）時，開季強制裁員的結果
+   * （超編球隊裁回 15 人／雙向 3 人；非開幕日或名單已合法時為 null）。 */
+  openingDayTrim?: OpeningDayEnforcementResult | null;
 }
 
 interface BoundaryHit {
@@ -635,6 +638,15 @@ export function advanceDay(league: League, rng: Rng, opts: AdvanceOptions = {}):
   }
 
   // 7. 推進一天：例行賽期間打當日比賽並寫回；季前賽／空檔日只移動日期
+  // 7a. 開季強制裁員（階段 5 修正回合）：開幕日（例行賽第一天）開打前，
+  // 每隊標準名單須為 14–15 人、雙向 ≤3 人——休賽期／季前交易用 21 人上限
+  // 把球隊推到 16–17 人、或開局資料本身超編（MIL／LAC 16 人、MEM 雙向 4 人），
+  // 若無開季檢查會帶著 16 人打完整季。超編者在此裁回 15 人（走讓渡並立即
+  // 結算）；名單已合法時為空操作。本函式只裁員、不動 phase。
+  let openingDayTrim: OpeningDayEnforcementResult | null = null;
+  if (nextDate === s.seasonStart) {
+    openingDayTrim = enforceOpeningDayRosters(league, { date: nextDate, autoUserTeam: true });
+  }
   let played: Game[] = [];
   if (nextDate >= s.seasonStart && nextDate <= s.seasonEnd) {
     played = simulateDay(league, nextDate, rng);
@@ -654,6 +666,7 @@ export function advanceDay(league: League, rng: Rng, opts: AdvanceOptions = {}):
     reachedEvent: milestoneOnDate(league, nextDate),
     aiTradeProposal: duties.proposal,
     aiTradesExecuted,
+    openingDayTrim,
   });
 
   // 7c. AI 主動提案：自動暫停讓玩家決定（優先於截止日提醒與賽季結束暫停——
@@ -698,6 +711,7 @@ interface LoopOutcome {
   reminder: AdvanceResult['reminder'];
   aiTradeProposal: AiTradeProposalPayload | null;
   aiTradesExecuted: number;
+  openingDayTrim?: OpeningDayEnforcementResult | null;
 }
 
 /** 共用推進迴圈：每天呼叫 advanceDay，直到 shouldContinue 為 false、shouldStop 或暫停點 */
@@ -714,12 +728,14 @@ function advanceLoop(
   let reminder: AdvanceResult['reminder'] = null;
   let aiTradeProposal: AiTradeProposalPayload | null = null;
   let aiTradesExecuted = 0;
+  let openingDayTrim: OpeningDayEnforcementResult | null = null;
   while (shouldContinue()) {
     const r = advanceDay(league, rng, opts);
     played.push(...r.played);
     if (r.reminder) reminder = r.reminder;
     aiTradesExecuted += r.aiTradesExecuted;
     if (r.aiTradeProposal) aiTradeProposal = r.aiTradeProposal;
+    if (r.openingDayTrim) openingDayTrim = r.openingDayTrim;
     if (r.stoppedEarly) {
       stoppedEarly = true;
       break;
@@ -730,7 +746,7 @@ function advanceLoop(
       break;
     }
   }
-  return { played, stoppedEarly, pauseReason, pauseDetail, reminder, aiTradeProposal, aiTradesExecuted };
+  return { played, stoppedEarly, pauseReason, pauseDetail, reminder, aiTradeProposal, aiTradesExecuted, openingDayTrim };
 }
 
 function packResult(league: League, outcome: LoopOutcome, reachedEvent: NextEvent | null): AdvanceResult {
@@ -745,6 +761,7 @@ function packResult(league: League, outcome: LoopOutcome, reachedEvent: NextEven
     phase: derivePhase(league),
     aiTradeProposal: outcome.aiTradeProposal,
     aiTradesExecuted: outcome.aiTradesExecuted,
+    openingDayTrim: outcome.openingDayTrim ?? null,
   };
 }
 
