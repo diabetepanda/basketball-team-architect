@@ -824,3 +824,40 @@ test('ExceptionKind／Offer 型別可被自由球員模組引用', () => {
   const kinds: ExceptionKind[] = ['capSpace', 'fullMLE', 'taxpayerMLE', 'room', 'minimum', 'bird', 'earlyBird', 'nonBird'];
   assert.equal(kinds.length, 8);
 });
+
+// ------------------------------------------------------------------ 休賽期名單上限（階段 6 第二波回歸測試）
+// 選秀後球隊帶著 16–17 人進休賽期：validateOffer 舊版一律用例行賽上限 15 人，
+// 續約談判與自由市場報價全被誤擋，明星續約失敗後被釋出，10 季明星留人率
+// 從 88% 掉到 38%。休賽期上限應為 21 人（見 salary.ts 說明）。
+
+test('validateOffer：休賽期 phase 可簽第 16 人，例行賽／未傳 phase 擋下', () => {
+  const roster = Array.from({ length: 15 }, (_, i) => mkPlayer(`T1-p${i + 1}`, 'T1', { salary: 1_000_000 }));
+  const fa = mkPlayer('FA-p1', null, { salary: null });
+  const team = mkTeam('T1', roster.map((p) => p.id));
+  const players = [...roster, fa];
+  const noPhase = validateOffer({ team, players, seasonYear: 2026 }, mkOffer({}));
+  assert.equal(noPhase.ok, false);
+  assert.ok(noPhase.violations.some((v) => v.includes('名單人數超過上限') && v.includes('15 人')));
+  const regular = validateOffer({ team, players, seasonYear: 2026, phase: 'regular' }, mkOffer({}));
+  assert.equal(regular.ok, false);
+  assert.ok(regular.violations.some((v) => v.includes('名單人數超過上限')));
+  const offseason = validateOffer({ team, players, seasonYear: 2026, phase: 'offseason' }, mkOffer({}));
+  assert.equal(offseason.ok, true, JSON.stringify(offseason.violations));
+});
+
+test('validateOffer：休賽期 16 人名單內的球員續約不被名單擋下，例行賽擋下', () => {
+  const roster = Array.from({ length: 16 }, (_, i) => mkPlayer(`T1-p${i + 1}`, 'T1', { salary: 1_000_000, contractYearsRemaining: 1 }));
+  const team = mkTeam('T1', roster.map((p) => p.id));
+  const offer = mkOffer({ playerId: 'T1-p1', exception: 'bird' });
+  const offseason = validateOffer(
+    { team, players: roster, seasonYear: 2026, phase: 'offseason', birdRights: 'full' },
+    offer,
+  );
+  assert.equal(offseason.ok, true, JSON.stringify(offseason.violations));
+  const regular = validateOffer(
+    { team, players: roster, seasonYear: 2026, phase: 'regular', birdRights: 'full' },
+    offer,
+  );
+  assert.equal(regular.ok, false);
+  assert.ok(regular.violations.some((v) => v.includes('名單人數超過上限') && v.includes('16 人')));
+});

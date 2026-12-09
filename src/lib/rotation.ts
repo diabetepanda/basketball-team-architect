@@ -38,7 +38,9 @@ function canPlayPosition(p: Player, pos: Position): boolean {
  * @param players 一隊的標準名單（通常 15 人）
  */
 export function defaultRotation(players: Player[]): RotationPlan {
-  const sorted = [...players].sort(byOverallDesc);
+  // 階段 6 第二波：下放發展聯盟者（gLeagueAssigned）不進輪替（仍佔名單與薪資）。
+  const eligible = players.filter((p) => !p.gLeagueAssigned);
+  const sorted = [...eligible].sort(byOverallDesc);
   const used = new Set<string>();
   const starters: string[] = [];
 

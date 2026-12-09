@@ -122,7 +122,10 @@ export interface ProspectEstimate {
  */
 export function estimateProspect(prospect: DraftProspect, opts: EstimateOptions): ProspectEstimate {
   const trueOverall = computeOverall(prospect.position, prospect.trueRatings);
-  const halfWidth = estimateHalfWidth(opts.grade, prospect.exposure, opts.daysToDraft, opts.focused);
+  // 階段 6 第二波：打完夏季聯賽者誤差半寬 × summerLeagueShrink（0.8），
+  // 多看 5 場比賽、評估更準；未打者為 1（不縮小）。
+  const shrink = prospect.summerLeagueShrink ?? 1;
+  const halfWidth = estimateHalfWidth(opts.grade, prospect.exposure, opts.daysToDraft, opts.focused) * shrink;
   const monthBucket = Math.max(0, Math.floor(opts.daysToDraft / 30));
   const rng = createRng(hashSeed(`${opts.seedKey}|${monthBucket}`));
   const jitterSd = halfWidth * 0.25;

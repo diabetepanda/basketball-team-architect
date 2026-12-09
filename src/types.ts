@@ -192,6 +192,14 @@ export interface Player {
   pool?: 'freeAgent' | 'gLeague';
   /** 生成球員（階段 4 補位自由球員，階段 6 選秀開放前的替代來源）：true＝系統生成，須標示。 */
   generated?: boolean;
+  /** 下放發展聯盟（階段 6，見 rookieContracts.ts）：true＝下放中，不進輪替
+   * （rotation.ts defaultRotation 排除）；仍佔名單與薪資。成長效果階段 7 才做。 */
+  gLeagueAssigned?: boolean;
+  /** 未簽約新秀的簽約權（階段 6 第二輪，見 rookieContracts.ts）：
+   * 持有球隊與失效年份（選秀年＋3 年）；失效後球員成為自由球員。 */
+  draftRights?: { teamId: string; expiryYear: number } | null;
+  /** 落選新秀（階段 6 選秀後未被選中、進入自由球員市場者）。 */
+  isUndraftedRookie?: boolean;
   gleagueTeam?: string | null; /** G League 所屬球隊（僅 G League 池） */
   nbaRights?: string | null; /** 持有 NBA 權利的球隊縮寫，如雙向合約所屬隊（僅 G League 池） */
   createdAt: string; updatedAt: string;
@@ -339,6 +347,12 @@ export interface TradeProposal {
   toPicks: string[];
   fromTpeId?: string | null;
   toTpeId?: string | null;
+  /** 階段 6 第二波：交易未簽約新秀的簽約權（playerIds；該球員須以
+   * draftRights 持有於出讓方、teamId 為 null，見 trade.ts validateTrade）。
+   * 簽約權無薪資、不佔名單；價值按順位與球探評估算（見 valuation.ts
+   * valueDraftRights，沿用選秀權估價邏輯）。 */
+  fromRights?: string[];
+  toRights?: string[];
 }
 
 // ------------------------------------------------------------------ 選秀權 / 新秀（舊段落標題保留於下方，DraftProspect 等不變）
@@ -382,6 +396,10 @@ export interface DraftProspect {
   scoutReport: { strengths: string[]; weaknesses: string[]; riskTags: string[] };
   draftYear: number; projectedPick: number | null;
   draftedByTeamId: string | null; draftedPick: number | null;
+  /** 夏季聯賽後誤差縮小係數（階段 6，見 scouting.ts estimateProspect）：
+   * 打完夏季聯賽者為 BALANCE.draft.summerLeagueErrorShrink（0.8），
+   * 誤差半寬 × 此係數；未打者／預設為 undefined（＝1，不縮小）。 */
+  summerLeagueShrink?: number;
 }
 
 /**
@@ -634,6 +652,107 @@ export interface League {
   draftClassMeta?: { year: number; classStrength: number; label: string };
   /** 階段 6：玩家球探狀態（重點觀察名單與距選秀日天數，見 ScoutState） */
   draftScoutState?: ScoutState;
+  /** 階段 6 第二波：當年樂透結果（樂透後寫入，見 src/lib/lottery.ts）。 */
+  draftLottery?: DraftLotteryResult;
+  /** 階段 6 第二波：進行中的選秀大會狀態機（見 src/lib/draft.ts）；
+   * 選秀結束後狀態為 done，結果另存於 draftHistory。 */
+  draftState?: DraftState;
+  /** 階段 6 第二波：歷屆選秀結果（只含球探估計值，不含真實值；
+   * 見 src/lib/draft.ts DraftResult）。 */
+  draftHistory?: DraftResult[];
+}
+
+/** 樂透參賽隊伍（階段 6 第二波，見 src/lib/lottery.ts）：
+ * seed 為戰績排名（1＝最差）；oddsPct 為狀元機率（戰績相同者平分該段順位
+ * 的組合數，見 config BALANCE.draft.lotteryOdds）；drawnPick 為抽中前 4
+ * 順位時的順位（未抽中為 null）；finalPick 為最終順位（1–14）。 */
+export interface DraftLotteryEntry {
+  teamId: string;
+  seed: number;
+  wins: number;
+  losses: number;
+  oddsPct: number;
+  combinations: number;
+  drawnPick: number | null;
+  finalPick: number;
+}
+
+/** 樂透結果（階段 6 第二波）：entries 依 seed 排序（最差在前）；
+ * revealOrder 為逐一揭曉順序（第 14 順位 → 第 1 順位，見 lottery.ts）。 */
+export interface DraftLotteryResult {
+  year: number;
+  date: string;
+  entries: DraftLotteryEntry[];
+  /** 前 4 順位抽籤順序（第 1 順位持有隊在前）。 */
+  topFour: string[];
+  /** 逐一揭曉順序：隊伍 id 陣列（先揭曉第 14 順位持有隊，最後揭曉狀元隊）。 */
+  revealOrder: string[];
+}
+
+/** 選秀順位（階段 6 第二波，見 src/lib/lottery.ts buildDraftSlots）：
+ * pick 為順位（1–60）、originalTeamId 為該順位原屬球隊、
+ * holderTeamId 為結算後實際持有該順位的球隊、pickId 為對應的選秀權物件
+ * （保護順延致無對應物件時為 null，該順位由原屬球隊持有；
+ * 聯盟沒收時 forfeited 為 true，該順位跳過不選）。 */
+export interface DraftSlot {
+  pick: number;
+  round: 1 | 2;
+  originalTeamId: string;
+  holderTeamId: string;
+  pickId: string | null;
+  forfeited: boolean;
+}
+
+/** 單一順位的選秀結果（階段 6 第二波，公開安全：只含球探估計值，
+ * 絕不含真實值／潛力上限；見 src/lib/draft.ts）。 */
+export interface DraftPickResult {
+  pick: number;
+  round: 1 | 2;
+  teamId: string;
+  prospectId: string;
+  name: string;
+  nameZh: string | null;
+  position: Position;
+  estimatedOverall: number;
+  overallRange: [number, number];
+  estimatedPotential: number;
+  source: DraftProspect['source'];
+  dataSource: 'real' | 'estimated';
+}
+
+/** 夏季聯賽個人數據行（階段 6 第二波，公開安全：只有比賽數據）。 */
+export interface SummerLeagueLine {
+  playerId: string;
+  teamId: string;
+  games: number;
+  ppg: number;
+  rpg: number;
+  apg: number;
+}
+
+/** 選秀大會狀態機（階段 6 第二波，見 src/lib/draft.ts）：
+ * slots 為全部順位（已排除／標記沒收者仍列出，forfeited 者跳過）；
+ * nextPickIndex 為下一個待選順位的下標；results 為已選結果；
+ * status 為進行狀態。存檔可序列化（UI 暫停／續選用）。 */
+export interface DraftState {
+  year: number;
+  date: string;
+  slots: DraftSlot[];
+  nextPickIndex: number;
+  results: DraftPickResult[];
+  status: 'inProgress' | 'done';
+  /** 本屆選秀日 AI 對 AI 交易筆數（見 draft.ts）。 */
+  aiDraftDayTrades: number;
+}
+
+/** 一屆選秀的完整結果（階段 6 第二波，存入 League.draftHistory；
+ * 只含球探估計值，不含真實值）。 */
+export interface DraftResult {
+  year: number;
+  date: string;
+  lottery: DraftLotteryResult;
+  results: DraftPickResult[];
+  summerLeague: SummerLeagueLine[];
 }
 
 /** 交易疲勞紀錄（階段 5，見 src/lib/tradeAi.ts）：一對球隊（teamA < teamB

@@ -13,11 +13,11 @@
  * 更新為該次提交的 commit。
  */
 export const VERSION = {
-  phase: '階段 5',
-  phaseNumber: 5,
-  round: '修正回合',
+  phase: '階段 6',
+  phaseNumber: 6,
+  round: '',
   /** 介面顯示用的完整階段文字，例：「階段 5 修正回合」。 */
-  label: '階段 5 修正回合',
+  label: '階段 6',
   baseCommit: '024b3ba',
   updated: '2026-12-09',
 } as const;
@@ -842,7 +842,58 @@ export const BALANCE = {
     declineStartAge: 30,
   },
   draft: {
+    // ---- 樂透（階段 6 第二波，見 src/lib/lottery.ts）----
+    // 狀元機率表（現行 NBA，2019 年扁平化後沿用至今；查核 2026-12-09：
+    // Hoops Rumors Glossary、Sports Illustrated、Athlon 三家一致，
+    // 140／140／140／125／105／90／75／60／45／30／20／15／10／5 組合／1000）。
+    // 戰績相同者平分該段順位的組合數（例：兩隊並列第 4 差者各 115 組＝11.5%）。
     lotteryOdds: [14, 14, 14, 12.5, 10.5, 9, 7.5, 6, 4.5, 3, 2, 1.5, 1, 0.5] as const, // 14 支樂透隊，第 1 順位機率 %
+    /** 樂透抽前 N 順位（現行 NBA 為前 4 順位）。 */
+    lotteryTopPicksDrawn: 4,
+    /** 樂透／選秀／夏季聯賽日（距剛結束賽季例行賽最後一天的天數；
+     * 真實 NBA：樂透約在例行賽結束後 5 週、選秀約 10 週後、夏季聯賽再約 2 週後，
+     * 取整為 30／75／90 天。日期只作紀錄與簽約日，不推進 currentDate。） */
+    lotteryDaysAfterSeasonEnd: 30,
+    draftDaysAfterSeasonEnd: 75,
+    summerLeagueDaysAfterSeasonEnd: 90,
+    /** 夏季聯賽每隊打幾場（簡化版：用現有 sim 引擎打，無比賽畫面）。 */
+    summerLeagueGames: 5,
+    /** 夏季聯賽後球探誤差縮小：誤差半寬 × 此係數（打完夏季聯賽多看 5 場，
+     * 誤差縮小 20%）。見 scouting.ts estimateProspect 的 summerLeagueShrink。 */
+    summerLeagueErrorShrink: 0.8,
+    /** AI 對 AI 選秀日交易：每屆 0–2 筆（選秀日當天、選秀開始前一次掃描，
+     * 見 draft.ts runDraftDayAiTrades；選秀進行中的交易由玩家手動操作）。 */
+    aiDraftDayTradesMax: 2,
+    // ---- AI 選人（階段 6 第二波，見 src/lib/draft.ts）----
+    // 評分＝即戰力權重 × 估計 Overall ＋ 潛力權重 × 估計潛力上限
+    // （皆為該隊自己的球探估計值，絕對不用真實值）＋位置需求加成＋個性微調。
+    aiPick: {
+      currentWeight: { contender: 0.8, competitive: 0.6, rebuilding: 0.4 },
+      potentialWeight: { contender: 0.2, competitive: 0.4, rebuilding: 0.6 },
+      /** 位置需求加成（該位置隊內前二平均 Overall 查表，沿用估價 needByTop2Avg 的
+       * 同一區間；加成以 OVR 點數計，直接加到評分上）。 */
+      needBonusByTop2Avg: [
+        { maxAvg: 0, bonus: 6 },
+        { maxAvg: 69, bonus: 5 },
+        { maxAvg: 73, bonus: 3 },
+        { maxAvg: 77, bonus: 1 },
+        { maxAvg: 81, bonus: 0 },
+        { maxAvg: 84, bonus: -1 },
+        { maxAvg: 99, bonus: -2 },
+      ],
+      /** 個性微調（OVR 點數）：激進重潛力上限、保守重確定性（區間窄者加分）、
+       * 偏好年輕者年輕加分、偏好老將者即戰力再加分。 */
+      personalityPotentialBonus: 2, // aggressive：估計潛力 ≥85 者 ＋2
+      personalityPotentialThreshold: 85,
+      personalitySafeBonus: 2, // conservative：區間寬度 ≤6 者 ＋2
+      personalitySafeRangeWidth: 6,
+      personalityYouthBonus: 1, // youthFirst：年齡 ≤20 者 ＋1
+      personalityYouthMaxAge: 20,
+      personalityVeteranBonus: 1, // veteranFirst：年齡 ≥21 者 ＋1
+      personalityVeteranMinAge: 21,
+      /** 接近同分時的隨機抖動（OVR 點數，sd；避免永遠選同一人）。 */
+      jitterSd: 0.5,
+    },
     picksPerDraft: 60,
     // ---- 階段 6：選秀班生成（見 src/lib/draftProspects.ts）----
     // 合理性目標（實測聯盟分布，data/roster-2026-27.json，528 名名單球員）：
@@ -913,6 +964,60 @@ export const BALANCE = {
       biasMax: 6,
       teamBiasSd: 3.0, // AI 各隊對同一名新秀的偏差 sd（與玩家偏差獨立）
     },
+    // ---- 新秀合約（階段 6 第二波，見 src/lib/rookieContracts.ts／salary.ts）----
+    // 2025 梯首輪新秀合約 120% 表（4 年年薪，USD；來源見
+    // research_notes/salary-numbers-2025-26.json rookieScale2025.byPick，
+    // Hoops Rumors via Yardbarker「Rookie scale salaries for 2025 NBA
+    // first-round picks」）：第 1 年為級距、第 2 年 ＝第 1 年 ×1.05、
+    // 第 3 年 ＝第 1 年 ×1.10、第 4 年為選項年（金額由級距公式定，
+    // 狀元約第 1 年 ×1.39、第 30 順位約 ×1.99，逐順位見本表）。
+    // 各賽季年薪＝本表 × 該季薪資帽／2025 薪資帽（與階段 4 新秀薪資表
+    // 同一做法：2026-27 首年由本表推算，與 config.rookieScaleByPick
+    // 一致，例：狀元 13,825,920 × 164,961,000／154,647,000 ＝ 14,748,000）。
+    // 前 2 年保證，第 3、4 年為球隊選項（標「推算」：2026 梯以後無單獨列表，
+    // 以薪資帽成長率推算）。
+    rookieScale2025ByPick: [
+      [13825920, 14517480, 15208680, 19178145],
+      [12370320, 12989040, 13607760, 17172993],
+      [11108880, 11663880, 12219840, 15445878],
+      [10015680, 10516560, 11017560, 13937213],
+      [9069840, 9523080, 9976560, 12640302],
+      [8237640, 8649600, 9061680, 11490210],
+      [7520040, 7896240, 8271960, 10505389],
+      [6889200, 7233720, 7578240, 9639521],
+      [6332520, 6649560, 6966000, 8874684],
+      [6016080, 6316680, 6617160, 8436879],
+      [5715120, 6001080, 6286920, 8342743],
+      [5429520, 5701200, 5972760, 8230463],
+      [5157960, 5416080, 5673840, 8107917],
+      [4900320, 5145360, 5390640, 7983538],
+      [4655040, 4887720, 5120400, 7849573],
+      [4422360, 4643520, 4864920, 7462787],
+      [4201080, 4411200, 4621200, 7098163],
+      [3991320, 4190520, 4390320, 6752312],
+      [3811560, 4002000, 4193040, 6457282],
+      [3658800, 3841680, 4024440, 6205686],
+      [3512520, 3688320, 3864000, 6155352],
+      [3372240, 3540600, 3709320, 6101831],
+      [3237480, 3399480, 3560880, 6042813],
+      [3108120, 3263400, 3418800, 5979481],
+      [2983320, 3132360, 3282000, 5910882],
+      [2884560, 3028560, 3172920, 5720775],
+      [2801280, 2941440, 3081840, 5559639],
+      [2783880, 2923560, 3062640, 5528065],
+      [2763960, 2902080, 3040320, 5487778],
+      [2743800, 2880960, 3018480, 5448356],
+    ] as const,
+    /** 首輪新秀合約年限（4 年）與保證年數（前 2 年）。 */
+    rookieContractYears: 4,
+    rookieGuaranteedYears: 2,
+    /** 第二輪新秀底薪合約年限（2 年，全額保證；見 rookieContracts.ts）。 */
+    secondRoundContractYears: 2,
+    /** 第二輪未簽約者簽約權保留年數（3 年後失效，見 rookieContracts.ts）。 */
+    secondRoundRightsExpiryYears: 3,
+    /** 第二輪簽約門檻（AI 決定簽約或保留簽約權用）：該隊球探估計 Overall
+     * ≥ 此值即簽底薪合約，否則保留簽約權（見 rookieContracts.ts）。 */
+    secondRoundSignEstimateThreshold: 62,
   },
 } as const;
 

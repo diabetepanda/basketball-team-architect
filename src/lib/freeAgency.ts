@@ -378,7 +378,10 @@ export function createFreeAgencyState(
   };
   const extraByPlayer = new Map((opts.extraFreeAgents ?? []).map((i) => [i.playerId, i]));
   const poolPlayers = league.players.filter(
-    (p) => p.teamId === null && p.pool === 'freeAgent',
+    // 階段 6 第二波：保留簽約權者（draftRights 在手）不是真正的自由球員，
+    // 不進市場（否則別隊可繞過簽約權持有者直接簽走）；由 offseason.ts
+    // startOffseason 的 processHeldDraftRights 每年重新評估（簽下或到期失效）。
+    (p) => p.teamId === null && p.pool === 'freeAgent' && !p.draftRights,
   );
   for (const p of poolPlayers) {
     // 池內球員也可能帶有 extra 資訊（前東家／前年薪／RFA），須一併帶入登記，
@@ -571,9 +574,19 @@ function avgAnnualOf(offer: Offer): number {
  * OFFSEASON_PHASES 同一組（此處本地對照，避免 freeAgency→trade→waivers→
  * freeAgency 的循環 import）。
  */
+/**
+ * 賽季階段 → 名單口徑（與 trade.ts 的 OFFSEASON_PHASES 同一組，此處本地對照，
+ * 避免 freeAgency→trade→waivers→freeAgency 的循環引用；見 standardRosterIssues）。
+ * 供 validateOffer 的 phase 參數用：休賽期簽約／續約的名單上限為 21 人而非 15 人。
+ * 階段 6 第二波新增：舊版 validateOffer 一律用 15 人，選秀後球隊帶著 16–17 人
+ * 進休賽期，母隊續約與報價全被誤擋，明星留人率從 88% 掉到 38%。
+ */
+export function rosterPhaseForSeasonPhase(phase: League['season']['phase']): 'offseason' | 'regular' {
+  return ['offseason', 'draft', 'freeAgency', 'summerLeague', 'preseason'].includes(phase) ? 'offseason' : 'regular';
+}
+
 function standardRosterIssues(team: Team, seasonPhase: League['season']['phase']): string[] {
-  const inSeason = !['offseason', 'draft', 'freeAgency', 'summerLeague', 'preseason'].includes(seasonPhase);
-  const check = checkRosterLimits(standardCountOf(team) + 1, team.twoWayIds.length, inSeason ? 'regular' : 'offseason');
+  const check = checkRosterLimits(standardCountOf(team) + 1, team.twoWayIds.length, rosterPhaseForSeasonPhase(seasonPhase));
   return check.issues.filter((issue) => issue.includes('標準名單'));
 }
 
@@ -644,7 +657,7 @@ export function submitOffer(
     }
     const record: OfferRecord = { ...offer, dayIndex: state.dayIndex, date: league.season.currentDate, avgAnnual: avgAnnualOf(offer) };
     const validation = validateOffer(
-      { team, players: teamPlayers(league, team.id), seasonYear: state.seasonYear, birdRights: birdRightsOnFreeAgent(state, league, offer.teamId, player) },
+      { team, players: teamPlayers(league, team.id), seasonYear: state.seasonYear, birdRights: birdRightsOnFreeAgent(state, league, offer.teamId, player), phase: rosterPhaseForSeasonPhase(league.season.phase) },
       offer,
     );
     if (!validation.ok) {
@@ -675,7 +688,7 @@ export function submitOffer(
   // 階段 4 第二輪修正：Bird 例外須傳入該隊對此球員的權利等級（前東家對照），
   // 否則 validateOffer 對自由球員的 Bird 報價直接擋下（fail closed）。
   const validation = validateOffer(
-    { team, players: teamPlayers(league, team.id), seasonYear: state.seasonYear, birdRights: birdRightsOnFreeAgent(state, league, offer.teamId, player) },
+    { team, players: teamPlayers(league, team.id), seasonYear: state.seasonYear, birdRights: birdRightsOnFreeAgent(state, league, offer.teamId, player), phase: rosterPhaseForSeasonPhase(league.season.phase) },
     offer,
   );
   const violations = [...validation.violations, ...standardRosterIssues(team, league.season.phase)];
@@ -739,7 +752,7 @@ export function signPlayerFromOffer(
     }
   }
   const validation = validateOffer(
-    { team, players: teamPlayers(league, team.id), seasonYear: state.seasonYear, birdRights: birdRightsOnFreeAgent(state, league, offer.teamId, player) },
+    { team, players: teamPlayers(league, team.id), seasonYear: state.seasonYear, birdRights: birdRightsOnFreeAgent(state, league, offer.teamId, player), phase: rosterPhaseForSeasonPhase(league.season.phase) },
     offer,
   );
   const violations = [...validation.violations, ...standardRosterIssues(team, league.season.phase)];
@@ -1350,6 +1363,8 @@ export function addFreeAgentToMarket(
   if (!state) return;
   const player = findPlayer(league, playerId);
   if (!player) return;
+  // 階段 6 第二波：保留簽約權者不進市場（見 createFreeAgencyState 的排除）。
+  if (player.draftRights) return;
   const existing = state.players[playerId];
   if (existing) {
     // 市場建立時 pool 掃入的登記可能缺前東家／前年薪

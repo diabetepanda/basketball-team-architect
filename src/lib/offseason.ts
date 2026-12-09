@@ -81,6 +81,9 @@ import {
 import { extensionDemand, negotiateExtension } from './negotiation.ts';
 import { aiClaimWaivers, payrollBelowFloor, resolveWaivers, settleWaiversAfterCut, trimTeamToRegularLimits } from './waivers.ts';
 import { addDays } from './season.ts';
+import { upcomingSeasonYear } from './schedule.ts';
+// 階段 6 第二波：新秀合約第 3、4 年球隊選項（rookieContracts.ts 不 import 本檔，無循環）。
+import { rookieOptionDue, aiDecideRookieOption, applyRookieOptionPickup, processHeldDraftRights } from './rookieContracts.ts';
 
 // ------------------------------------------------------------------ 定位
 
@@ -284,6 +287,30 @@ export function processExpiringContracts(
     const isUserTeam = teamId === userTeamId && !opts.autoUserTeam;
     const years = contract.yearsRemaining;
 
+    // ---- 新秀合約球隊選項（階段 6 第二波；須在通用選項分支之前）----
+    // 第 3 年選項（yearsRemaining===2）與第 4 年選項（yearsRemaining===1）皆在此處理；
+    // 通用分支只認 yearsRemaining===2，第 4 年選項若落到到期分支會被誤當到期合約續約／放棄。
+    const rookieDue = rookieOptionDue(contract);
+    if (rookieDue) {
+      const yearLabel = rookieDue === 'year3' ? '3' : '4';
+      if (isUserTeam) {
+        const pending: PendingDecision = {
+          kind: 'teamOption', playerId: player.id, teamId,
+          description: `${displayName(player)}的新秀合約第 ${yearLabel} 年球隊選項：執行（留隊打選項年，年薪 $${contractCurrentSalary(contract).toLocaleString('en-US')}）或放棄（成為自由球員）`,
+        };
+        result.pending.push(pending);
+        state.pending.push(pending);
+        continue;
+      }
+      if (aiDecideRookieOption(league, player, contract)) {
+        applyRookieOptionPickup(league, contract, rookieDue);
+        result.decisions.push({ playerId: player.id, teamId, action: 'teamPickUp', detail: `球隊執行新秀合約第 ${yearLabel} 年選項，留隊` });
+      } else {
+        releaseToFreeAgency(league, player, contract, result, `${displayName(player)}的新秀合約第 ${yearLabel} 年球隊選項未被執行，成為自由球員`, 'teamDecline');
+      }
+      continue;
+    }
+
     // ---- 選項（yearsRemaining === 2，選項年是下個賽季）----
     if (years === 2 && (contract.playerOption || contract.teamOption)) {
       if (contract.playerOption) {
@@ -460,6 +487,9 @@ export function resolveUserExpiringDecision(
       removePending();
       return { ok: true, violations: [], detail: `${displayName(player)}的球隊選項未被執行，成為自由球員` };
     }
+    // 階段 6 第二波：新秀合約選項執行時，推進選項年／改為保障年（一般合約無此欄位，rookieOptionDue 回傳 null，不動）。
+    const due = rookieOptionDue(contract);
+    if (due) applyRookieOptionPickup(league, contract, due);
     removePending();
     return { ok: true, violations: [], detail: `${displayName(player)}的球隊選項已執行，留隊` };
   }
@@ -561,7 +591,11 @@ export function aiTeamsMakeOffers(
     if (team.id === league.userTeamId && !opts.autoUserTeam) continue;
     const position = classifyTeam(league, team);
     const rosterCount = standardCountOf(team);
-    if (rosterCount >= BALANCE.season.rosterMax) continue;
+    // 階段 6 第二波修正：市場在休賽期開，上限是休賽期 21 人，不是例行賽 15 人。
+    // 舊版用 15 人，選秀後球隊帶著 16–17 人進市場就整隊被跳過、連自家明星
+    // 都出不了價（同 validateOffer 的誤擋，見 salary.ts 說明）；開季前
+    // completeMarketTail 的 trimRostersToRegularLimit 會再裁回 15 人。
+    if (rosterCount >= BALANCE.salary.rosterMaxOffseason) continue;
     const payrollInfo = teamPayroll(team, teamPlayers(league, team.id), league.currentSeason);
     const holds = teamCapHoldsTotal(state, league, team.id);
     // 階段 4b 第三輪：有效空間扣掉未成交報價已佔用的額度（見本函式開頭）。
@@ -1120,6 +1154,19 @@ export function startOffseason(
   let expiring = state.expiringResult;
   if (!expiring) {
     expiring = processExpiringContracts(league, rng, { autoUserTeam: opts.autoUserTeam });
+  }
+  // 階段 6 第二波：重新評估持有中的新秀簽約權（到期失效／Overall ≥60 且有
+  // 名單空間者簽下）。在市場建立前處理：簽下者直接進名單、不進自由市場；
+  // 未簽下者不進自由球員市場（見 freeAgency.ts 的排除）。seasonYear 與
+  // onlyBeforeDraftYear 皆用即將開始的賽季年（upcomingSeasonYear，兩種
+  // 換季流程皆正確）：剛選完那屆的保留決定本季不再推翻，從下一季起重評。
+  const upcomingYear = upcomingSeasonYear(league);
+  const rightsResult = processHeldDraftRights(league, upcomingYear, {
+    date: league.season.currentDate,
+    onlyBeforeDraftYear: upcomingYear,
+  });
+  if (rightsResult.signed.length > 0 || rightsResult.expired.length > 0) {
+    state.log.push(`簽約權重評：簽下 ${rightsResult.signed.length} 人、到期失效 ${rightsResult.expired.length} 人`);
   }
   let generatedCount = state.generatedCount;
   if (generatedCount === 0) {

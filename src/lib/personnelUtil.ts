@@ -338,7 +338,9 @@ export function buildContract(opts: {
   /** 階段 5 遺留修復：選項已執行時傳 true（預設 false＝未執行）。 */
   optionExercised?: boolean;
   noTradeClause?: boolean;
-  exception?: ExceptionKind | null;
+  /** 階段 6 第二波：放寬為 Contract['signingException']，新秀合約以 'rookieScale'
+   * 例外簽約（signingException 欄位本身已含 'rookieScale'，見 types.ts）。 */
+  exception?: Contract['signingException'];
   birdRights?: BirdRights;
   birdYears?: number;
   contractSource?: 'real' | 'estimated';

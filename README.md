@@ -1,8 +1,8 @@
-# 籃球球隊架構模擬 — 階段 5 修正回合
+# 籃球球隊架構模擬 — 階段 6
 
-階段文字的唯一來源是 `src/config.ts` 的 `VERSION`（`VERSION.label`＝「階段 5 修正回合」，`phaseLabel()` 供介面端呼叫），首頁／說明頁／校準頁一律讀它，不要在任何地方寫死階段文字（舊版首頁仍寫「階段 4 第二輪修正」即是寫死所致）。
+階段文字的唯一來源是 `src/config.ts` 的 `VERSION`（`VERSION.label`＝「階段 6」，`phaseLabel()` 供介面端呼叫），首頁／說明頁／校準頁一律讀它，不要在任何地方寫死階段文字（舊版首頁仍寫「階段 4 第二輪修正」即是寫死所致）。
 
-狀態：階段 1 已確認，階段 2 邏輯層完成（測試 72/72 通過），階段 3 邏輯層完成（測試 191/191 通過），階段 4 邏輯層完成（測試 279/279 通過），階段 4 修正回合完成（測試 316/316 通過：通縮修復＋選項稽核＋三項整合裁決＋完整流程實跑驗證），階段 4 第二輪修正完成（測試 337/337 通過：期望薪資薪資帽比例校準＋底線溢價、合約年份標錯／結束市場／Bird 邏輯層／AI 認領讓渡／生成球員中文名＋整合者補上 `proposeOffer` Bird 漏傳），**階段 5 邏輯層完成（測試 454/454 通過：交易＋AI 估價＋反作弊＋選秀權真實歸屬套用＋讓渡認領修正，10 季連跑交易 179 筆、截止日後交易 0 筆、違規 0 項、讓渡認領 18 人次）**，**階段 5 修正回合完成（測試 479/479 通過：休賽期交易後自動裁員＋開季強制裁員修掉名單溢出、選秀權 source 標示與顯示函式接線、逐日檢查 1703 天違規 0 天、完整流程重跑通過、10 季重跑交易 164 筆、違規 0 項、讓渡認領 25 人次）**，未做 UI／artifact。階段 6 以後（選秀、成長、傷病）尚未開始。2026-12-08 階段 4 整合：六項裁決、合約資料套用（BRef 435 人）、數字對齊（底薪表／雙向／新秀表）、10 季連跑（含休賽期，違規 0 項）、文件合併（`src/lib/salary.md` 併入 phase4-design.md §2 後刪除），見 `~/workspace/research_notes/basketball-sim-phase1/phase4-design.md`。修正回合見同文件 §12.4／§14 與 `phase4b-diagnosis.md`、`options-audit-2026-12-08.md`。第二輪修正見同文件 §12.5／§15（最新 10 季結果為 `scripts/phase4c-ten-season-results.json`）。階段 5 見同目錄 `phase5-design.md`（10 季結果為 `scripts/phase5-ten-season-results.json`、兩張表為 `scripts/phase5-ten-season-tables.md`；修正回合見同文件 §12，最新 10 季結果為 `scripts/phase5b-ten-season-results.json`、兩張表為 `scripts/phase5b-ten-season-tables.md`，表 A／表 B 資料結構亦在 `scripts/calibration-results.json` 的 `phase5bTenSeasonTables`）。
+狀態：階段 1 已確認，階段 2 邏輯層完成（測試 72/72 通過），階段 3 邏輯層完成（測試 191/191 通過），階段 4 邏輯層完成（測試 279/279 通過），階段 4 修正回合完成（測試 316/316 通過：通縮修復＋選項稽核＋三項整合裁決＋完整流程實跑驗證），階段 4 第二輪修正完成（測試 337/337 通過：期望薪資薪資帽比例校準＋底線溢價、合約年份標錯／結束市場／Bird 邏輯層／AI 認領讓渡／生成球員中文名＋整合者補上 `proposeOffer` Bird 漏傳），**階段 5 邏輯層完成（測試 454/454 通過：交易＋AI 估價＋反作弊＋選秀權真實歸屬套用＋讓渡認領修正，10 季連跑交易 179 筆、截止日後交易 0 筆、違規 0 項、讓渡認領 18 人次）**，**階段 5 修正回合完成（測試 479/479 通過：休賽期交易後自動裁員＋開季強制裁員修掉名單溢出、選秀權 source 標示與顯示函式接線、逐日檢查 1703 天違規 0 天、完整流程重跑通過、10 季重跑交易 164 筆、違規 0 項、讓渡認領 25 人次）**，**階段 6 邏輯層完成（測試 537/537 通過：第一波新秀生成＋球探評估，第二波樂透＋選秀大會＋選後簽約＋流程整合，10 季連跑違規 0 項、明星留人 155/185、存檔 10.25 MB，另含休賽期名單上限回歸修正）**，未做 UI／artifact。階段 7、8（成長、傷病、職員）尚未開始。2026-12-08 階段 4 整合：六項裁決、合約資料套用（BRef 435 人）、數字對齊（底薪表／雙向／新秀表）、10 季連跑（含休賽期，違規 0 項）、文件合併（`src/lib/salary.md` 併入 phase4-design.md §2 後刪除），見 `~/workspace/research_notes/basketball-sim-phase1/phase4-design.md`。修正回合見同文件 §12.4／§14 與 `phase4b-diagnosis.md`、`options-audit-2026-12-08.md`。第二輪修正見同文件 §12.5／§15（最新 10 季結果為 `scripts/phase4c-ten-season-results.json`）。階段 5 見同目錄 `phase5-design.md`（10 季結果為 `scripts/phase5-ten-season-results.json`、兩張表為 `scripts/phase5-ten-season-tables.md`；修正回合見同文件 §12，最新 10 季結果為 `scripts/phase5b-ten-season-results.json`、兩張表為 `scripts/phase5b-ten-season-tables.md`，表 A／表 B 資料結構亦在 `scripts/calibration-results.json` 的 `phase5bTenSeasonTables`）。階段 6 見同目錄 `phase6-design.md`（10 季結果為 `scripts/phase6-ten-season-results.json`、七張表為 `scripts/phase6-ten-season-tables.md`；完整流程實跑為 `scripts/phase6-verify-flow.ts`）。
 
 ## 檔案
 - `src/types.ts` — 完整資料模型（League／Team／Player／Contract／DraftPick／DraftProspect／Staff／Game／Season／Transaction／Award／HistoryRecord／GameEvent）；階段 2 新增 Game.quarterScores／possessions、PlayerBoxScore.offReb／defReb／plusMinus
@@ -28,7 +28,14 @@
 - `src/lib/history.ts` — 單季歷史紀錄（recordSeason／appendSeasonHistory／getPlayerCareer）
 - `src/lib/rollover.ts` — 換季（年份＋1、年齡＋1、新賽程、合約−1、到期列入 expiredContracts）＋歸檔（archiveSeasonGames）＋存檔序列化（serializeLeague／deserializeLeague）
 - `src/lib/runSeason.ts` — 完整賽季驅動 runFullSeason（例行賽→明星賽→附加賽→季後賽逐輪→頒獎→換季；`opts.shouldStop` 可在例行賽段中途停止，回傳 `stoppedEarly=true` 的部分摘要，再次呼叫可繼續跑完，明星賽只打一次；`opts.skipRollover` 可在季末停在休賽期不換季，供 UI 流程先跑休賽期再以 `completeOffseasonAndRollover` 換季——第二輪修正新增）＋playoffsRunner adapter＋toPlayoffBracketResult 轉接器＋buildLeagueFromRoster（`season.id` 由 `seasonIdForYear` 動態產生）
-- `tests/` — 單元測試 479 項全過（`node --test tests/*.test.ts`；基線 454＋階段 5 修正回合新增 25：名單上限 11、選秀權顯示與來源 13、談判 1）
+- `tests/` — 單元測試 537 項全過（`node --test tests/*.test.ts`；基線 502＋階段 6 第二波新增 35：樂透 8、選秀 6、新秀合約 10、漏洞 6、名單上限回歸 4、既有測試更新 1）
+- `src/lib/lottery.ts` — 樂透與順位（階段 6）：14 隊樂透抽前 4（現行 NBA 機率表、並列平分組合數、揭曉順序 14→1）、選秀順位（首輪樂透＋戰績、分區決賽隊列最後、次輪按戰績）、順位持有方查詢、選秀權結算接線
+- `src/lib/draft.ts` — 選秀大會（階段 6）：狀態機（目前順位／快轉／選完整場）、AI 選人（只用自家球探估計＋需求＋定位＋個性）、選秀日交易、簽約權交易、流程編排 `runDraftPhase`（樂透→選秀→簽約→夏季聯賽→落選進市場）
+- `src/lib/rookieContracts.ts` — 選後簽約與發展（階段 6）：首輪 4 年新秀級距（2 年保證＋2 年球隊選項）、次輪底薪／保留簽約權（3 年到期）、第 3／4 年選項處理、夏季聯賽（每隊 5 場、誤差半寬 ×0.8）、G League 旗標
+- `src/lib/draftProspects.ts` — 新秀生成（階段 6 第一波）：`generateDraftClass`（2027 真實 60 人＋10 隨機落選者）、`prospectToPlayer`
+- `src/lib/scouting.ts` — 球探評估（階段 6 第一波）：`publicProspectView`／`teamProspectView`（只含估計值）、誤差半寬、重點觀察 10 人
+- `scripts/phase6-ten-season-run.ts` — 階段 6 的 10 季連跑（含選秀，`node scripts/phase6-ten-season-run.ts [種子...]`，結果見 scripts/phase6-ten-season-results.json——**最新 10 季結果**：違規 0 項、明星留人 155/185、新秀能力梯度單調、球探誤差 2.5、AI 順位差 7.9、存檔 2.63 → 10.25 MB；七張表見 scripts/phase6-ten-season-tables.md）
+- `scripts/phase6-verify-flow.ts` — 完整流程實跑驗證（`node scripts/phase6-verify-flow.ts`，約 13 秒：2026-27 賽季停在休賽期未換季 → 樂透 → 選秀 → 首輪簽約 → 夏季聯賽 → 休賽期第一段 → 市場推進 5 天 → 「結束市場」按一次即完成 → 休賽期 AI 交易 → 換季進 2027-28 賽季並打完一整季 → 存檔 → 重新讀檔，結果見 scripts/phase6-verify-flow-results.json；驗證選秀結果／新秀合約／選秀權讀檔後皆一致）
 - `scripts/phase4-ten-season-run.ts` — 階段 4 的 10 季連跑（含休賽期，`node scripts/phase4-ten-season-run.ts [種子...]`，結果見 scripts/phase4-ten-season-results.json——修復前通縮版，僅供對照）
 - `scripts/phase4b-ten-season-run.ts` — 階段 4 修正回合（通縮修復後）的 10 季連跑（`node scripts/phase4b-ten-season-run.ts [種子...]`，結果見 scripts/phase4b-ten-season-results.json——4b 結果，僅供對照；診斷見 `~/workspace/research_notes/basketball-sim-phase1/phase4b-diagnosis.md`）
 - `scripts/phase4c-ten-season-run.ts` — 階段 4 第二輪修正（階段 4c）的 10 季連跑（`node scripts/phase4c-ten-season-run.ts [種子...]`，結果見 scripts/phase4c-ten-season-results.json——**最新 10 季結果**：違規 0 項、薪資中位 $198.6M→$306.3M、明星留人 156/185、前 10 自由球員 100/100 第一波簽約、補發 45 隊次 $2.45B、超稅隊平均 5.4 隊／季；整合後重跑逐值相同，見 phase4-design.md §12.5／§15）
@@ -118,4 +125,4 @@
 
 ## 待做（下一階段前）
 - 網頁建好後親自開頁驗證：選隊、匯入、陣容頁、球員詳情雷達圖、薪資橫條、IndexedDB 存檔讀檔。
-- 階段 4 以後才做：交易、選秀、成長、傷病等。
+- 階段 7、8 才做：成長、老化、傷病、職員士氣化學等（交易、選秀已完成）。

@@ -26,7 +26,7 @@
  * 應直接引用本函式，兩邊才不會各算各的（trade.ts 尚未建立，先以此為準）。
  */
 import { BALANCE } from '../config.ts';
-import type { DraftPick, League, Player, Position, Team } from '../types.ts';
+import type { DraftPick, DraftPickProtection, League, Player, Position, Team } from '../types.ts';
 import { expectedSalary } from './freeAgency.ts';
 import { playerCurrentSalary, playerYearsRemaining } from './salary.ts';
 import { contractCurrentSalary, findContract } from './personnelUtil.ts';
@@ -45,10 +45,12 @@ export interface TradeContext {
   gmSkill?: number;
 }
 
-/** 交易包資產：球員＋選秀權＋TPE 額度（USD，可吸收的薪資額度）。 */
+/** 交易包資產：球員＋選秀權＋未簽約新秀簽約權＋TPE 額度（USD，可吸收的薪資額度）。 */
 export interface TradeAssets {
   players?: Player[];
   picks?: DraftPick[];
+  /** 未簽約新秀（以 draftRights 持有者身分計價，見 valueDraftRights）。 */
+  rights?: Player[];
   tpeAmount?: number;
 }
 
@@ -333,9 +335,16 @@ export function expectedPickSlot(league: League, teamId: string): number {
   return idx === -1 ? 15 : idx + 1;
 }
 
-/** 保護條款折扣係數（1 = 無保護）：top-N protected，N 越小保護越強、折扣越大。 */
-export function protectionFactor(protection: string | null): number {
+/** 保護條款折扣係數（1 = 無保護）：top-N protected，N 越小保護越強、折扣越大。
+ * 接受物件型（DraftPickProtection，topN）與舊字串型（'top-4 protected'／'lottery protected'）兩種寫法。 */
+export function protectionFactor(protection: DraftPickProtection | string | null): number {
   if (!protection) return 1;
+  if (typeof protection === 'object') {
+    const n = protection.topN;
+    if (!Number.isFinite(n)) return V.pickProtectionUnknown;
+    const clamped = clamp(n, 1, 14);
+    return 1 - V.pickProtectionBase * ((15 - clamped) / 14);
+  }
   const lowered = protection.toLowerCase();
   let n: number | null = null;
   const m = lowered.match(/top[-\s]?(\d+)/);
@@ -355,34 +364,62 @@ export function valuePick(pick: DraftPick, league: League, ctx: TradeContext = {
   const rank = expectedPickSlot(league, pick.originalTeamId);
   // 首輪順位 1–30；次輪順位 31–60（30＋戰績排名）。
   const slot = pick.round === 1 ? rank : 30 + rank;
+  return pickValueBySlot(slot, pick.season, league, ctx) * protectionFactor(pick.protection);
+}
+
+/**
+ * 指定順位選秀權的價值（價值點，階段 6 第二波：由 valuePick 抽出，
+ * 供簽約權估價共用同一條順位曲線）。
+ * slot 為 1–60 的實際順位（首輪 1–30、次輪 31–60）；seasonYear 為
+ * 選秀權所屬年份（年份折現用）；不含保護折扣（簽約權無保護）。
+ */
+export function pickValueBySlot(
+  slot: number,
+  seasonYear: number,
+  league: League,
+  ctx: TradeContext = {},
+): number {
+  const clamped = Math.min(60, Math.max(1, Math.floor(slot)));
   let base: number;
-  if (pick.round === 1) {
-    base = V.pickRound1Top * Math.pow(slot, -V.pickRound1Decay);
+  if (clamped <= 30) {
+    base = V.pickRound1Top * Math.pow(clamped, -V.pickRound1Decay);
   } else {
     base = Math.max(
       V.pickRound2Min,
-      V.pickRound2Top * Math.pow((61 - slot) / 30, V.pickRound2Pow),
+      V.pickRound2Top * Math.pow((61 - clamped) / 30, V.pickRound2Pow),
     );
   }
-  const seasonYear = ctx.seasonYear ?? league.currentSeason;
-  const yearsAhead = Math.max(0, pick.season - seasonYear);
+  const nowYear = ctx.seasonYear ?? league.currentSeason;
+  const yearsAhead = Math.max(0, seasonYear - nowYear);
   const discounted = base * Math.pow(V.pickYearDiscount, yearsAhead);
-  const protectedValue = discounted * protectionFactor(pick.protection);
   const team = ctx.team;
-  if (!team) return protectedValue;
+  if (!team) return discounted;
   const pickMult = clamp(
     (V.pickArchetypeMult[archetypeOf(team)] ?? 1)
       * (V.pickPersonalityMult[personalityOf(team)] ?? 1),
     V.preferenceMultMin,
     V.preferenceMultMax,
   );
-  return protectedValue * pickMult;
+  return discounted * pickMult;
+}
+
+/**
+ * 未簽約新秀簽約權的價值（價值點，階段 6 第二波）：
+ * 沿用選秀權估價邏輯，以該新秀的實際選中順位（player.draftPick）計；
+ * 未選中（draftPick 為 null）或無順位者價值為 0。簽約權無保護、無年份折現
+ * （權利在當下，順位即為實際順位，不以預期順位推算）。
+ */
+export function valueDraftRights(player: Player, league: League, ctx: TradeContext = {}): number {
+  if (typeof player.draftPick !== 'number' || player.draftPick < 1 || player.draftPick > 60) return 0;
+  const seasonYear = player.draftYear ?? league.currentSeason;
+  return pickValueBySlot(player.draftPick, seasonYear, league, { ...ctx, seasonYear });
 }
 
 // ------------------------------------------------------------------ 交易包／換算
 
 /**
- * 交易包總價值（價值點）：球員價值（對該隊）＋選秀權價值（對該隊）＋TPE 額度價值。
+ * 交易包總價值（價值點）：球員價值（對該隊）＋選秀權價值（對該隊）
+ * ＋簽約權價值（對該隊，階段 6 第二波）＋TPE 額度價值。
  * TPE 視為小額正價值（可吸收球員的選擇權）：每 $1M 額度 2 點，上限 30 點。
  */
 export function valuePackage(
@@ -395,6 +432,7 @@ export function valuePackage(
   let total = 0;
   for (const p of assets.players ?? []) total += valuePlayer(p, league, merged);
   for (const pk of assets.picks ?? []) total += valuePick(pk, league, merged);
+  for (const r of assets.rights ?? []) total += valueDraftRights(r, league, merged);
   const tpe = Math.max(0, assets.tpeAmount ?? 0);
   total += Math.min(V.tpeMaxPoints, (tpe / 1_000_000) * V.tpePointsPerMillion);
   return total;

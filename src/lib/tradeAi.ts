@@ -54,7 +54,7 @@ import {
   tradeDeadlineForYear,
   validateTrade,
 } from './trade.ts';
-import { valueContract, valuePick, valuePlayer, valuePlayerNeutral } from './valuation.ts';
+import { valueContract, valueDraftRights, valuePick, valuePlayer, valuePlayerNeutral } from './valuation.ts';
 import { playerYearsRemaining } from './salary.ts';
 import { createRng, type Rng } from './rng.ts';
 import { remainingGuaranteedSalary } from './waivers.ts';
@@ -306,14 +306,17 @@ function adjustedPlayerValue(player: Player, league: League, team: Team, date: s
 interface PackageAssets {
   players: Player[];
   picks: DraftPick[];
+  /** 未簽約新秀簽約權（階段 6 第二波，見 valuation.ts valueDraftRights）。 */
+  rights: Player[];
 }
 
-/** 交易包對某隊的價值（球員含折價＋選秀權；TPE 不計入——TPE 是吸收機制，
+/** 交易包對某隊的價值（球員含折價＋選秀權＋簽約權；TPE 不計入——TPE 是吸收機制，
  * 不是轉讓的資產，薪資面的好處已由 validateTrade 的配平規則處理）。 */
 function packageValue(assets: PackageAssets, team: Team, league: League, date: string): number {
   let total = 0;
   for (const p of assets.players) total += adjustedPlayerValue(p, league, team, date);
   for (const pk of assets.picks) total += valuePick(pk, league, { team });
+  for (const r of assets.rights) total += valueDraftRights(r, league, { team });
   return total;
 }
 
@@ -322,6 +325,7 @@ function neutralPackageValue(assets: PackageAssets, league: League): number {
   let total = 0;
   for (const p of assets.players) total += valuePlayerNeutral(p, league);
   for (const pk of assets.picks) total += valuePick(pk, league, {});
+  for (const r of assets.rights) total += valueDraftRights(r, league, {});
   return total;
 }
 
@@ -329,6 +333,7 @@ function resolveAssets(
   league: League,
   playerIds: string[],
   pickIds: string[],
+  rightsIds: string[] = [],
 ): PackageAssets {
   const players: Player[] = [];
   for (const id of playerIds) {
@@ -341,7 +346,12 @@ function resolveAssets(
     const pk = byId.get(id);
     if (pk) picks.push(pk);
   }
-  return { players, picks };
+  const rights: Player[] = [];
+  for (const id of rightsIds) {
+    const p = findPlayer(league, id);
+    if (p) rights.push(p);
+  }
+  return { players, picks, rights };
 }
 
 /** 從 AI 隊視角拆解提案：in＝AI 收到的，out＝AI 送出的。 */
@@ -352,13 +362,13 @@ function orientedAssets(
 ): { inAssets: PackageAssets; outAssets: PackageAssets } {
   if (aiTeamId === proposal.toTeamId) {
     return {
-      inAssets: resolveAssets(league, proposal.fromPlayers ?? [], proposal.fromPicks ?? []),
-      outAssets: resolveAssets(league, proposal.toPlayers ?? [], proposal.toPicks ?? []),
+      inAssets: resolveAssets(league, proposal.fromPlayers ?? [], proposal.fromPicks ?? [], proposal.fromRights ?? []),
+      outAssets: resolveAssets(league, proposal.toPlayers ?? [], proposal.toPicks ?? [], proposal.toRights ?? []),
     };
   }
   return {
-    inAssets: resolveAssets(league, proposal.toPlayers ?? [], proposal.toPicks ?? []),
-    outAssets: resolveAssets(league, proposal.fromPlayers ?? [], proposal.fromPicks ?? []),
+    inAssets: resolveAssets(league, proposal.toPlayers ?? [], proposal.toPicks ?? [], proposal.toRights ?? []),
+    outAssets: resolveAssets(league, proposal.fromPlayers ?? [], proposal.fromPicks ?? [], proposal.fromRights ?? []),
   };
 }
 

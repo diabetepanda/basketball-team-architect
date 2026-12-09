@@ -691,17 +691,20 @@ test('runPostseasonStage：例行賽期間不需要執行季後賽步驟', () =>
 test('offseasonSteps：六步依序、階段正確、全部鎖定（尚未開始）', () => {
   const steps = offseasonSteps(buildMiniLeague('2027-06-15'));
   assert.deepEqual(steps.map((s) => s.id), [
-    'contractsExpire', 'preDraft', 'draft', 'freeAgency', 'summerLeague', 'growthAging',
+    'contractsExpire', 'preDraft', 'draft', 'summerLeague', 'freeAgency', 'growthAging',
   ]);
   assert.deepEqual(steps.map((s) => s.name), [
-    '合約到期', '選秀前', '選秀大會', '自由球員', '夏季聯賽／訓練營', '成長老化結算',
+    '合約到期', '選秀前', '選秀大會', '夏季聯賽', '自由球員', '成長老化結算',
   ]);
-  assert.deepEqual(steps.map((s) => s.stage), [4, 6, 6, 4, 7, 7]);
+  assert.deepEqual(steps.map((s) => s.stage), [4, 6, 6, 6, 4, 7]);
   assert.ok(steps.every((s) => s.status === 'locked'));
-  // 階段 4 步驟已開放、只是尚未開始；階段 6／7 步驟尚未開放
+  // 階段 4 步驟已開放、只是尚未開始；階段 6 選秀步驟已開放、待例行賽結束；
+  // 階段 7 仍未開放
   assert.equal(steps[0].note, '尚未開始（階段 4 已開放）');
-  assert.equal(steps[3].note, '尚未開始（階段 4 已開放）');
-  assert.equal(steps[2].note, '尚未開放（階段 6）');
+  assert.equal(steps[4].note, '尚未開始（階段 4 已開放）');
+  assert.equal(steps[1].note, '尚未開始（階段 6 已開放；例行賽結束後生成選秀班）');
+  assert.equal(steps[2].note, '尚未開始（階段 6 已開放；例行賽結束後生成選秀班）');
+  assert.equal(steps[3].note, '待選秀大會完成後開始');
   assert.equal(steps[5].note, '尚未開放（階段 7）');
 });
 

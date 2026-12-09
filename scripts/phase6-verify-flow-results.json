@@ -1,0 +1,421 @@
+{
+  "generatedAt": "2026-12-09T07:52:10.778Z",
+  "seeds": {
+    "season2026_27": 1,
+    "draft2027": 2027,
+    "offseason2027": 1011,
+    "season2027_28": 2,
+    "offseasonTrades": 3011
+  },
+  "champion2026_27": "LAL",
+  "champion2027_28": "LAL",
+  "initialOverage": [
+    {
+      "teamId": "MIL",
+      "standard": 16,
+      "twoWay": 2
+    },
+    {
+      "teamId": "LAC",
+      "standard": 16,
+      "twoWay": 3
+    },
+    {
+      "teamId": "MEM",
+      "standard": 15,
+      "twoWay": 4
+    }
+  ],
+  "openingDayTrim": {
+    "waived": [
+      {
+        "teamId": "MIL",
+        "playerId": "GL-pete-nance",
+        "deadMoneyTotal": 2537526
+      },
+      {
+        "teamId": "LAC",
+        "playerId": "LAC-baba-miller",
+        "deadMoneyTotal": 4000000
+      },
+      {
+        "teamId": "MEM",
+        "playerId": "MEM-lawson-lovering",
+        "deadMoneyTotal": 678882
+      }
+    ],
+    "stillOver": [],
+    "belowMin": []
+  },
+  "draft": {
+    "year": 2027,
+    "firstPick": {
+      "pick": 1,
+      "teamId": "BKN",
+      "name": "Colben Landrew",
+      "estimatedOverall": 67
+    },
+    "lotteryFirstPickTeamId": "BKN",
+    "lotteryFirstPickSeed": 2,
+    "signedRound1": 30,
+    "signedRound2": 30,
+    "rightsHeld": 0,
+    "undraftedToFreeAgency": 10,
+    "summerLeaguePlayers": 258,
+    "aiDraftDayTrades": 2,
+    "restoredPicks": 0,
+    "lostPicks": 0,
+    "settleActions": 60,
+    "slotDuplicates": 0
+  },
+  "marketDaysBeforeEnd": 5,
+  "marketSignedBeforeEnd": 10,
+  "endMarket": {
+    "marketSigned": 56,
+    "fillSigned": 46,
+    "shortfallDistributed": [
+      {
+        "teamId": "BKN",
+        "total": 18995285
+      },
+      {
+        "teamId": "SAC",
+        "total": 13532928
+      }
+    ],
+    "shortfallStillBelow": [],
+    "gateOk": true
+  },
+  "offseasonTrades": {
+    "date": "2027-06-04",
+    "trades": 3,
+    "autoWaived": 0,
+    "postTradeTrimWaived": 0,
+    "gateOk": true
+  },
+  "rostersAfterTrades": [
+    {
+      "teamId": "ATL",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "BOS",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "BKN",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "CHA",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "CHI",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "CLE",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "DET",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "IND",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "MIA",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "MIL",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "NYK",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "ORL",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "PHI",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "TOR",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "WAS",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "DAL",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "DEN",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "GSW",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "HOU",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "LAC",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "LAL",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "MEM",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "MIN",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "NOP",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "OKC",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "PHX",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "POR",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "SAC",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "SAS",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "UTA",
+      "standard": 15,
+      "twoWay": 0
+    }
+  ],
+  "rostersAtSeasonStart2027_28": [
+    {
+      "teamId": "ATL",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "BOS",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "BKN",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "CHA",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "CHI",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "CLE",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "DET",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "IND",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "MIA",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "MIL",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "NYK",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "ORL",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "PHI",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "TOR",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "WAS",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "DAL",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "DEN",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "GSW",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "HOU",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "LAC",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "LAL",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "MEM",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "MIN",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "NOP",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "OKC",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "PHX",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "POR",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "SAC",
+      "standard": 15,
+      "twoWay": 0
+    },
+    {
+      "teamId": "SAS",
+      "standard": 14,
+      "twoWay": 0
+    },
+    {
+      "teamId": "UTA",
+      "standard": 15,
+      "twoWay": 0
+    }
+  ],
+  "rolloverExpiredContracts": 0,
+  "contractsCount": 435,
+  "transactionsCount": 235,
+  "historyCount": 264,
+  "picksCount": 420,
+  "draftHistoryCount": 1,
+  "saveMB": 3.01,
+  "secondRoundTripIdentical": true,
+  "seconds": 13.1,
+  "checks": [
+    "開局超編（資料現況）：MIL 標準 16 人／雙向 2 人、LAC 標準 16 人／雙向 3 人、MEM 標準 15 人／雙向 4 人",
+    "2026-27 賽季完成，冠軍 LAL，停在休賽期未換季；開季強制裁員 3 人，裁員後無超編",
+    "選秀 2027 完成：樂透狀元 BKN（種子 #2）、狀元 Colben Landrew（BKN，球探評估 67）→ $15,780,000／年；首輪簽約 30 人、次輪簽約 30 人、保留簽約權 0 人、落選進市場 10 人；夏季聯賽 258 人有數據；選秀日 AI 交易 2 筆；舊存檔作廢選秀權重建 0 張、永久失去 0 張",
+    "休賽期第一段完成：到期處理 282 項、生成補位自由球員 60 人",
+    "自由球員市場推進 5 天，成交 10 人、市場仍進行中",
+    "結束市場按一次即完成：市場成交 56 人、AI 補滿 46 人、補發 2 隊，開季檢查通過，全隊 14–15 人",
+    "休賽期 AI 交易 1 輪（2027-06-04，強制掃描）：成交 3 筆、交易中自動裁員 0 人、補裁員 0 人（應為 0）、開季檢查通過，全隊 14–15 人",
+    "換季到 2027：到期合約 0 張，進入 2027-28 賽季時每隊標準 14–15 人、雙向最多 0 人；狀元新秀合約剩 4 年",
+    "2027-28 賽季完成，冠軍 LAL，換季到 2028；狀元新秀合約剩 3 年",
+    "存檔讀檔語義一致：名單／合約／死錢／異動／歷史／選秀權／選秀結果／各隊薪資讀檔後皆一致（存檔 3.01 MB）；第二次 round-trip 逐字一致：true"
+  ]
+}

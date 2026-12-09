@@ -48,6 +48,7 @@ import { scheduleDatesForYear } from './schedule.ts';
 import type { RotationPlan } from './sim.ts';
 import type { Rng } from './rng.ts';
 import { enforceOpeningDayRosters, getOffseasonPendingDecisions, getOffseasonProgress, type OpeningDayEnforcementResult } from './offseason.ts';
+import { getDraftProgress } from './draft.ts';
 import { runDailyTradeDuties, type AiTradeProposalPayload } from './tradeFlow.ts';
 
 export type SeasonPhase = Season['phase'];
@@ -77,7 +78,7 @@ export const FLOW_STAGES: FlowStageDef[] = [
   { id: 'playoffs', phase: 'playoffs', labelZh: '季後賽', description: '分區季後賽（第一輪、分區準決賽、分區決賽）。' },
   { id: 'finals', phase: 'finals', labelZh: '總冠軍賽', description: '東西區冠軍爭總冠軍。' },
   { id: 'awards', phase: 'awards', labelZh: '頒獎典禮', description: '總冠軍出爐後頒發獎項；獎項由 awards.ts 依本季數據評選（MVP／ROY／DPOY 等 13 張票選單），等玩家確認後呼叫 enterOffseason 進入休賽期。' },
-  { id: 'offseason', phase: 'offseason', labelZh: '休賽期', description: '合約到期與自由球員市場已開放（階段 4：正式合約＋自由球員談判，非簡化版簽約）；選秀（階段 6）與夏季聯賽／成長老化（階段 7）尚未開放，見休賽期步驟。' },
+  { id: 'offseason', phase: 'offseason', labelZh: '休賽期', description: '合約到期與自由球員市場已開放（階段 4）；選秀大會與夏季聯賽已開放（階段 6）；成長老化（階段 7）尚未開放，見休賽期步驟。' },
   { id: 'nextSeason', phase: 'preseason', labelZh: '下一季', description: '開新一季：休賽期完成、開季檢查通過後換季（completeOffseasonAndRollover），由整合層建立新賽季。' },
 ];
 
@@ -395,26 +396,58 @@ export interface OffseasonStep {
 }
 
 /**
- * 休賽期步驟（依序）：合約到期 → 選秀前 → 選秀大會 → 自由球員 →
- * 夏季聯賽／訓練營 → 成長老化結算。
+ * 休賽期步驟（依序）：合約到期 → 選秀前 → 選秀大會 → 夏季聯賽 → 自由球員 →
+ * 成長老化結算。
  * 階段 4 已開放合約到期與自由球員：狀態由 offseason.ts 的進度決定
- * （未開始 locked／進行中 current／完成 done）；選秀（階段 6）與
- * 夏季聯賽／成長老化（階段 7）仍維持 locked。
- * 未開始過休賽期流程的聯盟維持舊行為：全部 locked。
+ * （未開始 locked／進行中 current／完成 done）；階段 6 已開放選秀前／
+ * 選秀大會／夏季聯賽（狀態由 draft.ts 的 getDraftProgress 決定）；
+ * 成長老化（階段 7）仍維持 locked。
+ * 未開始過休賽期流程的聯盟維持舊行為：階段 4 步驟 locked、選秀步驟 locked。
  */
 export function offseasonSteps(league: League): OffseasonStep[] {
   const steps: Array<{ id: string; name: string; stage: number }> = [
     { id: 'contractsExpire', name: '合約到期', stage: 4 },
     { id: 'preDraft', name: '選秀前', stage: 6 },
     { id: 'draft', name: '選秀大會', stage: 6 },
+    { id: 'summerLeague', name: '夏季聯賽', stage: 6 },
     { id: 'freeAgency', name: '自由球員', stage: 4 },
-    { id: 'summerLeague', name: '夏季聯賽／訓練營', stage: 7 },
     { id: 'growthAging', name: '成長老化結算', stage: 7 },
   ];
   const progress = getOffseasonProgress(league);
+  const draft = getDraftProgress(league);
   return steps.map((s) => {
-    if (s.stage !== 4) {
+    if (s.stage === 7) {
       return { ...s, status: 'locked' as const, note: `尚未開放（階段 ${s.stage}）` };
+    }
+    if (s.id === 'preDraft') {
+      if (draft.stage === 'none') {
+        return { ...s, status: 'locked' as const, note: '尚未開始（階段 6 已開放；例行賽結束後生成選秀班）' };
+      }
+      if (draft.stage === 'preDraft') {
+        return { ...s, status: 'current' as const, note: `選秀班已生成（${draft.draftYear} 屆），待樂透抽籤` };
+      }
+      return { ...s, status: 'done' as const, note: `選秀班已生成（${draft.draftYear} 屆）` };
+    }
+    if (s.id === 'draft') {
+      if (draft.stage === 'none' || draft.stage === 'preDraft') {
+        return { ...s, status: 'locked' as const, note: draft.stage === 'none' ? '尚未開始（階段 6 已開放；例行賽結束後生成選秀班）' : '待樂透抽籤後開始' };
+      }
+      if (draft.stage === 'lottery') {
+        return { ...s, status: 'current' as const, note: `樂透已抽出（${draft.draftYear} 屆），待選秀大會開始` };
+      }
+      if (draft.stage === 'draft') {
+        return { ...s, status: 'current' as const, note: `選秀進行中：第 ${draft.currentPick} 順位（${draft.currentTeamId ?? ''}），已選 ${draft.picksDone}/${draft.picksTotal}` };
+      }
+      return { ...s, status: 'done' as const, note: `選秀大會已完成（${draft.draftYear} 屆）` };
+    }
+    if (s.id === 'summerLeague') {
+      if (draft.stage === 'summerLeague') {
+        return { ...s, status: 'current' as const, note: `夏季聯賽進行中（${draft.draftYear} 屆）` };
+      }
+      if (draft.stage === 'done') {
+        return { ...s, status: 'done' as const, note: `夏季聯賽已完成（${draft.draftYear} 屆）` };
+      }
+      return { ...s, status: 'locked' as const, note: '待選秀大會完成後開始' };
     }
     if (!progress.started) {
       return { ...s, status: 'locked' as const, note: '尚未開始（階段 4 已開放）' };

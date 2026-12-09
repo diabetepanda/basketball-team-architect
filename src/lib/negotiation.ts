@@ -44,7 +44,7 @@ import {
   teamPlayers,
   yearsOfService,
 } from './personnelUtil.ts';
-import { birdRightsOnFreeAgent, expectedSalary, getFreeAgencyState, teamCapHoldsTotal } from './freeAgency.ts';
+import { birdRightsOnFreeAgent, expectedSalary, getFreeAgencyState, rosterPhaseForSeasonPhase, teamCapHoldsTotal } from './freeAgency.ts';
 
 /** 談判破裂冷卻期（天），取自 BALANCE.salary.negotiationCooldownDays。 */
 export const NEGOTIATION_COOLDOWN_DAYS = BALANCE.salary.negotiationCooldownDays;
@@ -184,6 +184,7 @@ export function proposeOffer(league: League, input: ProposeOfferInput): ProposeO
       }
     }
   }
+  const rosterPhase = rosterPhaseForSeasonPhase(league.season.phase);
   const validation = validateOffer(
     {
       team,
@@ -196,12 +197,16 @@ export function proposeOffer(league: League, input: ProposeOfferInput): ProposeO
       // 就被誤擋。市場尚未建立時 faState 為 undefined，傳入 undefined 即
       // 維持 fail closed（無市場登記可對照權利）。
       birdRights: faState ? birdRightsOnFreeAgent(faState, league, input.teamId, player) : undefined,
+      // 階段 6 第二波：休賽期名單上限 21 人（選秀後球隊常帶 16–17 人），
+      // 例行賽 15 人；見 salary.validateOffer 的說明。
+      phase: rosterPhase,
     },
     offer,
   );
   violations.push(...validation.violations);
-  if (standardCountOf(team) + 1 > BALANCE.season.rosterMax) {
-    violations.push(`名單已滿 ${BALANCE.season.rosterMax} 人，無法再簽標準合約`);
+  const rosterLimit = rosterPhase === 'offseason' ? BALANCE.salary.rosterMaxOffseason : BALANCE.season.rosterMax;
+  if (standardCountOf(team) + 1 > rosterLimit) {
+    violations.push(`名單已滿 ${rosterLimit} 人，無法再簽標準合約`);
   }
   if (violations.length > 0) return { ok: false, violations };
   return { ok: true, violations: [], offer };
@@ -345,7 +350,7 @@ export function negotiateExtension(
     playerOption: offer.playerOption ?? false, teamOption: offer.teamOption ?? false,
   };
   const validation = validateOffer(
-    { team, players: teamPlayers(league, team.id), seasonYear: league.currentSeason },
+    { team, players: teamPlayers(league, team.id), seasonYear: league.currentSeason, phase: rosterPhaseForSeasonPhase(league.season.phase) },
     fullOffer,
   );
   if (!validation.ok) {

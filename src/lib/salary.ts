@@ -272,6 +272,19 @@ export function rookieScaleSalary(pick: number, seasonYear: number = BALANCE.sea
   return round1k((table[idx] as number) * ratio);
 }
 
+/**
+ * 首輪新秀合約 4 年年薪（階段 6 第二波，見 rookieContracts.ts）：
+ * 2025 梯 120% 表（BALANCE.draft.rookieScale2025ByPick）× 該季薪資帽／
+ * 2025 薪資帽，取整到千位；與 rookieScaleSalary 同一推算做法，
+ * 首年與 rookieScaleByPick 一致（2027 年狀元約 $15,780,000）。
+ * 前 2 年保證，第 3、4 年為球隊選項（由 rookieContracts.ts 寫入合約）。 */
+export function rookieScaleSalaries(pick: number, seasonYear: number): number[] {
+  const table = BALANCE.draft.rookieScale2025ByPick;
+  const idx = Math.min(Math.max(1, Math.floor(pick)), table.length) - 1;
+  const ratio = salaryCapForSeason(seasonYear) / BALANCE.salary.cap2025;
+  return (table[idx] as readonly number[]).map((v) => round1k(v * ratio));
+}
+
 // ------------------------------------------------------------------ Cap hold
 
 /** Cap hold（精確版）：依 Bird 種類與上一季薪資。
@@ -418,7 +431,7 @@ export function teamPayroll(
  *   （fail closed），呼叫端須補傳 birdRights。舊版只在目標仍在該隊名單內
  *   時檢查，自由球員的 Bird 報價一律放行，是已知漏洞（見 phase4-design.md）。 */
 export function validateOffer(
-  ctx: { team: Team; players: Player[]; seasonYear: number; targetPlayer?: Player; capHolds?: number; birdRights?: BirdRights },
+  ctx: { team: Team; players: Player[]; seasonYear: number; targetPlayer?: Player; capHolds?: number; birdRights?: BirdRights; phase?: 'offseason' | 'regular' },
   offer: Offer,
 ): OfferValidation {
   const violations: string[] = [];
@@ -578,16 +591,21 @@ export function validateOffer(
     }
   }
 
-  // 名單人數：簽下後標準名單不得超過例行賽上限 15 人；
-  // 目標球員已在該隊名單內（續約）時不加 1。
+  // 名單人數：簽下後標準名單不得超過上限。休賽期上限 21 人（ctx.phase === 'offseason'，
+  // 由呼叫端按 league.season.phase 傳入，見 freeAgency.rosterPhaseForSeasonPhase），
+  // 例行賽上限 15 人；未傳 phase 時預設例行賽（fail closed，保護季中簽約路徑）。
+  // 階段 6 第二波修正：舊版一律用 15 人，選秀後球隊帶著 16–17 人進休賽期，
+  // 續約談判（negotiateExtension）與自由市場報價全被誤擋，明星續約失敗後被釋出，
+  // 10 季明星留人率從 88% 掉到 38%。目標球員已在該隊名單內（續約）時不加 1。
+  const rosterLimit = ctx.phase === 'offseason' ? BALANCE.salary.rosterMaxOffseason : BALANCE.salary.rosterMaxRegular;
   const standardCount = players.filter(
     (p) => p.teamId === team.id && !(team.twoWayIds ?? []).includes(p.id) && snap(p).contractType !== 'twoWay',
   ).length;
   const alreadyOnTeam = playerKnown && player.teamId === team.id;
   const after = standardCount + (alreadyOnTeam ? 0 : 1);
-  if (after > BALANCE.salary.rosterMaxRegular) {
+  if (after > rosterLimit) {
     violations.push(
-      `名單人數超過上限：簽下後標準名單為 ${after} 人，例行賽上限為 ${BALANCE.salary.rosterMaxRegular} 人（須先裁員或交易清出名額）`,
+      `名單人數超過上限：簽下後標準名單為 ${after} 人，${ctx.phase === 'offseason' ? '休賽期' : '例行賽'}上限為 ${rosterLimit} 人（須先裁員或交易清出名額）`,
     );
   }
 

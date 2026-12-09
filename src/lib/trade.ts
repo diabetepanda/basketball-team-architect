@@ -109,7 +109,10 @@ export interface DraftPickOverviewTeam {
 
 export interface DraftPickSettleAction {
   pickId: string;
-  action: 'rollover' | 'convert' | 'convey' | 'expire';
+  /** rollover＝保護觸發順延、convert＝轉第二輪、convey＝移交、
+   * expire＝作廢（選秀未開放時的舊行為）、keep＝選秀已開放、自家選秀權
+   * 留待選秀使用（階段 6 draftOpen 模式，不寫異動紀錄）。 */
+  action: 'rollover' | 'convert' | 'convey' | 'expire' | 'keep';
   note: string;
 }
 
@@ -830,24 +833,59 @@ export function validateTrade(
   const toPicks = proposal.toPicks ?? [];
   const fromTpeId = proposal.fromTpeId ?? null;
   const toTpeId = proposal.toTpeId ?? null;
+  // 階段 6 第二波：未簽約新秀的簽約權（無薪資、不佔名單，見 types.ts TradeProposal）。
+  const fromRights = proposal.fromRights ?? [];
+  const toRights = proposal.toRights ?? [];
 
-  // 雙方至少要出一樣東西（球員／選秀權／TPE 使用皆算）
-  const fromOfferCount = fromPlayers.length + fromPicks.length + (fromTpeId ? 1 : 0);
-  const toOfferCount = toPlayers.length + toPicks.length + (toTpeId ? 1 : 0);
-  if (fromOfferCount === 0) violations.push(`${fromTeam.id} 沒有提出任何籌碼（球員、選秀權或交易特例皆無）`);
-  if (toOfferCount === 0) violations.push(`${toTeam.id} 沒有提出任何籌碼（球員、選秀權或交易特例皆無）`);
+  // 雙方至少要出一樣東西（球員／選秀權／簽約權／TPE 使用皆算）
+  const fromOfferCount = fromPlayers.length + fromPicks.length + fromRights.length + (fromTpeId ? 1 : 0);
+  const toOfferCount = toPlayers.length + toPicks.length + toRights.length + (toTpeId ? 1 : 0);
+  if (fromOfferCount === 0) violations.push(`${fromTeam.id} 沒有提出任何籌碼（球員、選秀權、簽約權或交易特例皆無）`);
+  if (toOfferCount === 0) violations.push(`${toTeam.id} 沒有提出任何籌碼（球員、選秀權、簽約權或交易特例皆無）`);
 
-  // 同一球員／選秀權不得出現在雙方
+  // 同一球員／選秀權／簽約權不得出現在雙方
   for (const id of fromPlayers) {
     if (toPlayers.includes(id)) violations.push(`球員 ${id} 同時出現在交易雙方`);
   }
   for (const id of fromPicks) {
     if (toPicks.includes(id)) violations.push(`選秀權 ${id} 同時出現在交易雙方`);
   }
+  for (const id of fromRights) {
+    if (toRights.includes(id)) violations.push(`簽約權 ${id} 同時出現在交易雙方`);
+  }
   if (new Set(fromPlayers).size !== fromPlayers.length) violations.push(`${fromTeam.id} 的球員名單有重複`);
   if (new Set(toPlayers).size !== toPlayers.length) violations.push(`${toTeam.id} 的球員名單有重複`);
   if (new Set(fromPicks).size !== fromPicks.length) violations.push(`${fromTeam.id} 的選秀權名單有重複`);
   if (new Set(toPicks).size !== toPicks.length) violations.push(`${toTeam.id} 的選秀權名單有重複`);
+  if (new Set(fromRights).size !== fromRights.length) violations.push(`${fromTeam.id} 的簽約權名單有重複`);
+  if (new Set(toRights).size !== toRights.length) violations.push(`${toTeam.id} 的簽約權名單有重複`);
+
+  // 簽約權存在與歸屬：該球員須持有未簽約的簽約權（draftRights 在手），
+  // 且簽約權在出讓方手上。簽約權無薪資、不佔名單，故不進薪資匹配與名單檢查。
+  // 注意：未簽約新秀的 teamId 仍是選中球隊（持有者標記、尚未進名單），
+  // 是否已簽約以 draftRights 是否存在判定（簽約時清除），不用 teamId 判定。
+  const checkRights = (ids: string[], team: Team): Player[] => {
+    const out: Player[] = [];
+    for (const id of ids) {
+      const p = league.players.find((x) => x.id === id);
+      if (!p) {
+        violations.push(`簽約權球員不存在：${id}`);
+        continue;
+      }
+      if (!p.draftRights) {
+        violations.push(`簽約權不存在：${displayName(p)}（${id}）沒有未簽約的簽約權可交易（已簽約或從未持有簽約權）`);
+        continue;
+      }
+      if (p.draftRights.teamId !== team.id) {
+        violations.push(`簽約權歸屬不符：${displayName(p)}（${id}）的簽約權目前在 ${p.draftRights.teamId} 手上，不在 ${team.id} 手上`);
+        continue;
+      }
+      out.push(p);
+    }
+    return out;
+  };
+  checkRights(fromRights, fromTeam);
+  checkRights(toRights, toTeam);
 
   // 球員存在與歸屬
   const playerById = new Map(league.players.map((p) => [p.id, p]));
@@ -863,6 +901,12 @@ export function validateTrade(
         violations.push(
           `球員歸屬不符：${displayName(p)}（${id}）目前屬於 ${p.teamId ?? '自由球員'}，不在 ${team.id} 隊上，不能由 ${team.id} 交易出去`,
         );
+        continue;
+      }
+      // 階段 6 第二波：未簽約新秀（帶 draftRights）不能當球員交易——
+      // 他還沒有合約、不是名單球員，只能交易他的簽約權（fromRights／toRights）。
+      if (p.draftRights) {
+        violations.push(`未簽約新秀不能當球員交易：${displayName(p)}（${id}）尚未簽約，只能交易他的簽約權`);
         continue;
       }
       out.push(p);
@@ -1119,10 +1163,12 @@ function describeSide(
   players: Player[],
   picks: DraftPick[],
   tpeAbsorbed: number,
+  rights: Player[] = [],
 ): string {
   const parts: string[] = [];
   for (const p of players) parts.push(displayName(p));
   for (const pk of picks) parts.push(describePick(pk));
+  for (const p of rights) parts.push(`${displayName(p)}（簽約權）`);
   if (tpeAbsorbed > 0) parts.push(`以交易特例吸收 $${tpeAbsorbed.toLocaleString('en-US')}`);
   return parts.length > 0 ? parts.join('、') : '無';
 }
@@ -1224,6 +1270,19 @@ export function applyTrade(
   movePicks(toPicks, fromTeam);
   syncDraftPickIds(league);
 
+  // ---- 移動簽約權（階段 6 第二波）：未簽約新秀的簽約權換手（球員本身尚未簽約，
+  // 只改 draftRights.teamId 與 nbaRights；無薪資、不佔名單）----
+  const fromRightsObjs = (proposal.fromRights ?? []).map((id) => findPlayer(league, id) as Player);
+  const toRightsObjs = (proposal.toRights ?? []).map((id) => findPlayer(league, id) as Player);
+  const moveRights = (players: Player[], to: Team): void => {
+    for (const p of players) {
+      if (p.draftRights) p.draftRights = { ...p.draftRights, teamId: to.id };
+      p.nbaRights = to.id;
+    }
+  };
+  moveRights(fromRightsObjs, toTeam);
+  moveRights(toRightsObjs, fromTeam);
+
   // ---- TPE 消耗：吸收額度＝換入薪資與 TPE 金額取小者；用完即移除 ----
   const consumeTpe = (team: Team, tpe: TradeException | null, incoming: number): number => {
     if (!tpe) return 0;
@@ -1278,7 +1337,7 @@ export function applyTrade(
   }
 
   // ---- 異動／歷史紀錄 ----
-  const description = `${fromTeam.id} 得到 ${describeSide(toPlayers, toPicks, fromAbsorbed)}；${toTeam.id} 得到 ${describeSide(fromPlayers, fromPicks, toAbsorbed)}${autoWaived.length > 0
+  const description = `${fromTeam.id} 得到 ${describeSide(toPlayers, toPicks, fromAbsorbed, toRightsObjs)}；${toTeam.id} 得到 ${describeSide(fromPlayers, fromPicks, toAbsorbed, fromRightsObjs)}${autoWaived.length > 0
     ? `（交易後名單超編，依裁員計畫裁掉 ${autoWaived.map((w) => { const p = findPlayer(league, w.playerId); return p ? displayName(p) : w.playerId; }).join('、')}，走讓渡）`
     : ''
     }`;
@@ -1289,7 +1348,7 @@ export function applyTrade(
     season: seasonYear,
     type: 'trade',
     teamIds: [fromTeam.id, toTeam.id],
-    playerIds: [...fromPlayers.map((p) => p.id), ...toPlayers.map((p) => p.id)],
+    playerIds: [...fromPlayers.map((p) => p.id), ...toPlayers.map((p) => p.id), ...fromRightsObjs.map((p) => p.id), ...toRightsObjs.map((p) => p.id)],
     pickIds: [...fromPicks.map((p) => p.id), ...toPicks.map((p) => p.id)],
     cashUsd: 0,
     description,
@@ -1359,16 +1418,56 @@ function recordPickSettle(
  * - 未觸發保護：有受讓球隊者移交（status 'conveyed'，階段 6 選秀使用）；
  *   自家選秀權則作廢（status 'expired'，選秀尚未開放）。
  * 每筆處理皆寫進異動／歷史紀錄；回傳處理清單。
+ *
+ * 階段 6 第二波（opts.draftOpen = true，選秀已開放）：
+ * - 順位改以 opts.draftOrder（樂透＋戰績排出的真實順位）判定保護，
+ *   未傳時退回 pickSlotForTeam（舊行為；第二輪退回 30＋戰績排名）。
+ * - 自家選秀權不再作廢：留在本年待選秀使用（action 'keep'，不寫異動紀錄）。
+ * - 保護觸發順延時，優先把債權「合併」進原屬球隊下一年同輪的自家選秀權
+ *   （該物件改記 owedTeamId／protection／rolloversUsed，不可交易），
+ *   本年選秀權留在原屬球隊手上待選秀使用；下一年無乾淨的自家選秀權可合併時
+ *   才退回舊做法（本物件 season＋1，本年順位由原屬球隊以「無對應物件」
+ *   持有，見 lottery.ts buildDraftSlots）。合併是為了不讓同一（原屬球隊、
+ *   年份、輪次）出現兩張選秀權物件（舊做法的順延會複製出一張，
+ *   下一年選秀時同一順位會出現兩個持有者）。
+ * - 轉第二輪時同理：優先合併進原屬球隊下一年第二輪的自家選秀權。
  */
 export function settleDraftPicksForSeason(
   league: League,
   draftYear: number,
+  opts: {
+    draftOrder?: { round1: Map<string, number>; round2: Map<string, number> };
+    draftOpen?: boolean;
+  } = {},
 ): DraftPickSettleAction[] {
   normalizeLeagueTradeFields(league);
+  const draftOpen = opts.draftOpen === true;
   const actions: DraftPickSettleAction[] = [];
   const due = draftPickList(league).filter((p) => p.status === 'held' && p.season === draftYear);
+  /** 本年真實順位（樂透＋戰績；未傳 draftOrder 時退回戰績排名，舊行為）。 */
+  const slotFor = (pick: DraftPick): number => {
+    if (opts.draftOrder) {
+      const map = pick.round === 1 ? opts.draftOrder.round1 : opts.draftOrder.round2;
+      const slot = map.get(pick.originalTeamId);
+      if (typeof slot === 'number') return slot;
+    }
+    return pick.round === 1
+      ? pickSlotForTeam(league, pick.originalTeamId)
+      : 30 + pickSlotForTeam(league, pick.originalTeamId);
+  };
+  /** 找下一年同輪的「乾淨」自家選秀權（持有中、無債權、無保護），供順延合併用。 */
+  const cleanNextYearPick = (pick: DraftPick, round: 1 | 2): DraftPick | undefined =>
+    draftPickList(league).find(
+      (q) =>
+        q.status === 'held' &&
+        q.originalTeamId === pick.originalTeamId &&
+        q.season === draftYear + 1 &&
+        q.round === round &&
+        (q.owedTeamId === null || q.owedTeamId === undefined) &&
+        q.protection === null,
+    );
   for (const pick of due) {
-    const slot = pickSlotForTeam(league, pick.originalTeamId);
+    const slot = slotFor(pick);
     const protection = typeof pick.protection === 'string'
       ? parseProtectionString(pick.protection)
       : pick.protection;
@@ -1377,6 +1476,25 @@ export function settleDraftPicksForSeason(
       const maxRollover = protection.rolloverYears ?? BALANCE.trade.protectionMaxRolloverYears;
       const used = pick.rolloversUsed ?? 0;
       if (used < maxRollover) {
+        if (draftOpen) {
+          const target = cleanNextYearPick(pick, pick.round);
+          if (target) {
+            target.owedTeamId = pick.owedTeamId;
+            target.protection = { ...protection, rolloverYears: maxRollover };
+            target.rolloversUsed = used + 1;
+            target.tradeable = false;
+            pick.currentTeamId = pick.originalTeamId;
+            pick.ownerTeamId = pick.originalTeamId;
+            // 債權已移至下一年選秀權，原物件清除債權與保護（本年由原屬球隊使用）。
+            pick.owedTeamId = null;
+            pick.protection = null;
+            const note = `選秀權保護觸發：${pick.originalTeamId} ${formatDraftPick(pick)}落在第 ${slot} 順位（前 ${protection.topN} 順位保護），債權合併至 ${draftYear + 1} 年同輪選秀權（已順延 ${used + 1}/${maxRollover} 年），本年順位由原屬球隊使用`;
+            recordPickSettle(league, pick, note, 'milestone');
+            actions.push({ pickId: pick.id, action: 'rollover', note });
+            continue;
+          }
+          // 無乾淨的下一年選秀權可合併時退回舊做法（本物件 season＋1）。
+        }
         pick.season = draftYear + 1;
         pick.rolloversUsed = used + 1;
         pick.currentTeamId = pick.originalTeamId;
@@ -1388,6 +1506,24 @@ export function settleDraftPicksForSeason(
       }
       if (protection.convertsToSecondRound) {
         const to = pick.owedTeamId ?? pick.currentTeamId;
+        if (draftOpen) {
+          const target = cleanNextYearPick(pick, 2);
+          if (target) {
+            target.owedTeamId = to;
+            target.protection = null;
+            target.tradeable = false;
+            pick.currentTeamId = pick.originalTeamId;
+            pick.ownerTeamId = pick.originalTeamId;
+            // 債權已移至下一年第二輪選秀權，原物件清除債權與保護（本年首輪由原屬球隊使用）。
+            pick.owedTeamId = null;
+            pick.protection = null;
+            const note = `選秀權保護順延用完：${pick.originalTeamId} ${formatDraftPick({ season: draftYear, round: 1 })}轉為 ${draftYear + 1} 年第二輪、債權合併至下一年第二輪選秀權，移交給 ${to}，本年首輪順位由原屬球隊使用`;
+            recordPickSettle(league, pick, note, 'trade');
+            actions.push({ pickId: pick.id, action: 'convert', note });
+            continue;
+          }
+          // 無乾淨的下一年第二輪選秀權可合併時退回舊做法。
+        }
         pick.round = 2;
         pick.season = draftYear + 1;
         pick.protection = null;
@@ -1421,6 +1557,11 @@ export function settleDraftPicksForSeason(
       actions.push({ pickId: pick.id, action: 'convey', note });
       continue;
     }
+    if (draftOpen) {
+      // 選秀已開放：自家選秀權留待本年選秀使用，不作廢、不寫異動紀錄。
+      actions.push({ pickId: pick.id, action: 'keep', note: `選秀權保留：${pick.originalTeamId} ${formatDraftPick(pick)}留待本年選秀使用` });
+      continue;
+    }
     pick.status = 'expired';
     const note = `選秀權到期作廢：${pick.originalTeamId} ${formatDraftPick(pick)}年份已到，但選秀尚未開放（階段 6），先作廢`;
     recordPickSettle(league, pick, note, 'milestone');
@@ -1429,4 +1570,57 @@ export function settleDraftPicksForSeason(
   syncDraftPickIds(league);
   league.updatedAt = new Date().toISOString();
   return actions;
+}
+
+// ------------------------------------------------------------------ 舊存檔作廢選秀權（階段 6 第二波）
+
+export interface ExpiredDraftPickNotice {
+  /** 可恢復：年份就是即將到來的選秀年（該年選秀尚未舉行，恢復後可正常使用）。 */
+  restorable: DraftPick[];
+  /** 已失去：年份早於即將到來的選秀年，該屆選秀已過，無法恢復（僅列出供報告）。 */
+  lost: DraftPick[];
+}
+
+/**
+ * 偵測舊存檔裡已作廢的選秀權（階段 5 選秀未開放時 settle 產生的 status
+ * 'expired'）。本函式只偵測、不改任何資料；是否恢復由呼叫端
+ * （runDraftPhase）決定並寫進異動紀錄，讀檔本身絕不默默改資料。
+ * 注意：階段 5 的作廢分支只對「自家選秀權」（無受讓球隊）觸發，
+ * 故作廢者皆為原屬球隊自己的選秀權，恢復時歸還原屬球隊、無人受損。
+ */
+export function detectExpiredDraftPicks(league: League, draftYear: number): ExpiredDraftPickNotice {
+  normalizeLeagueTradeFields(league);
+  const expired = draftPickList(league).filter((p) => p.status === 'expired');
+  return {
+    restorable: expired.filter((p) => p.season === draftYear),
+    lost: expired.filter((p) => p.season < draftYear),
+  };
+}
+
+/**
+ * 重建舊存檔作廢的選秀權（階段 6 第二波，runDraftPhase 在結算前呼叫）：
+ * 年份等於本屆選秀年者，恢復為持有中（status 'held'、持有者回到原屬球隊、
+ * 可交易），並寫進異動／歷史紀錄（明示「階段 5 時作廢，階段 6 開放選秀後恢復」）；
+ * 年份早於本屆者已無法恢復（該屆選秀已過），保持作廢、僅列入回傳供報告。
+ * 回傳 { restored, lost }。
+ */
+export function rebuildExpiredDraftPicks(
+  league: League,
+  draftYear: number,
+): { restored: DraftPick[]; lost: DraftPick[] } {
+  const notice = detectExpiredDraftPicks(league, draftYear);
+  for (const pick of notice.restorable) {
+    pick.status = 'held';
+    pick.currentTeamId = pick.originalTeamId;
+    pick.ownerTeamId = pick.originalTeamId;
+    pick.owedTeamId = null;
+    pick.tradeable = true;
+    const note = `舊存檔選秀權重建：${pick.originalTeamId} ${formatDraftPick(pick)}在階段 5 選秀未開放時作廢，階段 6 開放選秀後恢復為原屬球隊持有（本屆選秀可正常使用）`;
+    recordPickSettle(league, pick, note, 'milestone');
+  }
+  if (notice.restorable.length > 0) {
+    syncDraftPickIds(league);
+    league.updatedAt = new Date().toISOString();
+  }
+  return { restored: notice.restorable, lost: notice.lost };
 }
