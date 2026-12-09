@@ -11,13 +11,24 @@ import { mkPlayer, mkTeam, mkLeague } from './phase4-helpers.ts';
 import type { ArchivedGame, PlayerSeasonLine } from '../src/types.ts';
 
 function line(over: Partial<PlayerSeasonLine>): PlayerSeasonLine {
-  return {
+  // 階段 7 存檔壓縮：場均／命中率 8 欄不寫出、讀入時由總數重算（見 rollover.ts），
+  // 故 fixture 的場均／命中率必須與總數一致——本 helper 在套用 overrides 後
+  // 一律由總數重算（與 aggregateSeasonStats 的 rate() 同一公式）；真實數據
+  // 一律由 rate() 產生，永遠一致。
+  const totals = {
     playerId: 'p1', teamId: 'T1', gp: 82, minutes: 2500, points: 1285, rebounds: 400,
     assists: 300, steals: 80, blocks: 40, turnovers: 150, fouls: 120, fgMade: 500,
     fgAtt: 1000, threeMade: 150, threeAtt: 400, ftMade: 135, ftAtt: 180, offReb: 100,
-    defReb: 300, plusMinus: 120, ppg: 15.68, rpg: 4.88, apg: 3.66, spg: 0.98,
-    bpg: 0.49, fgPct: 0.5, threePct: 0.375, ftPct: 0.75,
+    defReb: 300, plusMinus: 120,
     ...over,
+  };
+  const rate = (n: number, d: number): number => (d === 0 ? 0 : n / d);
+  return {
+    ...totals,
+    ppg: rate(totals.points, totals.gp), rpg: rate(totals.rebounds, totals.gp),
+    apg: rate(totals.assists, totals.gp), spg: rate(totals.steals, totals.gp),
+    bpg: rate(totals.blocks, totals.gp), fgPct: rate(totals.fgMade, totals.fgAtt),
+    threePct: rate(totals.threeMade, totals.threeAtt), ftPct: rate(totals.ftMade, totals.ftAtt),
   };
 }
 
@@ -38,12 +49,12 @@ describe('階段 6b：存檔壓縮 round-trip', () => {
       {
         season: 2026, championTeamId: 'T1', runnerUpTeamId: 'T2', fmvpPlayerId: 'p1',
         awards: [], leaders: { scoring: 'p1', rebounding: null, assists: null },
-        teamRecords: [], playerSeasons: [{ playerId: 'p1', teamId: 'T1', regular: line({ ppg: 15.68, fgPct: 0.456 }), playoff: line({ ppg: 18.2 }), awards: ['MVP'] }],
+        teamRecords: [], playerSeasons: [{ playerId: 'p1', teamId: 'T1', regular: line({ fgMade: 456 }), playoff: line({ points: 91, gp: 5 }), awards: ['MVP'] }],
       },
       {
         season: 2029, championTeamId: 'T2', runnerUpTeamId: 'T1', fmvpPlayerId: null,
         awards: [], leaders: { scoring: null, rebounding: null, assists: null },
-        teamRecords: [], playerSeasons: [{ playerId: 'p1', teamId: 'T1', regular: line({ ppg: 11.71 }), playoff: null, awards: [] }],
+        teamRecords: [], playerSeasons: [{ playerId: 'p1', teamId: 'T1', regular: line({ points: 1171, gp: 100 }), playoff: null, awards: [] }],
       },
     ];
     league.history = [
@@ -89,9 +100,9 @@ describe('階段 6b：存檔壓縮 round-trip', () => {
     const recentGame = back.archivedGames!.find((g) => g.id === 'g-recent')!;
     assert.deepEqual(recentGame.quarterScores, { home: [28, 27, 30, 25], away: [25, 26, 24, 30] }, '2029 近季比賽各節比分應保留');
     const s2026 = back.seasonHistory!.find((s) => s.season === 2026)!;
-    assert.equal(s2026.playerSeasons[0].regular.ppg, 15.68, '浮點數 ppg 15.68 應精確還原');
-    assert.equal(s2026.playerSeasons[0].regular.fgPct, 0.456, 'fgPct 0.456 應精確還原');
-    assert.equal(s2026.playerSeasons[0].playoff!.ppg, 18.2, '季後賽數據應還原');
+    assert.equal(s2026.playerSeasons[0].regular.ppg, 1285 / 82, 'ppg 應由總數重算（1285／82）');
+    assert.equal(s2026.playerSeasons[0].regular.fgPct, 0.456, 'fgPct 0.456（456／1000）應精確還原');
+    assert.equal(s2026.playerSeasons[0].playoff!.ppg, 18.2, '季後賽 ppg 18.2（91／5）應還原');
     assert.deepEqual(s2026.playerSeasons[0].awards, ['MVP'], '獎項應還原');
     const s2029 = back.seasonHistory!.find((s) => s.season === 2029)!;
     assert.equal(s2029.playerSeasons[0].playoff, null, '季後賽 null 應還原為 null');
@@ -130,6 +141,69 @@ describe('階段 6b：存檔壓縮 round-trip', () => {
     const raw = JSON.parse(JSON.stringify(league)) as Record<string, unknown>;
     const back = deserializeLeague(JSON.stringify(raw));
     assert.equal(back.archivedGames!.find((g) => g.id === 'g-old')!.quarterScores !== null, true, '舊形狀舊比賽各節比分讀入應保留（壓縮只在序列化時發生）');
-    assert.equal(back.seasonHistory!.find((s) => s.season === 2026)!.playerSeasons[0].regular.ppg, 15.68, '舊形狀球員數據應讀入');
+    assert.equal(back.seasonHistory!.find((s) => s.season === 2026)!.playerSeasons[0].regular.ppg, 1285 / 82, '舊形狀球員數據應讀入（場均由總數重算）');
+  });
+});
+
+describe('階段 7：存檔再壓縮 round-trip（能力值元組／場均重算／topChanges 下標）', () => {
+  it('球員能力值以元組寫出、讀入還原為物件；不修改原物件；壓縮冪等', () => {
+    const p1 = mkPlayer('p1', 'T1', { overall: 80, age: 28 });
+    p1.ratings = Object.fromEntries(
+      (['closeShot', 'midRange', 'threePoint', 'freeThrow', 'layup', 'standingDunk', 'drivingDunk', 'postControl', 'hands', 'ballHandle', 'speedWithBall', 'passingAccuracy', 'passingVision', 'passingIQ', 'interiorDefense', 'perimeterDefense', 'steal', 'block', 'helpDefenseIQ', 'lateralQuickness', 'offensiveRebound', 'defensiveRebound', 'speed', 'acceleration', 'strength', 'vertical', 'stamina', 'hustle', 'durability', 'offensiveConsistency', 'defensiveConsistency', 'intangibles'] as const).map((k, i) => [k, 60 + (i % 20)]),
+    ) as unknown as import('../src/types.ts').Ratings;
+    const league = mkLeague([mkTeam('T1', [p1]), mkTeam('T2', [])], [p1], { userTeamId: 'T1', seasonYear: 2030 });
+    const json = serializeLeague(league);
+    const raw = JSON.parse(json) as Record<string, unknown>;
+    const rawPlayer = (raw.players as Array<Record<string, unknown>>)[0]!;
+    assert.ok(Array.isArray(rawPlayer.ratings), '序列化應把能力值寫成 32 數元組');
+    assert.equal((rawPlayer.ratings as unknown[]).length, 32, '能力值元組應為 32 項');
+    const back = deserializeLeague(json);
+    assert.deepEqual(back.players[0]!.ratings, p1.ratings, '讀入後能力值物件應逐項還原');
+    assert.equal(serializeLeague(deserializeLeague(serializeLeague(back))), serializeLeague(back), '壓縮冪等');
+    assert.ok(!Array.isArray(p1.ratings), 'serialize 不應修改原物件的能力值形狀');
+  });
+
+  it('舊形狀能力值（物件）讀入相容；舊 26 欄球員數據行照讀、場均由總數重算', () => {
+    const p1 = mkPlayer('p1', 'T1', { overall: 80, age: 28 });
+    const league = mkLeague([mkTeam('T1', [p1]), mkTeam('T2', [])], [p1], { userTeamId: 'T1', seasonYear: 2030 });
+    league.seasonHistory = [
+      {
+        season: 2029, championTeamId: 'T1', runnerUpTeamId: 'T2', fmvpPlayerId: 'p1',
+        awards: [], leaders: { scoring: 'p1', rebounding: null, assists: null },
+        teamRecords: [],
+        playerSeasons: [{ playerId: 'p1', teamId: 'T1', regular: line({ points: 1640, gp: 80, fgMade: 600, fgAtt: 1200 }), playoff: null, awards: [] }],
+      },
+    ];
+    // 舊形狀：能力值為物件、球員數據行為 26 欄元組（階段 7 改為 18 欄前
+    // 的序列化形狀；手工拼出舊元組形狀驗證相容性）。
+    const raw = JSON.parse(JSON.stringify(league)) as Record<string, unknown>;
+    const rawSeason = (raw.seasonHistory as Array<Record<string, unknown>>)[0]!;
+    const oldLineObj = line({ points: 1640, gp: 80, fgMade: 600, fgAtt: 1200 });
+    const oldKeys = ['gp', 'minutes', 'points', 'rebounds', 'assists', 'steals', 'blocks', 'turnovers', 'fouls', 'fgMade', 'fgAtt', 'threeMade', 'threeAtt', 'ftMade', 'ftAtt', 'offReb', 'defReb', 'plusMinus', 'ppg', 'rpg', 'apg', 'spg', 'bpg', 'fgPct', 'threePct', 'ftPct'];
+    rawSeason.playerSeasons = [['p1', 'T1', oldKeys.map((k) => (oldLineObj as unknown as Record<string, number>)[k] ?? 0), null, []]];
+    const back = deserializeLeague(JSON.stringify(raw));
+    assert.deepEqual(back.players[0]!.ratings, p1.ratings, '舊形狀能力值物件應讀入');
+    const reg = back.seasonHistory![0]!.playerSeasons[0]!.regular;
+    assert.equal(reg.ppg, 1640 / 80, '舊 26 欄數據行：ppg 應由總數重算');
+    assert.equal(reg.fgPct, 600 / 1200, '舊 26 欄數據行：fgPct 應由總數重算');
+    assert.equal(reg.points, 1640, '舊 26 欄數據行：總數應保留');
+  });
+
+  it('成長報告 topChanges 以能力下標寫出、讀入還原為能力鍵；舊字串鍵相容', () => {
+    const p1 = mkPlayer('p1', 'T1', { overall: 80, age: 28 });
+    const league = mkLeague([mkTeam('T1', [p1]), mkTeam('T2', [])], [p1], { userTeamId: 'T1', seasonYear: 2030 });
+    league.growthReports = [
+      { season: 2030, entries: [{ playerId: 'p1', overallDelta: 2, reason: 'age', topChanges: [['closeShot', 2], ['speed', 1]] }] },
+    ];
+    const json = serializeLeague(league);
+    const raw = JSON.parse(json) as Record<string, unknown>;
+    const rawEntry = ((raw.growthReports as unknown[])[0] as unknown[])[1] as unknown[];
+    assert.deepEqual((rawEntry[0] as unknown[])[3], [[0, 2], [22, 1]], 'topChanges 應以 RATING_KEYS 下標寫出（closeShot=0、speed=22）');
+    const back = deserializeLeague(json);
+    assert.deepEqual(back.growthReports![0]!.entries[0]!.topChanges, [['closeShot', 2], ['speed', 1]], '讀入後 topChanges 應還原為能力鍵');
+    // 舊形狀（字串鍵）讀入相容。
+    const rawOld = JSON.parse(JSON.stringify(league)) as Record<string, unknown>;
+    const backOld = deserializeLeague(JSON.stringify(rawOld));
+    assert.deepEqual(backOld.growthReports![0]!.entries[0]!.topChanges, [['closeShot', 2], ['speed', 1]], '舊字串鍵 topChanges 應讀入');
   });
 });

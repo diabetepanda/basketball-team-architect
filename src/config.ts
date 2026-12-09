@@ -52,13 +52,13 @@ export const BALANCE = {
     // 2025-26 實際數字（任務書提供；研究員平行查核中，若回報不同以研究數字為準）：
     cap2025: 154_647_000,
     luxuryTaxLine2025: 187_895_000,
-    // 每年預設成長 +4%（階段 7 經濟調校，2026-12-09：舊值 +7% 是錯的錨——
-    // 探針實測薪資總額年增僅約 4.1%（2026 開季 $5,841M→2035 開季 $8,329M），
-    // 底線／稅線卻以 7% 複利，10 年後底線比薪資中位數高出約 1/3，補發爆到
-    // 63 隊次 $1,575M、2033 年後 0 隊超稅；+4% 讓線的成長與薪資總額的自然
-    // 成長（新約按帽定價＋既有合約 Bird 8%／非 Bird 5% 加薪）大致同步）。
-    // 2025→2026 實際約 +6.7%，但模擬的長期錨以可持續成長為準；上限 +10% 不變。
-    capGrowth: 0.04,
+    // 每年預設成長 +7%（2025→2026 實際約 +6.7%），上限 +10%；
+    // 2027 年以後以 2026 錨點年 × (1+成長率)^n 複利計算，取整到千位。
+    // 註：階段 7 曾試 +4%（2026-12-09，探針 v1）：補發僅由 \$1,575M 降至
+    // \$1,345M（63→64 隊次，幾乎不變），且薪資中位數 10 年只 ＋6%（原 ＋37%）；
+    // 探針證實短缺是人才通縮（期望薪資總量佔帽比由 33 倍跌至 18 倍），不是錨錯，
+    // 故錨改回 +7%，改修人才管線（選秀上限＋2／新秀均值＋1／年輕成長加速）。
+    capGrowth: 0.07,
     capGrowthMax: 0.10,
     // 最低薪資線 = 薪資帽 × 90%
     minTeamSalaryPct: 0.90,
@@ -881,20 +881,23 @@ export const BALANCE = {
     declineStartAge: 30,
     // ---- 年齡基準變化（Overall 點數／季；取第一個 maxAge ≥ age 者）----
     // 19 歲新秀平均 ＋3，24 歲 ＋1，25–29 歲持平微升，30 歲起每年衰退遞增。
-    // 校準錨點：狀元（73 分、上限 85）約 4 季到 82–84；30+ 球星每年約 −1～−2
+    // 校準錨點：狀元（74 分、上限 87）約 3–4 季到 82–84；30+ 球星每年約 −1～−2
     // （明星有 declineStarFactor 減幅）；角色球員 35 歲後每年約 −2.5～−3。
+    // 階段 7 經濟調校 v2（2026-12-09）：19–29 歲成長加速約 20%——探針顯示
+    // 人才管線補不上退休球星（85+ 由 58 跌至 28 人、期望薪資總量佔帽比由
+    // 33 倍跌至 18 倍），新秀須更快兌現潛力，否則薪資總量永遠追不上底線。
     ageBaseDelta: [
-      { maxAge: 19, delta: 3.0 },
-      { maxAge: 20, delta: 2.6 },
-      { maxAge: 21, delta: 2.2 },
-      { maxAge: 22, delta: 1.8 },
-      { maxAge: 23, delta: 1.4 },
-      { maxAge: 24, delta: 1.0 },
-      { maxAge: 25, delta: 0.6 },
-      { maxAge: 26, delta: 0.4 },
-      { maxAge: 27, delta: 0.25 },
-      { maxAge: 28, delta: 0.15 },
-      { maxAge: 29, delta: 0.05 },
+      { maxAge: 19, delta: 3.6 },
+      { maxAge: 20, delta: 3.1 },
+      { maxAge: 21, delta: 2.6 },
+      { maxAge: 22, delta: 2.2 },
+      { maxAge: 23, delta: 1.7 },
+      { maxAge: 24, delta: 1.2 },
+      { maxAge: 25, delta: 0.8 },
+      { maxAge: 26, delta: 0.5 },
+      { maxAge: 27, delta: 0.35 },
+      { maxAge: 28, delta: 0.2 },
+      { maxAge: 29, delta: 0.1 },
       { maxAge: 30, delta: -0.4 },
       { maxAge: 31, delta: -0.8 },
       { maxAge: 32, delta: -1.2 },
@@ -1283,29 +1286,33 @@ export const BALANCE = {
     classStrengthCeilingPerUnit: 8,
     // 真實能力目標（依預測順位 band；常態分布，夾 [55, 85]）。
     // 參照：近年 2K 新秀狀元約 72–80（2024 狀元 Risacher 約 72、Wembanyama 84 為特例），
-    // 本遊戲聯盟中位數 76、輪替帶 68–75，故狀元平均取 73（大多為輪替、少數直接先發）。
+    // 本遊戲聯盟中位數 76、輪替帶 68–75，故狀元平均取 74（大多為輪替、少數直接先發）。
+    // 階段 7 經濟調校 v2（2026-12-09）：均值＋1（73→74），新秀進聯盟即強 1 分。
     overallByPickBand: [
-      { maxPick: 1, mean: 73, sd: 2.5 },
-      { maxPick: 5, mean: 70, sd: 2.5 },
-      { maxPick: 10, mean: 68, sd: 2.5 },
-      { maxPick: 14, mean: 66.5, sd: 2.5 },
-      { maxPick: 20, mean: 65, sd: 2.5 },
-      { maxPick: 30, mean: 63.5, sd: 2.5 },
-      { maxPick: 45, mean: 62, sd: 2.5 },
-      { maxPick: 60, mean: 60.5, sd: 2.5 },
-      { maxPick: 70, mean: 59, sd: 2.5 },
+      { maxPick: 1, mean: 74, sd: 2.5 },
+      { maxPick: 5, mean: 71, sd: 2.5 },
+      { maxPick: 10, mean: 69, sd: 2.5 },
+      { maxPick: 14, mean: 67.5, sd: 2.5 },
+      { maxPick: 20, mean: 66, sd: 2.5 },
+      { maxPick: 30, mean: 64.5, sd: 2.5 },
+      { maxPick: 45, mean: 63, sd: 2.5 },
+      { maxPick: 60, mean: 61.5, sd: 2.5 },
+      { maxPick: 70, mean: 60, sd: 2.5 },
     ],
-    // 潛力上限目標（同 band；狀元平均 85、約 8% 機率 ≥90，約 1% 機率 ≥93）。
+    // 潛力上限目標（同 band；狀元平均 87、約 8% 機率 ≥92）。
+    // 階段 7 經濟調校 v2（2026-12-09）：均值＋2——探針顯示每屆潛力 85+ 僅約
+    // 2.6 人、實際兌現約 1–1.5 人／年，遠低於 85+ 球星流失約 3 人／年
+    // （85+ 由 58 跌至 28 人）；＋2 後潛力 85+ 約 5.3 人／屆，管線約可打平流失。
     ceilingByPickBand: [
-      { maxPick: 1, mean: 85, sd: 3.5 },
-      { maxPick: 5, mean: 83, sd: 3.5 },
-      { maxPick: 10, mean: 81, sd: 3.5 },
-      { maxPick: 14, mean: 79, sd: 3.5 },
-      { maxPick: 20, mean: 78, sd: 3.5 },
-      { maxPick: 30, mean: 76, sd: 3.5 },
-      { maxPick: 45, mean: 74, sd: 3.5 },
-      { maxPick: 60, mean: 72, sd: 3.5 },
-      { maxPick: 70, mean: 70, sd: 3.5 },
+      { maxPick: 1, mean: 87, sd: 3.5 },
+      { maxPick: 5, mean: 85, sd: 3.5 },
+      { maxPick: 10, mean: 83, sd: 3.5 },
+      { maxPick: 14, mean: 81, sd: 3.5 },
+      { maxPick: 20, mean: 80, sd: 3.5 },
+      { maxPick: 30, mean: 78, sd: 3.5 },
+      { maxPick: 45, mean: 76, sd: 3.5 },
+      { maxPick: 60, mean: 74, sd: 3.5 },
+      { maxPick: 70, mean: 72, sd: 3.5 },
     ],
     trueOverallMin: 55,
     trueOverallMax: 85,

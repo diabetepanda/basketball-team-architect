@@ -44,7 +44,8 @@ import { addDays } from './season.ts';
 import { normalizeContract, normalizeTeam, taxLineForSeason, teamPayrollForSeason } from './salary.ts';
 import { normalizeLeagueTradeFields } from './trade.ts';
 import { recoverInjury, removeExpiredDpes } from './injuries.ts';
-import type { ArchivedGame, AwardType, Contract, ExpiredContract, GrowthSeasonRecord, GrowthSeasonReport, League, PlayerSeasonHistory, RatingKey } from '../types.ts';
+import { RATING_KEYS } from './scouting.ts';
+import type { ArchivedGame, AwardType, Contract, ExpiredContract, GrowthSeasonRecord, GrowthSeasonReport, League, PlayerSeasonHistory, Ratings, RatingKey } from '../types.ts';
 import type { PlayerSeasonLine } from './seasonStats.ts';
 import type { Rng } from './rng.ts';
 
@@ -99,20 +100,43 @@ export function archiveSeasonGames(league: League, seasonYear: number): Archived
 //     選秀結果（results）與樂透完整保留。
 //  6. draftPicks：不寫出（與 picks 完全重複；讀入時 normalizeLeagueTradeFields
 //     會由 picks 回填）。
+//  8. 階段 7 存檔再壓縮（2026-12-09，10 季 7.19MB 仍 >6MB 目標）：
+//     (a) 球員 32 項能力值以元組編碼（RATING_KEYS 順序，約省 0.52MB）；
+//     (b) PlayerSeasonLine 的場均／命中率 8 欄不寫出（純除法，讀入重算逐位相同，
+//         約省 0.59MB；舊 26 欄存檔照讀）；
+//     (c) growthReports topChanges 的能力鍵以 RATING_KEYS 下標編碼（約省 0.16MB）。
+//     三項合計約省 1.27MB，10 季後約 5.9MB。舊形狀讀入時直接沿用。
 //  7. growthReports（階段 7）：每筆摘要編為元組 [playerId, overallDelta,
 //     reason, [[key, delta] × ≤3]]，每季報告編為 [season, entries]；
 //     Player.growthHistory 每筆編為 [season, overallDelta, reason]。
 //     10 季約 4500 筆摘要，物件形約 500KB、元組形約 200KB。
 //     記憶體內的聯盟物件不受影響（serialize 不修改原物件）；舊形狀
 //     （物件陣列）讀入時直接沿用；壓縮是冪等的（見 tests/growth.test.ts）。
-type GrowthReportEntryTuple = [string, number, string, Array<[string, number]>];
+type GrowthReportEntryTuple = [string, number, string, Array<[number, number]>];
 type GrowthSeasonReportTuple = [number, GrowthReportEntryTuple[]];
 type GrowthHistoryTuple = [number, number, string];
+
+// 階段 7 存檔壓縮：球員 32 項能力值以元組編碼（RATING_KEYS 順序；物件形約
+// 630KB／10 季 → 元組形約 110KB）。舊形狀（物件）讀入時直接沿用。
+function encodeRatings(ratings: Ratings): number[] {
+  return RATING_KEYS.map((k) => (ratings as unknown as Record<string, number>)[k] ?? 0);
+}
+
+function decodeRatings(v: unknown): Ratings {
+  if (Array.isArray(v)) {
+    const ratings = {} as Record<string, number>;
+    RATING_KEYS.forEach((k, i) => { ratings[k] = (v[i] as number) ?? 0; });
+    return ratings as unknown as Ratings;
+  }
+  return v as Ratings;
+}
 
 function encodeGrowthReport(r: GrowthSeasonReport): GrowthSeasonReportTuple {
   return [
     r.season,
-    r.entries.map((e) => [e.playerId, e.overallDelta, e.reason, e.topChanges.map(([k, d]) => [k, d] as [string, number])]),
+    // topChanges 的能力鍵以 RATING_KEYS 下標編碼（字串鍵約 10 字元 → 下標 1–2 字元）；
+    // 舊形狀（字串鍵）讀入時直接沿用。
+    r.entries.map((e) => [e.playerId, e.overallDelta, e.reason, e.topChanges.map(([k, d]) => [RATING_KEYS.indexOf(k), d] as [number, number])]),
   ];
 }
 
@@ -127,7 +151,10 @@ function decodeGrowthReport(r: unknown): GrowthSeasonReport {
           playerId: playerId as string,
           overallDelta: overallDelta as number,
           reason: reason as GrowthSeasonReport['entries'][number]['reason'],
-          topChanges: ((topChanges as unknown[]) ?? []).map(([k, d]) => [k as RatingKey, d as number] as [RatingKey, number]),
+          topChanges: ((topChanges as unknown[]) ?? []).map(([k, d]) => [
+            (typeof k === 'number' ? (RATING_KEYS[k] as RatingKey) : k) as RatingKey,
+            d as number,
+          ] as [RatingKey, number]),
         };
       }),
     };
@@ -152,11 +179,26 @@ function decodeGrowthHistory(h: unknown): GrowthSeasonRecord[] {
 const SAVE_HISTORY_KEEP_SEASONS = 3;
 const SAVE_TRANSACTION_KEEP_SEASONS = 3;
 
-/** PlayerSeasonLine 28 個數字欄位的固定順序（編解碼共用；改動須同步兩端）。 */
+/** PlayerSeasonLine 18 個總數欄位的固定順序（編解碼共用；改動須同步兩端）。
+ * 階段 7 存檔壓縮：場均／命中率 8 欄（ppg、rpg、apg、spg、bpg、fgPct、
+ * threePct、ftPct）是總數的純除法（見 seasonStats.ts rate()，無四捨五入），
+ * 不再寫出，讀入時由總數重算（與原值逐位相同）；舊存檔 26 欄照讀（多餘欄位忽略）。 */
 const PLAYER_SEASON_LINE_KEYS = [
   'gp', 'minutes', 'points', 'rebounds', 'assists', 'steals', 'blocks', 'turnovers',
   'fouls', 'fgMade', 'fgAtt', 'threeMade', 'threeAtt', 'ftMade', 'ftAtt', 'offReb',
-  'defReb', 'plusMinus', 'ppg', 'rpg', 'apg', 'spg', 'bpg', 'fgPct', 'threePct', 'ftPct',
+  'defReb', 'plusMinus',
+] as const;
+
+/** 場均／命中率欄位（由總數重算；與 seasonStats.ts 的 rate() 同一公式）。 */
+const DERIVED_SEASON_LINE_KEYS = [
+  { key: 'ppg', num: 'points', den: 'gp' },
+  { key: 'rpg', num: 'rebounds', den: 'gp' },
+  { key: 'apg', num: 'assists', den: 'gp' },
+  { key: 'spg', num: 'steals', den: 'gp' },
+  { key: 'bpg', num: 'blocks', den: 'gp' },
+  { key: 'fgPct', num: 'fgMade', den: 'fgAtt' },
+  { key: 'threePct', num: 'threeMade', den: 'threeAtt' },
+  { key: 'ftPct', num: 'ftMade', den: 'ftAtt' },
 ] as const;
 
 type ArchivedGameTuple = [string, number, string, string, string, number, number, number[] | null, number[] | null];
@@ -168,12 +210,18 @@ function encodePlayerSeasonLine(line: PlayerSeasonLine): PlayerSeasonLineTuple {
 }
 
 function decodePlayerSeasonLine(v: unknown): PlayerSeasonLine {
+  const line = {} as Record<string, number>;
   if (Array.isArray(v)) {
-    const line = {} as Record<string, number>;
+    // 舊存檔 26 欄：前 18 欄對齊讀入，多餘的場均／命中率欄位忽略、由總數重算。
     PLAYER_SEASON_LINE_KEYS.forEach((k, i) => { line[k] = (v[i] as number) ?? 0; });
-    return line as unknown as PlayerSeasonLine;
+  } else if (v && typeof v === 'object') {
+    for (const k of PLAYER_SEASON_LINE_KEYS) line[k] = (v as Record<string, number>)[k] ?? 0;
   }
-  return v as PlayerSeasonLine;
+  for (const d of DERIVED_SEASON_LINE_KEYS) {
+    const den = line[d.den] ?? 0;
+    line[d.key] = den === 0 ? 0 : (line[d.num] ?? 0) / den;
+  }
+  return line as unknown as PlayerSeasonLine;
 }
 
 function encodePlayerSeasonHistory(r: PlayerSeasonHistory): PlayerSeasonHistoryTuple {
@@ -271,11 +319,13 @@ export function serializeLeague(league: League): string {
     out.growthReports = league.growthReports.map((r) => encodeGrowthReport(r));
   }
   if (Array.isArray(league.players)) {
-    out.players = league.players.map((p) =>
-      Array.isArray(p.growthHistory) && p.growthHistory.length > 0
-        ? { ...p, growthHistory: encodeGrowthHistory(p.growthHistory) }
-        : p,
-    );
+    out.players = league.players.map((p) => {
+      const copy: Record<string, unknown> = { ...p, ratings: encodeRatings(p.ratings) };
+      if (Array.isArray(p.growthHistory) && p.growthHistory.length > 0) {
+        copy.growthHistory = encodeGrowthHistory(p.growthHistory);
+      }
+      return copy;
+    });
   }
   out.draftPicks = undefined;
   return JSON.stringify(out);
@@ -323,6 +373,9 @@ export function deserializeLeague(json: string): League {
       const rec2 = p as Record<string, unknown>;
       if (Array.isArray(rec2.growthHistory)) {
         rec2.growthHistory = decodeGrowthHistory(rec2.growthHistory);
+      }
+      if (rec2.ratings !== undefined) {
+        rec2.ratings = decodeRatings(rec2.ratings);
       }
       return rec2;
     });

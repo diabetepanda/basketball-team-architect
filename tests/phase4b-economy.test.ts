@@ -256,13 +256,13 @@ describe('階段 4b：生成補位球員分布', () => {
 });
 
 describe('階段 4b 第二輪：期望薪資隨薪資帽成長', () => {
-  it('期望薪資按薪資帽成長等比調整（固定名目數字會讓頂薪帶每年相對縮水 4%）', () => {
+  it('期望薪資按薪資帽成長等比調整（固定名目數字會讓頂薪帶每年相對縮水 7%）', () => {
     const p = mkPlayer('idx', null, { overall: 80, age: 28 });
     const s2026 = expectedSalary(p, 2026);
     const s2030 = expectedSalary(p, 2030);
     const ratio = salaryCapForSeason(2030) / salaryCapForSeason(2026);
     assert.ok(Math.abs(s2030 / s2026 - ratio) < 0.02, `2030／2026 期望薪資比應約等於薪資帽比 ${ratio.toFixed(3)}，實際 ${(s2030 / s2026).toFixed(3)}`);
-    assert.ok(s2030 > s2026 * 1.15, '四年後期望薪資應明顯高於 2026 年（薪資帽 ＋4%／年，4 年約 ＋17%）');
+    assert.ok(s2030 > s2026 * 1.25, '四年後期望薪資應明顯高於 2026 年');
   });
 
   it('賽季底薪亦隨薪資帽成長：2030 年賽季底薪報價應通過 validateOffer', () => {

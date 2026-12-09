@@ -228,10 +228,10 @@ test('10 天合約：2027 賽季底薪按當季表（非 2026 年表）', () => 
   league.players.push(fa);
   const res = signTenDayContract(league, 'T1', fa.id);
   assert.equal(res.ok, true, res.violations.join('；'));
-  // 年齡 24 → 年資 5；2027-28 年資 5 年底薪 $2,960,000（2026 年表 $2,845,883
-  // 取整 $2,846,000 會算出 $160,791），10 天約應為 $167,232。
+  // 年齡 24 → 年資 5；2027-28 年資 5 年底薪 $3,045,000（2026 年表 $2,845,883
+  // 取整 $2,846,000 會算出 $160,791），10 天約應為 $172,034。
   const expected2027 = Math.round((minimumSalaryForSeason(5, 2027) / 177) * 10);
-  assert.equal(expected2027, 167232);
+  assert.equal(expected2027, 172034);
   assert.equal(res.contract!.annualSalaries[0], expected2027);
   assert.notEqual(res.contract!.annualSalaries[0], 160791, '不應沿用 2026 年表金額');
 });

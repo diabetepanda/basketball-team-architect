@@ -123,25 +123,25 @@ function mkOffer(over: Partial<Offer> = {}): Offer {
 
 // ------------------------------------------------------------------ 薪資帽／稅線
 
-test('salaryCapForSeason：2025 實際值、2026 官方錨點、之後每年 +4%（取整到千位；階段 7 經濟調校：舊 +7% 是錯的錨，見 config 註解）', () => {
+test('salaryCapForSeason：2025 實際值、2026 官方錨點、之後每年 +7%（取整到千位）', () => {
   assert.equal(salaryCapForSeason(2025), 154_647_000);
   assert.equal(salaryCapForSeason(2026), 164_961_000);
-  assert.equal(salaryCapForSeason(2027), 171_559_000); // 164,961,000 × 1.04
-  assert.equal(salaryCapForSeason(2028), 178_422_000); // × 1.04²
-  assert.ok(salaryCapForSeason(2027) / salaryCapForSeason(2026) > 1.039);
-  assert.ok(salaryCapForSeason(2027) / salaryCapForSeason(2026) < 1.041);
+  assert.equal(salaryCapForSeason(2027), 176_508_000); // 164,961,000 × 1.07
+  assert.equal(salaryCapForSeason(2028), 188_864_000); // × 1.07²
+  assert.ok(salaryCapForSeason(2027) / salaryCapForSeason(2026) > 1.069);
+  assert.ok(salaryCapForSeason(2027) / salaryCapForSeason(2026) < 1.071);
 });
 
 test('taxLineForSeason：2025 實際值、2026 官方錨點、之後與薪資帽同速成長', () => {
   assert.equal(taxLineForSeason(2025), 187_895_000);
   assert.equal(taxLineForSeason(2026), 200_428_000);
-  assert.equal(taxLineForSeason(2027), 208_445_000); // 200,428,000 × 1.04
+  assert.equal(taxLineForSeason(2027), 214_458_000); // 200,428,000 × 1.07
 });
 
 test('minSalaryLineForSeason：薪資帽 ×90%，2025 與聯盟公告 $139,182,000 一致', () => {
   assert.equal(minSalaryLineForSeason(2026), 148_465_000);
   assert.equal(minSalaryLineForSeason(2025), 139_182_000);
-  assert.equal(minSalaryLineForSeason(2027), 154_403_000); // 171,559,000 × 0.9
+  assert.equal(minSalaryLineForSeason(2027), 158_857_000); // 176,508,000 × 0.9
 });
 
 // ------------------------------------------------------------------ 底薪／頂薪／加薪
@@ -161,7 +161,7 @@ test('minimumSalary：依年資查表（2026-27 官方精確值），超過 10 �
 
 test('minimumSalaryForSeason：依薪資帽成長等比調整（取整到千位，故 2026 年值為 1,358,000 而非精確表值）', () => {
   assert.equal(minimumSalaryForSeason(0, 2026), 1_358_000);
-  assert.equal(minimumSalaryForSeason(0, 2027), 1_412_000); // ×1.04
+  assert.equal(minimumSalaryForSeason(0, 2027), 1_453_000); // ×1.07
 });
 
 test('maxSalary：年資 0–6 年 25%、7–9 年 30%、10 年以上 35%', () => {
@@ -182,12 +182,12 @@ test('maxRaisePct：Bird 8%、其他 5%', () => {
 test('midLevelAmount：全額＝帽 ×9.12%、空間＝帽 ×5.678%、縮水與帽同速成長', () => {
   assert.equal(midLevelAmount('fullMLE', 2025), 14_104_000);
   assert.equal(midLevelAmount('fullMLE', 2026), 15_044_000);
-  assert.equal(midLevelAmount('fullMLE', 2027), 15_646_000);
+  assert.equal(midLevelAmount('fullMLE', 2027), 16_098_000);
   assert.equal(midLevelAmount('taxpayerMLE', 2025), 5_685_000);
   assert.equal(midLevelAmount('taxpayerMLE', 2026), 6_064_000);
   assert.equal(midLevelAmount('room', 2025), 8_781_000);
   assert.equal(midLevelAmount('room', 2026), 9_366_000);
-  assert.equal(midLevelAmount('room', 2027), 9_741_000);
+  assert.equal(midLevelAmount('room', 2027), 10_022_000);
 });
 
 test('rookieScaleSalary：順位 1–30 查表（2025 梯 120% 表 × 帽成長推算），順位越界夾取，未來賽季依帽成長', () => {
@@ -195,7 +195,7 @@ test('rookieScaleSalary：順位 1–30 查表（2025 梯 120% 表 × 帽成長�
   assert.equal(rookieScaleSalary(30, 2026), 2_927_000);
   assert.equal(rookieScaleSalary(0, 2026), 14_748_000);
   assert.equal(rookieScaleSalary(31, 2026), 2_927_000);
-  assert.equal(rookieScaleSalary(1, 2027), 15_338_000); // ×1.04
+  assert.equal(rookieScaleSalary(1, 2027), 15_780_000); // ×1.07
 });
 
 // ------------------------------------------------------------------ Cap hold
@@ -325,7 +325,7 @@ test('teamPayroll：指定賽季（第 3 參數）與合約表路徑', () => {
   const players = [mkPlayer('T1-p1', 'T1', { salary: 50_000_000, contractYearsRemaining: 2 })];
   const team = mkTeam('T1', ['T1-p1']);
   const r2027 = teamPayroll(team, players, 2027);
-  assert.equal(r2027.capSpace, 171_559_000 - 50_000_000);
+  assert.equal(r2027.capSpace, 176_508_000 - 50_000_000);
   // 合約表路徑：以 salaryByYear[0] 為準
   const contracts = [mkContract('T1-p1', 'T1', { salaryByYear: [60_000_000], annualSalaries: [60_000_000] })];
   const rC = teamPayrollForSeason(team, players, 2026, contracts);
