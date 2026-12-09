@@ -764,6 +764,13 @@ export function prospectToPlayer(
     injury: null,
     coachRelationship: 0,
     trainingFocus: null,
+    trainingIntensity: 'normal',
+    // 階段 7：真實潛力上限與隱藏特質由新秀轉入（隱藏欄位，絕不進玩家可見視圖；
+    // Player.potential 仍為球探估計上限，見 scouting.ts signedRookieAbilityView）。
+    truePotentialCeiling: prospect.truePotentialCeiling,
+    hiddenTraits: [...prospect.hiddenTraits],
+    growthHistory: [],
+    injuryHistoryCount: 0,
     targetMinutes: 0,
     isUntouchable: false,
     tendencies,

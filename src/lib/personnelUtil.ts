@@ -596,9 +596,9 @@ const txnCounters = new WeakMap<League, number>();
 /**
  * 簽約／續約／裁員／買斷／認領寫入 Transaction＋HistoryRecord
  * （沿用 history.ts 的寫法：Transaction.type 限 trade／signing／waive／
- * buyout／draft／extension；HistoryRecord.kind 限 championship／award／
+ * buyout／draft／extension／retirement；HistoryRecord.kind 限 championship／award／
  * record／milestone／trade／signing／injury／retirement——裁員與買斷
- * 在 HistoryRecord 記為 milestone，因為沒有專屬 kind）。
+ * 在 HistoryRecord 記為 milestone，因為沒有專屬 kind；退休記為 retirement）。
  * id 以聯盟既有筆數＋序號生成，同一聯盟內不重複（不依賴亂數與時間）。
  * 序號按聯盟計數（WeakMap）：舊版用模組共用計數器，同一進程跑兩個聯盟時
  * 第二個聯盟的異動 id 會接續第一個、決定性測試（同種子兩次整季逐字相同）
@@ -638,7 +638,9 @@ export function recordPersonnelMove(
   };
   league.transactions.push(txn);
   const historyKind =
-    move.type === 'signing' || move.type === 'extension' ? 'signing' : 'milestone';
+    move.type === 'retirement'
+      ? 'retirement'
+      : move.type === 'signing' || move.type === 'extension' ? 'signing' : 'milestone';
   league.history.push({
     id: `hist-${league.currentSeason}-personnel-${league.transactions.length}-${txnCounter}`,
     season: league.currentSeason,

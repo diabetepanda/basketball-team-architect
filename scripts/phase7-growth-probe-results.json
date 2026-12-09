@@ -1,0 +1,1293 @@
+{
+  "seed": 1,
+  "seconds": 38.7,
+  "seasons": [
+    {
+      "season": 2026,
+      "champion": "LAL",
+      "ageBandAvgDelta": {
+        "19-24": {
+          "n": 192,
+          "avgDelta": 1.5
+        },
+        "25-29": {
+          "n": 133,
+          "avgDelta": 0.5
+        },
+        "30-34": {
+          "n": 74,
+          "avgDelta": -1.4
+        },
+        "35+": {
+          "n": 29,
+          "avgDelta": -3.3
+        }
+      },
+      "topGainers": [
+        {
+          "playerId": "BOS-hugo-gonzalez",
+          "name": "雨果·岡薩雷斯",
+          "age": 21,
+          "overallDelta": 4,
+          "reason": "training"
+        },
+        {
+          "playerId": "DET-ebuka-okorie",
+          "name": "埃布卡·奧科里",
+          "age": 20,
+          "overallDelta": 4,
+          "reason": "training"
+        },
+        {
+          "playerId": "MIL-kelel-ware",
+          "name": "凱爾·威爾",
+          "age": 23,
+          "overallDelta": 4,
+          "reason": "training"
+        },
+        {
+          "playerId": "SAC-darius-acuff-jr",
+          "name": "小達瑞斯·艾卡夫",
+          "age": 20,
+          "overallDelta": 4,
+          "reason": "training"
+        },
+        {
+          "playerId": "UTA-darryn-peterson",
+          "name": "達倫·彼得森",
+          "age": 20,
+          "overallDelta": 4,
+          "reason": "training"
+        },
+        {
+          "playerId": "UTA-keyonte-george",
+          "name": "基揚特·喬治",
+          "age": 23,
+          "overallDelta": 4,
+          "reason": "training"
+        },
+        {
+          "playerId": "p-draft-2027-quentin-coleman",
+          "name": "昆汀·柯爾曼",
+          "age": 19,
+          "overallDelta": 4,
+          "reason": "minutes"
+        },
+        {
+          "playerId": "p-draft-2027-sayon-keita",
+          "name": "賽揚·凱塔",
+          "age": 19,
+          "overallDelta": 4,
+          "reason": "minutes"
+        },
+        {
+          "playerId": "CLE-meleek-thomas",
+          "name": "米利克·湯瑪斯",
+          "age": 21,
+          "overallDelta": 3,
+          "reason": "training"
+        },
+        {
+          "playerId": "MIL-nate-ament",
+          "name": "奈特·阿門特",
+          "age": 20,
+          "overallDelta": 3,
+          "reason": "training"
+        }
+      ],
+      "topDecliners": [
+        {
+          "playerId": "NOP-deandre-jordan",
+          "name": "迪安德瑞·喬丹",
+          "age": 39,
+          "overallDelta": -5,
+          "reason": "decline"
+        },
+        {
+          "playerId": "LAC-brook-lopez",
+          "name": "布魯克·羅培茲",
+          "age": 39,
+          "overallDelta": -5,
+          "reason": "decline"
+        },
+        {
+          "playerId": "BOS-mike-conley",
+          "name": "麥克·康利",
+          "age": 39,
+          "overallDelta": -5,
+          "reason": "decline"
+        },
+        {
+          "playerId": "SAS-harrison-barnes",
+          "name": "哈里森·巴恩斯",
+          "age": 35,
+          "overallDelta": -4,
+          "reason": "decline"
+        },
+        {
+          "playerId": "SAC-mason-plumlee",
+          "name": "梅森·普朗利",
+          "age": 37,
+          "overallDelta": -4,
+          "reason": "decline"
+        },
+        {
+          "playerId": "LAC-nicolas-batum",
+          "name": "尼可拉·巴頓",
+          "age": 38,
+          "overallDelta": -4,
+          "reason": "decline"
+        },
+        {
+          "playerId": "HOU-bogdan-bogdanovic",
+          "name": "波格丹·波格達諾維奇",
+          "age": 35,
+          "overallDelta": -4,
+          "reason": "decline"
+        },
+        {
+          "playerId": "GSW-al-horford",
+          "name": "艾爾·霍弗德",
+          "age": 41,
+          "overallDelta": -4,
+          "reason": "decline"
+        },
+        {
+          "playerId": "GSW-draymond-green",
+          "name": "卓雷蒙·格林",
+          "age": 37,
+          "overallDelta": -4,
+          "reason": "decline"
+        },
+        {
+          "playerId": "DEN-demar-derozan",
+          "name": "德瑪爾·迪羅臣",
+          "age": 38,
+          "overallDelta": -4,
+          "reason": "decline"
+        }
+      ],
+      "retirements": [
+        {
+          "playerId": "DEN-demar-derozan",
+          "name": "德瑪爾·迪羅臣",
+          "age": 38,
+          "overall": 73
+        },
+        {
+          "playerId": "GSW-al-horford",
+          "name": "艾爾·霍弗德",
+          "age": 41,
+          "overall": 72
+        },
+        {
+          "playerId": "LAC-brook-lopez",
+          "name": "布魯克·羅培茲",
+          "age": 39,
+          "overall": 74
+        },
+        {
+          "playerId": "LAC-nicolas-batum",
+          "name": "尼可拉·巴頓",
+          "age": 38,
+          "overall": 69
+        },
+        {
+          "playerId": "NOP-deandre-jordan",
+          "name": "迪安德瑞·喬丹",
+          "age": 39,
+          "overall": 69
+        },
+        {
+          "playerId": "SAC-mason-plumlee",
+          "name": "梅森·普朗利",
+          "age": 37,
+          "overall": 68
+        },
+        {
+          "playerId": "p-draft-2027-luigi-suigo",
+          "name": "路易吉·蘇伊戈",
+          "age": 19,
+          "overall": 64
+        },
+        {
+          "playerId": "p-draft-2027-milan-momcilovic",
+          "name": "米蘭·蒙契洛維奇",
+          "age": 22,
+          "overall": 63
+        },
+        {
+          "playerId": "p-draft-2027-baye-ndongo",
+          "name": "巴耶·恩東戈",
+          "age": 22,
+          "overall": 63
+        },
+        {
+          "playerId": "p-draft-2027-braden-huff",
+          "name": "布雷登·霍夫",
+          "age": 22,
+          "overall": 66
+        },
+        {
+          "playerId": "p-draft-2027-gen-62",
+          "name": "Moussa·Lindqvist",
+          "age": 19,
+          "overall": 60
+        },
+        {
+          "playerId": "p-draft-2027-gen-66",
+          "name": "傑倫·墨菲",
+          "age": 22,
+          "overall": 60
+        }
+      ],
+      "leagueOverallMean": 76.9,
+      "leagueOverallMedian": 77,
+      "top10Overall": [
+        {
+          "playerId": "SAS-victor-wembanyama",
+          "name": "維克托·文班亞馬",
+          "age": 23,
+          "overall": 98
+        },
+        {
+          "playerId": "LAL-luka-doncic",
+          "name": "盧卡·唐西奇",
+          "age": 28,
+          "overall": 97
+        },
+        {
+          "playerId": "MIA-giannis-antetokounmpo",
+          "name": "揚尼斯·安戴托昆波",
+          "age": 32,
+          "overall": 97
+        },
+        {
+          "playerId": "OKC-shai-gilgeous-alexander",
+          "name": "謝伊·吉爾吉斯-亞歷山大",
+          "age": 29,
+          "overall": 97
+        },
+        {
+          "playerId": "DET-cade-cunningham",
+          "name": "凱德·康寧漢",
+          "age": 26,
+          "overall": 95
+        },
+        {
+          "playerId": "MIN-anthony-edwards",
+          "name": "安東尼·愛德華茲",
+          "age": 26,
+          "overall": 95
+        },
+        {
+          "playerId": "NYK-jalen-brunson",
+          "name": "傑倫·布朗森",
+          "age": 31,
+          "overall": 95
+        },
+        {
+          "playerId": "DEN-nikola-jokic",
+          "name": "尼古拉·約基奇",
+          "age": 32,
+          "overall": 94
+        },
+        {
+          "playerId": "PHI-tyrese-maxey",
+          "name": "泰瑞斯·馬克西",
+          "age": 26,
+          "overall": 94
+        },
+        {
+          "playerId": "BOS-jayson-tatum",
+          "name": "傑森·塔圖姆",
+          "age": 29,
+          "overall": 93
+        }
+      ],
+      "saveSizeBytes": 2687833
+    },
+    {
+      "season": 2027,
+      "champion": "CHA",
+      "ageBandAvgDelta": {
+        "19-24": {
+          "n": 203,
+          "avgDelta": 1.5
+        },
+        "25-29": {
+          "n": 156,
+          "avgDelta": 0.5
+        },
+        "30-34": {
+          "n": 77,
+          "avgDelta": -1.4
+        },
+        "35+": {
+          "n": 39,
+          "avgDelta": -3
+        }
+      },
+      "topGainers": [
+        {
+          "playerId": "p-draft-2028-gen-10",
+          "name": "德斯蒙德·米契爾",
+          "age": 20,
+          "overallDelta": 5,
+          "reason": "minutes"
+        },
+        {
+          "playerId": "MEM-cameron-boozer",
+          "name": "卡麥隆·布瑟",
+          "age": 21,
+          "overallDelta": 4,
+          "reason": "training"
+        },
+        {
+          "playerId": "p-draft-2027-sayon-keita",
+          "name": "賽揚·凱塔",
+          "age": 20,
+          "overallDelta": 4,
+          "reason": "minutes"
+        },
+        {
+          "playerId": "p-draft-2028-gen-21",
+          "name": "柯爾·楊",
+          "age": 19,
+          "overallDelta": 4,
+          "reason": "minutes"
+        },
+        {
+          "playerId": "p-draft-2028-gen-41",
+          "name": "洛根·傑克森",
+          "age": 19,
+          "overallDelta": 4,
+          "reason": "minutes"
+        },
+        {
+          "playerId": "BKN-ben-saraf",
+          "name": "班·薩拉夫",
+          "age": 22,
+          "overallDelta": 3,
+          "reason": "training"
+        },
+        {
+          "playerId": "CHI-matas-buzelis",
+          "name": "馬塔斯·布澤利斯",
+          "age": 23,
+          "overallDelta": 3,
+          "reason": "training"
+        },
+        {
+          "playerId": "MIL-brayden-burries",
+          "name": "布雷登·伯里斯",
+          "age": 23,
+          "overallDelta": 3,
+          "reason": "training"
+        },
+        {
+          "playerId": "MIL-nate-ament",
+          "name": "奈特·阿門特",
+          "age": 21,
+          "overallDelta": 3,
+          "reason": "training"
+        },
+        {
+          "playerId": "DAL-cooper-flagg",
+          "name": "庫珀·弗拉格",
+          "age": 21,
+          "overallDelta": 3,
+          "reason": "training"
+        }
+      ],
+      "topDecliners": [
+        {
+          "playerId": "GSW-draymond-green",
+          "name": "卓雷蒙·格林",
+          "age": 38,
+          "overallDelta": -5,
+          "reason": "decline"
+        },
+        {
+          "playerId": "BOS-mike-conley",
+          "name": "麥克·康利",
+          "age": 40,
+          "overallDelta": -5,
+          "reason": "decline"
+        },
+        {
+          "playerId": "SAS-tobias-harris",
+          "name": "托拜亞斯·哈里斯",
+          "age": 36,
+          "overallDelta": -4,
+          "reason": "decline"
+        },
+        {
+          "playerId": "POR-jrue-holiday",
+          "name": "朱·哈勒戴",
+          "age": 38,
+          "overallDelta": -4,
+          "reason": "decline"
+        },
+        {
+          "playerId": "WAS-khris-middleton",
+          "name": "克里斯·米道頓",
+          "age": 37,
+          "overallDelta": -4,
+          "reason": "decline"
+        },
+        {
+          "playerId": "PHI-lebron-james",
+          "name": "雷霸龍·詹姆斯",
+          "age": 43,
+          "overallDelta": -4,
+          "reason": "decline"
+        },
+        {
+          "playerId": "ORL-nikola-vucevic",
+          "name": "尼古拉·武切維奇",
+          "age": 37,
+          "overallDelta": -4,
+          "reason": "decline"
+        },
+        {
+          "playerId": "IND-tj-mcconnell",
+          "name": "T·J·麥康諾",
+          "age": 36,
+          "overallDelta": -4,
+          "reason": "decline"
+        },
+        {
+          "playerId": "DET-taurean-prince",
+          "name": "托瑞安·普林斯",
+          "age": 34,
+          "overallDelta": -4,
+          "reason": "decline"
+        },
+        {
+          "playerId": "ATL-cj-mccollum",
+          "name": "C·J·麥凱倫",
+          "age": 37,
+          "overallDelta": -4,
+          "reason": "decline"
+        }
+      ],
+      "retirements": [
+        {
+          "playerId": "BOS-paul-george",
+          "name": "保羅·喬治",
+          "age": 38,
+          "overall": 77
+        },
+        {
+          "playerId": "BOS-mike-conley",
+          "name": "麥克·康利",
+          "age": 40,
+          "overall": 66
+        },
+        {
+          "playerId": "PHI-lebron-james",
+          "name": "雷霸龍·詹姆斯",
+          "age": 43,
+          "overall": 83
+        },
+        {
+          "playerId": "TOR-jaden-bradley",
+          "name": "傑登·布萊德利",
+          "age": 25,
+          "overall": 71
+        },
+        {
+          "playerId": "GSW-georges-niang",
+          "name": "喬治·尼昂",
+          "age": 35,
+          "overall": 67
+        },
+        {
+          "playerId": "HOU-bogdan-bogdanovic",
+          "name": "波格丹·波格達諾維奇",
+          "age": 36,
+          "overall": 69
+        },
+        {
+          "playerId": "POR-branden-carlson",
+          "name": "布蘭登·卡爾森",
+          "age": 29,
+          "overall": 71
+        },
+        {
+          "playerId": "GL-drew-timme",
+          "name": "德魯·提米",
+          "age": 28,
+          "overall": 71
+        },
+        {
+          "playerId": "GL-colin-castleton",
+          "name": "柯林·卡斯爾頓",
+          "age": 28,
+          "overall": 69
+        },
+        {
+          "playerId": "PHX-duop-reath",
+          "name": "杜普·里斯",
+          "age": 32,
+          "overall": 67
+        },
+        {
+          "playerId": "TOR-kevin-mccullar-jr",
+          "name": "凱文·麥卡勒",
+          "age": 27,
+          "overall": 70
+        },
+        {
+          "playerId": "CHA-michael-ajayi",
+          "name": "麥可·阿賈伊",
+          "age": 25,
+          "overall": 69
+        },
+        {
+          "playerId": "LAL-carson-cooper",
+          "name": "卡森·庫珀",
+          "age": 24,
+          "overall": 71
+        },
+        {
+          "playerId": "MIA-vladislav-goldin",
+          "name": "弗拉迪斯拉夫·戈爾丁",
+          "age": 27,
+          "overall": 70
+        },
+        {
+          "playerId": "UTA-jonas-aidoo",
+          "name": "喬納斯·艾杜",
+          "age": 25,
+          "overall": 69
+        },
+        {
+          "playerId": "p-draft-2027-pj-haggerty",
+          "name": "PJ·哈格蒂",
+          "age": 23,
+          "overall": 62
+        },
+        {
+          "playerId": "p-draft-2027-amare-bynum",
+          "name": "阿馬雷·拜納姆",
+          "age": 21,
+          "overall": 60
+        },
+        {
+          "playerId": "p-draft-2027-alex-condon",
+          "name": "艾力克斯·康登",
+          "age": 23,
+          "overall": 64
+        },
+        {
+          "playerId": "gen-fa-2027-5",
+          "name": "塔里克·泰勒",
+          "age": 28,
+          "overall": 56
+        },
+        {
+          "playerId": "gen-fa-2027-17",
+          "name": "泰瑞斯·安德森",
+          "age": 25,
+          "overall": 64
+        },
+        {
+          "playerId": "gen-fa-2027-24",
+          "name": "諾亞·賈西亞",
+          "age": 23,
+          "overall": 67
+        },
+        {
+          "playerId": "gen-fa-2027-26",
+          "name": "拉沙德·史考特",
+          "age": 25,
+          "overall": 60
+        },
+        {
+          "playerId": "gen-fa-2027-28",
+          "name": "凱文·亞當斯",
+          "age": 26,
+          "overall": 54
+        },
+        {
+          "playerId": "gen-fa-2027-33",
+          "name": "達瑞斯·霍爾",
+          "age": 23,
+          "overall": 56
+        },
+        {
+          "playerId": "gen-fa-2027-45",
+          "name": "安東尼·貝克",
+          "age": 28,
+          "overall": 59
+        },
+        {
+          "playerId": "gen-fa-2027-49",
+          "name": "傑登·艾倫",
+          "age": 28,
+          "overall": 55
+        },
+        {
+          "playerId": "gen-fa-2027-50",
+          "name": "塔里克·格林",
+          "age": 25,
+          "overall": 57
+        },
+        {
+          "playerId": "gen-fa-2027-59",
+          "name": "德斯蒙德·萊特",
+          "age": 25,
+          "overall": 58
+        },
+        {
+          "playerId": "p-draft-2028-gen-66",
+          "name": "凱勒布·強森",
+          "age": 20,
+          "overall": 60
+        },
+        {
+          "playerId": "p-draft-2028-gen-42",
+          "name": "澤維爾·沃克",
+          "age": 21,
+          "overall": 60
+        }
+      ],
+      "leagueOverallMean": 76.8,
+      "leagueOverallMedian": 77,
+      "top10Overall": [
+        {
+          "playerId": "SAS-victor-wembanyama",
+          "name": "維克托·文班亞馬",
+          "age": 24,
+          "overall": 99
+        },
+        {
+          "playerId": "LAL-luka-doncic",
+          "name": "盧卡·唐西奇",
+          "age": 29,
+          "overall": 97
+        },
+        {
+          "playerId": "OKC-shai-gilgeous-alexander",
+          "name": "謝伊·吉爾吉斯-亞歷山大",
+          "age": 30,
+          "overall": 97
+        },
+        {
+          "playerId": "DAL-cooper-flagg",
+          "name": "庫珀·弗拉格",
+          "age": 21,
+          "overall": 96
+        },
+        {
+          "playerId": "MIA-giannis-antetokounmpo",
+          "name": "揚尼斯·安戴托昆波",
+          "age": 33,
+          "overall": 96
+        },
+        {
+          "playerId": "MIN-anthony-edwards",
+          "name": "安東尼·愛德華茲",
+          "age": 27,
+          "overall": 96
+        },
+        {
+          "playerId": "NYK-jalen-brunson",
+          "name": "傑倫·布朗森",
+          "age": 32,
+          "overall": 95
+        },
+        {
+          "playerId": "PHI-tyrese-maxey",
+          "name": "泰瑞斯·馬克西",
+          "age": 27,
+          "overall": 95
+        },
+        {
+          "playerId": "DET-cade-cunningham",
+          "name": "凱德·康寧漢",
+          "age": 27,
+          "overall": 94
+        },
+        {
+          "playerId": "TOR-scottie-barnes",
+          "name": "史考提·巴恩斯",
+          "age": 27,
+          "overall": 94
+        }
+      ],
+      "saveSizeBytes": 3442227
+    },
+    {
+      "season": 2028,
+      "champion": "DET",
+      "ageBandAvgDelta": {
+        "19-24": {
+          "n": 225,
+          "avgDelta": 1.3
+        },
+        "25-29": {
+          "n": 157,
+          "avgDelta": 0.2
+        },
+        "30-34": {
+          "n": 95,
+          "avgDelta": -1.4
+        },
+        "35+": {
+          "n": 47,
+          "avgDelta": -3.4
+        }
+      },
+      "topGainers": [
+        {
+          "playerId": "p-draft-2029-gen-16",
+          "name": "德斯蒙德·尼爾森",
+          "age": 19,
+          "overallDelta": 5,
+          "reason": "minutes"
+        },
+        {
+          "playerId": "p-draft-2027-miles-sadler",
+          "name": "邁爾斯·薩德勒",
+          "age": 21,
+          "overallDelta": 4,
+          "reason": "minutes"
+        },
+        {
+          "playerId": "p-draft-2028-gen-9",
+          "name": "拉沙德·金恩",
+          "age": 20,
+          "overallDelta": 4,
+          "reason": "minutes"
+        },
+        {
+          "playerId": "p-draft-2028-gen-13",
+          "name": "馬利克·傑克森",
+          "age": 19,
+          "overallDelta": 4,
+          "reason": "minutes"
+        },
+        {
+          "playerId": "p-draft-2029-gen-47",
+          "name": "傑登·布魯克斯",
+          "age": 20,
+          "overallDelta": 4,
+          "reason": "minutes"
+        },
+        {
+          "playerId": "p-draft-2029-gen-46",
+          "name": "德瑞克·尼爾森",
+          "age": 20,
+          "overallDelta": 4,
+          "reason": "minutes"
+        },
+        {
+          "playerId": "p-draft-2029-gen-31",
+          "name": "洛根·湯瑪斯",
+          "age": 19,
+          "overallDelta": 4,
+          "reason": "minutes"
+        },
+        {
+          "playerId": "p-draft-2029-gen-42",
+          "name": "傑倫·哈里斯",
+          "age": 20,
+          "overallDelta": 4,
+          "reason": "breakout"
+        },
+        {
+          "playerId": "WAS-aj-dybantsa",
+          "name": "A·J·迪班薩",
+          "age": 22,
+          "overallDelta": 3,
+          "reason": "training"
+        },
+        {
+          "playerId": "LAC-keaton-wagler",
+          "name": "基頓·瓦格勒",
+          "age": 22,
+          "overallDelta": 3,
+          "reason": "training"
+        }
+      ],
+      "topDecliners": [
+        {
+          "playerId": "gen-fa-2028-28",
+          "name": "迪安德瑞·金恩",
+          "age": 22,
+          "overallDelta": -8,
+          "reason": "training"
+        },
+        {
+          "playerId": "POR-jrue-holiday",
+          "name": "朱·哈勒戴",
+          "age": 39,
+          "overallDelta": -5,
+          "reason": "decline"
+        },
+        {
+          "playerId": "GSW-draymond-green",
+          "name": "卓雷蒙·格林",
+          "age": 39,
+          "overallDelta": -5,
+          "reason": "decline"
+        },
+        {
+          "playerId": "ORL-nikola-vucevic",
+          "name": "尼古拉·武切維奇",
+          "age": 38,
+          "overallDelta": -5,
+          "reason": "decline"
+        },
+        {
+          "playerId": "CLE-james-harden",
+          "name": "詹姆斯·哈登",
+          "age": 40,
+          "overallDelta": -5,
+          "reason": "decline"
+        },
+        {
+          "playerId": "CHI-buddy-hield",
+          "name": "巴迪·希爾德",
+          "age": 36,
+          "overallDelta": -5,
+          "reason": "decline"
+        },
+        {
+          "playerId": "ATL-cj-mccollum",
+          "name": "C·J·麥凱倫",
+          "age": 38,
+          "overallDelta": -5,
+          "reason": "decline"
+        },
+        {
+          "playerId": "SAS-harrison-barnes",
+          "name": "哈里森·巴恩斯",
+          "age": 37,
+          "overallDelta": -4,
+          "reason": "decline"
+        },
+        {
+          "playerId": "SAS-tobias-harris",
+          "name": "托拜亞斯·哈里斯",
+          "age": 37,
+          "overallDelta": -4,
+          "reason": "decline"
+        },
+        {
+          "playerId": "MIN-rudy-gobert",
+          "name": "魯迪·戈貝爾",
+          "age": 37,
+          "overallDelta": -4,
+          "reason": "decline"
+        }
+      ],
+      "retirements": [
+        {
+          "playerId": "ATL-dorian-finney-smith",
+          "name": "多里安·芬尼-史密斯",
+          "age": 36,
+          "overall": 65
+        },
+        {
+          "playerId": "BOS-amari-williams",
+          "name": "阿馬里·威廉斯",
+          "age": 27,
+          "overall": 70
+        },
+        {
+          "playerId": "BKN-tyler-bilodeau",
+          "name": "泰勒·比洛多",
+          "age": 25,
+          "overall": 71
+        },
+        {
+          "playerId": "CHA-dennis-schroder",
+          "name": "丹尼斯·施洛德",
+          "age": 36,
+          "overall": 69
+        },
+        {
+          "playerId": "CHI-buddy-hield",
+          "name": "巴迪·希爾德",
+          "age": 36,
+          "overall": 66
+        },
+        {
+          "playerId": "CLE-james-harden",
+          "name": "詹姆斯·哈登",
+          "age": 40,
+          "overall": 73
+        },
+        {
+          "playerId": "DET-javonte-green",
+          "name": "賈馮特·格林",
+          "age": 36,
+          "overall": 69
+        },
+        {
+          "playerId": "DET-taurean-prince",
+          "name": "托瑞安·普林斯",
+          "age": 35,
+          "overall": 65
+        },
+        {
+          "playerId": "IND-larry-nance-jr",
+          "name": "小賴瑞·南斯",
+          "age": 36,
+          "overall": 64
+        },
+        {
+          "playerId": "MIA-klay-thompson",
+          "name": "克雷·湯普森",
+          "age": 39,
+          "overall": 70
+        },
+        {
+          "playerId": "MIA-tim-hardaway-jr",
+          "name": "小提姆·哈德威",
+          "age": 37,
+          "overall": 66
+        },
+        {
+          "playerId": "NYK-jordan-clarkson",
+          "name": "喬丹·克拉克森",
+          "age": 37,
+          "overall": 67
+        },
+        {
+          "playerId": "NYK-andre-drummond",
+          "name": "安德烈·卓蒙德",
+          "age": 36,
+          "overall": 69
+        },
+        {
+          "playerId": "ORL-nikola-vucevic",
+          "name": "尼古拉·武切維奇",
+          "age": 38,
+          "overall": 64
+        },
+        {
+          "playerId": "WAS-khris-middleton",
+          "name": "克里斯·米道頓",
+          "age": 38,
+          "overall": 63
+        },
+        {
+          "playerId": "DEN-tyus-jones",
+          "name": "泰厄斯·瓊斯",
+          "age": 33,
+          "overall": 69
+        },
+        {
+          "playerId": "GSW-jimmy-butler",
+          "name": "吉米·巴特勒",
+          "age": 40,
+          "overall": 75
+        },
+        {
+          "playerId": "GSW-draymond-green",
+          "name": "卓雷蒙·格林",
+          "age": 39,
+          "overall": 65
+        },
+        {
+          "playerId": "GSW-gary-payton-ii",
+          "name": "蓋瑞·裴頓二世",
+          "age": 36,
+          "overall": 65
+        },
+        {
+          "playerId": "HOU-steven-adams",
+          "name": "史蒂芬·亞當斯",
+          "age": 36,
+          "overall": 67
+        },
+        {
+          "playerId": "LAC-bradley-beal",
+          "name": "布萊德利·畢爾",
+          "age": 36,
+          "overall": 69
+        },
+        {
+          "playerId": "PHX-jamaree-bouyea",
+          "name": "賈馬里·布耶亞",
+          "age": 30,
+          "overall": 71
+        },
+        {
+          "playerId": "POR-damian-lillard",
+          "name": "達米安·里拉德",
+          "age": 39,
+          "overall": 79
+        },
+        {
+          "playerId": "SAC-gabe-vincent",
+          "name": "蓋比·文森",
+          "age": 33,
+          "overall": 69
+        },
+        {
+          "playerId": "SAS-luke-kornet",
+          "name": "盧克·柯奈特",
+          "age": 34,
+          "overall": 71
+        },
+        {
+          "playerId": "SAS-harrison-barnes",
+          "name": "哈里森·巴恩斯",
+          "age": 37,
+          "overall": 65
+        },
+        {
+          "playerId": "DET-ugonna-onyenso",
+          "name": "烏貢納·奧涅恩索",
+          "age": 26,
+          "overall": 69
+        },
+        {
+          "playerId": "LAL-arthur-kaluma",
+          "name": "亞瑟·卡盧馬",
+          "age": 27,
+          "overall": 69
+        },
+        {
+          "playerId": "NOP-malik-dia",
+          "name": "馬利克·迪亞",
+          "age": 25,
+          "overall": 70
+        },
+        {
+          "playerId": "NYK-tyler-nickel",
+          "name": "泰勒·尼克爾",
+          "age": 26,
+          "overall": 69
+        },
+        {
+          "playerId": "POR-jayson-kent",
+          "name": "傑森·肯特",
+          "age": 27,
+          "overall": 68
+        },
+        {
+          "playerId": "p-draft-2027-gen-61",
+          "name": "但丁·尼爾森",
+          "age": 25,
+          "overall": 67
+        },
+        {
+          "playerId": "p-draft-2027-gen-65",
+          "name": "達瑞斯·墨菲",
+          "age": 23,
+          "overall": 60
+        },
+        {
+          "playerId": "p-draft-2027-gen-69",
+          "name": "利亞姆·米勒",
+          "age": 24,
+          "overall": 63
+        },
+        {
+          "playerId": "gen-fa-2027-4",
+          "name": "柯爾·羅賓森",
+          "age": 27,
+          "overall": 58
+        },
+        {
+          "playerId": "gen-fa-2027-19",
+          "name": "諾亞·霍爾",
+          "age": 28,
+          "overall": 57
+        },
+        {
+          "playerId": "gen-fa-2027-21",
+          "name": "喬丹·強森",
+          "age": 27,
+          "overall": 58
+        },
+        {
+          "playerId": "gen-fa-2027-44",
+          "name": "馬奎斯·馬丁",
+          "age": 27,
+          "overall": 55
+        },
+        {
+          "playerId": "gen-fa-2027-51",
+          "name": "迪安德瑞·湯普森",
+          "age": 24,
+          "overall": 70
+        },
+        {
+          "playerId": "p-draft-2028-gen-47",
+          "name": "崔斯坦·威爾森",
+          "age": 20,
+          "overall": 63
+        },
+        {
+          "playerId": "p-draft-2028-gen-25",
+          "name": "克里斯·楊",
+          "age": 21,
+          "overall": 68
+        },
+        {
+          "playerId": "p-draft-2028-gen-46",
+          "name": "布蘭登·泰勒",
+          "age": 21,
+          "overall": 67
+        },
+        {
+          "playerId": "p-draft-2028-gen-26",
+          "name": "安德烈·亞當斯",
+          "age": 19,
+          "overall": 64
+        },
+        {
+          "playerId": "p-draft-2028-gen-60",
+          "name": "Jonas·Markovic",
+          "age": 23,
+          "overall": 60
+        },
+        {
+          "playerId": "p-draft-2028-gen-44",
+          "name": "崔斯坦·克拉克",
+          "age": 19,
+          "overall": 63
+        },
+        {
+          "playerId": "p-draft-2028-gen-34",
+          "name": "馬奎斯·沃克",
+          "age": 21,
+          "overall": 63
+        },
+        {
+          "playerId": "gen-fa-2028-2",
+          "name": "馬拉基·貝克",
+          "age": 23,
+          "overall": 58
+        },
+        {
+          "playerId": "gen-fa-2028-4",
+          "name": "泰瑞斯·湯普森",
+          "age": 25,
+          "overall": 56
+        },
+        {
+          "playerId": "gen-fa-2028-5",
+          "name": "馬利克·安德森",
+          "age": 26,
+          "overall": 63
+        },
+        {
+          "playerId": "gen-fa-2028-14",
+          "name": "克里斯·安德森",
+          "age": 26,
+          "overall": 56
+        },
+        {
+          "playerId": "gen-fa-2028-17",
+          "name": "以賽亞·亞當斯",
+          "age": 27,
+          "overall": 55
+        },
+        {
+          "playerId": "gen-fa-2028-32",
+          "name": "布蘭登·威爾森",
+          "age": 25,
+          "overall": 62
+        },
+        {
+          "playerId": "gen-fa-2028-36",
+          "name": "凱勒布·安德森",
+          "age": 25,
+          "overall": 56
+        },
+        {
+          "playerId": "gen-fa-2028-45",
+          "name": "傑登·尼爾森",
+          "age": 23,
+          "overall": 55
+        },
+        {
+          "playerId": "gen-fa-2028-54",
+          "name": "傑登·米契爾",
+          "age": 27,
+          "overall": 59
+        },
+        {
+          "playerId": "gen-fa-2028-55",
+          "name": "泰瑞斯·懷特",
+          "age": 23,
+          "overall": 66
+        }
+      ],
+      "leagueOverallMean": 76.2,
+      "leagueOverallMedian": 77,
+      "top10Overall": [
+        {
+          "playerId": "DAL-cooper-flagg",
+          "name": "庫珀·弗拉格",
+          "age": 22,
+          "overall": 98
+        },
+        {
+          "playerId": "SAS-victor-wembanyama",
+          "name": "維克托·文班亞馬",
+          "age": 25,
+          "overall": 98
+        },
+        {
+          "playerId": "LAL-luka-doncic",
+          "name": "盧卡·唐西奇",
+          "age": 30,
+          "overall": 97
+        },
+        {
+          "playerId": "OKC-shai-gilgeous-alexander",
+          "name": "謝伊·吉爾吉斯-亞歷山大",
+          "age": 31,
+          "overall": 97
+        },
+        {
+          "playerId": "MIN-anthony-edwards",
+          "name": "安東尼·愛德華茲",
+          "age": 28,
+          "overall": 96
+        },
+        {
+          "playerId": "SAC-darius-acuff-jr",
+          "name": "小達瑞斯·艾卡夫",
+          "age": 22,
+          "overall": 95
+        },
+        {
+          "playerId": "DET-cade-cunningham",
+          "name": "凱德·康寧漢",
+          "age": 28,
+          "overall": 94
+        },
+        {
+          "playerId": "MIA-giannis-antetokounmpo",
+          "name": "揚尼斯·安戴托昆波",
+          "age": 34,
+          "overall": 94
+        },
+        {
+          "playerId": "NYK-jalen-brunson",
+          "name": "傑倫·布朗森",
+          "age": 33,
+          "overall": 94
+        },
+        {
+          "playerId": "PHI-tyrese-maxey",
+          "name": "泰瑞斯·馬克西",
+          "age": 28,
+          "overall": 94
+        }
+      ],
+      "saveSizeBytes": 4240405
+    }
+  ]
+}

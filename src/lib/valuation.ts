@@ -143,7 +143,7 @@ export function injuryRiskFactor(player: Player): number {
     if (gp < inj.gamesPlayedLow) f *= inj.gamesPlayedLowFactor;
     else if (gp < inj.gamesPlayedMid) f *= inj.gamesPlayedMidFactor;
   }
-  if (player.health === 'injured' || player.injury !== null) f *= inj.currentInjuryFactor;
+  if (player.health === 'injured' || player.injury != null) f *= inj.currentInjuryFactor;
   f *= injuryHistoryDiscount(player);
   return f;
 }
