@@ -31,6 +31,11 @@ import type { Contract, League, Player, Team } from '../types.ts';
 import type { Rng } from './rng.ts';
 import { createRng, hashSeed } from './rng.ts';
 import { rolloverSeason } from './rollover.ts';
+// 階段 7：休賽期成長結算＋退休判定（在合約到期處理前：成長後的能力值影響
+// 續約／自由球員期望薪資；退休者直接離隊、不再參與到期處理）。
+import { applyOffseasonGrowth } from './growth.ts';
+import { processRetirements } from './retirement.ts';
+import { autoSetTraining } from './training.ts';
 import {
   checkRosterLimits,
   exceptionUsed,
@@ -366,14 +371,24 @@ export function processExpiringContracts(
     // 也一樣——Bird 續約本來就是超帽／超稅也能用的例外，超稅限制只擋
     // capSpace／全額中產／空間中產，不擋 Bird。重建隊只留 28 歲以下的核心，
     // 年長者放走（去市場找爭冠隊）。
+    // 階段 7 但書（見 config taxAwareRenewalMinOverall）：球隊「已經」超稅
+    // 時，只留 Overall ≥85 的球星；78–84 的中段球員放走（進市場由有空間
+    // 的球隊按要價簽走）。舊版無差別全留，是超稅隊數居高不下的主因之一
+    // （探針：2028 休賽期超稅隊 Bird 續約 31 張、首年合計 $909.9M；
+    // 真實 NBA 2025-26 季中 14 隊超稅、截止日避稅後只剩 7 隊完稅）。
+    // 判定用續約前薪資（含該球員到期年年薪；續約價≈要價≈舊薪，近似足夠）。
+    // 明星留人指標只計 Overall ≥85 者，本門檻不影響該指標；玩家隊不受限。
     // 「價值大於合約」的判斷不在這裡比舊合約：續約價就是球員要價（期望薪資），
     // 新合約等於價值本身，不存在「用舊高薪續約」的問題；舊版拿期望薪資比
     // 舊合約（頂薪球星期望／真實僅約 0.82、老將僅 0.5）當續約門檻，
     // 加上 negotiateExtension 只認 yearsRemaining === 1、真正到期的核心
     // 續約必敗，兩者合起來把明星留人率壓到 31.7%。
     const position = classifyTeam(league, findTeam(league, teamId)!);
+    const teamPayrollNow = teamPayroll(findTeam(league, teamId)!, teamPlayers(league, teamId), league.currentSeason).payroll;
+    const teamOverTax = teamPayrollNow > taxLineForSeason(league.currentSeason);
     const tryRenew =
-      player.overall >= 78 && (position !== 'rebuilding' || player.age < 28);
+      player.overall >= 78 && (position !== 'rebuilding' || player.age < 28) &&
+      !(teamOverTax && player.overall < BALANCE.salary.taxAwareRenewalMinOverall);
     if (tryRenew) {
       const rights = contractBirdRights(contract, player);
       const exception: ExceptionKind = rights !== 'none' ? (rights === 'full' ? 'bird' : rights === 'early' ? 'earlyBird' : 'nonBird') : 'capSpace';
@@ -640,13 +655,23 @@ export function aiTeamsMakeOffers(
       const overTax = payrollInfo.payroll >= taxLine;
       let exception: ExceptionKind | undefined;
       let firstYear = 0;
-      if (entry.prevTeamId === team.id) {
+      // 階段 7：超稅隊不以 Bird 續留中段自家自由球員（見 config
+      // taxAwareRenewalMinOverall）——只留 Overall ≥85 的球星；78–84 者
+      // 走下面的空間／中產階梯（超稅隊實質只剩縮水中產，球員多半不接受、
+      // 轉由有空間的球隊按要價簽走），與 processExpiringContracts 的續約
+      // 門檻同一條線。玩家隊不受限（本函式本就不替玩家隊出價）。
+      const overTaxNoBirdRenewal =
+        overTax && player.overall < BALANCE.salary.taxAwareRenewalMinOverall;
+      if (entry.prevTeamId === team.id && !overTaxNoBirdRenewal) {
         const rights = contractBirdRights(findContract(league, player.id) ?? null, player);
         if (rights !== 'none') {
           exception = rights === 'full' ? 'bird' : rights === 'early' ? 'earlyBird' : 'nonBird';
           firstYear = entry.askingSalary;
         }
       }
+      // 階段 7：底線溢價是否生效（首年高於要價 ×1.3）——生效者只簽 1 年
+      // （見 config floorPremiumDealYears），在下面年限夾取時套用。
+      let usedFloorPremium = false;
       if (exception === undefined) {
         // 階段 4b 第二輪：舊版出價前不檢查例外是否已用——每隊每季只有一張
         // 全額／縮水中產，簽下第一人後就用掉，之後 27 天所有中產報價在
@@ -690,6 +715,9 @@ export function aiTeamsMakeOffers(
                 maxSalary(yearsOfService(player, league.currentSeason), salaryCapForSeason(league.currentSeason)),
               )
             : entry.askingSalary;
+          usedFloorPremium =
+            floorGap > 0 &&
+            firstYear > Math.round(entry.askingSalary * BALANCE.salary.floorPremiumPct);
         } else if (spaceAvail > 0 && spaceAvail >= fullMle) {
           exception = 'capSpace';
           firstYear = spaceAvail;
@@ -724,7 +752,12 @@ export function aiTeamsMakeOffers(
       if (!ownOld && exception === 'minimum' && payrollInfo.capSpace - holds >= entry.askingSalary) return;
       // 年限夾取（真實 CBA 中產／底薪細分上限，與 validateOffer 一致）：
       // 全額中產 4 年、縮水中產 2 年、空間中產 3 年、底薪 2 年、其餘沿用要價年限。
-      const years = Math.min(entry.askingYears, exception === 'fullMLE' ? 4 : exception === 'taxpayerMLE' ? 2 : exception === 'room' ? 3 : exception === 'minimum' ? 2 : entry.askingYears);
+      // 階段 7：底線溢價報價只簽 1 年（見 config floorPremiumDealYears）。
+      const years = Math.min(
+        entry.askingYears,
+        exception === 'fullMLE' ? 4 : exception === 'taxpayerMLE' ? 2 : exception === 'room' ? 3 : exception === 'minimum' ? 2 : entry.askingYears,
+        usedFloorPremium ? BALANCE.salary.floorPremiumDealYears : entry.askingYears,
+      );
       if (firstYear <= 0) return;
       // 新報價沒有比舊報價好（首年相同或更低），維持舊報價，不佔用當日額度。
       if (ownOld && firstYear <= (ownOld.annualSalaries[0] ?? 0)) return;
@@ -1181,6 +1214,18 @@ export function startOffseason(
 ): StartOffseasonResult {
   const state = getOrCreateState(league);
   state.started = true;
+  // 階段 7：成長結算＋退休判定（在合約到期處理前）。
+  // AI 球隊先自動設定訓練（玩家球隊保留手動設定），再結算成長（能力值影響
+  // 後續續約／自由球員期望薪資），最後判定退休（退休者直接離隊、不再參與
+  // 到期處理）。三者皆為冪等（同一賽季重複呼叫不重複結算／判定）。
+  const trained = autoSetTraining(league, rng, { onlyAiTeams: true });
+  const growth = applyOffseasonGrowth(league, rng);
+  const retirements = processRetirements(league, rng);
+  if (trained.length > 0 || growth.entries.length > 0 || retirements.retired.length > 0) {
+    state.log.push(
+      `成長結算：${growth.entries.length} 人 Overall 變化 ≥1（AI 訓練設定 ${trained.length} 人）；退休 ${retirements.retired.length} 人`,
+    );
+  }
   let expiring = state.expiringResult;
   if (!expiring) {
     expiring = processExpiringContracts(league, rng, { autoUserTeam: opts.autoUserTeam });

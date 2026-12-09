@@ -183,6 +183,9 @@ test('選秀日交易：換順位後持有者同步、之後選人歸新持有�
 
 test('runDraftPhase 全流程：60 順位、簽約、夏季聯賽、落選者進自由市場、歸檔', () => {
   const { league } = buildThirtyTeamLeague();
+  // 階段 7：夏季聯賽只放符合資格者——合成名單球員須標為第二年球員才有資格
+  // （舊版「年齡 ≤24」會放進所有人；新版見 isSummerLeagueEligible）。
+  for (const p of league.players) p.draftYear = 2026;
   const out = runDraftPhase(league, createRng(2027));
   const { result } = out;
   assert.equal(result.year, 2027);

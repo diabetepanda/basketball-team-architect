@@ -8869,5 +8869,252 @@
       },
       "note": "排行榜用的原始比率（seasonStats.ts 場均／命中率）刻意保持未四捨五入的完整精度以免同分亂序，顯示時經 formatNumber 格式化。"
     }
+  },
+  "phase7Protection": {
+    "source": "tests/draft-protection.test.ts",
+    "generatedAt": "2026-12-09T11:04:45.796313Z",
+    "passed": "17/17",
+    "note": "保護條款測試結果（階段 7 遺留修復），供校準頁渲染；每項 result 為測試驗證的預期結果（rollover＝觸發後順延、convey＝未觸發移交、convert＝順延到上限轉第二輪、boundary＝邊界順位判定）。",
+    "items": [
+      {
+        "id": "rollover",
+        "name": "保護觸發後順延",
+        "method": "結算實測：LAC 2028 前 16 保護抽到第 4／第 16 順位、MIA 2027 前 14 保護抽到第 14 順位、GSW 2030 前 20 保護抽到第 20 順位、DEN 2029 前 5 保護抽到第 5 順位",
+        "result": "rollover",
+        "keyNumbers": {
+          "cases": [
+            "LAC 2028 #4",
+            "LAC 2028 #16",
+            "MIA 2027 #14",
+            "GSW 2030 #20",
+            "DEN 2029 #5"
+          ],
+          "note": "MIA 2027 次年不保護，只順延一年（2028 年不再保護）。"
+        }
+      },
+      {
+        "id": "convey",
+        "name": "未觸發就移交",
+        "method": "結算實測：LAC 2028 前 16 保護抽到第 17 順位、MIA 2027 前 14 保護抽到第 15 順位、GSW 2030 前 20 保護抽到第 21 順位、DEN 2029 前 5 保護抽到第 6 順位、ATL 2027 次輪 31-55 保護抽到第 56 順位",
+        "result": "convey",
+        "keyNumbers": {
+          "cases": [
+            "LAC 2028 #17",
+            "MIA 2027 #15",
+            "GSW 2030 #21",
+            "DEN 2029 #6",
+            "ATL 2027 R2 #56"
+          ],
+          "note": "未觸發者選秀權直接移交債權人，不順延。"
+        }
+      },
+      {
+        "id": "convertToSecondRound",
+        "name": "順延到上限後轉成第二輪",
+        "method": "合成籤（topN 4、rolloverYears 1、convertsToSecondRound true）：已順延 1/1 年且抽到第 2／第 4 順位時轉輪；抽到第 5 順位時移交；不轉輪者保護到期直接移交",
+        "result": "convert",
+        "keyNumbers": {
+          "rolloverYears": 1,
+          "convertCases": [
+            "#2",
+            "#4"
+          ],
+          "conveyCase": "#5",
+          "note": "順延用完後轉成的第二輪併進下一年次輪；保護觸發但無債權人時義務消滅、不憑空產生下一年條件籤。"
+        }
+      },
+      {
+        "id": "boundary",
+        "name": "邊界：前 16 保護第 16 順位觸發、第 17 順位不觸發",
+        "method": "isProtectionTriggered 邊界值實測：top16 的第 16／第 17 順位、區間 31–55 的第 31／55／56 順位；分段受讓 SAS 2027 第 16 順位給 OKC、第 17 順位給 SAC",
+        "result": "boundary",
+        "keyNumbers": {
+          "top16": {
+            "trigger": 16,
+            "noTrigger": 17
+          },
+          "range31to55": {
+            "trigger": [
+              31,
+              55
+            ],
+            "noTrigger": 56
+          },
+          "split": {
+            "pick16": "OKC",
+            "pick17": "SAC"
+          },
+          "note": "剛好第 N 順位即觸發（保護含邊界）；結算後有條件狀態清除，LAL 2028 首輪／次輪結算後可交易；舊存檔摘要字串（LAC 2028）亦能正確觸發保護。"
+        }
+      }
+    ]
+  },
+  "phase7Tax": {
+    "source": "scripts/phase6-ten-season-run.ts + scripts/phase7-tax-probe-10y.ts",
+    "generatedAt": "2026-12-09T11:51:49.467283Z",
+    "note": "奢侈稅修正後 10 季（階段 7 遺留修復）：超稅隊數、補發、明星留人；並以門檻開／關 10 季探針做反事實對照，判定後段補發爆發是否由門檻造成。",
+    "tenSeasonRun": {
+      "overTaxTeamsPerSeason": [
+        12,
+        12,
+        9,
+        6,
+        4,
+        1,
+        3,
+        1,
+        0,
+        0
+      ],
+      "avgOverTaxTeams": 4.8,
+      "targetAvgOverTaxTeams": "5-8",
+      "shortfallTeams10Seasons": 51,
+      "shortfallTotalUsd": 899414016,
+      "shortfallPerSeason": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        16,
+        11,
+        22
+      ],
+      "starRetention": {
+        "expiring": 165,
+        "retained": 136,
+        "rate": 82.4
+      },
+      "totalViolations": 0,
+      "baselinePhase6b": {
+        "avgOverTaxTeams": 10.4,
+        "overTaxTeamsPerSeason": [
+          12,
+          14,
+          13,
+          8,
+          10,
+          9,
+          9,
+          10,
+          10,
+          9
+        ],
+        "shortfallTeams10Seasons": 0,
+        "shortfallTotalUsd": 0,
+        "starRetentionRate": 84.9
+      }
+    },
+    "gatesOnOffProbe": {
+      "gatesOn": {
+        "startOverTaxPerSeason": [
+          12,
+          13,
+          11,
+          7,
+          4,
+          4,
+          1,
+          0,
+          0,
+          0
+        ],
+        "avgStartOverTax": 5.2,
+        "shortfallTeams": 63,
+        "shortfallTotalUsd": 1575000000,
+        "medianPayrollM": [
+          198.7,
+          197.9,
+          220.7,
+          214.5,
+          220.4,
+          235.8,
+          239.9,
+          246.6,
+          258.6,
+          272.9
+        ],
+        "totalPayrollM": [
+          5841,
+          6144,
+          6613,
+          6670,
+          6918,
+          7327,
+          7455,
+          7627,
+          7890,
+          8328
+        ]
+      },
+      "gatesOff": {
+        "startOverTaxPerSeason": [
+          12,
+          11,
+          13,
+          9,
+          8,
+          5,
+          2,
+          1,
+          1,
+          0
+        ],
+        "avgStartOverTax": 6.2,
+        "shortfallTeams": 58,
+        "shortfallTotalUsd": 1348000000,
+        "medianPayrollM": [
+          198.7,
+          196.5,
+          221.8,
+          218.1,
+          224.4,
+          221.0,
+          237.6,
+          248.5,
+          264.8,
+          272.9
+        ],
+        "totalPayrollM": [
+          5841,
+          6197,
+          6638,
+          6913,
+          7168,
+          7142,
+          7494,
+          7695,
+          8107,
+          8441
+        ]
+      },
+      "verdict": "後段（2033-2035）超稅跌到 0-1 隊與補發爆發在門檻開／關兩臂都出現，門檻不是成因；中位數薪資兩臂皆成長（198.7→292.1M），無通縮。成因是薪資帽年增 7% 但全聯盟薪資總額年增僅約 4.5%、薪資分布兩極化，屬階段 7 成長／退休經濟系統問題，須另行調校；關掉門檻不會修好（補發反而略高）。"
+    },
+    "fixes": {
+      "taxAwareRenewalMinOverall": 85,
+      "floorPremiumDealYears": 1,
+      "threeSeasonProbe": [
+        {
+          "offseasonYear": 2027,
+          "postOverTax": 13,
+          "medianPostM": 189.2,
+          "shortfallTeams": 0
+        },
+        {
+          "offseasonYear": 2028,
+          "postOverTax": 12,
+          "medianPostM": 220.1,
+          "shortfallTeams": 0
+        },
+        {
+          "offseasonYear": 2029,
+          "postOverTax": 8,
+          "medianPostM": 222.2,
+          "shortfallTeams": 0
+        }
+      ]
+    }
   }
 }

@@ -183,6 +183,9 @@ test('新秀選項接進休賽期流程：AI 自動決定、玩家隊列入待�
 
 test('夏季聯賽：打完 5 場、球探誤差半寬 ×0.8', () => {
   const { league } = buildThirtyTeamLeague();
+  // 階段 7：夏季聯賽只放符合資格者——合成名單球員須標為本屆新秀才有資格
+  // （舊版「年齡 ≤24」會放進所有人；新版見 isSummerLeagueEligible）。
+  for (const p of league.players) p.draftYear = 2027;
   const cls = generateDraftClass(2027, createRng(77));
   league.prospects = cls.prospects;
   league.draftScoutState = { grade: 'C', focusedProspectIds: [], daysToDraft: 0 };

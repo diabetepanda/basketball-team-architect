@@ -32,6 +32,7 @@ import type {
   League,
   Player,
   Position,
+  SummerLeagueLine,
   Team,
   TradeProposal,
 } from '../types.ts';
@@ -282,6 +283,7 @@ export function makePick(
     estimatedOverall: view.estimatedOverall,
     overallRange: view.overallRange,
     estimatedPotential: view.estimatedPotential,
+    potentialRange: view.potentialRange,
     source: prospect.source,
     dataSource: prospect.dataSource,
   };
@@ -633,6 +635,24 @@ export function runDraftPhase(
 }
 
 // ------------------------------------------------------------------ 流程進度（供 seasonFlow offseasonSteps 用）
+
+/**
+ * 球員的夏季聯賽數據（階段 7：供球員視窗顯示）。
+ * 查 League.draftHistory（歷屆 DraftResult.summerLeague），由近到遠找該球員
+ * 最近一屆的數據行；沒打過夏季聯賽者回傳 null。資料已在歸檔裡（邏輯層
+ * 保證正確）；介面層球員視窗尚未接上此函式者，顯示時呼叫它即可（見回報）。
+ */
+export function summerLeagueLineForPlayer(
+  league: League,
+  playerId: string,
+): SummerLeagueLine | null {
+  const history = [...(league.draftHistory ?? [])].sort((a, b) => b.year - a.year);
+  for (const d of history) {
+    const line = d.summerLeague.find((l) => l.playerId === playerId);
+    if (line) return line;
+  }
+  return null;
+}
 
 export interface DraftProgress {
   stage: 'none' | 'preDraft' | 'lottery' | 'draft' | 'summerLeague' | 'done';

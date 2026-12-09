@@ -348,9 +348,50 @@ export interface SummerLeagueResult {
 }
 
 /**
+ * 夏季聯賽參賽資格（階段 7，門檻見 BALANCE.draft.summerLeague）：
+ * - 本屆新秀（draftYear＝draftYear 參數）一律可參加；
+ * - 其餘者：年資 ≤3（draftYear 計，無 draftYear 者以 yearsInTeam 計；兩者
+ *   皆無且年輕 ≤23 歲者視為首年未選秀新秀）、Overall < 80（低於先發水準）、
+ *   合約剩餘 ≤2 年；年資 1–2 年者即使剩 3–4 年也可參加（真實名單的新秀
+ *   拿 3–4 年標準合約，不能只看剩餘年數，否則 1–2 年級生會被自己的新秀
+ *   約排除）；年資 3 年且剩 3 年以上者不參加；
+ * - 無合約者（不應出現在名單內）視為不合格。
+ * 回傳 false 者絕不進夏季聯賽名單（主力如 Wembanyama 96 分即被擋下）。
+ */
+export function isSummerLeagueEligible(
+  league: League,
+  player: Player,
+  draftYear: number,
+): boolean {
+  const cfg = BALANCE.draft.summerLeague;
+  if (player.draftYear === draftYear) return true;
+  // 年資：有選秀年者以選秀年計；無選秀年者以在隊年資計；兩者皆無（選秀年
+  // 未填且在隊 0 年）且年輕（≤23 歲）者視為首年未選秀新秀。
+  let serviceYears =
+    typeof player.draftYear === 'number'
+      ? draftYear - player.draftYear
+      : player.yearsInTeam;
+  if (serviceYears < 1 && player.age <= 23) serviceYears = 1;
+  if (!Number.isFinite(serviceYears) || serviceYears < 1 || serviceYears > cfg.maxServiceYears) return false;
+  if (player.overall >= cfg.maxOverall) return false;
+  const contract = findContract(league, player.id);
+  if (!contract) return false;
+  // 合約剩 2 年內者可參加；年資 1–2 年者即使剩 3–4 年也可參加——真實名單
+  // 的新秀拿的是 3–4 年標準合約（非 rookieScale），不能只看剩餘年數，
+  // 否則 1–2 年級生會被自己的新秀約排除（階段 7 探針：真實名單僅 61 人合格）。
+  if (contract.yearsRemaining <= cfg.maxContractYearsRemaining) return true;
+  if (serviceYears <= 2 && contract.yearsRemaining <= cfg.maxContractYearsRemaining + 2) return true;
+  return false;
+}
+
+// ------------------------------------------------------------------ 夏季聯賽
+
+/**
  * 夏季聯賽（階段 6 第二波）：每隊 5 場簡化比賽（現有 sim 引擎，
  * 無比賽畫面、不寫入 league.games、不影響戰績與球員數據累積）。
- * 參賽陣容＝隊內年齡 ≤24 者（不足 8 人時以最年輕者補滿）；新秀必在陣中。
+ * 參賽陣容＝隊內符合 isSummerLeagueEligible 者（本屆新秀＋第二年／邊緣
+ * 年輕球員；主力不在內）；不足 minSquadSize 人者該隊不參賽（舊版以最年
+ * 輕者補滿到 8 人，會把主力拉進來，階段 7 修正）；上限 maxSquadSize 人。
  * 賽後：該屆選秀班的球探誤差半寬 × summerLeagueErrorShrink（0.8），
  * 下次評估更準（見 scouting.ts estimateProspect）。
  * 回傳每人場均（ppg／rpg／apg，小數 1 位）供 DraftResult 歸檔。
@@ -365,14 +406,11 @@ export function runSummerLeague(
   const gamesPerTeam = BALANCE.draft.summerLeagueGames;
   const squads = new Map<string, Player[]>();
   for (const team of league.teams) {
-    const roster = teamPlayers(league, team.id).sort((a, b) => a.age - b.age || b.overall - a.overall);
-    const young = roster.filter((p) => p.age <= 24);
-    const squad = [...young];
-    for (const p of roster) {
-      if (squad.length >= 8) break;
-      if (!squad.includes(p)) squad.push(p);
-    }
-    if (squad.length >= 5) squads.set(team.id, squad);
+    const squad = teamPlayers(league, team.id)
+      .filter((p) => isSummerLeagueEligible(league, p, draftYear))
+      .sort((a, b) => a.age - b.age || b.overall - a.overall)
+      .slice(0, BALANCE.draft.summerLeague.maxSquadSize);
+    if (squad.length >= BALANCE.draft.summerLeague.minSquadSize) squads.set(team.id, squad);
   }
   const teamIds = [...squads.keys()];
   const totals = new Map<string, { teamId: string; games: number; points: number; rebounds: number; assists: number }>();

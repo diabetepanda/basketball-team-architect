@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T09:58:44.346Z",
+  "generatedAt": "2026-12-09T11:34:03.556Z",
   "latest": true,
   "seeds": [
     1,
@@ -18,7 +18,7 @@
       "season": 2026,
       "seed": 1,
       "champion": "LAL",
-      "seconds": 34.8,
+      "seconds": 247.8,
       "cap": 164961000,
       "taxLine": 200428000,
       "minLine": 148465000,
@@ -49,30 +49,30 @@
           {
             "band": "1-5",
             "n": 5,
-            "trueOverallMean": 68.8,
+            "trueOverallMean": 68.2,
             "trueOverallMin": 66,
             "trueOverallMax": 72,
-            "potentialMean": 82.2,
-            "potentialMin": 78,
-            "potentialMax": 86
+            "potentialMean": 84.4,
+            "potentialMin": 82,
+            "potentialMax": 87
           },
           {
             "band": "6-14",
             "n": 9,
-            "trueOverallMean": 68.3,
-            "trueOverallMin": 66,
+            "trueOverallMean": 68,
+            "trueOverallMin": 60,
             "trueOverallMax": 72,
-            "potentialMean": 81.1,
-            "potentialMin": 75,
-            "potentialMax": 87
+            "potentialMean": 80.1,
+            "potentialMin": 74,
+            "potentialMax": 86
           },
           {
             "band": "15-30",
             "n": 16,
-            "trueOverallMean": 64.3,
+            "trueOverallMean": 64.6,
             "trueOverallMin": 60,
             "trueOverallMax": 68,
-            "potentialMean": 77,
+            "potentialMean": 76.9,
             "potentialMin": 70,
             "potentialMax": 83
           },
@@ -82,132 +82,152 @@
             "trueOverallMean": 62,
             "trueOverallMin": 60,
             "trueOverallMax": 67,
-            "potentialMean": 73,
-            "potentialMin": 67,
+            "potentialMean": 72.8,
+            "potentialMin": 68,
             "potentialMax": 79
           }
         ],
         "undrafted": {
           "n": 10,
-          "trueOverallMean": 60.8,
-          "potentialMean": 70.5
+          "trueOverallMean": 60.9,
+          "potentialMean": 71.2
         },
         "scoutError": {
-          "meanAbsError": 2.2,
+          "meanAbsError": 2.1,
           "byExposure": [
             {
               "exposure": "high",
-              "n": 42,
+              "n": 39,
               "meanAbsError": 2
             },
             {
               "exposure": "medium",
-              "n": 17,
-              "meanAbsError": 2.3
+              "n": 19,
+              "meanAbsError": 2.4
             },
             {
               "exposure": "low",
-              "n": 1,
-              "meanAbsError": 5
+              "n": 2,
+              "meanAbsError": 2.5
             }
           ],
-          "overestimated": 4,
+          "overestimated": 5,
           "underestimated": 4,
           "threshold": 5
         },
         "aiPickSanity": {
-          "meanPickDistance": 7.1,
-          "top5MeanDistance": 7,
+          "meanPickDistance": 8.8,
+          "top5MeanDistance": 7.8,
           "perTeam": [
-            {
-              "teamId": "CLE",
-              "picks": 1,
-              "meanDistance": 26
-            },
-            {
-              "teamId": "BKN",
-              "picks": 4,
-              "meanDistance": 16.3
-            },
             {
               "teamId": "LAC",
               "picks": 1,
-              "meanDistance": 15
+              "meanDistance": 43
             },
             {
-              "teamId": "MEM",
-              "picks": 3,
-              "meanDistance": 14.7
-            },
-            {
-              "teamId": "IND",
+              "teamId": "CLE",
               "picks": 1,
-              "meanDistance": 12
+              "meanDistance": 27
             },
             {
-              "teamId": "NOP",
-              "picks": 3,
-              "meanDistance": 11.3
+              "teamId": "MIA",
+              "picks": 2,
+              "meanDistance": 18.5
             },
             {
-              "teamId": "OKC",
-              "picks": 4,
-              "meanDistance": 10.5
+              "teamId": "DET",
+              "picks": 1,
+              "meanDistance": 17
             },
             {
               "teamId": "SAC",
+              "picks": 3,
+              "meanDistance": 15.3
+            },
+            {
+              "teamId": "MEM",
               "picks": 4,
-              "meanDistance": 10.3
+              "meanDistance": 14.5
             },
             {
-              "teamId": "TOR",
-              "picks": 2,
-              "meanDistance": 10
-            },
-            {
-              "teamId": "ATL",
+              "teamId": "DAL",
               "picks": 1,
-              "meanDistance": 9
+              "meanDistance": 14
             },
             {
               "teamId": "PHX",
               "picks": 1,
-              "meanDistance": 8
+              "meanDistance": 13
             },
             {
-              "teamId": "HOU",
-              "picks": 1,
-              "meanDistance": 6
-            },
-            {
-              "teamId": "PHI",
+              "teamId": "NOP",
               "picks": 2,
-              "meanDistance": 5.5
+              "meanDistance": 12
+            },
+            {
+              "teamId": "UTA",
+              "picks": 2,
+              "meanDistance": 11.5
+            },
+            {
+              "teamId": "OKC",
+              "picks": 4,
+              "meanDistance": 10.3
             },
             {
               "teamId": "POR",
               "picks": 2,
-              "meanDistance": 5.5
+              "meanDistance": 9
             },
             {
-              "teamId": "CHI",
-              "picks": 2,
-              "meanDistance": 5
+              "teamId": "IND",
+              "picks": 3,
+              "meanDistance": 8.7
             },
             {
-              "teamId": "DAL",
+              "teamId": "ATL",
               "picks": 2,
-              "meanDistance": 5
+              "meanDistance": 8
+            },
+            {
+              "teamId": "CHA",
+              "picks": 3,
+              "meanDistance": 7
+            },
+            {
+              "teamId": "HOU",
+              "picks": 2,
+              "meanDistance": 6
+            },
+            {
+              "teamId": "TOR",
+              "picks": 1,
+              "meanDistance": 6
             },
             {
               "teamId": "BOS",
               "picks": 3,
-              "meanDistance": 4
+              "meanDistance": 5.3
             },
             {
-              "teamId": "ORL",
+              "teamId": "BKN",
+              "picks": 4,
+              "meanDistance": 5
+            },
+            {
+              "teamId": "MIL",
               "picks": 2,
-              "meanDistance": 4
+              "meanDistance": 4.5
+            },
+            {
+              "teamId": "MIN",
+              "picks": 2,
+              "meanDistance": 4.5
+            },
+            {
+              "teamId": "PHI",
+              "picks": 2,
+              "meanDistance": 4.5
             },
             {
               "teamId": "LAL",
@@ -215,19 +235,9 @@
               "meanDistance": 4
             },
             {
-              "teamId": "MIL",
-              "picks": 3,
-              "meanDistance": 3.3
-            },
-            {
-              "teamId": "MIA",
-              "picks": 1,
-              "meanDistance": 3
-            },
-            {
-              "teamId": "CHA",
-              "picks": 4,
-              "meanDistance": 2.8
+              "teamId": "CHI",
+              "picks": 2,
+              "meanDistance": 2.5
             },
             {
               "teamId": "SAS",
@@ -240,19 +250,9 @@
               "meanDistance": 2
             },
             {
-              "teamId": "UTA",
+              "teamId": "ORL",
               "picks": 4,
-              "meanDistance": 1.8
-            },
-            {
-              "teamId": "GSW",
-              "picks": 2,
-              "meanDistance": 0.5
-            },
-            {
-              "teamId": "MIN",
-              "picks": 1,
-              "meanDistance": 0
+              "meanDistance": 1.5
             },
             {
               "teamId": "WAS",
@@ -260,37 +260,37 @@
               "meanDistance": 0
             },
             {
-              "teamId": "DET",
+              "teamId": "GSW",
               "picks": 1,
               "meanDistance": 0
             }
           ],
           "worstTeams": [
             {
-              "teamId": "CLE",
-              "picks": 1,
-              "meanDistance": 26
-            },
-            {
-              "teamId": "BKN",
-              "picks": 4,
-              "meanDistance": 16.3
-            },
-            {
               "teamId": "LAC",
               "picks": 1,
-              "meanDistance": 15
+              "meanDistance": 43
+            },
+            {
+              "teamId": "CLE",
+              "picks": 1,
+              "meanDistance": 27
+            },
+            {
+              "teamId": "MIA",
+              "picks": 2,
+              "meanDistance": 18.5
             }
           ]
         },
         "lottery": {
           "firstPickSeed": 5,
-          "firstPickTeamId": "IND",
+          "firstPickTeamId": "BOS",
           "topFourTeamIds": [
-            "IND",
-            "NOP",
+            "BOS",
             "MEM",
-            "GSW"
+            "BKN",
+            "MIA"
           ]
         },
         "rookieContracts": {
@@ -313,49 +313,47 @@
         "violations": 0
       },
       "offseason": {
-        "signed": 178,
-        "fillSigned": 20,
+        "signed": 181,
+        "fillSigned": 19,
         "shortfallDistributed": [],
         "shortfallStillBelow": [],
         "starRetention": {
-          "expiring": 17,
-          "retained": 15,
-          "left": 2
+          "expiring": 12,
+          "retained": 9,
+          "left": 3
         },
         "violations": [],
         "gateOk": true
       },
       "trades": {
-        "inSeason": 17,
-        "offseason": 1,
+        "inSeason": 15,
+        "offseason": 0,
         "validationsFailed": 0
       },
-      "waiverClaims": 13,
-      "saveMB": 2.29
+      "waiverClaims": 15,
+      "saveMB": 2.43
     },
     {
       "season": 2027,
       "seed": 2,
-      "champion": "OKC",
-      "seconds": 40.5,
+      "champion": "LAL",
+      "seconds": 159.5,
       "cap": 176508000,
       "taxLine": 214458000,
       "minLine": 158857000,
       "overTaxTeams": [
         "CLE",
-        "DET",
-        "MIA",
         "NYK",
         "ORL",
         "PHI",
         "TOR",
+        "WAS",
         "DEN",
         "LAL",
         "MIN",
         "OKC",
         "POR",
-        "SAS",
-        "UTA"
+        "SAS"
       ],
       "belowFloorTeams": [],
       "draft": {
@@ -368,66 +366,66 @@
           {
             "band": "1-5",
             "n": 5,
-            "trueOverallMean": 68.6,
-            "trueOverallMin": 66,
-            "trueOverallMax": 72,
-            "potentialMean": 83.8,
-            "potentialMin": 80,
+            "trueOverallMean": 70.4,
+            "trueOverallMin": 67,
+            "trueOverallMax": 73,
+            "potentialMean": 82.2,
+            "potentialMin": 76,
             "potentialMax": 87
           },
           {
             "band": "6-14",
             "n": 9,
-            "trueOverallMean": 67.4,
-            "trueOverallMin": 60,
-            "trueOverallMax": 73,
-            "potentialMean": 77.9,
-            "potentialMin": 72,
-            "potentialMax": 82
+            "trueOverallMean": 67.6,
+            "trueOverallMin": 63,
+            "trueOverallMax": 71,
+            "potentialMean": 78.7,
+            "potentialMin": 74,
+            "potentialMax": 83
           },
           {
             "band": "15-30",
             "n": 16,
-            "trueOverallMean": 64.9,
+            "trueOverallMean": 64.1,
             "trueOverallMin": 60,
             "trueOverallMax": 70,
-            "potentialMean": 75.1,
+            "potentialMean": 75.5,
             "potentialMin": 71,
-            "potentialMax": 79
+            "potentialMax": 81
           },
           {
             "band": "round2",
             "n": 30,
-            "trueOverallMean": 61,
+            "trueOverallMean": 61.3,
             "trueOverallMin": 60,
             "trueOverallMax": 67,
-            "potentialMean": 73.2,
+            "potentialMean": 73,
             "potentialMin": 67,
             "potentialMax": 78
           }
         ],
         "undrafted": {
           "n": 10,
-          "trueOverallMean": 60.8,
+          "trueOverallMean": 60.2,
           "potentialMean": 70.5
         },
         "scoutError": {
-          "meanAbsError": 2.5,
+          "meanAbsError": 2.6,
           "byExposure": [
             {
               "exposure": "high",
-              "n": 30,
+              "n": 29,
               "meanAbsError": 2.6
             },
             {
               "exposure": "medium",
-              "n": 24,
-              "meanAbsError": 2.6
+              "n": 26,
+              "meanAbsError": 2.9
             },
             {
               "exposure": "low",
-              "n": 6,
-              "meanAbsError": 1.8
+              "n": 5,
+              "meanAbsError": 1.6
             }
           ],
           "overestimated": 8,
@@ -435,181 +433,181 @@
           "threshold": 5
         },
         "aiPickSanity": {
-          "meanPickDistance": 8.7,
-          "top5MeanDistance": 7.8,
+          "meanPickDistance": 7.2,
+          "top5MeanDistance": 4,
           "perTeam": [
             {
-              "teamId": "DAL",
+              "teamId": "CLE",
               "picks": 1,
-              "meanDistance": 36
-            },
-            {
-              "teamId": "TOR",
-              "picks": 1,
-              "meanDistance": 33
+              "meanDistance": 26
             },
             {
               "teamId": "PHX",
               "picks": 2,
-              "meanDistance": 30.5
-            },
-            {
-              "teamId": "IND",
-              "picks": 2,
-              "meanDistance": 19
-            },
-            {
-              "teamId": "MEM",
-              "picks": 1,
-              "meanDistance": 16
-            },
-            {
-              "teamId": "LAC",
-              "picks": 4,
-              "meanDistance": 14
-            },
-            {
-              "teamId": "SAS",
-              "picks": 3,
-              "meanDistance": 14
-            },
-            {
-              "teamId": "BOS",
-              "picks": 2,
-              "meanDistance": 10
-            },
-            {
-              "teamId": "MIL",
-              "picks": 2,
-              "meanDistance": 9
-            },
-            {
-              "teamId": "BKN",
-              "picks": 3,
-              "meanDistance": 8
-            },
-            {
-              "teamId": "CHA",
-              "picks": 5,
-              "meanDistance": 7.8
-            },
-            {
-              "teamId": "SAC",
-              "picks": 4,
-              "meanDistance": 7
-            },
-            {
-              "teamId": "LAL",
-              "picks": 2,
-              "meanDistance": 6.5
-            },
-            {
-              "teamId": "OKC",
-              "picks": 2,
-              "meanDistance": 6.5
-            },
-            {
-              "teamId": "WAS",
-              "picks": 2,
-              "meanDistance": 6
-            },
-            {
-              "teamId": "ATL",
-              "picks": 1,
-              "meanDistance": 6
-            },
-            {
-              "teamId": "CHI",
-              "picks": 2,
-              "meanDistance": 5
-            },
-            {
-              "teamId": "UTA",
-              "picks": 2,
-              "meanDistance": 5
-            },
-            {
-              "teamId": "MIA",
-              "picks": 2,
-              "meanDistance": 4.5
-            },
-            {
-              "teamId": "PHI",
-              "picks": 3,
-              "meanDistance": 3.7
-            },
-            {
-              "teamId": "DET",
-              "picks": 2,
-              "meanDistance": 3.5
-            },
-            {
-              "teamId": "GSW",
-              "picks": 2,
-              "meanDistance": 3
-            },
-            {
-              "teamId": "HOU",
-              "picks": 1,
-              "meanDistance": 3
-            },
-            {
-              "teamId": "DEN",
-              "picks": 1,
-              "meanDistance": 2
+              "meanDistance": 25
             },
             {
               "teamId": "MIN",
               "picks": 1,
-              "meanDistance": 2
+              "meanDistance": 20
+            },
+            {
+              "teamId": "IND",
+              "picks": 2,
+              "meanDistance": 17
+            },
+            {
+              "teamId": "SAS",
+              "picks": 3,
+              "meanDistance": 13.3
             },
             {
               "teamId": "POR",
               "picks": 4,
-              "meanDistance": 1.3
+              "meanDistance": 10.5
+            },
+            {
+              "teamId": "DEN",
+              "picks": 2,
+              "meanDistance": 10
+            },
+            {
+              "teamId": "BKN",
+              "picks": 4,
+              "meanDistance": 9.3
+            },
+            {
+              "teamId": "GSW",
+              "picks": 2,
+              "meanDistance": 9
+            },
+            {
+              "teamId": "MIA",
+              "picks": 1,
+              "meanDistance": 9
+            },
+            {
+              "teamId": "MEM",
+              "picks": 2,
+              "meanDistance": 8
+            },
+            {
+              "teamId": "OKC",
+              "picks": 2,
+              "meanDistance": 7
+            },
+            {
+              "teamId": "LAC",
+              "picks": 3,
+              "meanDistance": 6.7
+            },
+            {
+              "teamId": "MIL",
+              "picks": 2,
+              "meanDistance": 5.5
+            },
+            {
+              "teamId": "ATL",
+              "picks": 1,
+              "meanDistance": 5
+            },
+            {
+              "teamId": "SAC",
+              "picks": 3,
+              "meanDistance": 4
+            },
+            {
+              "teamId": "CHA",
+              "picks": 4,
+              "meanDistance": 4
+            },
+            {
+              "teamId": "NYK",
+              "picks": 2,
+              "meanDistance": 4
+            },
+            {
+              "teamId": "UTA",
+              "picks": 2,
+              "meanDistance": 4
+            },
+            {
+              "teamId": "DET",
+              "picks": 2,
+              "meanDistance": 3
+            },
+            {
+              "teamId": "PHI",
+              "picks": 3,
+              "meanDistance": 3
+            },
+            {
+              "teamId": "WAS",
+              "picks": 2,
+              "meanDistance": 2.5
+            },
+            {
+              "teamId": "LAL",
+              "picks": 2,
+              "meanDistance": 2
+            },
+            {
+              "teamId": "BOS",
+              "picks": 1,
+              "meanDistance": 1
+            },
+            {
+              "teamId": "CHI",
+              "picks": 2,
+              "meanDistance": 0.5
+            },
+            {
+              "teamId": "HOU",
+              "picks": 2,
+              "meanDistance": 0.5
+            },
+            {
+              "teamId": "DAL",
+              "picks": 1,
+              "meanDistance": 0
             },
             {
               "teamId": "NOP",
               "picks": 1,
-              "meanDistance": 1
+              "meanDistance": 0
             },
             {
-              "teamId": "NYK",
-              "picks": 1,
-              "meanDistance": 1
-            },
-            {
-              "teamId": "CLE",
+              "teamId": "TOR",
               "picks": 1,
               "meanDistance": 0
             }
           ],
           "worstTeams": [
             {
-              "teamId": "DAL",
+              "teamId": "CLE",
               "picks": 1,
-              "meanDistance": 36
-            },
-            {
-              "teamId": "TOR",
-              "picks": 1,
-              "meanDistance": 33
+              "meanDistance": 26
             },
             {
               "teamId": "PHX",
               "picks": 2,
-              "meanDistance": 30.5
+              "meanDistance": 25
+            },
+            {
+              "teamId": "MIN",
+              "picks": 1,
+              "meanDistance": 20
             }
           ]
         },
         "lottery": {
           "firstPickSeed": 10,
-          "firstPickTeamId": "GSW",
+          "firstPickTeamId": "CHI",
           "topFourTeamIds": [
-            "GSW",
+            "CHI",
+            "DAL",
             "NOP",
-            "WAS",
-            "MIL"
+            "IND"
           ]
         },
         "rookieContracts": {
@@ -617,8 +615,8 @@
           "round1Year1AvgPerTeamPctOfCap": 3.9,
           "round1FourYearTotal": 961666000,
           "round1Signed": 30,
-          "round2Signed": 29,
-          "rightsHeld": 1
+          "round2Signed": 28,
+          "rightsHeld": 2
         },
         "aiDraftDayTrades": 1,
         "restoredPicks": 0,
@@ -632,46 +630,42 @@
         "violations": 0
       },
       "offseason": {
-        "signed": 178,
-        "fillSigned": 35,
+        "signed": 174,
+        "fillSigned": 38,
         "shortfallDistributed": [],
         "shortfallStillBelow": [],
         "starRetention": {
-          "expiring": 16,
+          "expiring": 19,
           "retained": 16,
-          "left": 0
+          "left": 3
         },
         "violations": [],
         "gateOk": true
       },
       "trades": {
-        "inSeason": 16,
-        "offseason": 2,
+        "inSeason": 13,
+        "offseason": 0,
         "validationsFailed": 0
       },
-      "waiverClaims": 10,
-      "saveMB": 2.84
+      "waiverClaims": 14,
+      "saveMB": 3.08
     },
     {
       "season": 2028,
       "seed": 3,
-      "champion": "OKC",
-      "seconds": 34.8,
+      "champion": "LAL",
+      "seconds": 110.4,
       "cap": 188864000,
       "taxLine": 229470000,
       "minLine": 169978000,
       "overTaxTeams": [
+        "ATL",
         "CLE",
-        "DET",
-        "MIA",
         "NYK",
         "PHI",
-        "TOR",
-        "DEN",
-        "HOU",
-        "MEM",
+        "GSW",
+        "LAL",
         "MIN",
-        "OKC",
         "POR",
         "SAS"
       ],
@@ -685,259 +679,259 @@
         "bands": [
           {
             "band": "1-5",
-            "n": 4,
-            "trueOverallMean": 67.5,
-            "trueOverallMin": 66,
-            "trueOverallMax": 68,
-            "potentialMean": 85,
-            "potentialMin": 79,
+            "n": 5,
+            "trueOverallMean": 67.2,
+            "trueOverallMin": 62,
+            "trueOverallMax": 70,
+            "potentialMean": 84.2,
+            "potentialMin": 77,
             "potentialMax": 88
           },
           {
             "band": "6-14",
             "n": 9,
-            "trueOverallMean": 66.6,
+            "trueOverallMean": 66.7,
             "trueOverallMin": 62,
             "trueOverallMax": 71,
-            "potentialMean": 79.3,
+            "potentialMean": 79,
             "potentialMin": 73,
             "potentialMax": 83
           },
           {
             "band": "15-30",
-            "n": 16,
-            "trueOverallMean": 62.8,
+            "n": 15,
+            "trueOverallMean": 62.7,
             "trueOverallMin": 60,
-            "trueOverallMax": 67,
-            "potentialMean": 77.2,
+            "trueOverallMax": 68,
+            "potentialMean": 76.2,
             "potentialMin": 72,
-            "potentialMax": 83
+            "potentialMax": 81
           },
           {
             "band": "round2",
             "n": 30,
             "trueOverallMean": 60.7,
             "trueOverallMin": 60,
-            "trueOverallMax": 64,
-            "potentialMean": 72.2,
+            "trueOverallMax": 63,
+            "potentialMean": 72.6,
             "potentialMin": 65,
-            "potentialMax": 79
+            "potentialMax": 82
           }
         ],
         "undrafted": {
           "n": 11,
-          "trueOverallMean": 60.3,
-          "potentialMean": 68.5
+          "trueOverallMean": 60.1,
+          "potentialMean": 68.6
         },
         "scoutError": {
-          "meanAbsError": 2.3,
+          "meanAbsError": 2.2,
           "byExposure": [
             {
               "exposure": "high",
-              "n": 35,
-              "meanAbsError": 2.6
+              "n": 33,
+              "meanAbsError": 2.5
             },
             {
               "exposure": "medium",
-              "n": 20,
-              "meanAbsError": 1.9
+              "n": 22,
+              "meanAbsError": 2
             },
             {
               "exposure": "low",
               "n": 4,
-              "meanAbsError": 1.5
+              "meanAbsError": 1
             }
           ],
-          "overestimated": 4,
+          "overestimated": 3,
           "underestimated": 4,
           "threshold": 5
         },
         "aiPickSanity": {
-          "meanPickDistance": 8.6,
-          "top5MeanDistance": 5.3,
+          "meanPickDistance": 8.2,
+          "top5MeanDistance": 7.2,
           "perTeam": [
-            {
-              "teamId": "POR",
-              "picks": 1,
-              "meanDistance": 33
-            },
-            {
-              "teamId": "LAC",
-              "picks": 1,
-              "meanDistance": 23
-            },
-            {
-              "teamId": "ATL",
-              "picks": 2,
-              "meanDistance": 18
-            },
             {
               "teamId": "DET",
               "picks": 2,
-              "meanDistance": 18
-            },
-            {
-              "teamId": "BOS",
-              "picks": 1,
-              "meanDistance": 17
-            },
-            {
-              "teamId": "PHX",
-              "picks": 2,
-              "meanDistance": 14
-            },
-            {
-              "teamId": "TOR",
-              "picks": 2,
-              "meanDistance": 14
-            },
-            {
-              "teamId": "BKN",
-              "picks": 5,
-              "meanDistance": 13
-            },
-            {
-              "teamId": "WAS",
-              "picks": 3,
-              "meanDistance": 12.7
-            },
-            {
-              "teamId": "CHA",
-              "picks": 3,
-              "meanDistance": 10.3
-            },
-            {
-              "teamId": "SAS",
-              "picks": 3,
-              "meanDistance": 10
-            },
-            {
-              "teamId": "NOP",
-              "picks": 1,
-              "meanDistance": 9
-            },
-            {
-              "teamId": "IND",
-              "picks": 1,
-              "meanDistance": 7
-            },
-            {
-              "teamId": "NYK",
-              "picks": 3,
-              "meanDistance": 7
-            },
-            {
-              "teamId": "MIL",
-              "picks": 5,
-              "meanDistance": 6.4
-            },
-            {
-              "teamId": "DAL",
-              "picks": 3,
-              "meanDistance": 6.3
-            },
-            {
-              "teamId": "MIN",
-              "picks": 2,
-              "meanDistance": 5.5
-            },
-            {
-              "teamId": "HOU",
-              "picks": 1,
-              "meanDistance": 5
-            },
-            {
-              "teamId": "ORL",
-              "picks": 2,
-              "meanDistance": 4.5
-            },
-            {
-              "teamId": "MIA",
-              "picks": 2,
-              "meanDistance": 4.5
-            },
-            {
-              "teamId": "UTA",
-              "picks": 2,
-              "meanDistance": 3.5
+              "meanDistance": 27
             },
             {
               "teamId": "SAC",
               "picks": 1,
-              "meanDistance": 3
-            },
-            {
-              "teamId": "MEM",
-              "picks": 4,
-              "meanDistance": 2
+              "meanDistance": 26
             },
             {
               "teamId": "PHI",
+              "picks": 2,
+              "meanDistance": 20
+            },
+            {
+              "teamId": "BOS",
+              "picks": 1,
+              "meanDistance": 18
+            },
+            {
+              "teamId": "TOR",
+              "picks": 2,
+              "meanDistance": 15.5
+            },
+            {
+              "teamId": "ATL",
+              "picks": 2,
+              "meanDistance": 14.5
+            },
+            {
+              "teamId": "MIN",
+              "picks": 3,
+              "meanDistance": 12.7
+            },
+            {
+              "teamId": "IND",
+              "picks": 1,
+              "meanDistance": 12
+            },
+            {
+              "teamId": "HOU",
+              "picks": 1,
+              "meanDistance": 10
+            },
+            {
+              "teamId": "SAS",
+              "picks": 3,
+              "meanDistance": 9.3
+            },
+            {
+              "teamId": "OKC",
+              "picks": 4,
+              "meanDistance": 9
+            },
+            {
+              "teamId": "NYK",
+              "picks": 3,
+              "meanDistance": 7.3
+            },
+            {
+              "teamId": "BKN",
+              "picks": 7,
+              "meanDistance": 7.1
+            },
+            {
+              "teamId": "WAS",
+              "picks": 3,
+              "meanDistance": 6.7
+            },
+            {
+              "teamId": "MIA",
+              "picks": 1,
+              "meanDistance": 6
+            },
+            {
+              "teamId": "MIL",
+              "picks": 4,
+              "meanDistance": 5.5
+            },
+            {
+              "teamId": "PHX",
+              "picks": 2,
+              "meanDistance": 4
+            },
+            {
+              "teamId": "NOP",
+              "picks": 1,
+              "meanDistance": 4
+            },
+            {
+              "teamId": "DAL",
+              "picks": 3,
+              "meanDistance": 3
+            },
+            {
+              "teamId": "UTA",
+              "picks": 3,
+              "meanDistance": 2.7
+            },
+            {
+              "teamId": "LAC",
               "picks": 1,
               "meanDistance": 2
             },
             {
-              "teamId": "CHI",
-              "picks": 2,
-              "meanDistance": 1.5
+              "teamId": "MEM",
+              "picks": 1,
+              "meanDistance": 2
             },
             {
               "teamId": "GSW",
               "picks": 1,
-              "meanDistance": 0
+              "meanDistance": 2
+            },
+            {
+              "teamId": "ORL",
+              "picks": 2,
+              "meanDistance": 1
+            },
+            {
+              "teamId": "POR",
+              "picks": 1,
+              "meanDistance": 1
             },
             {
               "teamId": "CLE",
               "picks": 1,
+              "meanDistance": 1
+            },
+            {
+              "teamId": "CHI",
+              "picks": 2,
               "meanDistance": 0
             },
             {
-              "teamId": "OKC",
-              "picks": 2,
+              "teamId": "CHA",
+              "picks": 1,
               "meanDistance": 0
             }
           ],
           "worstTeams": [
             {
-              "teamId": "POR",
-              "picks": 1,
-              "meanDistance": 33
-            },
-            {
-              "teamId": "LAC",
-              "picks": 1,
-              "meanDistance": 23
-            },
-            {
-              "teamId": "ATL",
+              "teamId": "DET",
               "picks": 2,
-              "meanDistance": 18
+              "meanDistance": 27
+            },
+            {
+              "teamId": "SAC",
+              "picks": 1,
+              "meanDistance": 26
+            },
+            {
+              "teamId": "PHI",
+              "picks": 2,
+              "meanDistance": 20
             }
           ]
         },
         "lottery": {
           "firstPickSeed": 4,
-          "firstPickTeamId": "MIL",
+          "firstPickTeamId": "NYK",
           "topFourTeamIds": [
-            "MIL",
-            "IND",
-            "WAS",
-            "SAC"
+            "NYK",
+            "SAC",
+            "LAC",
+            "MEM"
           ]
         },
         "rookieContracts": {
-          "round1Year1Total": 202741000,
-          "round1Year1AvgPerTeamPctOfCap": 3.7,
-          "round1FourYearTotal": 955618000,
+          "round1Year1Total": 213690000,
+          "round1Year1AvgPerTeamPctOfCap": 3.9,
+          "round1FourYearTotal": 1003726000,
           "round1Signed": 29,
           "round2Signed": 29,
-          "rightsHeld": 1
+          "rightsHeld": 0
         },
         "aiDraftDayTrades": 2,
         "restoredPicks": 0,
         "lostPicks": 0,
         "settleActions": 62,
-        "slotDuplicates": 1
+        "slotDuplicates": 2
       },
       "rosterDaily": {
         "daysChecked": 170,
@@ -945,43 +939,41 @@
         "violations": 0
       },
       "offseason": {
-        "signed": 191,
-        "fillSigned": 39,
+        "signed": 180,
+        "fillSigned": 42,
         "shortfallDistributed": [],
         "shortfallStillBelow": [],
         "starRetention": {
-          "expiring": 12,
-          "retained": 11,
+          "expiring": 16,
+          "retained": 15,
           "left": 1
         },
         "violations": [],
         "gateOk": true
       },
       "trades": {
-        "inSeason": 8,
+        "inSeason": 10,
         "offseason": 0,
         "validationsFailed": 0
       },
       "waiverClaims": 13,
-      "saveMB": 3.41
+      "saveMB": 3.76
     },
     {
       "season": 2029,
       "seed": 4,
-      "champion": "TOR",
-      "seconds": 50.2,
+      "champion": "LAL",
+      "seconds": 175.3,
       "cap": 202084000,
       "taxLine": 245533000,
       "minLine": 181876000,
       "overTaxTeams": [
         "ATL",
-        "DET",
-        "ORL",
-        "PHI",
-        "DEN",
-        "MIN",
-        "OKC",
-        "POR"
+        "CHA",
+        "CHI",
+        "CLE",
+        "LAL",
+        "OKC"
       ],
       "belowFloorTeams": [],
       "draft": {
@@ -993,40 +985,40 @@
         "bands": [
           {
             "band": "1-5",
-            "n": 5,
-            "trueOverallMean": 71.4,
+            "n": 4,
+            "trueOverallMean": 72,
             "trueOverallMin": 71,
-            "trueOverallMax": 72,
-            "potentialMean": 83.4,
+            "trueOverallMax": 73,
+            "potentialMean": 82.5,
             "potentialMin": 77,
             "potentialMax": 90
           },
           {
             "band": "6-14",
-            "n": 8,
-            "trueOverallMean": 69.8,
+            "n": 9,
+            "trueOverallMean": 68.8,
             "trueOverallMin": 66,
-            "trueOverallMax": 73,
-            "potentialMean": 83.9,
-            "potentialMin": 80,
+            "trueOverallMax": 72,
+            "potentialMean": 83.4,
+            "potentialMin": 77,
             "potentialMax": 88
           },
           {
             "band": "15-30",
             "n": 16,
-            "trueOverallMean": 64.5,
+            "trueOverallMean": 65.4,
             "trueOverallMin": 60,
-            "trueOverallMax": 68,
-            "potentialMean": 77.4,
-            "potentialMin": 72,
+            "trueOverallMax": 71,
+            "potentialMean": 78.1,
+            "potentialMin": 73,
             "potentialMax": 83
           },
           {
             "band": "round2",
             "n": 30,
-            "trueOverallMean": 62,
+            "trueOverallMean": 61.8,
             "trueOverallMin": 60,
-            "trueOverallMax": 66,
+            "trueOverallMax": 67,
             "potentialMean": 73.3,
             "potentialMin": 67,
             "potentialMax": 78
@@ -1034,21 +1026,21 @@
         ],
         "undrafted": {
           "n": 11,
-          "trueOverallMean": 60.6,
-          "potentialMean": 70.7
+          "trueOverallMean": 60.7,
+          "potentialMean": 70.5
         },
         "scoutError": {
-          "meanAbsError": 2.7,
+          "meanAbsError": 2.6,
           "byExposure": [
             {
               "exposure": "high",
-              "n": 22,
-              "meanAbsError": 2.2
+              "n": 24,
+              "meanAbsError": 2.3
             },
             {
               "exposure": "medium",
-              "n": 24,
-              "meanAbsError": 3.1
+              "n": 22,
+              "meanAbsError": 3
             },
             {
               "exposure": "low",
@@ -1056,123 +1048,128 @@
               "meanAbsError": 2.8
             }
           ],
-          "overestimated": 6,
+          "overestimated": 5,
           "underestimated": 5,
           "threshold": 5
         },
         "aiPickSanity": {
-          "meanPickDistance": 7.9,
-          "top5MeanDistance": 3.6,
+          "meanPickDistance": 6.9,
+          "top5MeanDistance": 1.5,
           "perTeam": [
             {
-              "teamId": "PHI",
-              "picks": 2,
-              "meanDistance": 26.5
-            },
-            {
-              "teamId": "TOR",
+              "teamId": "ORL",
               "picks": 1,
               "meanDistance": 22
             },
             {
-              "teamId": "PHX",
-              "picks": 3,
-              "meanDistance": 21.7
-            },
-            {
-              "teamId": "NOP",
-              "picks": 3,
-              "meanDistance": 20.7
-            },
-            {
-              "teamId": "ATL",
-              "picks": 2,
-              "meanDistance": 17.5
-            },
-            {
-              "teamId": "CLE",
+              "teamId": "DET",
               "picks": 1,
               "meanDistance": 17
             },
             {
-              "teamId": "HOU",
-              "picks": 3,
-              "meanDistance": 9.3
-            },
-            {
-              "teamId": "GSW",
+              "teamId": "PHI",
               "picks": 2,
-              "meanDistance": 9
-            },
-            {
-              "teamId": "NYK",
-              "picks": 3,
-              "meanDistance": 7.3
-            },
-            {
-              "teamId": "MEM",
-              "picks": 3,
-              "meanDistance": 6
-            },
-            {
-              "teamId": "UTA",
-              "picks": 2,
-              "meanDistance": 6
-            },
-            {
-              "teamId": "CHI",
-              "picks": 2,
-              "meanDistance": 6
-            },
-            {
-              "teamId": "DAL",
-              "picks": 1,
-              "meanDistance": 5
-            },
-            {
-              "teamId": "SAC",
-              "picks": 2,
-              "meanDistance": 5
-            },
-            {
-              "teamId": "LAC",
-              "picks": 1,
-              "meanDistance": 5
-            },
-            {
-              "teamId": "OKC",
-              "picks": 1,
-              "meanDistance": 5
-            },
-            {
-              "teamId": "BKN",
-              "picks": 5,
-              "meanDistance": 4.8
+              "meanDistance": 13.5
             },
             {
               "teamId": "POR",
               "picks": 2,
-              "meanDistance": 4.5
+              "meanDistance": 13
             },
             {
-              "teamId": "WAS",
-              "picks": 1,
-              "meanDistance": 4
+              "teamId": "MEM",
+              "picks": 3,
+              "meanDistance": 12.7
             },
             {
-              "teamId": "ORL",
-              "picks": 4,
-              "meanDistance": 3.8
+              "teamId": "PHX",
+              "picks": 2,
+              "meanDistance": 12
+            },
+            {
+              "teamId": "BKN",
+              "picks": 5,
+              "meanDistance": 11.4
+            },
+            {
+              "teamId": "UTA",
+              "picks": 3,
+              "meanDistance": 8.7
+            },
+            {
+              "teamId": "OKC",
+              "picks": 3,
+              "meanDistance": 8
             },
             {
               "teamId": "IND",
               "picks": 2,
+              "meanDistance": 7.5
+            },
+            {
+              "teamId": "CHA",
+              "picks": 1,
+              "meanDistance": 7
+            },
+            {
+              "teamId": "SAC",
+              "picks": 2,
+              "meanDistance": 6.5
+            },
+            {
+              "teamId": "MIA",
+              "picks": 2,
+              "meanDistance": 6
+            },
+            {
+              "teamId": "NOP",
+              "picks": 2,
+              "meanDistance": 6
+            },
+            {
+              "teamId": "TOR",
+              "picks": 1,
+              "meanDistance": 6
+            },
+            {
+              "teamId": "MIN",
+              "picks": 1,
+              "meanDistance": 5
+            },
+            {
+              "teamId": "SAS",
+              "picks": 2,
+              "meanDistance": 5
+            },
+            {
+              "teamId": "NYK",
+              "picks": 3,
+              "meanDistance": 4.7
+            },
+            {
+              "teamId": "GSW",
+              "picks": 2,
+              "meanDistance": 4.5
+            },
+            {
+              "teamId": "BOS",
+              "picks": 2,
+              "meanDistance": 4.5
+            },
+            {
+              "teamId": "LAC",
+              "picks": 3,
+              "meanDistance": 4
+            },
+            {
+              "teamId": "CHI",
+              "picks": 2,
               "meanDistance": 3.5
             },
             {
-              "teamId": "DEN",
+              "teamId": "ATL",
               "picks": 2,
-              "meanDistance": 3
+              "meanDistance": 2.5
             },
             {
               "teamId": "LAL",
@@ -1180,82 +1177,77 @@
               "meanDistance": 2
             },
             {
-              "teamId": "CHA",
-              "picks": 2,
-              "meanDistance": 2
-            },
-            {
-              "teamId": "MIA",
+              "teamId": "DEN",
               "picks": 2,
               "meanDistance": 1.5
             },
             {
-              "teamId": "MIL",
+              "teamId": "HOU",
+              "picks": 2,
+              "meanDistance": 1.5
+            },
+            {
+              "teamId": "DAL",
               "picks": 1,
               "meanDistance": 1
             },
             {
-              "teamId": "DET",
-              "picks": 1,
-              "meanDistance": 1
-            },
-            {
-              "teamId": "SAS",
+              "teamId": "WAS",
               "picks": 2,
               "meanDistance": 0.5
             },
             {
-              "teamId": "BOS",
+              "teamId": "MIL",
               "picks": 1,
               "meanDistance": 0
             },
             {
-              "teamId": "MIN",
+              "teamId": "CLE",
               "picks": 1,
               "meanDistance": 0
             }
           ],
           "worstTeams": [
             {
-              "teamId": "PHI",
-              "picks": 2,
-              "meanDistance": 26.5
-            },
-            {
-              "teamId": "TOR",
+              "teamId": "ORL",
               "picks": 1,
               "meanDistance": 22
             },
             {
-              "teamId": "PHX",
-              "picks": 3,
-              "meanDistance": 21.7
+              "teamId": "DET",
+              "picks": 1,
+              "meanDistance": 17
+            },
+            {
+              "teamId": "PHI",
+              "picks": 2,
+              "meanDistance": 13.5
             }
           ]
         },
         "lottery": {
           "firstPickSeed": 4,
-          "firstPickTeamId": "MIL",
+          "firstPickTeamId": "NYK",
           "topFourTeamIds": [
-            "MIL",
-            "IND",
-            "GSW",
-            "DAL"
+            "NYK",
+            "WAS",
+            "LAC",
+            "MIL"
           ]
         },
         "rookieContracts": {
-          "round1Year1Total": 223716000,
-          "round1Year1AvgPerTeamPctOfCap": 3.8,
-          "round1FourYearTotal": 1053204000,
+          "round1Year1Total": 218698000,
+          "round1Year1AvgPerTeamPctOfCap": 3.7,
+          "round1FourYearTotal": 1030490000,
           "round1Signed": 29,
-          "round2Signed": 30,
-          "rightsHeld": 0
+          "round2Signed": 29,
+          "rightsHeld": 1
         },
         "aiDraftDayTrades": 1,
         "restoredPicks": 0,
         "lostPicks": 0,
-        "settleActions": 61,
-        "slotDuplicates": 1
+        "settleActions": 60,
+        "slotDuplicates": 0
       },
       "rosterDaily": {
         "daysChecked": 170,
@@ -1263,45 +1255,39 @@
         "violations": 0
       },
       "offseason": {
-        "signed": 203,
-        "fillSigned": 28,
+        "signed": 194,
+        "fillSigned": 38,
         "shortfallDistributed": [],
         "shortfallStillBelow": [],
         "starRetention": {
-          "expiring": 24,
-          "retained": 17,
-          "left": 7
+          "expiring": 19,
+          "retained": 16,
+          "left": 3
         },
         "violations": [],
         "gateOk": true
       },
       "trades": {
-        "inSeason": 13,
+        "inSeason": 17,
         "offseason": 0,
         "validationsFailed": 0
       },
       "waiverClaims": 14,
-      "saveMB": 3.95
+      "saveMB": 4.43
     },
     {
       "season": 2030,
       "seed": 5,
-      "champion": "PHI",
-      "seconds": 39.3,
+      "champion": "LAL",
+      "seconds": 82.6,
       "cap": 216230000,
       "taxLine": 262720000,
       "minLine": 194607000,
       "overTaxTeams": [
-        "ATL",
-        "CHI",
-        "CLE",
+        "BKN",
+        "CHA",
         "DET",
-        "PHI",
-        "TOR",
-        "MIN",
-        "OKC",
-        "POR",
-        "SAS"
+        "UTA"
       ],
       "belowFloorTeams": [],
       "draft": {
@@ -1313,259 +1299,254 @@
         "bands": [
           {
             "band": "1-5",
-            "n": 4,
-            "trueOverallMean": 65.5,
-            "trueOverallMin": 60,
+            "n": 5,
+            "trueOverallMean": 66.8,
+            "trueOverallMin": 65,
             "trueOverallMax": 69,
-            "potentialMean": 82.5,
-            "potentialMin": 80,
+            "potentialMean": 80.6,
+            "potentialMin": 78,
             "potentialMax": 84
           },
           {
             "band": "6-14",
-            "n": 9,
-            "trueOverallMean": 66.7,
-            "trueOverallMin": 64,
+            "n": 8,
+            "trueOverallMean": 66.4,
+            "trueOverallMin": 62,
             "trueOverallMax": 71,
-            "potentialMean": 78.9,
+            "potentialMean": 77.9,
             "potentialMin": 73,
-            "potentialMax": 84
+            "potentialMax": 83
           },
           {
             "band": "15-30",
             "n": 16,
-            "trueOverallMean": 63.1,
+            "trueOverallMean": 62.6,
             "trueOverallMin": 60,
             "trueOverallMax": 69,
-            "potentialMean": 75.7,
-            "potentialMin": 67,
-            "potentialMax": 81
+            "potentialMean": 77.4,
+            "potentialMin": 73,
+            "potentialMax": 84
           },
           {
             "band": "round2",
             "n": 30,
-            "trueOverallMean": 60.4,
+            "trueOverallMean": 60.6,
             "trueOverallMin": 60,
             "trueOverallMax": 64,
-            "potentialMean": 71.2,
+            "potentialMean": 71.1,
             "potentialMin": 65,
-            "potentialMax": 77
+            "potentialMax": 75
           }
         ],
         "undrafted": {
           "n": 11,
           "trueOverallMean": 60,
-          "potentialMean": 67.5
+          "potentialMean": 66.5
         },
         "scoutError": {
-          "meanAbsError": 2.3,
+          "meanAbsError": 2.2,
           "byExposure": [
             {
               "exposure": "high",
-              "n": 25,
-              "meanAbsError": 2.8
+              "n": 28,
+              "meanAbsError": 2.4
             },
             {
               "exposure": "medium",
-              "n": 23,
-              "meanAbsError": 2.2
+              "n": 22,
+              "meanAbsError": 2.3
             },
             {
               "exposure": "low",
-              "n": 11,
-              "meanAbsError": 1.5
+              "n": 9,
+              "meanAbsError": 1.1
             }
           ],
-          "overestimated": 3,
+          "overestimated": 2,
           "underestimated": 1,
           "threshold": 5
         },
         "aiPickSanity": {
-          "meanPickDistance": 6.1,
-          "top5MeanDistance": 14.3,
+          "meanPickDistance": 7.3,
+          "top5MeanDistance": 7.4,
           "perTeam": [
             {
-              "teamId": "IND",
-              "picks": 2,
-              "meanDistance": 31.5
-            },
-            {
-              "teamId": "UTA",
-              "picks": 3,
-              "meanDistance": 10.7
-            },
-            {
-              "teamId": "SAC",
-              "picks": 2,
-              "meanDistance": 10
-            },
-            {
-              "teamId": "LAL",
-              "picks": 1,
-              "meanDistance": 10
-            },
-            {
-              "teamId": "BKN",
-              "picks": 5,
-              "meanDistance": 9.6
-            },
-            {
-              "teamId": "MIL",
-              "picks": 2,
-              "meanDistance": 8
-            },
-            {
-              "teamId": "DEN",
-              "picks": 2,
-              "meanDistance": 7.5
-            },
-            {
-              "teamId": "LAC",
-              "picks": 2,
-              "meanDistance": 7.5
-            },
-            {
-              "teamId": "ORL",
-              "picks": 3,
-              "meanDistance": 7
-            },
-            {
-              "teamId": "TOR",
-              "picks": 2,
-              "meanDistance": 6.5
-            },
-            {
-              "teamId": "GSW",
-              "picks": 2,
-              "meanDistance": 5.5
-            },
-            {
-              "teamId": "CHI",
-              "picks": 4,
-              "meanDistance": 5.5
-            },
-            {
-              "teamId": "MIA",
-              "picks": 1,
-              "meanDistance": 5
-            },
-            {
-              "teamId": "CHA",
-              "picks": 3,
-              "meanDistance": 4.3
-            },
-            {
-              "teamId": "WAS",
-              "picks": 1,
-              "meanDistance": 4
-            },
-            {
-              "teamId": "OKC",
-              "picks": 4,
-              "meanDistance": 4
-            },
-            {
-              "teamId": "MIN",
-              "picks": 1,
-              "meanDistance": 4
-            },
-            {
-              "teamId": "HOU",
-              "picks": 2,
-              "meanDistance": 3.5
-            },
-            {
-              "teamId": "SAS",
-              "picks": 2,
-              "meanDistance": 2.5
-            },
-            {
               "teamId": "MEM",
-              "picks": 3,
-              "meanDistance": 2.3
-            },
-            {
-              "teamId": "NOP",
               "picks": 2,
-              "meanDistance": 1.5
-            },
-            {
-              "teamId": "BOS",
-              "picks": 4,
-              "meanDistance": 1.5
+              "meanDistance": 22
             },
             {
               "teamId": "DAL",
               "picks": 1,
-              "meanDistance": 1
+              "meanDistance": 19
             },
             {
-              "teamId": "DET",
+              "teamId": "CHI",
+              "picks": 3,
+              "meanDistance": 18.7
+            },
+            {
+              "teamId": "NOP",
+              "picks": 3,
+              "meanDistance": 16.3
+            },
+            {
+              "teamId": "DEN",
+              "picks": 3,
+              "meanDistance": 11.7
+            },
+            {
+              "teamId": "CHA",
+              "picks": 4,
+              "meanDistance": 10
+            },
+            {
+              "teamId": "TOR",
               "picks": 1,
-              "meanDistance": 1
+              "meanDistance": 10
+            },
+            {
+              "teamId": "MIA",
+              "picks": 1,
+              "meanDistance": 10
+            },
+            {
+              "teamId": "MIN",
+              "picks": 1,
+              "meanDistance": 10
+            },
+            {
+              "teamId": "MIL",
+              "picks": 2,
+              "meanDistance": 7.5
+            },
+            {
+              "teamId": "OKC",
+              "picks": 2,
+              "meanDistance": 7.5
+            },
+            {
+              "teamId": "SAC",
+              "picks": 2,
+              "meanDistance": 7
             },
             {
               "teamId": "CLE",
               "picks": 1,
-              "meanDistance": 1
+              "meanDistance": 7
             },
             {
-              "teamId": "POR",
+              "teamId": "BOS",
+              "picks": 4,
+              "meanDistance": 5.5
+            },
+            {
+              "teamId": "WAS",
               "picks": 1,
-              "meanDistance": 0
+              "meanDistance": 5
+            },
+            {
+              "teamId": "DET",
+              "picks": 1,
+              "meanDistance": 5
+            },
+            {
+              "teamId": "LAL",
+              "picks": 1,
+              "meanDistance": 5
             },
             {
               "teamId": "ATL",
-              "picks": 1,
-              "meanDistance": 0
+              "picks": 3,
+              "meanDistance": 4.7
             },
             {
-              "teamId": "PHI",
+              "teamId": "IND",
+              "picks": 3,
+              "meanDistance": 4.7
+            },
+            {
+              "teamId": "HOU",
+              "picks": 2,
+              "meanDistance": 4.5
+            },
+            {
+              "teamId": "ORL",
+              "picks": 4,
+              "meanDistance": 4
+            },
+            {
+              "teamId": "LAC",
+              "picks": 2,
+              "meanDistance": 2
+            },
+            {
+              "teamId": "UTA",
               "picks": 1,
+              "meanDistance": 2
+            },
+            {
+              "teamId": "BKN",
+              "picks": 4,
+              "meanDistance": 1.8
+            },
+            {
+              "teamId": "POR",
+              "picks": 2,
+              "meanDistance": 1.5
+            },
+            {
+              "teamId": "SAS",
+              "picks": 3,
+              "meanDistance": 0.7
+            },
+            {
+              "teamId": "GSW",
+              "picks": 2,
               "meanDistance": 0
             }
           ],
           "worstTeams": [
             {
-              "teamId": "IND",
+              "teamId": "MEM",
               "picks": 2,
-              "meanDistance": 31.5
+              "meanDistance": 22
             },
             {
-              "teamId": "UTA",
+              "teamId": "DAL",
+              "picks": 1,
+              "meanDistance": 19
+            },
+            {
+              "teamId": "CHI",
               "picks": 3,
-              "meanDistance": 10.7
-            },
-            {
-              "teamId": "SAC",
-              "picks": 2,
-              "meanDistance": 10
+              "meanDistance": 18.7
             }
           ]
         },
         "lottery": {
           "firstPickSeed": 9,
-          "firstPickTeamId": "WAS",
+          "firstPickTeamId": "DEN",
           "topFourTeamIds": [
-            "WAS",
-            "MIL",
-            "DAL",
-            "LAC"
+            "DEN",
+            "MIA",
+            "OKC",
+            "ATL"
           ]
         },
         "rookieContracts": {
-          "round1Year1Total": 235640000,
-          "round1Year1AvgPerTeamPctOfCap": 3.8,
-          "round1FourYearTotal": 1110025000,
+          "round1Year1Total": 241623000,
+          "round1Year1AvgPerTeamPctOfCap": 3.9,
+          "round1FourYearTotal": 1137104000,
           "round1Signed": 29,
-          "round2Signed": 28,
-          "rightsHeld": 2
+          "round2Signed": 29,
+          "rightsHeld": 1
         },
         "aiDraftDayTrades": 2,
         "restoredPicks": 0,
         "lostPicks": 0,
-        "settleActions": 61,
-        "slotDuplicates": 1
+        "settleActions": 60,
+        "slotDuplicates": 0
       },
       "rosterDaily": {
         "daysChecked": 170,
@@ -1573,44 +1554,36 @@
         "violations": 0
       },
       "offseason": {
-        "signed": 197,
-        "fillSigned": 37,
+        "signed": 194,
+        "fillSigned": 30,
         "shortfallDistributed": [],
         "shortfallStillBelow": [],
         "starRetention": {
-          "expiring": 20,
-          "retained": 18,
+          "expiring": 22,
+          "retained": 20,
           "left": 2
         },
         "violations": [],
         "gateOk": true
       },
       "trades": {
-        "inSeason": 10,
+        "inSeason": 12,
         "offseason": 0,
         "validationsFailed": 0
       },
-      "waiverClaims": 12,
-      "saveMB": 4.27
+      "waiverClaims": 17,
+      "saveMB": 4.85
     },
     {
       "season": 2031,
       "seed": 6,
-      "champion": "DEN",
-      "seconds": 53,
+      "champion": "LAL",
+      "seconds": 97.5,
       "cap": 231366000,
       "taxLine": 281111000,
       "minLine": 208229000,
       "overTaxTeams": [
-        "ATL",
-        "CLE",
-        "DET",
-        "PHI",
-        "TOR",
-        "HOU",
-        "MIN",
-        "OKC",
-        "POR"
+        "UTA"
       ],
       "belowFloorTeams": [],
       "draft": {
@@ -1623,41 +1596,41 @@
           {
             "band": "1-5",
             "n": 5,
-            "trueOverallMean": 68.8,
-            "trueOverallMin": 66,
-            "trueOverallMax": 72,
-            "potentialMean": 85,
-            "potentialMin": 82,
+            "trueOverallMean": 68.6,
+            "trueOverallMin": 65,
+            "trueOverallMax": 74,
+            "potentialMean": 85.4,
+            "potentialMin": 81,
             "potentialMax": 89
           },
           {
             "band": "6-14",
-            "n": 8,
-            "trueOverallMean": 69.1,
-            "trueOverallMin": 65,
-            "trueOverallMax": 74,
-            "potentialMean": 80.5,
-            "potentialMin": 75,
-            "potentialMax": 85
+            "n": 9,
+            "trueOverallMean": 68.3,
+            "trueOverallMin": 66,
+            "trueOverallMax": 72,
+            "potentialMean": 80.6,
+            "potentialMin": 77,
+            "potentialMax": 83
           },
           {
             "band": "15-30",
-            "n": 16,
-            "trueOverallMean": 65.6,
-            "trueOverallMin": 62,
-            "trueOverallMax": 68,
-            "potentialMean": 77.4,
-            "potentialMin": 69,
+            "n": 15,
+            "trueOverallMean": 65.4,
+            "trueOverallMin": 60,
+            "trueOverallMax": 70,
+            "potentialMean": 77.5,
+            "potentialMin": 73,
             "potentialMax": 83
           },
           {
             "band": "round2",
             "n": 30,
-            "trueOverallMean": 61.2,
+            "trueOverallMean": 61.5,
             "trueOverallMin": 60,
-            "trueOverallMax": 67,
-            "potentialMean": 73,
-            "potentialMin": 66,
+            "trueOverallMax": 68,
+            "potentialMean": 72.7,
+            "potentialMin": 65,
             "potentialMax": 79
           }
         ],
@@ -1667,22 +1640,22 @@
           "potentialMean": 69.3
         },
         "scoutError": {
-          "meanAbsError": 2.4,
+          "meanAbsError": 2.3,
           "byExposure": [
             {
               "exposure": "high",
-              "n": 20,
-              "meanAbsError": 2.3
+              "n": 18,
+              "meanAbsError": 2.1
             },
             {
               "exposure": "medium",
-              "n": 30,
+              "n": 32,
               "meanAbsError": 2.4
             },
             {
               "exposure": "low",
               "n": 9,
-              "meanAbsError": 2.6
+              "meanAbsError": 2.7
             }
           ],
           "overestimated": 3,
@@ -1690,196 +1663,191 @@
           "threshold": 5
         },
         "aiPickSanity": {
-          "meanPickDistance": 6.7,
-          "top5MeanDistance": 8,
+          "meanPickDistance": 7.6,
+          "top5MeanDistance": 10.4,
           "perTeam": [
             {
-              "teamId": "DEN",
+              "teamId": "HOU",
               "picks": 1,
-              "meanDistance": 27
-            },
-            {
-              "teamId": "DAL",
-              "picks": 1,
-              "meanDistance": 18
-            },
-            {
-              "teamId": "LAL",
-              "picks": 2,
-              "meanDistance": 16.5
-            },
-            {
-              "teamId": "GSW",
-              "picks": 1,
-              "meanDistance": 14
-            },
-            {
-              "teamId": "NYK",
-              "picks": 4,
-              "meanDistance": 12
-            },
-            {
-              "teamId": "MIA",
-              "picks": 1,
-              "meanDistance": 10
-            },
-            {
-              "teamId": "BKN",
-              "picks": 6,
-              "meanDistance": 9
-            },
-            {
-              "teamId": "MEM",
-              "picks": 2,
-              "meanDistance": 8
-            },
-            {
-              "teamId": "POR",
-              "picks": 1,
-              "meanDistance": 8
+              "meanDistance": 20
             },
             {
               "teamId": "PHX",
               "picks": 2,
-              "meanDistance": 8
+              "meanDistance": 15.5
             },
             {
-              "teamId": "HOU",
-              "picks": 2,
+              "teamId": "NYK",
+              "picks": 3,
+              "meanDistance": 15
+            },
+            {
+              "teamId": "MIA",
+              "picks": 1,
+              "meanDistance": 13
+            },
+            {
+              "teamId": "CHA",
+              "picks": 3,
+              "meanDistance": 13
+            },
+            {
+              "teamId": "MEM",
+              "picks": 3,
+              "meanDistance": 11.3
+            },
+            {
+              "teamId": "MIN",
+              "picks": 3,
+              "meanDistance": 11.3
+            },
+            {
+              "teamId": "UTA",
+              "picks": 4,
+              "meanDistance": 11.3
+            },
+            {
+              "teamId": "LAC",
+              "picks": 1,
+              "meanDistance": 9
+            },
+            {
+              "teamId": "CLE",
+              "picks": 1,
               "meanDistance": 7
             },
             {
-              "teamId": "OKC",
-              "picks": 3,
+              "teamId": "GSW",
+              "picks": 2,
               "meanDistance": 7
             },
             {
               "teamId": "DET",
-              "picks": 3,
-              "meanDistance": 6
-            },
-            {
-              "teamId": "UTA",
-              "picks": 3,
-              "meanDistance": 5.7
-            },
-            {
-              "teamId": "SAS",
-              "picks": 2,
-              "meanDistance": 5.5
+              "picks": 1,
+              "meanDistance": 7
             },
             {
               "teamId": "ORL",
               "picks": 3,
+              "meanDistance": 6.7
+            },
+            {
+              "teamId": "SAS",
+              "picks": 2,
+              "meanDistance": 6.5
+            },
+            {
+              "teamId": "BKN",
+              "picks": 6,
+              "meanDistance": 5.8
+            },
+            {
+              "teamId": "ATL",
+              "picks": 3,
+              "meanDistance": 5.3
+            },
+            {
+              "teamId": "SAC",
+              "picks": 1,
               "meanDistance": 5
             },
             {
-              "teamId": "MIN",
-              "picks": 2,
+              "teamId": "BOS",
+              "picks": 3,
               "meanDistance": 5
             },
             {
-              "teamId": "WAS",
-              "picks": 2,
+              "teamId": "DAL",
+              "picks": 1,
+              "meanDistance": 5
+            },
+            {
+              "teamId": "OKC",
+              "picks": 4,
+              "meanDistance": 4.8
+            },
+            {
+              "teamId": "MIL",
+              "picks": 1,
+              "meanDistance": 4
+            },
+            {
+              "teamId": "POR",
+              "picks": 1,
               "meanDistance": 4
             },
             {
               "teamId": "PHI",
               "picks": 2,
-              "meanDistance": 4
-            },
-            {
-              "teamId": "CHA",
-              "picks": 3,
-              "meanDistance": 3.7
-            },
-            {
-              "teamId": "SAC",
-              "picks": 1,
-              "meanDistance": 3
-            },
-            {
-              "teamId": "CLE",
-              "picks": 2,
-              "meanDistance": 2.5
-            },
-            {
-              "teamId": "ATL",
-              "picks": 1,
-              "meanDistance": 2
+              "meanDistance": 3.5
             },
             {
               "teamId": "NOP",
               "picks": 2,
-              "meanDistance": 1.5
-            },
-            {
-              "teamId": "IND",
-              "picks": 1,
-              "meanDistance": 1
-            },
-            {
-              "teamId": "MIL",
-              "picks": 1,
-              "meanDistance": 1
+              "meanDistance": 2.5
             },
             {
               "teamId": "TOR",
+              "picks": 1,
+              "meanDistance": 2
+            },
+            {
+              "teamId": "LAL",
               "picks": 2,
               "meanDistance": 1
+            },
+            {
+              "teamId": "WAS",
+              "picks": 1,
+              "meanDistance": 0
             },
             {
               "teamId": "CHI",
               "picks": 1,
               "meanDistance": 0
-            },
-            {
-              "teamId": "BOS",
-              "picks": 2,
-              "meanDistance": 0
             }
           ],
           "worstTeams": [
             {
-              "teamId": "DEN",
+              "teamId": "HOU",
               "picks": 1,
-              "meanDistance": 27
+              "meanDistance": 20
             },
             {
-              "teamId": "DAL",
-              "picks": 1,
-              "meanDistance": 18
-            },
-            {
-              "teamId": "LAL",
+              "teamId": "PHX",
               "picks": 2,
-              "meanDistance": 16.5
+              "meanDistance": 15.5
+            },
+            {
+              "teamId": "NYK",
+              "picks": 3,
+              "meanDistance": 15
             }
           ]
         },
         "lottery": {
           "firstPickSeed": 4,
-          "firstPickTeamId": "WAS",
+          "firstPickTeamId": "ATL",
           "topFourTeamIds": [
-            "WAS",
+            "ATL",
+            "CLE",
             "GSW",
-            "MEM",
-            "DAL"
+            "OKC"
           ]
         },
         "rookieContracts": {
-          "round1Year1Total": 258033000,
-          "round1Year1AvgPerTeamPctOfCap": 3.8,
-          "round1FourYearTotal": 1214406000,
+          "round1Year1Total": 263686000,
+          "round1Year1AvgPerTeamPctOfCap": 3.9,
+          "round1FourYearTotal": 1237520000,
           "round1Signed": 29,
-          "round2Signed": 28,
-          "rightsHeld": 2
+          "round2Signed": 30,
+          "rightsHeld": 0
         },
         "aiDraftDayTrades": 1,
         "restoredPicks": 0,
         "lostPicks": 0,
         "settleActions": 61,
-        "slotDuplicates": 1
+        "slotDuplicates": 2
       },
       "rosterDaily": {
         "daysChecked": 171,
@@ -1887,43 +1855,37 @@
         "violations": 0
       },
       "offseason": {
-        "signed": 180,
-        "fillSigned": 36,
+        "signed": 175,
+        "fillSigned": 53,
         "shortfallDistributed": [],
         "shortfallStillBelow": [],
         "starRetention": {
-          "expiring": 13,
-          "retained": 11,
+          "expiring": 16,
+          "retained": 14,
           "left": 2
         },
         "violations": [],
         "gateOk": true
       },
       "trades": {
-        "inSeason": 12,
-        "offseason": 1,
+        "inSeason": 17,
+        "offseason": 0,
         "validationsFailed": 0
       },
-      "waiverClaims": 11,
-      "saveMB": 4.56
+      "waiverClaims": 13,
+      "saveMB": 5.3
     },
     {
       "season": 2032,
       "seed": 7,
-      "champion": "CLE",
-      "seconds": 35,
+      "champion": "UTA",
+      "seconds": 181.7,
       "cap": 247562000,
       "taxLine": 300788000,
       "minLine": 222806000,
       "overTaxTeams": [
-        "ATL",
-        "CLE",
-        "DET",
-        "PHI",
-        "HOU",
-        "MIN",
-        "OKC",
-        "POR",
+        "DAL",
+        "LAC",
         "UTA"
       ],
       "belowFloorTeams": [],
@@ -1936,96 +1898,101 @@
         "bands": [
           {
             "band": "1-5",
-            "n": 4,
-            "trueOverallMean": 69.8,
-            "trueOverallMin": 64,
+            "n": 5,
+            "trueOverallMean": 71.4,
+            "trueOverallMin": 69,
             "trueOverallMax": 74,
-            "potentialMean": 86,
-            "potentialMin": 84,
+            "potentialMean": 84.2,
+            "potentialMin": 80,
             "potentialMax": 89
           },
           {
             "band": "6-14",
             "n": 9,
-            "trueOverallMean": 68.3,
-            "trueOverallMin": 65,
+            "trueOverallMean": 66.9,
+            "trueOverallMin": 62,
             "trueOverallMax": 72,
-            "potentialMean": 80.6,
-            "potentialMin": 74,
-            "potentialMax": 87
+            "potentialMean": 82.2,
+            "potentialMin": 78,
+            "potentialMax": 86
           },
           {
             "band": "15-30",
-            "n": 16,
-            "trueOverallMean": 65.6,
+            "n": 15,
+            "trueOverallMean": 66.1,
             "trueOverallMin": 61,
             "trueOverallMax": 69,
-            "potentialMean": 78.9,
-            "potentialMin": 74,
-            "potentialMax": 84
+            "potentialMean": 77.9,
+            "potentialMin": 73,
+            "potentialMax": 85
           },
           {
             "band": "round2",
             "n": 30,
-            "trueOverallMean": 62.9,
+            "trueOverallMean": 62.5,
             "trueOverallMin": 60,
             "trueOverallMax": 67,
-            "potentialMean": 73.9,
-            "potentialMin": 67,
-            "potentialMax": 79
+            "potentialMean": 73.7,
+            "potentialMin": 64,
+            "potentialMax": 81
           }
         ],
         "undrafted": {
           "n": 11,
-          "trueOverallMean": 60.4,
-          "potentialMean": 70
+          "trueOverallMean": 61,
+          "potentialMean": 70.7
         },
         "scoutError": {
-          "meanAbsError": 2.5,
+          "meanAbsError": 2.6,
           "byExposure": [
             {
               "exposure": "high",
-              "n": 26,
-              "meanAbsError": 2.2
+              "n": 27,
+              "meanAbsError": 2.5
             },
             {
               "exposure": "medium",
               "n": 27,
-              "meanAbsError": 2.7
+              "meanAbsError": 2.6
             },
             {
               "exposure": "low",
-              "n": 6,
-              "meanAbsError": 3.2
+              "n": 5,
+              "meanAbsError": 2.8
             }
           ],
-          "overestimated": 4,
-          "underestimated": 4,
+          "overestimated": 5,
+          "underestimated": 3,
           "threshold": 5
         },
         "aiPickSanity": {
-          "meanPickDistance": 6.8,
-          "top5MeanDistance": 9.8,
+          "meanPickDistance": 7.1,
+          "top5MeanDistance": 1.8,
           "perTeam": [
             {
-              "teamId": "SAC",
-              "picks": 2,
-              "meanDistance": 21
-            },
-            {
-              "teamId": "HOU",
-              "picks": 1,
-              "meanDistance": 19
-            },
-            {
-              "teamId": "ORL",
-              "picks": 2,
-              "meanDistance": 16.5
-            },
-            {
-              "teamId": "CHI",
-              "picks": 2,
+              "teamId": "SAS",
+              "picks": 3,
               "meanDistance": 15
+            },
+            {
+              "teamId": "DET",
+              "picks": 3,
+              "meanDistance": 15
+            },
+            {
+              "teamId": "OKC",
+              "picks": 2,
+              "meanDistance": 14.5
+            },
+            {
+              "teamId": "GSW",
+              "picks": 1,
+              "meanDistance": 13
+            },
+            {
+              "teamId": "ATL",
+              "picks": 4,
+              "meanDistance": 11
             },
             {
               "teamId": "TOR",
@@ -2033,93 +2000,83 @@
               "meanDistance": 11
             },
             {
-              "teamId": "CHA",
-              "picks": 4,
-              "meanDistance": 9.5
-            },
-            {
-              "teamId": "CLE",
-              "picks": 2,
-              "meanDistance": 8.5
-            },
-            {
-              "teamId": "DET",
-              "picks": 3,
-              "meanDistance": 8.3
-            },
-            {
-              "teamId": "WAS",
-              "picks": 2,
-              "meanDistance": 8
+              "teamId": "BOS",
+              "picks": 1,
+              "meanDistance": 10
             },
             {
               "teamId": "LAC",
               "picks": 2,
-              "meanDistance": 8
+              "meanDistance": 9.5
             },
             {
-              "teamId": "UTA",
-              "picks": 3,
-              "meanDistance": 7.3
+              "teamId": "MEM",
+              "picks": 4,
+              "meanDistance": 9
             },
             {
-              "teamId": "MIL",
-              "picks": 5,
+              "teamId": "DAL",
+              "picks": 1,
+              "meanDistance": 9
+            },
+            {
+              "teamId": "CHA",
+              "picks": 6,
               "meanDistance": 7
             },
             {
-              "teamId": "NOP",
+              "teamId": "BKN",
+              "picks": 2,
+              "meanDistance": 7
+            },
+            {
+              "teamId": "ORL",
               "picks": 2,
               "meanDistance": 7
             },
             {
               "teamId": "NYK",
-              "picks": 2,
-              "meanDistance": 6
+              "picks": 3,
+              "meanDistance": 5.7
             },
             {
-              "teamId": "IND",
+              "teamId": "PHX",
               "picks": 2,
-              "meanDistance": 5.5
+              "meanDistance": 5
             },
             {
-              "teamId": "OKC",
-              "picks": 2,
-              "meanDistance": 5.5
+              "teamId": "MIL",
+              "picks": 5,
+              "meanDistance": 4.4
             },
             {
               "teamId": "PHI",
               "picks": 1,
-              "meanDistance": 5
-            },
-            {
-              "teamId": "MIA",
-              "picks": 1,
               "meanDistance": 4
             },
             {
-              "teamId": "MEM",
-              "picks": 4,
-              "meanDistance": 3.8
-            },
-            {
-              "teamId": "BOS",
-              "picks": 2,
-              "meanDistance": 3.5
-            },
-            {
-              "teamId": "DAL",
-              "picks": 2,
-              "meanDistance": 2
-            },
-            {
-              "teamId": "SAS",
-              "picks": 1,
-              "meanDistance": 2
-            },
-            {
-              "teamId": "ATL",
+              "teamId": "UTA",
               "picks": 3,
+              "meanDistance": 4
+            },
+            {
+              "teamId": "HOU",
+              "picks": 3,
+              "meanDistance": 3.7
+            },
+            {
+              "teamId": "WAS",
+              "picks": 1,
+              "meanDistance": 3
+            },
+            {
+              "teamId": "CLE",
+              "picks": 1,
+              "meanDistance": 3
+            },
+            {
+              "teamId": "POR",
+              "picks": 1,
               "meanDistance": 2
             },
             {
@@ -2128,58 +2085,63 @@
               "meanDistance": 2
             },
             {
-              "teamId": "POR",
-              "picks": 2,
+              "teamId": "NOP",
+              "picks": 1,
               "meanDistance": 1
+            },
+            {
+              "teamId": "CHI",
+              "picks": 1,
+              "meanDistance": 1
+            },
+            {
+              "teamId": "SAC",
+              "picks": 1,
+              "meanDistance": 0
             },
             {
               "teamId": "DEN",
               "picks": 2,
-              "meanDistance": 0.5
-            },
-            {
-              "teamId": "BKN",
-              "picks": 2,
               "meanDistance": 0
             },
             {
-              "teamId": "GSW",
+              "teamId": "IND",
               "picks": 1,
               "meanDistance": 0
             }
           ],
           "worstTeams": [
             {
-              "teamId": "SAC",
-              "picks": 2,
-              "meanDistance": 21
+              "teamId": "SAS",
+              "picks": 3,
+              "meanDistance": 15
             },
             {
-              "teamId": "HOU",
-              "picks": 1,
-              "meanDistance": 19
+              "teamId": "DET",
+              "picks": 3,
+              "meanDistance": 15
             },
             {
-              "teamId": "ORL",
+              "teamId": "OKC",
               "picks": 2,
-              "meanDistance": 16.5
+              "meanDistance": 14.5
             }
           ]
         },
         "lottery": {
           "firstPickSeed": 1,
-          "firstPickTeamId": "BKN",
+          "firstPickTeamId": "NYK",
           "topFourTeamIds": [
-            "BKN",
-            "IND",
-            "LAC",
-            "SAC"
+            "NYK",
+            "ATL",
+            "MIL",
+            "MIN"
           ]
         },
         "rookieContracts": {
-          "round1Year1Total": 267915000,
-          "round1Year1AvgPerTeamPctOfCap": 3.7,
-          "round1FourYearTotal": 1262398000,
+          "round1Year1Total": 279368000,
+          "round1Year1AvgPerTeamPctOfCap": 3.9,
+          "round1FourYearTotal": 1312148000,
           "round1Signed": 29,
           "round2Signed": 30,
           "rightsHeld": 0
@@ -2187,8 +2149,8 @@
         "aiDraftDayTrades": 0,
         "restoredPicks": 0,
         "lostPicks": 0,
-        "settleActions": 61,
-        "slotDuplicates": 1
+        "settleActions": 60,
+        "slotDuplicates": 0
       },
       "rosterDaily": {
         "daysChecked": 170,
@@ -2196,45 +2158,45 @@
         "violations": 0
       },
       "offseason": {
-        "signed": 176,
-        "fillSigned": 39,
-        "shortfallDistributed": [],
+        "signed": 181,
+        "fillSigned": 48,
+        "shortfallDistributed": [
+          {
+            "teamId": "CHI",
+            "total": 11026167
+          },
+          {
+            "teamId": "NOP",
+            "total": 146263
+          }
+        ],
         "shortfallStillBelow": [],
         "starRetention": {
-          "expiring": 25,
-          "retained": 20,
-          "left": 5
+          "expiring": 16,
+          "retained": 13,
+          "left": 3
         },
         "violations": [],
         "gateOk": true
       },
       "trades": {
-        "inSeason": 9,
+        "inSeason": 11,
         "offseason": 0,
         "validationsFailed": 0
       },
-      "waiverClaims": 15,
-      "saveMB": 4.85
+      "waiverClaims": 11,
+      "saveMB": 5.69
     },
     {
       "season": 2033,
       "seed": 8,
-      "champion": "PHI",
-      "seconds": 24.8,
+      "champion": "CHI",
+      "seconds": 50.5,
       "cap": 264891000,
       "taxLine": 321844000,
       "minLine": 238402000,
       "overTaxTeams": [
-        "ATL",
-        "CLE",
-        "DET",
-        "PHI",
-        "TOR",
-        "HOU",
-        "MIN",
-        "OKC",
-        "POR",
-        "SAS"
+        "UTA"
       ],
       "belowFloorTeams": [],
       "draft": {
@@ -2247,32 +2209,32 @@
           {
             "band": "1-5",
             "n": 5,
-            "trueOverallMean": 72.4,
-            "trueOverallMin": 68,
+            "trueOverallMean": 70.6,
+            "trueOverallMin": 66,
             "trueOverallMax": 76,
-            "potentialMean": 83,
-            "potentialMin": 80,
+            "potentialMean": 81.4,
+            "potentialMin": 75,
             "potentialMax": 91
           },
           {
             "band": "6-14",
             "n": 9,
-            "trueOverallMean": 68,
-            "trueOverallMin": 63,
-            "trueOverallMax": 71,
-            "potentialMean": 78,
-            "potentialMin": 75,
+            "trueOverallMean": 69,
+            "trueOverallMin": 66,
+            "trueOverallMax": 76,
+            "potentialMean": 80,
+            "potentialMin": 76,
             "potentialMax": 82
           },
           {
             "band": "15-30",
             "n": 16,
-            "trueOverallMean": 64.6,
+            "trueOverallMean": 64.7,
             "trueOverallMin": 60,
             "trueOverallMax": 69,
-            "potentialMean": 76.8,
+            "potentialMean": 76.4,
             "potentialMin": 68,
-            "potentialMax": 82
+            "potentialMax": 81
           },
           {
             "band": "round2",
@@ -2281,131 +2243,116 @@
             "trueOverallMin": 60,
             "trueOverallMax": 66,
             "potentialMean": 73,
-            "potentialMin": 67,
-            "potentialMax": 81
+            "potentialMin": 65,
+            "potentialMax": 79
           }
         ],
         "undrafted": {
           "n": 10,
-          "trueOverallMean": 60.7,
-          "potentialMean": 69.3
+          "trueOverallMean": 60.5,
+          "potentialMean": 68.9
         },
         "scoutError": {
-          "meanAbsError": 2.3,
+          "meanAbsError": 2.4,
           "byExposure": [
             {
               "exposure": "high",
-              "n": 13,
-              "meanAbsError": 1.6
+              "n": 15,
+              "meanAbsError": 2.3
             },
             {
               "exposure": "medium",
-              "n": 30,
-              "meanAbsError": 2.7
+              "n": 31,
+              "meanAbsError": 2.6
             },
             {
               "exposure": "low",
-              "n": 17,
+              "n": 14,
               "meanAbsError": 2.1
             }
           ],
-          "overestimated": 3,
-          "underestimated": 6,
+          "overestimated": 4,
+          "underestimated": 7,
           "threshold": 5
         },
         "aiPickSanity": {
-          "meanPickDistance": 7.6,
-          "top5MeanDistance": 1.4,
+          "meanPickDistance": 6.6,
+          "top5MeanDistance": 5,
           "perTeam": [
             {
               "teamId": "OKC",
               "picks": 2,
-              "meanDistance": 23.5
+              "meanDistance": 22
             },
             {
-              "teamId": "CHI",
-              "picks": 2,
-              "meanDistance": 19
-            },
-            {
-              "teamId": "PHI",
+              "teamId": "HOU",
               "picks": 2,
               "meanDistance": 16.5
             },
             {
-              "teamId": "MIN",
+              "teamId": "CHI",
               "picks": 2,
-              "meanDistance": 14
-            },
-            {
-              "teamId": "BOS",
-              "picks": 2,
-              "meanDistance": 13.5
-            },
-            {
-              "teamId": "CHA",
-              "picks": 2,
-              "meanDistance": 11.5
+              "meanDistance": 16
             },
             {
               "teamId": "PHX",
               "picks": 2,
-              "meanDistance": 11.5
-            },
-            {
-              "teamId": "DET",
-              "picks": 2,
-              "meanDistance": 11.5
-            },
-            {
-              "teamId": "NYK",
-              "picks": 2,
-              "meanDistance": 10
-            },
-            {
-              "teamId": "SAC",
-              "picks": 2,
-              "meanDistance": 9
-            },
-            {
-              "teamId": "MEM",
-              "picks": 3,
-              "meanDistance": 8.7
+              "meanDistance": 14
             },
             {
               "teamId": "BKN",
               "picks": 2,
-              "meanDistance": 8.5
+              "meanDistance": 12.5
             },
             {
-              "teamId": "MIA",
+              "teamId": "DET",
               "picks": 2,
-              "meanDistance": 7.5
+              "meanDistance": 12.5
             },
             {
-              "teamId": "UTA",
+              "teamId": "DAL",
               "picks": 2,
-              "meanDistance": 6
-            },
-            {
-              "teamId": "WAS",
-              "picks": 2,
-              "meanDistance": 5.5
-            },
-            {
-              "teamId": "NOP",
-              "picks": 2,
-              "meanDistance": 5.5
+              "meanDistance": 12
             },
             {
               "teamId": "IND",
               "picks": 2,
-              "meanDistance": 5
+              "meanDistance": 11
+            },
+            {
+              "teamId": "NYK",
+              "picks": 2,
+              "meanDistance": 10.5
+            },
+            {
+              "teamId": "CLE",
+              "picks": 2,
+              "meanDistance": 8
+            },
+            {
+              "teamId": "GSW",
+              "picks": 1,
+              "meanDistance": 7
+            },
+            {
+              "teamId": "PHI",
+              "picks": 2,
+              "meanDistance": 6.5
             },
             {
               "teamId": "TOR",
               "picks": 2,
-              "meanDistance": 5
+              "meanDistance": 6.5
+            },
+            {
+              "teamId": "LAC",
+              "picks": 2,
+              "meanDistance": 6
+            },
+            {
+              "teamId": "CHA",
+              "picks": 2,
+              "meanDistance": 6
             },
             {
               "teamId": "SAS",
@@ -2413,87 +2360,102 @@
               "meanDistance": 5
             },
             {
-              "teamId": "LAL",
+              "teamId": "BOS",
               "picks": 2,
               "meanDistance": 4.5
             },
             {
-              "teamId": "CLE",
+              "teamId": "WAS",
               "picks": 2,
-              "meanDistance": 4.5
-            },
-            {
-              "teamId": "LAC",
-              "picks": 2,
-              "meanDistance": 3.5
-            },
-            {
-              "teamId": "MIL",
-              "picks": 2,
-              "meanDistance": 3.5
-            },
-            {
-              "teamId": "DAL",
-              "picks": 2,
-              "meanDistance": 3
-            },
-            {
-              "teamId": "POR",
-              "picks": 2,
-              "meanDistance": 2.5
-            },
-            {
-              "teamId": "DEN",
-              "picks": 2,
-              "meanDistance": 2.5
+              "meanDistance": 4
             },
             {
               "teamId": "ATL",
               "picks": 2,
-              "meanDistance": 1.5
-            },
-            {
-              "teamId": "HOU",
-              "picks": 2,
-              "meanDistance": 1
+              "meanDistance": 3
             },
             {
               "teamId": "ORL",
               "picks": 2,
+              "meanDistance": 3
+            },
+            {
+              "teamId": "MIN",
+              "picks": 2,
+              "meanDistance": 2.5
+            },
+            {
+              "teamId": "POR",
+              "picks": 2,
+              "meanDistance": 2
+            },
+            {
+              "teamId": "UTA",
+              "picks": 2,
+              "meanDistance": 2
+            },
+            {
+              "teamId": "MIA",
+              "picks": 2,
+              "meanDistance": 1.5
+            },
+            {
+              "teamId": "SAC",
+              "picks": 2,
+              "meanDistance": 1.5
+            },
+            {
+              "teamId": "DEN",
+              "picks": 2,
+              "meanDistance": 1.5
+            },
+            {
+              "teamId": "MIL",
+              "picks": 2,
+              "meanDistance": 1
+            },
+            {
+              "teamId": "NOP",
+              "picks": 2,
+              "meanDistance": 1
+            },
+            {
+              "teamId": "LAL",
+              "picks": 2,
               "meanDistance": 0.5
             },
             {
-              "teamId": "GSW",
-              "picks": 1,
-              "meanDistance": 0
+              "teamId": "MEM",
+              "picks": 3,
+              "meanDistance": 0.3
             }
           ],
           "worstTeams": [
             {
               "teamId": "OKC",
               "picks": 2,
-              "meanDistance": 23.5
+              "meanDistance": 22
+            },
+            {
+              "teamId": "HOU",
+              "picks": 2,
+              "meanDistance": 16.5
             },
             {
               "teamId": "CHI",
               "picks": 2,
-              "meanDistance": 19
-            },
-            {
-              "teamId": "PHI",
-              "picks": 2,
-              "meanDistance": 16.5
+              "meanDistance": 16
             }
           ]
         },
         "lottery": {
           "firstPickSeed": 3,
-          "firstPickTeamId": "MEM",
+          "firstPickTeamId": "WAS",
           "topFourTeamIds": [
-            "MEM",
-            "GSW",
-            "LAC",
-            "SAC"
+            "WAS",
+            "MIN",
+            "ATL",
+            "NYK"
           ]
         },
         "rookieContracts": {
@@ -2516,46 +2478,100 @@
         "violations": 0
       },
       "offseason": {
-        "signed": 182,
-        "fillSigned": 25,
-        "shortfallDistributed": [],
+        "signed": 185,
+        "fillSigned": 66,
+        "shortfallDistributed": [
+          {
+            "teamId": "CLE",
+            "total": 5171303
+          },
+          {
+            "teamId": "DET",
+            "total": 14329946
+          },
+          {
+            "teamId": "MIA",
+            "total": 14225924
+          },
+          {
+            "teamId": "NYK",
+            "total": 948726
+          },
+          {
+            "teamId": "PHI",
+            "total": 8250167
+          },
+          {
+            "teamId": "WAS",
+            "total": 3782098
+          },
+          {
+            "teamId": "DAL",
+            "total": 2684529
+          },
+          {
+            "teamId": "HOU",
+            "total": 17784398
+          },
+          {
+            "teamId": "LAL",
+            "total": 26458114
+          },
+          {
+            "teamId": "MEM",
+            "total": 3991131
+          },
+          {
+            "teamId": "MIN",
+            "total": 2565905
+          },
+          {
+            "teamId": "NOP",
+            "total": 6975599
+          },
+          {
+            "teamId": "OKC",
+            "total": 5576080
+          },
+          {
+            "teamId": "POR",
+            "total": 9609871
+          },
+          {
+            "teamId": "SAC",
+            "total": 10120251
+          },
+          {
+            "teamId": "SAS",
+            "total": 10449682
+          }
+        ],
         "shortfallStillBelow": [],
         "starRetention": {
-          "expiring": 20,
-          "retained": 19,
-          "left": 1
+          "expiring": 21,
+          "retained": 15,
+          "left": 6
         },
         "violations": [],
         "gateOk": true
       },
       "trades": {
-        "inSeason": 1,
+        "inSeason": 17,
         "offseason": 0,
         "validationsFailed": 0
       },
-      "waiverClaims": 15,
-      "saveMB": 5.11
+      "waiverClaims": 5,
+      "saveMB": 6.11
     },
     {
       "season": 2034,
       "seed": 9,
-      "champion": "DEN",
-      "seconds": 11.9,
+      "champion": "MEM",
+      "seconds": 55.6,
       "cap": 283434000,
       "taxLine": 344373000,
       "minLine": 255091000,
-      "overTaxTeams": [
-        "ATL",
-        "CLE",
-        "DET",
-        "PHI",
-        "HOU",
-        "MIN",
-        "OKC",
-        "PHX",
-        "POR",
-        "SAS"
-      ],
+      "overTaxTeams": [],
       "belowFloorTeams": [],
       "draft": {
         "draftYear": 2035,
@@ -2567,22 +2583,22 @@
           {
             "band": "1-5",
             "n": 5,
-            "trueOverallMean": 71.2,
-            "trueOverallMin": 66,
+            "trueOverallMean": 72.2,
+            "trueOverallMin": 70,
             "trueOverallMax": 74,
-            "potentialMean": 83.4,
+            "potentialMean": 83,
             "potentialMin": 75,
             "potentialMax": 90
           },
           {
             "band": "6-14",
             "n": 9,
-            "trueOverallMean": 69,
+            "trueOverallMean": 68.3,
             "trueOverallMin": 62,
-            "trueOverallMax": 73,
-            "potentialMean": 79,
+            "trueOverallMax": 74,
+            "potentialMean": 78.7,
             "potentialMin": 73,
-            "potentialMax": 85
+            "potentialMax": 83
           },
           {
             "band": "15-30",
@@ -2590,145 +2606,150 @@
             "trueOverallMean": 64.4,
             "trueOverallMin": 60,
             "trueOverallMax": 67,
-            "potentialMean": 77.7,
-            "potentialMin": 71,
-            "potentialMax": 81
+            "potentialMean": 77.9,
+            "potentialMin": 69,
+            "potentialMax": 85
           },
           {
             "band": "round2",
             "n": 30,
-            "trueOverallMean": 61.5,
+            "trueOverallMean": 61.7,
             "trueOverallMin": 60,
             "trueOverallMax": 66,
-            "potentialMean": 73.1,
+            "potentialMean": 72.9,
             "potentialMin": 64,
-            "potentialMax": 81
+            "potentialMax": 79
           }
         ],
         "undrafted": {
           "n": 10,
-          "trueOverallMean": 60.8,
-          "potentialMean": 69.5
+          "trueOverallMean": 60.3,
+          "potentialMean": 70.3
         },
         "scoutError": {
-          "meanAbsError": 2,
+          "meanAbsError": 2.1,
           "byExposure": [
             {
               "exposure": "high",
-              "n": 23,
-              "meanAbsError": 1.8
+              "n": 21,
+              "meanAbsError": 1.9
             },
             {
               "exposure": "medium",
-              "n": 28,
-              "meanAbsError": 2.2
+              "n": 29,
+              "meanAbsError": 2.1
             },
             {
               "exposure": "low",
-              "n": 9,
-              "meanAbsError": 2.1
+              "n": 10,
+              "meanAbsError": 2.5
             }
           ],
-          "overestimated": 3,
+          "overestimated": 4,
           "underestimated": 0,
           "threshold": 5
         },
         "aiPickSanity": {
-          "meanPickDistance": 7.7,
-          "top5MeanDistance": 4.4,
+          "meanPickDistance": 7.2,
+          "top5MeanDistance": 1.8,
           "perTeam": [
-            {
-              "teamId": "NOP",
-              "picks": 2,
-              "meanDistance": 19
-            },
-            {
-              "teamId": "CHI",
-              "picks": 2,
-              "meanDistance": 18
-            },
             {
               "teamId": "DET",
               "picks": 2,
-              "meanDistance": 18
+              "meanDistance": 22.5
             },
             {
-              "teamId": "SAC",
+              "teamId": "NOP",
               "picks": 2,
-              "meanDistance": 15
-            },
-            {
-              "teamId": "UTA",
-              "picks": 2,
-              "meanDistance": 14.5
-            },
-            {
-              "teamId": "LAC",
-              "picks": 2,
-              "meanDistance": 13
-            },
-            {
-              "teamId": "MIN",
-              "picks": 2,
-              "meanDistance": 13
-            },
-            {
-              "teamId": "BOS",
-              "picks": 2,
-              "meanDistance": 12
-            },
-            {
-              "teamId": "CHA",
-              "picks": 2,
-              "meanDistance": 11.5
-            },
-            {
-              "teamId": "IND",
-              "picks": 2,
-              "meanDistance": 9.5
+              "meanDistance": 16.5
             },
             {
               "teamId": "MIL",
               "picks": 2,
-              "meanDistance": 9.5
+              "meanDistance": 16
             },
             {
               "teamId": "CLE",
               "picks": 2,
-              "meanDistance": 9
+              "meanDistance": 13.5
             },
             {
-              "teamId": "MIA",
+              "teamId": "ATL",
               "picks": 2,
-              "meanDistance": 8
+              "meanDistance": 11.5
             },
             {
-              "teamId": "ORL",
+              "teamId": "SAC",
               "picks": 2,
-              "meanDistance": 7
+              "meanDistance": 11.5
             },
             {
               "teamId": "TOR",
               "picks": 2,
-              "meanDistance": 6
+              "meanDistance": 11.5
+            },
+            {
+              "teamId": "UTA",
+              "picks": 2,
+              "meanDistance": 11.5
+            },
+            {
+              "teamId": "POR",
+              "picks": 2,
+              "meanDistance": 11
+            },
+            {
+              "teamId": "CHI",
+              "picks": 2,
+              "meanDistance": 11
             },
             {
               "teamId": "SAS",
               "picks": 2,
-              "meanDistance": 6
+              "meanDistance": 8
             },
             {
-              "teamId": "PHX",
+              "teamId": "BOS",
               "picks": 2,
-              "meanDistance": 6
+              "meanDistance": 7.5
+            },
+            {
+              "teamId": "MIN",
+              "picks": 2,
+              "meanDistance": 7
+            },
+            {
+              "teamId": "WAS",
+              "picks": 2,
+              "meanDistance": 6.5
             },
             {
               "teamId": "BKN",
               "picks": 2,
+              "meanDistance": 6
+            },
+            {
+              "teamId": "LAC",
+              "picks": 2,
               "meanDistance": 5.5
             },
             {
-              "teamId": "LAL",
+              "teamId": "DEN",
+              "picks": 2,
+              "meanDistance": 5.5
+            },
+            {
+              "teamId": "PHI",
+              "picks": 2,
+              "meanDistance": 5
+            },
+            {
+              "teamId": "NYK",
+              "picks": 2,
+              "meanDistance": 4
+            },
+            {
+              "teamId": "MIA",
               "picks": 2,
               "meanDistance": 4
             },
@@ -2738,82 +2759,77 @@
               "meanDistance": 4
             },
             {
-              "teamId": "ATL",
-              "picks": 2,
-              "meanDistance": 3.5
-            },
-            {
-              "teamId": "WAS",
-              "picks": 2,
-              "meanDistance": 3
-            },
-            {
               "teamId": "GSW",
               "picks": 2,
               "meanDistance": 3
             },
             {
-              "teamId": "POR",
+              "teamId": "PHX",
               "picks": 2,
               "meanDistance": 3
             },
             {
-              "teamId": "MEM",
-              "picks": 2,
-              "meanDistance": 2.5
-            },
-            {
-              "teamId": "PHI",
-              "picks": 2,
-              "meanDistance": 2.5
-            },
-            {
               "teamId": "OKC",
               "picks": 2,
-              "meanDistance": 2
+              "meanDistance": 3
             },
             {
-              "teamId": "NYK",
+              "teamId": "IND",
+              "picks": 2,
+              "meanDistance": 3
+            },
+            {
+              "teamId": "CHA",
               "picks": 2,
               "meanDistance": 1.5
             },
             {
-              "teamId": "DEN",
+              "teamId": "LAL",
               "picks": 2,
-              "meanDistance": 1.5
+              "meanDistance": 1
+            },
+            {
+              "teamId": "ORL",
+              "picks": 2,
+              "meanDistance": 1
+            },
+            {
+              "teamId": "MEM",
+              "picks": 2,
+              "meanDistance": 1
             },
             {
               "teamId": "DAL",
               "picks": 2,
-              "meanDistance": 0
+              "meanDistance": 0.5
             }
           ],
           "worstTeams": [
             {
-              "teamId": "NOP",
-              "picks": 2,
-              "meanDistance": 19
-            },
-            {
-              "teamId": "CHI",
-              "picks": 2,
-              "meanDistance": 18
-            },
-            {
               "teamId": "DET",
               "picks": 2,
-              "meanDistance": 18
+              "meanDistance": 22.5
+            },
+            {
+              "teamId": "NOP",
+              "picks": 2,
+              "meanDistance": 16.5
+            },
+            {
+              "teamId": "MIL",
+              "picks": 2,
+              "meanDistance": 16
             }
           ]
         },
         "lottery": {
           "firstPickSeed": 2,
-          "firstPickTeamId": "WAS",
+          "firstPickTeamId": "GSW",
           "topFourTeamIds": [
-            "WAS",
-            "NYK",
-            "LAC",
-            "CHA"
+            "GSW",
+            "SAS",
+            "ATL",
+            "SAC"
           ]
         },
         "rookieContracts": {
@@ -2821,8 +2837,8 @@
           "round1Year1AvgPerTeamPctOfCap": 3.9,
           "round1FourYearTotal": 1544224000,
           "round1Signed": 30,
-          "round2Signed": 29,
-          "rightsHeld": 1
+          "round2Signed": 30,
+          "rightsHeld": 0
         },
         "aiDraftDayTrades": 0,
         "restoredPicks": 0,
@@ -2836,45 +2852,80 @@
         "violations": 0
       },
       "offseason": {
-        "signed": 180,
-        "fillSigned": 48,
-        "shortfallDistributed": [],
+        "signed": 177,
+        "fillSigned": 73,
+        "shortfallDistributed": [
+          {
+            "teamId": "ATL",
+            "total": 7023440
+          },
+          {
+            "teamId": "BOS",
+            "total": 18020795
+          },
+          {
+            "teamId": "CLE",
+            "total": 33668654
+          },
+          {
+            "teamId": "MIA",
+            "total": 5847889
+          },
+          {
+            "teamId": "MIL",
+            "total": 17488082
+          },
+          {
+            "teamId": "NYK",
+            "total": 3712523
+          },
+          {
+            "teamId": "PHI",
+            "total": 33456444
+          },
+          {
+            "teamId": "DAL",
+            "total": 4985263
+          },
+          {
+            "teamId": "DEN",
+            "total": 13052585
+          },
+          {
+            "teamId": "OKC",
+            "total": 31417292
+          },
+          {
+            "teamId": "SAS",
+            "total": 23526972
+          }
+        ],
         "shortfallStillBelow": [],
         "starRetention": {
-          "expiring": 13,
-          "retained": 10,
+          "expiring": 14,
+          "retained": 11,
           "left": 3
         },
         "violations": [],
         "gateOk": true
       },
       "trades": {
-        "inSeason": 4,
+        "inSeason": 14,
         "offseason": 0,
         "validationsFailed": 0
       },
-      "waiverClaims": 12,
-      "saveMB": 5.39
+      "waiverClaims": 8,
+      "saveMB": 6.51
     },
     {
       "season": 2035,
       "seed": 10,
-      "champion": "DEN",
-      "seconds": 12.5,
+      "champion": "ORL",
+      "seconds": 51.4,
       "cap": 303274000,
       "taxLine": 368479000,
       "minLine": 272947000,
-      "overTaxTeams": [
-        "ATL",
-        "DET",
-        "PHI",
-        "HOU",
-        "MIN",
-        "OKC",
-        "PHX",
-        "POR",
-        "SAS"
-      ],
+      "overTaxTeams": [],
       "belowFloorTeams": [],
       "draft": {
         "draftYear": 2036,
@@ -2887,117 +2938,107 @@
             "band": "1-5",
             "n": 5,
             "trueOverallMean": 67.6,
-            "trueOverallMin": 61,
+            "trueOverallMin": 64,
             "trueOverallMax": 72,
-            "potentialMean": 81.2,
-            "potentialMin": 77,
+            "potentialMean": 83.6,
+            "potentialMin": 78,
             "potentialMax": 87
           },
           {
             "band": "6-14",
             "n": 9,
-            "trueOverallMean": 67.4,
+            "trueOverallMean": 67.8,
             "trueOverallMin": 66,
-            "trueOverallMax": 69,
-            "potentialMean": 79.3,
+            "trueOverallMax": 71,
+            "potentialMean": 76.1,
             "potentialMin": 72,
-            "potentialMax": 85
+            "potentialMax": 81
           },
           {
             "band": "15-30",
             "n": 16,
-            "trueOverallMean": 64.8,
+            "trueOverallMean": 64.7,
             "trueOverallMin": 60,
-            "trueOverallMax": 69,
-            "potentialMean": 75.9,
-            "potentialMin": 70,
-            "potentialMax": 84
+            "trueOverallMax": 68,
+            "potentialMean": 75.7,
+            "potentialMin": 69,
+            "potentialMax": 80
           },
           {
             "band": "round2",
             "n": 30,
-            "trueOverallMean": 61.2,
+            "trueOverallMean": 61.3,
             "trueOverallMin": 60,
-            "trueOverallMax": 67,
-            "potentialMean": 70.7,
+            "trueOverallMax": 66,
+            "potentialMean": 71.8,
             "potentialMin": 64,
-            "potentialMax": 77
+            "potentialMax": 85
           }
         ],
         "undrafted": {
           "n": 10,
-          "trueOverallMean": 60.5,
-          "potentialMean": 68.6
+          "trueOverallMean": 60.1,
+          "potentialMean": 67.4
         },
         "scoutError": {
           "meanAbsError": 3.2,
           "byExposure": [
             {
               "exposure": "high",
-              "n": 32,
+              "n": 33,
               "meanAbsError": 3.1
             },
             {
               "exposure": "medium",
-              "n": 19,
-              "meanAbsError": 3.2
+              "n": 20,
+              "meanAbsError": 3.5
             },
             {
               "exposure": "low",
-              "n": 9,
-              "meanAbsError": 3.1
+              "n": 7,
+              "meanAbsError": 3
             }
           ],
           "overestimated": 6,
-          "underestimated": 9,
+          "underestimated": 10,
           "threshold": 5
         },
         "aiPickSanity": {
-          "meanPickDistance": 7.9,
-          "top5MeanDistance": 11.2,
+          "meanPickDistance": 7.3,
+          "top5MeanDistance": 11,
           "perTeam": [
             {
-              "teamId": "LAC",
-              "picks": 2,
-              "meanDistance": 26
-            },
-            {
-              "teamId": "SAC",
-              "picks": 2,
-              "meanDistance": 21
-            },
-            {
-              "teamId": "WAS",
+              "teamId": "NYK",
               "picks": 2,
               "meanDistance": 16.5
             },
             {
-              "teamId": "DEN",
+              "teamId": "POR",
+              "picks": 2,
+              "meanDistance": 16
+            },
+            {
+              "teamId": "SAS",
               "picks": 2,
               "meanDistance": 14.5
             },
             {
-              "teamId": "BKN",
+              "teamId": "LAC",
               "picks": 2,
-              "meanDistance": 14
+              "meanDistance": 12.5
             },
             {
               "teamId": "NOP",
               "picks": 2,
-              "meanDistance": 11
+              "meanDistance": 12.5
             },
             {
-              "teamId": "CHI",
+              "teamId": "MIN",
               "picks": 2,
-              "meanDistance": 11
+              "meanDistance": 11.5
             },
             {
-              "teamId": "ORL",
-              "picks": 2,
-              "meanDistance": 11
-            },
-            {
-              "teamId": "BOS",
+              "teamId": "BKN",
               "picks": 2,
               "meanDistance": 10.5
             },
@@ -3007,132 +3048,142 @@
               "meanDistance": 10
             },
             {
-              "teamId": "POR",
+              "teamId": "SAC",
               "picks": 2,
               "meanDistance": 10
             },
             {
-              "teamId": "IND",
+              "teamId": "MEM",
               "picks": 2,
-              "meanDistance": 9.5
+              "meanDistance": 10
             },
             {
-              "teamId": "ATL",
+              "teamId": "DEN",
+              "picks": 2,
+              "meanDistance": 9
+            },
+            {
+              "teamId": "DET",
               "picks": 2,
               "meanDistance": 8.5
             },
             {
-              "teamId": "NYK",
+              "teamId": "IND",
               "picks": 2,
-              "meanDistance": 7.5
+              "meanDistance": 8.5
             },
             {
               "teamId": "OKC",
+              "picks": 2,
+              "meanDistance": 8
+            },
+            {
+              "teamId": "MIA",
+              "picks": 2,
+              "meanDistance": 8
+            },
+            {
+              "teamId": "ORL",
+              "picks": 2,
+              "meanDistance": 8
+            },
+            {
+              "teamId": "ATL",
+              "picks": 2,
+              "meanDistance": 7
+            },
+            {
+              "teamId": "WAS",
+              "picks": 2,
+              "meanDistance": 6
+            },
+            {
+              "teamId": "CHA",
+              "picks": 2,
+              "meanDistance": 6
+            },
+            {
+              "teamId": "UTA",
               "picks": 2,
               "meanDistance": 6
             },
             {
               "teamId": "GSW",
               "picks": 2,
-              "meanDistance": 5.5
-            },
-            {
-              "teamId": "TOR",
-              "picks": 2,
-              "meanDistance": 5.5
-            },
-            {
-              "teamId": "DAL",
-              "picks": 2,
-              "meanDistance": 5
-            },
-            {
-              "teamId": "MEM",
-              "picks": 2,
               "meanDistance": 4.5
             },
             {
-              "teamId": "PHX",
+              "teamId": "BOS",
               "picks": 2,
               "meanDistance": 4.5
-            },
-            {
-              "teamId": "DET",
-              "picks": 2,
-              "meanDistance": 4.5
-            },
-            {
-              "teamId": "PHI",
-              "picks": 2,
-              "meanDistance": 4
-            },
-            {
-              "teamId": "MIN",
-              "picks": 2,
-              "meanDistance": 4
             },
             {
               "teamId": "CLE",
               "picks": 2,
-              "meanDistance": 3.5
+              "meanDistance": 3
             },
             {
-              "teamId": "LAL",
+              "teamId": "PHI",
               "picks": 2,
               "meanDistance": 2.5
             },
             {
-              "teamId": "HOU",
-              "picks": 2,
-              "meanDistance": 2
-            },
-            {
-              "teamId": "UTA",
+              "teamId": "TOR",
               "picks": 2,
               "meanDistance": 1.5
             },
             {
-              "teamId": "CHA",
+              "teamId": "CHI",
+              "picks": 2,
+              "meanDistance": 1.5
+            },
+            {
+              "teamId": "PHX",
               "picks": 2,
               "meanDistance": 1
             },
             {
-              "teamId": "MIA",
+              "teamId": "HOU",
+              "picks": 2,
+              "meanDistance": 1
+            },
+            {
+              "teamId": "DAL",
               "picks": 2,
               "meanDistance": 0.5
             },
             {
-              "teamId": "SAS",
+              "teamId": "LAL",
               "picks": 2,
               "meanDistance": 0
             }
           ],
           "worstTeams": [
             {
-              "teamId": "LAC",
-              "picks": 2,
-              "meanDistance": 26
-            },
-            {
-              "teamId": "SAC",
-              "picks": 2,
-              "meanDistance": 21
-            },
-            {
-              "teamId": "WAS",
+              "teamId": "NYK",
               "picks": 2,
               "meanDistance": 16.5
+            },
+            {
+              "teamId": "POR",
+              "picks": 2,
+              "meanDistance": 16
+            },
+            {
+              "teamId": "SAS",
+              "picks": 2,
+              "meanDistance": 14.5
             }
           ]
         },
         "lottery": {
           "firstPickSeed": 2,
-          "firstPickTeamId": "GSW",
+          "firstPickTeamId": "PHX",
           "topFourTeamIds": [
-            "GSW",
-            "IND",
-            "CHA",
-            "BOS"
+            "PHX",
+            "WAS",
+            "POR",
+            "NYK"
           ]
         },
         "rookieContracts": {
@@ -3140,8 +3191,8 @@
           "round1Year1AvgPerTeamPctOfCap": 3.9,
           "round1FourYearTotal": 1652319000,
           "round1Signed": 30,
-          "round2Signed": 29,
-          "rightsHeld": 1
+          "round2Signed": 30,
+          "rightsHeld": 0
         },
         "aiDraftDayTrades": 1,
         "restoredPicks": 0,
@@ -3155,44 +3206,133 @@
         "violations": 0
       },
       "offseason": {
-        "signed": 199,
-        "fillSigned": 38,
-        "shortfallDistributed": [],
+        "signed": 176,
+        "fillSigned": 80,
+        "shortfallDistributed": [
+          {
+            "teamId": "ATL",
+            "total": 3705383
+          },
+          {
+            "teamId": "BKN",
+            "total": 11438278
+          },
+          {
+            "teamId": "CHA",
+            "total": 13249239
+          },
+          {
+            "teamId": "CHI",
+            "total": 32467718
+          },
+          {
+            "teamId": "CLE",
+            "total": 114397910
+          },
+          {
+            "teamId": "DET",
+            "total": 9541667
+          },
+          {
+            "teamId": "IND",
+            "total": 31396180
+          },
+          {
+            "teamId": "MIA",
+            "total": 34840946
+          },
+          {
+            "teamId": "ORL",
+            "total": 16446325
+          },
+          {
+            "teamId": "PHI",
+            "total": 25992404
+          },
+          {
+            "teamId": "WAS",
+            "total": 10664443
+          },
+          {
+            "teamId": "DAL",
+            "total": 28622981
+          },
+          {
+            "teamId": "DEN",
+            "total": 14216443
+          },
+          {
+            "teamId": "GSW",
+            "total": 29961013
+          },
+          {
+            "teamId": "HOU",
+            "total": 59641863
+          },
+          {
+            "teamId": "LAC",
+            "total": 11390311
+          },
+          {
+            "teamId": "MEM",
+            "total": 23025647
+          },
+          {
+            "teamId": "NOP",
+            "total": 18809418
+          },
+          {
+            "teamId": "OKC",
+            "total": 2385532
+          },
+          {
+            "teamId": "PHX",
+            "total": 26999398
+          },
+          {
+            "teamId": "SAC",
+            "total": 27124436
+          },
+          {
+            "teamId": "SAS",
+            "total": 6800388
+          }
+        ],
         "shortfallStillBelow": [],
         "starRetention": {
-          "expiring": 25,
-          "retained": 20,
-          "left": 5
+          "expiring": 10,
+          "retained": 7,
+          "left": 3
         },
         "violations": [],
         "gateOk": true
       },
       "trades": {
-        "inSeason": 3,
+        "inSeason": 12,
         "offseason": 0,
         "validationsFailed": 0
       },
-      "waiverClaims": 12,
-      "saveMB": 5.71
+      "waiverClaims": 2,
+      "saveMB": 6.92
     }
   ],
   "aggregate": {
-    "avgOverTaxTeams": 10.4,
+    "avgOverTaxTeams": 4.8,
     "overTaxTeamsPerSeason": [
       12,
-      14,
-      13,
-      8,
-      10,
+      12,
       9,
-      9,
-      10,
-      10,
-      9
+      6,
+      4,
+      1,
+      3,
+      1,
+      0,
+      0
     ],
     "avgBelowFloorTeams": 0.1,
-    "shortfallDistributedTeams10Seasons": 0,
-    "shortfallDistributedTotalUsd": 0,
+    "shortfallDistributedTeams10Seasons": 51,
+    "shortfallDistributedTotalUsd": 899414016,
     "shortfallPerSeason": [
       {
         "season": 2026,
@@ -3226,66 +3366,66 @@
       },
       {
         "season": 2032,
-        "teams": 0,
-        "totalUsd": 0
+        "teams": 2,
+        "totalUsd": 11172430
       },
       {
         "season": 2033,
-        "teams": 0,
-        "totalUsd": 0
+        "teams": 16,
+        "totalUsd": 142923724
       },
       {
         "season": 2034,
-        "teams": 0,
-        "totalUsd": 0
+        "teams": 11,
+        "totalUsd": 192199939
       },
       {
         "season": 2035,
-        "teams": 0,
-        "totalUsd": 0
+        "teams": 22,
+        "totalUsd": 553117923
       }
     ],
     "totalViolations": 0,
     "rosterDailyViolationDays10Seasons": 0,
     "rosterDailyViolations10Seasons": 0,
-    "tradesInSeason10Seasons": 93,
-    "tradesOffseason10Seasons": 4,
+    "tradesInSeason10Seasons": 138,
+    "tradesOffseason10Seasons": 0,
     "tradesValidationsFailed10Seasons": 0,
     "starRetention10Seasons": {
-      "expiring": 185,
-      "retained": 157,
-      "rate": 84.9
+      "expiring": 165,
+      "retained": 136,
+      "rate": 82.4
     },
-    "waiverClaims10Seasons": 127,
+    "waiverClaims10Seasons": 112,
     "draftBands10Seasons": [
       {
         "band": "1-5",
-        "n": 47,
-        "trueOverallMean": 69.2,
-        "potentialMean": 83.6
+        "n": 49,
+        "trueOverallMean": 69.5,
+        "potentialMean": 83.2
       },
       {
         "band": "6-14",
-        "n": 88,
-        "trueOverallMean": 68.1,
-        "potentialMean": 79.9
+        "n": 89,
+        "trueOverallMean": 67.8,
+        "potentialMean": 79.7
       },
       {
         "band": "15-30",
-        "n": 160,
+        "n": 157,
         "trueOverallMean": 64.5,
-        "potentialMean": 76.9
+        "potentialMean": 77
       },
       {
         "band": "round2",
         "n": 300,
-        "trueOverallMean": 61.5,
+        "trueOverallMean": 61.6,
         "potentialMean": 72.7
       }
     ],
     "undrafted10Seasons": {
       "n": 105,
-      "trueOverallMean": 60.5,
+      "trueOverallMean": 60.4,
       "potentialMean": 69.4
     },
     "scoutError10Seasons": {
@@ -3293,101 +3433,101 @@
       "byExposure": [
         {
           "exposure": "high",
-          "n": 268,
-          "meanAbsError": 2.3
+          "n": 267,
+          "meanAbsError": 2.4
         },
         {
           "exposure": "medium",
-          "n": 242,
-          "meanAbsError": 2.5
+          "n": 250,
+          "meanAbsError": 2.6
         },
         {
           "exposure": "low",
-          "n": 85,
-          "meanAbsError": 2.6
+          "n": 78,
+          "meanAbsError": 2.2
         }
       ],
-      "overestimated": 44,
-      "underestimated": 39
+      "overestimated": 45,
+      "underestimated": 40
     },
-    "aiPickMeanDistance10Seasons": 7.5,
-    "aiPickTop5MeanDistance10Seasons": 7.3,
+    "aiPickMeanDistance10Seasons": 7.4,
+    "aiPickTop5MeanDistance10Seasons": 5.8,
     "aiPickTop5MeanDistancePerSeason": [
       {
         "season": 2026,
         "draftYear": 2027,
-        "top5MeanDistance": 7
+        "top5MeanDistance": 7.8
       },
       {
         "season": 2027,
         "draftYear": 2028,
-        "top5MeanDistance": 7.8
+        "top5MeanDistance": 4
       },
       {
         "season": 2028,
         "draftYear": 2029,
-        "top5MeanDistance": 5.3
+        "top5MeanDistance": 7.2
       },
       {
         "season": 2029,
         "draftYear": 2030,
-        "top5MeanDistance": 3.6
+        "top5MeanDistance": 1.5
       },
       {
         "season": 2030,
         "draftYear": 2031,
-        "top5MeanDistance": 14.3
+        "top5MeanDistance": 7.4
       },
       {
         "season": 2031,
         "draftYear": 2032,
-        "top5MeanDistance": 8
+        "top5MeanDistance": 10.4
       },
       {
         "season": 2032,
         "draftYear": 2033,
-        "top5MeanDistance": 9.8
+        "top5MeanDistance": 1.8
       },
       {
         "season": 2033,
         "draftYear": 2034,
-        "top5MeanDistance": 1.4
+        "top5MeanDistance": 5
       },
       {
         "season": 2034,
         "draftYear": 2035,
-        "top5MeanDistance": 4.4
+        "top5MeanDistance": 1.8
       },
       {
         "season": 2035,
         "draftYear": 2036,
-        "top5MeanDistance": 11.2
+        "top5MeanDistance": 11
       }
     ],
     "aiPickWorstTeams10Seasons": [
       {
-        "teamId": "PHX",
-        "meanDistance": 13,
-        "seasons": 8
+        "teamId": "DET",
+        "meanDistance": 13.5,
+        "seasons": 10
       },
       {
-        "teamId": "LAC",
-        "meanDistance": 12.8,
+        "teamId": "PHX",
+        "meanDistance": 10.3,
         "seasons": 9
       },
       {
-        "teamId": "TOR",
-        "meanDistance": 11.4,
+        "teamId": "LAC",
+        "meanDistance": 10,
         "seasons": 10
       },
       {
-        "teamId": "IND",
-        "meanDistance": 10.4,
+        "teamId": "CLE",
+        "meanDistance": 9.6,
         "seasons": 10
       },
       {
-        "teamId": "SAC",
-        "meanDistance": 10.4,
+        "teamId": "OKC",
+        "meanDistance": 9.4,
         "seasons": 10
       }
     ],
@@ -3401,23 +3541,23 @@
       "10": 1
     },
     "rookieContracts10Seasons": {
-      "round1Year1TotalUsd": 2570900000,
+      "round1Year1TotalUsd": 2599920000,
       "round1Year1AvgPerTeamPctOfCapPerSeason": [
         3.9,
         3.9,
+        3.9,
         3.7,
-        3.8,
-        3.8,
-        3.8,
-        3.7,
+        3.9,
+        3.9,
+        3.9,
         3.9,
         3.9,
         3.9
       ],
-      "round1FourYearTotalUsd": 12095819000,
+      "round1FourYearTotalUsd": 12221156000,
       "round1Signed": 295,
-      "round2Signed": 292,
-      "rightsHeld": 8,
+      "round2Signed": 295,
+      "rightsHeld": 4,
       "aiDraftDayTrades": 9
     },
     "classStrengths": [
@@ -3472,17 +3612,17 @@
         "classLabel": "普通年"
       }
     ],
-    "saveMBLastSeason": 5.71,
+    "saveMBLastSeason": 6.92,
     "saveBreakdownMB": {
-      "players": 1.79,
+      "players": 2.47,
       "games": 0.36,
-      "history": 1.14,
+      "history": 1.27,
       "contracts": 0.26,
-      "seasonHistory": 2.29,
-      "transactions": 1.39,
+      "seasonHistory": 2.6,
+      "transactions": 1.48,
       "archivedGames": 2.36,
       "prospects": 0,
-      "draftHistory": 0.37
+      "draftHistory": 0.32
     }
   }
 }

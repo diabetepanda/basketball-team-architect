@@ -61,7 +61,7 @@ describe('階段 6b：存檔壓縮 round-trip', () => {
       {
         year: 2026, date: '2026-06-26',
         lottery: { order: [], results: [] } as unknown as import('../src/types.ts').DraftLotteryResult,
-        results: [{ pick: 1, round: 1, teamId: 'T1', prospectId: 'draft-2026-aaa', name: 'A', nameZh: '甲', position: 'PG', estimatedOverall: 70, overallRange: [65, 75], estimatedPotential: 80, source: 'real', dataSource: 'real' }],
+        results: [{ pick: 1, round: 1, teamId: 'T1', prospectId: 'draft-2026-aaa', name: 'A', nameZh: '甲', position: 'PG', estimatedOverall: 70, overallRange: [65, 75], estimatedPotential: 80, potentialRange: [75, 85], source: 'real', dataSource: 'real' }],
         summerLeague: [
           { playerId: 'p-draft-2026-aaa', teamId: 'T1', games: 5, ppg: 20.1, rpg: 5, apg: 4 },
           { playerId: 'T2-old-guy', teamId: 'T2', games: 5, ppg: 8.2, rpg: 3, apg: 1 },
@@ -70,7 +70,7 @@ describe('階段 6b：存檔壓縮 round-trip', () => {
       {
         year: 2029, date: '2029-06-26',
         lottery: { order: [], results: [] } as unknown as import('../src/types.ts').DraftLotteryResult,
-        results: [{ pick: 1, round: 1, teamId: 'T1', prospectId: 'draft-2029-bbb', name: 'B', nameZh: '乙', position: 'SG', estimatedOverall: 71, overallRange: [66, 76], estimatedPotential: 81, source: 'real', dataSource: 'real' }],
+        results: [{ pick: 1, round: 1, teamId: 'T1', prospectId: 'draft-2029-bbb', name: 'B', nameZh: '乙', position: 'SG', estimatedOverall: 71, overallRange: [66, 76], estimatedPotential: 81, potentialRange: [76, 86], source: 'real', dataSource: 'real' }],
         summerLeague: [
           { playerId: 'p-draft-2029-bbb', teamId: 'T1', games: 5, ppg: 22.3, rpg: 4, apg: 3 },
           { playerId: 'T2-old-guy', teamId: 'T2', games: 5, ppg: 7.1, rpg: 2, apg: 1 },
