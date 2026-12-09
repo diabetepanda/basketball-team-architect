@@ -42,13 +42,21 @@ export function draftPickProtectionText(
 ): string | null {
   if (protection === null || protection === undefined) return null;
   if (typeof protection === 'object') {
+    if (protection.conveyRanges) {
+      return `分段移交（${protection.conveyRanges.map((r) => `${r.low}-${r.high} 順位給 ${r.teamId}`).join('、')}）`;
+    }
+    if (protection.range) {
+      const base = `第 ${protection.range.low}-${protection.range.high} 順位保護`;
+      return protection.convertsToSecondRound ? `${base}，順延到期轉第二輪` : base;
+    }
     const base = `前 ${protection.topN} 順位保護`;
     return protection.convertsToSecondRound ? `${base}，順延到期轉第二輪` : base;
   }
   // 字串寫法：可解析的前 N 順位保護（'1-4'、可帶球隊前綴 'MIN 1-5'、
-  // 可帶年份 '1-5 in 2027/2028/2029'）轉為制式說法；其餘（互換池說明、
+  // 可帶年份 '1-5 in 2027/2028/2029'、可帶「次年不保護」
+  // '1-14 in 2027, unprotected 2028'）轉為制式說法；其餘（互換池說明、
   // 次輪區間保護 '31-55'、多方條件）原樣回傳，讓顯示看得到條件文字。
-  const m = protection.match(/^(?:[A-Z]{3}\s+)?1(?:-(\d+))?(?:\s+in\s+\d{4}(?:\/\d{4})*)?$/);
+  const m = protection.match(/^(?:[A-Z]{3}\s+)?1(?:-(\d+))?(?:\s+in\s+\d{4}(?:\/\d{4})*)?(?:\s*,\s*unprotected\s+\d{4})?$/);
   if (m) return `前 ${m[1] ? Number(m[1]) : 1} 順位保護`;
   return protection;
 }

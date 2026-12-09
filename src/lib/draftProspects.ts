@@ -22,11 +22,11 @@ import { BALANCE } from '../config.ts';
 import type { DraftProspect, Player, Position, ProspectArchetype, ProspectTrait, Ratings } from '../types.ts';
 import { computeOverall, computeTendencies, POSITION_PRIOR } from './ratings.ts';
 import { type Rng } from './rng.ts';
-import { defaultScoutState, estimateProspect, RATING_KEYS } from './scouting.ts';
+import { defaultScoutState, estimateProspect, potentialRangeFromScoutSnapshot, RATING_KEYS } from './scouting.ts';
 import { DRAFT_2027_REAL, type RealProspectSeed } from './draftData2027.ts';
+import { roundTo } from './format.ts';
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
-const round1 = (v: number) => Math.round(v * 10) / 10;
 
 // ------------------------------------------------------------------ 原型
 interface ArchetypeProfile {
@@ -275,10 +275,12 @@ export function buildRatings(
 export function buildCombine(ratings: Ratings, athleticism: number, rng: Rng): DraftProspect['combine'] {
   return {
     verticalCm: clamp(Math.round(55 + (ratings.vertical - 60) * 0.9 + athleticism * 4 + rng.normal(0, 3)), 50, 105),
-    sprintSec: round1(clamp(3.5 - (ratings.speed - 70) * 0.008 - athleticism * 0.05 + rng.normal(0, 0.05), 2.9, 3.6) * 10) / 10,
-    agilitySec: round1(clamp(11.5 - (ratings.lateralQuickness - 70) * 0.02 - athleticism * 0.1 + rng.normal(0, 0.15), 10.0, 12.5) * 10) / 10,
+    // 體測秒數取 2 位小數：roundTo 單次整數除法（見 format.ts），
+    // 舊寫法 round1(x * 10) / 10 會產出 11.709999999999999 這類浮點殘值。
+    sprintSec: roundTo(clamp(3.5 - (ratings.speed - 70) * 0.008 - athleticism * 0.05 + rng.normal(0, 0.05), 2.9, 3.6), 2),
+    agilitySec: roundTo(clamp(11.5 - (ratings.lateralQuickness - 70) * 0.02 - athleticism * 0.1 + rng.normal(0, 0.15), 10.0, 12.5), 2),
     benchReps: clamp(Math.round((ratings.strength - 50) * 0.35 + rng.normal(0, 2)), 0, 25),
-    bodyFatPct: round1(clamp((ratings.strength >= 75 ? 10 : 7) + rng.normal(0, 1.5), 4, 16) * 10) / 10,
+    bodyFatPct: roundTo(clamp((ratings.strength >= 75 ? 10 : 7) + rng.normal(0, 1.5), 4, 16), 2),
   };
 }
 
@@ -300,9 +302,11 @@ export function buildCollegeStats(
   const fgPct = clamp(posFgBase[position] + (ratings.threePoint - 65) * 0.0005 + rng.normal(0, 0.02), 0.35, 0.62);
   const threePct = clamp(0.3 + (ratings.threePoint - 60) * 0.002 + rng.normal(0, 0.02), 0.22, 0.45);
   return {
-    ppg: round1(ppg * 10) / 10,
-    rpg: round1(rpg * 10) / 10,
-    apg: round1(apg * 10) / 10,
+    // 場均取 2 位小數：roundTo 單次整數除法（見 format.ts），
+    // 舊寫法 round1(x * 10) / 10 會產出 15.680000000000001 這類浮點殘值。
+    ppg: roundTo(ppg, 2),
+    rpg: roundTo(rpg, 2),
+    apg: roundTo(apg, 2),
     fgPct: Math.round(fgPct * 1000) / 1000,
     threePct: Math.round(threePct * 1000) / 1000,
     opponentStrength,
@@ -333,7 +337,7 @@ export function exposureFor(source: DraftProspect['source'], projectedPick: numb
     else if (projectedPick <= 30) v += 0.05;
     else v -= 0.05;
   }
-  return clamp(round1((v + rng.normal(0, 0.08)) * 10) / 10, 0.15, 0.98);
+  return clamp(roundTo(v + rng.normal(0, 0.08), 2), 0.15, 0.98);
 }
 
 /** 球探報告：依估計值（非真實值）自動產生優勢／弱點／風險標籤。 */
@@ -394,23 +398,77 @@ function pickPositionForArchetype(rng: Rng, archetype: Exclude<ProspectArchetype
   return weightedPick(rng, entries);
 }
 
-function pickName(rng: Rng, source: DraftProspect['source'], usedNames: Set<string>): { name: string; nameZh: string } {
+/**
+ * 新秀姓名去重登記（階段 6 修正回合）：
+ * 生成的新秀不得與現役真實球員同名——舊版只在「本屆班內」以英文全名去重，
+ * 實測 20 屆隨機班仍有 17 人英文撞現役、26 人中文撞現役（如 Jalen Brown：
+ * 英文與 Jaylen Brown 不同、中文同為「傑倫·布朗」；Jalen／Jaylen 皆譯「傑倫」）。
+ * 故比對同時看英文全名與中文全名（皆正規化：英文小寫＋去句點＋壓空白；
+ * 中文去「·」與空白），且登記來源包含：本屆已生成者、呼叫端傳入的既有球員
+ * （runDraftPhase 傳 league.players：現役＋自由球員＋G League＋歷屆新秀皆在內）。
+ */
+export interface BlockedProspectName {
+  name: string;
+  nameZh?: string | null;
+}
+
+export function normalizeProspectName(name: string): string {
+  return name.trim().toLowerCase().replace(/\./g, '').replace(/\s+/g, ' ');
+}
+
+export function normalizeProspectNameZh(nameZh: string): string {
+  return nameZh.trim().replace(/[·\s]/g, '').toLowerCase();
+}
+
+export interface NameRegistry {
+  names: Set<string>;
+  namesZh: Set<string>;
+}
+
+export function createNameRegistry(blocked: ReadonlyArray<BlockedProspectName> = []): NameRegistry {
+  const registry: NameRegistry = { names: new Set<string>(), namesZh: new Set<string>() };
+  for (const b of blocked) addProspectName(registry, b.name, b.nameZh ?? null);
+  return registry;
+}
+
+export function addProspectName(registry: NameRegistry, name: string, nameZh: string | null): void {
+  registry.names.add(normalizeProspectName(name));
+  if (nameZh) registry.namesZh.add(normalizeProspectNameZh(nameZh));
+}
+
+export function isProspectNameTaken(registry: NameRegistry, name: string, nameZh: string | null): boolean {
+  if (registry.names.has(normalizeProspectName(name))) return true;
+  return nameZh ? registry.namesZh.has(normalizeProspectNameZh(nameZh)) : false;
+}
+
+function pickName(rng: Rng, source: DraftProspect['source'], registry: NameRegistry): { name: string; nameZh: string } {
   const intl = source === 'overseas';
+  const tryName = (first: string, last: string, suffix = ''): { name: string; nameZh: string } | null => {
+    const name = suffix ? `${first} ${last} ${suffix}` : `${first} ${last}`;
+    const firstZh = FIRST_NAMES_ZH[first] ?? first;
+    const lastZh = LAST_NAMES_ZH[last] ?? last;
+    const nameZh = suffix === 'Jr.' ? `小${firstZh}·${lastZh}` : `${firstZh}·${lastZh}`;
+    if (isProspectNameTaken(registry, name, nameZh)) return null;
+    addProspectName(registry, name, nameZh);
+    return { name, nameZh };
+  };
   for (let attempt = 0; attempt < 200; attempt++) {
     const first = intl ? rng.pick(INTL_FIRST_NAMES) : rng.pick(FIRST_NAMES);
     const last = intl ? rng.pick(INTL_LAST_NAMES) : rng.pick(LAST_NAMES);
-    const name = `${first} ${last}`;
-    if (usedNames.has(name)) continue;
-    usedNames.add(name);
-    const firstZh = FIRST_NAMES_ZH[first] ?? first;
-    const lastZh = LAST_NAMES_ZH[last] ?? last;
-    return { name, nameZh: `${firstZh}·${lastZh}` };
+    const got = tryName(first, last);
+    if (got) return got;
   }
-  const first = rng.pick(FIRST_NAMES);
-  const last = rng.pick(LAST_NAMES);
-  const name = `${first} ${last} Jr.`;
-  usedNames.add(name);
-  return { name, nameZh: `小${FIRST_NAMES_ZH[first] ?? first}·${LAST_NAMES_ZH[last] ?? last}` };
+  // 後備：加後綴再抽（Jr.／II／III；中文 Jr. 前加「小」以區分父子同名）
+  for (const suffix of ['Jr.', 'II', 'III']) {
+    for (let attempt = 0; attempt < 200; attempt++) {
+      const first = intl ? rng.pick(INTL_FIRST_NAMES) : rng.pick(FIRST_NAMES);
+      const last = intl ? rng.pick(INTL_LAST_NAMES) : rng.pick(LAST_NAMES);
+      const got = tryName(first, last, suffix);
+      if (got) return got;
+    }
+  }
+  // 理論上到不了：名池 40×40＝1600 組、班內＋既有至多數百人；走到此處表示名池耗盡
+  throw new Error('新秀姓名池已耗盡（中英文皆撞名），無法生成不重複姓名');
 }
 
 function ageFor(source: DraftProspect['source'], projectedPick: number | null, rng: Rng): number {
@@ -470,7 +528,7 @@ function assembleProspect(
   const traits = buildHiddenTraits(rng);
   const exposure = exposureFor(base.source, base.projectedPick, rng);
   const d = BALANCE.draft;
-  const scoutBias = round1(clamp(rng.normal(0, d.scout.biasSd), -d.scout.biasMax, d.scout.biasMax) * 10) / 10;
+  const scoutBias = roundTo(clamp(rng.normal(0, d.scout.biasSd), -d.scout.biasMax, d.scout.biasMax), 2);
   const wingspanCm = base.heightCm + rng.nextInt(2, 12);
   const standingReachCm = Math.round(base.heightCm * 1.33 + rng.normal(0, 3));
   const prospect: DraftProspect = {
@@ -503,24 +561,25 @@ function assembleProspect(
     grade: defaultScoutState().grade, daysToDraft: defaultScoutState().daysToDraft, focused: false,
   });
   prospect.scoutedRatings = est.ratings;
-  prospect.scoutError = round1(est.halfWidth * 10) / 10;
+  prospect.scoutError = roundTo(est.halfWidth, 2);
   prospect.scoutedPotential = est.potential;
   prospect.scoutReport = buildScoutReport(est.ratings, traits, exposure, base.age);
   return prospect;
 }
 
-/** 隨機生成一名新秀（slot 為生成序，用於目標 band；projectedPick 由呼叫端事後指派）。 */
+/** 隨機生成一名新秀（slot 為生成序，用於目標 band；projectedPick 由呼叫端事後指派）。
+ * registry 為本屆＋既有球員的姓名登記（中英文皆查，見 pickName 上方註解）。 */
 export function generateRandomProspect(
   rng: Rng,
   draftYear: number,
   slot: number,
   classStrength: number,
-  usedNames: Set<string>,
+  registry: NameRegistry,
 ): DraftProspect {
   const source = pickSource(rng);
   const archetype = pickArchetype(rng);
   const position = pickPositionForArchetype(rng, archetype);
-  const { name, nameZh } = pickName(rng, source, usedNames);
+  const { name, nameZh } = pickName(rng, source, registry);
   const { targetOverall, targetCeiling } = targetForPick(rng, slot, classStrength);
   const { team: sourceTeam, strength } = sourceTeamFor(source, rng);
   const age = ageFor(source, slot, rng);
@@ -545,7 +604,9 @@ export function generateRandomProspect(
   );
 }
 
-/** 由真實預測名單生成一名新秀（名字／位置／來源為真實，其餘估算）。 */
+/** 由真實預測名單生成一名新秀（名字／位置／來源為真實，其餘估算）。
+ * 真實名單的名字是事實、不更名；呼叫端須先確認其與既有球員無撞名
+ * （2027 實測：60 人與現役 585 人中英文皆無撞名，見 tests/draft-prospects.test.ts）。 */
 export function generateRealProspect(seed: RealProspectSeed, rng: Rng, classStrength: number): DraftProspect {
   const { targetOverall, targetCeiling } = targetForPick(rng, seed.projectedPick, classStrength);
   const physique = PHYSIQUE[seed.position];
@@ -584,34 +645,38 @@ export interface DraftClassResult {
  * - 2027 年（預設）：前 60 人用真實預測名單，其餘 10 人隨機生成（落選者）。
  * - 其他年份：全部隨機生成；projectedPick 由「真實能力＋球探偏差＋雜訊」的
  *    noisy 排序決定（非真實能力排序），故會有被高估／低估的順位。
+ * - 去重：隨機生成者的姓名（中英文）不得與本屆已生成者或 opts.blockedNames
+ *   重複；runDraftPhase 會把 league.players 全數傳入（現役＋自由球員＋
+ *   G League＋歷屆新秀），故跨屆亦不重名。直接呼叫本函式而未傳 blockedNames
+ *   者，只保證班內不重名。
  * 回傳 prospects 依 projectedPick 排序（null 在後）。
  */
 export function generateDraftClass(
   draftYear: number,
   rng: Rng,
-  opts: { classSize?: number; classStrength?: number; useReal2027?: boolean } = {},
+  opts: { classSize?: number; classStrength?: number; useReal2027?: boolean; blockedNames?: ReadonlyArray<BlockedProspectName> } = {},
 ): DraftClassResult {
   const d = BALANCE.draft;
   const classSize = opts.classSize ?? d.classSize;
   const classStrength = opts.classStrength ?? drawClassStrength(rng);
   const classLabel = classStrengthLabel(classStrength);
-  const usedNames = new Set<string>();
+  const registry = createNameRegistry(opts.blockedNames ?? []);
   let prospects: DraftProspect[] = [];
 
   if (draftYear === 2027 && opts.useReal2027 !== false) {
     const real = DRAFT_2027_REAL.map((seed) => {
-      usedNames.add(seed.name);
+      addProspectName(registry, seed.name, seed.nameZh);
       return generateRealProspect(seed, rng, classStrength);
     });
     const extra: DraftProspect[] = [];
     for (let slot = d.picksPerDraft + 1; slot <= classSize; slot++) {
-      extra.push(generateRandomProspect(rng, draftYear, slot, classStrength, usedNames));
+      extra.push(generateRandomProspect(rng, draftYear, slot, classStrength, registry));
     }
     prospects = [...real, ...extra];
   } else {
     const generated: DraftProspect[] = [];
     for (let slot = 1; slot <= classSize; slot++) {
-      generated.push(generateRandomProspect(rng, draftYear, slot, classStrength, usedNames));
+      generated.push(generateRandomProspect(rng, draftYear, slot, classStrength, registry));
     }
     // 預測順位＝ noisy 排序（真實能力＋偏差×0.5＋雜訊），不是真實能力排序
     const scored = generated.map((p) => ({
@@ -646,7 +711,8 @@ export function trueOverallOf(prospect: DraftProspect): number {
 /**
  * 新秀轉 Player（選中簽約時用，下一波選秀大會／簽約接上）：
  * 32 項細項能力值＝真實值；Overall 由真實值算出；potential 取球探估計上限
- * （Player.potential 的定義即為「球探眼中的上限估計」，非真值）；
+ * （Player.potential 的定義即為「球探眼中的上限估計」，非真值），並附
+ * potentialRange（球探估計 ± 球探誤差快照，簽約後視圖用，見 scouting.ts）；
  * tendencies 以學院統計＋能力值補齊（estimated）；overallSource 'estimated'。
  * 合約由簽約流程另建，此處不產生合約。
  */
@@ -686,6 +752,9 @@ export function prospectToPlayer(
     ratings: { ...prospect.trueRatings },
     overall: trueOverallOf(prospect),
     potential: prospect.scoutedPotential,
+    // 簽約後潛力區間：中心＝球探估計、半寬＝生成時球探誤差快照 × 1.2；
+    // 簽約後視圖（signedRookieAbilityView）只顯示此估計＋區間，絕不顯示真實上限。
+    potentialRange: potentialRangeFromScoutSnapshot(prospect.scoutedPotential, prospect.scoutError),
     overallSource: 'estimated',
     badges: [],
     health: 'healthy',

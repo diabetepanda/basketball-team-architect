@@ -10,7 +10,16 @@ import {
   buildDraftOrder,
   buildDraftSlots,
   lotteryOddsTable,
+  createLotteryRng,
+  expectedLotteryPickProbabilities,
+  isLotteryFullyRevealed,
+  lotteryRevealCount,
+  publicDraftSlotsView,
+  publicLotteryView,
+  revealLotteryAll,
+  revealLotteryNext,
 } from '../src/lib/lottery.ts';
+import { runDraftPhase } from '../src/lib/draft.ts';
 import { settleDraftPicksForSeason, rebuildExpiredDraftPicks, detectExpiredDraftPicks } from '../src/lib/trade.ts';
 import { buildThirtyTeamLeague, TEAM_IDS_30 } from './phase6-helpers.ts';
 import type { DraftPick } from '../src/types.ts';
@@ -56,6 +65,69 @@ test('樂透機率：10 萬次模擬，每隊狀元機率誤差 <0.5pp', () => {
   for (const e of once.entries) {
     assert.equal(e.finalPick, once.entries.filter((x) => x.finalPick === e.finalPick).length === 1 ? e.finalPick : -1);
   }
+});
+
+test('樂透機率：10 萬次模擬，每種子第 1–4 順位機率與理論值誤差 <0.5pp', () => {
+  // 理論值為加權不放回的精確列舉（expectedLotteryPickProbabilities），
+  // 非模擬值；同一批 10 萬次抽籤同時驗第 1–4 順位（每種子 4 格，共 56 格）。
+  const { league } = buildThirtyTeamLeague();
+  const expected = expectedLotteryPickProbabilities();
+  const counts: number[][] = Array.from({ length: 14 }, () => [0, 0, 0, 0]);
+  const N = 100_000;
+  for (let i = 0; i < N; i++) {
+    const result = drawLottery(league, createRng(1000 + i));
+    for (const e of result.entries) {
+      if (e.finalPick >= 1 && e.finalPick <= 4) counts[e.seed - 1]![e.finalPick - 1] += 1;
+    }
+  }
+  let maxError = 0;
+  for (let s = 0; s < 14; s++) {
+    for (let p = 0; p < 4; p++) {
+      const actual = (counts[s]![p]! / N) * 100;
+      const exp = expected[s]![p]!;
+      const err = Math.abs(actual - exp);
+      maxError = Math.max(maxError, err);
+      assert.ok(err < 0.5, `第 ${s + 1} 差種子第 ${p + 1} 順位機率 ${actual.toFixed(3)}% vs 理論 ${exp.toFixed(3)}%（誤差 ${err.toFixed(3)}pp）`);
+    }
+  }
+  // 每順位機率合計應為 100%（每格皆為一隊拿該順位的機率）。
+  for (let p = 0; p < 4; p++) {
+    const total = expected.reduce((s, row) => s + row[p]!, 0);
+    assert.ok(Math.abs(total - 100) < 1e-6, `第 ${p + 1} 順位理論機率合計 ${total}`);
+  }
+  assert.ok(maxError < 0.5, `最大誤差 ${maxError}`);
+});
+
+test('樂透實跑路徑回歸：10 季連跑的凍結異常不再出現（生成選秀班→重開種子→抽籤）', async () => {
+  // 根因（2026-12-09）：10 季連跑的樂透全落在「選秀班生成後固定串流位置」，
+  // 狀元種子凍結為 3、8、10、7、9、8、3、7、8、2（#7–#10 合計 7 次）。
+  // 修正後 runDraftPhase 以 createLotteryRng 重開種子再抽；以下以同一組
+  // draftRng 種子與選秀年重跑實跑路徑，結果不得等於舊凍結序列。
+  const { generateDraftClass } = await import('../src/lib/draftProspects.ts');
+  const { league } = buildThirtyTeamLeague();
+  const oldFrozen = [3, 8, 10, 7, 9, 7, 3, 7, 8, 2];
+  const fresh: number[] = [];
+  for (let k = 1; k <= 10; k++) {
+    const rng = createRng(k * 1000 + 77);
+    generateDraftClass(2026 + k, rng);
+    const r = drawLottery(league, createLotteryRng(rng));
+    fresh.push(r.entries.find((e) => e.finalPick === 1)!.seed);
+  }
+  assert.notDeepEqual(fresh, oldFrozen);
+  const lowSeeds = fresh.filter((s) => s >= 7 && s <= 10).length;
+  assert.ok(lowSeeds <= 5, `重開種子後 10 季 #7–#10 狀元 ${lowSeeds} 次（舊凍結序列為 7 次）：${fresh.join(',')}`);
+  // 100 次實跑路徑彙總：最差 3 隊狀元合計約 42%、#7–#10 合計約 21%（3.5σ 寬帶）。
+  const counts = new Array(15).fill(0);
+  for (let k = 1; k <= 100; k++) {
+    const rng = createRng(k * 1000 + 77);
+    generateDraftClass(2027 + (k % 10), rng);
+    const r = drawLottery(league, createLotteryRng(rng));
+    counts[r.entries.find((e) => e.finalPick === 1)!.seed] += 1;
+  }
+  const worst3 = counts[1]! + counts[2]! + counts[3]!;
+  const low4 = counts[7]! + counts[8]! + counts[9]! + counts[10]!;
+  assert.ok(worst3 >= 25 && worst3 <= 59, `100 次實跑路徑最差 3 隊狀元 ${worst3} 次（預期約 42）`);
+  assert.ok(low4 >= 7 && low4 <= 35, `100 次實跑路徑 #7–#10 狀元 ${low4} 次（預期約 21）`);
 });
 
 test('樂透同戰績：平分該段組合數（兩隊並列第 4 差各 11.5%）', () => {
@@ -232,4 +304,77 @@ test('舊存檔作廢選秀權：本屆者重建、更早者列為失去、不�
   assert.equal(league.picks.find((p) => p.id === oldYear.id)!.status, 'expired');
   // 寫進異動紀錄（明示重建原因）
   assert.ok(league.transactions.some((t) => t.pickIds.includes(thisYear.id) && t.description.includes('重建')));
+});
+
+test('樂透揭曉閘門：未揭曉前玩家可見資料不含樂透順位（樂透頁＋選秀順位總覽）', () => {
+  const { league } = buildThirtyTeamLeague();
+  const lottery = drawLottery(league, createRng(42));
+  league.draftLottery = lottery;
+  league.lotteryReveal = { year: lottery.year, revealedCount: 0 };
+  const order = buildDraftOrder(league, lottery, createRng(42));
+  const { slots } = buildDraftSlots(league, lottery.year, order);
+
+  // 樂透頁：全部條目的 finalPick／drawnPick 皆為 null，topFour 不可見
+  const view = publicLotteryView(league)!;
+  assert.equal(view.fullyRevealed, false);
+  assert.equal(view.revealedCount, 0);
+  assert.deepEqual(view.revealedTeamIds, []);
+  assert.ok(view.entries.every((e) => e.finalPick === null && e.drawnPick === null && e.revealed === false));
+  // 選秀順位總覽：1–14 順位球隊全遮蔽，15–60 照常顯示
+  const pub = publicDraftSlotsView(league, lottery.year, slots);
+  assert.equal(pub.length, 60);
+  for (const s of pub) {
+    if (s.pick <= 14) {
+      assert.equal(s.masked, true, `第 ${s.pick} 順位未揭曉前應遮蔽`);
+      assert.equal(s.originalTeamId, null);
+      assert.equal(s.holderTeamId, null);
+      assert.equal(s.pickId, null);
+    } else {
+      assert.equal(s.masked, false);
+      assert.equal(s.originalTeamId, slots[s.pick - 1]!.originalTeamId);
+      assert.equal(s.holderTeamId, slots[s.pick - 1]!.holderTeamId);
+    }
+  }
+  // 逐一揭曉：第 14 順位先揭曉，最後揭曉狀元；每揭一個只公開該順位
+  const first = revealLotteryNext(league)!;
+  assert.equal(first.pick, 14);
+  assert.equal(first.teamId, lottery.entries.find((e) => e.finalPick === 14)!.teamId);
+  assert.equal(lotteryRevealCount(league), 1);
+  const afterOne = publicLotteryView(league)!;
+  assert.equal(afterOne.entries.find((e) => e.finalPick === 14)?.teamId, first.teamId);
+  assert.ok(afterOne.entries.filter((e) => e.finalPick !== null).length === 1);
+  assert.deepEqual(afterOne.revealedTeamIds, [first.teamId]);
+  // 全部揭曉後視圖與內部結果一致，總覽不再遮蔽
+  revealLotteryAll(league);
+  assert.equal(isLotteryFullyRevealed(league), true);
+  assert.equal(revealLotteryNext(league), null);
+  const full = publicLotteryView(league)!;
+  assert.deepEqual(full.revealedTeamIds, lottery.revealOrder);
+  for (const e of full.entries) {
+    const inner = lottery.entries.find((x) => x.teamId === e.teamId)!;
+    assert.equal(e.finalPick, inner.finalPick);
+    assert.equal(e.drawnPick, inner.drawnPick);
+  }
+  assert.ok(publicDraftSlotsView(league, lottery.year, slots).every((s) => s.masked === false));
+});
+
+test('樂透揭曉閘門：舊存檔無揭曉紀錄視為未揭曉；選秀歸檔後視為已揭曉；全自動選秀完成即揭曉', () => {
+  // 舊存檔：有樂透、無 lotteryReveal、無 draftHistory → 未揭曉
+  const { league } = buildThirtyTeamLeague();
+  const lottery = drawLottery(league, createRng(43));
+  league.draftLottery = lottery;
+  assert.equal(lotteryRevealCount(league), 0);
+  assert.equal(isLotteryFullyRevealed(league), false);
+  assert.ok(publicLotteryView(league)!.entries.every((e) => e.finalPick === null));
+  // 全自動跑完選秀：順位已公開，揭曉狀態補滿，總覽不再遮蔽
+  const { league: league2 } = buildThirtyTeamLeague();
+  const out = runDraftPhase(league2, createRng(2027));
+  assert.equal(isLotteryFullyRevealed(league2), true);
+  assert.equal(lotteryRevealCount(league2), 14);
+  const view = publicLotteryView(league2)!;
+  assert.equal(view.fullyRevealed, true);
+  assert.equal(view.entries.find((e) => e.finalPick === 1)?.teamId, out.result.lottery.entries.find((e) => e.finalPick === 1)!.teamId);
+  // 揭曉紀錄遺失（舊存檔缺口）但選秀已歸檔：仍視為已揭曉，不靠單一欄位
+  delete league2.lotteryReveal;
+  assert.equal(isLotteryFullyRevealed(league2), true);
 });

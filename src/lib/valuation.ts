@@ -340,6 +340,9 @@ export function expectedPickSlot(league: League, teamId: string): number {
 export function protectionFactor(protection: DraftPickProtection | string | null): number {
   if (!protection) return 1;
   if (typeof protection === 'object') {
+    // 區間保護／分段受讓：移交機率取決於順位分布，無法以 topN 一概而論，
+    // 按未知條件計（與無法解析的字串相同；結算正確性不受影響）。
+    if (protection.range || protection.conveyRanges) return V.pickProtectionUnknown;
     const n = protection.topN;
     if (!Number.isFinite(n)) return V.pickProtectionUnknown;
     const clamped = clamp(n, 1, 14);
@@ -356,14 +359,26 @@ export function protectionFactor(protection: DraftPickProtection | string | null
 }
 
 /**
- * 選秀權價值（價值點）= f(原球隊預期順位、輪次、年份折現、保護條款）
+ * 選秀權價值（價值點）= f(順位、輪次、年份折現、保護條款）
  * 再 × 評價方球隊的定位／個性乘數（重建隊更愛籤、爭冠隊折價；不傳 team 時為中立價值）。
- * 順位以原球隊（originalTeamId）推算，不是現任持有者。
+ * 順位：選秀順位已定時（league.draftState 有該選秀權的順位，且為同一選秀年），
+ * 用實際順位；否則以原球隊（originalTeamId）預期順位推算。
+ * 實際順位優先是選秀日交易的必要修正：舊版一律用預期順位，選秀日當天狀元籤
+ * 會被低估為原隊戰績排名順位（探針實測：第 1 順位籤 332 點、第 2 順位籤 375 點，
+ * 皆為當年籤、已 ×0.85 年份折現），玩家拿第 2 順位籤直換狀元籤，AI 會誤判為
+ * 自己賺 12.8% 而接受——實際順位價值為 595 vs 445 點，玩家白拿狀元。
+ * 修正後直換盈餘為 −25.3%，AI 拒絕（見 tests/draft-exploits.test.ts 選秀日交易測試）。
  */
 export function valuePick(pick: DraftPick, league: League, ctx: TradeContext = {}): number {
-  const rank = expectedPickSlot(league, pick.originalTeamId);
-  // 首輪順位 1–30；次輪順位 31–60（30＋戰績排名）。
-  const slot = pick.round === 1 ? rank : 30 + rank;
+  const draftSlot = (league.draftState?.slots ?? []).find(
+    (s) => s.pickId === pick.id && league.draftState?.year === pick.season,
+  );
+  // draftState.slots 的 pick 為實際總順位（1–60，首輪 1–30、次輪 31–60）。
+  const slot = draftSlot
+    ? draftSlot.pick
+    : pick.round === 1
+      ? expectedPickSlot(league, pick.originalTeamId)
+      : 30 + expectedPickSlot(league, pick.originalTeamId);
   return pickValueBySlot(slot, pick.season, league, ctx) * protectionFactor(pick.protection);
 }
 

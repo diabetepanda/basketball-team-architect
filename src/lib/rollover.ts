@@ -43,7 +43,8 @@ import { contractStartsNextSeason, generateSchedule, scheduleDatesForYear, seaso
 import { addDays } from './season.ts';
 import { normalizeContract, normalizeTeam, taxLineForSeason, teamPayrollForSeason } from './salary.ts';
 import { normalizeLeagueTradeFields } from './trade.ts';
-import type { ArchivedGame, Contract, ExpiredContract, League } from '../types.ts';
+import type { ArchivedGame, AwardType, Contract, ExpiredContract, League, PlayerSeasonHistory } from '../types.ts';
+import type { PlayerSeasonLine } from './seasonStats.ts';
 import type { Rng } from './rng.ts';
 
 // ------------------------------------------------------------------ 歸檔
@@ -75,9 +76,147 @@ export function archiveSeasonGames(league: League, seasonYear: number): Archived
 
 // ------------------------------------------------------------------ 序列化
 
-/** 聯盟序列化為 JSON 字串（League 全是純資料，可直接 JSON 化；box score 歸檔後體積已縮小，見本檔開頭） */
+// ------------------------------------------------------------------ 存檔壓縮（階段 6b）
+// 10 季後存檔 10.25MB（>10MB），目標 <6MB。各段 10 季實測佔比：
+// archivedGames 2.36MB、seasonHistory 2.31MB、players 1.77MB、transactions 1.39MB、
+// history 1.13MB、games 0.36MB、contracts 0.26MB、draftHistory 0.37MB。
+// 壓縮在 serialize 時做、deserialize 時還原；記憶體內的聯盟物件不受影響
+// （serialize 不修改原物件，只建轉換後的淺拷貝）；舊形狀（物件陣列）讀入時
+// 直接沿用，故舊存檔相容；壓縮是冪等的（已壓縮的存檔再序列化逐字相同，
+// 見 phase4-integration 的 round-trip 測試）。
+//
+//  1. archivedGames → 緊湊陣列（JSON 鍵名佔比極高，陣列約省 60%）；各節比分
+//     只留最近 2 季（season >= currentSeason-1），舊季為 null（只留比分摘要）。
+//  2. seasonHistory[].playerSeasons → 緊湊陣列（同理約省 50%）；數字逐項還原，
+//     不丟任何數據（舊季球員數據仍完整保留，供生涯查詢用）。
+//  3. history：只留最近 3 季＋歷年 championship／award／record（其餘 signing／
+//     milestone 舊紀錄只供翻閱，邏輯不讀）。
+//  4. transactions：只留最近 3 季＋歷年 trade；draft 型異動已由 draftHistory
+//     完整保存，不另留（邏輯不讀舊異動，只供翻閱）。
+//  5. draftHistory：舊屆（year < currentSeason-1）夏季聯賽只留被選中球員
+//     （playerId = `p-${prospectId}`）的數據行，其餘年輕球員行刪掉；
+//     選秀結果（results）與樂透完整保留。
+//  6. draftPicks：不寫出（與 picks 完全重複；讀入時 normalizeLeagueTradeFields
+//     會由 picks 回填）。
+const SAVE_HISTORY_KEEP_SEASONS = 3;
+const SAVE_TRANSACTION_KEEP_SEASONS = 3;
+
+/** PlayerSeasonLine 28 個數字欄位的固定順序（編解碼共用；改動須同步兩端）。 */
+const PLAYER_SEASON_LINE_KEYS = [
+  'gp', 'minutes', 'points', 'rebounds', 'assists', 'steals', 'blocks', 'turnovers',
+  'fouls', 'fgMade', 'fgAtt', 'threeMade', 'threeAtt', 'ftMade', 'ftAtt', 'offReb',
+  'defReb', 'plusMinus', 'ppg', 'rpg', 'apg', 'spg', 'bpg', 'fgPct', 'threePct', 'ftPct',
+] as const;
+
+type ArchivedGameTuple = [string, number, string, string, string, number, number, number[] | null, number[] | null];
+type PlayerSeasonLineTuple = number[];
+type PlayerSeasonHistoryTuple = [string, string, PlayerSeasonLineTuple, PlayerSeasonLineTuple | null, AwardType[]];
+
+function encodePlayerSeasonLine(line: PlayerSeasonLine): PlayerSeasonLineTuple {
+  return PLAYER_SEASON_LINE_KEYS.map((k) => (line as unknown as Record<string, number>)[k] ?? 0);
+}
+
+function decodePlayerSeasonLine(v: unknown): PlayerSeasonLine {
+  if (Array.isArray(v)) {
+    const line = {} as Record<string, number>;
+    PLAYER_SEASON_LINE_KEYS.forEach((k, i) => { line[k] = (v[i] as number) ?? 0; });
+    return line as unknown as PlayerSeasonLine;
+  }
+  return v as PlayerSeasonLine;
+}
+
+function encodePlayerSeasonHistory(r: PlayerSeasonHistory): PlayerSeasonHistoryTuple {
+  return [
+    r.playerId,
+    r.teamId,
+    encodePlayerSeasonLine(r.regular),
+    r.playoff ? encodePlayerSeasonLine(r.playoff) : null,
+    r.awards ?? [],
+  ];
+}
+
+function decodePlayerSeasonHistory(r: unknown): PlayerSeasonHistory {
+  if (Array.isArray(r)) {
+    const [playerId, teamId, regular, playoff, awards] = r as unknown[];
+    return {
+      playerId: playerId as string,
+      teamId: teamId as string,
+      regular: decodePlayerSeasonLine(regular),
+      playoff: playoff ? decodePlayerSeasonLine(playoff) : null,
+      awards: (awards as AwardType[]) ?? [],
+    };
+  }
+  return r as PlayerSeasonHistory;
+}
+
+function encodeArchivedGame(g: ArchivedGame, currentSeason: number): ArchivedGameTuple {
+  const keepQuarters = g.season >= currentSeason - 1;
+  return [
+    g.id,
+    g.season,
+    g.date,
+    g.homeTeamId,
+    g.awayTeamId,
+    g.homeScore,
+    g.awayScore,
+    keepQuarters && g.quarterScores ? g.quarterScores.home : null,
+    keepQuarters && g.quarterScores ? g.quarterScores.away : null,
+  ];
+}
+
+function decodeArchivedGame(g: unknown): ArchivedGame {
+  if (Array.isArray(g)) {
+    const [id, season, date, homeTeamId, awayTeamId, homeScore, awayScore, qHome, qAway] = g as unknown[];
+    return {
+      id: id as string,
+      season: season as number,
+      date: date as string,
+      homeTeamId: homeTeamId as string,
+      awayTeamId: awayTeamId as string,
+      homeScore: homeScore as number,
+      awayScore: awayScore as number,
+      quarterScores: Array.isArray(qHome) && Array.isArray(qAway)
+        ? { home: qHome as number[], away: qAway as number[] }
+        : null,
+    };
+  }
+  return g as ArchivedGame;
+}
+
+/** 聯盟序列化為 JSON 字串（League 全是純資料，可直接 JSON 化；box score 歸檔後體積已縮小，見本檔開頭）；
+ * 階段 6b：序列化時壓縮（見上），不修改原物件。 */
 export function serializeLeague(league: League): string {
-  return JSON.stringify(league);
+  const currentSeason = league.currentSeason;
+  const out: Record<string, unknown> = { ...league };
+  if (Array.isArray(league.archivedGames)) {
+    out.archivedGames = league.archivedGames.map((g) => encodeArchivedGame(g, currentSeason));
+  }
+  if (Array.isArray(league.seasonHistory)) {
+    out.seasonHistory = league.seasonHistory.map((s) => ({
+      ...s,
+      playerSeasons: s.playerSeasons.map((r) => encodePlayerSeasonHistory(r)),
+    }));
+  }
+  if (Array.isArray(league.history)) {
+    out.history = league.history.filter(
+      (h) => h.season >= currentSeason - SAVE_HISTORY_KEEP_SEASONS
+        || h.kind === 'championship' || h.kind === 'award' || h.kind === 'record',
+    );
+  }
+  if (Array.isArray(league.transactions)) {
+    out.transactions = league.transactions.filter(
+      (t) => t.season >= currentSeason - SAVE_TRANSACTION_KEEP_SEASONS || t.type === 'trade',
+    );
+  }
+  if (Array.isArray(league.draftHistory)) {
+    out.draftHistory = league.draftHistory.map((d) => {
+      if (d.year >= currentSeason - 1) return d;
+      const drafted = new Set(d.results.map((r) => `p-${r.prospectId}`));
+      return { ...d, summerLeague: d.summerLeague.filter((l) => drafted.has(l.playerId)) };
+    });
+  }
+  out.draftPicks = undefined;
+  return JSON.stringify(out);
 }
 
 /** 反序列化並做形狀檢查；形狀不符時拋錯（不靜默修補，避免壞檔被當成好檔讀入）。
@@ -99,6 +238,19 @@ export function deserializeLeague(json: string): League {
   }
   if (typeof rec.season !== 'object' || rec.season === null || typeof rec.version !== 'number') {
     throw new Error('讀檔失敗：存檔缺少 season／version');
+  }
+  // 階段 6b 壓縮還原（舊形狀物件陣列直接沿用；陣列形狀還原為物件）。
+  if (Array.isArray(rec.archivedGames)) {
+    rec.archivedGames = (rec.archivedGames as unknown[]).map((g) => decodeArchivedGame(g));
+  }
+  if (Array.isArray(rec.seasonHistory)) {
+    rec.seasonHistory = (rec.seasonHistory as unknown[]).map((s) => {
+      const sh = s as Record<string, unknown>;
+      if (Array.isArray(sh.playerSeasons)) {
+        sh.playerSeasons = (sh.playerSeasons as unknown[]).map((r) => decodePlayerSeasonHistory(r));
+      }
+      return sh;
+    });
   }
   // 舊存檔相容（階段 4）：合約與球隊缺新欄位時補預設值（normalize 為冪等操作，
   // 已是新形狀的存檔不受影響，故 JSON round-trip 仍逐字一致）。

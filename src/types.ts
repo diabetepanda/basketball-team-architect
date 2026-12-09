@@ -157,6 +157,12 @@ export interface Player {
   yearsInTeam: number;
   ratings: Ratings;
   overall: number; potential: number; /** 0–99；potential 是「球探眼中的上限估計」，非真值 */
+  /** 潛力估計的整數區間（階段 6 修正回合：簽約後新秀能力視圖用）：
+   * 中心＝potential（球探估計），半寬來自選秀班生成時的球探誤差快照
+   * （scoutError × 1.2，與 scouting.ts 的潛力區間同一公式）；新秀經
+   * prospectToPlayer 產生時寫入，舊存檔／老球員缺此欄位時視圖改用預設半寬。
+   * 絕不存放真實潛力上限（新秀的真實上限只活在 DraftProspect 上，選秀後清空）。 */
+  potentialRange?: [number, number];
   overallSource?: '2K' | 'estimated'; /** Overall 來源：2K = 採用 2K 公開評分；estimated = 我方公式估算 */
   badges: Badge[];
   // 狀態（階段 7/8 才會大幅變動，階段 1 先給預設值）
@@ -270,11 +276,22 @@ export interface Rotation {
  * topN：順位落在前 topN 名時保護觸發（選秀權不移交，順延下一年）；
  * rolloverYears：最多可順延年數（預設取 BALANCE.trade.protectionMaxRolloverYears）；
  * convertsToSecondRound：順延用完後是否轉為第二輪選秀權（true 時轉輪，
- * false 時保護到期、選秀權直接移交）。 */
+ * false 時保護到期、選秀權直接移交）。
+ * range（階段 6 修正回合）：區間保護（次輪 '31-55' 等）——順位落在
+ * [low, high] 時觸發保護（留在原隊、順延）；有 range 時 topN 不再用於
+ * 判定（設為 low-1，見 trade.ts），讀取者須先看 range。
+ * conveyRanges（階段 6 修正回合）：分段受讓（例：SAS 2027 首輪
+ * 1-16 給 OKC、17-30 給 SAC）——順位落在哪段就移交給該段球隊；
+ * 有 conveyRanges 時 topN／range 皆不具意義（topN 僅為佔位值 30，
+ * 見 trade.ts），讀取者須先看 conveyRanges。 */
 export interface DraftPickProtection {
   topN: number;
   rolloverYears: number;
   convertsToSecondRound: boolean;
+  /** 區間保護：順位落在 [low, high] 時觸發（留在原隊、順延）。 */
+  range?: { low: number; high: number };
+  /** 分段受讓：順位落在哪段就移交給該段球隊。 */
+  conveyRanges?: { low: number; high: number; teamId: string }[];
 }
 
 /** 選秀權狀態：held＝持有中、used＝已在選秀使用（階段 6）、
@@ -654,6 +671,11 @@ export interface League {
   draftScoutState?: ScoutState;
   /** 階段 6 第二波：當年樂透結果（樂透後寫入，見 src/lib/lottery.ts）。 */
   draftLottery?: DraftLotteryResult;
+  /** 階段 6 修正回合：樂透揭曉進度（逐一揭曉第 14 順位 → 第 1 順位；
+   * revealedCount 為已揭曉順位數，0＝未揭曉、14＝全部揭曉。未揭曉前玩家
+   * 可見資料不得含樂透順位，見 lottery.ts 的 publicLotteryView／
+   * publicDraftSlotsView；舊存檔缺失時視為未揭曉（除非該年選秀已歸檔）。 */
+  lotteryReveal?: { year: number; revealedCount: number };
   /** 階段 6 第二波：進行中的選秀大會狀態機（見 src/lib/draft.ts）；
    * 選秀結束後狀態為 done，結果另存於 draftHistory。 */
   draftState?: DraftState;

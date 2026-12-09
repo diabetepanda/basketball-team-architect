@@ -23,7 +23,9 @@ import { rookieScaleSalaries, salaryCapForSeason } from '../src/lib/salary.ts';
 import { processExpiringContracts, resolveUserExpiringDecision, getOffseasonPendingDecisions, startOffseason, aiTeamsMakeOffers } from '../src/lib/offseason.ts';
 import { createFreeAgencyState } from '../src/lib/freeAgency.ts';
 import { defaultRotation } from '../src/lib/rotation.ts';
-import { findContract, findPlayer } from '../src/lib/personnelUtil.ts';
+import { findContract, findPlayer, contractGuaranteeDate } from '../src/lib/personnelUtil.ts';
+import { remainingGuaranteedSalary } from '../src/lib/waivers.ts';
+import { serializeLeague, deserializeLeague } from '../src/lib/rollover.ts';
 import { mkPlayer, mkTeam, mkLeague, mkContract, fillRoster } from './phase4-helpers.ts';
 import { buildThirtyTeamLeague } from './phase6-helpers.ts';
 
@@ -307,4 +309,37 @@ test('選秀後休賽期：16 人名單的球隊仍可在自由市場出價（ai
   const t02Offers = (state.offers['FA-star'] ?? []).filter((o) => o.teamId === 'T02');
   assert.ok(t02Offers.length > 0, 'T02 雖有 16 人仍應出價');
   assert.ok(results.some((r) => r.teamId === 'T02' && r.playerId === 'FA-star' && r.ok));
+});
+
+test('新秀合約保障日（階段 6 修正回合）：首輪無保障日、次輪為第 2 年賽季的 1 月 10 日', () => {
+  // 首輪：前 2 年保障、第 3、4 年球隊選項（10 月 31 日前決定），沒有 1 月 10 日保障日。
+  // 舊版 contractGuaranteeDate 對它亦回傳預設值（2027 簽約者顯示 2028-01-10），
+  // 那只是「當季通用預設日」，不是該合約的條款。
+  const { league, player } = rookieLeague();
+  const c1 = signRookieScale(league, player, 1, 2027, { date: '2027-06-25' });
+  assert.ok(c1);
+  assert.equal(c1.guaranteeDate, null, '首輪新秀合約不應寫入保障日');
+  assert.equal(contractGuaranteeDate(c1, 2027), null);
+  assert.equal(contractGuaranteeDate(c1, 2028), null, '保障日不應隨季別冒出舊日期');
+  // 首輪第 4 年（未執行選項年）：即使在舊預設日 2028-01-10 之後裁掉，也不產生死錢
+  // （舊版：2028-02-01 裁掉會把第 4 年年薪計入死錢；新版：選項未執行＝不欠薪）。
+  const s1 = c1.annualSalaries;
+  assert.equal(remainingGuaranteedSalary(c1, '2028-02-01', 2027), s1[0]! + s1[1]!);
+
+  // 次輪：2027 簽約 → 第 2 年是 2028-29 賽季 → 保障日 2029-01-10（不是 2028-01-10）。
+  const r2 = rookieLeague();
+  const c2 = signSecondRound(r2.league, r2.player, 2027, { date: '2027-06-25' });
+  assert.ok(c2);
+  assert.equal(c2.guaranteeDate, '2029-01-10', '次輪第 2 年非保障，保障日為第 2 年賽季的 1 月 10 日');
+  assert.equal(contractGuaranteeDate(c2, 2027), '2029-01-10');
+  assert.equal(contractGuaranteeDate(c2, 2028), '2029-01-10', '寫入的絕對日期不隨季別漂移');
+  // 死錢：第 2 年在保障日前裁掉不產生死錢、保障日後全額產生（以 2028-29 賽季計）。
+  const s2 = c2.annualSalaries;
+  assert.equal(remainingGuaranteedSalary(c2, '2028-11-01', 2028), s2[0]!);
+  assert.equal(remainingGuaranteedSalary(c2, '2029-01-11', 2028), s2[0]! + s2[1]!);
+  // 存檔 round-trip：寫入的保障日留得住、首輪的 null 也留得住。
+  const back = deserializeLeague(serializeLeague(r2.league));
+  assert.equal(findContract(back, r2.player.id)?.guaranteeDate, '2029-01-10');
+  const back1 = deserializeLeague(serializeLeague(league));
+  assert.equal(findContract(back1, player.id)?.guaranteeDate, null);
 });

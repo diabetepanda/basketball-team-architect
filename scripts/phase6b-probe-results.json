@@ -1,0 +1,2785 @@
+[
+  {
+    "season": 2026,
+    "capM": 165,
+    "floorM": 148,
+    "avgPayrollPctCap": 129.8,
+    "minPayrollPctCap": 101.8,
+    "teamsBelowFloorExShortfall": 0,
+    "shortfallDistributed": [],
+    "bottom5": [
+      {
+        "teamId": "MIL",
+        "n": 15,
+        "payrollM": 167.8,
+        "pctCap": 101.8,
+        "gapM": -19.4,
+        "big10": 7,
+        "maxOvr": 85,
+        "top3": [
+          {
+            "name": "泰勒·赫洛",
+            "sal": 37.9,
+            "ovr": 85
+          },
+          {
+            "name": "麥爾斯·透納",
+            "sal": 27.9,
+            "ovr": 77
+          },
+          {
+            "name": "小蓋瑞·崔蘭特",
+            "sal": 16.4,
+            "ovr": 74
+          }
+        ]
+      },
+      {
+        "teamId": "ATL",
+        "n": 15,
+        "payrollM": 171.1,
+        "pctCap": 103.7,
+        "gapM": -22.7,
+        "big10": 6,
+        "maxOvr": 87,
+        "top3": [
+          {
+            "name": "傑倫·強森",
+            "sal": 30,
+            "ovr": 87
+          },
+          {
+            "name": "戴森·丹尼爾斯",
+            "sal": 25,
+            "ovr": 84
+          },
+          {
+            "name": "奧尼卡·歐孔古",
+            "sal": 22.6,
+            "ovr": 81
+          }
+        ]
+      },
+      {
+        "teamId": "MEM",
+        "n": 15,
+        "payrollM": 172.7,
+        "pctCap": 104.7,
+        "gapM": -24.2,
+        "big10": 6,
+        "maxOvr": 86,
+        "top3": [
+          {
+            "name": "尼克爾·亞歷山大-沃克",
+            "sal": 53,
+            "ovr": 84
+          },
+          {
+            "name": "泰·傑洛姆",
+            "sal": 32.8,
+            "ovr": 86
+          },
+          {
+            "name": "泰倫·史托克斯",
+            "sal": 12.7,
+            "ovr": 72
+          }
+        ]
+      },
+      {
+        "teamId": "LAC",
+        "n": 15,
+        "payrollM": 173.9,
+        "pctCap": 105.4,
+        "gapM": -25.5,
+        "big10": 4,
+        "maxOvr": 88,
+        "top3": [
+          {
+            "name": "帕斯卡·席亞康",
+            "sal": 57.7,
+            "ovr": 88
+          },
+          {
+            "name": "達瑞斯·賈蘭德",
+            "sal": 37.9,
+            "ovr": 84
+          },
+          {
+            "name": "葉戈爾·德明",
+            "sal": 12.4,
+            "ovr": 77
+          }
+        ]
+      },
+      {
+        "teamId": "NOP",
+        "n": 15,
+        "payrollM": 174.5,
+        "pctCap": 105.8,
+        "gapM": -26,
+        "big10": 6,
+        "maxOvr": 87,
+        "top3": [
+          {
+            "name": "錫安·威廉森",
+            "sal": 51.2,
+            "ovr": 87
+          },
+          {
+            "name": "特雷·墨菲三世",
+            "sal": 29,
+            "ovr": 82
+          },
+          {
+            "name": "赫伯特·瓊斯",
+            "sal": 20.9,
+            "ovr": 76
+          }
+        ]
+      }
+    ],
+    "leaversHighSalary": [
+      {
+        "player": "盧·多特",
+        "ovr": 77,
+        "salM": 18.2,
+        "from": "ATL",
+        "to": "IND"
+      },
+      {
+        "player": "尼克爾·亞歷山大-沃克",
+        "ovr": 84,
+        "salM": 14.4,
+        "from": "ATL",
+        "to": "MEM"
+      },
+      {
+        "player": "喬克·蘭代爾",
+        "ovr": 76,
+        "salM": 14.1,
+        "from": "ATL",
+        "to": "MEM"
+      },
+      {
+        "player": "亞倫·威金斯",
+        "ovr": 78,
+        "salM": 9.2,
+        "from": "ATL",
+        "to": "DAL"
+      },
+      {
+        "player": "朱利葉斯·蘭德爾",
+        "ovr": 84,
+        "salM": 33.3,
+        "from": "BKN",
+        "to": "CHI"
+      },
+      {
+        "player": "泰倫斯·曼恩",
+        "ovr": 75,
+        "salM": 15.5,
+        "from": "BKN",
+        "to": "PHX"
+      },
+      {
+        "player": "莫里茲·華格納",
+        "ovr": 76,
+        "salM": 9.3,
+        "from": "BKN",
+        "to": "SAC"
+      },
+      {
+        "player": "基昂·艾利斯",
+        "ovr": 74,
+        "salM": 8.8,
+        "from": "BKN",
+        "to": "NYK"
+      },
+      {
+        "player": "丹尼斯·施洛德",
+        "ovr": 76,
+        "salM": 14.8,
+        "from": "CHA",
+        "to": "LAL"
+      },
+      {
+        "player": "格蘭特·威廉斯",
+        "ovr": 75,
+        "salM": 14.3,
+        "from": "CHA",
+        "to": "LAL"
+      },
+      {
+        "player": "羅伊斯·歐尼爾",
+        "ovr": 73,
+        "salM": 10.9,
+        "from": "CHA",
+        "to": "POR"
+      },
+      {
+        "player": "艾薩克·奧科羅",
+        "ovr": 75,
+        "salM": 11.8,
+        "from": "CHI",
+        "to": "PHX"
+      },
+      {
+        "player": "巴迪·希爾德",
+        "ovr": 77,
+        "salM": 9.7,
+        "from": "CHI",
+        "to": "PHI"
+      },
+      {
+        "player": "札克·柯林斯",
+        "ovr": 75,
+        "salM": 8.3,
+        "from": "CHI",
+        "to": "LAL"
+      },
+      {
+        "player": "以賽亞·喬",
+        "ovr": 79,
+        "salM": 11.3,
+        "from": "DET",
+        "to": "NOP"
+      },
+      {
+        "player": "羅恩·霍蘭德",
+        "ovr": 75,
+        "salM": 9.1,
+        "from": "DET",
+        "to": "GSW"
+      },
+      {
+        "player": "凱文·赫爾特",
+        "ovr": 78,
+        "salM": 8.3,
+        "from": "DET",
+        "to": "ORL"
+      },
+      {
+        "player": "帕斯卡·席亞康",
+        "ovr": 88,
+        "salM": 48.9,
+        "from": "IND",
+        "to": "LAC"
+      },
+      {
+        "player": "伊維察·祖巴茨",
+        "ovr": 84,
+        "salM": 20.3,
+        "from": "IND",
+        "to": "DAL"
+      },
+      {
+        "player": "歐比·托平",
+        "ovr": 79,
+        "salM": 15,
+        "from": "IND",
+        "to": "DAL"
+      },
+      {
+        "player": "T·J·麥康諾",
+        "ovr": 79,
+        "salM": 11,
+        "from": "IND",
+        "to": "LAL"
+      },
+      {
+        "player": "小凱利·烏布雷",
+        "ovr": 78,
+        "salM": 8.1,
+        "from": "IND",
+        "to": "BOS"
+      },
+      {
+        "player": "凱爾·庫茲馬",
+        "ovr": 79,
+        "salM": 20.3,
+        "from": "MIL",
+        "to": "CHA"
+      },
+      {
+        "player": "卡里斯·勒佛特",
+        "ovr": 76,
+        "salM": 14.8,
+        "from": "MIL",
+        "to": "BKN"
+      },
+      {
+        "player": "強納森·艾薩克",
+        "ovr": 72,
+        "salM": 10.4,
+        "from": "ORL",
+        "to": "MIA"
+      },
+      {
+        "player": "安東尼·布萊克",
+        "ovr": 80,
+        "salM": 10.1,
+        "from": "ORL",
+        "to": "DET"
+      },
+      {
+        "player": "比拉爾·庫利巴利",
+        "ovr": 76,
+        "salM": 9.2,
+        "from": "WAS",
+        "to": "ATL"
+      },
+      {
+        "player": "崔·強森",
+        "ovr": 76,
+        "salM": 8.6,
+        "from": "WAS",
+        "to": "freeAgent"
+      },
+      {
+        "player": "迪安德烈·艾頓",
+        "ovr": 76,
+        "salM": 8.1,
+        "from": "WAS",
+        "to": "DEN"
+      },
+      {
+        "player": "崔·曼恩",
+        "ovr": 73,
+        "salM": 8,
+        "from": "WAS",
+        "to": "freeAgent"
+      },
+      {
+        "player": "凱里·厄文",
+        "ovr": 87,
+        "salM": 39.5,
+        "from": "DAL",
+        "to": "SAC"
+      },
+      {
+        "player": "凱勒布·馬丁",
+        "ovr": 75,
+        "salM": 10,
+        "from": "DAL",
+        "to": "CLE"
+      },
+      {
+        "player": "納吉·馬歇爾",
+        "ovr": 79,
+        "salM": 9.4,
+        "from": "DAL",
+        "to": "ATL"
+      },
+      {
+        "player": "麥克斯·克里斯蒂",
+        "ovr": 75,
+        "salM": 8.3,
+        "from": "DAL",
+        "to": "ATL"
+      },
+      {
+        "player": "克里斯塔普斯·波爾辛吉斯",
+        "ovr": 81,
+        "salM": 19.5,
+        "from": "GSW",
+        "to": "OKC"
+      },
+      {
+        "player": "摩西·穆迪",
+        "ovr": 76,
+        "salM": 12.5,
+        "from": "GSW",
+        "to": "freeAgent"
+      },
+      {
+        "player": "塔里·伊森",
+        "ovr": 79,
+        "salM": 14.1,
+        "from": "HOU",
+        "to": "MIL"
+      },
+      {
+        "player": "史蒂芬·亞當斯",
+        "ovr": 74,
+        "salM": 13,
+        "from": "HOU",
+        "to": "UTA"
+      },
+      {
+        "player": "布蘭登·英格拉姆",
+        "ovr": 83,
+        "salM": 40,
+        "from": "LAC",
+        "to": "CHI"
+      },
+      {
+        "player": "麥克斯·史特魯斯",
+        "ovr": 77,
+        "salM": 16.7,
+        "from": "LAC",
+        "to": "IND"
+      },
+      {
+        "player": "八村壘",
+        "ovr": 79,
+        "salM": 14,
+        "from": "LAC",
+        "to": "PHI"
+      },
+      {
+        "player": "德瑞克·瓊斯",
+        "ovr": 78,
+        "salM": 10.5,
+        "from": "LAC",
+        "to": "BKN"
+      },
+      {
+        "player": "布魯克·羅培茲",
+        "ovr": 79,
+        "salM": 9.2,
+        "from": "LAC",
+        "to": "PHI"
+      },
+      {
+        "player": "賈瑞德·范德比爾特",
+        "ovr": 75,
+        "salM": 12.4,
+        "from": "LAL",
+        "to": "CLE"
+      },
+      {
+        "player": "柯林·塞克斯頓",
+        "ovr": 77,
+        "salM": 9.4,
+        "from": "LAL",
+        "to": "PHI"
+      },
+      {
+        "player": "昆頓·波斯特",
+        "ovr": 75,
+        "salM": 8.3,
+        "from": "MEM",
+        "to": "freeAgent"
+      },
+      {
+        "player": "喬丹·普爾",
+        "ovr": 74,
+        "salM": 34,
+        "from": "NOP",
+        "to": "freeAgent"
+      },
+      {
+        "player": "亞歷克斯·卡盧索",
+        "ovr": 81,
+        "salM": 19.6,
+        "from": "OKC",
+        "to": "GSW"
+      },
+      {
+        "player": "史庫特·韓德森",
+        "ovr": 75,
+        "salM": 13.6,
+        "from": "POR",
+        "to": "CHA"
+      },
+      {
+        "player": "迪安德瑞·杭特",
+        "ovr": 77,
+        "salM": 24.9,
+        "from": "SAC",
+        "to": "IND"
+      },
+      {
+        "player": "凱爾登·強森",
+        "ovr": 77,
+        "salM": 17.5,
+        "from": "SAS",
+        "to": "freeAgent"
+      },
+      {
+        "player": "盧克·柯奈特",
+        "ovr": 76,
+        "salM": 10.5,
+        "from": "SAS",
+        "to": "DEN"
+      },
+      {
+        "player": "哈里森·巴恩斯",
+        "ovr": 76,
+        "salM": 8,
+        "from": "SAS",
+        "to": "LAL"
+      },
+      {
+        "player": "約什·格林",
+        "ovr": 73,
+        "salM": 14.7,
+        "from": "UTA",
+        "to": "TOR"
+      }
+    ],
+    "signingsInOffseason": 271,
+    "unsignedFA": {
+      "ovr70plus": 89,
+      "ovr60plus": 148,
+      "total": 148
+    },
+    "waiverClaims": 13
+  },
+  {
+    "season": 2027,
+    "capM": 177,
+    "floorM": 159,
+    "avgPayrollPctCap": 130.9,
+    "minPayrollPctCap": 102.4,
+    "teamsBelowFloorExShortfall": 0,
+    "shortfallDistributed": [],
+    "bottom5": [
+      {
+        "teamId": "NOP",
+        "n": 15,
+        "payrollM": 180.7,
+        "pctCap": 102.4,
+        "gapM": -21.8,
+        "big10": 8,
+        "maxOvr": 87,
+        "top3": [
+          {
+            "name": "錫安·威廉森",
+            "sal": 53.7,
+            "ovr": 87
+          },
+          {
+            "name": "赫伯特·瓊斯",
+            "sal": 22.5,
+            "ovr": 76
+          },
+          {
+            "name": "以賽亞·喬",
+            "sal": 15,
+            "ovr": 79
+          }
+        ]
+      },
+      {
+        "teamId": "IND",
+        "n": 15,
+        "payrollM": 181.2,
+        "pctCap": 102.6,
+        "gapM": -22.3,
+        "big10": 7,
+        "maxOvr": 90,
+        "top3": [
+          {
+            "name": "泰瑞斯·哈利伯頓",
+            "sal": 56.7,
+            "ovr": 90
+          },
+          {
+            "name": "培頓·普理查",
+            "sal": 21.2,
+            "ovr": 80
+          },
+          {
+            "name": "卡姆·史賓塞",
+            "sal": 19,
+            "ovr": 80
+          }
+        ]
+      },
+      {
+        "teamId": "MIL",
+        "n": 15,
+        "payrollM": 184.1,
+        "pctCap": 104.3,
+        "gapM": -25.3,
+        "big10": 7,
+        "maxOvr": 85,
+        "top3": [
+          {
+            "name": "泰勒·赫洛",
+            "sal": 39.8,
+            "ovr": 85
+          },
+          {
+            "name": "藍德里·沙梅特",
+            "sal": 24,
+            "ovr": 79
+          },
+          {
+            "name": "小蓋瑞·崔蘭特",
+            "sal": 16.4,
+            "ovr": 74
+          }
+        ]
+      },
+      {
+        "teamId": "LAC",
+        "n": 15,
+        "payrollM": 186,
+        "pctCap": 105.4,
+        "gapM": -27.2,
+        "big10": 5,
+        "maxOvr": 88,
+        "top3": [
+          {
+            "name": "帕斯卡·席亞康",
+            "sal": 60.6,
+            "ovr": 88
+          },
+          {
+            "name": "達瑞斯·賈蘭德",
+            "sal": 39.8,
+            "ovr": 84
+          },
+          {
+            "name": "達倫·彼得森",
+            "sal": 20.7,
+            "ovr": 80
+          }
+        ]
+      },
+      {
+        "teamId": "PHX",
+        "n": 15,
+        "payrollM": 190.3,
+        "pctCap": 107.8,
+        "gapM": -31.5,
+        "big10": 6,
+        "maxOvr": 92,
+        "top3": [
+          {
+            "name": "德文·布克",
+            "sal": 64.1,
+            "ovr": 92
+          },
+          {
+            "name": "狄倫·布魯克斯",
+            "sal": 24.3,
+            "ovr": 81
+          },
+          {
+            "name": "麥爾斯·布里吉斯",
+            "sal": 22.6,
+            "ovr": 81
+          }
+        ]
+      }
+    ],
+    "leaversHighSalary": [
+      {
+        "player": "多里安·芬尼-史密斯",
+        "ovr": 73,
+        "salM": 13.3,
+        "from": "ATL",
+        "to": "CLE"
+      },
+      {
+        "player": "山姆·豪瑟",
+        "ovr": 76,
+        "salM": 11.7,
+        "from": "BOS",
+        "to": "MIL"
+      },
+      {
+        "player": "賈馮特·格林",
+        "ovr": 76,
+        "salM": 14,
+        "from": "BKN",
+        "to": "SAS"
+      },
+      {
+        "player": "卡里斯·勒佛特",
+        "ovr": 76,
+        "salM": 11.7,
+        "from": "BKN",
+        "to": "freeAgent"
+      },
+      {
+        "player": "派屈克·威廉斯",
+        "ovr": 75,
+        "salM": 18,
+        "from": "CHI",
+        "to": "OKC"
+      },
+      {
+        "player": "山姆·梅里爾",
+        "ovr": 76,
+        "salM": 9.8,
+        "from": "CLE",
+        "to": "GSW"
+      },
+      {
+        "player": "亞倫·奈史密斯",
+        "ovr": 77,
+        "salM": 19.4,
+        "from": "IND",
+        "to": "freeAgent"
+      },
+      {
+        "player": "GG·傑克森",
+        "ovr": 77,
+        "salM": 14.4,
+        "from": "IND",
+        "to": "LAC"
+      },
+      {
+        "player": "盧·多特",
+        "ovr": 77,
+        "salM": 13.9,
+        "from": "IND",
+        "to": "CHI"
+      },
+      {
+        "player": "迪安德瑞·杭特",
+        "ovr": 77,
+        "salM": 13.9,
+        "from": "IND",
+        "to": "PHI"
+      },
+      {
+        "player": "麥克斯·史特魯斯",
+        "ovr": 77,
+        "salM": 13.2,
+        "from": "IND",
+        "to": "freeAgent"
+      },
+      {
+        "player": "麥爾斯·透納",
+        "ovr": 77,
+        "salM": 27.9,
+        "from": "MIL",
+        "to": "PHI"
+      },
+      {
+        "player": "亞倫·威金斯",
+        "ovr": 78,
+        "salM": 8.3,
+        "from": "DAL",
+        "to": "CHA"
+      },
+      {
+        "player": "葉戈爾·德明",
+        "ovr": 77,
+        "salM": 12.4,
+        "from": "LAC",
+        "to": "CHA"
+      },
+      {
+        "player": "布萊德利·畢爾",
+        "ovr": 76,
+        "salM": 8.5,
+        "from": "LAC",
+        "to": "ORL"
+      },
+      {
+        "player": "喬丹·克拉克森",
+        "ovr": 76,
+        "salM": 8,
+        "from": "LAC",
+        "to": "ATL"
+      },
+      {
+        "player": "艾爾·霍弗德",
+        "ovr": 76,
+        "salM": 8,
+        "from": "LAC",
+        "to": "ATL"
+      },
+      {
+        "player": "沃克·凱斯勒",
+        "ovr": 84,
+        "salM": 31.7,
+        "from": "LAL",
+        "to": "ATL"
+      },
+      {
+        "player": "特雷·墨菲三世",
+        "ovr": 82,
+        "salM": 29,
+        "from": "NOP",
+        "to": "BKN"
+      },
+      {
+        "player": "達倫·彼得森",
+        "ovr": 80,
+        "salM": 13.9,
+        "from": "UTA",
+        "to": "LAC"
+      }
+    ],
+    "signingsInOffseason": 274,
+    "unsignedFA": {
+      "ovr70plus": 124,
+      "ovr60plus": 218,
+      "total": 218
+    },
+    "waiverClaims": 21
+  },
+  {
+    "season": 2028,
+    "capM": 189,
+    "floorM": 170,
+    "avgPayrollPctCap": 126.3,
+    "minPayrollPctCap": 102.9,
+    "teamsBelowFloorExShortfall": 0,
+    "shortfallDistributed": [],
+    "bottom5": [
+      {
+        "teamId": "CHA",
+        "n": 15,
+        "payrollM": 194.3,
+        "pctCap": 102.9,
+        "gapM": -24.3,
+        "big10": 6,
+        "maxOvr": 84,
+        "top3": [
+          {
+            "name": "布蘭登·米勒",
+            "sal": 41.8,
+            "ovr": 83
+          },
+          {
+            "name": "康·克努佩爾",
+            "sal": 40.6,
+            "ovr": 84
+          },
+          {
+            "name": "馬塔斯·布澤利斯",
+            "sal": 27.1,
+            "ovr": 82
+          }
+        ]
+      },
+      {
+        "teamId": "UTA",
+        "n": 15,
+        "payrollM": 195.5,
+        "pctCap": 103.5,
+        "gapM": -25.5,
+        "big10": 8,
+        "maxOvr": 86,
+        "top3": [
+          {
+            "name": "小賈倫·傑克森",
+            "sal": 37.6,
+            "ovr": 86
+          },
+          {
+            "name": "勞里·馬爾卡寧",
+            "sal": 33.9,
+            "ovr": 84
+          },
+          {
+            "name": "基揚特·喬治",
+            "sal": 31,
+            "ovr": 85
+          }
+        ]
+      },
+      {
+        "teamId": "WAS",
+        "n": 15,
+        "payrollM": 196.4,
+        "pctCap": 104,
+        "gapM": -26.4,
+        "big10": 6,
+        "maxOvr": 92,
+        "top3": [
+          {
+            "name": "安東尼·戴維斯",
+            "sal": 56.5,
+            "ovr": 92
+          },
+          {
+            "name": "A·J·迪班薩",
+            "sal": 29.8,
+            "ovr": 81
+          },
+          {
+            "name": "凱肖恩·喬治",
+            "sal": 28.5,
+            "ovr": 81
+          }
+        ]
+      },
+      {
+        "teamId": "IND",
+        "n": 15,
+        "payrollM": 196.7,
+        "pctCap": 104.2,
+        "gapM": -26.7,
+        "big10": 8,
+        "maxOvr": 90,
+        "top3": [
+          {
+            "name": "泰瑞斯·哈利伯頓",
+            "sal": 59.5,
+            "ovr": 90
+          },
+          {
+            "name": "阿代·馬拉",
+            "sal": 21,
+            "ovr": 79
+          },
+          {
+            "name": "卡姆·史賓塞",
+            "sal": 20,
+            "ovr": 80
+          }
+        ]
+      },
+      {
+        "teamId": "LAC",
+        "n": 15,
+        "payrollM": 198.7,
+        "pctCap": 105.2,
+        "gapM": -28.7,
+        "big10": 6,
+        "maxOvr": 88,
+        "top3": [
+          {
+            "name": "帕斯卡·席亞康",
+            "sal": 63.4,
+            "ovr": 88
+          },
+          {
+            "name": "亞克塞爾·倫德博格",
+            "sal": 36,
+            "ovr": 83
+          },
+          {
+            "name": "達倫·彼得森",
+            "sal": 21.7,
+            "ovr": 80
+          }
+        ]
+      }
+    ],
+    "leaversHighSalary": [
+      {
+        "player": "小凱利·烏布雷",
+        "ovr": 78,
+        "salM": 9.7,
+        "from": "BOS",
+        "to": "NYK"
+      },
+      {
+        "player": "科爾本·蘭德魯",
+        "ovr": 67,
+        "salM": 16.6,
+        "from": "BKN",
+        "to": "LAL"
+      },
+      {
+        "player": "雨果·因加-穆庫里",
+        "ovr": 66,
+        "salM": 10.9,
+        "from": "BKN",
+        "to": "SAC"
+      },
+      {
+        "player": "納茲·里德",
+        "ovr": 82,
+        "salM": 26.7,
+        "from": "CHA",
+        "to": "CHI"
+      },
+      {
+        "player": "凱萊布·霍爾特",
+        "ovr": 72,
+        "salM": 9.9,
+        "from": "CHA",
+        "to": "LAC"
+      },
+      {
+        "player": "馬塔斯·布澤利斯",
+        "ovr": 82,
+        "salM": 24.9,
+        "from": "CHI",
+        "to": "CHA"
+      },
+      {
+        "player": "培頓·普理查",
+        "ovr": 80,
+        "salM": 21.2,
+        "from": "IND",
+        "to": "ATL"
+      },
+      {
+        "player": "安德魯·內姆哈德",
+        "ovr": 80,
+        "salM": 12.4,
+        "from": "IND",
+        "to": "PHI"
+      },
+      {
+        "player": "迪安東尼·梅爾頓",
+        "ovr": 77,
+        "salM": 8.2,
+        "from": "IND",
+        "to": "PHI"
+      },
+      {
+        "player": "尼古拉·約維奇",
+        "ovr": 73,
+        "salM": 15.1,
+        "from": "MIA",
+        "to": "freeAgent"
+      },
+      {
+        "player": "巴比·波提斯",
+        "ovr": 78,
+        "salM": 9.7,
+        "from": "MIA",
+        "to": "POR"
+      },
+      {
+        "player": "小蓋瑞·崔蘭特",
+        "ovr": 74,
+        "salM": 16.4,
+        "from": "MIL",
+        "to": "SAS"
+      },
+      {
+        "player": "小海梅·哈克茲",
+        "ovr": 80,
+        "salM": 12.4,
+        "from": "MIL",
+        "to": "LAC"
+      },
+      {
+        "player": "萊恩·羅林斯",
+        "ovr": 79,
+        "salM": 12.4,
+        "from": "MIL",
+        "to": "MEM"
+      },
+      {
+        "player": "A·J·格林",
+        "ovr": 74,
+        "salM": 11.7,
+        "from": "MIL",
+        "to": "freeAgent"
+      },
+      {
+        "player": "伊凡·卡爾琴科夫",
+        "ovr": 68,
+        "salM": 8.3,
+        "from": "MIL",
+        "to": "freeAgent"
+      },
+      {
+        "player": "安芬尼·西蒙斯",
+        "ovr": 79,
+        "salM": 10.7,
+        "from": "PHI",
+        "to": "TOR"
+      },
+      {
+        "player": "傑寇比·沃爾特",
+        "ovr": 78,
+        "salM": 11.8,
+        "from": "TOR",
+        "to": "SAC"
+      },
+      {
+        "player": "崔·楊",
+        "ovr": 85,
+        "salM": 54.4,
+        "from": "WAS",
+        "to": "BKN"
+      },
+      {
+        "player": "伊維察·祖巴茨",
+        "ovr": 84,
+        "salM": 51.9,
+        "from": "DAL",
+        "to": "MIL"
+      },
+      {
+        "player": "歐比·托平",
+        "ovr": 79,
+        "salM": 23.7,
+        "from": "DAL",
+        "to": "NYK"
+      },
+      {
+        "player": "P·J·華盛頓",
+        "ovr": 80,
+        "salM": 23,
+        "from": "DAL",
+        "to": "ATL"
+      },
+      {
+        "player": "札卡里·里薩謝",
+        "ovr": 78,
+        "salM": 13,
+        "from": "DAL",
+        "to": "SAC"
+      },
+      {
+        "player": "喬丹·史密斯二世",
+        "ovr": 71,
+        "salM": 12,
+        "from": "GSW",
+        "to": "LAC"
+      },
+      {
+        "player": "達瑞斯·賈蘭德",
+        "ovr": 84,
+        "salM": 39.8,
+        "from": "LAC",
+        "to": "DAL"
+      },
+      {
+        "player": "GG·傑克森",
+        "ovr": 77,
+        "salM": 11.6,
+        "from": "LAC",
+        "to": "PHX"
+      },
+      {
+        "player": "凱萊布·蓋斯金斯",
+        "ovr": 66,
+        "salM": 9,
+        "from": "LAC",
+        "to": "SAC"
+      },
+      {
+        "player": "桑德羅·馬穆凱拉什維利",
+        "ovr": 77,
+        "salM": 13,
+        "from": "LAL",
+        "to": "freeAgent"
+      },
+      {
+        "player": "泰瑞斯·普羅克特",
+        "ovr": 76,
+        "salM": 8.8,
+        "from": "LAL",
+        "to": "NOP"
+      },
+      {
+        "player": "比拉爾·庫利巴利",
+        "ovr": 76,
+        "salM": 8.8,
+        "from": "LAL",
+        "to": "NOP"
+      },
+      {
+        "player": "尼克爾·亞歷山大-沃克",
+        "ovr": 84,
+        "salM": 55.6,
+        "from": "MEM",
+        "to": "LAL"
+      },
+      {
+        "player": "泰倫·史托克斯",
+        "ovr": 72,
+        "salM": 13.3,
+        "from": "MEM",
+        "to": "LAC"
+      },
+      {
+        "player": "以賽亞·史都華",
+        "ovr": 79,
+        "salM": 11.3,
+        "from": "MEM",
+        "to": "IND"
+      },
+      {
+        "player": "札克·艾迪",
+        "ovr": 80,
+        "salM": 11.3,
+        "from": "MEM",
+        "to": "MIL"
+      },
+      {
+        "player": "傑拉米·葛蘭特",
+        "ovr": 78,
+        "salM": 8.4,
+        "from": "MEM",
+        "to": "ATL"
+      },
+      {
+        "player": "泰倫斯·香農二世",
+        "ovr": 79,
+        "salM": 11.3,
+        "from": "MIN",
+        "to": "PHX"
+      },
+      {
+        "player": "赫伯特·瓊斯",
+        "ovr": 76,
+        "salM": 22.5,
+        "from": "NOP",
+        "to": "LAL"
+      },
+      {
+        "player": "昆汀·柯爾曼",
+        "ovr": 68,
+        "salM": 14.8,
+        "from": "NOP",
+        "to": "LAL"
+      },
+      {
+        "player": "柯林·吉萊斯皮",
+        "ovr": 78,
+        "salM": 12.4,
+        "from": "PHX",
+        "to": "MIN"
+      },
+      {
+        "player": "朱·哈勒戴",
+        "ovr": 82,
+        "salM": 17,
+        "from": "POR",
+        "to": "MIA"
+      },
+      {
+        "player": "札克·拉文",
+        "ovr": 83,
+        "salM": 20.8,
+        "from": "SAC",
+        "to": "BKN"
+      },
+      {
+        "player": "馬克西姆·雷諾",
+        "ovr": 79,
+        "salM": 11.8,
+        "from": "SAC",
+        "to": "IND"
+      },
+      {
+        "player": "馬利克·蒙克",
+        "ovr": 78,
+        "salM": 10.7,
+        "from": "SAC",
+        "to": "ATL"
+      }
+    ],
+    "signingsInOffseason": 299,
+    "unsignedFA": {
+      "ovr70plus": 149,
+      "ovr60plus": 288,
+      "total": 288
+    },
+    "waiverClaims": 30
+  },
+  {
+    "season": 2029,
+    "capM": 202,
+    "floorM": 182,
+    "avgPayrollPctCap": 125.2,
+    "minPayrollPctCap": 101.6,
+    "teamsBelowFloorExShortfall": 0,
+    "shortfallDistributed": [],
+    "bottom5": [
+      {
+        "teamId": "BKN",
+        "n": 15,
+        "payrollM": 205.2,
+        "pctCap": 101.6,
+        "gapM": -23.4,
+        "big10": 7,
+        "maxOvr": 85,
+        "top3": [
+          {
+            "name": "崔·楊",
+            "sal": 65.9,
+            "ovr": 85
+          },
+          {
+            "name": "小麥可·波特",
+            "sal": 36.3,
+            "ovr": 84
+          },
+          {
+            "name": "札克·拉文",
+            "sal": 19.4,
+            "ovr": 83
+          }
+        ]
+      },
+      {
+        "teamId": "LAC",
+        "n": 15,
+        "payrollM": 206.9,
+        "pctCap": 102.4,
+        "gapM": -25,
+        "big10": 9,
+        "maxOvr": 83,
+        "top3": [
+          {
+            "name": "亞克塞爾·倫德博格",
+            "sal": 37.8,
+            "ovr": 83
+          },
+          {
+            "name": "卡姆·史賓塞",
+            "sal": 24.9,
+            "ovr": 80
+          },
+          {
+            "name": "藍德里·沙梅特",
+            "sal": 20.6,
+            "ovr": 79
+          }
+        ]
+      },
+      {
+        "teamId": "IND",
+        "n": 15,
+        "payrollM": 209.2,
+        "pctCap": 103.5,
+        "gapM": -27.3,
+        "big10": 7,
+        "maxOvr": 90,
+        "top3": [
+          {
+            "name": "泰瑞斯·哈利伯頓",
+            "sal": 62.3,
+            "ovr": 90
+          },
+          {
+            "name": "阿代·馬拉",
+            "sal": 22,
+            "ovr": 79
+          },
+          {
+            "name": "以賽亞·史都華",
+            "sal": 20.5,
+            "ovr": 79
+          }
+        ]
+      },
+      {
+        "teamId": "BOS",
+        "n": 15,
+        "payrollM": 210.6,
+        "pctCap": 104.2,
+        "gapM": -28.8,
+        "big10": 5,
+        "maxOvr": 94,
+        "top3": [
+          {
+            "name": "傑森·塔圖姆",
+            "sal": 74.3,
+            "ovr": 94
+          },
+          {
+            "name": "保羅·喬治",
+            "sal": 40.2,
+            "ovr": 84
+          },
+          {
+            "name": "德瑞克·懷特",
+            "sal": 19.8,
+            "ovr": 82
+          }
+        ]
+      },
+      {
+        "teamId": "CHA",
+        "n": 15,
+        "payrollM": 212.2,
+        "pctCap": 105,
+        "gapM": -30.3,
+        "big10": 7,
+        "maxOvr": 84,
+        "top3": [
+          {
+            "name": "布蘭登·米勒",
+            "sal": 44.7,
+            "ovr": 83
+          },
+          {
+            "name": "康·克努佩爾",
+            "sal": 42.2,
+            "ovr": 84
+          },
+          {
+            "name": "馬塔斯·布澤利斯",
+            "sal": 28.5,
+            "ovr": 82
+          }
+        ]
+      }
+    ],
+    "leaversHighSalary": [
+      {
+        "player": "米契爾·羅賓森",
+        "ovr": 79,
+        "salM": 11.5,
+        "from": "BOS",
+        "to": "UTA"
+      },
+      {
+        "player": "特雷·墨菲三世",
+        "ovr": 82,
+        "salM": 34.1,
+        "from": "BKN",
+        "to": "UTA"
+      },
+      {
+        "player": "但丁·庫克",
+        "ovr": 73,
+        "salM": 9.6,
+        "from": "BKN",
+        "to": "DAL"
+      },
+      {
+        "player": "格雷森·艾倫",
+        "ovr": 79,
+        "salM": 9.1,
+        "from": "CHA",
+        "to": "HOU"
+      },
+      {
+        "player": "安德烈·威廉斯",
+        "ovr": 66,
+        "salM": 17.7,
+        "from": "CHI",
+        "to": "freeAgent"
+      },
+      {
+        "player": "卡姆·史賓塞",
+        "ovr": 80,
+        "salM": 20,
+        "from": "IND",
+        "to": "LAC"
+      },
+      {
+        "player": "Elias·Markovic",
+        "ovr": 67,
+        "salM": 11.6,
+        "from": "IND",
+        "to": "freeAgent"
+      },
+      {
+        "player": "泰勒·赫洛",
+        "ovr": 85,
+        "salM": 41.7,
+        "from": "MIL",
+        "to": "MEM"
+      },
+      {
+        "player": "藍德里·沙梅特",
+        "ovr": 79,
+        "salM": 25.2,
+        "from": "MIL",
+        "to": "LAC"
+      },
+      {
+        "player": "塔里·伊森",
+        "ovr": 79,
+        "salM": 17.4,
+        "from": "MIL",
+        "to": "CHI"
+      },
+      {
+        "player": "梅森·馬丁",
+        "ovr": 66,
+        "salM": 8.1,
+        "from": "MIL",
+        "to": "freeAgent"
+      },
+      {
+        "player": "安東尼·戴維斯",
+        "ovr": 92,
+        "salM": 56.5,
+        "from": "WAS",
+        "to": "NOP"
+      },
+      {
+        "player": "德瑞克·威爾森",
+        "ovr": 72,
+        "salM": 15.9,
+        "from": "WAS",
+        "to": "freeAgent"
+      },
+      {
+        "player": "亞歷山大·薩爾",
+        "ovr": 80,
+        "salM": 14.2,
+        "from": "WAS",
+        "to": "MEM"
+      },
+      {
+        "player": "丹尼爾·蓋福德",
+        "ovr": 79,
+        "salM": 11.5,
+        "from": "DAL",
+        "to": "OKC"
+      },
+      {
+        "player": "凱爾登·強森",
+        "ovr": 77,
+        "salM": 8.1,
+        "from": "GSW",
+        "to": "OKC"
+      },
+      {
+        "player": "里德·謝普得",
+        "ovr": 78,
+        "salM": 12.3,
+        "from": "HOU",
+        "to": "CHA"
+      },
+      {
+        "player": "帕斯卡·席亞康",
+        "ovr": 88,
+        "salM": 63.4,
+        "from": "LAC",
+        "to": "DAL"
+      },
+      {
+        "player": "傑倫·貝克",
+        "ovr": 69,
+        "salM": 8.8,
+        "from": "LAC",
+        "to": "freeAgent"
+      },
+      {
+        "player": "泰·傑洛姆",
+        "ovr": 86,
+        "salM": 36.1,
+        "from": "MEM",
+        "to": "DEN"
+      },
+      {
+        "player": "昆汀·摩根",
+        "ovr": 71,
+        "salM": 14.2,
+        "from": "MEM",
+        "to": "DAL"
+      },
+      {
+        "player": "萊恩·羅林斯",
+        "ovr": 79,
+        "salM": 13.5,
+        "from": "MEM",
+        "to": "WAS"
+      },
+      {
+        "player": "沃爾特·克萊頓",
+        "ovr": 76,
+        "salM": 8.9,
+        "from": "MEM",
+        "to": "SAC"
+      },
+      {
+        "player": "貝勒·謝爾曼",
+        "ovr": 76,
+        "salM": 8.6,
+        "from": "MEM",
+        "to": "BKN"
+      },
+      {
+        "player": "泰勒·科萊克",
+        "ovr": 76,
+        "salM": 8.4,
+        "from": "MEM",
+        "to": "GSW"
+      },
+      {
+        "player": "錫安·威廉森",
+        "ovr": 87,
+        "salM": 56.3,
+        "from": "NOP",
+        "to": "WAS"
+      },
+      {
+        "player": "昆汀·威廉斯",
+        "ovr": 71,
+        "salM": 12.8,
+        "from": "NOP",
+        "to": "freeAgent"
+      },
+      {
+        "player": "艾倫·葛瑞夫斯",
+        "ovr": 77,
+        "salM": 10.1,
+        "from": "NOP",
+        "to": "LAC"
+      },
+      {
+        "player": "泰瑞斯·普羅克特",
+        "ovr": 76,
+        "salM": 9.3,
+        "from": "NOP",
+        "to": "BOS"
+      },
+      {
+        "player": "比拉爾·庫利巴利",
+        "ovr": 76,
+        "salM": 9.3,
+        "from": "NOP",
+        "to": "BOS"
+      },
+      {
+        "player": "摩西·穆迪",
+        "ovr": 76,
+        "salM": 9.3,
+        "from": "NOP",
+        "to": "CHA"
+      },
+      {
+        "player": "GG·傑克森",
+        "ovr": 77,
+        "salM": 10.5,
+        "from": "PHX",
+        "to": "SAC"
+      },
+      {
+        "player": "奧索·伊戈達羅",
+        "ovr": 77,
+        "salM": 9.7,
+        "from": "PHX",
+        "to": "freeAgent"
+      },
+      {
+        "player": "凱里·厄文",
+        "ovr": 87,
+        "salM": 50.1,
+        "from": "SAC",
+        "to": "WAS"
+      },
+      {
+        "player": "多曼塔斯·沙波尼斯",
+        "ovr": 86,
+        "salM": 34.3,
+        "from": "SAC",
+        "to": "GSW"
+      },
+      {
+        "player": "基根·莫瑞",
+        "ovr": 77,
+        "salM": 29.9,
+        "from": "SAC",
+        "to": "TOR"
+      },
+      {
+        "player": "Emil·Nagy",
+        "ovr": 69,
+        "salM": 10.6,
+        "from": "SAC",
+        "to": "freeAgent"
+      },
+      {
+        "player": "葉戈爾·德明",
+        "ovr": 77,
+        "salM": 12.3,
+        "from": "UTA",
+        "to": "LAC"
+      },
+      {
+        "player": "賈邁爾·謝德",
+        "ovr": 77,
+        "salM": 10.4,
+        "from": "UTA",
+        "to": "MIL"
+      },
+      {
+        "player": "尤素夫·努基奇",
+        "ovr": 80,
+        "salM": 8.8,
+        "from": "UTA",
+        "to": "PHX"
+      }
+    ],
+    "signingsInOffseason": 307,
+    "unsignedFA": {
+      "ovr70plus": 158,
+      "ovr60plus": 358,
+      "total": 358
+    },
+    "waiverClaims": 31
+  },
+  {
+    "season": 2030,
+    "capM": 216,
+    "floorM": 195,
+    "avgPayrollPctCap": 123.4,
+    "minPayrollPctCap": 98.8,
+    "teamsBelowFloorExShortfall": 0,
+    "shortfallDistributed": [],
+    "bottom5": [
+      {
+        "teamId": "DAL",
+        "n": 15,
+        "payrollM": 213.6,
+        "pctCap": 98.8,
+        "gapM": -19,
+        "big10": 7,
+        "maxOvr": 91,
+        "top3": [
+          {
+            "name": "庫珀·弗拉格",
+            "sal": 57.8,
+            "ovr": 91
+          },
+          {
+            "name": "帕斯卡·席亞康",
+            "sal": 48.5,
+            "ovr": 88
+          },
+          {
+            "name": "傑倫·摩爾",
+            "sal": 16.3,
+            "ovr": 71
+          }
+        ]
+      },
+      {
+        "teamId": "MEM",
+        "n": 15,
+        "payrollM": 217.4,
+        "pctCap": 100.6,
+        "gapM": -22.8,
+        "big10": 8,
+        "maxOvr": 85,
+        "top3": [
+          {
+            "name": "泰勒·赫洛",
+            "sal": 60.5,
+            "ovr": 85
+          },
+          {
+            "name": "卡麥隆·布瑟",
+            "sal": 52.1,
+            "ovr": 84
+          },
+          {
+            "name": "亞歷山大·薩爾",
+            "sal": 15.5,
+            "ovr": 80
+          }
+        ]
+      },
+      {
+        "teamId": "LAC",
+        "n": 15,
+        "payrollM": 219.7,
+        "pctCap": 101.6,
+        "gapM": -25.1,
+        "big10": 8,
+        "maxOvr": 80,
+        "top3": [
+          {
+            "name": "卡姆·史賓塞",
+            "sal": 26.2,
+            "ovr": 80
+          },
+          {
+            "name": "藍德里·沙梅特",
+            "sal": 21.6,
+            "ovr": 79
+          },
+          {
+            "name": "卡曼·馬魯阿奇",
+            "sal": 21.5,
+            "ovr": 76
+          }
+        ]
+      },
+      {
+        "teamId": "BKN",
+        "n": 15,
+        "payrollM": 223,
+        "pctCap": 103.1,
+        "gapM": -28.4,
+        "big10": 3,
+        "maxOvr": 90,
+        "top3": [
+          {
+            "name": "泰瑞斯·哈利伯頓",
+            "sal": 81,
+            "ovr": 90
+          },
+          {
+            "name": "崔·楊",
+            "sal": 69.1,
+            "ovr": 85
+          },
+          {
+            "name": "迪安德瑞·格林",
+            "sal": 11,
+            "ovr": 72
+          }
+        ]
+      },
+      {
+        "teamId": "WAS",
+        "n": 15,
+        "payrollM": 230.7,
+        "pctCap": 106.7,
+        "gapM": -36.1,
+        "big10": 5,
+        "maxOvr": 87,
+        "top3": [
+          {
+            "name": "錫安·威廉森",
+            "sal": 68.1,
+            "ovr": 87
+          },
+          {
+            "name": "A·J·迪班薩",
+            "sal": 34.2,
+            "ovr": 81
+          },
+          {
+            "name": "凱肖恩·喬治",
+            "sal": 32.6,
+            "ovr": 81
+          }
+        ]
+      }
+    ],
+    "leaversHighSalary": [
+      {
+        "player": "保羅·喬治",
+        "ovr": 84,
+        "salM": 40.2,
+        "from": "BOS",
+        "to": "IND"
+      },
+      {
+        "player": "基昂·湯瑪斯",
+        "ovr": 62,
+        "salM": 8.7,
+        "from": "BOS",
+        "to": "LAL"
+      },
+      {
+        "player": "泰瑞斯·普羅克特",
+        "ovr": 76,
+        "salM": 8.4,
+        "from": "BOS",
+        "to": "GSW"
+      },
+      {
+        "player": "比拉爾·庫利巴利",
+        "ovr": 76,
+        "salM": 8.2,
+        "from": "BOS",
+        "to": "DAL"
+      },
+      {
+        "player": "小麥可·波特",
+        "ovr": 84,
+        "salM": 36.3,
+        "from": "BKN",
+        "to": "NOP"
+      },
+      {
+        "player": "札克·拉文",
+        "ovr": 83,
+        "salM": 19.4,
+        "from": "BKN",
+        "to": "IND"
+      },
+      {
+        "player": "麥克爾·布朗",
+        "ovr": 78,
+        "salM": 13.5,
+        "from": "BKN",
+        "to": "MIL"
+      },
+      {
+        "player": "戴隆·夏普",
+        "ovr": 79,
+        "salM": 12.9,
+        "from": "BKN",
+        "to": "TOR"
+      },
+      {
+        "player": "德瑞克·瓊斯",
+        "ovr": 78,
+        "salM": 11.1,
+        "from": "BKN",
+        "to": "SAS"
+      },
+      {
+        "player": "貝勒·謝爾曼",
+        "ovr": 76,
+        "salM": 8.3,
+        "from": "BKN",
+        "to": "PHX"
+      },
+      {
+        "player": "昆汀·馬丁",
+        "ovr": 66,
+        "salM": 8.3,
+        "from": "BKN",
+        "to": "freeAgent"
+      },
+      {
+        "player": "塔里·伊森",
+        "ovr": 79,
+        "salM": 12.5,
+        "from": "CHI",
+        "to": "DET"
+      },
+      {
+        "player": "德瑞克·里夫利二世",
+        "ovr": 79,
+        "salM": 12.9,
+        "from": "DET",
+        "to": "CHI"
+      },
+      {
+        "player": "泰瑞斯·哈利伯頓",
+        "ovr": 90,
+        "salM": 62.3,
+        "from": "IND",
+        "to": "BKN"
+      },
+      {
+        "player": "以賽亞·史都華",
+        "ovr": 79,
+        "salM": 20.5,
+        "from": "IND",
+        "to": "CHA"
+      },
+      {
+        "player": "馬克西姆·雷諾",
+        "ovr": 79,
+        "salM": 14.2,
+        "from": "IND",
+        "to": "LAC"
+      },
+      {
+        "player": "迪恩·韋德",
+        "ovr": 77,
+        "salM": 9.5,
+        "from": "IND",
+        "to": "DET"
+      },
+      {
+        "player": "馬里奧·赫佐尼亞",
+        "ovr": 77,
+        "salM": 9,
+        "from": "IND",
+        "to": "LAC"
+      },
+      {
+        "player": "伊維察·祖巴茨",
+        "ovr": 84,
+        "salM": 49.9,
+        "from": "MIL",
+        "to": "NOP"
+      },
+      {
+        "player": "札克·艾迪",
+        "ovr": 80,
+        "salM": 14.2,
+        "from": "MIL",
+        "to": "MIA"
+      },
+      {
+        "player": "賈邁爾·謝德",
+        "ovr": 77,
+        "salM": 12.9,
+        "from": "MIL",
+        "to": "SAC"
+      },
+      {
+        "player": "卡斯帕拉斯·亞庫喬尼斯",
+        "ovr": 76,
+        "salM": 11.9,
+        "from": "MIL",
+        "to": "MIA"
+      },
+      {
+        "player": "崔·強森",
+        "ovr": 76,
+        "salM": 11.9,
+        "from": "MIL",
+        "to": "MIA"
+      },
+      {
+        "player": "卡曼·馬魯阿奇",
+        "ovr": 76,
+        "salM": 11.9,
+        "from": "MIL",
+        "to": "LAC"
+      },
+      {
+        "player": "澤維爾·萊特",
+        "ovr": 68,
+        "salM": 11.3,
+        "from": "MIL",
+        "to": "freeAgent"
+      },
+      {
+        "player": "赫伯特·瓊斯",
+        "ovr": 76,
+        "salM": 9.8,
+        "from": "MIL",
+        "to": "PHX"
+      },
+      {
+        "player": "麥爾斯·麥克布萊德",
+        "ovr": 77,
+        "salM": 9.6,
+        "from": "MIL",
+        "to": "freeAgent"
+      },
+      {
+        "player": "何塞·阿瓦拉多",
+        "ovr": 77,
+        "salM": 8.8,
+        "from": "MIL",
+        "to": "SAS"
+      },
+      {
+        "player": "馬拉基·卡特",
+        "ovr": 68,
+        "salM": 17,
+        "from": "WAS",
+        "to": "freeAgent"
+      },
+      {
+        "player": "萊恩·羅林斯",
+        "ovr": 79,
+        "salM": 14.2,
+        "from": "WAS",
+        "to": "CHA"
+      },
+      {
+        "player": "達瑞斯·賈蘭德",
+        "ovr": 84,
+        "salM": 61.8,
+        "from": "DAL",
+        "to": "BOS"
+      },
+      {
+        "player": "桑提·阿爾達馬",
+        "ovr": 78,
+        "salM": 19.2,
+        "from": "DAL",
+        "to": "SAC"
+      },
+      {
+        "player": "Santi·Fischer",
+        "ovr": 68,
+        "salM": 10.3,
+        "from": "DAL",
+        "to": "freeAgent"
+      },
+      {
+        "player": "艾倫·戈登",
+        "ovr": 80,
+        "salM": 9.4,
+        "from": "DEN",
+        "to": "UTA"
+      },
+      {
+        "player": "亞克塞爾·倫德博格",
+        "ovr": 83,
+        "salM": 37.8,
+        "from": "LAC",
+        "to": "MIL"
+      },
+      {
+        "player": "小海梅·哈克茲",
+        "ovr": 80,
+        "salM": 19.7,
+        "from": "LAC",
+        "to": "LAL"
+      },
+      {
+        "player": "馬可仕·賈西亞",
+        "ovr": 70,
+        "salM": 12.4,
+        "from": "LAC",
+        "to": "freeAgent"
+      },
+      {
+        "player": "塞德里克·考沃德",
+        "ovr": 85,
+        "salM": 44.6,
+        "from": "MEM",
+        "to": "MIL"
+      },
+      {
+        "player": "迪安德瑞·亞當斯",
+        "ovr": 71,
+        "salM": 9.5,
+        "from": "MEM",
+        "to": "freeAgent"
+      },
+      {
+        "player": "傑倫·戴維斯",
+        "ovr": 68,
+        "salM": 19,
+        "from": "NOP",
+        "to": "freeAgent"
+      },
+      {
+        "player": "以賽亞·喬",
+        "ovr": 79,
+        "salM": 18.4,
+        "from": "NOP",
+        "to": "CHI"
+      },
+      {
+        "player": "傑倫·格林",
+        "ovr": 79,
+        "salM": 14.2,
+        "from": "NOP",
+        "to": "TOR"
+      },
+      {
+        "player": "賈斯汀·尚帕尼",
+        "ovr": 76,
+        "salM": 11.3,
+        "from": "NOP",
+        "to": "DAL"
+      },
+      {
+        "player": "賈馮·斯莫爾",
+        "ovr": 76,
+        "salM": 11,
+        "from": "NOP",
+        "to": "MIL"
+      },
+      {
+        "player": "以賽亞·傑克森",
+        "ovr": 77,
+        "salM": 10.6,
+        "from": "NOP",
+        "to": "SAC"
+      },
+      {
+        "player": "亞倫·奈史密斯",
+        "ovr": 77,
+        "salM": 10.1,
+        "from": "NOP",
+        "to": "DAL"
+      },
+      {
+        "player": "尼古拉·武切維奇",
+        "ovr": 77,
+        "salM": 8.7,
+        "from": "NOP",
+        "to": "LAC"
+      },
+      {
+        "player": "馬可仕·史瑪特",
+        "ovr": 77,
+        "salM": 8.7,
+        "from": "NOP",
+        "to": "DET"
+      },
+      {
+        "player": "圖馬尼·卡馬拉",
+        "ovr": 80,
+        "salM": 12.3,
+        "from": "POR",
+        "to": "IND"
+      },
+      {
+        "player": "沃爾特·克萊頓",
+        "ovr": 76,
+        "salM": 31.5,
+        "from": "SAC",
+        "to": "IND"
+      },
+      {
+        "player": "賈巴里·沃克",
+        "ovr": 76,
+        "salM": 31.1,
+        "from": "SAC",
+        "to": "OKC"
+      },
+      {
+        "player": "喬丹·華許",
+        "ovr": 77,
+        "salM": 13.8,
+        "from": "SAC",
+        "to": "CLE"
+      },
+      {
+        "player": "塔里克·懷特",
+        "ovr": 67,
+        "salM": 13.7,
+        "from": "SAC",
+        "to": "HOU"
+      },
+      {
+        "player": "麥爾斯·透納",
+        "ovr": 77,
+        "salM": 9,
+        "from": "SAC",
+        "to": "LAC"
+      },
+      {
+        "player": "艾斯·貝利",
+        "ovr": 79,
+        "salM": 13.8,
+        "from": "UTA",
+        "to": "DEN"
+      }
+    ],
+    "signingsInOffseason": 286,
+    "unsignedFA": {
+      "ovr70plus": 160,
+      "ovr60plus": 428,
+      "total": 428
+    },
+    "waiverClaims": 40
+  },
+  {
+    "season": 2031,
+    "capM": 231,
+    "floorM": 208,
+    "avgPayrollPctCap": 122.4,
+    "minPayrollPctCap": 98.8,
+    "teamsBelowFloorExShortfall": 0,
+    "shortfallDistributed": [],
+    "bottom5": [
+      {
+        "teamId": "MEM",
+        "n": 15,
+        "payrollM": 228.6,
+        "pctCap": 98.8,
+        "gapM": -20.3,
+        "big10": 6,
+        "maxOvr": 85,
+        "top3": [
+          {
+            "name": "泰勒·赫洛",
+            "sal": 63.4,
+            "ovr": 85
+          },
+          {
+            "name": "卡麥隆·布瑟",
+            "sal": 54.7,
+            "ovr": 84
+          },
+          {
+            "name": "亞歷山大·薩爾",
+            "sal": 16.3,
+            "ovr": 80
+          }
+        ]
+      },
+      {
+        "teamId": "MIL",
+        "n": 15,
+        "payrollM": 231,
+        "pctCap": 99.8,
+        "gapM": -22.8,
+        "big10": 9,
+        "maxOvr": 85,
+        "top3": [
+          {
+            "name": "塞德里克·考沃德",
+            "sal": 60.7,
+            "ovr": 85
+          },
+          {
+            "name": "亞克塞爾·倫德博格",
+            "sal": 39.7,
+            "ovr": 83
+          },
+          {
+            "name": "麥克爾·布朗",
+            "sal": 16.3,
+            "ovr": 78
+          }
+        ]
+      },
+      {
+        "teamId": "IND",
+        "n": 15,
+        "payrollM": 234.3,
+        "pctCap": 101.3,
+        "gapM": -26.1,
+        "big10": 8,
+        "maxOvr": 84,
+        "top3": [
+          {
+            "name": "保羅·喬治",
+            "sal": 56.8,
+            "ovr": 84
+          },
+          {
+            "name": "札克·拉文",
+            "sal": 32,
+            "ovr": 83
+          },
+          {
+            "name": "圖馬尼·卡馬拉",
+            "sal": 20.7,
+            "ovr": 80
+          }
+        ]
+      },
+      {
+        "teamId": "BOS",
+        "n": 15,
+        "payrollM": 241.2,
+        "pctCap": 104.2,
+        "gapM": -33,
+        "big10": 11,
+        "maxOvr": 84,
+        "top3": [
+          {
+            "name": "達瑞斯·賈蘭德",
+            "sal": 60.9,
+            "ovr": 84
+          },
+          {
+            "name": "德斯蒙德·里維拉",
+            "sal": 22.1,
+            "ovr": 68
+          },
+          {
+            "name": "克里斯·貝克",
+            "sal": 21.7,
+            "ovr": 66
+          }
+        ]
+      },
+      {
+        "teamId": "SAC",
+        "n": 15,
+        "payrollM": 246.4,
+        "pctCap": 106.5,
+        "gapM": -38.1,
+        "big10": 12,
+        "maxOvr": 85,
+        "top3": [
+          {
+            "name": "小達瑞斯·艾卡夫",
+            "sal": 53.2,
+            "ovr": 85
+          },
+          {
+            "name": "桑提·阿爾達馬",
+            "sal": 23.5,
+            "ovr": 78
+          },
+          {
+            "name": "馬可仕·楊",
+            "sal": 19.4,
+            "ovr": 69
+          }
+        ]
+      }
+    ],
+    "leaversHighSalary": [
+      {
+        "player": "沃克·凱斯勒",
+        "ovr": 84,
+        "salM": 42.2,
+        "from": "ATL",
+        "to": "DAL"
+      },
+      {
+        "player": "傑森·塔圖姆",
+        "ovr": 94,
+        "salM": 77.8,
+        "from": "BOS",
+        "to": "DAL"
+      },
+      {
+        "player": "德瑞克·懷特",
+        "ovr": 82,
+        "salM": 20.8,
+        "from": "BOS",
+        "to": "PHX"
+      },
+      {
+        "player": "尼米亞斯·奎塔",
+        "ovr": 80,
+        "salM": 12.1,
+        "from": "BOS",
+        "to": "BKN"
+      },
+      {
+        "player": "普雷舍斯·阿丘瓦",
+        "ovr": 78,
+        "salM": 11.9,
+        "from": "BOS",
+        "to": "BKN"
+      },
+      {
+        "player": "卡麥隆·萊特",
+        "ovr": 71,
+        "salM": 8.8,
+        "from": "BOS",
+        "to": "freeAgent"
+      },
+      {
+        "player": "崔·楊",
+        "ovr": 85,
+        "salM": 69.1,
+        "from": "BKN",
+        "to": "LAC"
+      },
+      {
+        "player": "迪安德瑞·格林",
+        "ovr": 72,
+        "salM": 11,
+        "from": "BKN",
+        "to": "freeAgent"
+      },
+      {
+        "player": "傑倫·史密斯",
+        "ovr": 80,
+        "salM": 12.3,
+        "from": "CHI",
+        "to": "UTA"
+      },
+      {
+        "player": "保羅·李德",
+        "ovr": 79,
+        "salM": 12.1,
+        "from": "DET",
+        "to": "MIN"
+      },
+      {
+        "player": "塔里克·亞當斯",
+        "ovr": 71,
+        "salM": 12.1,
+        "from": "IND",
+        "to": "MIA"
+      },
+      {
+        "player": "查爾斯·巴塞",
+        "ovr": 76,
+        "salM": 10.1,
+        "from": "IND",
+        "to": "NYK"
+      },
+      {
+        "player": "史考蒂·皮朋二世",
+        "ovr": 76,
+        "salM": 9.9,
+        "from": "IND",
+        "to": "SAC"
+      },
+      {
+        "player": "沃爾特·克萊頓",
+        "ovr": 76,
+        "salM": 9.9,
+        "from": "IND",
+        "to": "PHI"
+      },
+      {
+        "player": "葛雷迪·迪克",
+        "ovr": 75,
+        "salM": 8.2,
+        "from": "IND",
+        "to": "SAS"
+      },
+      {
+        "player": "泰勒·亨德里克斯",
+        "ovr": 75,
+        "salM": 8.1,
+        "from": "IND",
+        "to": "UTA"
+      },
+      {
+        "player": "伊夫·米西",
+        "ovr": 75,
+        "salM": 8.1,
+        "from": "IND",
+        "to": "WAS"
+      },
+      {
+        "player": "Tomas·Markovic",
+        "ovr": 72,
+        "salM": 20.3,
+        "from": "MIL",
+        "to": "freeAgent"
+      },
+      {
+        "player": "摩西·穆迪",
+        "ovr": 76,
+        "salM": 10.9,
+        "from": "MIL",
+        "to": "PHI"
+      },
+      {
+        "player": "賈馮·斯莫爾",
+        "ovr": 76,
+        "salM": 8.7,
+        "from": "MIL",
+        "to": "LAC"
+      },
+      {
+        "player": "傑·哈夫",
+        "ovr": 76,
+        "salM": 8.1,
+        "from": "MIL",
+        "to": "IND"
+      },
+      {
+        "player": "傑登·楊",
+        "ovr": 73,
+        "salM": 9.3,
+        "from": "WAS",
+        "to": "freeAgent"
+      },
+      {
+        "player": "帕斯卡·席亞康",
+        "ovr": 88,
+        "salM": 48.5,
+        "from": "DAL",
+        "to": "ATL"
+      },
+      {
+        "player": "傑倫·摩爾",
+        "ovr": 71,
+        "salM": 16.3,
+        "from": "DAL",
+        "to": "MIA"
+      },
+      {
+        "player": "泰勒·科萊克",
+        "ovr": 76,
+        "salM": 15.3,
+        "from": "DAL",
+        "to": "SAC"
+      },
+      {
+        "player": "賈斯汀·尚帕尼",
+        "ovr": 76,
+        "salM": 15.3,
+        "from": "DAL",
+        "to": "NYK"
+      },
+      {
+        "player": "亞倫·奈史密斯",
+        "ovr": 77,
+        "salM": 10.2,
+        "from": "DAL",
+        "to": "NOP"
+      },
+      {
+        "player": "比拉爾·庫利巴利",
+        "ovr": 76,
+        "salM": 9.7,
+        "from": "DAL",
+        "to": "freeAgent"
+      },
+      {
+        "player": "泰瑞斯·路易斯",
+        "ovr": 70,
+        "salM": 8.4,
+        "from": "HOU",
+        "to": "WAS"
+      },
+      {
+        "player": "藍德里·沙梅特",
+        "ovr": 79,
+        "salM": 21.6,
+        "from": "LAC",
+        "to": "BKN"
+      },
+      {
+        "player": "卡曼·馬魯阿奇",
+        "ovr": 76,
+        "salM": 21.5,
+        "from": "LAC",
+        "to": "PHI"
+      },
+      {
+        "player": "葉戈爾·德明",
+        "ovr": 77,
+        "salM": 16.4,
+        "from": "LAC",
+        "to": "SAC"
+      },
+      {
+        "player": "艾倫·葛瑞夫斯",
+        "ovr": 77,
+        "salM": 16.4,
+        "from": "LAC",
+        "to": "BOS"
+      },
+      {
+        "player": "馬里奧·赫佐尼亞",
+        "ovr": 77,
+        "salM": 9.5,
+        "from": "LAC",
+        "to": "IND"
+      },
+      {
+        "player": "麥爾斯·透納",
+        "ovr": 77,
+        "salM": 9.5,
+        "from": "LAC",
+        "to": "OKC"
+      },
+      {
+        "player": "安德烈·卓蒙德",
+        "ovr": 77,
+        "salM": 9.3,
+        "from": "LAC",
+        "to": "BKN"
+      },
+      {
+        "player": "尼古拉·武切維奇",
+        "ovr": 77,
+        "salM": 9.3,
+        "from": "LAC",
+        "to": "OKC"
+      },
+      {
+        "player": "肯塔維奧斯·考德威爾-波普",
+        "ovr": 77,
+        "salM": 9.3,
+        "from": "LAC",
+        "to": "MEM"
+      },
+      {
+        "player": "基根·莫瑞",
+        "ovr": 77,
+        "salM": 11.9,
+        "from": "MEM",
+        "to": "LAC"
+      },
+      {
+        "player": "盧·多特",
+        "ovr": 77,
+        "salM": 11.7,
+        "from": "MEM",
+        "to": "LAC"
+      },
+      {
+        "player": "柯林·塞克斯頓",
+        "ovr": 77,
+        "salM": 11.5,
+        "from": "MEM",
+        "to": "OKC"
+      },
+      {
+        "player": "歐文·艾倫",
+        "ovr": 67,
+        "salM": 10.1,
+        "from": "MEM",
+        "to": "freeAgent"
+      },
+      {
+        "player": "強納森·庫明加",
+        "ovr": 79,
+        "salM": 13.4,
+        "from": "MIN",
+        "to": "DET"
+      },
+      {
+        "player": "澤維爾·湯普森",
+        "ovr": 66,
+        "salM": 14.7,
+        "from": "NOP",
+        "to": "freeAgent"
+      },
+      {
+        "player": "特雷馮·布拉澤爾",
+        "ovr": 76,
+        "salM": 12.4,
+        "from": "PHX",
+        "to": "MIA"
+      },
+      {
+        "player": "貝勒·謝爾曼",
+        "ovr": 76,
+        "salM": 10,
+        "from": "PHX",
+        "to": "LAC"
+      },
+      {
+        "player": "赫伯特·瓊斯",
+        "ovr": 76,
+        "salM": 10,
+        "from": "PHX",
+        "to": "LAC"
+      },
+      {
+        "player": "山姆·豪瑟",
+        "ovr": 76,
+        "salM": 9.2,
+        "from": "PHX",
+        "to": "MIL"
+      },
+      {
+        "player": "莫里茲·華格納",
+        "ovr": 76,
+        "salM": 9.2,
+        "from": "PHX",
+        "to": "IND"
+      },
+      {
+        "player": "GG·傑克森",
+        "ovr": 77,
+        "salM": 16.2,
+        "from": "SAC",
+        "to": "BOS"
+      },
+      {
+        "player": "以賽亞·傑克森",
+        "ovr": 77,
+        "salM": 16,
+        "from": "SAC",
+        "to": "BOS"
+      },
+      {
+        "player": "賈雷斯·沃克",
+        "ovr": 77,
+        "salM": 15.5,
+        "from": "SAC",
+        "to": "LAC"
+      },
+      {
+        "player": "賈邁爾·謝德",
+        "ovr": 77,
+        "salM": 15.5,
+        "from": "SAC",
+        "to": "MEM"
+      },
+      {
+        "player": "奧索·伊戈達羅",
+        "ovr": 77,
+        "salM": 15.5,
+        "from": "SAC",
+        "to": "BOS"
+      },
+      {
+        "player": "Leo·Costa",
+        "ovr": 72,
+        "salM": 13.3,
+        "from": "SAC",
+        "to": "freeAgent"
+      },
+      {
+        "player": "布萊斯·森薩博",
+        "ovr": 79,
+        "salM": 14.1,
+        "from": "UTA",
+        "to": "CHI"
+      },
+      {
+        "player": "德斯蒙德·艾倫",
+        "ovr": 69,
+        "salM": 8.6,
+        "from": "UTA",
+        "to": "freeAgent"
+      }
+    ],
+    "signingsInOffseason": 288,
+    "unsignedFA": {
+      "ovr70plus": 156,
+      "ovr60plus": 498,
+      "total": 498
+    },
+    "waiverClaims": 45
+  }
+]

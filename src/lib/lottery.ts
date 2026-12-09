@@ -9,6 +9,20 @@
  *   一致）；戰績相同者平分該段順位的組合數（NBA 規則：兩隊並列第 4 差者
  *   各 115 組＝11.5%，見 Hoops Rumors Glossary）。
  * - 樂透結果含逐一揭曉順序（第 14 順位 → 第 1 順位），供介面渲染。
+ *   揭曉前玩家可見資料不得含樂透順位：介面一律走 publicLotteryView／
+ *   publicDraftSlotsView（見下方「揭曉閘門」），不得直接讀 league.draftLottery。
+ * - 樂透 RNG 必須獨立：呼叫端（runDraftPhase）以 createLotteryRng 從串流取
+ *   一個整數重開種子再抽，不得直接用生成選秀班後的那條串流抽。
+ *   原因（2026-12-09 查核，階段 6 修正回合）：10 季連跑的樂透全落在
+ *   「選秀班生成後固定串流位置」，10 個狀元種子為 3、8、10、7、9、8、
+ *   3、7、8、2——#7–#10 合計 7 次（機率表僅 21%，10 次中 ≥7 次的機率
+ *   約 0.12%）。drawLottery 本身無偏（10 萬次模擬與機率表誤差 <0.5pp；
+ *   換一組種子 11–20／21–30／101–110 同路徑亦正常），戰績排序與種子編號
+ *   亦無反向（以固定戰績聯盟重跑實跑路徑，10 季狀元種子 9/10 與報告
+ *   逐季相同，證實結果由 RNG 串流位置決定、與戰績無關）。此為小樣本
+ *   凍結在固定串流佈局上的極端值，非機率表錯誤，故不調數字、不動機率表，
+ *   只切斷耦合：重開種子後同組種子狀元種子為 5、10、4、4、13、7、2、4、
+ *   6、4（#7–#10 僅 2 次），其餘種子組亦正常。
  * - 選秀順位：前 14 順位由樂透決定；15–30 順位照戰績（分區決賽 4 隊取
  *   最後 4 順位、冠軍最後一名，見 buildDraftOrder）；31–60 順位照戰績
  *   （全聯盟由差到好，季後賽成績只作同戰績決勝）。
@@ -329,4 +343,194 @@ export function buildDraftSlots(
 /** 樂透機率表（供測試與介面讀取；與 BALANCE.draft.lotteryOdds 同一組數字）。 */
 export function lotteryOddsTable(): readonly number[] {
   return BALANCE.draft.lotteryOdds;
+}
+
+/**
+ * 樂透專用 RNG（階段 6 修正回合）：
+ * 以傳入串流的一個整數（1–2^31−1）重開種子，回傳全新的 RNG。
+ * 樂透第 1 抽改由這條新串流的第一個值決定，不再是「選秀班生成後那條
+ * 串流的下一個值」——切斷樂透與選秀班生成的串流位置耦合（見模組頂部說明）。
+ * 確定性：同一傳入串流 → 同一新種子 → 同一樂透結果。
+ */
+export function createLotteryRng(rng: Rng): Rng {
+  return createRng(rng.nextInt(1, 2147483647));
+}
+
+/**
+ * 第 1–4 順位的理論機率（%，每列為一種子、每欄為一順位）：
+ * 加權不放回逐一抽籤的精確值——以機率表列舉全部有序抽籤組合算出，
+ * 不含任何模擬誤差。測試與校準腳本以此為比對基準。
+ */
+export function expectedLotteryPickProbabilities(): number[][] {
+  const odds = lotteryOddsTable().map((o) => o / 100);
+  const out: number[][] = odds.map(() => [0, 0, 0, 0]);
+  for (let a = 0; a < 14; a++) {
+    for (let b = 0; b < 14; b++) {
+      if (b === a) continue;
+      for (let c = 0; c < 14; c++) {
+        if (c === a || c === b) continue;
+        for (let d = 0; d < 14; d++) {
+          if (d === a || d === b || d === c) continue;
+          const p =
+            odds[a]! *
+            (odds[b]! / (1 - odds[a]!)) *
+            (odds[c]! / (1 - odds[a]! - odds[b]!)) *
+            (odds[d]! / (1 - odds[a]! - odds[b]! - odds[c]!));
+          out[a]![0] += p;
+          out[b]![1] += p;
+          out[c]![2] += p;
+          out[d]![3] += p;
+        }
+      }
+    }
+  }
+  return out.map((row) => row.map((p) => p * 100));
+}
+
+// ------------------------------------------------------------------ 揭曉閘門
+// 樂透抽完到選秀開始前（getDraftProgress 的 'lottery' 階段），玩家可見資料
+// 不得含樂透順位。league.draftLottery 是內部完整結果，介面不得直接讀它；
+// 一律走 publicLotteryView（樂透頁）與 publicDraftSlotsView（選秀順位總覽）。
+// 揭曉進度存在 league.lotteryReveal（舊存檔缺失時視為未揭曉；該年選秀已歸檔
+// 進 draftHistory 者視為已全部揭曉——選秀本身即已公開順位）。
+
+/** 該年樂透已揭曉的順位數（0–14；無樂透紀錄時為 0）。 */
+export function lotteryRevealCount(league: League, year?: number): number {
+  const lottery = league.draftLottery;
+  if (!lottery) return 0;
+  const y = year ?? lottery.year;
+  if (lottery.year !== y) return 0;
+  if ((league.draftHistory ?? []).some((d) => d.year === y)) return 14;
+  const rec = league.lotteryReveal;
+  if (!rec || rec.year !== y) return 0;
+  return Math.max(0, Math.min(14, Math.floor(rec.revealedCount)));
+}
+
+/** 該年樂透是否已全部揭曉。 */
+export function isLotteryFullyRevealed(league: League, year?: number): boolean {
+  return lotteryRevealCount(league, year) >= 14;
+}
+
+/** 已揭曉的順位集合（揭曉順序為第 14 順位 → 第 1 順位）。 */
+export function revealedLotteryPicks(league: League, year?: number): Set<number> {
+  const n = lotteryRevealCount(league, year);
+  const out = new Set<number>();
+  for (let k = 0; k < n; k++) out.add(14 - k);
+  return out;
+}
+
+/**
+ * 揭曉下一個順位（第 14 順位起逐一往上）：回傳本次揭曉的順位與球隊，
+ * 無樂透或已揭完時回傳 null（不改狀態）。介面每次按「揭曉」呼叫一次。
+ */
+export function revealLotteryNext(league: League): { pick: number; teamId: string; revealedCount: number } | null {
+  const lottery = league.draftLottery;
+  if (!lottery) return null;
+  const n = lotteryRevealCount(league, lottery.year);
+  if (n >= 14) return null;
+  const pick = 14 - n;
+  const entry = lottery.entries.find((e) => e.finalPick === pick);
+  if (!entry) return null;
+  league.lotteryReveal = { year: lottery.year, revealedCount: n + 1 };
+  return { pick, teamId: entry.teamId, revealedCount: n + 1 };
+}
+
+/** 一次揭曉全部（快轉／自動流程用；無樂透時不做任何事）。 */
+export function revealLotteryAll(league: League): void {
+  const lottery = league.draftLottery;
+  if (!lottery) return;
+  league.lotteryReveal = { year: lottery.year, revealedCount: 14 };
+}
+
+/** 玩家可見的樂透條目：未揭曉順位的 finalPick／drawnPick 一律為 null。 */
+export interface PublicLotteryEntry {
+  teamId: string;
+  seed: number;
+  wins: number;
+  losses: number;
+  oddsPct: number;
+  combinations: number;
+  drawnPick: number | null;
+  finalPick: number | null;
+  revealed: boolean;
+}
+
+export interface PublicLotteryView {
+  year: number;
+  date: string;
+  revealedCount: number;
+  fullyRevealed: boolean;
+  /** 已揭曉球隊（依揭曉順序，即第 14 順位 → 第 1 順位）。 */
+  revealedTeamIds: string[];
+  entries: PublicLotteryEntry[];
+}
+
+/** 玩家可見的樂透結果（無樂透紀錄時回傳 null）。 */
+export function publicLotteryView(league: League): PublicLotteryView | null {
+  const lottery = league.draftLottery;
+  if (!lottery) return null;
+  const revealed = revealedLotteryPicks(league, lottery.year);
+  const n = lotteryRevealCount(league, lottery.year);
+  return {
+    year: lottery.year,
+    date: lottery.date,
+    revealedCount: n,
+    fullyRevealed: n >= 14,
+    revealedTeamIds: lottery.revealOrder.slice(0, n),
+    entries: lottery.entries.map((e) => ({
+      teamId: e.teamId,
+      seed: e.seed,
+      wins: e.wins,
+      losses: e.losses,
+      oddsPct: e.oddsPct,
+      combinations: e.combinations,
+      drawnPick: revealed.has(e.finalPick) ? e.drawnPick : null,
+      finalPick: revealed.has(e.finalPick) ? e.finalPick : null,
+      revealed: revealed.has(e.finalPick),
+    })),
+  };
+}
+
+/** 玩家可見的選秀順位總覽條目：樂透順位（1–14）未揭曉前球隊一律遮蔽。 */
+export interface PublicDraftSlot {
+  pick: number;
+  round: 1 | 2;
+  originalTeamId: string | null;
+  holderTeamId: string | null;
+  pickId: string | null;
+  forfeited: boolean;
+  /** true＝樂透順位待揭曉（球隊已遮蔽）；false＝順位已公開。 */
+  masked: boolean;
+}
+
+/**
+ * 玩家可見的選秀順位總覽（slots 為 buildDraftSlots 的輸出）：
+ * 樂透順位 1–14 在全部揭曉前只顯示順位號，originalTeamId／holderTeamId／
+ * pickId 皆為 null；15–60 順位（由戰績決定，與樂透無關）照常顯示。
+ * 沒收旗標不洩漏球隊，照常顯示。
+ */
+export function publicDraftSlotsView(league: League, draftYear: number, slots: DraftSlot[]): PublicDraftSlot[] {
+  const fullyRevealed = isLotteryFullyRevealed(league, draftYear);
+  return slots.map((s) => {
+    if (s.pick <= 14 && !fullyRevealed) {
+      return {
+        pick: s.pick,
+        round: s.round,
+        originalTeamId: null,
+        holderTeamId: null,
+        pickId: null,
+        forfeited: s.forfeited,
+        masked: true,
+      };
+    }
+    return {
+      pick: s.pick,
+      round: s.round,
+      originalTeamId: s.originalTeamId,
+      holderTeamId: s.holderTeamId,
+      pickId: s.pickId,
+      forfeited: s.forfeited,
+      masked: false,
+    };
+  });
 }

@@ -113,7 +113,7 @@ describe('階段 4c：底線溢價——低於底線的球隊能以真實薪資�
     return { league, fa };
   }
 
-  it('低於底線且有空間的球隊，對中段自由球員開要價 ×1.3（以空間與頂薪為上限）', () => {
+  it('低於底線且有空間的球隊，對中段自由球員開要價 ×1.3＋底線缺口分攤（以空間與頂薪為上限）', () => {
     const { league, fa } = leagueWithFloorTeam();
     const state = createFreeAgencyState(league, { rng: createRng(1) });
     const asking = expectedSalary(fa, 2026);
@@ -122,7 +122,18 @@ describe('階段 4c：底線溢價——低於底線的球隊能以真實薪資�
     const offer = (state.offers[fa.id] ?? []).find((o) => o.teamId === 'T2');
     assert.ok(offer, 'T2 應對自由球員出價');
     assert.equal(offer.exception, 'capSpace', '應以空間報價');
-    assert.equal(offer.annualSalaries[0], Math.round(asking * BALANCE.salary.floorPremiumPct), `首年應為要價 ×1.3＝$${Math.round(asking * 1.3)}，實際 $${offer.annualSalaries[0]}`);
+    // 階段 6b：溢價＝要價 ×1.3＋底線缺口分攤（缺口 ÷ 待補名額）。T2 薪資約 $94M、
+    // 底線 $148.5M、缺口約 $54.5M，名單 13 人、待補 2 人，分攤約 $27.25M；
+    // 溢價約 $53.4M 超過該球員頂薪（年資 9 年、30% 帽＝$49,488,300），故以頂薪為上限。
+    const t2 = league.teams.find((t) => t.id === 'T2')!;
+    const payroll = teamPayrollSalary(t2, league.players.filter((p) => p.teamId === 'T2'), 2026).payroll;
+    const floorGap = Math.max(0, minSalaryLineForSeason(2026) - payroll);
+    const holes = Math.max(1, BALANCE.salary.rosterMaxRegular - t2.rosterIds.length);
+    const expected = Math.min(
+      Math.round(asking * BALANCE.salary.floorPremiumPct) + Math.round(floorGap / holes),
+      maxSalary(9, CAP_2026),
+    );
+    assert.equal(offer.annualSalaries[0], expected, `首年應為 min(要價 ×1.3＋缺口分攤，頂薪)＝$${expected}，實際 $${offer.annualSalaries[0]}`);
   });
 
   it('已達底線的球隊不溢價，按要價開價', () => {

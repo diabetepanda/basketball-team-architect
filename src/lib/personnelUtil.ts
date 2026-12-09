@@ -288,10 +288,20 @@ export function optionYearExercised(c: Contract): boolean {
   return c.optionExercised === true;
 }
 
-/** 不保障合約的保障日（新欄位；無則預設為當季 1 月 10 日）。 */
-export function contractGuaranteeDate(c: Contract, seasonYear: number): string {
+/**
+ * 不保障合約的保障日（階段 6 修正回合修正，見下）：
+ * - 合約有明確寫入的 guaranteeDate 時回傳它（簽約時寫入的絕對日期，
+ *   不隨季別改變——顯示與死錢共用同一值，不會「看起來是舊資料」）。
+ * - 新秀級距合約（rookieScale）沒有 1 月 10 日保障日：前 2 年全額保障、
+ *   第 3、4 年是球隊選項（10 月 31 日前決定），回傳 null。
+ *   舊版對它亦回傳預設值 `${seasonYear+1}-01-10`（例：2027 簽約者顯示
+ *   2028-01-10），是錯的：那只是「當季通用預設日」，不是該合約的條款。
+ * - 其餘無明確日期的合約：預設為當季 1 月 10 日（舊行為，死錢計算用）。
+ */
+export function contractGuaranteeDate(c: Contract, seasonYear: number): string | null {
   const rec = asRec(c);
   if (typeof rec.guaranteeDate === 'string' && rec.guaranteeDate) return rec.guaranteeDate;
+  if (c.type === 'rookieScale') return null;
   return `${seasonYear + 1}-01-10`;
 }
 
@@ -350,6 +360,10 @@ export function buildContract(opts: {
   acquiredViaTradeDate?: string | null;
   extensionDate?: string | null;
   extensionRaisePct?: number | null;
+  /** 階段 6 修正回合：明確的保障日（YYYY-MM-DD；未傳＝無明確日期，
+   * 顯示與死錢改讀 contractGuaranteeDate）。新秀級距合約不傳（無 1 月 10 日
+   * 保障日）；次輪新秀傳第 2 年賽季的 1 月 10 日。 */
+  guaranteeDate?: string | null;
 }): Contract {
   const years = opts.annualSalaries.length;
   const guaranteed = opts.guaranteed ?? Array.from({ length: years }, () => true);
@@ -362,7 +376,11 @@ export function buildContract(opts: {
     salaryByYear: [...opts.annualSalaries],
     yearsRemaining: years,
     guaranteed: [...guaranteed],
-    guaranteeDate: null,
+    // 階段 6 修正回合：簽約時有明確保障日時寫入（例：次輪新秀第 2 年非保障，
+    // 保障日為第 2 年賽季的 1 月 10 日，見 rookieContracts.ts）；未傳時為 null，
+    // 顯示與死錢改讀 contractGuaranteeDate（有明確日期者用它，否則按合約類型
+    // 決定預設值或 null），不再由呼叫端以簽約季現算預設值。
+    guaranteeDate: opts.guaranteeDate ?? null,
     playerOption: opts.playerOption ?? false,
     teamOption: opts.teamOption ?? false,
     optionYear: opts.optionYear ?? null,

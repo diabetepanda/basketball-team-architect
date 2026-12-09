@@ -11,6 +11,7 @@ import {
   createDraftState,
   currentPick,
   aiPickForTeam,
+  aiPickScoreBreakdown,
   makePick,
   autoPickCurrent,
   fastForwardToNextUserPick,
@@ -20,6 +21,7 @@ import {
   getDraftProgress,
   teamViewsForDraft,
 } from '../src/lib/draft.ts';
+import type { TeamProspectView } from '../src/lib/scouting.ts';
 import { findPlayer } from '../src/lib/personnelUtil.ts';
 import { standardCountOf } from '../src/lib/personnelUtil.ts';
 import { buildThirtyTeamLeague } from './phase6-helpers.ts';
@@ -112,6 +114,46 @@ test('AI 選人差異：同一屆、同一順位情境下各隊選擇不同（�
   const views = teamViewsForDraft(league, 'T01');
   const chosen = views.find((v) => v.id === picks.get('T01'))!;
   assert.ok(chosen.estimatedOverall >= 60, `選中者估計 Overall ${chosen.estimatedOverall}`);
+});
+
+test('AI 選人：價值為主、需求＋個性合計微調受夾取（前 5 順位 ±1）', () => {
+  const { league } = buildThirtyTeamLeague();
+  const team = league.teams.find((t) => t.id === 'T01')!;
+  team.phase = 'rebuilding';
+  team.aiPersonality = 'balanced';
+  // 需求對照：SG 前二平均 95（堆疊，需求 −1）、PG 前二平均 60（缺口，需求 ＋1.5）
+  const sg = league.players.find((p) => p.id === 'T01-P2')!;
+  const pg = league.players.find((p) => p.id === 'T01-P1')!;
+  sg.overall = 95;
+  pg.overall = 60;
+  // A（SG）：價值 81（76／86 重建 0.5／0.5），需求 −1；B（PG）：價值 76（70／82），需求 ＋1.5。
+  // 舊公式：A 81−2＝79、B 76＋5＝81，需求翻轉 5 分價值差、B 勝；
+  // 新公式第 1 順位：A 81−1＝80、B 76＋1（＋1.5 夾為 ±1）＝77，價值勝者 A 勝。
+  const viewA = {
+    id: 'cand-A', position: 'SG', secondaryPositions: [], age: 19,
+    estimatedOverall: 76, estimatedPotential: 86, overallRange: [71, 81],
+  } as unknown as TeamProspectView;
+  const viewB = {
+    id: 'cand-B', position: 'PG', secondaryPositions: [], age: 19,
+    estimatedOverall: 70, estimatedPotential: 82, overallRange: [65, 75],
+  } as unknown as TeamProspectView;
+  const aTop1 = aiPickScoreBreakdown(league, team, viewA, { pick: 1 });
+  const bTop1 = aiPickScoreBreakdown(league, team, viewB, { pick: 1 });
+  const bTop6 = aiPickScoreBreakdown(league, team, viewB, { pick: 6 });
+  assert.equal(aTop1.value, 81);
+  assert.equal(bTop1.value, 76);
+  assert.equal(aTop1.needBonus, -1);
+  assert.equal(bTop1.needBonus, 1.5);
+  assert.equal(aTop1.adjustment, -1);
+  assert.equal(bTop1.adjustment, 1, '前 5 順位微調夾在 ±1');
+  assert.equal(bTop6.adjustment, 1.5, '第 6 順位微調夾在 ±2，＋1.5 不受夾');
+  assert.equal(aTop1.scoreBeforeJitter, 80);
+  assert.equal(bTop1.scoreBeforeJitter, 77);
+  // 行為：狀元情境下 10 個種子皆選價值較高的 A（分差 3 分，抖動 sd 0.5 幾乎翻不轉）
+  for (let seed = 1; seed <= 10; seed++) {
+    const picked = aiPickForTeam(league, team, [viewA, viewB], new Set(), createRng(seed), { pick: 1 });
+    assert.equal(picked, 'cand-A', `種子 ${seed} 狀元選了 ${picked}`);
+  }
 });
 
 test('選秀日交易：換順位後持有者同步、之後選人歸新持有者', () => {

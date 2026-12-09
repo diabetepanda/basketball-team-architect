@@ -123,6 +123,30 @@ function categoryAvg(r: Ratings, keys: (keyof Ratings)[]): number {
 }
 
 /**
+ * 六大類能力分組（階段 6 修正回合：資訊隱藏的選秀前視圖與簽約後視圖共用）。
+ * keys 與 computeOverall 的加權分組完全一致；label 為介面顯示用中文名。
+ */
+export const RATING_CATEGORIES = {
+  scoring: { label: '得分', keys: ['closeShot', 'midRange', 'threePoint', 'freeThrow', 'layup', 'standingDunk', 'drivingDunk', 'postControl'] },
+  playmaking: { label: '組織', keys: ['ballHandle', 'speedWithBall', 'passingAccuracy', 'passingVision', 'passingIQ'] },
+  defense: { label: '防守', keys: ['interiorDefense', 'perimeterDefense', 'steal', 'block', 'helpDefenseIQ', 'lateralQuickness'] },
+  rebounding: { label: '籃板', keys: ['offensiveRebound', 'defensiveRebound'] },
+  physical: { label: '身體', keys: ['speed', 'acceleration', 'strength', 'vertical', 'stamina'] },
+  mental: { label: '心理', keys: ['offensiveConsistency', 'defensiveConsistency', 'intangibles'] },
+} as const satisfies Record<string, { label: string; keys: readonly (keyof Ratings)[] }>;
+
+export type RatingCategory = keyof typeof RATING_CATEGORIES;
+
+/** 六大類平均（四捨五入為整數；簽約後視圖「照實顯示」當前能力用）。 */
+export function categoryAverages(r: Ratings): Record<RatingCategory, number> {
+  const out = {} as Record<RatingCategory, number>;
+  for (const [cat, def] of Object.entries(RATING_CATEGORIES) as Array<[RatingCategory, { keys: readonly (keyof Ratings)[] }]>) {
+    out[cat] = Math.round(categoryAvg(r, [...def.keys]));
+  }
+  return out;
+}
+
+/**
  * Overall 校準（2026-12-07 實測後加入）：
  * 各單項能力值是可信的（Jokic closeShot 99、SGA ballHandle 96），但六大類平均後
  * 會被「與該位置無關的弱項」（例如後衛的 standingDunk、中鋒的 threePoint 先驗）
@@ -158,12 +182,12 @@ export function calibrateOverall(raw: number): number {
 export function computeOverall(pos: Position, r: Ratings): number {
   const w = BALANCE.ratings.overallWeights[pos];
   const raw =
-    w.scoring * categoryAvg(r, ['closeShot', 'midRange', 'threePoint', 'freeThrow', 'layup', 'standingDunk', 'drivingDunk', 'postControl']) +
-    w.playmaking * categoryAvg(r, ['ballHandle', 'speedWithBall', 'passingAccuracy', 'passingVision', 'passingIQ']) +
-    w.defense * categoryAvg(r, ['interiorDefense', 'perimeterDefense', 'steal', 'block', 'helpDefenseIQ', 'lateralQuickness']) +
-    w.rebounding * categoryAvg(r, ['offensiveRebound', 'defensiveRebound']) +
-    w.physical * categoryAvg(r, ['speed', 'acceleration', 'strength', 'vertical', 'stamina']) +
-    w.mental * categoryAvg(r, ['offensiveConsistency', 'defensiveConsistency', 'intangibles']);
+    w.scoring * categoryAvg(r, [...RATING_CATEGORIES.scoring.keys]) +
+    w.playmaking * categoryAvg(r, [...RATING_CATEGORIES.playmaking.keys]) +
+    w.defense * categoryAvg(r, [...RATING_CATEGORIES.defense.keys]) +
+    w.rebounding * categoryAvg(r, [...RATING_CATEGORIES.rebounding.keys]) +
+    w.physical * categoryAvg(r, [...RATING_CATEGORIES.physical.keys]) +
+    w.mental * categoryAvg(r, [...RATING_CATEGORIES.mental.keys]);
   return calibrateOverall(raw);
 }
 

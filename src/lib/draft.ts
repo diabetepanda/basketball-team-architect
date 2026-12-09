@@ -6,9 +6,9 @@
  *   autoPickCurrent／runDraftToEnd 自動選；fastForwardToNextUserPick 快轉到
  *   下一個玩家順位。
  * - AI 選人：只讀該隊自己的球探視圖（teamProspectView，估計值＋整數區間，
- *   絕不讀真實值），加權：即戰力／潛力（依球隊定位）、位置需求（隊內前二
- *   平均 Overall 查表）、球隊個性（沿用階段 5 交易 AI 的 aiPersonality）、
- *   隨機抖動。各隊偏差不同＋需求不同，自然選出不同人選。
+ *   絕不讀真實值），評分＝價值（即戰力／潛力依球隊定位加權）＋微調（位置需求
+ *   ＋球隊個性，沿用階段 5 交易 AI 的 aiPersonality，合計夾 ±2、前 5 順位 ±1）
+ *   ＋隨機抖動。各隊偏差不同＋需求不同，自然選出不同人選。
  * - 選秀日交易：applyDraftDayTrade 沿用 validateTrade／applyTrade（階段 5
  *   全部規則含反作弊護欄）；AI 對 AI 的選秀日交易在選秀開始前跑一次
  *   runAiTrades（每屆 0–2 筆，見 BALANCE.draft.aiDraftDayTradesMax——
@@ -39,7 +39,7 @@ import type { Rng } from './rng.ts';
 import { generateDraftClass, prospectToPlayer } from './draftProspects.ts';
 import { publicProspectView, teamProspectView, defaultScoutState } from './scouting.ts';
 import type { TeamProspectView } from './scouting.ts';
-import { drawLottery, buildDraftOrder, buildDraftSlots } from './lottery.ts';
+import { drawLottery, buildDraftOrder, buildDraftSlots, createLotteryRng, revealLotteryAll } from './lottery.ts';
 import {
   settleDraftPicksForSeason,
   rebuildExpiredDraftPicks,
@@ -129,12 +129,77 @@ export function positionTop2Avg(league: League, teamId: string): Partial<Record<
   return out;
 }
 
+/** AI 選人評分分解（不含隨機抖動；供測試與診斷用，數值皆為 OVR 點數）。 */
+export interface AiPickScore {
+  /** 價值＝估計 Overall×定位權重＋估計潛力×定位權重（自家球探估計值）。 */
+  value: number;
+  /** 位置需求加成（主／副位置取最大者；進微調合計前的值）。 */
+  needBonus: number;
+  /** 個性微調（進微調合計前的值）。 */
+  personalityBonus: number;
+  /** 需求＋個性合計微調（已夾在 ±maxAdjustment 內；前 5 順位 ±topPickMaxAdjustment）。 */
+  adjustment: number;
+  /** 不含抖動的總分（＝價值＋微調）。 */
+  scoreBeforeJitter: number;
+}
+
 /**
- * AI 選人（階段 6 第二波）：只讀傳入的「該隊自己的球探視圖」，
+ * 單一新秀的 AI 選人評分分解（階段 6 修正回合）：
+ * 價值為主、需求＋個性只作微調且合計受夾取；pick 為順位時，前 5 順位微調更緊。
+ * top2Avg 可由呼叫端預算傳入（aiPickForTeam 每輪只算一次），未傳時現算。
+ */
+export function aiPickScoreBreakdown(
+  league: League,
+  team: Team,
+  view: TeamProspectView,
+  opts: { pick?: number; top2Avg?: Partial<Record<Position, number>> } = {},
+): AiPickScore {
+  const cfg = BALANCE.draft.aiPick;
+  const phase = team.phase === 'contender' || team.phase === 'rebuilding' ? team.phase : 'competitive';
+  const value =
+    view.estimatedOverall * cfg.currentWeight[phase] +
+    view.estimatedPotential * cfg.potentialWeight[phase];
+  const top2 = opts.top2Avg ?? positionTop2Avg(league, team.id);
+  const positions = [view.position, ...view.secondaryPositions];
+  const needBonus = Math.max(
+    ...positions.map((pos) => needBonusFor(top2[pos] ?? 0)),
+  );
+  let personalityBonus = 0;
+  const personality = team.aiPersonality ?? 'balanced';
+  if (personality === 'aggressive' && view.estimatedPotential >= cfg.personalityPotentialThreshold) {
+    personalityBonus += cfg.personalityPotentialBonus;
+  }
+  if (personality === 'conservative') {
+    const width = view.overallRange[1] - view.overallRange[0];
+    if (width <= cfg.personalitySafeRangeWidth) personalityBonus += cfg.personalitySafeBonus;
+  }
+  if (personality === 'youthFirst' && view.age <= cfg.personalityYouthMaxAge) {
+    personalityBonus += cfg.personalityYouthBonus;
+  }
+  if (personality === 'veteranFirst' && view.age >= cfg.personalityVeteranMinAge) {
+    personalityBonus += cfg.personalityVeteranBonus;
+  }
+  const maxAdj =
+    opts.pick != null && opts.pick <= cfg.topPickGuardMaxPick
+      ? cfg.topPickMaxAdjustment
+      : cfg.maxAdjustment;
+  const adjustment = Math.max(-maxAdj, Math.min(maxAdj, needBonus + personalityBonus));
+  return {
+    value,
+    needBonus,
+    personalityBonus,
+    adjustment,
+    scoreBeforeJitter: value + adjustment,
+  };
+}
+
+/**
+ * AI 選人（階段 6 第二波，修正回合重調權重）：只讀傳入的「該隊自己的球探視圖」，
  * 絕不接觸 DraftProspect 真實值。
- * 評分＝估計即戰力×定位權重＋估計潛力×定位權重＋位置需求加成
- * ＋個性微調＋隨機抖動；取最高分者。
- * views 須為該隊視圖（teamProspectView 產出）；takenIds 為已選新秀 id。
+ * 評分＝價值（估計即戰力×定位權重＋估計潛力×定位權重）＋微調（位置需求＋個性，
+ * 合計夾 ±2，前 5 順位 ±1）＋隨機抖動；取最高分者。
+ * views 須為該隊視圖（teamProspectView 產出）；takenIds 為已選新秀 id；
+ * opts.pick 為目前順位（autoPickCurrent 傳入；未傳時以前 5 順位外計，即 ±2）。
  */
 export function aiPickForTeam(
   league: League,
@@ -142,32 +207,16 @@ export function aiPickForTeam(
   views: readonly TeamProspectView[],
   takenIds: ReadonlySet<string>,
   rng: Rng,
+  opts: { pick?: number } = {},
 ): string | null {
   const cfg = BALANCE.draft.aiPick;
-  const phase = team.phase === 'contender' || team.phase === 'rebuilding' ? team.phase : 'competitive';
-  const wCurrent = cfg.currentWeight[phase];
-  const wPotential = cfg.potentialWeight[phase];
   const top2 = positionTop2Avg(league, team.id);
   let bestId: string | null = null;
   let bestScore = -Infinity;
   for (const v of views) {
     if (takenIds.has(v.id)) continue;
-    const positions = [v.position, ...v.secondaryPositions];
-    const need = Math.max(
-      ...positions.map((pos) => needBonusFor(top2[pos] ?? 0)),
-    );
-    let score = v.estimatedOverall * wCurrent + v.estimatedPotential * wPotential + need;
-    const personality = team.aiPersonality ?? 'balanced';
-    if (personality === 'aggressive' && v.estimatedPotential >= cfg.personalityPotentialThreshold) {
-      score += cfg.personalityPotentialBonus;
-    }
-    if (personality === 'conservative') {
-      const width = v.overallRange[1] - v.overallRange[0];
-      if (width <= cfg.personalitySafeRangeWidth) score += cfg.personalitySafeBonus;
-    }
-    if (personality === 'youthFirst' && v.age <= cfg.personalityYouthMaxAge) score += cfg.personalityYouthBonus;
-    if (personality === 'veteranFirst' && v.age >= cfg.personalityVeteranMinAge) score += cfg.personalityVeteranBonus;
-    score += rng.normal(0, cfg.jitterSd);
+    const breakdown = aiPickScoreBreakdown(league, team, v, { pick: opts.pick, top2Avg: top2 });
+    const score = breakdown.scoreBeforeJitter + rng.normal(0, cfg.jitterSd);
     if (score > bestScore) {
       bestScore = score;
       bestId = v.id;
@@ -266,7 +315,7 @@ export function autoPickCurrent(
   if (!team) return null;
   const taken = new Set(state.results.map((r) => r.prospectId));
   const views = teamViewsForDraft(league, team.id);
-  const pickId = aiPickForTeam(league, team, views, taken, rng);
+  const pickId = aiPickForTeam(league, team, views, taken, rng, { pick: slot.pick });
   if (!pickId) return null;
   return makePick(league, state, pickId);
 }
@@ -452,8 +501,10 @@ export function runDraftPhase(
   const summerLeagueDate = addDaysISO(prevEnd, BALANCE.draft.summerLeagueDaysAfterSeasonEnd);
 
   // 1) 選秀班（樂透前生成；已有本屆班者沿用）。
+  // 去重：隨機生成者不得與聯盟現有球員同名（中英文皆查；現役＋自由球員＋
+  // G League＋歷屆新秀皆在 league.players 內，見 draftProspects.ts）。
   if ((league.prospects ?? []).length === 0 || league.draftClassMeta?.year !== draftYear) {
-    const cls = generateDraftClass(draftYear, rng);
+    const cls = generateDraftClass(draftYear, rng, { blockedNames: league.players });
     league.prospects = cls.prospects;
     league.draftClassMeta = { year: draftYear, classStrength: cls.classStrength, label: cls.classLabel };
   }
@@ -466,9 +517,12 @@ export function runDraftPhase(
   // 2) 舊存檔作廢選秀權重建（本屆者恢復、更早者僅列入報告）。
   const { restored, lost } = rebuildExpiredDraftPicks(league, draftYear);
 
-  // 3) 樂透。
-  const lottery: DraftLotteryResult = drawLottery(league, rng, { year: draftYear, date: lotteryDate });
+  // 3) 樂透（獨立 RNG：見 lottery.ts createLotteryRng——不得直接用選秀班
+  // 生成後的那條串流抽，否則樂透落在固定串流位置；揭曉狀態歸零，待介面
+  // 逐一揭曉，見 lottery.ts 揭曉閘門）。
+  const lottery: DraftLotteryResult = drawLottery(league, createLotteryRng(rng), { year: draftYear, date: lotteryDate });
   league.draftLottery = lottery;
+  league.lotteryReveal = { year: draftYear, revealedCount: 0 };
   league.draftScoutState = { ...league.draftScoutState, daysToDraft: 30 };
 
   // 4) 順位與保護結算（draftOpen：自家選秀權保留待選，不作廢）。
@@ -556,6 +610,9 @@ export function runDraftPhase(
   };
   league.draftHistory = [...(league.draftHistory ?? []), result];
   state.status = 'done';
+  // 選秀完成＝順位已全部公開，樂透揭曉狀態一次補滿（未揭曉前玩家可見
+  // 資料不得含樂透順位，見 lottery.ts 揭曉閘門）。
+  revealLotteryAll(league);
   league.season.phase = 'offseason';
   league.prospects = [];
 

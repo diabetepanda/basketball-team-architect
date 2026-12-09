@@ -1,22 +1,33 @@
 /** 階段 6 單元測試：新秀生成。跑法：node --test tests/draft-prospects.test.ts */
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { BALANCE } from '../src/config.ts';
 import { createRng } from '../src/lib/rng.ts';
 import {
   ARCHETYPE_PROFILES,
   buildCombine,
   classStrengthLabel,
+  createNameRegistry,
   generateDraftClass,
   generateRandomProspect,
+  normalizeProspectName,
+  normalizeProspectNameZh,
   PHYSIQUE,
   prospectToPlayer,
   targetForPick,
   trueOverallOf,
 } from '../src/lib/draftProspects.ts';
+import { DRAFT_2027_REAL } from '../src/lib/draftData2027.ts';
 import { computeOverall, POSITION_PRIOR } from '../src/lib/ratings.ts';
 import { RATING_KEYS } from '../src/lib/scouting.ts';
 import type { Position, Ratings } from '../src/types.ts';
+
+/** 現役名單（data/roster-2026-27.json，585 人）供去重測試用。 */
+function loadRosterNames(): Array<{ name: string; nameZh: string | null }> {
+  const data = JSON.parse(readFileSync(new URL('../data/roster-2026-27.json', import.meta.url), 'utf8'));
+  return (data.players as Array<{ name: string; nameZh: string | null }>).map((p) => ({ name: p.name, nameZh: p.nameZh }));
+}
 
 function pearson(xs: number[], ys: number[]): number {
   const n = xs.length;
@@ -217,8 +228,62 @@ test('prospectToPlayer：32 項完整、tendencies 加總為 1、Overall 一致'
   assert.deepEqual([...seen].sort(), ['C', 'PF', 'PG', 'SF', 'SG']);
 });
 
+test('去重：隨機新秀不與現役球員同名（中英文皆查，含跨屆）', () => {
+  const roster = loadRosterNames();
+  assert.equal(roster.length, 585);
+  const rosterEn = new Set(roster.map((p) => normalizeProspectName(p.name)));
+  const rosterZh = new Set(roster.map((p) => (p.nameZh ? normalizeProspectNameZh(p.nameZh) : '')).filter(Boolean));
+  // 10 屆隨機班（2028–2037，各 1 種子）：英文與中文皆不得撞現役
+  let checked = 0;
+  for (let year = 2028; year <= 2037; year++) {
+    const { prospects } = generateDraftClass(year, createRng(year), { blockedNames: roster });
+    for (const p of prospects) {
+      checked++;
+      assert.ok(!rosterEn.has(normalizeProspectName(p.name)), `${year} 屆 ${p.name} 英文撞現役`);
+      if (p.nameZh) assert.ok(!rosterZh.has(normalizeProspectNameZh(p.nameZh)), `${year} 屆 ${p.name}／${p.nameZh} 中文撞現役`);
+    }
+    // 班內亦不重名（中英文）
+    assert.equal(new Set(prospects.map((p) => normalizeProspectName(p.name))).size, prospects.length);
+    assert.equal(new Set(prospects.map((p) => (p.nameZh ? normalizeProspectNameZh(p.nameZh) : ''))).size, prospects.length);
+  }
+  assert.equal(checked, 700);
+  // 具名案例：舊版實測撞名的名字（Jaylen Brown／Jalen Brown 中文同為傑倫·布朗、
+  // Jordan Miller、Anthony Davis、Jalen Green）本就在現役名單內，新版班內不得出現；
+  // 下列斷言直接以中文「傑倫·布朗」為準（Jalen 與 Jaylen 英文不同、中文相同，最易漏查）
+  const { prospects } = generateDraftClass(2028, createRng(5), { blockedNames: roster });
+  for (const p of prospects) {
+    assert.notEqual(normalizeProspectNameZh(p.nameZh ?? ''), normalizeProspectNameZh('傑倫·布朗'), `${p.name} 中文撞 Jaylen Brown`);
+  }
+  // 擋名確實生效：同一種子，不擋時出現的名字、擋下後不得出現
+  const unblocked = generateDraftClass(2028, createRng(11));
+  const victim = unblocked.prospects[0]!;
+  const blocked = generateDraftClass(2028, createRng(11), { blockedNames: [{ name: victim.name, nameZh: victim.nameZh }] });
+  assert.ok(blocked.prospects.every((p) => normalizeProspectName(p.name) !== normalizeProspectName(victim.name)));
+  assert.ok(blocked.prospects.every((p) => normalizeProspectNameZh(p.nameZh ?? '') !== normalizeProspectNameZh(victim.nameZh ?? '')));
+  // 跨屆：前一屆的名字擋給下一屆，下一屆不得重複
+  const prev = generateDraftClass(2028, createRng(12), { blockedNames: roster });
+  const next = generateDraftClass(2029, createRng(12), {
+    blockedNames: [...roster, ...prev.prospects.map((p) => ({ name: p.name, nameZh: p.nameZh }))],
+  });
+  const prevNames = new Set(prev.prospects.map((p) => normalizeProspectName(p.name)));
+  const prevZh = new Set(prev.prospects.map((p) => normalizeProspectNameZh(p.nameZh ?? '')));
+  assert.ok(next.prospects.every((p) => !prevNames.has(normalizeProspectName(p.name))), '跨屆英文重名');
+  assert.ok(next.prospects.every((p) => !prevZh.has(normalizeProspectNameZh(p.nameZh ?? ''))), '跨屆中文重名');
+});
+
+test('去重：2027 真實名單與現役無撞名（事實名單不更名，故須先查核）', () => {
+  const roster = loadRosterNames();
+  const rosterEn = new Set(roster.map((p) => normalizeProspectName(p.name)));
+  const rosterZh = new Set(roster.map((p) => (p.nameZh ? normalizeProspectNameZh(p.nameZh) : '')).filter(Boolean));
+  assert.equal(DRAFT_2027_REAL.length, 60);
+  for (const seed of DRAFT_2027_REAL) {
+    assert.ok(!rosterEn.has(normalizeProspectName(seed.name)), `2027 真實新秀 ${seed.name} 英文撞現役`);
+    assert.ok(!rosterZh.has(normalizeProspectNameZh(seed.nameZh)), `2027 真實新秀 ${seed.nameZh} 中文撞現役`);
+  }
+});
+
 test('generateRandomProspect：單人生成欄位完整', () => {
-  const p = generateRandomProspect(createRng(77), 2029, 3, 1.0, new Set<string>());
+  const p = generateRandomProspect(createRng(77), 2029, 3, 1.0, createNameRegistry());
   assert.equal(p.draftYear, 2029);
   assert.equal(p.projectedPick, 3);
   assert.equal(p.dataSource, 'estimated');

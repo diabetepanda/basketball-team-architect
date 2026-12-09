@@ -156,9 +156,155 @@ export function draftPickList(league: League): DraftPick[] {
   return [];
 }
 
-/** 舊字串保護（如 'top-4 protected'／'lottery protected'）解析為物件；
+/** 保護條款單一子句解析（階段 6 修正回合）：
+ * - 前 N 順位保護：'1-N'、可帶球隊前綴 'MIN 1-5'、可帶年份
+ *   '1-5 in 2027/2028/2029'、可帶「次年不保護」'1-14 in 2027, unprotected 2028'
+ *   （次年不保護 ⇒ 最多只順延 1 年，rolloverYears = 1）。
+ * - 區間保護：'31-55'、'DET 56-60'、'MIN 6-30'（low > 1 者）——順位落
+ *   在 [low, high] 時觸發；topN 設為 low-1（判定一律走 range，
+ *   見 isProtectionTriggered）。
+ * 子句可帶球隊前綴；不帶前綴者視為該條目原屬球隊的條款（呼叫端負責對照）。
+ * 回傳 null 表示不是可解析的保護子句。 */
+function parseProtectionClause(clause: string): DraftPickProtection | null {
+  const s = clause.trim();
+  const top = s.match(/^(?:[A-Z]{3}\s+)?1(?:-(\d+))?(?:\s+in\s+\d{4}(?:\/\d{4})*)?(?:\s*,\s*unprotected\s+\d{4})?$/);
+  if (top) {
+    return {
+      topN: top[1] ? Math.max(1, Math.min(30, Number(top[1]))) : 1,
+      rolloverYears: /unprotected\s+\d{4}/.test(s) ? 1 : BALANCE.trade.protectionMaxRolloverYears,
+      convertsToSecondRound: false,
+    };
+  }
+  const range = s.match(/^(?:[A-Z]{3}\s+)?(\d+)-(\d+)$/);
+  if (range) {
+    const low = Number(range[1]);
+    const high = Number(range[2]);
+    if (low > 1 && low <= high && high <= 60) {
+      return {
+        topN: Math.max(1, low - 1),
+        rolloverYears: BALANCE.trade.protectionMaxRolloverYears,
+        convertsToSecondRound: false,
+        range: { low, high },
+      };
+    }
+  }
+  return null;
+}
+
+/** 分段受讓解析：'17-30 (to SAC) / 1-16 (to OKC)' → 每段的順位區間與受讓球隊。
+ * 段內未寫 (to XXX) 者以 fallbackTeamId 為受讓球隊；任一段解析不出
+ * 或區間非法 → 整體回傳 null（不憑空捏造）。 */
+function parseConveyRanges(
+  s: string,
+  fallbackTeamId?: string,
+): { low: number; high: number; teamId: string }[] | null {
+  const parts = s.split('/');
+  if (parts.length < 2) return null; // 單段不是分段受讓
+  const out: { low: number; high: number; teamId: string }[] = [];
+  for (const raw of parts) {
+    const m = raw.trim().match(/^(\d+)-(\d+)(?:\s*\(to\s+([A-Z]{3})\))?$/);
+    if (!m) return null;
+    const low = Number(m[1]);
+    const high = Number(m[2]);
+    const teamId = m[3]
+      ? normalizeOwnershipTeamCode(m[3])
+      : fallbackTeamId
+        ? normalizeOwnershipTeamCode(fallbackTeamId)
+        : undefined;
+    if (!teamId || low < 1 || low > high || high > 60) return null;
+    out.push({ low, high, teamId });
+  }
+  return out;
+}
+
+/** 在摘要文字中找某隊的保護條款（階段 6 修正回合；舊存檔相容）：
+ * 在「條件轉讓 LAC/PHI（BOS相關，保護 LAC 1-16; PHI 9-30）」這類總覽
+ * 摘要中取出 'LAC 1-16'（前 N）或 'PHI 9-30'（區間）。只認明確寫著
+ * 該隊代碼的條款；裸寫的 '1-4' 無法歸屬，不猜。 */
+function findTeamClauseInText(s: string, teamId: string): DraftPickProtection | null {
+  const team = normalizeOwnershipTeamCode(teamId);
+  // 注意：交替須包在 (?:...) 內，否則 `A|B\s+...` 會被解析為 `A` 或 `B\s+...`，
+  // 裸球隊代碼即誤判為匹配（capture group 為 undefined，topN 成 NaN）。
+  const alt = team === 'UTA' ? '(?:UTA|UTH)' : team === 'BKN' ? '(?:BKN|BRK)' : team;
+  const top = s.match(new RegExp(`(?:^|[^A-Z])${alt}\\s+1-(\\d+)`));
+  if (top) {
+    return {
+      topN: Math.max(1, Math.min(30, Number(top[1]))),
+      rolloverYears: BALANCE.trade.protectionMaxRolloverYears,
+      convertsToSecondRound: false,
+    };
+  }
+  const range = s.match(new RegExp(`(?:^|[^A-Z])${alt}\\s+(\\d+)-(\\d+)`));
+  if (range) {
+    const low = Number(range[1]);
+    const high = Number(range[2]);
+    if (low > 1 && low <= high && high <= 60) {
+      return {
+        topN: Math.max(1, low - 1),
+        rolloverYears: BALANCE.trade.protectionMaxRolloverYears,
+        convertsToSecondRound: false,
+        range: { low, high },
+      };
+    }
+  }
+  return null;
+}
+
+/** 多方條件字串中取出屬於某隊的保護子句（階段 6 修正回合）：
+ * - 'LAC 1-16; PHI 9-30' 對 LAC → 前 16 順位保護；對 PHI → 9-30 區間保護。
+ * - 單一子句字串（'1-4'、'31-55'、'1-14 in 2027, unprotected 2028'）
+ *   整串解析；裸寫法只有在 bareBelongsToTeam（該條目原屬即本隊）時才歸屬本隊，
+ *   互換池條目不得用裸寫法猜歸屬。
+ * - 摘要字串（總覽中文說明）只取明確寫著本隊代碼的條款。
+ * 皆無符合者回傳 null（呼叫端保留原文摘要）。 */
+export function parseProtectionClauseForTeam(
+  protection: string | null,
+  teamId: string,
+  opts: { bareBelongsToTeam?: boolean } = {},
+): DraftPickProtection | null {
+  if (protection === null) return null;
+  const team = normalizeOwnershipTeamCode(teamId);
+  // 1. 整串是單一子句 → 直接解析（有前綴者須是本隊；裸寫法視 bareBelongsToTeam）。
+  const whole = parseProtectionClause(protection);
+  if (whole) {
+    const prefix = protection.trim().match(/^([A-Z]{3})\s+\d/);
+    if (!prefix) return opts.bareBelongsToTeam === true ? whole : null;
+    return normalizeOwnershipTeamCode(prefix[1] as string) === team ? whole : null;
+  }
+  // 2. 多子句（以 ';' 分隔）→ 只取明確寫著本隊的子句。
+  for (const raw of protection.split(';')) {
+    const clause = raw.trim();
+    const prefix = clause.match(/^([A-Z]{3})\s+\d/);
+    if (!prefix || normalizeOwnershipTeamCode(prefix[1] as string) !== team) continue;
+    const parsed = parseProtectionClause(clause);
+    if (parsed) return parsed;
+  }
+  // 3. 摘要字串：在文中找本隊條款。
+  return findTeamClauseInText(protection, team);
+}
+
+/** 保護是否觸發（階段 6 修正回合）：
+ * - 分段受讓（conveyRanges）：不是「保護」，不觸發（結算另以段決定受讓隊）。
+ * - 區間保護（range）：順位落在 [low, high] 時觸發（含邊界）。
+ * - 前 N 保護：順位 ≤ topN 時觸發（含邊界：剛好第 N 順位即觸發）。 */
+export function isProtectionTriggered(
+  protection: DraftPickProtection | null,
+  slot: number,
+): boolean {
+  if (!protection || protection.conveyRanges) return false;
+  if (protection.range) return slot >= protection.range.low && slot <= protection.range.high;
+  return slot <= protection.topN;
+}
+
+/** 舊字串保護解析為物件（階段 6 修正回合擴充）：
+ * - 英文舊寫法 'top-4 protected'／'lottery protected'（原有行為）。
+ * - 裸寫法 '1-4'／'31-55'／'1-14 in 2027, unprotected 2028'。
+ * - 傳入 teamId 時，另自多方條件／摘要字串中取出該隊的條款
+ *   （例：LAC 的籤保護字串為摘要「條件轉讓 LAC/PHI（BOS相關，保護
+ *   LAC 1-16; PHI 9-30）」，舊存檔亦可據此正確結算）。
+ * 不傳 teamId 時不挖摘要（顯示層無球隊上下文，挖第一條可能張冠李戴）。
  * 解析不出者視為無保護（舊資料無從得知條件，不憑空捏造）。 */
-export function parseProtectionString(s: string): DraftPickProtection | null {
+export function parseProtectionString(s: string, teamId?: string): DraftPickProtection | null {
   const top = s.match(/top[-\s]?(\d+)/i);
   if (top) {
     return {
@@ -174,7 +320,12 @@ export function parseProtectionString(s: string): DraftPickProtection | null {
       convertsToSecondRound: /second/i.test(s),
     };
   }
-  return null;
+  if (teamId) {
+    const clause = parseProtectionClauseForTeam(s, teamId, { bareBelongsToTeam: true });
+    if (clause) return clause;
+  }
+  const bare = parseOwnershipProtection(s);
+  return typeof bare === 'object' ? bare : null;
 }
 
 /** 單張選秀權正規化（舊存檔相容；冪等操作）。
@@ -220,6 +371,26 @@ export function normalizeDraftPick(raw: unknown): DraftPick {
           : BALANCE.trade.protectionMaxRolloverYears,
         convertsToSecondRound: p.convertsToSecondRound === true,
       };
+      // 階段 6 修正回合：區間保護／分段受讓一併保留（驗證後才保留，非法者捨棄）。
+      const range = p.range as Record<string, unknown> | undefined;
+      if (range && typeof range === 'object') {
+        const low = Number(range.low);
+        const high = Number(range.high);
+        if (Number.isFinite(low) && Number.isFinite(high) && low >= 1 && low <= high && high <= 60) {
+          protection.range = { low: Math.floor(low), high: Math.floor(high) };
+        }
+      }
+      if (Array.isArray(p.conveyRanges)) {
+        const cleaned = (p.conveyRanges as unknown[])
+          .filter((x): x is Record<string, unknown> => !!x && typeof x === 'object')
+          .map((x) => ({
+            low: Math.floor(Number(x.low)),
+            high: Math.floor(Number(x.high)),
+            teamId: typeof x.teamId === 'string' ? x.teamId : '',
+          }))
+          .filter((x) => x.teamId.length > 0 && x.low >= 1 && x.low <= x.high && x.high <= 60);
+        if (cleaned.length > 0) protection.conveyRanges = cleaned;
+      }
     }
   } else if (typeof r.protection === 'string' && r.protection.length > 0) {
     // 字串寫法原樣保留（不解析為物件）：估價模組 protectionFactor 讀字串，
@@ -403,10 +574,13 @@ function normalizeOwnershipTeamCode(code: string): string {
 }
 
 /** 保護條件原文 → 機器可用的保護物件；無法解析者回傳原文（字串形式保留，
- * 供總覽顯示；結算時視為無保護，見 settleDraftPicksForSeason）。
- * 可解析者只有「前 N 順位保護」一種寫法（'1-N'、可帶球隊前綴 'MIN 1-5'、
- * 可帶年份 '1-5 in 2027/2028/2029'）；次輪區間保護（'31-55'，保護的是
- * 31–55 順位區間、非前 N）與多方條件（'LAC 1-16; PHI 9-30'）皆保留原文。
+ * 供總覽顯示；結算時由 parseProtectionString 依球隊再試解析）。
+ * 可解析者（階段 6 修正回合擴充，見 parseProtectionClause／parseConveyRanges）：
+ * 前 N 順位保護（'1-N'、可帶球隊前綴 'MIN 1-5'、可帶年份
+ * '1-5 in 2027/2028/2029'、可帶「次年不保護」'1-14 in 2027, unprotected 2028'）、
+ * 區間保護（'31-55' 等，保護的是該順位區間）、分段受讓
+ * （'17-30 (to SAC) / 1-16 (to OKC)'）；多子句條件（'LAC 1-16; PHI 9-30'）
+ * 須按球隊拆解，見 parseProtectionClauseForTeam，此處保留原文。
  * convertsToSecondRound 一律 false：研究檔的轉二輪案例（例：DEN 給 OKC，
  * 未兌現時改給「另一支」2029 二輪）轉的是別支籤，不是本支籤，
  * 本模型無法表達，列為階段 6 選秀結算的已知限制（見 phase5-design.md）。 */
@@ -414,12 +588,15 @@ export function parseOwnershipProtection(
   protection: string | null,
 ): DraftPickProtection | string | null {
   if (protection === null) return null;
-  const m = protection.match(/^(?:[A-Z]{3}\s+)?1(?:-(\d+))?(?:\s+in\s+\d{4}(?:\/\d{4})*)?$/);
-  if (m) {
+  const clause = parseProtectionClause(protection);
+  if (clause) return clause;
+  const ranges = parseConveyRanges(protection);
+  if (ranges) {
     return {
-      topN: m[1] ? Math.max(1, Math.min(30, Number(m[1]))) : 1,
+      topN: 30, // 佔位值：分段受讓不以 topN 判定，見 isProtectionTriggered
       rolloverYears: BALANCE.trade.protectionMaxRolloverYears,
       convertsToSecondRound: false,
+      conveyRanges: ranges,
     };
   }
   return protection;
@@ -450,6 +627,122 @@ interface OwnershipTarget {
   kind: 'real' | 'default' | 'forfeited' | 'noData';
 }
 
+/** 自一批歸屬條目中取出屬於某隊的第一條可解析保護子句（階段 6 修正回合）。
+ * 只取明確寫著本隊代碼的子句（互換池條目的裸寫法 '1-4' 無法歸屬，不猜）；
+ * 分段受讓由多筆 single 的分段邏輯處理，此處跳過。 */
+function clauseFromEntries(
+  entries: DraftPickOwnershipEntry[],
+  teamId: string,
+): DraftPickProtection | null {
+  for (const e of entries) {
+    const clause = parseProtectionClauseForTeam(e.protection, teamId, { bareBelongsToTeam: false });
+    if (clause && !clause.conveyRanges) return clause;
+  }
+  return null;
+}
+
+/** 保護物件的比對鍵（前 N／順延年數／轉二輪／區間；分段受讓不參與一致比對）。 */
+function protectionKey(p: DraftPickProtection): string {
+  return JSON.stringify({
+    t: p.topN, r: p.rolloverYears, c: p.convertsToSecondRound, range: p.range ?? null,
+  });
+}
+
+/** 保護條件轉為順位段→受讓隊（階段 6 修正回合；供分段受讓合併用）：
+ * - 分段物件 → 其 conveyRanges；
+ * - 前 N 物件 → [{1, topN, fallbackTeamId}]；
+ * - 區間物件 → [{low, high, fallbackTeamId}]；
+ * - 字串 → 先整體解析（分段／前 N／區間），解析不出回傳 null。 */
+function protectionRanges(
+  protection: DraftPickProtection | string | null,
+  fallbackTeamId: string,
+): { low: number; high: number; teamId: string }[] | null {
+  if (protection === null) return null;
+  const parsed = typeof protection === 'string' ? parseOwnershipProtection(protection) : protection;
+  if (typeof parsed === 'string' || parsed === null) return null;
+  if (parsed.conveyRanges) return parsed.conveyRanges.map((r) => ({ ...r }));
+  if (parsed.range) return [{ low: parsed.range.low, high: parsed.range.high, teamId: fallbackTeamId }];
+  return [{ low: 1, high: parsed.topN, teamId: fallbackTeamId }];
+}
+
+/** 多筆 single 條目的保護是否一致（階段 6 修正回合）：
+ * 全部可解析的保護相同（前 N／區間／順延年數／轉二輪），且非原屬的持有者
+ * 只有唯一一隊（即受讓球隊）→ 回傳該保護與受讓隊；否則回傳 null。
+ * 例：GSW 2030 兩筆皆 '1-20'、受讓 MEM；DEN 2029 兩筆皆 '1-5 in 2029/2030'、
+ * 受讓 OKC；BOS 2028 次輪兩筆皆 '31-45'、受讓 NYK。 */
+function agreementFromSingles(
+  singles: DraftPickOwnershipEntry[],
+  originalTeamId: string,
+): { protection: DraftPickProtection; owedTeamId: string } | null {
+  const creditors = new Set<string>();
+  for (const e of singles) {
+    if (e.holder) {
+      const h = normalizeOwnershipTeamCode(e.holder);
+      if (h !== originalTeamId) creditors.add(h);
+    }
+  }
+  if (creditors.size !== 1) return null;
+  let agreed: DraftPickProtection | null = null;
+  for (const e of singles) {
+    const parsed = parseOwnershipProtection(e.protection);
+    const resolved = typeof parsed === 'string'
+      ? parseProtectionClauseForTeam(parsed, originalTeamId, { bareBelongsToTeam: true })
+      : parsed;
+    if (resolved === null) continue; // 無保護意見（例：SAS 條目 protection 為 null）
+    if (typeof resolved === 'string') return null; // 有無法解析的條件，不敢一致認定
+    if (resolved.conveyRanges) return null; // 分段受讓走分段邏輯
+    if (agreed === null) agreed = resolved;
+    else if (protectionKey(agreed) !== protectionKey(resolved)) return null;
+  }
+  if (agreed === null) return null;
+  return { protection: agreed, owedTeamId: [...creditors][0] as string };
+}
+
+/** 多筆 single 條目的分段受讓（階段 6 修正回合）：
+ * 各條目的保護解析為順位段→受讓隊，合併後無衝突且覆蓋該輪全部順位
+ * （首輪 1-30、次輪 31-60）→ 回傳分段受讓保護物件；否則回傳 null。
+ * 例：SAS 2027：OKC 條目 '1-16'、SAC 條目 '17-30 (to SAC) / 1-16 (to OKC)'。 */
+function splitFromSingles(
+  singles: DraftPickOwnershipEntry[],
+  originalTeamId: string,
+  round: 1 | 2,
+): DraftPickProtection | null {
+  const spanLow = round === 1 ? 1 : 31;
+  const spanHigh = round === 1 ? 30 : 60;
+  const bySlot = new Map<number, string>();
+  for (const e of singles) {
+    const fallback = e.holder ? normalizeOwnershipTeamCode(e.holder) : originalTeamId;
+    const ranges = protectionRanges(e.protection, fallback);
+    if (!ranges) continue;
+    for (const r of ranges) {
+      for (let s = Math.max(spanLow, r.low); s <= Math.min(spanHigh, r.high); s++) {
+        const prev = bySlot.get(s);
+        if (prev !== undefined && prev !== r.teamId) return null; // 同順位兩隊，衝突
+        bySlot.set(s, r.teamId);
+      }
+    }
+  }
+  if (bySlot.size !== spanHigh - spanLow + 1) return null; // 未覆蓋全部順位
+  const conveyRanges: { low: number; high: number; teamId: string }[] = [];
+  let start = spanLow;
+  let cur = bySlot.get(spanLow) as string;
+  for (let s = spanLow + 1; s <= spanHigh; s++) {
+    const t = bySlot.get(s) as string;
+    if (t !== cur) {
+      conveyRanges.push({ low: start, high: s - 1, teamId: cur });
+      start = s;
+      cur = t;
+    }
+  }
+  conveyRanges.push({ low: start, high: spanHigh, teamId: cur });
+  return {
+    topN: 30, // 佔位值：分段受讓不以 topN 判定，見 isProtectionTriggered
+    rolloverYears: BALANCE.trade.protectionMaxRolloverYears,
+    convertsToSecondRound: false,
+    conveyRanges,
+  };
+}
+
 /**
  * 由研究檔歸屬算出某支選秀權的目標狀態（純函式，不寫回）。
  * 映射規則（見 phase5-design.md §3）：
@@ -462,6 +755,15 @@ interface OwnershipTarget {
  *   同時欠 OKC 與 SAC）：不預判贏家，現持有者維持原屬球隊、
  *   tradeable false、protection 寫入條件摘要字串。
  * - 研究檔完全沒提及該原屬球隊的選秀權（共 9 格）：noData，維持預設。
+ * 階段 6 修正回合：多方條件中可解析的部分不再一律寫摘要——
+ * - 單一條目附互換池時，取互換池中屬於本隊的保護子句（例：LAC 2028
+ *   direct 條目無保護，BOS 條件條目含 'LAC 1-16' → 前 16 順位保護；
+ *   修正前寫入摘要字串，結算解析不出而誤移交給 PHI）。
+ * - 多筆 single 條目保護一致時（GSW 2030 '1-20'、DEN 2029 '1-5 in 2029/2030'、
+ *   BOS 2028 次輪 '31-45'），取該保護、受讓隊為唯一非原屬持有者。
+ * - 多筆 single 條目構成完整分段時（SAS 2027：1-16 給 OKC、17-30 給 SAC），
+ *   取分段受讓（結算時依順位決定受讓隊）。
+ * - 其餘仍維持原樣（不預判贏家、寫條件摘要）。
  */
 function ownershipTargetFor(
   originalTeamId: string,
@@ -484,14 +786,31 @@ function ownershipTargetFor(
   }
   const pools = mentioning.filter((e) => e.origin.includes('/'));
   if (singles.length === 0) {
-    // 只有互換池：不預判贏家，有條件持有。
+    // 只有互換池：試著取出屬於本隊的保護子句（例：UTH 1-5 之於 UTA 的籤）；
+    // 取不出則維持原樣（不預判贏家，有條件持有）。
+    const clause = clauseFromEntries(pools, originalTeamId);
     return {
       currentTeamId: originalTeamId, owedTeamId: null,
-      protection: conditionalSummary(pools), status: 'held', tradeable: false, kind: 'real',
+      protection: clause ?? conditionalSummary(pools), status: 'held', tradeable: false, kind: 'real',
     };
   }
   if (singles.length > 1) {
-    // 多個 single 條目並存（多方條件轉讓）：不預判，維持原屬、有條件持有。
+    // 多個 single 條目並存（多方條件轉讓）：先試「一致」與「分段」，
+    // 都不行才維持原樣（不預判，維持原屬、有條件持有）。
+    const agreed = agreementFromSingles(singles, originalTeamId);
+    if (agreed) {
+      return {
+        currentTeamId: originalTeamId, owedTeamId: agreed.owedTeamId,
+        protection: agreed.protection, status: 'held', tradeable: false, kind: 'real',
+      };
+    }
+    const split = splitFromSingles(singles, originalTeamId, round);
+    if (split) {
+      return {
+        currentTeamId: originalTeamId, owedTeamId: null,
+        protection: split, status: 'held', tradeable: false, kind: 'real',
+      };
+    }
     return {
       currentTeamId: originalTeamId, owedTeamId: null,
       protection: conditionalSummary(mentioning), status: 'held', tradeable: false, kind: 'real',
@@ -500,22 +819,34 @@ function ownershipTargetFor(
   const single = singles[0] as DraftPickOwnershipEntry;
   const holder = single.holder ? normalizeOwnershipTeamCode(single.holder) : originalTeamId;
   const parsed = parseOwnershipProtection(single.protection);
+  // 單一條目的保護字串無法整體解析時（例：多方條件 'LAC 1-16; PHI 9-30'），
+  // 取出屬於本隊的子句（階段 6 修正回合：LAC 2028 的前 16 保護即因此遺失而誤移交）。
+  const resolved = typeof parsed === 'string'
+    ? (parseProtectionClauseForTeam(parsed, originalTeamId, { bareBelongsToTeam: true }) ?? parsed)
+    : parsed;
   if (single.type === 'own' && holder === originalTeamId) {
     // 自家未交易；但若同時在互換池中，仍為有條件持有。
     if (pools.length > 0) {
+      const clause = clauseFromEntries(pools, originalTeamId);
       return {
         currentTeamId: originalTeamId, owedTeamId: null,
-        protection: conditionalSummary(pools), status: 'held', tradeable: false, kind: 'real',
+        protection: clause ?? conditionalSummary(pools), status: 'held', tradeable: false, kind: 'real',
       };
     }
     return def;
   }
   // direct／conditional／swap（single）：歸屬給 holder；有保護或附互換池者不可直接交易。
-  const conditional = single.type !== 'direct' || parsed !== null || pools.length > 0;
+  // 單一條目本身無保護、但互換池另有屬於本隊的保護子句時，亦取用該子句
+  // （例：LAC 2028：direct 條目無保護，BOS 的條件條目含 'LAC 1-16'）。
+  let protection: DraftPickProtection | string | null = resolved;
+  if (protection === null && pools.length > 0) {
+    protection = clauseFromEntries(pools, originalTeamId);
+  }
+  const conditional = single.type !== 'direct' || resolved !== null || pools.length > 0;
   return {
     currentTeamId: holder,
     owedTeamId: holder !== originalTeamId ? holder : null,
-    protection: parsed ?? (pools.length > 0 ? conditionalSummary(pools) : null),
+    protection: protection ?? (pools.length > 0 ? conditionalSummary(pools) : null),
     status: 'held',
     tradeable: !conditional,
     kind: 'real',
@@ -720,22 +1051,36 @@ export function pickSlotForTeam(league: League, teamId: string): number {
   return idx === -1 ? rows.length : idx + 1;
 }
 
+/** 保護條件簡短中文（結算紀錄用）。 */
+function protectionShortText(protection: DraftPickProtection): string {
+  if (protection.conveyRanges) {
+    return `分段受讓（${protection.conveyRanges.map((r) => `${r.low}-${r.high} 順位給 ${r.teamId}`).join('、')}）`;
+  }
+  if (protection.range) return `第 ${protection.range.low}-${protection.range.high} 順位區間保護`;
+  return `前 ${protection.topN} 順位保護`;
+}
+
 /** 保護條件中文說明（總覽／紀錄用）；無保護為 null。
- * 字串寫法若解析不出 top-N（例：互換池說明「互換池 OKC/DEN/TOR…」、
- * 次輪區間保護「31-55」），原樣回傳字串本身，讓總覽看得到條件文字；
- * 只有解析得出者才轉為制式說明。 */
+ * 字串寫法若解析不出（例：互換池說明「互換池 OKC/DEN/TOR…」），
+ * 原樣回傳字串本身，讓總覽看得到條件文字；只有解析得出者才轉為制式說明。
+ * 傳入 teamId 時，摘要字串亦可取出該隊的條款（舊存檔相容）。 */
 export function protectionDescription(
   protection: DraftPickProtection | string | null,
   rolloversUsed = 0,
+  teamId?: string,
 ): string | null {
   if (typeof protection === 'string') {
-    const p = parseProtectionString(protection);
+    const p = parseProtectionString(protection, teamId);
     if (!p) return protection;
-    return `前 ${p.topN} 順位保護（可順延 ${p.rolloverYears} 年，已順延 ${rolloversUsed} 年，${
-      p.convertsToSecondRound ? '順延到期轉第二輪' : '順延到期直接移交'
-    }）`;
+    return protectionDescription(p, rolloversUsed);
   }
   if (!protection) return null;
+  if (protection.conveyRanges) return protectionShortText(protection);
+  if (protection.range) {
+    return `第 ${protection.range.low}-${protection.range.high} 順位保護（可順延 ${protection.rolloverYears} 年，已順延 ${rolloversUsed} 年，${
+      protection.convertsToSecondRound ? '順延到期轉第二輪' : '順延到期直接移交'
+    }）`;
+  }
   return `前 ${protection.topN} 順位保護（可順延 ${protection.rolloverYears} 年，已順延 ${rolloversUsed} 年，${
     protection.convertsToSecondRound ? '順延到期轉第二輪' : '順延到期直接移交'
   }）`;
@@ -756,7 +1101,7 @@ export function getDraftPickOverview(league: League): DraftPickOverviewTeam[] {
       round: p.round,
       originalTeamId: p.originalTeamId,
       currentTeamId: p.currentTeamId,
-      protection: protectionDescription(p.protection, p.rolloversUsed ?? 0),
+      protection: protectionDescription(p.protection, p.rolloversUsed ?? 0, p.originalTeamId),
       status: p.status,
       owedTeamId: p.owedTeamId ?? null,
     });
@@ -1431,6 +1776,18 @@ function recordPickSettle(
  *   年份、輪次）出現兩張選秀權物件（舊做法的順延會複製出一張，
  *   下一年選秀時同一順位會出現兩個持有者）。
  * - 轉第二輪時同理：優先合併進原屬球隊下一年第二輪的自家選秀權。
+ * 階段 6 修正回合（保護條款範圍判斷）：
+ * - 保護觸發改以 isProtectionTriggered 判定：前 N 保護為順位 ≤ topN（含邊界）、
+ *   區間保護為順位落在 [low, high] 內（含邊界）；分段受讓（conveyRanges，
+ *   例：SAS 2027：1-16 給 OKC、17-30 給 SAC）依順位段決定受讓隊。
+ * - 字串保護以原屬球隊為準解析（parseProtectionString 傳 teamId），故舊存檔
+ *   的摘要字串（例：LAC 2028「條件轉讓 LAC/PHI（BOS相關，保護 LAC 1-16; PHI 9-30）」）
+ *   亦可正確觸發，不再誤判為無保護而移交。
+ * - 保護觸發但無債權人時（自家持有、互換池條件已消滅），義務消滅、本年順位
+ *   由原屬球隊使用，不順延（避免下一年憑空多出有條件選秀權）。
+ * - draftOpen 的 keep 分支清除有條件持有狀態（protection 歸 null、
+ *   tradeable 歸 true）：結算完確定歸屬的選秀權必須可以交易
+ *   （例：LAL 2028 首輪／次輪結算前標有條件、不可交易，結算後須可交易）。
  */
 export function settleDraftPicksForSeason(
   league: League,
@@ -1468,11 +1825,42 @@ export function settleDraftPicksForSeason(
     );
   for (const pick of due) {
     const slot = slotFor(pick);
+    // 字串保護以原屬球隊為準解析（舊存檔的摘要字串亦可取出本隊條款，
+    // 例：LAC 2028 摘要中的 'LAC 1-16'；見 parseProtectionString）。
     const protection = typeof pick.protection === 'string'
-      ? parseProtectionString(pick.protection)
+      ? parseProtectionString(pick.protection, pick.originalTeamId)
       : pick.protection;
-    const triggered = protection !== null && slot <= protection.topN;
+    // 分段受讓（例：SAS 2027：1-16 給 OKC、17-30 給 SAC）：順位落在哪段
+    // 就移交給該段球隊；無段命中時退回一般邏輯（不憑空決定受讓隊）。
+    if (protection?.conveyRanges) {
+      const hit = protection.conveyRanges.find((r) => slot >= r.low && slot <= r.high);
+      if (hit) {
+        pick.status = 'conveyed';
+        pick.currentTeamId = hit.teamId;
+        pick.ownerTeamId = hit.teamId;
+        pick.owedTeamId = null;
+        const note = `選秀權分段移交：${pick.originalTeamId} ${formatDraftPick(pick)}落在第 ${slot} 順位，依條件移交給 ${hit.teamId}（${hit.low}-${hit.high} 順位段）`;
+        recordPickSettle(league, pick, note, 'trade');
+        actions.push({ pickId: pick.id, action: 'convey', note });
+        continue;
+      }
+    }
+    const triggered = protection !== null && isProtectionTriggered(protection, slot);
     if (triggered && protection) {
+      // 無債權人：保護觸發即義務消滅（例：互換池中本隊籤的保護、或條件
+      // 已因保護而消滅），本年順位由原屬球隊使用，不順延——順延須有
+      // 等待的受讓球隊，否則下一年會憑空多出有條件選秀權。
+      if (!pick.owedTeamId || pick.owedTeamId === pick.originalTeamId) {
+        const label = formatDraftPick(pick);
+        pick.currentTeamId = pick.originalTeamId;
+        pick.ownerTeamId = pick.originalTeamId;
+        pick.owedTeamId = null;
+        pick.protection = null;
+        pick.tradeable = true;
+        const note = `選秀權保護觸發、義務消滅：${pick.originalTeamId} ${label}落在第 ${slot} 順位（${protectionShortText(protection)}），無受讓球隊，本年順位由原屬球隊使用`;
+        actions.push({ pickId: pick.id, action: 'keep', note });
+        continue;
+      }
       const maxRollover = protection.rolloverYears ?? BALANCE.trade.protectionMaxRolloverYears;
       const used = pick.rolloversUsed ?? 0;
       if (used < maxRollover) {
@@ -1488,18 +1876,20 @@ export function settleDraftPicksForSeason(
             // 債權已移至下一年選秀權，原物件清除債權與保護（本年由原屬球隊使用）。
             pick.owedTeamId = null;
             pick.protection = null;
-            const note = `選秀權保護觸發：${pick.originalTeamId} ${formatDraftPick(pick)}落在第 ${slot} 順位（前 ${protection.topN} 順位保護），債權合併至 ${draftYear + 1} 年同輪選秀權（已順延 ${used + 1}/${maxRollover} 年），本年順位由原屬球隊使用`;
+            const note = `選秀權保護觸發：${pick.originalTeamId} ${formatDraftPick(pick)}落在第 ${slot} 順位（${protectionShortText(protection)}），債權合併至 ${draftYear + 1} 年同輪選秀權（已順延 ${used + 1}/${maxRollover} 年），本年順位由原屬球隊使用`;
             recordPickSettle(league, pick, note, 'milestone');
             actions.push({ pickId: pick.id, action: 'rollover', note });
             continue;
           }
           // 無乾淨的下一年選秀權可合併時退回舊做法（本物件 season＋1）。
         }
+        // 紀錄須先取年份（改 season 後 formatDraftPick 會顯示新年份）。
+        const label = formatDraftPick(pick);
         pick.season = draftYear + 1;
         pick.rolloversUsed = used + 1;
         pick.currentTeamId = pick.originalTeamId;
         pick.ownerTeamId = pick.originalTeamId;
-        const note = `選秀權保護觸發：${pick.originalTeamId} ${formatDraftPick(pick)}落在第 ${slot} 順位（前 ${protection.topN} 順位保護），順延至 ${draftYear + 1} 年（已順延 ${used + 1}/${maxRollover} 年）`;
+        const note = `選秀權保護觸發：${pick.originalTeamId} ${label}落在第 ${slot} 順位（${protectionShortText(protection)}），順延至 ${draftYear + 1} 年（已順延 ${used + 1}/${maxRollover} 年）`;
         recordPickSettle(league, pick, note, 'milestone');
         actions.push({ pickId: pick.id, action: 'rollover', note });
         continue;
@@ -1558,8 +1948,15 @@ export function settleDraftPicksForSeason(
       continue;
     }
     if (draftOpen) {
-      // 選秀已開放：自家選秀權留待本年選秀使用，不作廢、不寫異動紀錄。
-      actions.push({ pickId: pick.id, action: 'keep', note: `選秀權保留：${pick.originalTeamId} ${formatDraftPick(pick)}留待本年選秀使用` });
+      // 選秀已開放：自家選秀權留待本年選秀使用，不作廢、不寫異動紀錄；
+      // 歸屬既已確定，清除有條件持有狀態（保護／互換池摘要），使選秀權可交易
+      // （例：LAL 2028 首輪結算前標有條件、不可交易，總覽卻顯示 LAL 持有
+      // 第 30 順位；結算後須可交易，否則選秀日交易被 validateTrade 擋下）。
+      const label = formatDraftPick(pick);
+      const hadCondition = pick.protection !== null || pick.tradeable === false;
+      pick.protection = null;
+      pick.tradeable = true;
+      actions.push({ pickId: pick.id, action: 'keep', note: `選秀權保留：${pick.originalTeamId} ${label}留待本年選秀使用${hadCondition ? '（有條件狀態已清除，可交易）' : ''}` });
       continue;
     }
     pick.status = 'expired';

@@ -7964,8 +7964,8 @@
             "counter"
           ],
           "fatigueProposals": 6,
-          "fatigueThresholdBonusPct": 18.0,
-          "marginalThresholdPct": 30.0,
+          "fatigueThresholdBonusPct": 18,
+          "marginalThresholdPct": 30,
           "marginalAiSurplusPct": 21.8,
           "marginalDecision": "counter",
           "note": "六次試探後門檻加成 18.0%；盈餘 21.8% 的邊際提案因門檻已升到 30.0% 仍只被還價，未接受"
@@ -8305,5 +8305,569 @@
         "why": "玩家中立價值獲利 -9%，是接受案例中最高的幾筆（未超過 25% 門檻）"
       }
     ]
+  },
+  "phase6LotterySimulation100k": {
+    "source": "scripts/lottery-simulation-100k.ts",
+    "generatedAt": "2026-12-09T08:41:21.991Z",
+    "method": "每抽一個全新 RNG（createRng(1000+i)，i＝0..99,999）；戰績固定聯盟（勝場 15–44 各不相同）；理論值為 expectedLotteryPickProbabilities() 的精確列舉（加權不放回），非模擬值",
+    "draws": 100000,
+    "seconds": 2.9,
+    "oddsTablePct": [
+      14,
+      14,
+      14,
+      12.5,
+      10.5,
+      9,
+      7.5,
+      6,
+      4.5,
+      3,
+      2,
+      1.5,
+      1,
+      0.5
+    ],
+    "perSeed": [
+      {
+        "seed": 1,
+        "teamId": "T01",
+        "wins": 15,
+        "expectedPct": [
+          14,
+          13.417,
+          12.749,
+          11.972
+        ],
+        "simulatedPct": [
+          13.986,
+          13.478,
+          12.729,
+          11.951
+        ],
+        "errorPp": [
+          0.014,
+          0.061,
+          0.02,
+          0.021
+        ]
+      },
+      {
+        "seed": 2,
+        "teamId": "T02",
+        "wins": 16,
+        "expectedPct": [
+          14,
+          13.417,
+          12.749,
+          11.972
+        ],
+        "simulatedPct": [
+          13.973,
+          13.524,
+          12.572,
+          12.157
+        ],
+        "errorPp": [
+          0.027,
+          0.107,
+          0.177,
+          0.185
+        ]
+      },
+      {
+        "seed": 3,
+        "teamId": "T03",
+        "wins": 17,
+        "expectedPct": [
+          14,
+          13.417,
+          12.749,
+          11.972
+        ],
+        "simulatedPct": [
+          13.942,
+          13.371,
+          12.65,
+          11.917
+        ],
+        "errorPp": [
+          0.058,
+          0.046,
+          0.099,
+          0.055
+        ]
+      },
+      {
+        "seed": 4,
+        "teamId": "T04",
+        "wins": 18,
+        "expectedPct": [
+          12.5,
+          12.229,
+          11.891,
+          11.462
+        ],
+        "simulatedPct": [
+          12.664,
+          12.266,
+          11.782,
+          11.485
+        ],
+        "errorPp": [
+          0.164,
+          0.037,
+          0.109,
+          0.023
+        ]
+      },
+      {
+        "seed": 5,
+        "teamId": "T05",
+        "wins": 19,
+        "expectedPct": [
+          10.5,
+          10.54,
+          10.555,
+          10.528
+        ],
+        "simulatedPct": [
+          10.43,
+          10.587,
+          10.607,
+          10.477
+        ],
+        "errorPp": [
+          0.07,
+          0.047,
+          0.052,
+          0.051
+        ]
+      },
+      {
+        "seed": 6,
+        "teamId": "T06",
+        "wins": 20,
+        "expectedPct": [
+          9,
+          9.2,
+          9.409,
+          9.618
+        ],
+        "simulatedPct": [
+          8.902,
+          9.196,
+          9.471,
+          9.523
+        ],
+        "errorPp": [
+          0.098,
+          0.004,
+          0.062,
+          0.095
+        ]
+      },
+      {
+        "seed": 7,
+        "teamId": "T07",
+        "wins": 21,
+        "expectedPct": [
+          7.5,
+          7.801,
+          8.138,
+          8.517
+        ],
+        "simulatedPct": [
+          7.679,
+          7.918,
+          8.136,
+          8.478
+        ],
+        "errorPp": [
+          0.179,
+          0.117,
+          0.002,
+          0.039
+        ]
+      },
+      {
+        "seed": 8,
+        "teamId": "T08",
+        "wins": 22,
+        "expectedPct": [
+          6,
+          6.344,
+          6.745,
+          7.217
+        ],
+        "simulatedPct": [
+          5.846,
+          6.401,
+          6.76,
+          7.212
+        ],
+        "errorPp": [
+          0.154,
+          0.057,
+          0.015,
+          0.005
+        ]
+      },
+      {
+        "seed": 9,
+        "teamId": "T09",
+        "wins": 23,
+        "expectedPct": [
+          4.5,
+          4.833,
+          5.231,
+          5.715
+        ],
+        "simulatedPct": [
+          4.52,
+          4.634,
+          5.455,
+          5.714
+        ],
+        "errorPp": [
+          0.02,
+          0.199,
+          0.224,
+          0.001
+        ]
+      },
+      {
+        "seed": 10,
+        "teamId": "T10",
+        "wins": 24,
+        "expectedPct": [
+          3,
+          3.271,
+          3.6,
+          4.011
+        ],
+        "simulatedPct": [
+          2.942,
+          3.21,
+          3.688,
+          4.111
+        ],
+        "errorPp": [
+          0.058,
+          0.061,
+          0.088,
+          0.1
+        ]
+      },
+      {
+        "seed": 11,
+        "teamId": "T11",
+        "wins": 25,
+        "expectedPct": [
+          2,
+          2.202,
+          2.45,
+          2.763
+        ],
+        "simulatedPct": [
+          2.075,
+          2.26,
+          2.361,
+          2.749
+        ],
+        "errorPp": [
+          0.075,
+          0.058,
+          0.089,
+          0.014
+        ]
+      },
+      {
+        "seed": 12,
+        "teamId": "T12",
+        "wins": 26,
+        "expectedPct": [
+          1.5,
+          1.659,
+          1.856,
+          2.105
+        ],
+        "simulatedPct": [
+          1.508,
+          1.572,
+          1.911,
+          2.053
+        ],
+        "errorPp": [
+          0.008,
+          0.087,
+          0.055,
+          0.052
+        ]
+      },
+      {
+        "seed": 13,
+        "teamId": "T13",
+        "wins": 27,
+        "expectedPct": [
+          1,
+          1.111,
+          1.249,
+          1.425
+        ],
+        "simulatedPct": [
+          1.035,
+          1.055,
+          1.239,
+          1.44
+        ],
+        "errorPp": [
+          0.035,
+          0.056,
+          0.01,
+          0.015
+        ]
+      },
+      {
+        "seed": 14,
+        "teamId": "T14",
+        "wins": 28,
+        "expectedPct": [
+          0.5,
+          0.558,
+          0.631,
+          0.724
+        ],
+        "simulatedPct": [
+          0.498,
+          0.528,
+          0.639,
+          0.733
+        ],
+        "errorPp": [
+          0.002,
+          0.03,
+          0.008,
+          0.009
+        ]
+      }
+    ],
+    "maxAbsErrorPp": 0.224,
+    "tolerancePp": 0.5,
+    "passed": true,
+    "note": "14 種子 × 第 1–4 順位共 56 格，模擬值與理論值最大誤差須 <0.5pp。"
+  },
+  "phase6DraftExploits": {
+    "source": "tests/draft-exploits.test.ts",
+    "generatedAt": "2026-12-09T08:59:57.812Z",
+    "passed": "7/7",
+    "note": "選秀漏洞測試結果（階段 6 修正回合），供校準頁渲染；每項 result 為測試驗證的預期結果（pass／reject／counter／accept／blocked 皆為該項的預期行為）。",
+    "items": [
+      {
+        "id": 1,
+        "name": "擺爛不能穩拿狀元",
+        "method": "10 萬次樂透模擬（與 phase6LotterySimulation100k 同一批抽籤），最差 3 隊拿狀元的機率",
+        "result": "pass",
+        "keyNumbers": {
+          "worst3FirstPickPct": [
+            13.986,
+            13.973,
+            13.942
+          ],
+          "expectedPct": 14,
+          "errorPp": [
+            0.014,
+            0.027,
+            0.058
+          ],
+          "tolerancePp": 0.5,
+          "note": "最差 3 隊各約 14%，且最差隊 <20%：擺爛無法保證狀元（見 tests/draft-exploits.test.ts，同一方法、不同 RNG 種子基底亦通過）。"
+        }
+      },
+      {
+        "id": 2,
+        "name": "選秀日順位交換：玩家拿 #2 直換 AI 的 #1 被拒絕",
+        "method": "選秀日當天（2027-06-25），玩家隊（#2 順位持有者）向 AI 隊（#1 順位持有者）提直換，evaluateOffer 實測",
+        "result": "reject",
+        "reason": "以中立價值來看也不划算",
+        "keyNumbers": {
+          "pick1ValuePoints": 595,
+          "pick2ValuePoints": 445,
+          "aiSurplusPct": -25.3,
+          "neutralSurplusPct": -25.3,
+          "acceptThresholdPct": 12,
+          "note": "選秀權以實際順位估價（valuePick 修正回合改動：draftState 有順位時用實際順位，否則用原隊戰績預期順位）。舊版一律用預期順位時 #1 僅 332 點、#2 375 點，AI 會誤判自己賺 12.8% 而接受——玩家白拿狀元；修正後直換盈餘 −25.3%，中立護欄（−10%）亦擋下。"
+        }
+      },
+      {
+        "id": 3,
+        "name": "選秀日順位交換：只差一點時 AI 還價",
+        "method": "選秀日當天，玩家以 #2（445 點）＋2028 次輪（64 點）＋隊中最便宜球員（72 分，約 61 點）換 AI 的 #1（595 點），evaluateOffer 實測",
+        "result": "counter",
+        "reason": "價值還差一點，我們這樣改如何",
+        "keyNumbers": {
+          "aiSurplusPct": -4.2,
+          "neutralSurplusPct": -5.7,
+          "acceptThresholdPct": 12,
+          "counterAsksFor": "PICK-T03-2027-R2（玩家 2027 次輪籤，另加）",
+          "note": "AI 盈餘 −4.2% 落在還價區間（≥−5%），中立 −5.7% 高於反作弊底線 −10%，故還價而非接受或拒絕；還價提案本身亦通過 validateTrade。"
+        }
+      },
+      {
+        "id": 4,
+        "name": "選秀日順位交換：補償足額時 AI 接受，執行後持有者同步",
+        "method": "選秀日當天，玩家以 #2（445 點）＋2028 首輪（319 點）換 AI 的 #1（595 點），evaluateOffer 實測後以 applyDraftDayTrade 執行",
+        "result": "accept",
+        "reason": "這筆交易對我們划算",
+        "keyNumbers": {
+          "aiSurplusPct": 28.3,
+          "neutralSurplusPct": 28.3,
+          "acceptThresholdPct": 12,
+          "note": "AI 盈餘 ＋28.3%（門檻 12%），中立盈餘同為 ＋28.3%（≥ 反作弊底線 −10%）；執行後第 1 順位持有者改為玩家隊、第 2 順位改歸 AI 隊，第 1 順位選人歸玩家隊。階段 5 全部規則（薪資配平、名單、交易限制、反作弊護欄）皆經 validateTrade 檢查。"
+        }
+      },
+      {
+        "id": 5,
+        "name": "剛簽約首輪新秀：3 個月／12 月 15 日孰晚，兩分支皆適用",
+        "method": "signRookieScale 簽 4 年新秀級距合約後立即提交易，validateTrade 實測（6 月簽約案與 8 月簽約案）",
+        "result": "blocked",
+        "reason": "剛簽約限制：簽約後 3 個月或 12 月 15 日之前不能交易（取較晚者）",
+        "keyNumbers": {
+          "juneSignedDate": "2027-06-25",
+          "juneUnlockDate": "2027-09-25",
+          "juneTradeBlockedOn": "2027-06-26",
+          "juneTradeAllowedOn": "2027-09-26",
+          "augustSignedDate": "2027-08-01",
+          "augustUnlockDate": "2027-12-15",
+          "augustTradeBlockedOn": "2027-11-02",
+          "augustTradeAllowedOn": "2027-12-16",
+          "note": "6 月簽約屬上一薪資帽年（2026-27），其 12 月 15 日已過，故解禁日為＋3 個月（09-25）；8 月簽約屬新薪資帽年（2027-28），12 月 15 日較晚，故解禁日為 12-15。兩分支皆以新秀合約實測，非僅自由球員合約。"
+        }
+      },
+      {
+        "id": 6,
+        "name": "剛簽約次輪新秀：同樣受 3 個月／12 月 15 日限制",
+        "method": "signSecondRound 簽 2 年底薪合約（2027-06-25）後立即提交易，validateTrade 實測",
+        "result": "blocked",
+        "reason": "剛簽約限制：簽約後 3 個月或 12 月 15 日之前不能交易（取較晚者），解禁日為 2027-09-25",
+        "keyNumbers": {
+          "signedDate": "2027-06-25",
+          "unlockDate": "2027-09-25",
+          "tradeBlockedOn": "2027-06-26",
+          "tradeAllowedOn": "2027-09-26",
+          "note": "次輪底薪合約與首輪級距合約同一條剛簽約限制，非僅首輪適用。"
+        }
+      },
+      {
+        "id": 7,
+        "name": "樂透 10 季異常根因：串流位置凍結，非機率表錯誤",
+        "method": "固定戰績聯盟重跑實跑路徑（生成選秀班→抽籤）逐季比對原 10 季報告；換種子組 11–20／21–30／101–110 對照；10 萬次模擬驗機率表",
+        "result": "pass",
+        "keyNumbers": {
+          "oldFirstPickSeeds10Seasons": [
+            3,
+            8,
+            10,
+            7,
+            9,
+            8,
+            3,
+            7,
+            8,
+            2
+          ],
+          "oldLowSeedCount7to10": 7,
+          "expectedLowSeedSharePct": 21,
+          "probAtLeast7of10": 0.0012,
+          "newFirstPickSeedsRealPathRegression": [
+            5,
+            10,
+            4,
+            4,
+            13,
+            7,
+            2,
+            4,
+            6,
+            4
+          ],
+          "newLowSeedCount7to10": 2,
+          "tenSeasonRerunFirst4Seeds": [
+            5,
+            10,
+            4,
+            4
+          ],
+          "note": "舊序列以固定戰績聯盟重跑實跑路徑 9/10 季逐季相同，證實結果由 RNG 串流位置決定、與戰績排序無關；drawLottery 本身無偏（10 萬次模擬最大誤差 0.224pp），戰績排序與種子編號無反向，故不調機率表。修正：runDraftPhase 以 createLotteryRng 從串流取一整數重開種子再抽樂透，切斷與選秀班生成的串流位置耦合。重跑前 4 季狀元種子為 #5、#10、#4、#4（與舊 #3、#8、#10、#7 不同；該 10 季重跑為並行工作員的執行，報告時仍在跑，完整 10 季見 scripts/phase6-ten-season-results.json）。"
+        }
+      }
+    ]
+  },
+  "phase6InfoHiding": {
+    "source": "tests/info-hiding.test.ts",
+    "generatedAt": "2026-12-09T08:51:39.640Z",
+    "testsPassed": "7/7",
+    "preDraft": {
+      "prospectsChecked": 210,
+      "ratingRangesChecked": 6720,
+      "allEndpointsInteger": true,
+      "hiddenKeysAbsent": true,
+      "ratingWidthVariants": 13,
+      "categoryWidthVariants": 9,
+      "widthNarrowsWithTime": {
+        "days240": 10,
+        "days0": 8
+      },
+      "widthNarrowsWithFocus": {
+        "unfocused": 8,
+        "focused": 4
+      },
+      "widthNarrowsWithExposure": {
+        "lowExposure": 12,
+        "highExposure": 6
+      },
+      "indistinguishableGroups": 1334,
+      "totalGroups": 4449,
+      "hiddenInCrowd": "3507/6720（52.2%）",
+      "endpointLowOffsetVariants": 28,
+      "endpointHighOffsetVariants": 29,
+      "note": "選秀前 32 項細項與六大類只顯示整數區間（不給單一數字）；區間半寬＝球探誤差半寬×0.8，隨等級／曝光／時間／重點觀察／夏季聯賽而變；52.2% 的（新秀、細項）顯示區間與另一名真實值不同的新秀完全相同，無法由區間反推真實值。"
+    },
+    "postSigning": {
+      "rookiesChecked": 60,
+      "aiRookiesChecked": 58,
+      "undraftedChecked": 10,
+      "potentialIsEstimate": "60/60",
+      "potentialRangeStored": "60/60",
+      "truePotentialAbsent": true,
+      "potentialOffsetVariants": 16,
+      "summerLeagueAveragesClean": true,
+      "directProspectToPlayerHasStoredRange": true,
+      "trueOverallShown": true,
+      "note": "簽約後新秀能力視圖（signedRookieAbilityView，球員視窗／交易頁／陣容頁共用）：當前能力照實顯示，潛力只給估計值加範圍（60/60 為球探估計、區間來自選秀班快照）；AI 球隊新秀 58 人同一函式、同一保證。"
+    },
+    "sorting": {
+      "deterministicAcrossRuns": true,
+      "independentOfInputOrder": true,
+      "note": "排序只用估計值＋id 決勝；重複排序與打亂輸入順序結果完全一致，同估計值不洩漏真實順位。"
+    },
+    "floatErrors": {
+      "rootCause": "舊寫法 round1(x*10)/10（先四捨五入到 1 位小數、再除以 10）作用在已是小數的浮點數上，IEEE 754 雙精度無法精確表示，例：round1(15.6799*10)/10=15.680000000000001、round1(11.71*10)/10=11.709999999999999；修法：roundTo(x,decimals)=Math.round(x*10^d)/10^d 單次整數除法（src/lib/format.ts），9 處生成點（buildCombine×3、buildCollegeStats×3、exposureFor、scoutBias、scoutError）全部改用 roundTo(x,2)",
+      "valuesChecked": 2520,
+      "longDecimals": 0,
+      "examplesFixed": {
+        "ppg": {
+          "before": 15.680000000000001,
+          "after": 15.68,
+          "display": "15.7"
+        },
+        "agilitySec": {
+          "before": 11.709999999999999,
+          "after": 11.71,
+          "display": "11.71"
+        }
+      },
+      "note": "排行榜用的原始比率（seasonStats.ts 場均／命中率）刻意保持未四捨五入的完整精度以免同分亂序，顯示時經 formatNumber 格式化。"
+    }
   }
 }

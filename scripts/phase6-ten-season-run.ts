@@ -87,6 +87,8 @@ interface DraftSeasonRow {
   };
   aiPickSanity: {
     meanPickDistance: number;
+    /** 前 5 順位的平均順位差（階段 6 修正回合新增：狀元選錯人主要發生在前段，須單獨看）。 */
+    top5MeanDistance: number;
     perTeam: Array<{ teamId: string; picks: number; meanDistance: number }>;
     worstTeams: Array<{ teamId: string; meanDistance: number }>;
   };
@@ -256,6 +258,10 @@ function main(): void {
     }
     const allDistances = draftOut.result.results.map((r) => pickedTrueRank.get(r.prospectId)! - 1);
     const meanDistance = mean1(allDistances);
+    const top5Distances = draftOut.result.results
+      .filter((r) => r.pick >= 1 && r.pick <= 5)
+      .map((r) => pickedTrueRank.get(r.prospectId)! - 1);
+    const top5MeanDistance = mean1(top5Distances);
     const perTeam = [...distByTeam.entries()]
       .map(([teamId, ds]) => ({ teamId, picks: ds.length, meanDistance: mean1(ds) }))
       .sort((a, b) => b.meanDistance - a.meanDistance);
@@ -295,6 +301,7 @@ function main(): void {
       },
       aiPickSanity: {
         meanPickDistance: meanDistance,
+        top5MeanDistance,
         perTeam,
         worstTeams: perTeam.slice(0, 3),
       },
@@ -473,6 +480,8 @@ function main(): void {
         underestimated: rows.reduce((a, r) => a + r.draft.scoutError.underestimated, 0),
       },
       aiPickMeanDistance10Seasons: mean1(rows.map((r) => r.draft.aiPickSanity.meanPickDistance)),
+      aiPickTop5MeanDistance10Seasons: mean1(rows.map((r) => r.draft.aiPickSanity.top5MeanDistance)),
+      aiPickTop5MeanDistancePerSeason: rows.map((r) => ({ season: r.season, draftYear: r.draft.draftYear, top5MeanDistance: r.draft.aiPickSanity.top5MeanDistance })),
       aiPickWorstTeams10Seasons: (() => {
         const byTeam = new Map<string, number[]>();
         for (const r of rows) {

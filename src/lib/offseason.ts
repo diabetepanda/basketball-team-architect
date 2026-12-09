@@ -605,10 +605,17 @@ export function aiTeamsMakeOffers(
     // 本來就是老將球星唯一的買家；舊版 maxAge＝25 把所有有空間的重建隊
     // 排除在外，球星只能等爭冠隊的中產（永遠不夠），是 78/90 未簽約的
     // 原因之一。重建隊仍以 Overall 門檻（≥60）與要價排序節流。
+    // 階段 6b：同一隊每天分兩輪出價——先對「新球員」（尚無本隊報價者）出價，
+    // 再用剩餘空間升級舊報價。舊版單輪按 Overall 排序、舊報價排在前面，
+    // 每天先把全部有效空間花在升級舊報價（例：2030 休賽期 PHX 第 4 天，
+    // Curry $81M 釋放後立即被 Coward $14M→$55.9M、Garland 底薪→$39.1M
+    // 兩張升級吃光，新球員 Monk 只拿到 $5.4M 底薪），新球員永遠輪不到
+    // 溢價。升級不佔當日 5 張額度（見下），但只用第一輪剩下的空間。
     let made = 0;
-    for (const { player, entry } of unsigned) {
-      if (made >= BALANCE.freeAgency.maxOffersPerTeamPerDay) break;
-      if (player.overall < minOverall) continue;
+    const hasOwnOffer = (playerId: string): boolean =>
+      (state.offers[playerId] ?? []).some((o) => o.teamId === team.id);
+    const consider = ({ player, entry }: { player: Player; entry: FAPlayerEntry }): void => {
+      if (player.overall < minOverall) return;
       // 階段 4b 第三輪：同一隊對同一球員只能有一張在外報價，但可以「升級」——
       // 舊版第 1 天開的低價報價（例：空間只剩 $3M 時開的 $3M）會佔位 30 天，
       // 之後空間釋放也加不了價，中段球員永遠只有一張低價報價、簽不下來
@@ -669,9 +676,16 @@ export function aiTeamsMakeOffers(
               - payrollInfo.payroll
               - (reservedSpace.get(team.id) ?? 0),
           );
+          // 階段 6b：底線溢價＝要價 ×1.3＋底線缺口分攤（缺口 ÷ 待補名額）。
+          // 只給 1.3 倍時，低要價中段球員的溢價仍低於全額中產、搶不贏中產隊
+          // （見 config 註解）；缺口分攤讓缺口越大的球隊加碼越多，簽下人後
+          // 缺口與名額同步縮小、加碼自然遞減。仍以可用空間與頂薪為上限。
+          const floorGapShare = floorGap > 0
+            ? Math.round(floorGap / Math.max(1, BALANCE.salary.rosterMaxRegular - standardCountOf(team)))
+            : 0;
           firstYear = floorGap > 0
             ? Math.min(
-                Math.round(entry.askingSalary * BALANCE.salary.floorPremiumPct),
+                Math.round(entry.askingSalary * BALANCE.salary.floorPremiumPct) + floorGapShare,
                 spaceAvail,
                 maxSalary(yearsOfService(player, league.currentSeason), salaryCapForSeason(league.currentSeason)),
               )
@@ -703,12 +717,17 @@ export function aiTeamsMakeOffers(
       if (exception === 'minimum') {
         firstYear = minimumSalaryForSeason(yearsOfService(player, league.currentSeason), league.currentSeason);
       }
+      // 階段 6b：新球員的底薪羞辱價直接跳過——球隊明明有空間（空間 − hold ≥
+      // 要價），只是被未成交報價佔住，開底薪永遠簽不下來又佔用當日額度；
+      // 等球星報價有結果、空間釋放後再回頭以溢價出價。真沒空間的球隊
+      // （空間 − hold < 要價）不受影響，仍按階梯出價；舊報價升級也不跳過。
+      if (!ownOld && exception === 'minimum' && payrollInfo.capSpace - holds >= entry.askingSalary) return;
       // 年限夾取（真實 CBA 中產／底薪細分上限，與 validateOffer 一致）：
       // 全額中產 4 年、縮水中產 2 年、空間中產 3 年、底薪 2 年、其餘沿用要價年限。
       const years = Math.min(entry.askingYears, exception === 'fullMLE' ? 4 : exception === 'taxpayerMLE' ? 2 : exception === 'room' ? 3 : exception === 'minimum' ? 2 : entry.askingYears);
-      if (firstYear <= 0) continue;
+      if (firstYear <= 0) return;
       // 新報價沒有比舊報價好（首年相同或更低），維持舊報價，不佔用當日額度。
-      if (ownOld && firstYear <= (ownOld.annualSalaries[0] ?? 0)) continue;
+      if (ownOld && firstYear <= (ownOld.annualSalaries[0] ?? 0)) return;
       // 年薪曲線：每年固定加薪 Math.floor(首年 × 5%)，保證不超過加薪上限
       // （舊版 Math.round(首年 × (1 + 0.05i)) 在 0.05×首年小數 ≥0.5 時四捨
       // 五入多出 $1、剛好超過 5% 上限，第 3 季追蹤有上千張報價因此被擋）。
@@ -747,6 +766,17 @@ export function aiTeamsMakeOffers(
         }
       }
       void rng; // 保留：日後 AI 出價順序／隨機決勝用。
+    };
+    // 第一輪：新球員（尚無本隊報價者），每天最多 5 張新報價。
+    for (const item of unsigned) {
+      if (made >= BALANCE.freeAgency.maxOffersPerTeamPerDay) break;
+      if (hasOwnOffer(item.player.id)) continue;
+      consider(item);
+    }
+    // 第二輪：升級舊報價，只用第一輪剩下的空間，不佔當日額度。
+    for (const item of unsigned) {
+      if (!hasOwnOffer(item.player.id)) continue;
+      consider(item);
     }
   }
   return results;

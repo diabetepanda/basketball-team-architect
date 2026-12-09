@@ -16,13 +16,21 @@
  * - 本模組唯一對外的「視圖」是 PublicProspectView／TeamProspectView：
  *   只含估計值、整數區間、Combine、統計、球探報告；絕不含 trueRatings、
  *   truePotentialCeiling、hiddenTraits、scoutBias、exposure 原始數字。
+ * - 選秀前細項能力（32 項）與六大類一律只給「整數區間」，不給單一數字
+ *   （階段 6 修正回合）：區間半寬＝球探誤差半寬 × 0.8（細項）且隨等級／
+ *   曝光／時間／重點觀察／夏季聯賽而變，不是固定寬度；中心含未知偏差
+ *   （真實值＋偏差×0.8＋抖動），無法由端點反推真實值。
+ * - 選秀簽約後（signedRookieAbilityView）：當前能力照實顯示（已上場打球），
+ *   潛力永遠是「估計值＋整數區間」——中心為 Player.potential（球探估計，
+ *   非真實上限），區間來自選秀班生成時的球探誤差快照；AI 球隊新秀用同一函式。
  * - 排序只能用估計值：sortProspectsByEstimate 接受視圖陣列（非新秀陣列），
  *   本模組沒有任何匯出函式會用真實值排序。
  * - 區間端點為整數（四捨五入），且中心含未知偏差，無法由端點反推真實值。
  */
 import { BALANCE } from '../config.ts';
-import type { DraftProspect, Position, Ratings, ScoutState, StaffGrade } from '../types.ts';
-import { computeOverall } from './ratings.ts';
+import type { DraftProspect, Player, Position, Ratings, ScoutState, StaffGrade } from '../types.ts';
+import { computeOverall, RATING_CATEGORIES, categoryAverages } from './ratings.ts';
+import type { RatingCategory } from './ratings.ts';
 import { createRng, hashSeed } from './rng.ts';
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
@@ -48,8 +56,17 @@ export interface PublicProspectView {
   estimatedOverall: number; overallRange: [number, number];
   /** 估計潛力上限（整數）與整數區間。 */
   estimatedPotential: number; potentialRange: [number, number];
-  /** 估計細項能力值（每項＝真實值＋偏差×0.8＋抖動，整數）。 */
-  estimatedRatings: Ratings;
+  /**
+   * 估計細項能力值（階段 6 修正回合：只給整數區間，不給單一數字）：
+   * 每項區間中心＝真實值＋偏差×0.8＋抖動，半寬＝球探誤差半寬 × 0.8
+   * （見 ratingRangeHalfWidth），隨等級／曝光／時間／重點觀察／夏季聯賽而變。
+   */
+  estimatedRatingRanges: Record<keyof Ratings, [number, number]>;
+  /**
+   * 六大類估計區間（由細項區間推導：下端＝細項下端平均、上端＝細項上端平均，
+   * 四捨五入為整數；寬度同樣隨球探誤差而變）。
+   */
+  estimatedCategoryRanges: Record<RatingCategory, [number, number]>;
   combine: DraftProspect['combine'];
   collegeStats: DraftProspect['collegeStats'];
   scoutReport: DraftProspect['scoutReport'];
@@ -170,11 +187,61 @@ export function gradeLabelOf(estimatedOverall: number): string {
   return 'F';
 }
 
+/**
+ * 細項能力區間的半寬（整數）：球探誤差半寬 × 0.8，至少 1。
+ * 隨等級／曝光／時間／重點觀察／夏季聯賽而變——同一新秀在不同球探狀態下
+ * 區間寬度不同，不是固定寬度，故無法由寬度反推真實值。
+ */
+export function ratingRangeHalfWidth(halfWidth: number): number {
+  return Math.max(1, Math.round(halfWidth * 0.8));
+}
+
+/**
+ * 由球探快照推導簽約後潛力區間（prospectToPlayer 用）：
+ * 中心＝scoutedPotential（球探估計），半寬＝scoutError × 1.2（與
+ * estimateProspect 的潛力區間同一公式），夾 [40, 99]。
+ */
+export function potentialRangeFromScoutSnapshot(
+  scoutedPotential: number,
+  scoutError: number,
+): [number, number] {
+  const hw = Math.max(1, Math.round(scoutError * 1.2));
+  return [
+    clamp(scoutedPotential - hw, 40, 99),
+    clamp(scoutedPotential + hw, 40, 99),
+  ];
+}
+
+/** 預設潛力區間（球員無 stored potentialRange 時，例：舊存檔／老球員）：C 級基準半寬 × 1.2。 */
+export function defaultPotentialRange(estimatedPotential: number): [number, number] {
+  const hw = Math.max(1, Math.round(BALANCE.draft.scout.baseHalfWidthByGrade.C * 1.2));
+  return [
+    clamp(estimatedPotential - hw, 40, 99),
+    clamp(estimatedPotential + hw, 40, 99),
+  ];
+}
+
 function toPublicView(
   prospect: DraftProspect,
   est: ProspectEstimate,
   focused: boolean,
 ): PublicProspectView {
+  const ratingHw = ratingRangeHalfWidth(est.halfWidth);
+  const estimatedRatingRanges = {} as Record<keyof Ratings, [number, number]>;
+  for (const k of RATING_KEYS) {
+    const center = est.ratings[k];
+    estimatedRatingRanges[k] = [
+      Math.max(25, center - ratingHw),
+      Math.min(99, center + ratingHw),
+    ];
+  }
+  const estimatedCategoryRanges = {} as Record<RatingCategory, [number, number]>;
+  for (const [cat, def] of Object.entries(RATING_CATEGORIES) as Array<[RatingCategory, { keys: readonly (keyof Ratings)[] }]>) {
+    const los = def.keys.map((k) => estimatedRatingRanges[k][0]);
+    const his = def.keys.map((k) => estimatedRatingRanges[k][1]);
+    const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+    estimatedCategoryRanges[cat] = [Math.round(mean(los)), Math.round(mean(his))];
+  }
   return {
     id: prospect.id,
     name: prospect.name,
@@ -195,7 +262,8 @@ function toPublicView(
     overallRange: est.overallRange,
     estimatedPotential: est.potential,
     potentialRange: est.potentialRange,
-    estimatedRatings: est.ratings,
+    estimatedRatingRanges,
+    estimatedCategoryRanges,
     combine: { ...prospect.combine },
     collegeStats: prospect.collegeStats ? { ...prospect.collegeStats } : null,
     scoutReport: {
@@ -252,6 +320,46 @@ export function teamProspectView(
     focused: false,
   });
   return { ...toPublicView(prospect, est, false), teamId };
+}
+
+/**
+ * 簽約後新秀能力視圖（階段 6 修正回合：球員視窗／交易頁／陣容頁統一用此函式）。
+ * - 當前能力（ratings／overall／六大類）：照實顯示——新秀已簽約上場打球，
+ *   球員視窗看到的就是球員物件上的真實細項能力值（整數）。
+ * - 潛力（estimatedPotential／potentialRange）：永遠是「估計值＋整數區間」，
+ *   絕不顯示真實潛力上限——中心為 Player.potential（球探估計），區間為
+ *   Player.potentialRange（選秀班生成時的球探誤差快照；缺欄位時用預設區間）。
+ * - AI 球隊的新秀也是 Player 物件，用同一函式，同一保證。
+ * - 回傳物件不含任何真實潛力欄位（Player 本身就不存真實潛力上限；
+ *   新秀的真實上限只活在 DraftProspect 上，選秀歸檔後即清空）。
+ */
+export interface SignedRookieAbilityView {
+  playerId: string;
+  /** 當前細項能力（照實顯示，整數）。 */
+  ratings: Ratings;
+  /** 當前 Overall（照實顯示）。 */
+  overall: number;
+  /** 六大類當前能力平均（照實顯示，四捨五入為整數）。 */
+  categoryRatings: Record<RatingCategory, number>;
+  /** 潛力上限估計值（＝Player.potential，球探估計，非真值）。 */
+  estimatedPotential: number;
+  /** 潛力估計的整數區間（中心＝estimatedPotential）。 */
+  potentialRange: [number, number];
+  /** 潛力區間來源：stored＝選秀班生成時的球探快照；default＝舊存檔／老球員的預設半寬。 */
+  potentialSource: 'stored' | 'default';
+}
+
+export function signedRookieAbilityView(player: Player): SignedRookieAbilityView {
+  const stored = player.potentialRange;
+  return {
+    playerId: player.id,
+    ratings: { ...player.ratings },
+    overall: player.overall,
+    categoryRatings: categoryAverages(player.ratings),
+    estimatedPotential: player.potential,
+    potentialRange: stored ?? defaultPotentialRange(player.potential),
+    potentialSource: stored ? 'stored' : 'default',
+  };
 }
 
 /**

@@ -1,0 +1,3687 @@
+{
+  "season": 2030,
+  "capM": 231,
+  "floorM": 208,
+  "phxFinalPayrollM": 208.2,
+  "phxRoster": [
+    {
+      "name": "阿約·多森穆",
+      "ovr": 85,
+      "salM": 53.8
+    },
+    {
+      "name": "崔·楊",
+      "ovr": 85,
+      "salM": 51.1
+    },
+    {
+      "name": "傑登·艾倫",
+      "ovr": 64,
+      "salM": 18.2
+    },
+    {
+      "name": "卡姆·湯瑪斯",
+      "ovr": 74,
+      "salM": 4.2
+    },
+    {
+      "name": "但丁·庫克",
+      "ovr": 73,
+      "salM": 3.6
+    },
+    {
+      "name": "昆汀·摩根",
+      "ovr": 71,
+      "salM": 3.6
+    },
+    {
+      "name": "迪安德瑞·亞當斯",
+      "ovr": 71,
+      "salM": 3.4
+    },
+    {
+      "name": "馬拉基·米勒",
+      "ovr": 60,
+      "salM": 3.1
+    }
+  ],
+  "shortfall": [
+    {
+      "teamId": "PHX",
+      "total": 50684253,
+      "entries": [
+        {
+          "playerId": "WAS-trae-young",
+          "amount": 16427581
+        },
+        {
+          "playerId": "MIN-ayo-dosunmu",
+          "amount": 17292190
+        },
+        {
+          "playerId": "NOP-bryce-mcgowens",
+          "amount": 954137
+        },
+        {
+          "playerId": "UTA-cam-thomas",
+          "amount": 1364341
+        },
+        {
+          "playerId": "p-draft-2028-gen-9",
+          "amount": 1144977
+        },
+        {
+          "playerId": "p-draft-2028-gen-8",
+          "amount": 1144977
+        },
+        {
+          "playerId": "p-draft-2029-gen-5",
+          "amount": 1105085
+        },
+        {
+          "playerId": "p-draft-2030-gen-24",
+          "amount": 5842636
+        },
+        {
+          "playerId": "p-draft-2030-gen-65",
+          "amount": 986051
+        },
+        {
+          "playerId": "p-draft-2030-gen-63",
+          "amount": 986051
+        },
+        {
+          "playerId": "p-draft-2030-gen-45",
+          "amount": 986051
+        },
+        {
+          "playerId": "p-draft-2031-gen-62",
+          "amount": 612542
+        },
+        {
+          "playerId": "p-draft-2031-gen-61",
+          "amount": 612542
+        },
+        {
+          "playerId": "p-draft-2031-gen-66",
+          "amount": 612542
+        },
+        {
+          "playerId": "p-draft-2031-gen-48",
+          "amount": 612550
+        }
+      ]
+    }
+  ],
+  "fillSignedByPhx": 11,
+  "days": [
+    {
+      "day": 1,
+      "phxPayrollM": 123,
+      "capSpaceM": 108.4,
+      "holdsM": 13.4,
+      "reservedM": 0,
+      "effSpaceM": 95,
+      "floorGapM": 85.3,
+      "floorGapExReservedM": 85.3,
+      "unsigned": 607,
+      "phxOffersToday": 5,
+      "dayOffers": [
+        {
+          "player": "史蒂芬·柯瑞",
+          "ovr": 95,
+          "firstYearM": 81,
+          "askingM": 66.8,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "泰瑞斯·哈利伯頓",
+          "ovr": 90,
+          "firstYearM": 21.1,
+          "askingM": 68,
+          "premium": "no",
+          "exception": "fullMLE"
+        },
+        {
+          "player": "塞德里克·考沃德",
+          "ovr": 85,
+          "firstYearM": 14,
+          "askingM": 43,
+          "premium": "no",
+          "exception": "capSpace"
+        },
+        {
+          "player": "達瑞斯·賈蘭德",
+          "ovr": 84,
+          "firstYearM": 5.4,
+          "askingM": 39.6,
+          "premium": "no",
+          "exception": "minimum"
+        },
+        {
+          "player": "小麥可·波特",
+          "ovr": 84,
+          "firstYearM": 5.4,
+          "askingM": 36.6,
+          "premium": "no",
+          "exception": "minimum"
+        }
+      ],
+      "signedToday": [],
+      "tracked": [
+        {
+          "name": "Darius Garland",
+          "to": "freeAgent",
+          "decided": false,
+          "askingM": 39.6
+        },
+        {
+          "name": "Stephen Curry",
+          "to": "freeAgent",
+          "decided": false,
+          "askingM": 66.8
+        },
+        {
+          "name": "Cedric Coward",
+          "to": "freeAgent",
+          "decided": false,
+          "askingM": 43
+        },
+        {
+          "name": "Ivica Zubac",
+          "to": "freeAgent",
+          "decided": false,
+          "askingM": 36.6
+        },
+        {
+          "name": "Tyrese Haliburton",
+          "to": "freeAgent",
+          "decided": false,
+          "askingM": 68
+        },
+        {
+          "name": "Zach LaVine",
+          "to": "freeAgent",
+          "decided": false,
+          "askingM": 21.2
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "phxPayrollM": 123,
+      "capSpaceM": 108.4,
+      "holdsM": 13.4,
+      "reservedM": 95,
+      "effSpaceM": 0,
+      "floorGapM": 85.3,
+      "floorGapExReservedM": -9.7,
+      "unsigned": 607,
+      "phxOffersToday": 5,
+      "dayOffers": [
+        {
+          "player": "伊維察·祖巴茨",
+          "ovr": 84,
+          "firstYearM": 5.4,
+          "askingM": 36.6,
+          "premium": "no",
+          "exception": "minimum"
+        },
+        {
+          "player": "亞克塞爾·倫德博格",
+          "ovr": 83,
+          "firstYearM": 4,
+          "askingM": 28.2,
+          "premium": "no",
+          "exception": "minimum"
+        },
+        {
+          "player": "札克·拉文",
+          "ovr": 83,
+          "firstYearM": 5.4,
+          "askingM": 21.2,
+          "premium": "no",
+          "exception": "minimum"
+        },
+        {
+          "player": "布蘭丁·波傑姆斯基",
+          "ovr": 81,
+          "firstYearM": 4.9,
+          "askingM": 28.2,
+          "premium": "no",
+          "exception": "minimum"
+        },
+        {
+          "player": "德章泰·莫瑞",
+          "ovr": 81,
+          "firstYearM": 5.4,
+          "askingM": 21.2,
+          "premium": "no",
+          "exception": "minimum"
+        }
+      ],
+      "signedToday": [],
+      "tracked": [
+        {
+          "name": "Darius Garland",
+          "to": "freeAgent",
+          "decided": false,
+          "askingM": 39.6
+        },
+        {
+          "name": "Stephen Curry",
+          "to": "freeAgent",
+          "decided": false,
+          "askingM": 66.8
+        },
+        {
+          "name": "Cedric Coward",
+          "to": "freeAgent",
+          "decided": false,
+          "askingM": 43
+        },
+        {
+          "name": "Ivica Zubac",
+          "to": "freeAgent",
+          "decided": false,
+          "askingM": 36.6
+        },
+        {
+          "name": "Tyrese Haliburton",
+          "to": "freeAgent",
+          "decided": false,
+          "askingM": 68
+        },
+        {
+          "name": "Zach LaVine",
+          "to": "freeAgent",
+          "decided": false,
+          "askingM": 21.2
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "phxPayrollM": 123,
+      "capSpaceM": 108.4,
+      "holdsM": 13.4,
+      "reservedM": 95,
+      "effSpaceM": 0,
+      "floorGapM": 85.3,
+      "floorGapExReservedM": -9.7,
+      "unsigned": 605,
+      "phxOffersToday": 5,
+      "dayOffers": [
+        {
+          "player": "狄倫·布魯克斯",
+          "ovr": 81,
+          "firstYearM": 5.4,
+          "askingM": 21.2,
+          "premium": "no",
+          "exception": "minimum"
+        },
+        {
+          "player": "札克·艾迪",
+          "ovr": 80,
+          "firstYearM": 4.6,
+          "askingM": 13.4,
+          "premium": "no",
+          "exception": "minimum"
+        },
+        {
+          "player": "培頓·普理查",
+          "ovr": 80,
+          "firstYearM": 5.4,
+          "askingM": 11.4,
+          "premium": "no",
+          "exception": "minimum"
+        },
+        {
+          "player": "戴隆·夏普",
+          "ovr": 79,
+          "firstYearM": 5.4,
+          "askingM": 13.4,
+          "premium": "no",
+          "exception": "minimum"
+        },
+        {
+          "player": "尼克·克拉克斯頓",
+          "ovr": 79,
+          "firstYearM": 5.4,
+          "askingM": 12.1,
+          "premium": "no",
+          "exception": "minimum"
+        }
+      ],
+      "signedToday": [
+        {
+          "player": "泰瑞斯·哈利伯頓",
+          "team": "GSW",
+          "ovr": 90
+        },
+        {
+          "player": "史蒂芬·柯瑞",
+          "team": "NYK",
+          "ovr": 95
+        }
+      ],
+      "tracked": [
+        {
+          "name": "Darius Garland",
+          "to": "freeAgent",
+          "decided": false,
+          "askingM": 38.4
+        },
+        {
+          "name": "Stephen Curry",
+          "to": "NYK",
+          "decided": true,
+          "askingM": 66.8
+        },
+        {
+          "name": "Cedric Coward",
+          "to": "freeAgent",
+          "decided": false,
+          "askingM": 41.7
+        },
+        {
+          "name": "Ivica Zubac",
+          "to": "freeAgent",
+          "decided": false,
+          "askingM": 35.5
+        },
+        {
+          "name": "Tyrese Haliburton",
+          "to": "GSW",
+          "decided": true,
+          "askingM": 68
+        },
+        {
+          "name": "Zach LaVine",
+          "to": "freeAgent",
+          "decided": false,
+          "askingM": 20.5
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "phxPayrollM": 123,
+      "capSpaceM": 108.4,
+      "holdsM": 13.4,
+      "reservedM": 14,
+      "effSpaceM": 81,
+      "floorGapM": 85.3,
+      "floorGapExReservedM": 71.3,
+      "unsigned": 604,
+      "phxOffersToday": 5,
+      "dayOffers": [
+        {
+          "player": "馬利克·蒙克",
+          "ovr": 78,
+          "firstYearM": 5.4,
+          "askingM": 10.2,
+          "premium": "no",
+          "exception": "minimum"
+        },
+        {
+          "player": "小凱利·烏布雷",
+          "ovr": 78,
+          "firstYearM": 5.4,
+          "askingM": 8.5,
+          "premium": "no",
+          "exception": "minimum"
+        },
+        {
+          "player": "喬丹·華許",
+          "ovr": 77,
+          "firstYearM": 4.9,
+          "askingM": 7.8,
+          "premium": "no",
+          "exception": "minimum"
+        },
+        {
+          "player": "葉戈爾·德明",
+          "ovr": 77,
+          "firstYearM": 4.3,
+          "askingM": 7.8,
+          "premium": "no",
+          "exception": "minimum"
+        },
+        {
+          "player": "艾倫·葛瑞夫斯",
+          "ovr": 77,
+          "firstYearM": 4,
+          "askingM": 7.8,
+          "premium": "no",
+          "exception": "minimum"
+        }
+      ],
+      "signedToday": [
+        {
+          "player": "培頓·普理查",
+          "team": "BOS",
+          "ovr": 80
+        }
+      ],
+      "tracked": [
+        {
+          "name": "Darius Garland",
+          "to": "freeAgent",
+          "decided": false,
+          "askingM": 38.4
+        },
+        {
+          "name": "Stephen Curry",
+          "to": "NYK",
+          "decided": true,
+          "askingM": 66.8
+        },
+        {
+          "name": "Cedric Coward",
+          "to": "freeAgent",
+          "decided": false,
+          "askingM": 41.7
+        },
+        {
+          "name": "Ivica Zubac",
+          "to": "freeAgent",
+          "decided": false,
+          "askingM": 34.4
+        },
+        {
+          "name": "Tyrese Haliburton",
+          "to": "GSW",
+          "decided": true,
+          "askingM": 68
+        },
+        {
+          "name": "Zach LaVine",
+          "to": "freeAgent",
+          "decided": false,
+          "askingM": 19.9
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "phxPayrollM": 123,
+      "capSpaceM": 108.4,
+      "holdsM": 13.4,
+      "reservedM": 95,
+      "effSpaceM": 0,
+      "floorGapM": 85.3,
+      "floorGapExReservedM": -9.7,
+      "unsigned": 599,
+      "phxOffersToday": 5,
+      "dayOffers": [
+        {
+          "player": "GG·傑克森",
+          "ovr": 77,
+          "firstYearM": 4.9,
+          "askingM": 7.5,
+          "premium": "no",
+          "exception": "minimum"
+        },
+        {
+          "player": "賈雷斯·沃克",
+          "ovr": 77,
+          "firstYearM": 4.9,
+          "askingM": 7.2,
+          "premium": "no",
+          "exception": "minimum"
+        },
+        {
+          "player": "賈邁爾·謝德",
+          "ovr": 77,
+          "firstYearM": 4.6,
+          "askingM": 7.2,
+          "premium": "no",
+          "exception": "minimum"
+        },
+        {
+          "player": "以賽亞·傑克森",
+          "ovr": 77,
+          "firstYearM": 5.4,
+          "askingM": 7.2,
+          "premium": "no",
+          "exception": "minimum"
+        },
+        {
+          "player": "傑克·拉拉維亞",
+          "ovr": 77,
+          "firstYearM": 4.9,
+          "askingM": 7.2,
+          "premium": "no",
+          "exception": "minimum"
+        }
+      ],
+      "signedToday": [
+        {
+          "player": "塞德里克·考沃德",
+          "team": "NOP",
+          "ovr": 85
+        },
+        {
+          "player": "小麥可·波特",
+          "team": "BKN",
+          "ovr": 84
+        },
+        {
+          "player": "馬利克·蒙克",
+          "team": "SAS",
+          "ovr": 78
+        },
+        {
+          "player": "小凱利·烏布雷",
+          "team": "SAS",
+          "ovr": 78
+        },
+        {
+          "player": "喬丹·華許",
+          "team": "BOS",
+          "ovr": 77
+        }
+      ],
+      "tracked": [
+        {
+          "name": "Darius Garland",
+          "to": "freeAgent",
+          "decided": false,
+          "askingM": 38.4
+        },
+        {
+          "name": "Stephen Curry",
+          "to": "NYK",
+          "decided": true,
+          "askingM": 66.8
+        },
+        {
+          "name": "Cedric Coward",
+          "to": "NOP",
+          "decided": true,
+          "askingM": 41.7
+        },
+        {
+          "name": "Ivica Zubac",
+          "to": "freeAgent",
+          "decided": false,
+          "askingM": 33.4
+        },
+        {
+          "name": "Tyrese Haliburton",
+          "to": "GSW",
+          "decided": true,
+          "askingM": 68
+        },
+        {
+          "name": "Zach LaVine",
+          "to": "freeAgent",
+          "decided": false,
+          "askingM": 19.3
+        }
+      ]
+    },
+    {
+      "day": 6,
+      "phxPayrollM": 123,
+      "capSpaceM": 108.4,
+      "holdsM": 13.4,
+      "reservedM": 40.7,
+      "effSpaceM": 54.3,
+      "floorGapM": 85.3,
+      "floorGapExReservedM": 44.6,
+      "unsigned": 594,
+      "phxOffersToday": 5,
+      "dayOffers": [
+        {
+          "player": "札伊爾·威廉斯",
+          "ovr": 77,
+          "firstYearM": 5.4,
+          "askingM": 7,
+          "premium": "no",
+          "exception": "minimum"
+        },
+        {
+          "player": "奧索·伊戈達羅",
+          "ovr": 77,
+          "firstYearM": 4.6,
+          "askingM": 7,
+          "premium": "no",
+          "exception": "minimum"
+        },
+        {
+          "player": "盧·多特",
+          "ovr": 77,
+          "firstYearM": 5.4,
+          "askingM": 6.3,
+          "premium": "no",
+          "exception": "minimum"
+        },
+        {
+          "player": "亞倫·奈史密斯",
+          "ovr": 77,
+          "firstYearM": 5.4,
+          "askingM": 6.3,
+          "premium": "no",
+          "exception": "minimum"
+        },
+        {
+          "player": "麥爾斯·麥克布萊德",
+          "ovr": 77,
+          "firstYearM": 5.4,
+          "askingM": 6.3,
+          "premium": "no",
+          "exception": "minimum"
+        }
+      ],
+      "signedToday": [
+        {
+          "player": "達瑞斯·賈蘭德",
+          "team": "SAC",
+          "ovr": 84
+        },
+        {
+          "player": "伊維察·祖巴茨",
+          "team": "SAC",
+          "ovr": 84
+        },
+        {
+          "player": "札克·拉文",
+          "team": "MEM",
+          "ovr": 83
+        },
+        {
+          "player": "賈雷斯·沃克",
+          "team": "BOS",
+          "ovr": 77
+        },
+        {
+          "player": "以賽亞·傑克森",
+          "team": "BOS",
+          "ovr": 77
+        }
+      ],
+      "tracked": [
+        {
+          "name": "Darius Garland",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 38.4
+        },
+        {
+          "name": "Stephen Curry",
+          "to": "NYK",
+          "decided": true,
+          "askingM": 66.8
+        },
+        {
+          "name": "Cedric Coward",
+          "to": "NOP",
+          "decided": true,
+          "askingM": 41.7
+        },
+        {
+          "name": "Ivica Zubac",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 33.4
+        },
+        {
+          "name": "Tyrese Haliburton",
+          "to": "GSW",
+          "decided": true,
+          "askingM": 68
+        },
+        {
+          "name": "Zach LaVine",
+          "to": "MEM",
+          "decided": true,
+          "askingM": 19.3
+        }
+      ]
+    },
+    {
+      "day": 7,
+      "phxPayrollM": 123,
+      "capSpaceM": 108.4,
+      "holdsM": 13.4,
+      "reservedM": 0,
+      "effSpaceM": 95,
+      "floorGapM": 85.3,
+      "floorGapExReservedM": 85.3,
+      "unsigned": 586,
+      "phxOffersToday": 5,
+      "dayOffers": [
+        {
+          "player": "桑德羅·馬穆凱拉什維利",
+          "ovr": 77,
+          "firstYearM": 5.4,
+          "askingM": 6.1,
+          "premium": "no",
+          "exception": "minimum"
+        },
+        {
+          "player": "柯林·塞克斯頓",
+          "ovr": 77,
+          "firstYearM": 5.4,
+          "askingM": 6.1,
+          "premium": "no",
+          "exception": "minimum"
+        },
+        {
+          "player": "喬丹·古德溫",
+          "ovr": 77,
+          "firstYearM": 5.4,
+          "askingM": 6.1,
+          "premium": "no",
+          "exception": "minimum"
+        },
+        {
+          "player": "基根·莫瑞",
+          "ovr": 77,
+          "firstYearM": 4.9,
+          "askingM": 6.1,
+          "premium": "no",
+          "exception": "minimum"
+        },
+        {
+          "player": "凱爾登·強森",
+          "ovr": 77,
+          "firstYearM": 5.4,
+          "askingM": 6.1,
+          "premium": "no",
+          "exception": "minimum"
+        }
+      ],
+      "signedToday": [
+        {
+          "player": "亞克塞爾·倫德博格",
+          "team": "CHA",
+          "ovr": 83
+        },
+        {
+          "player": "德章泰·莫瑞",
+          "team": "GSW",
+          "ovr": 81
+        },
+        {
+          "player": "狄倫·布魯克斯",
+          "team": "GSW",
+          "ovr": 81
+        },
+        {
+          "player": "札克·艾迪",
+          "team": "GSW",
+          "ovr": 80
+        },
+        {
+          "player": "戴隆·夏普",
+          "team": "BOS",
+          "ovr": 79
+        },
+        {
+          "player": "尼克·克拉克斯頓",
+          "team": "BOS",
+          "ovr": 79
+        },
+        {
+          "player": "札伊爾·威廉斯",
+          "team": "IND",
+          "ovr": 77
+        },
+        {
+          "player": "奧索·伊戈達羅",
+          "team": "SAS",
+          "ovr": 77
+        }
+      ],
+      "tracked": [
+        {
+          "name": "Darius Garland",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 38.4
+        },
+        {
+          "name": "Stephen Curry",
+          "to": "NYK",
+          "decided": true,
+          "askingM": 66.8
+        },
+        {
+          "name": "Cedric Coward",
+          "to": "NOP",
+          "decided": true,
+          "askingM": 41.7
+        },
+        {
+          "name": "Ivica Zubac",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 33.4
+        },
+        {
+          "name": "Tyrese Haliburton",
+          "to": "GSW",
+          "decided": true,
+          "askingM": 68
+        },
+        {
+          "name": "Zach LaVine",
+          "to": "MEM",
+          "decided": true,
+          "askingM": 19.3
+        }
+      ]
+    },
+    {
+      "day": 8,
+      "phxPayrollM": 123,
+      "capSpaceM": 108.4,
+      "holdsM": 13.4,
+      "reservedM": 32.5,
+      "effSpaceM": 62.5,
+      "floorGapM": 85.3,
+      "floorGapExReservedM": 52.8,
+      "unsigned": 577,
+      "phxOffersToday": 5,
+      "dayOffers": [
+        {
+          "player": "何塞·阿瓦拉多",
+          "ovr": 77,
+          "firstYearM": 3.2,
+          "askingM": 5.1,
+          "premium": "no",
+          "exception": "capSpace"
+        },
+        {
+          "player": "迪恩·韋德",
+          "ovr": 77,
+          "firstYearM": 5.4,
+          "askingM": 5.1,
+          "premium": "YES",
+          "exception": "minimum"
+        },
+        {
+          "player": "迪安東尼·梅爾頓",
+          "ovr": 77,
+          "firstYearM": 5.4,
+          "askingM": 5.1,
+          "premium": "YES",
+          "exception": "minimum"
+        },
+        {
+          "player": "馬提斯·塞布爾",
+          "ovr": 77,
+          "firstYearM": 5.4,
+          "askingM": 5.1,
+          "premium": "YES",
+          "exception": "minimum"
+        },
+        {
+          "player": "迪安德瑞·杭特",
+          "ovr": 77,
+          "firstYearM": 5.4,
+          "askingM": 5.1,
+          "premium": "YES",
+          "exception": "minimum"
+        }
+      ],
+      "signedToday": [
+        {
+          "player": "布蘭丁·波傑姆斯基",
+          "team": "WAS",
+          "ovr": 81
+        },
+        {
+          "player": "艾倫·葛瑞夫斯",
+          "team": "LAC",
+          "ovr": 77
+        },
+        {
+          "player": "麥爾斯·麥克布萊德",
+          "team": "BKN",
+          "ovr": 77
+        },
+        {
+          "player": "柯林·塞克斯頓",
+          "team": "SAS",
+          "ovr": 77
+        },
+        {
+          "player": "基根·莫瑞",
+          "team": "SAS",
+          "ovr": 77
+        },
+        {
+          "player": "凱爾登·強森",
+          "team": "SAS",
+          "ovr": 77
+        },
+        {
+          "player": "何塞·阿瓦拉多",
+          "team": "SAS",
+          "ovr": 77
+        },
+        {
+          "player": "迪恩·韋德",
+          "team": "SAS",
+          "ovr": 77
+        },
+        {
+          "player": "迪安東尼·梅爾頓",
+          "team": "SAS",
+          "ovr": 77
+        }
+      ],
+      "tracked": [
+        {
+          "name": "Darius Garland",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 38.4
+        },
+        {
+          "name": "Stephen Curry",
+          "to": "NYK",
+          "decided": true,
+          "askingM": 66.8
+        },
+        {
+          "name": "Cedric Coward",
+          "to": "NOP",
+          "decided": true,
+          "askingM": 41.7
+        },
+        {
+          "name": "Ivica Zubac",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 33.4
+        },
+        {
+          "name": "Tyrese Haliburton",
+          "to": "GSW",
+          "decided": true,
+          "askingM": 68
+        },
+        {
+          "name": "Zach LaVine",
+          "to": "MEM",
+          "decided": true,
+          "askingM": 19.3
+        }
+      ]
+    },
+    {
+      "day": 9,
+      "phxPayrollM": 123,
+      "capSpaceM": 108.4,
+      "holdsM": 13.4,
+      "reservedM": 50.3,
+      "effSpaceM": 44.7,
+      "floorGapM": 85.3,
+      "floorGapExReservedM": 35,
+      "unsigned": 572,
+      "phxOffersToday": 5,
+      "dayOffers": [
+        {
+          "player": "巴迪·希爾德",
+          "ovr": 77,
+          "firstYearM": 5.9,
+          "askingM": 4.5,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "馬里奧·赫佐尼亞",
+          "ovr": 77,
+          "firstYearM": 5.9,
+          "askingM": 4.5,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "麥爾斯·透納",
+          "ovr": 77,
+          "firstYearM": 4.5,
+          "askingM": 4.5,
+          "premium": "no",
+          "exception": "fullMLE"
+        },
+        {
+          "player": "安德烈·卓蒙德",
+          "ovr": 77,
+          "firstYearM": 4.5,
+          "askingM": 4.5,
+          "premium": "no",
+          "exception": "capSpace"
+        },
+        {
+          "player": "尼古拉·武切維奇",
+          "ovr": 77,
+          "firstYearM": 5.4,
+          "askingM": 4.5,
+          "premium": "YES",
+          "exception": "minimum"
+        }
+      ],
+      "signedToday": [
+        {
+          "player": "GG·傑克森",
+          "team": "CHI",
+          "ovr": 77
+        },
+        {
+          "player": "傑克·拉拉維亞",
+          "team": "GSW",
+          "ovr": 77
+        },
+        {
+          "player": "喬丹·古德溫",
+          "team": "BKN",
+          "ovr": 77
+        },
+        {
+          "player": "馬提斯·塞布爾",
+          "team": "SAS",
+          "ovr": 77
+        },
+        {
+          "player": "安德烈·卓蒙德",
+          "team": "SAS",
+          "ovr": 77
+        }
+      ],
+      "tracked": [
+        {
+          "name": "Darius Garland",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 38.4
+        },
+        {
+          "name": "Stephen Curry",
+          "to": "NYK",
+          "decided": true,
+          "askingM": 66.8
+        },
+        {
+          "name": "Cedric Coward",
+          "to": "NOP",
+          "decided": true,
+          "askingM": 41.7
+        },
+        {
+          "name": "Ivica Zubac",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 33.4
+        },
+        {
+          "name": "Tyrese Haliburton",
+          "to": "GSW",
+          "decided": true,
+          "askingM": 68
+        },
+        {
+          "name": "Zach LaVine",
+          "to": "MEM",
+          "decided": true,
+          "askingM": 19.3
+        }
+      ]
+    },
+    {
+      "day": 10,
+      "phxPayrollM": 123,
+      "capSpaceM": 108.4,
+      "holdsM": 13.4,
+      "reservedM": 58.9,
+      "effSpaceM": 36.1,
+      "floorGapM": 85.3,
+      "floorGapExReservedM": 26.3,
+      "unsigned": 565,
+      "phxOffersToday": 5,
+      "dayOffers": [
+        {
+          "player": "肯塔維奧斯·考德威爾-波普",
+          "ovr": 77,
+          "firstYearM": 5.7,
+          "askingM": 4.4,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "德瑪爾·迪羅臣",
+          "ovr": 77,
+          "firstYearM": 5.7,
+          "askingM": 4.4,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "馬可仕·史瑪特",
+          "ovr": 77,
+          "firstYearM": 5.7,
+          "askingM": 4.4,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "麥克斯·史特魯斯",
+          "ovr": 77,
+          "firstYearM": 5.7,
+          "askingM": 4.4,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "克里斯·鄧恩",
+          "ovr": 77,
+          "firstYearM": 4.4,
+          "askingM": 4.4,
+          "premium": "no",
+          "exception": "fullMLE"
+        }
+      ],
+      "signedToday": [
+        {
+          "player": "賈邁爾·謝德",
+          "team": "GSW",
+          "ovr": 77
+        },
+        {
+          "player": "亞倫·奈史密斯",
+          "team": "LAC",
+          "ovr": 77
+        },
+        {
+          "player": "巴迪·希爾德",
+          "team": "SAS",
+          "ovr": 77
+        },
+        {
+          "player": "馬里奧·赫佐尼亞",
+          "team": "TOR",
+          "ovr": 77
+        },
+        {
+          "player": "尼古拉·武切維奇",
+          "team": "TOR",
+          "ovr": 77
+        },
+        {
+          "player": "馬可仕·史瑪特",
+          "team": "TOR",
+          "ovr": 77
+        },
+        {
+          "player": "麥克斯·史特魯斯",
+          "team": "TOR",
+          "ovr": 77
+        }
+      ],
+      "tracked": [
+        {
+          "name": "Darius Garland",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 38.4
+        },
+        {
+          "name": "Stephen Curry",
+          "to": "NYK",
+          "decided": true,
+          "askingM": 66.8
+        },
+        {
+          "name": "Cedric Coward",
+          "to": "NOP",
+          "decided": true,
+          "askingM": 41.7
+        },
+        {
+          "name": "Ivica Zubac",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 33.4
+        },
+        {
+          "name": "Tyrese Haliburton",
+          "to": "GSW",
+          "decided": true,
+          "askingM": 68
+        },
+        {
+          "name": "Zach LaVine",
+          "to": "MEM",
+          "decided": true,
+          "askingM": 19.3
+        }
+      ]
+    },
+    {
+      "day": 11,
+      "phxPayrollM": 123,
+      "capSpaceM": 108.4,
+      "holdsM": 13.4,
+      "reservedM": 48.2,
+      "effSpaceM": 46.7,
+      "floorGapM": 85.3,
+      "floorGapExReservedM": 37,
+      "unsigned": 562,
+      "phxOffersToday": 5,
+      "dayOffers": [
+        {
+          "player": "泰瑞斯·普羅克特",
+          "ovr": 76,
+          "firstYearM": 8.2,
+          "askingM": 6.3,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "卡斯帕拉斯·亞庫喬尼斯",
+          "ovr": 76,
+          "firstYearM": 8.2,
+          "askingM": 6.3,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "比拉爾·庫利巴利",
+          "ovr": 76,
+          "firstYearM": 8.2,
+          "askingM": 6.3,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "崔·強森",
+          "ovr": 76,
+          "firstYearM": 8.2,
+          "askingM": 6.3,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "莫雷茲·強森",
+          "ovr": 76,
+          "firstYearM": 8.2,
+          "askingM": 6.3,
+          "premium": "YES",
+          "exception": "capSpace"
+        }
+      ],
+      "signedToday": [
+        {
+          "player": "麥爾斯·透納",
+          "team": "TOR",
+          "ovr": 77
+        },
+        {
+          "player": "德瑪爾·迪羅臣",
+          "team": "TOR",
+          "ovr": 77
+        },
+        {
+          "player": "克里斯·鄧恩",
+          "team": "TOR",
+          "ovr": 77
+        }
+      ],
+      "tracked": [
+        {
+          "name": "Darius Garland",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 38.4
+        },
+        {
+          "name": "Stephen Curry",
+          "to": "NYK",
+          "decided": true,
+          "askingM": 66.8
+        },
+        {
+          "name": "Cedric Coward",
+          "to": "NOP",
+          "decided": true,
+          "askingM": 41.7
+        },
+        {
+          "name": "Ivica Zubac",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 33.4
+        },
+        {
+          "name": "Tyrese Haliburton",
+          "to": "GSW",
+          "decided": true,
+          "askingM": 68
+        },
+        {
+          "name": "Zach LaVine",
+          "to": "MEM",
+          "decided": true,
+          "askingM": 19.3
+        }
+      ]
+    },
+    {
+      "day": 12,
+      "phxPayrollM": 123,
+      "capSpaceM": 108.4,
+      "holdsM": 13.4,
+      "reservedM": 77.5,
+      "effSpaceM": 17.5,
+      "floorGapM": 85.3,
+      "floorGapExReservedM": 7.8,
+      "unsigned": 551,
+      "phxOffersToday": 5,
+      "dayOffers": [
+        {
+          "player": "班奈特·史特茲",
+          "ovr": 76,
+          "firstYearM": 7.9,
+          "askingM": 6.1,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "卡曼·馬魯阿奇",
+          "ovr": 76,
+          "firstYearM": 7.9,
+          "askingM": 6.1,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "泰勒·科萊克",
+          "ovr": 76,
+          "firstYearM": 5.8,
+          "askingM": 5.8,
+          "premium": "no",
+          "exception": "fullMLE"
+        },
+        {
+          "player": "多明尼克·巴洛",
+          "ovr": 76,
+          "firstYearM": 4.9,
+          "askingM": 5.8,
+          "premium": "no",
+          "exception": "minimum"
+        },
+        {
+          "player": "賈巴里·沃克",
+          "ovr": 76,
+          "firstYearM": 4.9,
+          "askingM": 5.8,
+          "premium": "no",
+          "exception": "minimum"
+        }
+      ],
+      "signedToday": [
+        {
+          "player": "葉戈爾·德明",
+          "team": "CHI",
+          "ovr": 77
+        },
+        {
+          "player": "泰瑞斯·普羅克特",
+          "team": "BKN",
+          "ovr": 76
+        },
+        {
+          "player": "卡斯帕拉斯·亞庫喬尼斯",
+          "team": "BKN",
+          "ovr": 76
+        },
+        {
+          "player": "比拉爾·庫利巴利",
+          "team": "BKN",
+          "ovr": 76
+        },
+        {
+          "player": "崔·強森",
+          "team": "BKN",
+          "ovr": 76
+        },
+        {
+          "player": "莫雷茲·強森",
+          "team": "BKN",
+          "ovr": 76
+        },
+        {
+          "player": "卡曼·馬魯阿奇",
+          "team": "BKN",
+          "ovr": 76
+        },
+        {
+          "player": "盧·多特",
+          "team": "GSW",
+          "ovr": 77
+        },
+        {
+          "player": "桑德羅·馬穆凱拉什維利",
+          "team": "LAC",
+          "ovr": 77
+        },
+        {
+          "player": "迪安德瑞·杭特",
+          "team": "TOR",
+          "ovr": 77
+        },
+        {
+          "player": "肯塔維奧斯·考德威爾-波普",
+          "team": "TOR",
+          "ovr": 77
+        }
+      ],
+      "tracked": [
+        {
+          "name": "Darius Garland",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 38.4
+        },
+        {
+          "name": "Stephen Curry",
+          "to": "NYK",
+          "decided": true,
+          "askingM": 66.8
+        },
+        {
+          "name": "Cedric Coward",
+          "to": "NOP",
+          "decided": true,
+          "askingM": 41.7
+        },
+        {
+          "name": "Ivica Zubac",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 33.4
+        },
+        {
+          "name": "Tyrese Haliburton",
+          "to": "GSW",
+          "decided": true,
+          "askingM": 68
+        },
+        {
+          "name": "Zach LaVine",
+          "to": "MEM",
+          "decided": true,
+          "askingM": 19.3
+        }
+      ]
+    },
+    {
+      "day": 13,
+      "phxPayrollM": 123,
+      "capSpaceM": 108.4,
+      "holdsM": 13.4,
+      "reservedM": 7.9,
+      "effSpaceM": 87,
+      "floorGapM": 85.3,
+      "floorGapExReservedM": 77.3,
+      "unsigned": 546,
+      "phxOffersToday": 5,
+      "dayOffers": [
+        {
+          "player": "阿登·博納",
+          "ovr": 76,
+          "firstYearM": 7.3,
+          "askingM": 5.6,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "賈斯汀·尚帕尼",
+          "ovr": 76,
+          "firstYearM": 7.3,
+          "askingM": 5.6,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "特雷馮·布拉澤爾",
+          "ovr": 76,
+          "firstYearM": 7.3,
+          "askingM": 5.6,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "摩西·穆迪",
+          "ovr": 76,
+          "firstYearM": 7.3,
+          "askingM": 5.6,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "查爾斯·巴塞",
+          "ovr": 76,
+          "firstYearM": 7.3,
+          "askingM": 5.6,
+          "premium": "YES",
+          "exception": "capSpace"
+        }
+      ],
+      "signedToday": [
+        {
+          "player": "班奈特·史特茲",
+          "team": "MIA",
+          "ovr": 76
+        },
+        {
+          "player": "泰勒·科萊克",
+          "team": "GSW",
+          "ovr": 76
+        },
+        {
+          "player": "多明尼克·巴洛",
+          "team": "GSW",
+          "ovr": 76
+        },
+        {
+          "player": "賈巴里·沃克",
+          "team": "BKN",
+          "ovr": 76
+        },
+        {
+          "player": "賈斯汀·尚帕尼",
+          "team": "BKN",
+          "ovr": 76
+        }
+      ],
+      "tracked": [
+        {
+          "name": "Darius Garland",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 38.4
+        },
+        {
+          "name": "Stephen Curry",
+          "to": "NYK",
+          "decided": true,
+          "askingM": 66.8
+        },
+        {
+          "name": "Cedric Coward",
+          "to": "NOP",
+          "decided": true,
+          "askingM": 41.7
+        },
+        {
+          "name": "Ivica Zubac",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 33.4
+        },
+        {
+          "name": "Tyrese Haliburton",
+          "to": "GSW",
+          "decided": true,
+          "askingM": 68
+        },
+        {
+          "name": "Zach LaVine",
+          "to": "MEM",
+          "decided": true,
+          "askingM": 19.3
+        }
+      ]
+    },
+    {
+      "day": 14,
+      "phxPayrollM": 123,
+      "capSpaceM": 108.4,
+      "holdsM": 13.4,
+      "reservedM": 29.3,
+      "effSpaceM": 65.7,
+      "floorGapM": 85.3,
+      "floorGapExReservedM": 56,
+      "unsigned": 539,
+      "phxOffersToday": 5,
+      "dayOffers": [
+        {
+          "player": "史考蒂·皮朋二世",
+          "ovr": 76,
+          "firstYearM": 7.1,
+          "askingM": 5.5,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "沃爾特·克萊頓",
+          "ovr": 76,
+          "firstYearM": 7.1,
+          "askingM": 5.5,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "賈馮·斯莫爾",
+          "ovr": 76,
+          "firstYearM": 7.1,
+          "askingM": 5.5,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "盧卡·加爾薩",
+          "ovr": 76,
+          "firstYearM": 6.4,
+          "askingM": 4.9,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "貝勒·謝爾曼",
+          "ovr": 76,
+          "firstYearM": 6.4,
+          "askingM": 4.9,
+          "premium": "YES",
+          "exception": "capSpace"
+        }
+      ],
+      "signedToday": [
+        {
+          "player": "阿登·博納",
+          "team": "SAC",
+          "ovr": 76
+        },
+        {
+          "player": "特雷馮·布拉澤爾",
+          "team": "LAC",
+          "ovr": 76
+        },
+        {
+          "player": "摩西·穆迪",
+          "team": "LAC",
+          "ovr": 76
+        },
+        {
+          "player": "查爾斯·巴塞",
+          "team": "LAC",
+          "ovr": 76
+        },
+        {
+          "player": "史考蒂·皮朋二世",
+          "team": "IND",
+          "ovr": 76
+        },
+        {
+          "player": "沃爾特·克萊頓",
+          "team": "IND",
+          "ovr": 76
+        },
+        {
+          "player": "盧卡·加爾薩",
+          "team": "CHA",
+          "ovr": 76
+        }
+      ],
+      "tracked": [
+        {
+          "name": "Darius Garland",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 38.4
+        },
+        {
+          "name": "Stephen Curry",
+          "to": "NYK",
+          "decided": true,
+          "askingM": 66.8
+        },
+        {
+          "name": "Cedric Coward",
+          "to": "NOP",
+          "decided": true,
+          "askingM": 41.7
+        },
+        {
+          "name": "Ivica Zubac",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 33.4
+        },
+        {
+          "name": "Tyrese Haliburton",
+          "to": "GSW",
+          "decided": true,
+          "askingM": 68
+        },
+        {
+          "name": "Zach LaVine",
+          "to": "MEM",
+          "decided": true,
+          "askingM": 19.3
+        }
+      ]
+    },
+    {
+      "day": 15,
+      "phxPayrollM": 123,
+      "capSpaceM": 108.4,
+      "holdsM": 13.4,
+      "reservedM": 13.5,
+      "effSpaceM": 81.5,
+      "floorGapM": 85.3,
+      "floorGapExReservedM": 71.8,
+      "unsigned": 536,
+      "phxOffersToday": 5,
+      "dayOffers": [
+        {
+          "player": "馬文·貝格利三世",
+          "ovr": 76,
+          "firstYearM": 6.2,
+          "askingM": 4.8,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "赫伯特·瓊斯",
+          "ovr": 76,
+          "firstYearM": 6.2,
+          "askingM": 4.8,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "山姆·豪瑟",
+          "ovr": 76,
+          "firstYearM": 5.4,
+          "askingM": 4.1,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "莫里茲·華格納",
+          "ovr": 76,
+          "firstYearM": 5.4,
+          "askingM": 4.1,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "傑·哈夫",
+          "ovr": 76,
+          "firstYearM": 5.4,
+          "askingM": 4.1,
+          "premium": "YES",
+          "exception": "capSpace"
+        }
+      ],
+      "signedToday": [
+        {
+          "player": "賈馮·斯莫爾",
+          "team": "LAC",
+          "ovr": 76
+        },
+        {
+          "player": "貝勒·謝爾曼",
+          "team": "BKN",
+          "ovr": 76
+        },
+        {
+          "player": "傑·哈夫",
+          "team": "CHA",
+          "ovr": 76
+        }
+      ],
+      "tracked": [
+        {
+          "name": "Darius Garland",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 38.4
+        },
+        {
+          "name": "Stephen Curry",
+          "to": "NYK",
+          "decided": true,
+          "askingM": 66.8
+        },
+        {
+          "name": "Cedric Coward",
+          "to": "NOP",
+          "decided": true,
+          "askingM": 41.7
+        },
+        {
+          "name": "Ivica Zubac",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 33.4
+        },
+        {
+          "name": "Tyrese Haliburton",
+          "to": "GSW",
+          "decided": true,
+          "askingM": 68
+        },
+        {
+          "name": "Zach LaVine",
+          "to": "MEM",
+          "decided": true,
+          "askingM": 19.3
+        }
+      ]
+    },
+    {
+      "day": 16,
+      "phxPayrollM": 123,
+      "capSpaceM": 108.4,
+      "holdsM": 13.4,
+      "reservedM": 23.1,
+      "effSpaceM": 71.8,
+      "floorGapM": 85.3,
+      "floorGapExReservedM": 62.1,
+      "unsigned": 528,
+      "phxOffersToday": 5,
+      "dayOffers": [
+        {
+          "player": "迪安德烈·艾頓",
+          "ovr": 76,
+          "firstYearM": 5.2,
+          "askingM": 4,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "喬克·蘭代爾",
+          "ovr": 76,
+          "firstYearM": 4.8,
+          "askingM": 3.7,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "麥克·康利",
+          "ovr": 76,
+          "firstYearM": 4.8,
+          "askingM": 3.7,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "丹尼斯·施洛德",
+          "ovr": 76,
+          "firstYearM": 4.8,
+          "askingM": 3.7,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "山姆·梅里爾",
+          "ovr": 76,
+          "firstYearM": 4.8,
+          "askingM": 3.7,
+          "premium": "YES",
+          "exception": "capSpace"
+        }
+      ],
+      "signedToday": [
+        {
+          "player": "馬文·貝格利三世",
+          "team": "CHA",
+          "ovr": 76
+        },
+        {
+          "player": "赫伯特·瓊斯",
+          "team": "CHA",
+          "ovr": 76
+        },
+        {
+          "player": "山姆·豪瑟",
+          "team": "CHA",
+          "ovr": 76
+        },
+        {
+          "player": "莫里茲·華格納",
+          "team": "CHA",
+          "ovr": 76
+        },
+        {
+          "player": "迪安德烈·艾頓",
+          "team": "IND",
+          "ovr": 76
+        },
+        {
+          "player": "喬克·蘭代爾",
+          "team": "LAL",
+          "ovr": 76
+        },
+        {
+          "player": "麥克·康利",
+          "team": "CHA",
+          "ovr": 76
+        },
+        {
+          "player": "山姆·梅里爾",
+          "team": "LAL",
+          "ovr": 76
+        }
+      ],
+      "tracked": [
+        {
+          "name": "Darius Garland",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 38.4
+        },
+        {
+          "name": "Stephen Curry",
+          "to": "NYK",
+          "decided": true,
+          "askingM": 66.8
+        },
+        {
+          "name": "Cedric Coward",
+          "to": "NOP",
+          "decided": true,
+          "askingM": 41.7
+        },
+        {
+          "name": "Ivica Zubac",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 33.4
+        },
+        {
+          "name": "Tyrese Haliburton",
+          "to": "GSW",
+          "decided": true,
+          "askingM": 68
+        },
+        {
+          "name": "Zach LaVine",
+          "to": "MEM",
+          "decided": true,
+          "askingM": 19.3
+        }
+      ]
+    },
+    {
+      "day": 17,
+      "phxPayrollM": 123,
+      "capSpaceM": 108.4,
+      "holdsM": 13.4,
+      "reservedM": 4.8,
+      "effSpaceM": 90.2,
+      "floorGapM": 85.3,
+      "floorGapExReservedM": 80.5,
+      "unsigned": 525,
+      "phxOffersToday": 5,
+      "dayOffers": [
+        {
+          "player": "賈馮特·格林",
+          "ovr": 76,
+          "firstYearM": 4.6,
+          "askingM": 3.5,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "卡里斯·勒佛特",
+          "ovr": 76,
+          "firstYearM": 4.6,
+          "askingM": 3.5,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "喬丹·克拉克森",
+          "ovr": 76,
+          "firstYearM": 4.6,
+          "askingM": 3.5,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "艾爾·霍弗德",
+          "ovr": 76,
+          "firstYearM": 4.6,
+          "askingM": 3.5,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "波格丹·波格達諾維奇",
+          "ovr": 76,
+          "firstYearM": 4.6,
+          "askingM": 3.5,
+          "premium": "YES",
+          "exception": "capSpace"
+        }
+      ],
+      "signedToday": [
+        {
+          "player": "丹尼斯·施洛德",
+          "team": "LAL",
+          "ovr": 76
+        },
+        {
+          "player": "卡里斯·勒佛特",
+          "team": "BOS",
+          "ovr": 76
+        },
+        {
+          "player": "波格丹·波格達諾維奇",
+          "team": "LAL",
+          "ovr": 76
+        }
+      ],
+      "tracked": [
+        {
+          "name": "Darius Garland",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 38.4
+        },
+        {
+          "name": "Stephen Curry",
+          "to": "NYK",
+          "decided": true,
+          "askingM": 66.8
+        },
+        {
+          "name": "Cedric Coward",
+          "to": "NOP",
+          "decided": true,
+          "askingM": 41.7
+        },
+        {
+          "name": "Ivica Zubac",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 33.4
+        },
+        {
+          "name": "Tyrese Haliburton",
+          "to": "GSW",
+          "decided": true,
+          "askingM": 68
+        },
+        {
+          "name": "Zach LaVine",
+          "to": "MEM",
+          "decided": true,
+          "askingM": 19.3
+        }
+      ]
+    },
+    {
+      "day": 18,
+      "phxPayrollM": 123,
+      "capSpaceM": 108.4,
+      "holdsM": 13.4,
+      "reservedM": 13.8,
+      "effSpaceM": 81.1,
+      "floorGapM": 85.3,
+      "floorGapExReservedM": 71.4,
+      "unsigned": 518,
+      "phxOffersToday": 5,
+      "dayOffers": [
+        {
+          "player": "布萊德利·畢爾",
+          "ovr": 76,
+          "firstYearM": 4.5,
+          "askingM": 3.4,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "特雷·萊爾斯",
+          "ovr": 76,
+          "firstYearM": 4.5,
+          "askingM": 3.4,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "肯里奇·威廉斯",
+          "ovr": 76,
+          "firstYearM": 4.5,
+          "askingM": 3.4,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "盧克·柯奈特",
+          "ovr": 76,
+          "firstYearM": 4.5,
+          "askingM": 3.4,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "哈里森·巴恩斯",
+          "ovr": 76,
+          "firstYearM": 4.5,
+          "askingM": 3.4,
+          "premium": "YES",
+          "exception": "capSpace"
+        }
+      ],
+      "signedToday": [
+        {
+          "player": "賈馮特·格林",
+          "team": "LAC",
+          "ovr": 76
+        },
+        {
+          "player": "喬丹·克拉克森",
+          "team": "LAL",
+          "ovr": 76
+        },
+        {
+          "player": "艾爾·霍弗德",
+          "team": "LAL",
+          "ovr": 76
+        },
+        {
+          "player": "布萊德利·畢爾",
+          "team": "LAL",
+          "ovr": 76
+        },
+        {
+          "player": "肯里奇·威廉斯",
+          "team": "LAL",
+          "ovr": 76
+        },
+        {
+          "player": "盧克·柯奈特",
+          "team": "LAL",
+          "ovr": 76
+        },
+        {
+          "player": "哈里森·巴恩斯",
+          "team": "LAL",
+          "ovr": 76
+        }
+      ],
+      "tracked": [
+        {
+          "name": "Darius Garland",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 38.4
+        },
+        {
+          "name": "Stephen Curry",
+          "to": "NYK",
+          "decided": true,
+          "askingM": 66.8
+        },
+        {
+          "name": "Cedric Coward",
+          "to": "NOP",
+          "decided": true,
+          "askingM": 41.7
+        },
+        {
+          "name": "Ivica Zubac",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 33.4
+        },
+        {
+          "name": "Tyrese Haliburton",
+          "to": "GSW",
+          "decided": true,
+          "askingM": 68
+        },
+        {
+          "name": "Zach LaVine",
+          "to": "MEM",
+          "decided": true,
+          "askingM": 19.3
+        }
+      ]
+    },
+    {
+      "day": 19,
+      "phxPayrollM": 123,
+      "capSpaceM": 108.4,
+      "holdsM": 13.4,
+      "reservedM": 4.5,
+      "effSpaceM": 90.5,
+      "floorGapM": 85.3,
+      "floorGapExReservedM": 80.8,
+      "unsigned": 514,
+      "phxOffersToday": 5,
+      "dayOffers": [
+        {
+          "player": "金斯頓·弗萊明斯",
+          "ovr": 75,
+          "firstYearM": 6.7,
+          "askingM": 5.2,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "奈特·阿門特",
+          "ovr": 75,
+          "firstYearM": 6.7,
+          "askingM": 5.2,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "雨果·岡薩雷斯",
+          "ovr": 75,
+          "firstYearM": 6.4,
+          "askingM": 4.9,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "諾亞·克洛尼",
+          "ovr": 75,
+          "firstYearM": 6.4,
+          "askingM": 4.9,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "丹尼·沃爾夫",
+          "ovr": 75,
+          "firstYearM": 6.4,
+          "askingM": 4.9,
+          "premium": "YES",
+          "exception": "capSpace"
+        }
+      ],
+      "signedToday": [
+        {
+          "player": "奈特·阿門特",
+          "team": "IND",
+          "ovr": 75
+        },
+        {
+          "player": "諾亞·克洛尼",
+          "team": "IND",
+          "ovr": 75
+        },
+        {
+          "player": "丹尼·沃爾夫",
+          "team": "IND",
+          "ovr": 75
+        },
+        {
+          "player": "特雷·萊爾斯",
+          "team": "LAL",
+          "ovr": 76
+        }
+      ],
+      "tracked": [
+        {
+          "name": "Darius Garland",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 38.4
+        },
+        {
+          "name": "Stephen Curry",
+          "to": "NYK",
+          "decided": true,
+          "askingM": 66.8
+        },
+        {
+          "name": "Cedric Coward",
+          "to": "NOP",
+          "decided": true,
+          "askingM": 41.7
+        },
+        {
+          "name": "Ivica Zubac",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 33.4
+        },
+        {
+          "name": "Tyrese Haliburton",
+          "to": "GSW",
+          "decided": true,
+          "askingM": 68
+        },
+        {
+          "name": "Zach LaVine",
+          "to": "MEM",
+          "decided": true,
+          "askingM": 19.3
+        }
+      ]
+    },
+    {
+      "day": 20,
+      "phxPayrollM": 123,
+      "capSpaceM": 108.4,
+      "holdsM": 13.4,
+      "reservedM": 13.1,
+      "effSpaceM": 81.9,
+      "floorGapM": 85.3,
+      "floorGapExReservedM": 72.1,
+      "unsigned": 509,
+      "phxOffersToday": 5,
+      "dayOffers": [
+        {
+          "player": "小克里斯蒂安·安德森",
+          "ovr": 75,
+          "firstYearM": 6.3,
+          "askingM": 4.8,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "羅恩·霍蘭德",
+          "ovr": 75,
+          "firstYearM": 6.3,
+          "askingM": 4.8,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "葛雷迪·迪克",
+          "ovr": 75,
+          "firstYearM": 6.3,
+          "askingM": 4.8,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "泰勒·亨德里克斯",
+          "ovr": 75,
+          "firstYearM": 6.3,
+          "askingM": 4.8,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "伊夫·米西",
+          "ovr": 75,
+          "firstYearM": 6.3,
+          "askingM": 4.8,
+          "premium": "YES",
+          "exception": "capSpace"
+        }
+      ],
+      "signedToday": [
+        {
+          "player": "金斯頓·弗萊明斯",
+          "team": "IND",
+          "ovr": 75
+        },
+        {
+          "player": "雨果·岡薩雷斯",
+          "team": "IND",
+          "ovr": 75
+        },
+        {
+          "player": "羅恩·霍蘭德",
+          "team": "IND",
+          "ovr": 75
+        },
+        {
+          "player": "葛雷迪·迪克",
+          "team": "IND",
+          "ovr": 75
+        },
+        {
+          "player": "泰勒·亨德里克斯",
+          "team": "IND",
+          "ovr": 75
+        }
+      ],
+      "tracked": [
+        {
+          "name": "Darius Garland",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 38.4
+        },
+        {
+          "name": "Stephen Curry",
+          "to": "NYK",
+          "decided": true,
+          "askingM": 66.8
+        },
+        {
+          "name": "Cedric Coward",
+          "to": "NOP",
+          "decided": true,
+          "askingM": 41.7
+        },
+        {
+          "name": "Ivica Zubac",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 33.4
+        },
+        {
+          "name": "Tyrese Haliburton",
+          "to": "GSW",
+          "decided": true,
+          "askingM": 68
+        },
+        {
+          "name": "Zach LaVine",
+          "to": "MEM",
+          "decided": true,
+          "askingM": 19.3
+        }
+      ]
+    },
+    {
+      "day": 21,
+      "phxPayrollM": 123,
+      "capSpaceM": 108.4,
+      "holdsM": 13.4,
+      "reservedM": 12.5,
+      "effSpaceM": 82.5,
+      "floorGapM": 85.3,
+      "floorGapExReservedM": 72.7,
+      "unsigned": 503,
+      "phxOffersToday": 5,
+      "dayOffers": [
+        {
+          "player": "史庫特·韓德森",
+          "ovr": 75,
+          "firstYearM": 6.3,
+          "askingM": 4.8,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "西迪·西索科",
+          "ovr": 75,
+          "firstYearM": 6.3,
+          "askingM": 4.8,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "卡特·布萊恩",
+          "ovr": 75,
+          "firstYearM": 6.3,
+          "askingM": 4.8,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "凱爾·菲利波夫斯基",
+          "ovr": 75,
+          "firstYearM": 6.3,
+          "askingM": 4.8,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "德文·卡特",
+          "ovr": 75,
+          "firstYearM": 6,
+          "askingM": 4.6,
+          "premium": "YES",
+          "exception": "capSpace"
+        }
+      ],
+      "signedToday": [
+        {
+          "player": "小克里斯蒂安·安德森",
+          "team": "IND",
+          "ovr": 75
+        },
+        {
+          "player": "伊夫·米西",
+          "team": "IND",
+          "ovr": 75
+        },
+        {
+          "player": "史庫特·韓德森",
+          "team": "MEM",
+          "ovr": 75
+        },
+        {
+          "player": "西迪·西索科",
+          "team": "MEM",
+          "ovr": 75
+        },
+        {
+          "player": "卡特·布萊恩",
+          "team": "MEM",
+          "ovr": 75
+        },
+        {
+          "player": "德文·卡特",
+          "team": "MEM",
+          "ovr": 75
+        }
+      ],
+      "tracked": [
+        {
+          "name": "Darius Garland",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 38.4
+        },
+        {
+          "name": "Stephen Curry",
+          "to": "NYK",
+          "decided": true,
+          "askingM": 66.8
+        },
+        {
+          "name": "Cedric Coward",
+          "to": "NOP",
+          "decided": true,
+          "askingM": 41.7
+        },
+        {
+          "name": "Ivica Zubac",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 33.4
+        },
+        {
+          "name": "Tyrese Haliburton",
+          "to": "GSW",
+          "decided": true,
+          "askingM": 68
+        },
+        {
+          "name": "Zach LaVine",
+          "to": "MEM",
+          "decided": true,
+          "askingM": 19.3
+        }
+      ]
+    },
+    {
+      "day": 22,
+      "phxPayrollM": 123,
+      "capSpaceM": 108.4,
+      "holdsM": 13.4,
+      "reservedM": 6.3,
+      "effSpaceM": 88.7,
+      "floorGapM": 85.3,
+      "floorGapExReservedM": 79,
+      "unsigned": 499,
+      "phxOffersToday": 5,
+      "dayOffers": [
+        {
+          "player": "派屈克·威廉斯",
+          "ovr": 75,
+          "firstYearM": 6,
+          "askingM": 4.6,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "艾薩克·奧科羅",
+          "ovr": 75,
+          "firstYearM": 6,
+          "askingM": 4.6,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "傑倫·泰森",
+          "ovr": 75,
+          "firstYearM": 6,
+          "askingM": 4.6,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "賈米森·巴特爾",
+          "ovr": 75,
+          "firstYearM": 6,
+          "askingM": 4.6,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "麥克斯·克里斯蒂",
+          "ovr": 75,
+          "firstYearM": 6,
+          "askingM": 4.6,
+          "premium": "YES",
+          "exception": "capSpace"
+        }
+      ],
+      "signedToday": [
+        {
+          "player": "凱爾·菲利波夫斯基",
+          "team": "MEM",
+          "ovr": 75
+        },
+        {
+          "player": "派屈克·威廉斯",
+          "team": "BOS",
+          "ovr": 75
+        },
+        {
+          "player": "傑倫·泰森",
+          "team": "MEM",
+          "ovr": 75
+        },
+        {
+          "player": "賈米森·巴特爾",
+          "team": "BOS",
+          "ovr": 75
+        }
+      ],
+      "tracked": [
+        {
+          "name": "Darius Garland",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 38.4
+        },
+        {
+          "name": "Stephen Curry",
+          "to": "NYK",
+          "decided": true,
+          "askingM": 66.8
+        },
+        {
+          "name": "Cedric Coward",
+          "to": "NOP",
+          "decided": true,
+          "askingM": 41.7
+        },
+        {
+          "name": "Ivica Zubac",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 33.4
+        },
+        {
+          "name": "Tyrese Haliburton",
+          "to": "GSW",
+          "decided": true,
+          "askingM": 68
+        },
+        {
+          "name": "Zach LaVine",
+          "to": "MEM",
+          "decided": true,
+          "askingM": 19.3
+        }
+      ]
+    },
+    {
+      "day": 23,
+      "phxPayrollM": 123,
+      "capSpaceM": 108.4,
+      "holdsM": 13.4,
+      "reservedM": 11.9,
+      "effSpaceM": 83.1,
+      "floorGapM": 85.3,
+      "floorGapExReservedM": 73.3,
+      "unsigned": 494,
+      "phxOffersToday": 5,
+      "dayOffers": [
+        {
+          "player": "朱利安·史卓瑟",
+          "ovr": 75,
+          "firstYearM": 6,
+          "askingM": 4.6,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "蓋伊·桑托斯",
+          "ovr": 75,
+          "firstYearM": 6,
+          "askingM": 4.6,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "威爾·理查",
+          "ovr": 75,
+          "firstYearM": 6,
+          "askingM": 4.6,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "柯比·桑德斯",
+          "ovr": 75,
+          "firstYearM": 6,
+          "askingM": 4.6,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "奧利維耶-馬克桑斯·普羅斯珀",
+          "ovr": 75,
+          "firstYearM": 6,
+          "askingM": 4.6,
+          "premium": "YES",
+          "exception": "capSpace"
+        }
+      ],
+      "signedToday": [
+        {
+          "player": "艾薩克·奧科羅",
+          "team": "BOS",
+          "ovr": 75
+        },
+        {
+          "player": "麥克斯·克里斯蒂",
+          "team": "OKC",
+          "ovr": 75
+        },
+        {
+          "player": "朱利安·史卓瑟",
+          "team": "MEM",
+          "ovr": 75
+        },
+        {
+          "player": "蓋伊·桑托斯",
+          "team": "OKC",
+          "ovr": 75
+        },
+        {
+          "player": "威爾·理查",
+          "team": "MEM",
+          "ovr": 75
+        }
+      ],
+      "tracked": [
+        {
+          "name": "Darius Garland",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 38.4
+        },
+        {
+          "name": "Stephen Curry",
+          "to": "NYK",
+          "decided": true,
+          "askingM": 66.8
+        },
+        {
+          "name": "Cedric Coward",
+          "to": "NOP",
+          "decided": true,
+          "askingM": 41.7
+        },
+        {
+          "name": "Ivica Zubac",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 33.4
+        },
+        {
+          "name": "Tyrese Haliburton",
+          "to": "GSW",
+          "decided": true,
+          "askingM": 68
+        },
+        {
+          "name": "Zach LaVine",
+          "to": "MEM",
+          "decided": true,
+          "askingM": 19.3
+        }
+      ]
+    },
+    {
+      "day": 24,
+      "phxPayrollM": 123,
+      "capSpaceM": 108.4,
+      "holdsM": 13.4,
+      "reservedM": 11.9,
+      "effSpaceM": 83.1,
+      "floorGapM": 85.3,
+      "floorGapExReservedM": 73.3,
+      "unsigned": 488,
+      "phxOffersToday": 5,
+      "dayOffers": [
+        {
+          "player": "傑林·威廉斯",
+          "ovr": 75,
+          "firstYearM": 6,
+          "askingM": 4.6,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "瑞安·鄧恩",
+          "ovr": 75,
+          "firstYearM": 6,
+          "askingM": 4.6,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "迪倫·卡德威爾",
+          "ovr": 75,
+          "firstYearM": 6,
+          "askingM": 4.6,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "柯瑞·基斯珀特",
+          "ovr": 75,
+          "firstYearM": 5.4,
+          "askingM": 4.1,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "格蘭特·威廉斯",
+          "ovr": 75,
+          "firstYearM": 5.4,
+          "askingM": 4.1,
+          "premium": "YES",
+          "exception": "capSpace"
+        }
+      ],
+      "signedToday": [
+        {
+          "player": "柯比·桑德斯",
+          "team": "MEM",
+          "ovr": 75
+        },
+        {
+          "player": "奧利維耶-馬克桑斯·普羅斯珀",
+          "team": "OKC",
+          "ovr": 75
+        },
+        {
+          "player": "傑林·威廉斯",
+          "team": "OKC",
+          "ovr": 75
+        },
+        {
+          "player": "瑞安·鄧恩",
+          "team": "MEM",
+          "ovr": 75
+        },
+        {
+          "player": "柯瑞·基斯珀特",
+          "team": "OKC",
+          "ovr": 75
+        },
+        {
+          "player": "格蘭特·威廉斯",
+          "team": "OKC",
+          "ovr": 75
+        }
+      ],
+      "tracked": [
+        {
+          "name": "Darius Garland",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 38.4
+        },
+        {
+          "name": "Stephen Curry",
+          "to": "NYK",
+          "decided": true,
+          "askingM": 66.8
+        },
+        {
+          "name": "Cedric Coward",
+          "to": "NOP",
+          "decided": true,
+          "askingM": 41.7
+        },
+        {
+          "name": "Ivica Zubac",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 33.4
+        },
+        {
+          "name": "Tyrese Haliburton",
+          "to": "GSW",
+          "decided": true,
+          "askingM": 68
+        },
+        {
+          "name": "Zach LaVine",
+          "to": "MEM",
+          "decided": true,
+          "askingM": 19.3
+        }
+      ]
+    },
+    {
+      "day": 25,
+      "phxPayrollM": 123,
+      "capSpaceM": 108.4,
+      "holdsM": 13.4,
+      "reservedM": 6,
+      "effSpaceM": 89,
+      "floorGapM": 85.3,
+      "floorGapExReservedM": 79.3,
+      "unsigned": 484,
+      "phxOffersToday": 5,
+      "dayOffers": [
+        {
+          "player": "戈加·比塔澤",
+          "ovr": 75,
+          "firstYearM": 5.4,
+          "askingM": 4.1,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "賈瑞德·范德比爾特",
+          "ovr": 75,
+          "firstYearM": 5.4,
+          "askingM": 4.1,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "昆頓·波斯特",
+          "ovr": 75,
+          "firstYearM": 5.4,
+          "askingM": 4.1,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "克里斯·莫瑞",
+          "ovr": 75,
+          "firstYearM": 5.4,
+          "askingM": 4.1,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "泰倫斯·曼恩",
+          "ovr": 75,
+          "firstYearM": 4.6,
+          "askingM": 3.6,
+          "premium": "YES",
+          "exception": "capSpace"
+        }
+      ],
+      "signedToday": [
+        {
+          "player": "迪倫·卡德威爾",
+          "team": "MEM",
+          "ovr": 75
+        },
+        {
+          "player": "戈加·比塔澤",
+          "team": "OKC",
+          "ovr": 75
+        },
+        {
+          "player": "賈瑞德·范德比爾特",
+          "team": "OKC",
+          "ovr": 75
+        },
+        {
+          "player": "泰倫斯·曼恩",
+          "team": "OKC",
+          "ovr": 75
+        }
+      ],
+      "tracked": [
+        {
+          "name": "Darius Garland",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 38.4
+        },
+        {
+          "name": "Stephen Curry",
+          "to": "NYK",
+          "decided": true,
+          "askingM": 66.8
+        },
+        {
+          "name": "Cedric Coward",
+          "to": "NOP",
+          "decided": true,
+          "askingM": 41.7
+        },
+        {
+          "name": "Ivica Zubac",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 33.4
+        },
+        {
+          "name": "Tyrese Haliburton",
+          "to": "GSW",
+          "decided": true,
+          "askingM": 68
+        },
+        {
+          "name": "Zach LaVine",
+          "to": "MEM",
+          "decided": true,
+          "askingM": 19.3
+        }
+      ]
+    },
+    {
+      "day": 26,
+      "phxPayrollM": 123,
+      "capSpaceM": 108.4,
+      "holdsM": 13.4,
+      "reservedM": 10.7,
+      "effSpaceM": 84.2,
+      "floorGapM": 85.3,
+      "floorGapExReservedM": 74.5,
+      "unsigned": 477,
+      "phxOffersToday": 5,
+      "dayOffers": [
+        {
+          "player": "札克·柯林斯",
+          "ovr": 75,
+          "firstYearM": 4.6,
+          "askingM": 3.6,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "湯瑪斯·布萊恩",
+          "ovr": 75,
+          "firstYearM": 4.6,
+          "askingM": 3.6,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "昆頓·傑克森",
+          "ovr": 75,
+          "firstYearM": 4.6,
+          "askingM": 3.6,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "莫·班巴",
+          "ovr": 75,
+          "firstYearM": 4.6,
+          "askingM": 3.6,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "小提姆·哈德威",
+          "ovr": 75,
+          "firstYearM": 4.2,
+          "askingM": 3.3,
+          "premium": "YES",
+          "exception": "capSpace"
+        }
+      ],
+      "signedToday": [
+        {
+          "player": "昆頓·波斯特",
+          "team": "OKC",
+          "ovr": 75
+        },
+        {
+          "player": "克里斯·莫瑞",
+          "team": "DAL",
+          "ovr": 75
+        },
+        {
+          "player": "札克·柯林斯",
+          "team": "MEM",
+          "ovr": 75
+        },
+        {
+          "player": "湯瑪斯·布萊恩",
+          "team": "ORL",
+          "ovr": 75
+        },
+        {
+          "player": "昆頓·傑克森",
+          "team": "ORL",
+          "ovr": 75
+        },
+        {
+          "player": "莫·班巴",
+          "team": "ORL",
+          "ovr": 75
+        },
+        {
+          "player": "小提姆·哈德威",
+          "team": "DAL",
+          "ovr": 75
+        }
+      ],
+      "tracked": [
+        {
+          "name": "Darius Garland",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 38.4
+        },
+        {
+          "name": "Stephen Curry",
+          "to": "NYK",
+          "decided": true,
+          "askingM": 66.8
+        },
+        {
+          "name": "Cedric Coward",
+          "to": "NOP",
+          "decided": true,
+          "askingM": 41.7
+        },
+        {
+          "name": "Ivica Zubac",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 33.4
+        },
+        {
+          "name": "Tyrese Haliburton",
+          "to": "GSW",
+          "decided": true,
+          "askingM": 68
+        },
+        {
+          "name": "Zach LaVine",
+          "to": "MEM",
+          "decided": true,
+          "askingM": 19.3
+        }
+      ]
+    },
+    {
+      "day": 27,
+      "phxPayrollM": 123,
+      "capSpaceM": 108.4,
+      "holdsM": 13.4,
+      "reservedM": 0,
+      "effSpaceM": 95,
+      "floorGapM": 85.3,
+      "floorGapExReservedM": 85.3,
+      "unsigned": 472,
+      "phxOffersToday": 5,
+      "dayOffers": [
+        {
+          "player": "凱勒布·馬丁",
+          "ovr": 75,
+          "firstYearM": 4.2,
+          "askingM": 3.3,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "盧克·肯納德",
+          "ovr": 75,
+          "firstYearM": 4.2,
+          "askingM": 3.3,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "派特·史賓塞",
+          "ovr": 75,
+          "firstYearM": 4.2,
+          "askingM": 3.3,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "托瑞安·普林斯",
+          "ovr": 74,
+          "firstYearM": 4.2,
+          "askingM": 3.3,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "小蓋瑞·崔蘭特",
+          "ovr": 74,
+          "firstYearM": 4.2,
+          "askingM": 3.3,
+          "premium": "YES",
+          "exception": "capSpace"
+        }
+      ],
+      "signedToday": [
+        {
+          "player": "托瑞安·普林斯",
+          "team": "DAL",
+          "ovr": 74
+        },
+        {
+          "player": "小蓋瑞·崔蘭特",
+          "team": "DAL",
+          "ovr": 74
+        },
+        {
+          "player": "凱勒布·馬丁",
+          "team": "BKN",
+          "ovr": 75
+        },
+        {
+          "player": "盧克·肯納德",
+          "team": "DAL",
+          "ovr": 75
+        },
+        {
+          "player": "派特·史賓塞",
+          "team": "DAL",
+          "ovr": 75
+        }
+      ],
+      "tracked": [
+        {
+          "name": "Darius Garland",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 38.4
+        },
+        {
+          "name": "Stephen Curry",
+          "to": "NYK",
+          "decided": true,
+          "askingM": 66.8
+        },
+        {
+          "name": "Cedric Coward",
+          "to": "NOP",
+          "decided": true,
+          "askingM": 41.7
+        },
+        {
+          "name": "Ivica Zubac",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 33.4
+        },
+        {
+          "name": "Tyrese Haliburton",
+          "to": "GSW",
+          "decided": true,
+          "askingM": 68
+        },
+        {
+          "name": "Zach LaVine",
+          "to": "MEM",
+          "decided": true,
+          "askingM": 19.3
+        }
+      ]
+    },
+    {
+      "day": 28,
+      "phxPayrollM": 123,
+      "capSpaceM": 108.4,
+      "holdsM": 13.4,
+      "reservedM": 0,
+      "effSpaceM": 95,
+      "floorGapM": 85.3,
+      "floorGapExReservedM": 85.3,
+      "unsigned": 469,
+      "phxOffersToday": 5,
+      "dayOffers": [
+        {
+          "player": "傑馮·卡特",
+          "ovr": 74,
+          "firstYearM": 4.2,
+          "askingM": 3.3,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "克里斯·米道頓",
+          "ovr": 74,
+          "firstYearM": 4.2,
+          "askingM": 3.3,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "蓋瑞·裴頓二世",
+          "ovr": 74,
+          "firstYearM": 4.2,
+          "askingM": 3.3,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "史蒂芬·亞當斯",
+          "ovr": 74,
+          "firstYearM": 4.2,
+          "askingM": 3.3,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "克林特·卡佩拉",
+          "ovr": 74,
+          "firstYearM": 4.2,
+          "askingM": 3.3,
+          "premium": "YES",
+          "exception": "capSpace"
+        }
+      ],
+      "signedToday": [
+        {
+          "player": "克里斯·米道頓",
+          "team": "POR",
+          "ovr": 74
+        },
+        {
+          "player": "蓋瑞·裴頓二世",
+          "team": "DEN",
+          "ovr": 74
+        },
+        {
+          "player": "史蒂芬·亞當斯",
+          "team": "DEN",
+          "ovr": 74
+        }
+      ],
+      "tracked": [
+        {
+          "name": "Darius Garland",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 38.4
+        },
+        {
+          "name": "Stephen Curry",
+          "to": "NYK",
+          "decided": true,
+          "askingM": 66.8
+        },
+        {
+          "name": "Cedric Coward",
+          "to": "NOP",
+          "decided": true,
+          "askingM": 41.7
+        },
+        {
+          "name": "Ivica Zubac",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 33.4
+        },
+        {
+          "name": "Tyrese Haliburton",
+          "to": "GSW",
+          "decided": true,
+          "askingM": 68
+        },
+        {
+          "name": "Zach LaVine",
+          "to": "MEM",
+          "decided": true,
+          "askingM": 19.3
+        }
+      ]
+    },
+    {
+      "day": 29,
+      "phxPayrollM": 123,
+      "capSpaceM": 108.4,
+      "holdsM": 13.4,
+      "reservedM": 8.5,
+      "effSpaceM": 86.5,
+      "floorGapM": 85.3,
+      "floorGapExReservedM": 76.8,
+      "unsigned": 464,
+      "phxOffersToday": 5,
+      "dayOffers": [
+        {
+          "player": "喬丹·普爾",
+          "ovr": 74,
+          "firstYearM": 4.2,
+          "askingM": 3.3,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "迪安德瑞·喬丹",
+          "ovr": 74,
+          "firstYearM": 4.2,
+          "askingM": 3.3,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "特倫登·沃特福德",
+          "ovr": 74,
+          "firstYearM": 4.2,
+          "askingM": 3.3,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "班·西蒙斯",
+          "ovr": 74,
+          "firstYearM": 4.2,
+          "askingM": 3.3,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "約什·歐科吉",
+          "ovr": 74,
+          "firstYearM": 4.2,
+          "askingM": 3.3,
+          "premium": "YES",
+          "exception": "capSpace"
+        }
+      ],
+      "signedToday": [
+        {
+          "player": "傑馮·卡特",
+          "team": "MEM",
+          "ovr": 74
+        },
+        {
+          "player": "克林特·卡佩拉",
+          "team": "DEN",
+          "ovr": 74
+        },
+        {
+          "player": "喬丹·普爾",
+          "team": "DET",
+          "ovr": 74
+        },
+        {
+          "player": "迪安德瑞·喬丹",
+          "team": "POR",
+          "ovr": 74
+        },
+        {
+          "player": "班·西蒙斯",
+          "team": "DEN",
+          "ovr": 74
+        }
+      ],
+      "tracked": [
+        {
+          "name": "Darius Garland",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 38.4
+        },
+        {
+          "name": "Stephen Curry",
+          "to": "NYK",
+          "decided": true,
+          "askingM": 66.8
+        },
+        {
+          "name": "Cedric Coward",
+          "to": "NOP",
+          "decided": true,
+          "askingM": 41.7
+        },
+        {
+          "name": "Ivica Zubac",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 33.4
+        },
+        {
+          "name": "Tyrese Haliburton",
+          "to": "GSW",
+          "decided": true,
+          "askingM": 68
+        },
+        {
+          "name": "Zach LaVine",
+          "to": "MEM",
+          "decided": true,
+          "askingM": 19.3
+        }
+      ]
+    },
+    {
+      "day": 30,
+      "phxPayrollM": 123,
+      "capSpaceM": 108.4,
+      "holdsM": 13.4,
+      "reservedM": 8.5,
+      "effSpaceM": 86.5,
+      "floorGapM": 85.3,
+      "floorGapExReservedM": 76.8,
+      "unsigned": 457,
+      "phxOffersToday": 5,
+      "dayOffers": [
+        {
+          "player": "卡姆·湯瑪斯",
+          "ovr": 74,
+          "firstYearM": 4.2,
+          "askingM": 3.3,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "基昂·艾利斯",
+          "ovr": 74,
+          "firstYearM": 3.9,
+          "askingM": 3,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "喬許·米諾特",
+          "ovr": 74,
+          "firstYearM": 3.9,
+          "askingM": 3,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "A·J·格林",
+          "ovr": 74,
+          "firstYearM": 3.9,
+          "askingM": 3,
+          "premium": "YES",
+          "exception": "capSpace"
+        },
+        {
+          "player": "班尼迪克特·馬圖林",
+          "ovr": 74,
+          "firstYearM": 3.9,
+          "askingM": 3,
+          "premium": "YES",
+          "exception": "capSpace"
+        }
+      ],
+      "signedToday": [
+        {
+          "player": "特倫登·沃特福德",
+          "team": "DEN",
+          "ovr": 74
+        },
+        {
+          "player": "約什·歐科吉",
+          "team": "DEN",
+          "ovr": 74
+        },
+        {
+          "player": "卡姆·湯瑪斯",
+          "team": "PHX",
+          "ovr": 74
+        },
+        {
+          "player": "基昂·艾利斯",
+          "team": "DEN",
+          "ovr": 74
+        },
+        {
+          "player": "喬許·米諾特",
+          "team": "DEN",
+          "ovr": 74
+        },
+        {
+          "player": "A·J·格林",
+          "team": "DEN",
+          "ovr": 74
+        },
+        {
+          "player": "班尼迪克特·馬圖林",
+          "team": "DEN",
+          "ovr": 74
+        }
+      ],
+      "tracked": [
+        {
+          "name": "Darius Garland",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 38.4
+        },
+        {
+          "name": "Stephen Curry",
+          "to": "NYK",
+          "decided": true,
+          "askingM": 66.8
+        },
+        {
+          "name": "Cedric Coward",
+          "to": "NOP",
+          "decided": true,
+          "askingM": 41.7
+        },
+        {
+          "name": "Ivica Zubac",
+          "to": "SAC",
+          "decided": true,
+          "askingM": 33.4
+        },
+        {
+          "name": "Tyrese Haliburton",
+          "to": "GSW",
+          "decided": true,
+          "askingM": 68
+        },
+        {
+          "name": "Zach LaVine",
+          "to": "MEM",
+          "decided": true,
+          "askingM": 19.3
+        }
+      ]
+    }
+  ]
+}

@@ -277,7 +277,7 @@ export function renderTenSeasonTables(data: TenSeasonResults): string {
     lines.push(`10 季合計：逐日名單違規 ${aggregate.rosterDailyViolationDays10Seasons ?? 0} 天／${aggregate.rosterDailyViolations10Seasons ?? 0} 項；總違規 ${aggregate.totalViolations ?? 0} 項；最後一季存檔 ${aggregate.saveMBLastSeason ?? '—'} MB。`);
     if (aggregate.saveBreakdownMB) {
       lines.push('');
-      lines.push('存檔拆解（最後一季，各陣列 JSON 大小）：');
+      lines.push('存檔拆解（最後一季，未壓縮口徑的各陣列 JSON 大小；實際存檔已壓縮，見上）：');
       lines.push('');
       lines.push('| 部分 | MB |');
       lines.push('| --- | --- |');
@@ -287,7 +287,7 @@ export function renderTenSeasonTables(data: TenSeasonResults): string {
       const biggest = Object.entries(aggregate.saveBreakdownMB).sort((a, b) => b[1] - a[1])[0];
       if (biggest) {
         lines.push('');
-        lines.push(`最大部分為 ${biggest[0]}（${biggest[1]} MB）。壓縮方向：舊選秀班只保留被選中的球員與摘要（league.prospects 已在選秀後清空；draftHistory 只存估計值與夏季聯賽場均）；若日後超過 10 MB，優先壓縮 players（合約快照）與 archivedGames。`);
+        lines.push(`最大部分為 ${biggest[0]}（${biggest[1]} MB，未壓縮口徑）。階段 6b 已實施存檔壓縮（見 rollover.ts）：archivedGames 與 seasonHistory.playerSeasons 改緊湊陣列、各節比分只留近 2 季、history／transactions 只留近 3 季＋歷年冠軍／交易、舊選秀班夏季聯賽只留被選中者、draftPicks 不重複寫出；最後一季實際存檔 ${aggregate.saveMBLastSeason ?? '—'} MB（未壓縮 10.25 MB）。`);
       }
     }
   }

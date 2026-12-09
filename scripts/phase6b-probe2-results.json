@@ -1,0 +1,1572 @@
+{
+  "season": 2030,
+  "preOffseasonPhx": {
+    "payrollM": 202.6,
+    "roster": [
+      {
+        "name": "達瑞斯·賈蘭德",
+        "ovr": 84,
+        "salM": 53.8,
+        "yearsLeft": 1
+      },
+      {
+        "name": "阿約·多森穆",
+        "ovr": 85,
+        "salM": 53.8,
+        "yearsLeft": 2
+      },
+      {
+        "name": "崔·楊",
+        "ovr": 85,
+        "salM": 51.1,
+        "yearsLeft": 2
+      },
+      {
+        "name": "傑登·艾倫",
+        "ovr": 64,
+        "salM": 18.2,
+        "yearsLeft": 3
+      },
+      {
+        "name": "迪安德瑞·摩根",
+        "ovr": 67,
+        "salM": 8.6,
+        "yearsLeft": 2
+      },
+      {
+        "name": "柯比·桑德斯",
+        "ovr": 75,
+        "salM": 5.8,
+        "yearsLeft": 1
+      },
+      {
+        "name": "奧利維耶-馬克桑斯·普羅斯珀",
+        "ovr": 75,
+        "salM": 5.8,
+        "yearsLeft": 1
+      },
+      {
+        "name": "莫雷茲·強森",
+        "ovr": 76,
+        "salM": 3.6,
+        "yearsLeft": 1
+      },
+      {
+        "name": "布魯斯·布蘭奇三世",
+        "ovr": 63,
+        "salM": 3.3,
+        "yearsLeft": 0
+      },
+      {
+        "name": "傑森·克羅二世",
+        "ovr": 64,
+        "salM": 3.3,
+        "yearsLeft": 0
+      },
+      {
+        "name": "崔斯坦·安德森",
+        "ovr": 63,
+        "salM": 3.3,
+        "yearsLeft": 0
+      },
+      {
+        "name": "馬奎斯·安德森",
+        "ovr": 63,
+        "salM": 3.2,
+        "yearsLeft": 0
+      },
+      {
+        "name": "伊森·萊特",
+        "ovr": 63,
+        "salM": 3.2,
+        "yearsLeft": 0
+      },
+      {
+        "name": "基昂·霍爾",
+        "ovr": 64,
+        "salM": 2.9,
+        "yearsLeft": 0
+      },
+      {
+        "name": "迪安德瑞·傑克森",
+        "ovr": 60,
+        "salM": 1.9,
+        "yearsLeft": 1
+      }
+    ]
+  },
+  "postOffseason": {
+    "phxPayrollM": 208.2,
+    "phxCapSpaceM": 23.1,
+    "phxHoldsM": 13.4,
+    "phxRosterCount": 15,
+    "phxOffersMade": 128,
+    "phxOffers": [
+      {
+        "player": "史蒂芬·柯瑞",
+        "ovr": 95,
+        "firstYearM": 81,
+        "exception": "capSpace"
+      },
+      {
+        "player": "泰瑞斯·哈利伯頓",
+        "ovr": 90,
+        "firstYearM": 21.1,
+        "exception": "fullMLE"
+      },
+      {
+        "player": "塞德里克·考沃德",
+        "ovr": 85,
+        "firstYearM": 54.3,
+        "exception": "capSpace"
+      },
+      {
+        "player": "達瑞斯·賈蘭德",
+        "ovr": 84,
+        "firstYearM": 49.9,
+        "exception": "capSpace"
+      },
+      {
+        "player": "小麥可·波特",
+        "ovr": 84,
+        "firstYearM": 21.1,
+        "exception": "fullMLE"
+      },
+      {
+        "player": "伊維察·祖巴茨",
+        "ovr": 84,
+        "firstYearM": 43.4,
+        "exception": "capSpace"
+      },
+      {
+        "player": "亞克塞爾·倫德博格",
+        "ovr": 83,
+        "firstYearM": 32.5,
+        "exception": "capSpace"
+      },
+      {
+        "player": "札克·拉文",
+        "ovr": 83,
+        "firstYearM": 5.4,
+        "exception": "minimum"
+      },
+      {
+        "player": "布蘭丁·波傑姆斯基",
+        "ovr": 81,
+        "firstYearM": 32.5,
+        "exception": "capSpace"
+      },
+      {
+        "player": "德章泰·莫瑞",
+        "ovr": 81,
+        "firstYearM": 24.4,
+        "exception": "capSpace"
+      },
+      {
+        "player": "狄倫·布魯克斯",
+        "ovr": 81,
+        "firstYearM": 18.7,
+        "exception": "fullMLE"
+      },
+      {
+        "player": "札克·艾迪",
+        "ovr": 80,
+        "firstYearM": 5.6,
+        "exception": "capSpace"
+      },
+      {
+        "player": "培頓·普理查",
+        "ovr": 80,
+        "firstYearM": 5.4,
+        "exception": "minimum"
+      },
+      {
+        "player": "戴隆·夏普",
+        "ovr": 79,
+        "firstYearM": 5.4,
+        "exception": "minimum"
+      },
+      {
+        "player": "尼克·克拉克斯頓",
+        "ovr": 79,
+        "firstYearM": 5.4,
+        "exception": "minimum"
+      },
+      {
+        "player": "馬利克·蒙克",
+        "ovr": 78,
+        "firstYearM": 5.4,
+        "exception": "minimum"
+      },
+      {
+        "player": "小凱利·烏布雷",
+        "ovr": 78,
+        "firstYearM": 5.4,
+        "exception": "minimum"
+      },
+      {
+        "player": "葉戈爾·德明",
+        "ovr": 77,
+        "firstYearM": 8.9,
+        "exception": "capSpace"
+      },
+      {
+        "player": "艾倫·葛瑞夫斯",
+        "ovr": 77,
+        "firstYearM": 8.9,
+        "exception": "capSpace"
+      },
+      {
+        "player": "GG·傑克森",
+        "ovr": 77,
+        "firstYearM": 8.9,
+        "exception": "capSpace"
+      },
+      {
+        "player": "賈邁爾·謝德",
+        "ovr": 77,
+        "firstYearM": 8.5,
+        "exception": "capSpace"
+      },
+      {
+        "player": "以賽亞·傑克森",
+        "ovr": 77,
+        "firstYearM": 5.4,
+        "exception": "minimum"
+      },
+      {
+        "player": "傑克·拉拉維亞",
+        "ovr": 77,
+        "firstYearM": 8.5,
+        "exception": "capSpace"
+      },
+      {
+        "player": "札伊爾·威廉斯",
+        "ovr": 77,
+        "firstYearM": 5.4,
+        "exception": "minimum"
+      },
+      {
+        "player": "盧·多特",
+        "ovr": 77,
+        "firstYearM": 7.7,
+        "exception": "capSpace"
+      },
+      {
+        "player": "亞倫·奈史密斯",
+        "ovr": 77,
+        "firstYearM": 7.7,
+        "exception": "capSpace"
+      },
+      {
+        "player": "麥爾斯·麥克布萊德",
+        "ovr": 77,
+        "firstYearM": 5.9,
+        "exception": "fullMLE"
+      },
+      {
+        "player": "桑德羅·馬穆凱拉什維利",
+        "ovr": 77,
+        "firstYearM": 7.7,
+        "exception": "capSpace"
+      },
+      {
+        "player": "柯林·塞克斯頓",
+        "ovr": 77,
+        "firstYearM": 5.4,
+        "exception": "minimum"
+      },
+      {
+        "player": "喬丹·古德溫",
+        "ovr": 77,
+        "firstYearM": 7.4,
+        "exception": "capSpace"
+      },
+      {
+        "player": "凱爾登·強森",
+        "ovr": 77,
+        "firstYearM": 5.4,
+        "exception": "minimum"
+      },
+      {
+        "player": "迪恩·韋德",
+        "ovr": 77,
+        "firstYearM": 5.4,
+        "exception": "minimum"
+      },
+      {
+        "player": "迪安東尼·梅爾頓",
+        "ovr": 77,
+        "firstYearM": 5.4,
+        "exception": "minimum"
+      },
+      {
+        "player": "馬提斯·塞布爾",
+        "ovr": 77,
+        "firstYearM": 6.6,
+        "exception": "capSpace"
+      },
+      {
+        "player": "迪安德瑞·杭特",
+        "ovr": 77,
+        "firstYearM": 6.6,
+        "exception": "capSpace"
+      },
+      {
+        "player": "德瑪爾·迪羅臣",
+        "ovr": 77,
+        "firstYearM": 5.7,
+        "exception": "capSpace"
+      },
+      {
+        "player": "馬可仕·史瑪特",
+        "ovr": 77,
+        "firstYearM": 5.7,
+        "exception": "capSpace"
+      },
+      {
+        "player": "麥克斯·史特魯斯",
+        "ovr": 77,
+        "firstYearM": 5.7,
+        "exception": "capSpace"
+      },
+      {
+        "player": "克里斯·鄧恩",
+        "ovr": 77,
+        "firstYearM": 5.7,
+        "exception": "capSpace"
+      },
+      {
+        "player": "泰瑞斯·普羅克特",
+        "ovr": 76,
+        "firstYearM": 8.2,
+        "exception": "capSpace"
+      },
+      {
+        "player": "卡斯帕拉斯·亞庫喬尼斯",
+        "ovr": 76,
+        "firstYearM": 8.2,
+        "exception": "capSpace"
+      },
+      {
+        "player": "比拉爾·庫利巴利",
+        "ovr": 76,
+        "firstYearM": 8.2,
+        "exception": "capSpace"
+      },
+      {
+        "player": "崔·強森",
+        "ovr": 76,
+        "firstYearM": 8.2,
+        "exception": "capSpace"
+      },
+      {
+        "player": "莫雷茲·強森",
+        "ovr": 76,
+        "firstYearM": 8.2,
+        "exception": "capSpace"
+      },
+      {
+        "player": "班奈特·史特茲",
+        "ovr": 76,
+        "firstYearM": 7.9,
+        "exception": "capSpace"
+      },
+      {
+        "player": "卡曼·馬魯阿奇",
+        "ovr": 76,
+        "firstYearM": 7.9,
+        "exception": "capSpace"
+      },
+      {
+        "player": "泰勒·科萊克",
+        "ovr": 76,
+        "firstYearM": 7.5,
+        "exception": "capSpace"
+      },
+      {
+        "player": "多明尼克·巴洛",
+        "ovr": 76,
+        "firstYearM": 7.3,
+        "exception": "capSpace"
+      },
+      {
+        "player": "賈巴里·沃克",
+        "ovr": 76,
+        "firstYearM": 7.3,
+        "exception": "capSpace"
+      },
+      {
+        "player": "阿登·博納",
+        "ovr": 76,
+        "firstYearM": 7.3,
+        "exception": "capSpace"
+      },
+      {
+        "player": "特雷馮·布拉澤爾",
+        "ovr": 76,
+        "firstYearM": 7.3,
+        "exception": "capSpace"
+      },
+      {
+        "player": "摩西·穆迪",
+        "ovr": 76,
+        "firstYearM": 7.3,
+        "exception": "capSpace"
+      },
+      {
+        "player": "查爾斯·巴塞",
+        "ovr": 76,
+        "firstYearM": 7.3,
+        "exception": "capSpace"
+      },
+      {
+        "player": "史考蒂·皮朋二世",
+        "ovr": 76,
+        "firstYearM": 7.1,
+        "exception": "capSpace"
+      },
+      {
+        "player": "沃爾特·克萊頓",
+        "ovr": 76,
+        "firstYearM": 7.1,
+        "exception": "capSpace"
+      },
+      {
+        "player": "賈馮·斯莫爾",
+        "ovr": 76,
+        "firstYearM": 7.1,
+        "exception": "capSpace"
+      },
+      {
+        "player": "馬文·貝格利三世",
+        "ovr": 76,
+        "firstYearM": 6.2,
+        "exception": "capSpace"
+      },
+      {
+        "player": "赫伯特·瓊斯",
+        "ovr": 76,
+        "firstYearM": 6.2,
+        "exception": "capSpace"
+      },
+      {
+        "player": "莫里茲·華格納",
+        "ovr": 76,
+        "firstYearM": 5.4,
+        "exception": "capSpace"
+      },
+      {
+        "player": "傑·哈夫",
+        "ovr": 76,
+        "firstYearM": 5.4,
+        "exception": "capSpace"
+      },
+      {
+        "player": "麥克·康利",
+        "ovr": 76,
+        "firstYearM": 4.8,
+        "exception": "capSpace"
+      },
+      {
+        "player": "丹尼斯·施洛德",
+        "ovr": 76,
+        "firstYearM": 4.8,
+        "exception": "capSpace"
+      },
+      {
+        "player": "山姆·梅里爾",
+        "ovr": 76,
+        "firstYearM": 4.8,
+        "exception": "capSpace"
+      },
+      {
+        "player": "賈馮特·格林",
+        "ovr": 76,
+        "firstYearM": 4.6,
+        "exception": "capSpace"
+      },
+      {
+        "player": "卡里斯·勒佛特",
+        "ovr": 76,
+        "firstYearM": 4.6,
+        "exception": "capSpace"
+      },
+      {
+        "player": "喬丹·克拉克森",
+        "ovr": 76,
+        "firstYearM": 4.6,
+        "exception": "capSpace"
+      },
+      {
+        "player": "艾爾·霍弗德",
+        "ovr": 76,
+        "firstYearM": 4.6,
+        "exception": "capSpace"
+      },
+      {
+        "player": "波格丹·波格達諾維奇",
+        "ovr": 76,
+        "firstYearM": 4.6,
+        "exception": "capSpace"
+      },
+      {
+        "player": "布萊德利·畢爾",
+        "ovr": 76,
+        "firstYearM": 4.5,
+        "exception": "capSpace"
+      },
+      {
+        "player": "特雷·萊爾斯",
+        "ovr": 76,
+        "firstYearM": 4.5,
+        "exception": "capSpace"
+      },
+      {
+        "player": "肯里奇·威廉斯",
+        "ovr": 76,
+        "firstYearM": 4.5,
+        "exception": "capSpace"
+      },
+      {
+        "player": "盧克·柯奈特",
+        "ovr": 76,
+        "firstYearM": 4.5,
+        "exception": "capSpace"
+      },
+      {
+        "player": "哈里森·巴恩斯",
+        "ovr": 76,
+        "firstYearM": 4.5,
+        "exception": "capSpace"
+      },
+      {
+        "player": "金斯頓·弗萊明斯",
+        "ovr": 75,
+        "firstYearM": 6.7,
+        "exception": "capSpace"
+      },
+      {
+        "player": "奈特·阿門特",
+        "ovr": 75,
+        "firstYearM": 6.7,
+        "exception": "capSpace"
+      },
+      {
+        "player": "雨果·岡薩雷斯",
+        "ovr": 75,
+        "firstYearM": 6.4,
+        "exception": "capSpace"
+      },
+      {
+        "player": "諾亞·克洛尼",
+        "ovr": 75,
+        "firstYearM": 6.4,
+        "exception": "capSpace"
+      },
+      {
+        "player": "丹尼·沃爾夫",
+        "ovr": 75,
+        "firstYearM": 6.4,
+        "exception": "capSpace"
+      },
+      {
+        "player": "葛雷迪·迪克",
+        "ovr": 75,
+        "firstYearM": 6.3,
+        "exception": "capSpace"
+      },
+      {
+        "player": "泰勒·亨德里克斯",
+        "ovr": 75,
+        "firstYearM": 6.3,
+        "exception": "capSpace"
+      },
+      {
+        "player": "伊夫·米西",
+        "ovr": 75,
+        "firstYearM": 6.3,
+        "exception": "capSpace"
+      },
+      {
+        "player": "史庫特·韓德森",
+        "ovr": 75,
+        "firstYearM": 6.3,
+        "exception": "capSpace"
+      },
+      {
+        "player": "西迪·西索科",
+        "ovr": 75,
+        "firstYearM": 6.3,
+        "exception": "capSpace"
+      },
+      {
+        "player": "卡特·布萊恩",
+        "ovr": 75,
+        "firstYearM": 6.3,
+        "exception": "capSpace"
+      },
+      {
+        "player": "凱爾·菲利波夫斯基",
+        "ovr": 75,
+        "firstYearM": 6.3,
+        "exception": "capSpace"
+      },
+      {
+        "player": "艾薩克·奧科羅",
+        "ovr": 75,
+        "firstYearM": 6,
+        "exception": "capSpace"
+      },
+      {
+        "player": "賈米森·巴特爾",
+        "ovr": 75,
+        "firstYearM": 6,
+        "exception": "capSpace"
+      },
+      {
+        "player": "朱利安·史卓瑟",
+        "ovr": 75,
+        "firstYearM": 6,
+        "exception": "capSpace"
+      },
+      {
+        "player": "威爾·理查",
+        "ovr": 75,
+        "firstYearM": 6,
+        "exception": "capSpace"
+      },
+      {
+        "player": "柯比·桑德斯",
+        "ovr": 75,
+        "firstYearM": 6,
+        "exception": "capSpace"
+      },
+      {
+        "player": "瑞安·鄧恩",
+        "ovr": 75,
+        "firstYearM": 6,
+        "exception": "capSpace"
+      },
+      {
+        "player": "迪倫·卡德威爾",
+        "ovr": 75,
+        "firstYearM": 6,
+        "exception": "capSpace"
+      },
+      {
+        "player": "柯瑞·基斯珀特",
+        "ovr": 75,
+        "firstYearM": 5.4,
+        "exception": "capSpace"
+      },
+      {
+        "player": "格蘭特·威廉斯",
+        "ovr": 75,
+        "firstYearM": 5.4,
+        "exception": "capSpace"
+      },
+      {
+        "player": "戈加·比塔澤",
+        "ovr": 75,
+        "firstYearM": 5.4,
+        "exception": "capSpace"
+      },
+      {
+        "player": "賈瑞德·范德比爾特",
+        "ovr": 75,
+        "firstYearM": 5.4,
+        "exception": "capSpace"
+      },
+      {
+        "player": "克里斯·莫瑞",
+        "ovr": 75,
+        "firstYearM": 5.4,
+        "exception": "capSpace"
+      },
+      {
+        "player": "泰倫斯·曼恩",
+        "ovr": 75,
+        "firstYearM": 4.6,
+        "exception": "capSpace"
+      },
+      {
+        "player": "湯瑪斯·布萊恩",
+        "ovr": 75,
+        "firstYearM": 4.6,
+        "exception": "capSpace"
+      },
+      {
+        "player": "昆頓·傑克森",
+        "ovr": 75,
+        "firstYearM": 4.6,
+        "exception": "capSpace"
+      },
+      {
+        "player": "莫·班巴",
+        "ovr": 75,
+        "firstYearM": 4.6,
+        "exception": "capSpace"
+      },
+      {
+        "player": "小提姆·哈德威",
+        "ovr": 75,
+        "firstYearM": 4.2,
+        "exception": "capSpace"
+      },
+      {
+        "player": "盧克·肯納德",
+        "ovr": 75,
+        "firstYearM": 4.2,
+        "exception": "capSpace"
+      },
+      {
+        "player": "派特·史賓塞",
+        "ovr": 75,
+        "firstYearM": 4.2,
+        "exception": "capSpace"
+      },
+      {
+        "player": "托瑞安·普林斯",
+        "ovr": 74,
+        "firstYearM": 4.2,
+        "exception": "capSpace"
+      },
+      {
+        "player": "小蓋瑞·崔蘭特",
+        "ovr": 74,
+        "firstYearM": 4.2,
+        "exception": "capSpace"
+      },
+      {
+        "player": "克里斯·米道頓",
+        "ovr": 74,
+        "firstYearM": 4.2,
+        "exception": "capSpace"
+      },
+      {
+        "player": "蓋瑞·裴頓二世",
+        "ovr": 74,
+        "firstYearM": 4.2,
+        "exception": "capSpace"
+      },
+      {
+        "player": "史蒂芬·亞當斯",
+        "ovr": 74,
+        "firstYearM": 4.2,
+        "exception": "capSpace"
+      },
+      {
+        "player": "克林特·卡佩拉",
+        "ovr": 74,
+        "firstYearM": 4.2,
+        "exception": "capSpace"
+      },
+      {
+        "player": "喬丹·普爾",
+        "ovr": 74,
+        "firstYearM": 4.2,
+        "exception": "capSpace"
+      },
+      {
+        "player": "迪安德瑞·喬丹",
+        "ovr": 74,
+        "firstYearM": 4.2,
+        "exception": "capSpace"
+      },
+      {
+        "player": "特倫登·沃特福德",
+        "ovr": 74,
+        "firstYearM": 4.2,
+        "exception": "capSpace"
+      },
+      {
+        "player": "班·西蒙斯",
+        "ovr": 74,
+        "firstYearM": 4.2,
+        "exception": "capSpace"
+      },
+      {
+        "player": "約什·歐科吉",
+        "ovr": 74,
+        "firstYearM": 4.2,
+        "exception": "capSpace"
+      },
+      {
+        "player": "卡姆·湯瑪斯",
+        "ovr": 74,
+        "firstYearM": 4.2,
+        "exception": "capSpace"
+      },
+      {
+        "player": "班尼迪克特·馬圖林",
+        "ovr": 74,
+        "firstYearM": 3.9,
+        "exception": "capSpace"
+      },
+      {
+        "player": "馬拉基·米勒",
+        "ovr": 60,
+        "firstYearM": 3.1,
+        "exception": "minimum"
+      },
+      {
+        "player": "拉沙德·湯瑪斯",
+        "ovr": 60,
+        "firstYearM": 3.1,
+        "exception": "minimum"
+      },
+      {
+        "player": "馬奎斯·亞當斯",
+        "ovr": 60,
+        "firstYearM": 3.1,
+        "exception": "minimum"
+      },
+      {
+        "player": "傑登·威廉斯",
+        "ovr": 60,
+        "firstYearM": 1.9,
+        "exception": "minimum"
+      },
+      {
+        "player": "達瑞斯·安德森",
+        "ovr": 60,
+        "firstYearM": 1.9,
+        "exception": "minimum"
+      },
+      {
+        "player": "達瑞斯·格林",
+        "ovr": 60,
+        "firstYearM": 1.9,
+        "exception": "minimum"
+      },
+      {
+        "player": "傑倫·哈里斯",
+        "ovr": 60,
+        "firstYearM": 1.9,
+        "exception": "minimum"
+      },
+      {
+        "player": "但丁·庫克",
+        "ovr": 73,
+        "firstYearM": 3.6,
+        "exception": "minimum"
+      },
+      {
+        "player": "昆汀·摩根",
+        "ovr": 71,
+        "firstYearM": 3.6,
+        "exception": "minimum"
+      },
+      {
+        "player": "迪安德瑞·亞當斯",
+        "ovr": 71,
+        "firstYearM": 3.4,
+        "exception": "minimum"
+      },
+      {
+        "player": "布萊斯·麥高文斯",
+        "ovr": 74,
+        "firstYearM": 3,
+        "exception": "capSpace"
+      }
+    ],
+    "holdsDetail": [
+      {
+        "name": "馬奎斯·安德森",
+        "holdM": 1.6
+      },
+      {
+        "name": "伊森·萊特",
+        "holdM": 1.6
+      },
+      {
+        "name": "基昂·霍爾",
+        "holdM": 1.6
+      },
+      {
+        "name": "迪安德瑞·傑克森",
+        "holdM": 1.6
+      }
+    ],
+    "shortfall": [
+      {
+        "teamId": "MEM",
+        "total": 595024,
+        "entries": [
+          {
+            "playerId": "IND-tj-mcconnell",
+            "amount": 28573
+          },
+          {
+            "playerId": "DEN-julian-strawther",
+            "amount": 19880
+          },
+          {
+            "playerId": "GSW-will-richard",
+            "amount": 19880
+          },
+          {
+            "playerId": "LAC-kobe-sanders",
+            "amount": 19880
+          },
+          {
+            "playerId": "MEM-cameron-boozer",
+            "amount": 173825
+          },
+          {
+            "playerId": "PHX-ryan-dunn",
+            "amount": 19880
+          },
+          {
+            "playerId": "POR-scoot-henderson",
+            "amount": 20874
+          },
+          {
+            "playerId": "POR-sidy-cissoko",
+            "amount": 20874
+          },
+          {
+            "playerId": "SAC-zach-lavine",
+            "amount": 64498
+          },
+          {
+            "playerId": "SAC-dylan-cardwell",
+            "amount": 19880
+          },
+          {
+            "playerId": "SAS-carter-bryant",
+            "amount": 20874
+          },
+          {
+            "playerId": "UTA-kyle-filipowski",
+            "amount": 20874
+          },
+          {
+            "playerId": "p-draft-2030-gen-9",
+            "amount": 44448
+          },
+          {
+            "playerId": "p-draft-2031-gen-2",
+            "amount": 55481
+          },
+          {
+            "playerId": "p-draft-2031-gen-4",
+            "amount": 45303
+          }
+        ]
+      },
+      {
+        "teamId": "PHX",
+        "total": 50684253,
+        "entries": [
+          {
+            "playerId": "WAS-trae-young",
+            "amount": 16427581
+          },
+          {
+            "playerId": "MIN-ayo-dosunmu",
+            "amount": 17292190
+          },
+          {
+            "playerId": "NOP-bryce-mcgowens",
+            "amount": 954137
+          },
+          {
+            "playerId": "UTA-cam-thomas",
+            "amount": 1364341
+          },
+          {
+            "playerId": "p-draft-2028-gen-9",
+            "amount": 1144977
+          },
+          {
+            "playerId": "p-draft-2028-gen-8",
+            "amount": 1144977
+          },
+          {
+            "playerId": "p-draft-2029-gen-5",
+            "amount": 1105085
+          },
+          {
+            "playerId": "p-draft-2030-gen-24",
+            "amount": 5842636
+          },
+          {
+            "playerId": "p-draft-2030-gen-65",
+            "amount": 986051
+          },
+          {
+            "playerId": "p-draft-2030-gen-63",
+            "amount": 986051
+          },
+          {
+            "playerId": "p-draft-2030-gen-45",
+            "amount": 986051
+          },
+          {
+            "playerId": "p-draft-2031-gen-62",
+            "amount": 612542
+          },
+          {
+            "playerId": "p-draft-2031-gen-61",
+            "amount": 612542
+          },
+          {
+            "playerId": "p-draft-2031-gen-66",
+            "amount": 612542
+          },
+          {
+            "playerId": "p-draft-2031-gen-48",
+            "amount": 612550
+          }
+        ]
+      }
+    ],
+    "capM": 231,
+    "floorM": 208
+  },
+  "starCases": [
+    {
+      "name": "Trae Young",
+      "ovr": 85,
+      "to": "PHX",
+      "askingM": null,
+      "offers": [],
+      "decided": null
+    },
+    {
+      "name": "Ayo Dosunmu",
+      "ovr": 85,
+      "to": "PHX",
+      "askingM": null,
+      "offers": [],
+      "decided": null
+    }
+  ],
+  "unsigned70Count": 166,
+  "unsigned70": [
+    {
+      "name": "麥爾斯·透納",
+      "ovr": 77,
+      "age": 35,
+      "askingM": 5.4,
+      "origAskingM": 5.4,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 8,
+      "retries": 0,
+      "prevTeam": null
+    },
+    {
+      "name": "尼古拉·武切維奇",
+      "ovr": 77,
+      "age": 40,
+      "askingM": 5.4,
+      "origAskingM": 5.4,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 5,
+      "retries": 0,
+      "prevTeam": null
+    },
+    {
+      "name": "肯塔維奧斯·考德威爾-波普",
+      "ovr": 77,
+      "age": 38,
+      "askingM": 5.4,
+      "origAskingM": 5.4,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 9,
+      "retries": 0,
+      "prevTeam": null
+    },
+    {
+      "name": "奧索·伊戈達羅",
+      "ovr": 77,
+      "age": 29,
+      "askingM": 7.6,
+      "origAskingM": 7.6,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 7,
+      "retries": 0,
+      "prevTeam": null
+    },
+    {
+      "name": "基根·莫瑞",
+      "ovr": 77,
+      "age": 31,
+      "askingM": 6.9,
+      "origAskingM": 6.9,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 8,
+      "retries": 0,
+      "prevTeam": null
+    },
+    {
+      "name": "何塞·阿瓦拉多",
+      "ovr": 77,
+      "age": 33,
+      "askingM": 6,
+      "origAskingM": 6,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 4,
+      "retries": 0,
+      "prevTeam": null
+    },
+    {
+      "name": "安德烈·卓蒙德",
+      "ovr": 77,
+      "age": 38,
+      "askingM": 5.4,
+      "origAskingM": 5.4,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 4,
+      "retries": 0,
+      "prevTeam": null
+    },
+    {
+      "name": "賈斯汀·尚帕尼",
+      "ovr": 76,
+      "age": 30,
+      "askingM": 7.6,
+      "origAskingM": 7.6,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 10,
+      "retries": 0,
+      "prevTeam": null
+    },
+    {
+      "name": "迪安德烈·艾頓",
+      "ovr": 76,
+      "age": 33,
+      "askingM": 6,
+      "origAskingM": 6,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 10,
+      "retries": 0,
+      "prevTeam": null
+    },
+    {
+      "name": "小克里斯蒂安·安德森",
+      "ovr": 75,
+      "age": 25,
+      "askingM": 8,
+      "origAskingM": 8,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 6,
+      "retries": 0,
+      "prevTeam": null
+    },
+    {
+      "name": "羅恩·霍蘭德",
+      "ovr": 75,
+      "age": 26,
+      "askingM": 8,
+      "origAskingM": 8,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 8,
+      "retries": 0,
+      "prevTeam": null
+    },
+    {
+      "name": "傑倫·泰森",
+      "ovr": 75,
+      "age": 28,
+      "askingM": 7.6,
+      "origAskingM": 7.6,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 11,
+      "retries": 0,
+      "prevTeam": null
+    },
+    {
+      "name": "傑林·威廉斯",
+      "ovr": 75,
+      "age": 29,
+      "askingM": 7.6,
+      "origAskingM": 7.6,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 6,
+      "retries": 0,
+      "prevTeam": null
+    },
+    {
+      "name": "祖比·艾吉奧福",
+      "ovr": 74,
+      "age": 27,
+      "askingM": 2.8,
+      "origAskingM": 4.6,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 30,
+      "retries": 11,
+      "prevTeam": null
+    },
+    {
+      "name": "蒂賈尼·薩勞恩",
+      "ovr": 74,
+      "age": 26,
+      "askingM": 2.8,
+      "origAskingM": 4.6,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 30,
+      "retries": 11,
+      "prevTeam": null
+    },
+    {
+      "name": "諾亞·艾森格",
+      "ovr": 74,
+      "age": 24,
+      "askingM": 2.9,
+      "origAskingM": 4.8,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 30,
+      "retries": 13,
+      "prevTeam": null
+    },
+    {
+      "name": "倫納德·米勒",
+      "ovr": 74,
+      "age": 27,
+      "askingM": 3,
+      "origAskingM": 4.9,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 30,
+      "retries": 12,
+      "prevTeam": null
+    },
+    {
+      "name": "萊恩·康威爾",
+      "ovr": 74,
+      "age": 27,
+      "askingM": 2.8,
+      "origAskingM": 4.6,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 30,
+      "retries": 14,
+      "prevTeam": null
+    },
+    {
+      "name": "道爾頓·克內克特",
+      "ovr": 74,
+      "age": 30,
+      "askingM": 2.8,
+      "origAskingM": 4.6,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 30,
+      "retries": 13,
+      "prevTeam": null
+    },
+    {
+      "name": "賈斯汀·愛德華茲",
+      "ovr": 74,
+      "age": 27,
+      "askingM": 3,
+      "origAskingM": 4.9,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 30,
+      "retries": 12,
+      "prevTeam": null
+    },
+    {
+      "name": "巴布·卡林頓",
+      "ovr": 74,
+      "age": 26,
+      "askingM": 2.8,
+      "origAskingM": 4.6,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 30,
+      "retries": 12,
+      "prevTeam": null
+    },
+    {
+      "name": "威爾·萊利",
+      "ovr": 74,
+      "age": 25,
+      "askingM": 2.8,
+      "origAskingM": 4.6,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 30,
+      "retries": 14,
+      "prevTeam": null
+    },
+    {
+      "name": "喬丹·米勒",
+      "ovr": 74,
+      "age": 31,
+      "askingM": 3,
+      "origAskingM": 4.9,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 30,
+      "retries": 11,
+      "prevTeam": null
+    },
+    {
+      "name": "傑倫·克拉克",
+      "ovr": 74,
+      "age": 29,
+      "askingM": 3,
+      "origAskingM": 4.9,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 30,
+      "retries": 11,
+      "prevTeam": null
+    },
+    {
+      "name": "卡爾洛·馬特科維奇",
+      "ovr": 74,
+      "age": 30,
+      "askingM": 3,
+      "origAskingM": 4.9,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 30,
+      "retries": 11,
+      "prevTeam": null
+    },
+    {
+      "name": "尼克·克里夫德",
+      "ovr": 74,
+      "age": 29,
+      "askingM": 2.6,
+      "origAskingM": 4.4,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 30,
+      "retries": 11,
+      "prevTeam": null
+    },
+    {
+      "name": "A·J·格林",
+      "ovr": 74,
+      "age": 32,
+      "askingM": 4.9,
+      "origAskingM": 4.9,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 12,
+      "retries": 0,
+      "prevTeam": null
+    },
+    {
+      "name": "傑馮·卡特",
+      "ovr": 74,
+      "age": 36,
+      "askingM": 5.4,
+      "origAskingM": 5.4,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 12,
+      "retries": 0,
+      "prevTeam": null
+    },
+    {
+      "name": "多里安·芬尼-史密斯",
+      "ovr": 73,
+      "age": 38,
+      "askingM": 3.3,
+      "origAskingM": 5.4,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 30,
+      "retries": 11,
+      "prevTeam": null
+    },
+    {
+      "name": "阿薩·紐維爾",
+      "ovr": 73,
+      "age": 25,
+      "askingM": 2.8,
+      "origAskingM": 4.6,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 30,
+      "retries": 13,
+      "prevTeam": null
+    },
+    {
+      "name": "班·薩拉夫",
+      "ovr": 73,
+      "age": 25,
+      "askingM": 2.8,
+      "origAskingM": 4.6,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 30,
+      "retries": 11,
+      "prevTeam": null
+    },
+    {
+      "name": "羅伊斯·歐尼爾",
+      "ovr": 73,
+      "age": 38,
+      "askingM": 3.3,
+      "origAskingM": 5.4,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 30,
+      "retries": 12,
+      "prevTeam": null
+    },
+    {
+      "name": "漢尼斯·史坦巴赫",
+      "ovr": 73,
+      "age": 25,
+      "askingM": 2.8,
+      "origAskingM": 4.6,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 30,
+      "retries": 12,
+      "prevTeam": null
+    },
+    {
+      "name": "錫安·詹姆斯",
+      "ovr": 73,
+      "age": 28,
+      "askingM": 2.6,
+      "origAskingM": 4.4,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 30,
+      "retries": 12,
+      "prevTeam": null
+    },
+    {
+      "name": "班·謝潑德",
+      "ovr": 73,
+      "age": 30,
+      "askingM": 3,
+      "origAskingM": 4.9,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 30,
+      "retries": 10,
+      "prevTeam": null
+    },
+    {
+      "name": "柯比·布朗",
+      "ovr": 73,
+      "age": 31,
+      "askingM": 3,
+      "origAskingM": 4.9,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 30,
+      "retries": 12,
+      "prevTeam": null
+    },
+    {
+      "name": "尼古拉·約維奇",
+      "ovr": 73,
+      "age": 28,
+      "askingM": 3,
+      "origAskingM": 4.9,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 30,
+      "retries": 14,
+      "prevTeam": null
+    },
+    {
+      "name": "西蒙尼·馮泰奇奧",
+      "ovr": 73,
+      "age": 35,
+      "askingM": 3.3,
+      "origAskingM": 5.4,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 30,
+      "retries": 12,
+      "prevTeam": null
+    },
+    {
+      "name": "尼克·理查茲",
+      "ovr": 73,
+      "age": 33,
+      "askingM": 3.3,
+      "origAskingM": 5.4,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 30,
+      "retries": 11,
+      "prevTeam": null
+    },
+    {
+      "name": "麥倫·賈德納",
+      "ovr": 73,
+      "age": 30,
+      "askingM": 3.3,
+      "origAskingM": 5.4,
+      "offers": 0,
+      "bestOfferM": 0,
+      "bestOfferTeams": "",
+      "decisionDay": 30,
+      "retries": 12,
+      "prevTeam": null
+    }
+  ],
+  "unsigned70NoOffers": 166,
+  "unsigned70BestBelowAsking": 0
+}

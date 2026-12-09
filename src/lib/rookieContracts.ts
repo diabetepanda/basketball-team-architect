@@ -104,6 +104,10 @@ export function signRookieScale(
   if (!rosterHasRoom(league, player.teamId)) return null;
   const date = opts.date ?? league.season.currentDate;
   const salaries = rookieScaleSalaries(pick, seasonYear);
+  // 保障日：新秀級距合約沒有 1 月 10 日保障日（前 2 年全額保障，第 3、4 年
+  // 是球隊選項、10 月 31 日前決定），故不寫入 guaranteeDate；
+  // contractGuaranteeDate 對 rookieScale 回傳 null，視窗不顯示保障日
+  // （舊版以簽約季套預設值顯示 2028-01-10，是錯的通用日期，見 personnelUtil.ts）。
   const contract = buildContract({
     id: `contract-${player.id}-rookie-${seasonYear}`,
     playerId: player.id,
@@ -151,6 +155,9 @@ export function signSecondRound(
     minimumSalaryForSeason(0, seasonYear + i),
   );
   const guaranteed = salaries.map((_, i) => i === 0);
+  // 保障日：第 2 年非保障，該年保障日為第 2 年賽季的 1 月 10 日
+  // （例：2027 簽約 → 第 2 年是 2028-29 賽季 → 2029-01-10；不是簽約季的
+  // 翌年 1 月 10 日 2028-01-10）。寫入合約的絕對日期，顯示與死錢共用此值。
   const contract = buildContract({
     id: `contract-${player.id}-2nd-${seasonYear}`,
     playerId: player.id,
@@ -158,6 +165,7 @@ export function signSecondRound(
     type: 'minimum',
     annualSalaries: salaries,
     guaranteed,
+    guaranteeDate: `${seasonYear + 2}-01-10`,
     exception: 'minimum',
     birdYears: 0,
     contractSource: 'estimated',

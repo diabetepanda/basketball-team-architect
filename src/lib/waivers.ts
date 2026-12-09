@@ -211,7 +211,10 @@ function guaranteedAmountForYear(
   const guaranteed = contractGuaranteedYears(contract);
   if (guaranteed[yearIndex] === true) return contractSalaries(contract)[yearIndex] ?? 0;
   // 不保障：保障日前裁掉 → 該年不付；保障日後裁掉 → 已轉保障，全額付。
+  // 無保障日者（例：新秀級距合約，第 3、4 年是球隊選項而非 1 月 10 日保障）：
+  // 該年永遠不轉保障，裁掉不付（見 personnelUtil.ts contractGuaranteeDate）。
   const guaranteeDate = contractGuaranteeDate(contract, seasonYear);
+  if (guaranteeDate === null) return 0;
   if (waiveDate < guaranteeDate) return 0;
   return contractSalaries(contract)[yearIndex] ?? 0;
 }

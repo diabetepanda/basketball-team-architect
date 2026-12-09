@@ -182,17 +182,28 @@ export const BALANCE = {
       mid80: [0.92, 0.85, 0.75], // OVR 80–84
       role: [0.9, 0.78, 0.65], // OVR <80（沿用舊版）
     },
-    // 自由球員市場「底線溢價」（見 offseason.aiTeamsMakeOffers，階段 4c）：
-    // 低於最低薪資線且有空間的球隊，對自由球員可開到要價 × 本係數
+    // 自由球員市場「底線溢價」（見 offseason.aiTeamsMakeOffers，階段 4c，階段 6b
+    // 加碼）：低於最低薪資線且有空間的球隊，對自由球員可開到要價 × 本係數
     // （以底線缺口、可用空間、頂薪為上限）。只按要價開價時薪水項與爭冠隊
     // 打平、爭冠權重決勝，重建隊永遠搶不到中段球員，實質薪資逐年崩跌、
     // 缺口全靠補發（4b：10 季補發 $5.69B）。溢價讓重建隊能以真實薪資
     // 留住中段球員，而非賽後領帳面補發。
+    // 階段 6b 加碼（見 offseason.aiTeamsMakeOffers）：要價 ×1.3 對低要價
+    // 的中段／老將球員仍低於全額中產（例：要價 $5.1M 的 OVR 77 球員，
+    // 1.3 倍僅 $6.6M，中產隊開 $21M 輕鬆搶走；2030 休賽期追蹤：PHX
+    // 109 張溢價報價中 108 張輸給別隊），故底線溢價再加「底線缺口分攤」
+    // ——底線缺口除以待補名額（15 人 − 現有人數），加在 1.3 倍之上。
+    // 缺口越大、待補名額越少，加碼越多；簽下人後缺口與名額同步縮小，
+    // 加碼自然遞減。仍以可用空間與頂薪為上限。
     floorPremiumPct: 1.3,
     // 綜合滿意度（freeAgency.scoreOffer）薪水項上限：報價高於要價時薪水項
     // 可超過 100（舊版封頂 100，溢價報價與要價報價同分、搶人無效），
-    // 上限 150（要價 1.5 倍封頂），避免天價報價把滿意度撐爆。
-    salaryScoreCap: 150,
+    // 上限 500（要價 5 倍封頂）。階段 6b：150 的上限在低要價球員身上仍會
+    // 封頂——全額中產（約 $21M）對要價 $5M 的輪替球員已是 4 倍，中產隊與
+    // 底線溢價隊的薪水項同為 150、只能比爭冠，重建隊永遠搶不到中段球員；
+    // 5 倍封頂讓中產（約 2–4 倍）與底線加碼（3–5 倍）的差距能反映在分數上，
+    // 球星要價高、報價很少超過要價 1.5 倍，不受影響。
+    salaryScoreCap: 500,
   },
   // ---- 自由球員市場 AI（階段 4b，見 src/lib/offseason.ts）----
   freeAgency: {
@@ -864,33 +875,52 @@ export const BALANCE = {
     /** AI 對 AI 選秀日交易：每屆 0–2 筆（選秀日當天、選秀開始前一次掃描，
      * 見 draft.ts runDraftDayAiTrades；選秀進行中的交易由玩家手動操作）。 */
     aiDraftDayTradesMax: 2,
-    // ---- AI 選人（階段 6 第二波，見 src/lib/draft.ts）----
-    // 評分＝即戰力權重 × 估計 Overall ＋ 潛力權重 × 估計潛力上限
-    // （皆為該隊自己的球探估計值，絕對不用真實值）＋位置需求加成＋個性微調。
+    // ---- AI 選人（階段 6 第二波，見 src/lib/draft.ts；修正回合重調）----
+    // 評分＝價值（估計 Overall×定位權重＋估計潛力×定位權重，皆為該隊自己的
+    // 球探估計值，絕對不用真實值）＋微調（位置需求＋個性，合計夾在
+    // ±maxAdjustment 內；前 topPickGuardMaxPick 順位再收緊為 ±topPickMaxAdjustment）。
+    // 修正回合（2026-12-09）重調原因：舊權重下重建隊看潛力 6 成，位置需求最高
+    // ＋6（最低 −2，來回 8 分）再疊個性 ＋2，10 分的即戰力差距可被翻轉——
+    // 探針（seed 1–120 掃描）即重現 6 例狀元選了公開估計低 6–11 分者，主因有三：
+    // (a) 各隊自家球探偏差（sd 3）使自家視圖與公開視圖差到 11 分（如 seed 31：
+    // 公開最佳 80 分者自家視圖僅 69 分、被選者公開 69 分自家視圖 73 分）；
+    // (b) 重建權重 0.4／0.6 讓潛力主導（該例被選者價值 83.8 vs 公開最佳 76.2，
+    // 潛力 91 vs 81 的差距 ×0.6 即 ＋6 分）；
+    // (c) 需求 ＋6／個性 ＋2 可再疊 8 分。修正後：定位權重收為爭冠 0.7／0.3、
+    // 競爭 0.6／0.4、重建 0.5／0.5；需求加成收為 ＋2～−1；個性加分收為 ＋0.5；
+    // 需求＋個性合計夾 ±2（前 5 順位 ±1），價值差超過微調上限者不再被需求翻轉。
+    // (a) 的自家偏差是球探設計本意（各隊評估本就不同），不在本次修正範圍；
+    // 修正針對 (b)(c)——即「需求／個性翻轉明顯較差者」。
     aiPick: {
-      currentWeight: { contender: 0.8, competitive: 0.6, rebuilding: 0.4 },
-      potentialWeight: { contender: 0.2, competitive: 0.4, rebuilding: 0.6 },
+      currentWeight: { contender: 0.7, competitive: 0.6, rebuilding: 0.5 },
+      potentialWeight: { contender: 0.3, competitive: 0.4, rebuilding: 0.5 },
       /** 位置需求加成（該位置隊內前二平均 Overall 查表，沿用估價 needByTop2Avg 的
-       * 同一區間；加成以 OVR 點數計，直接加到評分上）。 */
+       * 同一區間；加成以 OVR 點數計，進微調合計、受 maxAdjustment 夾取）。 */
       needBonusByTop2Avg: [
-        { maxAvg: 0, bonus: 6 },
-        { maxAvg: 69, bonus: 5 },
-        { maxAvg: 73, bonus: 3 },
-        { maxAvg: 77, bonus: 1 },
+        { maxAvg: 0, bonus: 2 },
+        { maxAvg: 69, bonus: 1.5 },
+        { maxAvg: 73, bonus: 1 },
+        { maxAvg: 77, bonus: 0.5 },
         { maxAvg: 81, bonus: 0 },
-        { maxAvg: 84, bonus: -1 },
-        { maxAvg: 99, bonus: -2 },
+        { maxAvg: 84, bonus: -0.5 },
+        { maxAvg: 99, bonus: -1 },
       ],
       /** 個性微調（OVR 點數）：激進重潛力上限、保守重確定性（區間窄者加分）、
        * 偏好年輕者年輕加分、偏好老將者即戰力再加分。 */
-      personalityPotentialBonus: 2, // aggressive：估計潛力 ≥85 者 ＋2
+      personalityPotentialBonus: 0.5, // aggressive：估計潛力 ≥85 者 ＋0.5
       personalityPotentialThreshold: 85,
-      personalitySafeBonus: 2, // conservative：區間寬度 ≤6 者 ＋2
+      personalitySafeBonus: 0.5, // conservative：區間寬度 ≤6 者 ＋0.5
       personalitySafeRangeWidth: 6,
-      personalityYouthBonus: 1, // youthFirst：年齡 ≤20 者 ＋1
+      personalityYouthBonus: 0.5, // youthFirst：年齡 ≤20 者 ＋0.5
       personalityYouthMaxAge: 20,
-      personalityVeteranBonus: 1, // veteranFirst：年齡 ≥21 者 ＋1
+      personalityVeteranBonus: 0.5, // veteranFirst：年齡 ≥21 者 ＋0.5
       personalityVeteranMinAge: 21,
+      /** 需求＋個性合計微調上限（OVR 點數）。 */
+      maxAdjustment: 2,
+      /** 前 N 順位的微調上限（更緊；狀元等前段順位不能因需求選明顯較差者）。 */
+      topPickMaxAdjustment: 1,
+      /** 收緊微調的順位上限（含）：第 1–5 順位。 */
+      topPickGuardMaxPick: 5,
       /** 接近同分時的隨機抖動（OVR 點數，sd；避免永遠選同一人）。 */
       jitterSd: 0.5,
     },
