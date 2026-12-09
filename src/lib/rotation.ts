@@ -319,5 +319,24 @@ export function applyMinutesCap(
   for (let i = 0; i < others.length; i++) {
     targetMinutes[others[i]] = Math.min(48, (targetMinutes[others[i]] ?? 0) + add[i]);
   }
+  // 48 分鐘上限夾掉的部分不可憑空消失：空出的分鐘若被上限吃掉（例：季後賽
+  // 先發已 42 分鐘、兩名硬上球員各空出 22 分鐘，剩餘先發 42＋7＝49 被夾到
+  // 48，一場丟 6 分鐘、總和掉到 234，simulateGame 拒絕執行——2026-12-09
+  // 階段 7 十季探針於 2032 季後賽實測觸發），須逐分鐘補給仍有空間者。
+  // 總容量 48×人數恆大於 240，必能補滿；若全部輪替球員皆被夾住（理論上
+  // 不可能：硬上上限 20 分鐘×8 人＝160 < 240），總和不足時由
+  // validateTargetMinutes 攔下，不在此靜默造假。
+  let placed = Object.values(targetMinutes).reduce((a, b) => a + b, 0);
+  let guard = 0;
+  while (placed < 240 && guard++ < 1000) {
+    const cands = others
+      .map((id) => ({ id, overall: byId.get(id)?.overall ?? 70, cur: targetMinutes[id] ?? 0 }))
+      .filter((c) => c.cur < 48)
+      .sort((a, b) => b.overall - a.overall || (a.id < b.id ? -1 : 1));
+    if (cands.length === 0) break;
+    const top = cands[0]!;
+    targetMinutes[top.id] = (targetMinutes[top.id] ?? 0) + 1;
+    placed += 1;
+  }
   return { ...plan, targetMinutes };
 }

@@ -95,7 +95,7 @@ function round1k(n: number): number {
   return Math.round(n / 1000) * 1000;
 }
 
-/** 成長率（預設 +7%，上限 +10%）：模型採固定成長率，故上限目前不觸發，
+/** 成長率（預設 +4%，上限 +10%）：模型採固定成長率，故上限目前不觸發，
  * 但寫進計算裡，未來改浮動成長率時自動生效。 */
 function growthRate(): number {
   return Math.min(BALANCE.salary.capGrowth, BALANCE.salary.capGrowthMax);
@@ -280,7 +280,8 @@ export function rookieScaleSalary(pick: number, seasonYear: number = BALANCE.sea
  * 首輪新秀合約 4 年年薪（階段 6 第二波，見 rookieContracts.ts）：
  * 2025 梯 120% 表（BALANCE.draft.rookieScale2025ByPick）× 該季薪資帽／
  * 2025 薪資帽，取整到千位；與 rookieScaleSalary 同一推算做法，
- * 首年與 rookieScaleByPick 一致（2027 年狀元約 $15,780,000）。
+ * 首年與 rookieScaleByPick 一致（2027 年狀元約 $15,338,000，階段 7 經濟調校後
+ * 薪資帽年增 +4% 之推算值）。
  * 前 2 年保證，第 3、4 年為球隊選項（由 rookieContracts.ts 寫入合約）。 */
 export function rookieScaleSalaries(pick: number, seasonYear: number): number[] {
   const table = BALANCE.draft.rookieScale2025ByPick;

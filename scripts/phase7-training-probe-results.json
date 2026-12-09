@@ -1,0 +1,59 @@
+{
+  "generatedAt": "2026-12-09T12:18:37.790Z",
+  "config": {
+    "growthFactor": {
+      "light": 0.8,
+      "normal": 1,
+      "high": 1.25
+    },
+    "injuryFactor": {
+      "light": 0.8,
+      "normal": 1,
+      "high": 1.4
+    }
+  },
+  "cohort": "20 歲、Overall 65、潛力 90、30 分鐘、耐久 75、無傷病史、balanced 訓練重點",
+  "growthAvgDeltaPerSeason": {
+    "light": {
+      "n": 500,
+      "avgDelta": 2.13
+    },
+    "normal": {
+      "n": 500,
+      "avgDelta": 2.68
+    },
+    "high": {
+      "n": 500,
+      "avgDelta": 3.34
+    }
+  },
+  "injuryPerGamePctAnalytic": {
+    "light": 0.79,
+    "normal": 0.99,
+    "high": 1.39
+  },
+  "injuryMonteCarlo82Games": {
+    "light": {
+      "players": 200,
+      "incidents": 134,
+      "incidentsPerPlayerSeason": 0.67,
+      "majorIncidents": 28,
+      "estGamesMissedPerPlayerSeason": 7.78
+    },
+    "normal": {
+      "players": 200,
+      "incidents": 163,
+      "incidentsPerPlayerSeason": 0.82,
+      "majorIncidents": 36,
+      "estGamesMissedPerPlayerSeason": 9.84
+    },
+    "high": {
+      "players": 200,
+      "incidents": 225,
+      "incidentsPerPlayerSeason": 1.13,
+      "majorIncidents": 45,
+      "estGamesMissedPerPlayerSeason": 13.06
+    }
+  },
+  "verdict": "高強度有取捨：單季成長 3.34（正常 2.68，＋25%），但每人每季受傷 1.13 人次（正常 0.82，＋38%）、預計缺席 13.06 場（正常 9.84 場）——不是永遠選高強度最划算。"
+}

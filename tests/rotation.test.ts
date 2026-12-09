@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { defaultRotation, validateTargetMinutes, minutesForPlayer } from '../src/lib/rotation.ts';
+import { defaultRotation, validateTargetMinutes, minutesForPlayer, applyMinutesCap } from '../src/lib/rotation.ts';
 import type { Player, Position } from '../src/types.ts';
 
 const rosterPath = new URL('../data/roster-2026-27.json', import.meta.url);
@@ -119,6 +119,62 @@ test('validateTargetMinutes：未知球員與重複名單回傳錯誤', () => {
   assert.ok(unknown.some(e => e.includes('未知球員') && e.includes('b')));
   const dup = validateTargetMinutes(minutes, ['a', 'a', 'b', 'c', 'd', 'e']);
   assert.ok(dup.some(e => e.includes('重複')));
+});
+
+test('applyMinutesCap：兩名硬上先發限分鐘 42→20，總和仍為 240（階段 7 回歸）', () => {
+  // 2026-12-09 階段 7 十季探針：2032 季後賽 UTA 兩名帶傷上陣先發各空出
+  // 22 分鐘，剩餘先發 42＋7＝49 被 48 上限夾掉，一場丟 6 分鐘、總和掉到
+  // 234，simulateGame 拒絕執行、整條十季連跑中斷。空出的分鐘被上限吃掉
+  // 時必須補給仍有空間者，不可憑空消失。
+  const mk = (id: string, overall: number): Player => ({
+    id, teamId: 'UTA', name: id, nameZh: null, position: 'PG', secondaryPositions: [],
+    jersey: null, age: 28, heightCm: 200, weightKg: 90, wingspanCm: null, hand: 'R',
+    nationality: 'USA', draftYear: null, draftPick: null, yearsInTeam: 1,
+    ratings: {} as Player['ratings'], overall, potential: overall, badges: [],
+    health: 'healthy', fatigue: 0, morale: 80, satisfaction: 80, injury: null,
+    coachRelationship: 0, trainingFocus: null, targetMinutes: 0,
+    isUntouchable: false, dataSource: 'verified', dataNotes: null, createdAt: '', updatedAt: '',
+  });
+  const players = ['s1', 's2', 's3', 's4', 's5', 'b1', 'b2', 'b3']
+    .map((id, i) => mk(id, i < 5 ? 88 - i : 76 - i));
+  const plan = {
+    starters: ['s1', 's2', 's3', 's4', 's5'],
+    benchOrder: ['b1', 'b2', 'b3'],
+    targetMinutes: { s1: 42, s2: 42, s3: 42, s4: 42, s5: 42, b1: 10, b2: 10, b3: 10 },
+  };
+  const out = applyMinutesCap(plan, { s1: 20, s2: 20 }, players);
+  const sum = Object.values(out.targetMinutes).reduce((a, b) => a + b, 0);
+  assert.equal(sum, 240, `總和應為 240，實際為 ${sum}：${JSON.stringify(out.targetMinutes)}`);
+  assert.equal(out.targetMinutes['s1'], 20);
+  assert.equal(out.targetMinutes['s2'], 20);
+  for (const [id, m] of Object.entries(out.targetMinutes)) {
+    assert.ok(m <= 48, `${id} 為 ${m} 分鐘，超過 48 上限`);
+  }
+  assert.deepEqual(validateTargetMinutes(out.targetMinutes, [...out.starters, ...out.benchOrder]), []);
+});
+
+test('applyMinutesCap：單一替補限分鐘，總和仍為 240、被限者不超過上限', () => {
+  const mk = (id: string, overall: number): Player => ({
+    id, teamId: 'UTA', name: id, nameZh: null, position: 'PG', secondaryPositions: [],
+    jersey: null, age: 28, heightCm: 200, weightKg: 90, wingspanCm: null, hand: 'R',
+    nationality: 'USA', draftYear: null, draftPick: null, yearsInTeam: 1,
+    ratings: {} as Player['ratings'], overall, potential: overall, badges: [],
+    health: 'healthy', fatigue: 0, morale: 80, satisfaction: 80, injury: null,
+    coachRelationship: 0, trainingFocus: null, targetMinutes: 0,
+    isUntouchable: false, dataSource: 'verified', dataNotes: null, createdAt: '', updatedAt: '',
+  });
+  const players = ['s1', 's2', 's3', 's4', 's5', 'b1', 'b2', 'b3']
+    .map((id, i) => mk(id, i < 5 ? 88 - i : 76 - i));
+  const plan = {
+    starters: ['s1', 's2', 's3', 's4', 's5'],
+    benchOrder: ['b1', 'b2', 'b3'],
+    targetMinutes: { s1: 36, s2: 36, s3: 36, s4: 36, s5: 36, b1: 20, b2: 20, b3: 20 },
+  };
+  const out = applyMinutesCap(plan, { b1: 12 }, players);
+  const sum = Object.values(out.targetMinutes).reduce((a, b) => a + b, 0);
+  assert.equal(sum, 240);
+  assert.equal(out.targetMinutes['b1'], 12);
+  assert.deepEqual(validateTargetMinutes(out.targetMinutes, [...out.starters, ...out.benchOrder]), []);
 });
 
 test('defaultRotation：某位置無人選時用剩餘最高者補（合成名單）', () => {

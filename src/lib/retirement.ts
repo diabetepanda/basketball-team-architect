@@ -38,7 +38,8 @@ export function retirementProbability(player: Player): number {
     }
   }
   // 無合約（自由球員）加成：低於輪替水準者更容易退休。
-  if (!player.teamId) {
+  // 24 歲以下不適用（發展期，未簽約不代表要退休；見 config 註解）。
+  if (!player.teamId && player.age >= R.freeAgentYoungAge) {
     if (player.overall < R.rotationLevel) p += R.freeAgentBelowRotationBonus;
     if (player.overall < R.freeAgentLowOverall) p += R.freeAgentLowBonus;
   }

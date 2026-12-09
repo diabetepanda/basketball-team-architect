@@ -49,7 +49,7 @@ describe('階段 4c：期望薪資以佔薪資帽比例校準到真實中位', (
     const s2035 = expectedSalary(p, 2035);
     const ratio = salaryCapForSeason(2035) / salaryCapForSeason(2026);
     assert.ok(Math.abs(s2035 / s2026 - ratio) < 0.02, `2035／2026 期望薪資比應約等於薪資帽比 ${ratio.toFixed(3)}，實際 ${(s2035 / s2026).toFixed(3)}`);
-    assert.ok(s2035 > s2026 * 1.7, `九年後頂薪期望應成長七成以上（實際 ${(s2035 / s2026).toFixed(2)}×）`);
+    assert.ok(s2035 > s2026 * 1.4, `九年後頂薪期望應成長四成以上（實際 ${(s2035 / s2026).toFixed(2)}×；薪資帽 ＋4%／年，9 年約 ＋42%）`);
   });
 
   it('老將球星幾乎不降薪（35+ 僅 0.95），角色球員老將才明顯縮水（0.65）', () => {

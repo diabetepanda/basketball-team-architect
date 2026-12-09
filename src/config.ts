@@ -52,9 +52,13 @@ export const BALANCE = {
     // 2025-26 實際數字（任務書提供；研究員平行查核中，若回報不同以研究數字為準）：
     cap2025: 154_647_000,
     luxuryTaxLine2025: 187_895_000,
-    // 每年預設成長 +7%（2025→2026 實際約 +6.7%），上限 +10%；
-    // 2027 年以後以 2026 錨點年 × (1+成長率)^n 複利計算，取整到千位。
-    capGrowth: 0.07,
+    // 每年預設成長 +4%（階段 7 經濟調校，2026-12-09：舊值 +7% 是錯的錨——
+    // 探針實測薪資總額年增僅約 4.1%（2026 開季 $5,841M→2035 開季 $8,329M），
+    // 底線／稅線卻以 7% 複利，10 年後底線比薪資中位數高出約 1/3，補發爆到
+    // 63 隊次 $1,575M、2033 年後 0 隊超稅；+4% 讓線的成長與薪資總額的自然
+    // 成長（新約按帽定價＋既有合約 Bird 8%／非 Bird 5% 加薪）大致同步）。
+    // 2025→2026 實際約 +6.7%，但模擬的長期錨以可持續成長為準；上限 +10% 不變。
+    capGrowth: 0.04,
     capGrowthMax: 0.10,
     // 最低薪資線 = 薪資帽 × 90%
     minTeamSalaryPct: 0.90,
@@ -1042,7 +1046,10 @@ export const BALANCE = {
       { minAge: 36, maxOverall: 70, probability: 0.35 },
       { minAge: 33, maxOverall: 68, probability: 0.2 },
       { minAge: 30, maxOverall: 65, probability: 0.1 },
-      { minAge: 0, maxOverall: 60, probability: 0.15 },
+      // 24 歲以下低能力者不退休（發展期）：舊版 minAge 0 讓 19 歲落選新秀
+      // 每年以 15–40% 機率退休（自由球員加成另計），人才管線低端直接滲漏，
+      // 2026-12-09 階段 7 成長探針實測確認；24 歲後再以此列＋自由球員加成淘汰。
+      { minAge: 24, maxOverall: 60, probability: 0.15 },
       // 兜底：38 歲以上高能力者（未命中以上各列者）仍有小機率退休，
       // 否則 40 歲 90 分球星的退休機率會是 0、永遠不退休。
       { minAge: 38, maxOverall: 99, probability: 0.1 },
@@ -1052,6 +1059,9 @@ export const BALANCE = {
     // 無合約且能力極低（< freeAgentLowOverall）者再 ＋此值。
     freeAgentLowOverall: 62,
     freeAgentLowBonus: 0.1,
+    // 自由球員加成只適用於此年齡以上者：24 歲以下未簽約球員還在發展期，
+    // 不因「低於輪替水準」而退休（見上：19 歲落選新秀每年 15–40% 退休的滲漏）。
+    freeAgentYoungAge: 24,
     // 傷病史加成：每 1 次 ＋此值（以 injuryHistoryCount 計）。
     injuryHistoryPerCount: 0.07,
     // 球星保護：overall ≥ starOverall 者機率 × 此係數（40 歲以上強制條款除外）。

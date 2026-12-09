@@ -52,9 +52,9 @@ test('新秀級距金額：依順位、跟薪資帽成長（2025 梯 120% 表 ×
   // 第 30 順位低於狀元、仍為正數
   const s30 = rookieScaleSalaries(30, 2027);
   assert.ok(s30[0]! > 0 && s30[0]! < s1[0]!);
-  // 薪資帽成長：2028 年同順位高於 2027 年（約 ＋7%）
+  // 薪資帽成長：2028 年同順位高於 2027 年（約 ＋4%，階段 7 經濟調校後錨點）
   const s1y28 = rookieScaleSalaries(1, 2028);
-  assert.ok(Math.abs(s1y28[0]! / s1[0]! - 1.07) < 0.01);
+  assert.ok(Math.abs(s1y28[0]! / s1[0]! - 1.04) < 0.01);
   // 簽約：4 年、前 2 年保證、第 3、4 年球隊選項、optionYear 為第 3 年標籤
   const { league, player } = rookieLeague();
   const contract = signRookieScale(league, player, 1, 2027, { date: '2027-06-25' });
