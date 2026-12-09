@@ -18,7 +18,7 @@ export const VERSION = {
   round: '修正回合',
   /** 介面顯示用的完整階段文字，例：「階段 5 修正回合」。 */
   label: '階段 5 修正回合',
-  baseCommit: '99b9f5a',
+  baseCommit: '024b3ba',
   updated: '2026-12-09',
 } as const;
 
