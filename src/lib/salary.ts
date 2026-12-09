@@ -26,8 +26,11 @@
  * validateOffer 的 ctx 說明（API 缺口，沿用 stub 的設計）：
  * - ctx.players 通常是「該隊名單」（freeAgency／negotiation 皆如此傳入），
  *   目標自由球員不在其中；此時跳過需球員資料的檢查（頂薪以 35% 上限寬鬆判定、
- *   底薪以 10 年資底薪寬鬆判定、Bird 權利不檢查），由呼叫端以 league 資料補查
+ *   底薪以 10 年資底薪寬鬆判定），由呼叫端以 league 資料補查
  *   （freeAgency 的 cap hold／Bird 檢查即在此層）。
+ *   例外：Bird 檢查不再跳過（階段 4 第二輪修正）——自由球員的 Bird 資格
+ *   由呼叫端以 ctx.birdRights 傳入（見 freeAgency.birdRightsOnFreeAgent），
+ *   未傳入者直接擋下（fail closed）；目標仍在該隊名單內者以 yearsInTeam 推斷。
  * - 目標球員在 ctx.players 內時（續約），或呼叫端另傳 ctx.targetPlayer 時，
  *   執行完整檢查（實際年資頂薪、Bird 年資、仍有合約在身）。
  * - 名單檢查：目標球員已在該隊名單內（續約）時不加 1，否則加 1。
@@ -391,9 +394,17 @@ export function teamPayroll(
  * （一般 4 年／Bird 續約 5 年），另加真實 CBA 的中產細分上限（全額 4 年／縮水 2 年／
  * 空間 3 年／底薪 2 年，整合時已實施，見 phase4-design.md §9 裁決 4）。
  * 目標球員的取得方式（見本檔開頭 ctx 說明）：ctx.targetPlayer 優先，
- * 其次在 ctx.players 內尋找；皆無時，頂薪／底薪採寬鬆上限、Bird 檢查跳過。 */
+ * 其次在 ctx.players 內尋找；皆無時，頂薪／底薪採寬鬆上限、Bird 檢查跳過。
+ * - Bird 權利（階段 4 第二輪修正）：例外 bird／earlyBird／nonBird 只能由
+ *   擁有該球員 Bird 權利的球隊使用，權利等級 Full ≥ Early ≥ Non-Bird
+ *   （bird 須 Full、earlyBird 須 Early 以上、nonBird 須 Non-Bird 以上）。
+ *   權利來源：ctx.birdRights（呼叫端傳入，自由球員以前東家對照，
+ *   見 freeAgency.birdRightsOnFreeAgent）優先；未傳時，目標仍在該隊
+ *   名單內者以 yearsInTeam 推斷；自由球員未傳權利者無法驗證 → 直接擋下
+ *   （fail closed），呼叫端須補傳 birdRights。舊版只在目標仍在該隊名單內
+ *   時檢查，自由球員的 Bird 報價一律放行，是已知漏洞（見 phase4-design.md）。 */
 export function validateOffer(
-  ctx: { team: Team; players: Player[]; seasonYear: number; targetPlayer?: Player; capHolds?: number },
+  ctx: { team: Team; players: Player[]; seasonYear: number; targetPlayer?: Player; capHolds?: number; birdRights?: BirdRights },
   offer: Offer,
 ): OfferValidation {
   const violations: string[] = [];
@@ -525,14 +536,29 @@ export function validateOffer(
       );
     }
   } else if (offer.exception === 'bird' || offer.exception === 'earlyBird' || offer.exception === 'nonBird') {
-    // Bird 檢查只在目標球員仍在該隊名單內時執行（續約）；自由球員的
-    // Bird 資格須對照前東家，由呼叫端以 FA 狀態補查（見本檔開頭）。
-    if (playerKnown && player.teamId === team.id) {
-      const need = offer.exception === 'bird' ? 3 : offer.exception === 'earlyBird' ? 2 : 1;
-      const label = offer.exception === 'bird' ? 'Bird 續約（Full Bird）' : offer.exception === 'earlyBird' ? 'Early Bird 續約' : 'Non-Bird 續約';
-      if (player.yearsInTeam < need) {
+    // Bird 檢查（階段 4 第二輪修正）：只有擁有該球員 Bird 權利的球隊才能用
+    // Bird 例外簽他，權利等級 Full ≥ Early ≥ Non-Bird（bird 須 Full、
+    // earlyBird 須 Early 以上、nonBird 須 Non-Bird 以上；等級高者可用低一級的例外）。
+    // 權利來源：ctx.birdRights（呼叫端傳入，自由球員以前東家對照）優先；
+    // 未傳時，目標仍在該隊名單內者以 yearsInTeam 推斷；自由球員未傳權利者
+    // 無法驗證 → 直接擋下（fail closed），呼叫端須補傳 birdRights。
+    // 舊版只在目標仍在該隊名單內時檢查，自由球員的 Bird 報價一律放行。
+    const need = offer.exception === 'bird' ? 3 : offer.exception === 'earlyBird' ? 2 : 1;
+    const label = offer.exception === 'bird' ? 'Bird 續約（Full Bird）' : offer.exception === 'earlyBird' ? 'Early Bird 續約' : 'Non-Bird 續約';
+    let rights: BirdRights | null = ctx.birdRights ?? null;
+    if (rights === null && playerKnown && player.teamId === team.id) {
+      rights = birdRightsForYears(player.yearsInTeam);
+    }
+    if (rights === null) {
+      violations.push(
+        `${label}的 Bird 權利無法確認：${playerKnown ? player.name : '該球員'}是自由球員，須由呼叫端傳入 birdRights（前東家對照）才能用 Bird 例外簽約`,
+      );
+    } else {
+      const level = rights === 'full' ? 3 : rights === 'early' ? 2 : rights === 'nonBird' ? 1 : 0;
+      if (level < need) {
+        const have = rights === 'full' ? 'Full Bird' : rights === 'early' ? 'Early Bird' : rights === 'nonBird' ? 'Non-Bird' : '無 Bird 權利';
         violations.push(
-          `${label}的 Bird 權利不足：${player.name}連續在隊僅 ${player.yearsInTeam} 年，${label}須連續在隊滿 ${need} 年`,
+          `${label}的 Bird 權利不足：${playerKnown ? player.name : '該球員'}對 ${team.id} 僅有${have}，${label}須連續在隊滿 ${need} 年（${need === 3 ? 'Full Bird' : need === 2 ? 'Early Bird' : 'Non-Bird'}）`,
         );
       }
     }

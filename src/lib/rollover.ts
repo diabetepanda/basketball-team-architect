@@ -23,6 +23,16 @@
  *   expired＋lastSalary 標記）；Bird 年數與 yearsInTeam 同步；球員快照年薪同步為
  *   新賽季年薪；球隊死錢認列年數 −1、中產例外每季重置、重複納稅年數以上季是否
  *   超稅更新（見 salary.ts）。
+ *   階段 4 第二輪修正（2026-12-09）：休賽期才簽的合約（自由球員簽約／休賽期
+ *   續約）第一年是「下個賽季」，尚未打完，換季時不得遞減／移出——舊版無條件
+ *   遞減所有合約，休賽期新簽的合約全數少一年、每年薪資往前錯一格
+ *   （實測 146／146 張錯位）。判定以簽約日為準：signedOn 在剛結束賽季的
+ *   例行賽結束日（scheduleDatesForYear(fromSeason).seasonEnd）當天或之後者，
+ *   第一季尚未開打，跳過遞減；signedOn 為 null（匯入合約）或在季中者照舊遞減。
+ *   例外：季後賽期間的簽約（讓渡認領／10 天約，簽約日落在例行賽結束日之後）
+ *   也會被視為下季合約而多留一年——極罕見（季後賽認領），代價遠小於
+ *   舊版休賽期全數錯位，故接受此近似；日後若要精確區分，須在簽約時
+ *   寫入合約生效賽季欄位。
  *   yearsRemaining 為 0／null 者是匯入資料缺口（例：Lively II、DeRozan 皆為 0，
  *   顯然仍在合約內），不遞減也不列入；只有 ≥1 者遞減，1→0 者列為到期。
  *   能力值與名單不變（成長老化是階段 7）。
@@ -125,6 +135,16 @@ function decrementPlayerContractSnapshot(player: { age: number }): void {
   }
 }
 
+/** 合約是否在剛結束的賽季「之後」才簽（第一年是下個賽季，換季時不得遞減）：
+ * signedOn 在該季例行賽結束日當天或之後者皆是。匯入合約 signedOn 為 null、
+ * 季中簽約 signedOn 在結束日前者皆為 false（照舊遞減）。
+ * 判定用「>= 結束日」而非「> 結束日」：UI 流程的休賽期簽約日即為季末當日
+ * （currentDate 停在賽季結束日），用「>」會漏掉整批休賽期簽約。 */
+function contractStartsNextSeason(contract: Contract, fromSeason: number): boolean {
+  if (typeof contract.signedOn !== 'string' || contract.signedOn.length === 0) return false;
+  return contract.signedOn >= scheduleDatesForYear(fromSeason).seasonEnd;
+}
+
 export function rolloverSeason(league: League, rng: Rng): RolloverResult {
   const fromSeason = league.currentSeason;
   const archived = archiveSeasonGames(league, fromSeason);
@@ -148,8 +168,15 @@ export function rolloverSeason(league: League, rng: Rng): RolloverResult {
   //   expired 標記與 lastSalary（teamPayroll／capHoldAmount 據此判定到期）。
   const expired: ExpiredContract[] = [];
   const playerById = new Map(league.players.map((p) => [p.id, p]));
+  // 階段 4 第二輪修正：休賽期新簽的合約第一年尚未打完，換季時不遞減
+  // （見本檔開頭）；其球員快照年數亦同步不遞減（見下方球員迴圈）。
+  const startsNextSeasonPlayerIds = new Set<string>();
   for (const c of league.contracts ?? []) {
     if (typeof c.yearsRemaining === 'number' && c.yearsRemaining >= 1) {
+      if (contractStartsNextSeason(c, fromSeason)) {
+        startsNextSeasonPlayerIds.add(c.playerId);
+        continue;
+      }
       c.yearsRemaining -= 1;
       const player = playerById.get(c.playerId);
       const snap = player
@@ -178,7 +205,10 @@ export function rolloverSeason(league: League, rng: Rng): RolloverResult {
   for (const p of league.players) {
     p.age += 1;
     if (p.teamId) p.yearsInTeam += 1;
-    decrementPlayerContractSnapshot(p);
+    // 階段 4 第二輪修正：休賽期新簽合約者的快照年數不遞減（合約本身亦未遞減，
+    // 見上方 startsNextSeasonPlayerIds；快照須與合約保持一致，否則
+    // salary.ts 讀快照的 yearsRemaining 會與合約脫節）。
+    if (!startsNextSeasonPlayerIds.has(p.id)) decrementPlayerContractSnapshot(p);
   }
 
   // 階段 4：合約的 Bird 年數與球員 yearsInTeam 同步（連續在隊年數）。

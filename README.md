@@ -1,6 +1,6 @@
 # 籃球球隊架構模擬 — 階段 4（薪資規則＋自由球員／談判／裁員／休賽期）
 
-狀態：階段 1 已確認，階段 2 邏輯層完成（測試 72/72 通過），階段 3 邏輯層完成（測試 191/191 通過），階段 4 邏輯層完成（測試 279/279 通過），階段 4 修正回合完成（測試 316/316 通過：通縮修復＋選項稽核＋三項整合裁決＋完整流程實跑驗證），未做 UI／artifact。階段 5 以後（交易、選秀、成長、傷病）尚未開始。2026-12-08 階段 4 整合：六項裁決、合約資料套用（BRef 435 人）、數字對齊（底薪表／雙向／新秀表）、10 季連跑（含休賽期，違規 0 項）、文件合併（`src/lib/salary.md` 併入 phase4-design.md §2 後刪除），見 `~/workspace/research_notes/basketball-sim-phase1/phase4-design.md`。修正回合見同文件 §12.4／§14 與 `phase4b-diagnosis.md`、`options-audit-2026-12-08.md`。
+狀態：階段 1 已確認，階段 2 邏輯層完成（測試 72/72 通過），階段 3 邏輯層完成（測試 191/191 通過），階段 4 邏輯層完成（測試 279/279 通過），階段 4 修正回合完成（測試 316/316 通過：通縮修復＋選項稽核＋三項整合裁決＋完整流程實跑驗證），**階段 4 第二輪修正完成（測試 337/337 通過：期望薪資薪資帽比例校準＋底線溢價、合約年份標錯／結束市場／Bird 邏輯層／AI 認領讓渡／生成球員中文名＋整合者補上 `proposeOffer` Bird 漏傳）**，未做 UI／artifact。階段 5 以後（交易、選秀、成長、傷病）尚未開始。2026-12-08 階段 4 整合：六項裁決、合約資料套用（BRef 435 人）、數字對齊（底薪表／雙向／新秀表）、10 季連跑（含休賽期，違規 0 項）、文件合併（`src/lib/salary.md` 併入 phase4-design.md §2 後刪除），見 `~/workspace/research_notes/basketball-sim-phase1/phase4-design.md`。修正回合見同文件 §12.4／§14 與 `phase4b-diagnosis.md`、`options-audit-2026-12-08.md`。第二輪修正見同文件 §12.5／§15（最新 10 季結果為 `scripts/phase4c-ten-season-results.json`）。
 
 ## 檔案
 - `src/types.ts` — 完整資料模型（League／Team／Player／Contract／DraftPick／DraftProspect／Staff／Game／Season／Transaction／Award／HistoryRecord／GameEvent）；階段 2 新增 Game.quarterScores／possessions、PlayerBoxScore.offReb／defReb／plusMinus
@@ -25,11 +25,12 @@
 - `src/lib/awards.ts` — 13 張獎項票選單（MVP／ROY／DPOY／第六人／MIP／最佳教練／All-NBA 1–3／防守隊 1–2／新秀隊 1–2，每張前 5 名＋100 票）；無合格新秀時 ROY／新秀隊票選單帶 `note: '無符合資格新秀（選秀於階段 6 開放）'`
 - `src/lib/history.ts` — 單季歷史紀錄（recordSeason／appendSeasonHistory／getPlayerCareer）
 - `src/lib/rollover.ts` — 換季（年份＋1、年齡＋1、新賽程、合約−1、到期列入 expiredContracts）＋歸檔（archiveSeasonGames）＋存檔序列化（serializeLeague／deserializeLeague）
-- `src/lib/runSeason.ts` — 完整賽季驅動 runFullSeason（例行賽→明星賽→附加賽→季後賽逐輪→頒獎→換季；`opts.shouldStop` 可在例行賽段中途停止，回傳 `stoppedEarly=true` 的部分摘要，再次呼叫可繼續跑完，明星賽只打一次）＋playoffsRunner adapter＋toPlayoffBracketResult 轉接器＋buildLeagueFromRoster（`season.id` 由 `seasonIdForYear` 動態產生）
-- `tests/` — 單元測試 316 項全過（`node --test tests/*.test.ts`；基線 279＋經濟線 21＋規則線 13＋整合者新增 3：薪資 44、自由球員 15、談判 8、裁員 15、休賽期 16、經濟 21、整合 6、其餘 191）
+- `src/lib/runSeason.ts` — 完整賽季驅動 runFullSeason（例行賽→明星賽→附加賽→季後賽逐輪→頒獎→換季；`opts.shouldStop` 可在例行賽段中途停止，回傳 `stoppedEarly=true` 的部分摘要，再次呼叫可繼續跑完，明星賽只打一次；`opts.skipRollover` 可在季末停在休賽期不換季，供 UI 流程先跑休賽期再以 `completeOffseasonAndRollover` 換季——第二輪修正新增）＋playoffsRunner adapter＋toPlayoffBracketResult 轉接器＋buildLeagueFromRoster（`season.id` 由 `seasonIdForYear` 動態產生）
+- `tests/` — 單元測試 337 項全過（`node --test tests/*.test.ts`；基線 316＋階段 4c 經濟 9＋第二輪 bug 組 11＋整合新增 1：薪資 44、自由球員 15、談判 8、裁員 15、休賽期 16、經濟 30、第二輪 12、整合 6、其餘 191）
 - `scripts/phase4-ten-season-run.ts` — 階段 4 的 10 季連跑（含休賽期，`node scripts/phase4-ten-season-run.ts [種子...]`，結果見 scripts/phase4-ten-season-results.json——修復前通縮版，僅供對照）
-- `scripts/phase4b-ten-season-run.ts` — 階段 4 修正回合（通縮修復後）的 10 季連跑（`node scripts/phase4b-ten-season-run.ts [種子...]`，結果見 scripts/phase4b-ten-season-results.json——**最新 10 季結果**：違規 0 項、薪資中位 $198.6M→$303.6M、明星留人 148/185、前 10 自由球員 100/100 第一波簽約；診斷見 `~/workspace/research_notes/basketball-sim-phase1/phase4b-diagnosis.md`）
-- `scripts/phase4-verify-flow.ts` — 完整流程實跑驗證（`node scripts/phase4-verify-flow.ts`，約 21 秒：2026-27 賽季→2027 休賽期→2027-28 賽季→存檔→重新讀檔，結果見 scripts/phase4-verify-flow-results.json）
+- `scripts/phase4b-ten-season-run.ts` — 階段 4 修正回合（通縮修復後）的 10 季連跑（`node scripts/phase4b-ten-season-run.ts [種子...]`，結果見 scripts/phase4b-ten-season-results.json——4b 結果，僅供對照；診斷見 `~/workspace/research_notes/basketball-sim-phase1/phase4b-diagnosis.md`）
+- `scripts/phase4c-ten-season-run.ts` — 階段 4 第二輪修正（階段 4c）的 10 季連跑（`node scripts/phase4c-ten-season-run.ts [種子...]`，結果見 scripts/phase4c-ten-season-results.json——**最新 10 季結果**：違規 0 項、薪資中位 $198.6M→$306.3M、明星留人 156/185、前 10 自由球員 100/100 第一波簽約、補發 45 隊次 $2.45B、超稅隊平均 5.4 隊／季；整合後重跑逐值相同，見 phase4-design.md §12.5／§15）
+- `scripts/phase4-verify-flow.ts` — 完整流程實跑驗證（`node scripts/phase4-verify-flow.ts`，約 19 秒：2026-27 賽季停在休賽期未換季 → 休賽期第一段 → 市場推進 5 天 → 「結束市場」按一次即完成 → 換季進 2027-28 賽季並打完一整季 → 存檔 → 重新讀檔，結果見 scripts/phase4-verify-flow-results.json；驗證休賽期新簽 124 張合約換季後錯位 0 張、合約／死錢／補發／異動／歷史讀檔後皆一致）
 - `scripts/apply-contracts.ts` — 合約資料套用（`contracts-2025-26.json` → `data/roster-2026-27.json`／`.csv`，冪等；重跑 assemble 後必須再跑一次本腳本）
 - `scripts/run-ten-seasons.ts` — 10 季連跑（`node scripts/run-ten-seasons.ts [種子...]`，結果見 scripts/ten-season-results.json）
 - `scripts/run-twenty-seasons.ts` — 20 季連跑（強隊季後賽修正驗收；`node scripts/run-twenty-seasons.ts [種子...]`，預設種子 1–20，結果見 scripts/twenty-season-results.json，含各種子奪冠次數、依種子對戰的系列賽勝率表、第 1 種子例行賽勝場與淨勝分）

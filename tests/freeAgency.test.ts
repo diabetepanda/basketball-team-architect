@@ -48,7 +48,9 @@ test('expectedSalary：球星遠高於角色球員，邊緣球員接近底薪；
   assert.ok(starAsk > 30_000_000, `球星要價應 >30M，收到 ${starAsk}`);
   assert.ok(roleAsk > fringeAsk && roleAsk < starAsk);
   assert.equal(fringeAsk, minimumSalaryForSeason(8, 2026)); // 年齡 27、無 draftYear → 年資 8，底薪表第 8 年（賽季值取整到千位，見 salary.test.ts）
-  assert.ok(expectedSalary(star, 2026, { difficulty: 'hard' }) > starAsk);
+  // 階段 4c：球星要價已頂到 30% 頂薪（$49,488,300），最高難度 ×1.15 也會被
+  // 頂薪夾取、與一般難度同價；改以角色球員驗證最高難度要價較高。
+  assert.ok(expectedSalary(role, 2026, { difficulty: 'hard' }) > roleAsk);
 });
 
 test('preferenceWeights：年輕球員最重上場時間，老將球星最重爭冠', () => {
@@ -333,10 +335,12 @@ test('決定原因：最佳報價未達門檻時回傳拒絕原因（薪水／�
   const { league, faRole } = buildLeague();
   const state = createFreeAgencyState(league, { rng: createRng(5) });
   state.players[faRole.id].decisionDay = 1;
-  // T2（20 勝）只開底薪：薪水遠低於要價、爭冠分數也低，必未達門檻
+  // T2（20 勝）只開底薪：薪水遠低於要價、爭冠分數也低，必未達門檻。
+  // 階段 4c：72 帶要價已校準到 $3.29M，7 年底薪（$3.29M）已接近要價、不再是
+  // 低報價；改用新秀底薪（$1.36M）才構成低報價。
   const o = submitOffer(state, league, {
     playerId: faRole.id, teamId: 'T2', years: 1,
-    annualSalaries: [minimumSalaryForSeason(7, 2026)], exception: 'minimum',
+    annualSalaries: [minimumSalaryForSeason(0, 2026)], exception: 'minimum',
   });
   assert.equal(o.ok, true, o.violations.join('；'));
   const day = advanceFreeAgencyDay(state, league, createRng(5));

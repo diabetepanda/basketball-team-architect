@@ -39,6 +39,7 @@ import {
   salaryCapForSeason,
   teamPayroll,
   validateOffer,
+  type BirdRights,
   type ExceptionKind,
   type Offer,
 } from './salary.ts';
@@ -104,6 +105,10 @@ export interface FreeAgencyState {
   /** 市場總天數（階段 4b 第三輪：重試的決定日不得超過此天，否則球員在滿意度
    * 剛跨過門檻時市場已結束；預設 30 天，runFreeAgency 可覆寫）。 */
   maxDays: number;
+  /** 市場是否已由 endFreeAgencyMarket（offseason.ts）提前關閉。
+   * 關閉後 freeAgencyPhase 回傳 'closed'、advanceFreeAgencyDay 不再推進；
+   * 未簽約者留在池內，之後由補滿流程處理。階段 4 第二輪修正新增。 */
+  closed: boolean;
   difficulty: 'normal' | 'hard';
   players: Record<string, FAPlayerEntry>;
   offers: Record<string, OfferRecord[]>;
@@ -129,39 +134,41 @@ export function setFreeAgencyState(league: League, state: FreeAgencyState): void
 
 // ------------------------------------------------------------------ 期望薪資與偏好
 
-/** Overall 分層基礎年薪（2026-27 概數，見 phase4-design.md §3）。 */
-function baseSalaryByOverall(overall: number): number {
-  if (overall >= 93) return 48_000_000;
-  if (overall >= 90) return 40_000_000;
-  if (overall >= 87) return 32_000_000;
-  if (overall >= 84) return 25_000_000;
-  if (overall >= 81) return 19_000_000;
-  if (overall >= 78) return 14_000_000;
-  if (overall >= 75) return 10_000_000;
-  if (overall >= 72) return 7_000_000;
-  if (overall >= 69) return 4_500_000;
-  if (overall >= 66) return 3_000_000;
-  if (overall >= 63) return 2_200_000;
-  if (overall >= 60) return 1_800_000;
-  return minimumSalary(0);
-}
-
-function ageFactor(age: number): number {
-  if (age <= 24) return 1.1;
-  if (age <= 27) return 1.05;
-  if (age <= 30) return 1.0;
-  if (age <= 32) return 0.9;
-  if (age <= 34) return 0.78;
-  return 0.65;
+/** Overall 分層基礎年薪：佔當季薪資帽的比例（見 BALANCE.salary.expectedSalaryCapPctByOverall；
+ * 階段 4c：舊版固定 2026 名目數字 × 薪資帽成長比，效果雖等價，但階梯本身是錯的——
+ * 頂薪帶僅真實 0.82、中段帶 1.5–2.2 倍。本版直接以真實中位佔比校準）。
+ * 60 以下回傳底薪佔比（底薪／薪資帽，隨賽季浮動）。 */
+function baseSalaryCapPct(overall: number): number {
+  for (const band of BALANCE.salary.expectedSalaryCapPctByOverall) {
+    if (overall >= band.minOverall) return band.pct;
+  }
+  return minimumSalary(0) / salaryCapForSeason(BALANCE.salary.baseSeasonYear);
 }
 
 /**
- * 期望年薪：Overall 分層 × 年齡係數 × 薪資帽成長比，夾在 [底薪，頂薪] 之間；
- * 最高難度（hard）要價 ×1.15。
- * 階段 4b：基礎年薪以 2026-27 概數為錨，按薪資帽成長等比調整——舊版基礎是
- * 固定名目數字，薪資帽每年 +7%，價值尺度每年相對縮水 7%，每重簽一次就向下
- * 棘輪一格，是頂薪帶十年下滑的主因之一（頂薪本身 maxSalary 已隨薪資帽成長，
- * 但基礎不動時期望薪資永遠追不上頂薪）。底薪亦用賽季值（隨薪資帽成長）。
+ * 年齡係數（見 BALANCE.salary.ageFactorYoung／ageFactorOld）：
+ * 年輕段各級相同；31 歲以上依 Overall 級別遞減——球星幾乎不降薪
+ * （真實 93+ 球員 33 歲以上中位約為 28–32 歲的 0.98），角色球員才明顯縮水。
+ * 舊版 35+ 全級 0.65，是老將球星要價僅真實 0.5、頂薪帶十年只漲 12% 的主因之一。
+ */
+function ageFactor(age: number, overall: number): number {
+  if (age <= 24) return BALANCE.salary.ageFactorYoung[0];
+  if (age <= 27) return BALANCE.salary.ageFactorYoung[1];
+  if (age <= 30) return BALANCE.salary.ageFactorYoung[2];
+  const idx = age <= 32 ? 0 : age <= 34 ? 1 : 2;
+  const table = BALANCE.salary.ageFactorOld;
+  if (overall >= 90) return table.star90[idx];
+  if (overall >= 85) return table.star85[idx];
+  if (overall >= 80) return table.mid80[idx];
+  return table.role[idx];
+}
+
+/**
+ * 期望年薪：Overall 分層佔薪資帽比例 × 年齡係數，夾在 [底薪，頂薪] 之間；
+ * 最高難度（hard）要價 ×1.15。基礎直接以當季薪資帽的比例計算——
+ * 頂薪（maxSalary）本就是薪資帽的 25%／30%／35%，期望薪資與頂薪同速成長，
+ * 不再有「多年合約年份滯後＋期望尺度偏低」的雙重拖累。
+ * 階段 4b 的 capRatio 寫法已由本函式取代（效果等價，見 config 註解）。
  */
 export function expectedSalary(
   player: Player,
@@ -170,8 +177,7 @@ export function expectedSalary(
 ): number {
   const cap = salaryCapForSeason(seasonYear);
   const yos = yearsOfService(player, seasonYear);
-  const capRatio = cap / salaryCapForSeason(BALANCE.salary.baseSeasonYear);
-  const raw = baseSalaryByOverall(player.overall) * ageFactor(player.age) * capRatio;
+  const raw = baseSalaryCapPct(player.overall) * cap * ageFactor(player.age, player.overall);
   const hard = opts.difficulty === 'hard' ? 1.15 : 1;
   return Math.round(
     Math.max(minimumSalaryForSeason(yos, seasonYear), Math.min(maxSalary(yos, cap), raw * hard)),
@@ -261,7 +267,11 @@ export function scoreOffer(
   const team = findTeam(league, offer.teamId);
   const w = preferenceWeights(player, { difficulty: state.difficulty });
   const avgAnnual = offer.annualSalaries.reduce((s, v) => s + v, 0) / offer.annualSalaries.length;
-  const salary = Math.min(100, Math.max(0, (avgAnnual / asking) * 100));
+  // 階段 4c：薪水項不再封頂於 100——高於要價的報價應更有吸引力（見
+  // BALANCE.salary.salaryScoreCap，上限 150）。舊版封頂時，溢價報價與要價
+  // 報價同分，重建隊即使多付錢也搶不贏爭冠隊（薪水項打平、爭冠權重決勝），
+  // 是重建隊實質薪資逐年崩跌、最低薪資線缺口全靠補發的機制原因之一。
+  const salary = Math.min(BALANCE.salary.salaryScoreCap, Math.max(0, (avgAnnual / asking) * 100));
   const contention = team ? teamContentionScore(league, team) : 40;
   let minutes = 35;
   if (team) {
@@ -360,6 +370,7 @@ export function createFreeAgencyState(
     startDate: opts.startDate ?? league.season.currentDate,
     dayIndex: 0,
     maxDays: opts.days ?? 30,
+    closed: false,
     difficulty,
     players: {},
     offers: {},
@@ -395,12 +406,26 @@ export function createFreeAgencyState(
 
 /** 目前市場分段：moratorium（第 0 天）／wave1（1–6）／wave2（7–30）／inSeason（31+）；無人未簽時 closed。 */
 export function freeAgencyPhase(state: FreeAgencyState): FreeAgencyPhase {
+  // 階段 4 第二輪修正：提前關閉的市場（endFreeAgencyMarket）直接回傳 closed，
+  // 不再依天數／未簽人數推算——天數跑滿但仍有人未簽時，市場也已結束。
+  if (state.closed === true) return 'closed';
   const unsigned = Object.values(state.players).some((e) => !e.decided);
   if (!unsigned) return 'closed';
   if (state.dayIndex === 0) return 'moratorium';
   if (state.dayIndex <= 6) return 'wave1';
   if (state.dayIndex <= 30) return 'wave2';
   return 'inSeason';
+}
+
+/**
+ * 提前關閉自由球員市場（階段 4 第二輪修正，供 offseason.endFreeAgencyMarket 呼叫）：
+ * 關閉後 freeAgencyPhase 回傳 'closed'、advanceFreeAgencyDay 不再推進；
+ * 未簽約者留在池內，不強制決定（之後由補滿流程以底薪簽下或留在市場）。
+ * dayIndex 一併推到 maxDays，使「第 N 天」的顯示與天數上限一致。
+ */
+export function closeFreeAgencyMarket(state: FreeAgencyState): void {
+  state.closed = true;
+  state.dayIndex = state.maxDays;
 }
 
 /** 未簽約的自由球員（依要價高到低）。 */
@@ -419,6 +444,27 @@ export function listUnsignedFreeAgents(
 }
 
 // ------------------------------------------------------------------ cap hold
+
+/**
+ * 指定球隊對某自由球員的 Bird 權利（階段 4 第二輪修正，供 validateOffer 的
+ * birdRights 傳入用；submitOffer／signPlayerFromOffer 皆經此函式）：
+ * - 只有前東家（FA 登記的 prevTeamId）才可能擁有權利；其他球隊一律 'none'。
+ * - 前東家已放棄權利者（renounceBirdRights 或到期放棄，登記的 prevTeamId
+ *   已被清空為 null）亦為 'none'。
+ * - 等級由合約欄位優先、否則以連續在隊年數推斷（與 capHoldForPlayer 同一推導；
+ *   釋出時合約已刪除，故實務上以後者為準——yearsInTeam 在釋出時保留，
+ *   見 offseason.releaseToFreeAgency）。
+ */
+export function birdRightsOnFreeAgent(
+  state: FreeAgencyState,
+  league: League,
+  teamId: string,
+  player: Player,
+): BirdRights {
+  const entry = state.players[player.id];
+  if (!entry || entry.prevTeamId !== teamId) return 'none';
+  return contractBirdRights(findContract(league, player.id) ?? null, player);
+}
 
 /**
  * 自家未簽回自由球員的 cap hold：以前一年薪 × Bird 資格係數
@@ -592,7 +638,7 @@ export function submitOffer(
     }
     const record: OfferRecord = { ...offer, dayIndex: state.dayIndex, date: league.season.currentDate, avgAnnual: avgAnnualOf(offer) };
     const validation = validateOffer(
-      { team, players: teamPlayers(league, team.id), seasonYear: state.seasonYear },
+      { team, players: teamPlayers(league, team.id), seasonYear: state.seasonYear, birdRights: birdRightsOnFreeAgent(state, league, offer.teamId, player) },
       offer,
     );
     if (!validation.ok) {
@@ -620,8 +666,10 @@ export function submitOffer(
   }
 
   // 薪資規則＋名單上限（標準名單部分；雙向超編不擋標準簽約，見 standardRosterIssues）
+  // 階段 4 第二輪修正：Bird 例外須傳入該隊對此球員的權利等級（前東家對照），
+  // 否則 validateOffer 對自由球員的 Bird 報價直接擋下（fail closed）。
   const validation = validateOffer(
-    { team, players: teamPlayers(league, team.id), seasonYear: state.seasonYear },
+    { team, players: teamPlayers(league, team.id), seasonYear: state.seasonYear, birdRights: birdRightsOnFreeAgent(state, league, offer.teamId, player) },
     offer,
   );
   const violations = [...validation.violations, ...standardRosterIssues(team)];
@@ -685,7 +733,7 @@ export function signPlayerFromOffer(
     }
   }
   const validation = validateOffer(
-    { team, players: teamPlayers(league, team.id), seasonYear: state.seasonYear },
+    { team, players: teamPlayers(league, team.id), seasonYear: state.seasonYear, birdRights: birdRightsOnFreeAgent(state, league, offer.teamId, player) },
     offer,
   );
   const violations = [...validation.violations, ...standardRosterIssues(team)];
@@ -838,6 +886,11 @@ export function advanceFreeAgencyDay(
   league: League,
   _rng: Rng,
 ): AdvanceDayResult {
+  // 階段 4 第二輪修正：已關閉的市場不再推進（結束市場後按「推進一天」
+  // 不應讓已關閉的市場復活、球員繼續決定）。
+  if (state.closed === true) {
+    return { dayIndex: state.dayIndex, phase: 'closed', decisions: [], askingDrops: [], rfaAutoDeclined: [] };
+  }
   state.dayIndex += 1;
   const decisions: DayDecision[] = [];
   const askingDrops: AdvanceDayResult['askingDrops'] = [];
@@ -1102,6 +1155,36 @@ const GEN_LAST_NAMES = [
   'Robinson', 'Clark', 'Lewis', 'Walker', 'Hall', 'Allen', 'Young', 'King',
   'Wright', 'Scott', 'Green', 'Adams', 'Baker', 'Nelson', 'Carter', 'Mitchell',
 ];
+/**
+ * 生成球員姓名的中文音譯（階段 4 第二輪修正）：
+ * 真實球員的 nameZh 是「名·姓」繁體音譯（例：Jalen Johnson → 傑倫·強森，
+ * Jr. 冠「小」，例：小麥可·波特）；舊版生成球員把 nameZh 直接設成英文名，
+ * 顯示名（displayName 走 nameZh 優先）因而全是英文，與真實球員不一致。
+ * 現按同一格式音譯：名單內已有真實球員用例者沿用該譯名（見上列），
+ * 其餘採台灣常用音譯（Devon 戴文、Derek 德瑞克、Cole 柯爾、Tariq 塔里克、
+ * Dante 但丁、Rashad 拉沙德、Marquis 馬奎斯、Xavier 澤維爾、Moore 摩爾、
+ * Taylor 泰勒、Garcia 賈西亞、Lewis 路易斯、King 金恩、Wright 萊特、
+ * Scott 史考特、Baker 貝克）；「生成」標籤仍以 generated: true 與
+ * dataNotes 標示，不受姓名影響。
+ */
+const GEN_FIRST_NAMES_ZH: Record<string, string> = {
+  Jaylen: '傑倫', Marcus: '馬可仕', Darius: '達瑞斯', Chris: '克里斯', Andre: '安德烈',
+  Devon: '戴文', Malik: '馬利克', Terrence: '泰倫斯', Jordan: '喬丹', Kevin: '凱文',
+  Anthony: '安東尼', Isaiah: '以賽亞', Brandon: '布蘭登', Caleb: '凱勒布', Derek: '德瑞克',
+  Elijah: '以利亞', Jalen: '傑倫', Tyrese: '泰瑞斯', Desmond: '德斯蒙德', Austin: '奧斯汀',
+  Cole: '柯爾', Jaden: '傑登', Quentin: '昆汀', Tariq: '塔里克', Malachi: '馬拉基',
+  Dante: '但丁', Rashad: '拉沙德', Keon: '基昂', Marquis: '馬奎斯', DeAndre: '迪安德瑞',
+  Xavier: '澤維爾', Noah: '諾亞',
+};
+const GEN_LAST_NAMES_ZH: Record<string, string> = {
+  Johnson: '強森', Williams: '威廉斯', Brown: '布朗', Davis: '戴維斯', Miller: '米勒',
+  Wilson: '威爾森', Moore: '摩爾', Taylor: '泰勒', Anderson: '安德森', Thomas: '湯瑪斯',
+  Jackson: '傑克森', White: '懷特', Harris: '哈里斯', Martin: '馬丁', Thompson: '湯普森',
+  Garcia: '賈西亞', Robinson: '羅賓森', Clark: '克拉克', Lewis: '路易斯', Walker: '沃克',
+  Hall: '霍爾', Allen: '艾倫', Young: '楊', King: '金恩', Wright: '萊特',
+  Scott: '史考特', Green: '格林', Adams: '亞當斯', Baker: '貝克', Nelson: '尼爾森',
+  Carter: '卡特', Mitchell: '米契爾',
+};
 const GEN_POSITIONS: Player['position'][] = ['PG', 'SG', 'SF', 'PF', 'C'];
 /** 依位置的身高／體重範圍（避免 213 公分的控衛這種不寫實組合）。 */
 const GEN_PHYSIQUE: Record<Player['position'], { height: [number, number]; weight: [number, number] }> = {
@@ -1130,7 +1213,8 @@ const RATING_KEYS = [
  * - 10%：Overall 72–76、年齡 20–23、潛力 ＋5–12（年輕即戰力）；
  * - 5%：Overall 73–78、年齡 19–22、潛力 ＋8–15（少數高潛力新秀，階段 6 的暫代品）。
  * 舊版 12 人、Overall 均勻 55–72，三年就把聯盟年輕人耗盡、且沒有高潛力者。
- * 名字與真實球員同一顯示方式（英文名＋中文名欄位皆有，displayName 走同一條路），
+ * 名字與真實球員同一顯示方式（英文名＋中文名欄位皆有，displayName 走同一條路；
+ * 中文名按「名·姓」音譯，Jr. 冠「小」，見 GEN_*_NAMES_ZH），
  * 並以 `generated: true`（正式欄位，見 types.ts）與 dataNotes「生成」標示。
  * 可設種子（經傳入的 Rng），同一種子產出同一批球員；同批內姓名不重複。
  */
@@ -1170,15 +1254,25 @@ export function generateReplacementFreeAgents(
     if (usedIds.has(id)) continue;
     usedIds.add(id);
     // 姓名同批內不重複（組合有限時重抽，最多 200 次，之後加後綴避免死迴圈）。
+    // 中文名與真實球員同一格式（名·姓音譯；Jr. 冠「小」，見 GEN_*_NAMES_ZH）。
     let name = '';
+    let nameZh = '';
     for (let attempt = 0; attempt < 200; attempt++) {
-      const candidate = `${rng.pick(GEN_FIRST_NAMES)} ${rng.pick(GEN_LAST_NAMES)}`;
+      const first = rng.pick(GEN_FIRST_NAMES);
+      const last = rng.pick(GEN_LAST_NAMES);
+      const candidate = `${first} ${last}`;
       if (!usedNames.has(candidate)) {
         name = candidate;
+        nameZh = `${GEN_FIRST_NAMES_ZH[first] ?? first}·${GEN_LAST_NAMES_ZH[last] ?? last}`;
         break;
       }
     }
-    if (!name) name = `${rng.pick(GEN_FIRST_NAMES)} ${rng.pick(GEN_LAST_NAMES)} Jr.`;
+    if (!name) {
+      const first = rng.pick(GEN_FIRST_NAMES);
+      const last = rng.pick(GEN_LAST_NAMES);
+      name = `${first} ${last} Jr.`;
+      nameZh = `小${GEN_FIRST_NAMES_ZH[first] ?? first}·${GEN_LAST_NAMES_ZH[last] ?? last}`;
+    }
     usedNames.add(name);
     const position = GEN_POSITIONS[i % GEN_POSITIONS.length] as Player['position'];
     const physique = GEN_PHYSIQUE[position];
@@ -1189,7 +1283,7 @@ export function generateReplacementFreeAgents(
       id,
       teamId: null,
       name,
-      nameZh: name,
+      nameZh,
       position,
       secondaryPositions: [],
       jersey: null,

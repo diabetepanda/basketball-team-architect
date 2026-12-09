@@ -1,100 +1,123 @@
 {
-  "generatedAt": "2026-12-08T15:55:43.087Z",
+  "generatedAt": "2026-12-09T01:56:34.221Z",
   "seeds": {
     "season2026_27": 1,
     "offseason2027": 1011,
     "season2027_28": 2
   },
   "champion2026_27": "LAL",
-  "champion2027_28": "POR",
+  "champion2027_28": "DEN",
   "offseason2027": {
-    "marketSigned": 160,
-    "fillSigned": 38,
+    "marketDaysBeforeEnd": 5,
+    "marketSignedBeforeEnd": 10,
+    "endPressedOnce": true,
+    "marketSigned": 104,
+    "fillSigned": 94,
     "shortfallDistributed": [
       {
         "teamId": "BKN",
-        "total": 22445040
+        "total": 5840649
+      },
+      {
+        "teamId": "CHI",
+        "total": 639895
       },
       {
         "teamId": "LAC",
-        "total": 33382766
+        "total": 2686684
+      },
+      {
+        "teamId": "MEM",
+        "total": 17614383
       }
     ],
-    "shortfallStillBelow": []
+    "shortfallStillBelow": [],
+    "gateOk": true,
+    "offseasonSignedContracts": 124,
+    "misalignedContracts": 0,
+    "expiredContracts": 0
   },
   "gateOk": true,
   "sixDeclinedOptions": [
     {
       "playerId": "CHA-tidjane-salaun",
-      "teamId": "CHI",
-      "yearsRemaining": 2,
-      "firstYearSalary": 2715000,
-      "signingException": "minimum"
+      "teamId": "CLE",
+      "yearsRemaining": 1,
+      "firstYearSalary": 2449000,
+      "signingException": "minimum",
+      "signedOn": "2027-06-04"
     },
     {
       "playerId": "NYK-pacome-dadiet",
-      "teamId": "GSW",
+      "teamId": "DET",
       "yearsRemaining": 1,
-      "firstYearSalary": 2715000,
-      "signingException": "minimum"
+      "firstYearSalary": 2449000,
+      "signingException": "minimum",
+      "signedOn": "2027-06-04"
     },
     {
       "playerId": "DEN-daron-holmes-ii",
       "teamId": null,
       "yearsRemaining": null,
       "firstYearSalary": null,
-      "signingException": null
+      "signingException": null,
+      "signedOn": null
     },
     {
       "playerId": "MIN-cody-williams",
-      "teamId": "WAS",
+      "teamId": "CLE",
       "yearsRemaining": 1,
-      "firstYearSalary": 2715000,
-      "signingException": "minimum"
+      "firstYearSalary": 2449000,
+      "signingException": "minimum",
+      "signedOn": "2027-06-04"
     },
     {
       "playerId": "NOP-aj-johnson",
-      "teamId": "GSW",
+      "teamId": "DET",
       "yearsRemaining": 1,
-      "firstYearSalary": 2715000,
-      "signingException": "minimum"
+      "firstYearSalary": 2449000,
+      "signingException": "minimum",
+      "signedOn": "2027-06-04"
     },
     {
       "playerId": "UTA-isaiah-collier",
       "teamId": "UTA",
       "yearsRemaining": 3,
-      "firstYearSalary": 16477975,
-      "signingException": "bird"
+      "firstYearSalary": 10524512,
+      "signingException": "bird",
+      "signedOn": "2027-06-04"
     }
   ],
-  "contractsCount": 436,
-  "transactionsCount": 248,
-  "historyCount": 273,
-  "capHoldsTotalAfterOffseason": 37442866,
-  "saveMB": 2.57,
+  "contractsCount": 424,
+  "transactionsCount": 128,
+  "historyCount": 153,
+  "capHoldsTotalAfterOffseason": 85581861,
+  "saveMB": 2.54,
   "firstRoundTripIdentical": false,
   "secondRoundTripIdentical": true,
-  "rebuiltMarketUnsigned": 152,
+  "rebuiltMarketUnsigned": 164,
   "rebuiltMarketPrevTeamKept": 0,
-  "seconds": 21.3,
+  "seconds": 18.7,
   "checks": [
     "六名被拒選項球員開季皆為 1 年約（2027-28 年已截斷）",
-    "2026-27 賽季完成，冠軍 LAL，換季到 2027",
-    "六名被拒選項球員 2026-27 季末全數到期（進 2027 自由球員市場）",
-    "2027 休賽期完成：市場成交 160 人、補滿 38 人，開季檢查通過",
-    "六名被拒選項球員休賽期後無舊約殘留（皆為新簽約或仍在自由球員池）",
-    "休賽期結束時 cap hold 總額 $37,442,866（30 隊），合約 436 張、異動 248 筆、歷史 262 筆",
-    "2027-28 賽季完成，冠軍 POR，換季到 2028",
-    "存檔讀檔語義一致：合約／死錢／補發／異動／歷史／到期清單／各隊薪資讀檔後皆一致（存檔 2.57 MB）；首次 round-trip 逐字一致：false（normalize 補齊／鍵重排所致，見 phase4-design.md §7 整合測試註記），第二次 round-trip 逐字一致：true",
-    "讀檔後重建市場：未簽自由球員 152 人；重建登記皆無前東家（prevTeamId 非 null 者 0 人，市場狀態不進存檔為已知限制，見 phase4-design.md §9 裁決 6）"
+    "2026-27 賽季完成，冠軍 LAL，停在休賽期未換季（currentDate 2027-06-04）",
+    "休賽期第一段完成：到期處理 282 項、生成補位自由球員 60 人",
+    "自由球員市場推進 5 天，成交 10 人、市場仍進行中",
+    "結束市場按一次即完成：市場成交 104 人、AI 補滿 94 人、補發 4 隊，開季檢查通過",
+    "休賽期結束時 cap hold 總額 $85,581,861（30 隊），合約 424 張、異動 128 筆、歷史 142 筆",
+    "換季到 2027：休賽期新簽合約 124 張，換季後年份／年薪／首列標籤（2027-28）全數正確，錯位 0 張（舊版全數錯位）",
+    "六名被拒選項球員休賽期後無舊約殘留：1 人釋出進自由球員市場、5 人休賽期續簽新約",
+    "2027-28 賽季完成，冠軍 DEN，換季到 2028",
+    "存檔讀檔語義一致：合約／死錢／補發／異動／歷史／到期清單／各隊薪資讀檔後皆一致（存檔 2.54 MB）；首次 round-trip 逐字一致：false（normalize 補齊／鍵重排所致，見 phase4-design.md §7 整合測試註記），第二次 round-trip 逐字一致：true",
+    "讀檔後重建市場：未簽自由球員 164 人；重建登記皆無前東家（prevTeamId 非 null 者 0 人，市場狀態不進存檔為已知限制，見 phase4-design.md §9 裁決 6）"
   ],
   "snapshotHashes": {
-    "contracts": "3addec1654f3d486",
+    "contracts": "5007842cfd7c5846",
     "deadMoney": "73f91c661aa2c3c6",
     "shortfall": "a7c192e892b5d0ae",
-    "transactions": "3479ee1b0af88f86",
-    "history": "14ccc1e33c9a8bae",
-    "payrolls": "3156388eb4637c86",
-    "expiredContracts": "693b21f6946ab589"
+    "transactions": "87c511150b7bd261",
+    "history": "b6e935e6a033808b",
+    "payrolls": "0fa026eeb9b89169",
+    "expiredContracts": "4a906dc99cff2055"
   }
 }

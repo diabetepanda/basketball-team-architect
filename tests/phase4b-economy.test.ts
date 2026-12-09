@@ -374,9 +374,11 @@ describe('階段 4b 第三輪：未成交報價佔用球隊額度', () => {
     const faB = mkPlayer('faB', null, { overall: 82, age: 28, pool: 'freeAgent' });
     const team = mkTeam('T2', [], { wins: 40, losses: 42 });
     const league = mkLeague([mkTeam('T1', []), team], [faA, faB], { userTeamId: 'T1' });
-    // 3 名 $40M 球星＋底薪補滿 13 人：薪資約 $133.6M，空間約 $31.4M。
-    // A 要價約 $27M（空間夠，按要價開）；B 要價約 $25M，但第一張報價佔掉
-    // $27M 後剩約 $4M，不足以再開空間價，應改走全額中產。
+    // 3 名 $40M 球星＋底薪補滿 13 人：薪資約 $132.7M，空間約 $32.3M。
+    // A 要價約 $30.7M（空間夠，按要價開——階段 4c：T2 低於最低薪資線，適用
+    // 底線溢價，但溢價價 $39.9M 超過可用空間，故首年為全部空間 $32.3M）；
+    // B 要價約 $20.1M，但第一張報價佔掉全部空間後剩約 $0，不足以再開空間價，
+    // 應改走全額中產。
     for (let i = 0; i < 3; i++) {
       const s = mkPlayer(`star${i}`, 'T2', { overall: 85, age: 28, yearsInTeam: 4 });
       league.players.push(s);
@@ -438,7 +440,7 @@ describe('階段 4b 第三輪：報價可升級（舊低價不佔位）', () => 
     const team2 = mkTeam('T2', [], { wins: 40, losses: 42 });
     const team3 = mkTeam('T3', [], { wins: 40, losses: 42 });
     const league = mkLeague([mkTeam('T1', []), team2, team3], [q, p], { userTeamId: 'T1' });
-    // T2：3 名 $40M 球星＋底薪補滿 13 人，空間約 $31M；T3 空隊。
+    // T2：3 名 $40M 球星＋底薪補滿 13 人，空間約 $32.3M；T3 空隊。
     for (let i = 0; i < 3; i++) {
       const s = mkPlayer(`s2-${i}`, 'T2', { overall: 85, age: 28, yearsInTeam: 4 });
       league.players.push(s);
@@ -447,25 +449,29 @@ describe('階段 4b 第三輪：報價可升級（舊低價不佔位）', () => 
     }
     fillRoster(league, team2, 13, 74);
     const fa = createFreeAgencyState(league, { rng: createRng(1) });
-    assert.equal(expectedSalary(q, 2026), 40_000_000, 'Q 要價 $40M');
-    assert.equal(expectedSalary(p, 2026), 25_000_000, 'P 要價 $25M');
-    // 第 1 天：T2 把 $31M 空間全開給 Q（佔用），P 只拿到全額中產 $15M。
+    // 階段 4c 校準後：Q（OVR 90、28 歲）要價 $49,488,300（佔帽 30%、年資 9 年頂薪 30%）；
+    // P（OVR 85、28 歲）要價 $30,682,746（佔帽 18.6%）。
+    assert.equal(expectedSalary(q, 2026), 49_488_300, 'Q 要價 $49,488,300');
+    assert.equal(expectedSalary(p, 2026), 30_682_746, 'P 要價 $30,682,746');
+    // 第 1 天：T2 把 $32,261,000 空間全開給 Q（佔用），P 只拿到全額中產 $15M。
     aiTeamsMakeOffers(fa, league, createRng(2));
     const t2q = (fa.offers[q.id] ?? []).find((o) => o.teamId === 'T2');
     const t2pDay1 = (fa.offers[p.id] ?? []).find((o) => o.teamId === 'T2');
     assert.ok(t2q && t2q.exception === 'capSpace', '第 1 天 T2 應以空間報價 Q');
     assert.ok(t2pDay1 && t2pDay1.exception === 'fullMLE' && t2pDay1.annualSalaries[0] === 15_044_000, '第 1 天 P 只拿到全額中產');
-    // Q 被 T3 以空間價簽走，T2 的 $31M 佔用釋放。
+    // Q 被 T3 以空間價簽走，T2 的 $32,261,000 佔用釋放。
     const t3q = (fa.offers[q.id] ?? []).find((o) => o.teamId === 'T3');
     assert.ok(t3q, 'T3 應給 Q 出價');
     const signedQ = signPlayerFromOffer(fa, league, q.id, t3q);
     assert.ok(signedQ.ok, `Q 應被 T3 簽走，收到 ${JSON.stringify(signedQ.violations)}`);
-    // 第 2 天：T2 應以空間價 $25M 加價取代 P 的舊中產報價，且只有一張 T2 報價。
+    // 第 2 天：T2 應以空間價加價取代 P 的舊中產報價，且只有一張 T2 報價。
+    // 階段 4c：T2 薪資低於最低薪資線，適用底線溢價（要價 ×1.3＝$39,887,570），
+    // 但可用空間只有 $32,261,000，溢價價以空間為上限，故加價後首年為全部空間。
     aiTeamsMakeOffers(fa, league, createRng(3));
     const t2pDay2 = (fa.offers[p.id] ?? []).filter((o) => o.teamId === 'T2');
     assert.equal(t2pDay2.length, 1, '同一隊對同一球員應只有一張在外報價');
     assert.equal(t2pDay2[0].exception, 'capSpace', '加價後應為空間報價');
-    assert.equal(t2pDay2[0].annualSalaries[0], 25_000_000, '加價後首年應為要價 $25M');
+    assert.equal(t2pDay2[0].annualSalaries[0], 32_261_000, '加價後首年應為全部空間 $32,261,000（溢價價 $39,887,570 受空間限制）');
   });
 });
 

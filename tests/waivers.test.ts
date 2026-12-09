@@ -168,6 +168,10 @@ test('讓渡認領：超帽球隊無空間認領時被拒', () => {
 test('讓渡期結算：逾期無人認領者進自由球員市場', () => {
   const { league } = buildLeague();
   const { p } = addStar(league, 'T1', [5_000_000]);
+  // 階段 4 第二輪修正：AI 認領已接線——84 OVR 拿 $5M 是低於市價的合約，
+  // AI 球隊會認領；本測試要測的是「期滿結算」機制，須用確實無人認領的
+  // 情境：65 OVR（期望薪資約 $2.2M）拿 $5M，高薪低能，無人認領。
+  p.overall = 65;
   const state = createFreeAgencyState(league, { rng: createRng(1) });
   waivePlayer(league, p.id, { viaWaivers: true, rng: createRng(1) });
   assert.equal(listWaiverPlayers(league).length, 1);
@@ -201,6 +205,10 @@ test('被裁球員不佔前東家 cap hold（讓渡期滿）：死錢仍在、ho
   const { league } = buildLeague();
   const state = createFreeAgencyState(league, { rng: createRng(1) });
   const { p } = addStar(league, 'T1', [10_000_000, 10_500_000, 11_000_000]);
+  // 階段 4 第二輪修正：AI 認領已接線——84 OVR 拿 $10M 會被 AI 認領走；
+  // 本測試要測的是「期滿進市場且不佔 cap hold」，改用 65 OVR 高薪
+  // （期望約 $2.2M < $10M）確保無人認領，死錢數字不受影響。
+  p.overall = 65;
   waivePlayer(league, p.id, { viaWaivers: true, rng: createRng(1) });
   const cleared = resolveWaivers(league, { date: '2027-06-18', rng: createRng(1) });
   assert.deepEqual(cleared, [p.id]);
@@ -311,6 +319,10 @@ test('讓渡期滿認領：結果記為 claimed（認領球隊＋日期），異
 test('讓渡期滿無人認領：結果記為 freeAgent，異動有期滿紀錄，球員進自由球員市場', () => {
   const { league } = buildLeague();
   const { p } = addStar(league, 'T1', [10_000_000, 10_500_000, 11_000_000]);
+  // 階段 4 第二輪修正：AI 認領已接線——84 OVR 拿 $10M 會被 AI 認領走；
+  // 本測試要測的是「無人認領→freeAgent」結果，改用 65 OVR 高薪
+  // （期望約 $2.2M < $10M）確保無人認領。
+  p.overall = 65;
   const r = waivePlayer(league, p.id, { rng: createRng(1) });
   assert.equal(r.ok, true, r.violations.join('；'));
   assert.equal(getWaiverOutcome(league, p.id), null, '期滿前尚無結果');

@@ -23,6 +23,7 @@ import {
   checkRosterLimits,
   minSalaryLineForSeason,
   minimumSalary,
+  minimumSalaryForSeason,
   stretchDeadMoney,
   teamPayroll,
   validateOffer,
@@ -475,16 +476,81 @@ export function claimOffWaivers(
 }
 
 /**
+ * AI 球隊認領讓渡名單（階段 4 第二輪修正）：
+ * 舊版只有手動認領（claimOffWaivers，供 UI 按鈕用），AI 從不認領——
+ * 讓渡期滿永遠是「無人認領」，球員直接進自由球員市場。
+ * 現由 resolveWaivers 在每日結算時先跑本函式（讓渡期內每天都有機會被認領）：
+ * - 順位：戰績最差者優先（NBA 讓渡順位＝戰績倒序；勝場少者先，勝場相同者
+ *   敗場多者先，再相同者按隊伍 id 排序，保證決定性）。
+ * - 不認領：原裁隊伍（被裁 30 天內不得簽回，見 waivedBlockUntil）、
+ *   玩家球隊（須玩家手動認領；autoUserTeam 才代認）。
+ * - 值得認領：市場價值（expectedSalary）≥ 合約首年年薪——合約低於市價才撿；
+ *   高薪低能者（例：65 OVR 拿 $10M）無人認領，期滿進自由球員市場。
+ * - 名單須有空間（標準名單 < 15 人，例行賽上限）；能否吸收合約
+ *   （薪資空間或例外）由 claimOffWaivers 的同一批 validate 函式判定，
+ *   先試薪資空間，再試底薪（首年為底薪水準者才適用；不燒中產認領）。
+ * 認領成功即寫入異動紀錄與期滿結果（claimOffWaivers 內已處理），
+ * 回傳認領清單。
+ */
+export function aiClaimWaivers(
+  league: League,
+  opts: { date?: string; autoUserTeam?: boolean } = {},
+): Array<{ playerId: string; claimedByTeamId: string }> {
+  const date = opts.date ?? league.season.currentDate;
+  const claimed: Array<{ playerId: string; claimedByTeamId: string }> = [];
+  // 讓渡順位：戰績最差者優先（勝場少 → 敗場多 → 隊伍 id）。
+  const order = [...league.teams].sort(
+    (a, b) => a.wins - b.wins || b.losses - a.losses || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
+  );
+  const entries = [...getWaiverList(league).values()]
+    .sort((a, b) => (a.claimDeadline < b.claimDeadline ? -1 : a.claimDeadline > b.claimDeadline ? 1 : 0)
+      || (a.playerId < b.playerId ? -1 : a.playerId > b.playerId ? 1 : 0));
+  for (const entry of entries) {
+    if (date > entry.claimDeadline) continue; // 已過期者由結算處理，不再認領
+    const player = findPlayer(league, entry.playerId);
+    if (!player) continue;
+    const firstYear = entry.contractSnapshot.annualSalaries[0] ?? 0;
+    // 值得認領：市場價值 ≥ 合約首年年薪（合約低於市價才撿）。
+    if (expectedSalary(player, league.currentSeason) < firstYear) continue;
+    for (const team of order) {
+      if (team.id === entry.waivedByTeamId) continue;
+      if (team.id === league.userTeamId && !opts.autoUserTeam) continue;
+      if (standardCountOf(team) >= BALANCE.salary.rosterMaxRegular) continue;
+      const r = claimOffWaivers(league, team.id, entry.playerId, { exception: 'capSpace', date });
+      if (r.ok) {
+        claimed.push({ playerId: entry.playerId, claimedByTeamId: team.id });
+        break;
+      }
+      // 薪資空間不夠時，首年為底薪水準者可改走底薪認領；其他例外不燒在認領上。
+      const min = minimumSalaryForSeason(yearsOfService(player, league.currentSeason), league.currentSeason);
+      if (firstYear <= min) {
+        const r2 = claimOffWaivers(league, team.id, entry.playerId, { exception: 'minimum', date });
+        if (r2.ok) {
+          claimed.push({ playerId: entry.playerId, claimedByTeamId: team.id });
+          break;
+        }
+      }
+    }
+  }
+  return claimed;
+}
+
+/**
  * 讓渡期結算：截止日已過、無人認領的球員進自由球員市場。
  * 每位期滿者皆記錄結果（outcome 'freeAgent'、claimedByTeamId null）並寫入
  * 異動紀錄（HistoryRecord milestone：「讓渡期滿，無人認領，成為自由球員」），
  * 供之後查詢是被認領或轉自由球員。回傳進入市場的球員 id 清單。
+ * 階段 4 第二輪修正：結算前先跑 AI 認領（aiClaimWaivers）——讓渡期內
+ * 每天結算時 AI 都有機會認領值得認領的球員，認領走的球員不再進入結算。
  */
 export function resolveWaivers(
   league: League,
-  opts: { date?: string; rng?: Rng } = {},
+  opts: { date?: string; rng?: Rng; autoUserTeam?: boolean } = {},
 ): string[] {
   const date = opts.date ?? league.season.currentDate;
+  // 階段 4 第二輪修正：先讓 AI 認領（讓渡期內的球員每天都有機會被認領）；
+  // 認領走的球員已離開讓渡名單，不再進入下方的期滿結算。
+  aiClaimWaivers(league, { date, autoUserTeam: opts.autoUserTeam });
   const cleared: string[] = [];
   const faState = getFreeAgencyState(league);
   const rng = opts.rng ?? defaultRng();

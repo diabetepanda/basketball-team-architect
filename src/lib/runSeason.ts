@@ -106,6 +106,16 @@ export interface RunFullSeasonOptions {
    * （明星賽只打一次：已有明星賽比賽時不再重打）。
    */
   shouldStop?: () => boolean;
+  /**
+   * 跳過季末換季（預設 false：打完即換季）。
+   * 供 UI 流程／驗證腳本使用：季後賽打完、頒獎後停在休賽期（phase='offseason'、
+   * currentSeason 仍為本季、currentDate 停在總決賽結束日），由整合層先跑休賽期
+   * （beginOffseason／endFreeAgencyMarket），再以 completeOffseasonAndRollover
+   * 換季——休賽期新簽合約的 signedOn 落在剛結束賽季的例行賽結束日之後，
+   * 換季時須跳過遞減（見 rollover.ts 階段 4 第二輪修正）。跳過時回傳的
+   * summary.rollover 為佔位值（fromSeason＝toSeason＝本季），stoppedEarly=false。
+   */
+  skipRollover?: boolean;
 }
 
 // ------------------------------------------------------------------ PlayoffRunner adapter（供 seasonFlow.ts 注入）
@@ -496,7 +506,10 @@ export function runFullSeason(league: League, rng: Rng, opts: RunFullSeasonOptio
   };
 
   // ---- 換季（歸檔舊賽季、新賽程、新賽季游標）----
-  summary.rollover = rolloverSeason(league, rng);
+  // skipRollover=true 時停在休賽期不換季（UI 流程：休賽期先於換季，見上方選項說明）。
+  if (!opts.skipRollover) {
+    summary.rollover = rolloverSeason(league, rng);
+  }
   return summary;
 }
 

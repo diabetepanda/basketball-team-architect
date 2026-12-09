@@ -13,6 +13,7 @@
  */
 import type { Contract, League, Player, Team, Transaction } from '../types.ts';
 import type { BirdRights, ExceptionKind } from './salary.ts';
+import { seasonIdForYear } from './schedule.ts';
 
 type Rec = Record<string, unknown>;
 
@@ -32,6 +33,30 @@ export function contractSalaries(c: Contract): number[] {
 /** 當季年薪（第 1 年）。 */
 export function contractCurrentSalary(c: Contract): number {
   return contractSalaries(c)[0] ?? 0;
+}
+
+/**
+ * 合約每年薪資列（階段 4 第二輪修正，合約年份標籤的正規來源）：
+ * salaryByYear[i] 永遠是「當季起算第 i 年」的年薪（rollover.ts 維護此不變量：
+ * 換季時移出已打完的一年；休賽期新簽者第一年即為下季，不提前移出），
+ * 故第 i 列的賽季標籤一律為 seasonIdForYear(league.currentSeason + i)——
+ * 年份標題跟著當季走，已過去的年度不顯示。UI（球員視窗／薪資表／談判視窗）
+ * 與異動紀錄顯示合約年份時應讀此函式，不得自行以固定起始年推算。
+ * 保證：回傳列數 ＝ salaryByYear 長度；guaranteed 與 salaryByYear 對齊，
+ * 缺失時視為保障。
+ */
+export function contractSalaryRows(
+  league: League,
+  c: Contract,
+): Array<{ seasonYear: number; seasonLabel: string; salary: number; guaranteed: boolean }> {
+  const salaries = contractSalaries(c);
+  const guaranteed = contractGuaranteedYears(c);
+  return salaries.map((salary, i) => ({
+    seasonYear: league.currentSeason + i,
+    seasonLabel: seasonIdForYear(league.currentSeason + i),
+    salary,
+    guaranteed: guaranteed[i] ?? true,
+  }));
 }
 
 /** 各年是否保障：新形狀 guaranteed: boolean[] 優先；

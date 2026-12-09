@@ -15,8 +15,10 @@
 import { BALANCE } from '../config.ts';
 import type { Contract, League, Player } from '../types.ts';
 import {
+  maxSalary,
   minimumSalary,
   playerIsExpired,
+  salaryCapForSeason,
   teamPayroll,
   validateOffer,
   type ExceptionKind,
@@ -41,7 +43,7 @@ import {
   teamPlayers,
   yearsOfService,
 } from './personnelUtil.ts';
-import { expectedSalary, getFreeAgencyState, teamCapHoldsTotal } from './freeAgency.ts';
+import { birdRightsOnFreeAgent, expectedSalary, getFreeAgencyState, teamCapHoldsTotal } from './freeAgency.ts';
 
 /** 談判破裂冷卻期（天），取自 BALANCE.salary.negotiationCooldownDays。 */
 export const NEGOTIATION_COOLDOWN_DAYS = BALANCE.salary.negotiationCooldownDays;
@@ -159,7 +161,18 @@ export function proposeOffer(league: League, input: ProposeOfferInput): ProposeO
     }
   }
   const validation = validateOffer(
-    { team, players: teamPlayers(league, team.id), seasonYear: league.currentSeason },
+    {
+      team,
+      players: teamPlayers(league, team.id),
+      seasonYear: league.currentSeason,
+      // 階段 4 第二輪修正整合：Bird 例外須傳入該隊對此球員的權利等級（前東家
+      // 對照），否則 validateOffer 對自由球員的 Bird 報價直接擋下（fail closed）
+      // ——freeAgency 的 submitOffer／signPlayerFromOffer 已傳入，本函式是
+      // 玩家出價的前置檢查，漏傳會讓自家自由球員的合法 Bird 報價在前置檢查
+      // 就被誤擋。市場尚未建立時 faState 為 undefined，傳入 undefined 即
+      // 維持 fail closed（無市場登記可對照權利）。
+      birdRights: faState ? birdRightsOnFreeAgent(faState, league, input.teamId, player) : undefined,
+    },
     offer,
   );
   violations.push(...validation.violations);
@@ -222,7 +235,17 @@ export function extensionDemand(league: League, player: Player): ExtensionDemand
     multiplier += 0.05 * failures;
     factors.push(`先前談判破裂 ${failures} 次，要價 ＋${5 * failures}%`);
   }
-  const askingAvg = Math.round(expectedSalary(player, league.currentSeason) * multiplier);
+  // 階段 4c：要價不得超過頂薪——士氣加成後可能衝破 maxSalary（例：7–9 年資
+  // 球星要價已是 30% 頂薪、再 ×1.1），續約報價隨即被 validateOffer 以頂薪
+  // 違規擋下、明星永遠續不了約。頂薪是硬上限，超出的部分直接夾取（非降價，
+  // 是合法上限），並列入因素說明。
+  const cap = salaryCapForSeason(league.currentSeason);
+  const max = maxSalary(yearsOfService(player, league.currentSeason), cap);
+  let askingAvg = Math.round(expectedSalary(player, league.currentSeason) * multiplier);
+  if (askingAvg > max) {
+    askingAvg = max;
+    factors.push('要價已達頂薪上限');
+  }
   const askingYears = player.overall >= 85 ? 4 : player.overall >= 78 ? 3 : 2;
   return { askingAvg, askingYears, factors };
 }
