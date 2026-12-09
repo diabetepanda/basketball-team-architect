@@ -39,7 +39,7 @@
  *   換季前先把舊賽季比賽歸檔（archiveSeasonGames），故歸檔後 league.games
  *   只剩新賽季賽程，存檔大小成長趨緩（見 scripts/measure-save.ts）。
  */
-import { generateSchedule, scheduleDatesForYear, seasonIdForYear } from './schedule.ts';
+import { contractStartsNextSeason, generateSchedule, scheduleDatesForYear, seasonIdForYear } from './schedule.ts';
 import { addDays } from './season.ts';
 import { normalizeContract, normalizeTeam, taxLineForSeason, teamPayrollForSeason } from './salary.ts';
 import { normalizeLeagueTradeFields } from './trade.ts';
@@ -138,16 +138,6 @@ function decrementPlayerContractSnapshot(player: { age: number }): void {
   if (typeof rec.contractYearsRemaining === 'number' && rec.contractYearsRemaining >= 1) {
     rec.contractYearsRemaining = rec.contractYearsRemaining - 1;
   }
-}
-
-/** 合約是否在剛結束的賽季「之後」才簽（第一年是下個賽季，換季時不得遞減）：
- * signedOn 在該季例行賽結束日當天或之後者皆是。匯入合約 signedOn 為 null、
- * 季中簽約 signedOn 在結束日前者皆為 false（照舊遞減）。
- * 判定用「>= 結束日」而非「> 結束日」：UI 流程的休賽期簽約日即為季末當日
- * （currentDate 停在賽季結束日），用「>」會漏掉整批休賽期簽約。 */
-function contractStartsNextSeason(contract: Contract, fromSeason: number): boolean {
-  if (typeof contract.signedOn !== 'string' || contract.signedOn.length === 0) return false;
-  return contract.signedOn >= scheduleDatesForYear(fromSeason).seasonEnd;
 }
 
 export function rolloverSeason(league: League, rng: Rng): RolloverResult {

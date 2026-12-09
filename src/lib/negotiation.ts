@@ -24,7 +24,7 @@ import {
   type ExceptionKind,
   type Offer,
 } from './salary.ts';
-import { seasonIdForYear } from './schedule.ts';
+import { seasonIdForYear, upcomingSeasonLabel } from './schedule.ts';
 import {
   addDaysISO,
   buildContract,
@@ -50,16 +50,21 @@ import { birdRightsOnFreeAgent, expectedSalary, getFreeAgencyState, teamCapHolds
 export const NEGOTIATION_COOLDOWN_DAYS = BALANCE.salary.negotiationCooldownDays;
 
 /**
- * 談判視窗標題的賽季標籤（階段 5 修正回合，唯一來源）：
- * 依目前賽季動態產生，例：2026 賽季 → '2026-27'，2027 年休賽期
- * （換季後 league.currentSeason 已為 2027）→ '2027-28'。
- * 談判視窗標題一律讀本函式，不得寫死 '2026-27'——2027 年休賽期的
- * 自由球員談判視窗標題仍寫 '2026-27'，即是視窗端寫死年份所致。
- * 與合約年份標籤共用同一權威（schedule.seasonIdForYear，salary.ts
- * 的 contractYearLabels 內部亦呼叫它），兩處標籤不會再各說各話。
+ * 談判視窗標題的賽季標籤（階段 6 前置修復，唯一來源）：
+ * 標籤寫的是「這次談判的合約首年屬於哪個賽季」，即 schedule.ts 的
+ * upcomingSeasonLabel——休賽期新簽合約首年為即將開始的賽季。
+ * - 2028 年休賽期（換季前：currentSeason=2027、phase='offseason'）
+ *   → '2028-29'；舊版回傳 seasonIdForYear(currentSeason)＝'2027-28'，
+ *   差一格，即本修復的 bug。
+ * - 2027 年休賽期（換季前：currentSeason=2026）→ '2027-28'。
+ * - 換季後（currentSeason 已為新賽季、phase='preseason'）與例行賽期間
+ *   → 當季標籤，不受影響（例：2027-28 例行賽 → '2027-28'）。
+ * 談判視窗標題一律讀本函式，不得寫死年份，也不得自行以 currentSeason
+ * 拼標籤。與合約年份標籤共用同一權威（schedule.seasonIdForYear，
+ * salary.ts 的 contractYearLabels 內部亦呼叫它），兩處標籤不會再各說各話。
  */
 export function negotiationSeasonLabel(league: League): string {
-  return seasonIdForYear(league.currentSeason);
+  return upcomingSeasonLabel(league);
 }
 
 /** 談判視窗標題的賽季標籤（純函式版：開季年 → 'YYYY-YY'）。 */

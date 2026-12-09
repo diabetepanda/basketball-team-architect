@@ -23,7 +23,7 @@
  * 亂數只用傳入的 Rng，同一種子產生的賽程完全相同。
  */
 import { BALANCE, TEAMS_META } from '../config.ts';
-import type { Game } from '../types.ts';
+import type { Contract, Game, League, Season } from '../types.ts';
 import type { Rng } from './rng.ts';
 
 // ------------------------------------------------------------------ 日期工具（UTC，避免時區問題）
@@ -87,6 +87,58 @@ export function scheduleDatesForYear(year: number): ScheduleDates {
  * （見 runSeason.ts buildLeagueFromRoster、rollover.ts rolloverSeason）。 */
 export function seasonIdForYear(year: number): string {
   return `${year}-${String(year + 1).slice(-2)}`;
+}
+
+/**
+ * 換季前階段（階段 6 前置修復，唯一權威）：
+ * 頒獎與休賽期各子階段（offseason／draft／freeAgency／summerLeague）——
+ * 此時 league.currentSeason 仍指剛結束的賽季，換季（rollover）尚未發生。
+ * 換季後 phase 為 'preseason'，currentSeason 已是新賽季，不在此列。
+ * seasonFlow.ts 的 derivePhase 亦把 draft／freeAgency／summerLeague
+ * 歸為 offseason 階段，與此處一致。
+ */
+export const PRE_ROLLOVER_PHASES: ReadonlySet<Season['phase']> = new Set([
+  'awards', 'offseason', 'draft', 'freeAgency', 'summerLeague',
+]);
+
+/**
+ * 新簽合約首年所屬賽季（開季年）——階段 6 前置修復的唯一權威，
+ * 談判視窗標題、自由球員報價列、新簽合約薪資列皆以此為準：
+ * - 換季前階段（PRE_ROLLOVER_PHASES）：currentSeason 仍指剛結束的賽季，
+ *   例：2028 年休賽期 currentSeason=2027，新簽合約首年為即將開始的
+ *   2028-29 賽季 → 回傳 currentSeason + 1。
+ * - 其餘階段（含換季後 preseason、例行賽）：當季簽約首年即當季
+ *   → 回傳 currentSeason。
+ * 原則與薪資表頁一致：標籤寫的是「這筆錢屬於哪個賽季」
+ * （salaryByYear[0] 的賽季），不是「帳本現在開在哪一年」——
+ * 休賽期新簽合約的 salaryByYear[0] 是下季年薪（rollover 換季時
+ * 不遞減此類合約，見 contractStartsNextSeason），故首年標籤為下季；
+ * 既有合約的 salaryByYear[0] 仍是剛結束賽季的年薪，標籤維持當季
+ * （見 personnelUtil.contractSalaryRows／contractFirstSeasonYear）。
+ */
+export function upcomingSeasonYear(league: League): number {
+  return PRE_ROLLOVER_PHASES.has(league.season.phase)
+    ? league.currentSeason + 1
+    : league.currentSeason;
+}
+
+/** 新簽合約首年所屬賽季標籤（例：2028 年休賽期 → '2028-29'）。 */
+export function upcomingSeasonLabel(league: League): string {
+  return seasonIdForYear(upcomingSeasonYear(league));
+}
+
+/**
+ * 合約是否在剛結束的賽季「之後」才簽（第一年是下個賽季，換季時不得遞減）：
+ * signedOn 在該季例行賽結束日當天或之後者皆是。匯入合約 signedOn 為 null、
+ * 季中簽約 signedOn 在結束日前者皆為 false（照舊遞減）。
+ * 判定用「>= 結束日」而非「> 結束日」：UI 流程的休賽期簽約日即為季末當日
+ * （currentDate 停在賽季結束日），用「>」會漏掉整批休賽期簽約。
+ * 本函式為 rollover.ts 與 personnelUtil.contractFirstSeasonYear 共用的
+ * 唯一規則：標籤與換季遞減不得各說各話。
+ */
+export function contractStartsNextSeason(contract: Contract, fromSeason: number): boolean {
+  if (typeof contract.signedOn !== 'string' || contract.signedOn.length === 0) return false;
+  return contract.signedOn >= scheduleDatesForYear(fromSeason).seasonEnd;
 }
 
 /** 日期字串轉天數（以 UTC 午夜計），方便算連續出賽 */

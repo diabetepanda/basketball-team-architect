@@ -227,21 +227,36 @@ test('續約談判原因：未到最後一季／冷卻期內亦回傳 decisionRe
   __clearNegotiationStateForTests(league);
 });
 
-// ------------------------------------------------------------------ 階段 5 修正回合：談判視窗標題賽季標籤
-test('談判視窗標題賽季標籤：依目前賽季動態產生，不得寫死 2026-27', () => {
+// ------------------------------------------------------------------ 階段 6 前置修復：談判視窗標題賽季標籤
+// 標籤寫的是「這次談判的合約首年屬於哪個賽季」（upcomingSeasonLabel）：
+// 休賽期（換季前，currentSeason 仍指剛結束的賽季）為即將開始的賽季；
+// 例行賽期間與換季後（preseason）為當季。
+// 舊版測試曾以 phase='offseason'＋currentSeason=2027 的聯盟斷言 '2027-28'，
+// 並稱之為「換季後」——但真實流程換季後 phase 為 'preseason'，
+// phase='offseason'＋currentSeason=2027 是 2028 年休賽期（換季前），
+// 正確標籤應為 '2028-29'；舊斷言編碼的正是本次修復的 bug。
+test('談判視窗標題賽季標籤：休賽期為即將開始的賽季，例行賽／換季後為當季', () => {
   // 純函式版
   assert.equal(negotiationSeasonLabelForYear(2026), '2026-27');
   assert.equal(negotiationSeasonLabelForYear(2027), '2027-28');
   assert.equal(negotiationSeasonLabelForYear(2028), '2028-29');
-  // 聯盟版：2026 賽季 → 2026-27
-  const league2026 = mkLeague([], [], { seasonYear: 2026 });
+  // 例行賽期間：2026 賽季 → 2026-27
+  const league2026 = mkLeague([], [], { seasonYear: 2026, phase: 'regular', currentDate: '2027-01-15' });
   assert.equal(negotiationSeasonLabel(league2026), '2026-27');
-  // 2027 年休賽期（換季後 currentSeason 已為 2027）→ 2027-28：
-  // 過去談判視窗標題寫死 '2026-27' 的 bug 即在此現形。
-  const league2027 = mkLeague([], [], { seasonYear: 2027, phase: 'offseason', currentDate: '2027-06-15' });
-  assert.equal(league2027.currentSeason, 2027);
-  assert.equal(negotiationSeasonLabel(league2027), '2027-28');
-  assert.notEqual(negotiationSeasonLabel(league2027), '2026-27');
-  // 與合約年份標籤同一權威：談判視窗的報價首年標籤亦為該季
-  assert.equal(negotiationSeasonLabel(league2027), league2027.season.id);
+  // 2027 年休賽期（換季前：currentSeason=2026、phase='offseason'）→ 2027-28
+  const league2027off = mkLeague([], [], { seasonYear: 2026, phase: 'offseason', currentDate: '2027-06-15' });
+  assert.equal(league2027off.currentSeason, 2026);
+  assert.equal(negotiationSeasonLabel(league2027off), '2027-28');
+  assert.notEqual(negotiationSeasonLabel(league2027off), '2026-27');
+  // 2028 年休賽期（換季前：currentSeason=2027、phase='offseason'）→ 2028-29
+  const league2028off = mkLeague([], [], { seasonYear: 2027, phase: 'offseason', currentDate: '2028-06-15' });
+  assert.equal(league2028off.currentSeason, 2027);
+  assert.equal(negotiationSeasonLabel(league2028off), '2028-29');
+  assert.notEqual(negotiationSeasonLabel(league2028off), '2027-28');
+  // 換季後（currentSeason 已為新賽季、phase='preseason'）→ 當季標籤
+  const league2027pre = mkLeague([], [], { seasonYear: 2027, phase: 'preseason', currentDate: '2027-10-01' });
+  assert.equal(negotiationSeasonLabel(league2027pre), '2027-28');
+  // 例行賽期間不受影響：2027-28 例行賽 → 2027-28
+  const league2027reg = mkLeague([], [], { seasonYear: 2027, phase: 'regular', currentDate: '2028-01-15' });
+  assert.equal(negotiationSeasonLabel(league2027reg), '2027-28');
 });

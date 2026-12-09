@@ -14,7 +14,7 @@
 import type { Contract, League, Player, Team, Transaction } from '../types.ts';
 import type { BirdRights, ExceptionKind } from './salary.ts';
 import { contractYearLabels } from './salary.ts';
-import { seasonIdForYear } from './schedule.ts';
+import { contractStartsNextSeason, seasonIdForYear, upcomingSeasonYear } from './schedule.ts';
 
 type Rec = Record<string, unknown>;
 
@@ -45,11 +45,28 @@ export interface ContractSalaryRow {
 }
 
 /**
+ * 合約 salaryByYear[0] 所屬賽季（開季年）——階段 6 前置修復：
+ * 與 rollover.ts 換季遞減共用同一規則（schedule.contractStartsNextSeason）：
+ * - 換季前休賽期簽的合約（signedOn 在該季例行賽結束日當天或之後），
+ *   首年為即將開始的賽季 → upcomingSeasonYear(league)（＝ currentSeason＋1）。
+ * - 其餘合約（既有合約、季中簽約）首年為當季 → currentSeason。
+ * 例：2028 年休賽期（currentSeason=2027）新簽的合約，salaryByYear[0]
+ * 是 2028-29 年薪，首年標籤為 '2028-29'；既有合約的 salaryByYear[0]
+ * 仍是 2027-28 年薪，首年標籤維持 '2027-28'。換季後 currentSeason
+ * 已＋1，同一張新簽合約的 signedOn 不再落在新賽季結束日之後，
+ * 首年自動回到 currentSeason，與 rollover 不遞減此類合約的處理一致。
+ */
+export function contractFirstSeasonYear(league: League, c: Contract): number {
+  if (!contractStartsNextSeason(c, league.currentSeason)) return league.currentSeason;
+  return upcomingSeasonYear(league);
+}
+
+/**
  * 合約每年薪資列（階段 4 第二輪修正，合約年份標籤的正規來源）：
- * salaryByYear[i] 永遠是「當季起算第 i 年」的年薪（rollover.ts 維護此不變量：
+ * salaryByYear[i] 永遠是「首年起算第 i 年」的年薪（rollover.ts 維護此不變量：
  * 換季時移出已打完的一年；休賽期新簽者第一年即為下季，不提前移出），
- * 故第 i 列的賽季標籤一律為 contractYearLabels(league.currentSeason, …)[i]
- * ——年份標題跟著當季走，已過去的年度不顯示。UI（球員視窗／薪資表／談判視窗）
+ * 故第 i 列的賽季標籤一律為 contractYearLabels(contractFirstSeasonYear(league, c), …)[i]
+ * ——年份標題跟著合約首年走，已過去的年度不顯示。UI（球員視窗／薪資表／談判視窗）
  * 與異動紀錄顯示合約年份時應讀此函式，不得自行以固定起始年推算。
  * 保證：回傳列數 ＝ salaryByYear 長度；guaranteed 與 salaryByYear 對齊，
  * 缺失時視為保障。
@@ -60,9 +77,10 @@ export function contractSalaryRows(
 ): ContractSalaryRow[] {
   const salaries = contractSalaries(c);
   const guaranteed = contractGuaranteedYears(c);
-  const labels = contractYearLabels(league.currentSeason, salaries.length);
+  const firstYear = contractFirstSeasonYear(league, c);
+  const labels = contractYearLabels(firstYear, salaries.length);
   return salaries.map((salary, i) => ({
-    seasonYear: league.currentSeason + i,
+    seasonYear: firstYear + i,
     seasonLabel: labels[i] as string,
     salary,
     guaranteed: guaranteed[i] ?? true,
@@ -84,8 +102,13 @@ export function contractTotalSalary(c: Contract): number {
 // 手寫年份所致——邏輯層的 contractSalaryRows 在 2027-28 對 Curry
 // （rollover 後 salaryByYear [55,700,000、60,156,000]）本就回傳
 // ['2027-28', '2028-29']，見 tests/phase5-legacy-fixes.test.ts。
+//
+// 階段 6 前置修復（任務 1）：休賽期新簽合約的 salaryByYear[0] 是下季年薪，
+// 其薪資列首年改由 contractFirstSeasonYear 判定（＝ upcomingSeasonYear），
+// 不再一律從 currentSeason 起算；既有合約維持當季起算。報價列另有
+// negotiationOfferYearRowsForLeague（聯盟版），依報價種類決定首年。
 
-/** 球員視窗合約資料：球員＋合約＋每年薪資列（標籤從當季開始、與薪資陣列對齊）。 */
+/** 球員視窗合約資料：球員＋合約＋每年薪資列（標籤從合約首年開始、與薪資陣列對齊）。 */
 export interface PlayerContractView {
   playerId: string;
   playerName: string;
@@ -108,7 +131,15 @@ export function playerContractView(league: League, playerId: string): PlayerCont
   };
 }
 
-/** 薪資表頁資料：每名球員的合約薪資列＋球隊死錢（當年認列金額與剩餘認列年數的標籤）。 */
+/** 薪資表頁資料：每名球員的合約薪資列＋球隊死錢（當年認列金額與剩餘認列年數的標籤）。
+ * 表頭 seasonYear／seasonLabel 寫的是「帳本現在開在哪個賽季」
+ * （＝ league.currentSeason，休賽期仍為剛結束的賽季——休賽期薪資運算
+ * 與死錢認列皆以該季帳本計，見 salary.ts teamPayroll）；
+ * 每名球員的薪資列首年則由 contractSalaryRows 依合約首年判定
+ * （既有合約為當季、休賽期新簽者為下季），兩者不強制相同。
+ * 死錢列標籤亦從當季開始：死錢按 seasonsRemaining 逐年認列，認列自裁員
+ * 當季帳本起算、換季時遞減，與 teamPayroll 的認列口徑一致
+ * （見 tests/phase5-legacy-fixes.test.ts Grimes 案）。 */
 export interface TeamSalaryTableEntry {
   playerId: string;
   playerName: string;
@@ -174,6 +205,34 @@ export function negotiationOfferYearRows(
   opts: { startsNextSeason?: boolean } = {},
 ): OfferYearRow[] {
   const start = seasonYear + (opts.startsNextSeason === true ? 1 : 0);
+  const labels = contractYearLabels(start, annualSalaries.length);
+  return annualSalaries.map((salary, i) => ({
+    seasonYear: start + i,
+    seasonLabel: labels[i] as string,
+    salary,
+  }));
+}
+
+/**
+ * 談判視窗報價預覽列（聯盟版，階段 6 前置修復）：
+ * 首年所屬賽季由報價種類決定，呼叫端不須自行判斷是否為休賽期——
+ * - 自由球員報價（kind: 'freeAgent'）：首年＝新簽合約首年
+ *   ＝ upcomingSeasonYear(league)；休賽期為即將開始的賽季
+ *   （例：2028 年休賽期 → '2028-29'），例行賽期間為當季。
+ * - 續約延長報價（kind: 'extension'）：年薪自舊合約最後一季的下季起算，
+ *   任何階段皆為 currentSeason＋1（休賽期時與即將開始的賽季相同；
+ *   例行賽期間為下季）。
+ * 純函式版 negotiationOfferYearRows 保留供直接指定起始年時使用；
+ * 談判視窗應優先讀本函式。
+ */
+export function negotiationOfferYearRowsForLeague(
+  league: League,
+  annualSalaries: number[],
+  opts: { kind: 'freeAgent' | 'extension' },
+): OfferYearRow[] {
+  const start = opts.kind === 'extension'
+    ? league.currentSeason + 1
+    : upcomingSeasonYear(league);
   const labels = contractYearLabels(start, annualSalaries.length);
   return annualSalaries.map((salary, i) => ({
     seasonYear: start + i,

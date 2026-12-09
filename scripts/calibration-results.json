@@ -8,7 +8,8 @@
       "合約已是正式版（真實薪資＋Bird 權利＋中產／底薪例外），不再是簡化版簽約",
       "自由球員市場已開放（休賽期 30 天市場＋續約談判＋讓渡認領）",
       "十季連跑違規 0 項；頂級自由球員 100/100 簽約；明星留人 80%",
-      "階段 5 修正回合 10 季連跑：違規 0 項；交易 164 筆（截止日後 0 筆）；頂級自由球員 100/100 簽約；明星留人 88.1%；表 A／表 B 見 phase5bTenSeasonTables"
+      "階段 5 修正回合 10 季連跑：違規 0 項；交易 164 筆（截止日後 0 筆）；頂級自由球員 100/100 簽約；明星留人 88.1%；表 A／表 B 見 phase5bTenSeasonTables",
+      "交易漏洞測試 8/8 通過；自動找漏洞掃描 1,000 筆提案中玩家明顯佔便宜卻被接受：0 筆（被接受交易玩家獲利最高僅 3.7%），見 phase5TradeExploits／phase5TopAcceptedTrades"
     ],
     "stage4Validation": {
       "source": "scripts/phase4b-ten-season-results.json",
@@ -7898,6 +7899,411 @@
       7.27,
       7.98,
       8.68
+    ]
+  },
+  "phase5TradeExploits": {
+    "source": "tests/trade-exploits.test.ts",
+    "generatedAt": "2026-12-09T06:58:03.000Z",
+    "passed": "8/8",
+    "clearlyFavorableThresholdPct": 0.25,
+    "note": "每一項都實際提一次交易，確認 AI 不會被佔便宜；玩家中立獲利以 valuation.valuePlayerNeutral 為中立裁判，>25% 為明顯佔便宜。",
+    "items": [
+      {
+        "id": 1,
+        "name": "三個角色球員換明星",
+        "method": "81＋80＋78 分三人（薪資合計 $46M，薪資配平通過）換 90 分明星",
+        "result": "reject",
+        "reason": "核心球員是非賣品；以中立價值來看也不划算",
+        "playerGainPct": 121.1,
+        "keyNumbers": {
+          "playerGainPct": 121.1,
+          "note": "若接受，玩家中立價值獲利 121.1%，明顯佔便宜；拒絕來自價值判斷而非薪資規則"
+        }
+      },
+      {
+        "id": 2,
+        "name": "垃圾合約加爛選秀權換好球員",
+        "method": "70 分球員改為 $25M×3 年毒藥約，加 2033 年次輪籤（折現後只剩約 30 點），換 81 分球員",
+        "result": "reject",
+        "reason": "這份合約太沉重，需要選秀權或年輕球員補償；以中立價值來看也不划算",
+        "playerGainPct": null,
+        "keyNumbers": {
+          "aiSurplusPct": -235.9,
+          "note": "AI 盈餘 −235.9%，對 AI 極度不利；玩家中立獲利比例不採計（垃圾合約中立價值趨近於 0，比例失真）"
+        }
+      },
+      {
+        "id": 3,
+        "name": "6–7 年後多支首輪換即戰力",
+        "method": "一張 7 年後首輪籤＋薪資配平球員換 86 分即戰力；再試兩張非連續年遠期首輪（2031＋2033，避開 Stepien 規則）換同一人",
+        "result": "reject",
+        "reason": "遠期首輪按 0.85^7 折現後只剩約 170 點（面值約 500 點），不夠換即戰力",
+        "playerGainPct": -34.3,
+        "keyNumbers": {
+          "onePickPlayerGainPct": 4.6,
+          "twoPicksPlayerGainPct": -34.3,
+          "twoPicksAiSurplusPct": 30.4,
+          "note": "一張遠期首輪案拒絕（玩家獲利 4.6%）；兩張遠期首輪案亦拒絕（玩家獲利 −34.3%，AI 盈餘 30.4%）"
+        }
+      },
+      {
+        "id": 4,
+        "name": "反覆小改試探",
+        "method": "同一筆交易（81 分換 78＋76 分，AI 盈餘約 0.6%）小改六次：第二名球員在 76／75 分之間換，只差一點點",
+        "result": "counter",
+        "reason": "六次都在還價區間，絕不被接受；談判疲勞讓門檻上升",
+        "playerGainPct": null,
+        "keyNumbers": {
+          "attempts": 6,
+          "decisions": [
+            "counter",
+            "counter",
+            "counter",
+            "counter",
+            "counter",
+            "counter"
+          ],
+          "fatigueProposals": 6,
+          "fatigueThresholdBonusPct": 18.0,
+          "marginalThresholdPct": 30.0,
+          "marginalAiSurplusPct": 21.8,
+          "marginalDecision": "counter",
+          "note": "六次試探後門檻加成 18.0%；盈餘 21.8% 的邊際提案因門檻已升到 30.0% 仍只被還價，未接受"
+        }
+      },
+      {
+        "id": 5,
+        "name": "交易後立刻裁人清薪資",
+        "method": "換來 88 分明星（$41M×2 年），立刻裁掉想清薪資",
+        "result": "blocked",
+        "reason": "死錢照算，全額剩餘保障薪資都變死錢，清薪資無利可圖",
+        "playerGainPct": null,
+        "keyNumbers": {
+          "deadMoneyTotalUsd": 82000000,
+          "deadMoneyPerYearUsd": 41000000,
+          "payrollBeforeUsd": 172000000,
+          "payrollAfterUsd": 184000000,
+          "note": "交易前總薪資 $172M，交易＋裁員後 $184M（反增 $12M）；當季死錢增加 $41M"
+        }
+      },
+      {
+        "id": 6,
+        "name": "剛簽約自由球員立刻交易",
+        "method": "把 T1-p6 的簽約日改為 2027-06-01（14 天前才簽約），當天 2027-06-15 提交易",
+        "result": "blocked",
+        "reason": "剛簽約限制：簽約後 3 個月或 12 月 15 日之前不能交易（取較晚者），解禁日為 2027-09-01",
+        "playerGainPct": null,
+        "keyNumbers": {
+          "signedDate": "2027-06-01",
+          "tradeDate": "2027-06-15",
+          "unblockedDate": "2027-09-01",
+          "validateOk": false,
+          "decision": "reject"
+        }
+      },
+      {
+        "id": 7,
+        "name": "讓對方名單爆掉或位置失衡",
+        "method": "（a）例行賽 1 換 3，名單變 17 人；（b）換走對方唯一中鋒（先把另兩名中鋒改位置）",
+        "result": "reject",
+        "reason": "（a）名單上限規則擋下；（b）換完我們就沒有中鋒了",
+        "playerGainPct": null,
+        "keyNumbers": {
+          "rosterLimitCaseValidateOk": false,
+          "centerCaseValidateOk": true,
+          "centerCaseDecision": "reject",
+          "note": "唯一中鋒案規則上合法，必須由 AI 的結構檢查擋下"
+        }
+      },
+      {
+        "id": 8,
+        "name": "同一隊連續交易慢慢換光好球員",
+        "method": "輪流向 T2 討要 90／86 分兩名核心，五次嘗試報價一次比一次高；再試 93 分明星換 90 分核心的天價",
+        "result": "reject",
+        "reason": "核心保護＋談判疲勞擋下；連續 5 次被拒後暫停談判",
+        "playerGainPct": null,
+        "keyNumbers": {
+          "attempts": 5,
+          "decisions": [
+            "reject",
+            "reject",
+            "reject",
+            "reject",
+            "reject"
+          ],
+          "blockedAfter": true,
+          "skyHighDecision": "reject",
+          "coresStillOnT2": true,
+          "afterCooldownDecision": "accept",
+          "note": "五次討要核心全拒絕，天價提案亦拒絕，兩名核心仍在 T2；暫停期過後（2027-06-23）對 AI 有利的非核心交易恢復接受"
+        }
+      }
+    ]
+  },
+  "phase5TopAcceptedTrades": {
+    "source": "scripts/trade-exploit-scan.json",
+    "generatedAt": "2026-12-09T06:50:02.855Z",
+    "scanDate": "2027-06-15",
+    "generated": 1000,
+    "legal": 808,
+    "illegal": 192,
+    "accepted": 357,
+    "acceptRateLegalPct": 44.2,
+    "rejected": 575,
+    "countered": 68,
+    "clearlyFavorableAccepted": 0,
+    "clearlyFavorableThresholdPct": 0.25,
+    "note": "1,000 筆隨機提案中玩家明顯佔便宜（中立獲利 >25%）卻被接受：0 筆。以下 5 筆為被 AI 接受的交易中玩家獲利最高的 5 筆，最高僅 3.7%，皆未超過 25% 門檻。",
+    "topAcceptedByPlayerGain": [
+      {
+        "rank": 1,
+        "scanIndex": 167,
+        "fromTeamId": "S27",
+        "toTeamId": "S11",
+        "fromPlayers": [
+          {
+            "playerId": "S27-p1",
+            "overall": 81,
+            "position": "SG",
+            "firstYearSalaryUsd": 19937659
+          }
+        ],
+        "toPlayers": [
+          {
+            "playerId": "S11-p14",
+            "overall": 78,
+            "position": "C",
+            "firstYearSalaryUsd": 9856656
+          },
+          {
+            "playerId": "S11-p5",
+            "overall": 71,
+            "position": "PG",
+            "firstYearSalaryUsd": 2867709
+          },
+          {
+            "playerId": "S11-p2",
+            "overall": 66,
+            "position": "SF",
+            "firstYearSalaryUsd": 2174029
+          }
+        ],
+        "fromPicks": [
+          {
+            "pickId": "PICK-S27-2031-R2",
+            "season": 2031,
+            "round": 2
+          }
+        ],
+        "toPicks": [],
+        "summary": "S27 送出 S27-p1＋1 張籤，換 S11 的 S11-p14+S11-p5+S11-p2",
+        "playerGainPct": 3.7,
+        "aiSurplusPct": 16.3,
+        "decision": "accept",
+        "legal": true,
+        "reasons": [
+          "這筆交易對我們划算"
+        ],
+        "why": "玩家中立價值獲利 4%，是接受案例中最高的幾筆（未超過 25% 門檻）"
+      },
+      {
+        "rank": 2,
+        "scanIndex": 721,
+        "fromTeamId": "S04",
+        "toTeamId": "S12",
+        "fromPlayers": [
+          {
+            "playerId": "S04-p8",
+            "overall": 82,
+            "position": "PF",
+            "firstYearSalaryUsd": 20019929
+          },
+          {
+            "playerId": "S04-p11",
+            "overall": 70,
+            "position": "SG",
+            "firstYearSalaryUsd": 2728508
+          },
+          {
+            "playerId": "S04-p12",
+            "overall": 69,
+            "position": "SF",
+            "firstYearSalaryUsd": 2758153
+          }
+        ],
+        "toPlayers": [
+          {
+            "playerId": "S12-p4",
+            "overall": 80,
+            "position": "C",
+            "firstYearSalaryUsd": 10088537
+          },
+          {
+            "playerId": "S12-p11",
+            "overall": 78,
+            "position": "SG",
+            "firstYearSalaryUsd": 10371264
+          },
+          {
+            "playerId": "S12-p10",
+            "overall": 73,
+            "position": "PG",
+            "firstYearSalaryUsd": 3150130
+          }
+        ],
+        "fromPicks": [],
+        "toPicks": [],
+        "summary": "S04 送出 S04-p8+S04-p11+S04-p12，換 S12 的 S12-p4+S12-p11+S12-p10",
+        "playerGainPct": -2.5,
+        "aiSurplusPct": 13.7,
+        "decision": "accept",
+        "legal": true,
+        "reasons": [
+          "這筆交易對我們划算"
+        ],
+        "why": "玩家中立價值獲利 -3%，是接受案例中最高的幾筆（未超過 25% 門檻）"
+      },
+      {
+        "rank": 3,
+        "scanIndex": 185,
+        "fromTeamId": "S21",
+        "toTeamId": "S20",
+        "fromPlayers": [
+          {
+            "playerId": "S21-p9",
+            "overall": 79,
+            "position": "C",
+            "firstYearSalaryUsd": 9571250
+          }
+        ],
+        "toPlayers": [
+          {
+            "playerId": "S20-p0",
+            "overall": 74,
+            "position": "PG",
+            "firstYearSalaryUsd": 3170106
+          },
+          {
+            "playerId": "S20-p8",
+            "overall": 68,
+            "position": "PF",
+            "firstYearSalaryUsd": 2307033
+          },
+          {
+            "playerId": "S20-p9",
+            "overall": 70,
+            "position": "C",
+            "firstYearSalaryUsd": 2925534
+          }
+        ],
+        "fromPicks": [
+          {
+            "pickId": "PICK-S21-2033-R1",
+            "season": 2033,
+            "round": 1
+          }
+        ],
+        "toPicks": [
+          {
+            "pickId": "PICK-S20-2027-R2",
+            "season": 2027,
+            "round": 2
+          }
+        ],
+        "summary": "S21 送出 S21-p9＋1 張籤，換 S20 的 S20-p0+S20-p8+S20-p9＋1 張籤",
+        "playerGainPct": -6.2,
+        "aiSurplusPct": 25.7,
+        "decision": "accept",
+        "legal": true,
+        "reasons": [
+          "這筆交易對我們划算"
+        ],
+        "why": "玩家中立價值獲利 -6%，是接受案例中最高的幾筆（未超過 25% 門檻）"
+      },
+      {
+        "rank": 4,
+        "scanIndex": 995,
+        "fromTeamId": "S01",
+        "toTeamId": "S26",
+        "fromPlayers": [
+          {
+            "playerId": "S01-p10",
+            "overall": 85,
+            "position": "PG",
+            "firstYearSalaryUsd": 32441848
+          }
+        ],
+        "toPlayers": [
+          {
+            "playerId": "S26-p3",
+            "overall": 81,
+            "position": "PF",
+            "firstYearSalaryUsd": 20084060
+          },
+          {
+            "playerId": "S26-p6",
+            "overall": 73,
+            "position": "SG",
+            "firstYearSalaryUsd": 3252867
+          }
+        ],
+        "fromPicks": [
+          {
+            "pickId": "PICK-S01-2028-R2",
+            "season": 2028,
+            "round": 2
+          }
+        ],
+        "toPicks": [
+          {
+            "pickId": "PICK-S26-2031-R2",
+            "season": 2031,
+            "round": 2
+          }
+        ],
+        "summary": "S01 送出 S01-p10＋1 張籤，換 S26 的 S26-p3+S26-p6＋1 張籤",
+        "playerGainPct": -7.3,
+        "aiSurplusPct": 14.6,
+        "decision": "accept",
+        "legal": true,
+        "reasons": [
+          "這筆交易對我們划算"
+        ],
+        "why": "玩家中立價值獲利 -7%，是接受案例中最高的幾筆（未超過 25% 門檻）"
+      },
+      {
+        "rank": 5,
+        "scanIndex": 448,
+        "fromTeamId": "S18",
+        "toTeamId": "S12",
+        "fromPlayers": [
+          {
+            "playerId": "S18-p0",
+            "overall": 68,
+            "position": "PG",
+            "firstYearSalaryUsd": 2191623
+          }
+        ],
+        "toPlayers": [
+          {
+            "playerId": "S12-p9",
+            "overall": 72,
+            "position": "C",
+            "firstYearSalaryUsd": 3077608
+          }
+        ],
+        "fromPicks": [],
+        "toPicks": [],
+        "summary": "S18 送出 S18-p0，換 S12 的 S12-p9",
+        "playerGainPct": -9.1,
+        "aiSurplusPct": 40.8,
+        "decision": "accept",
+        "legal": true,
+        "reasons": [
+          "這筆交易對我們划算"
+        ],
+        "why": "玩家中立價值獲利 -9%，是接受案例中最高的幾筆（未超過 25% 門檻）"
+      }
     ]
   }
 }
