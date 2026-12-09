@@ -13,12 +13,12 @@
  * 更新為該次提交的 commit。
  */
 export const VERSION = {
-  phase: '階段 6',
-  phaseNumber: 6,
+  phase: '階段 7',
+  phaseNumber: 7,
   round: '',
   /** 介面顯示用的完整階段文字，例：「階段 5 修正回合」。 */
-  label: '階段 6',
-  baseCommit: 'a8ec1d7',
+  label: '階段 7',
+  baseCommit: '65f465d',
   updated: '2026-12-09',
 } as const;
 
@@ -953,12 +953,16 @@ export const BALANCE = {
     // 下放 G League 者上場時間因子（不論 targetMinutes，以發展聯盟強度計）。
     gLeagueMinutesFactor: 0.6,
     // ---- 傷病（見 Player.injuryHistoryCount／health／injury）----
-    // 當前受傷：成長 ×0.6；傷病史：每 1 次成長 −0.15 Overall 點；
-    // 當前受傷另使衰退多 −0.5 Overall 點；傷病史使衰退 ×(1＋0.05×次數)。
+    // 當前受傷：成長 ×0.6；傷病史：每 1 次成長 −0.02 Overall 點；
+    // 當前受傷另使衰退多 −0.5 Overall 點；傷病史使衰退 ×(1＋0.01×次數)。
+    // 階段 7 收尾（2026-12-09）：原本 0.15／0.05 是在 injuryHistoryCount
+    // 從未遞增（恆為 0）的情況下寫下的死碼、從未以真實計數校準；計數修復後
+    // 原值會讓生涯 5 傷者每季 −0.75 分、衰退 ×1.25，10 季退休由 380 暴增至
+    // 463 人、補發 $1.5B，故收斂到微調量級（4 次傷病史約 −0.08 分／季）。
     currentInjuryGrowthFactor: 0.6,
-    injuryHistoryPerCount: 0.15,
+    injuryHistoryPerCount: 0.02,
     currentInjuryExtraDecline: 0.5,
-    injuryHistoryDeclinePerCount: 0.05,
+    injuryHistoryDeclinePerCount: 0.01,
     // injuryProne 特質：成長 ×0.9、衰退 ×1.15。
     injuryProneGrowthFactor: 0.9,
     injuryProneDeclineFactor: 1.15,

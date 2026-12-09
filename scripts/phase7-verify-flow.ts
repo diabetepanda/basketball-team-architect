@@ -303,8 +303,10 @@ function main(): void {
   // ---- 5. 訓練頁設定 → 休賽期第一段（成長結算＋成長報告）----
   // 訓練對象：玩家隊（LAL）年輕健康球員，潛力差 < 7（排除 bust 隨機）、上場時間 ≥10 分鐘
   // （minutesFactor 0.8＞0.6，排除 minutes 主因），如此設定 shooting＋high 後成長主因應為 training。
+  // 傷病史 ≤2 次即可（2026-12-09 收斂後傷病史係數僅 −0.02／次，對成長主因無實質影響；
+  // 計數修復前 Jaden Hardy 的計數恆為 0、修復後實為 2 次，舊門檻 <2 會把唯一候選人排除）。
   const trainPlayer = teamPlayers(league, league.userTeamId)
-    .filter((p) => !p.retired && !p.injury && p.age <= 24 && (p.potential - p.overall) < 7 && (p.targetMinutes ?? 0) >= 10 && (p.injuryHistoryCount ?? 0) < 2)
+    .filter((p) => !p.retired && !p.injury && p.age <= 24 && (p.potential - p.overall) < 7 && (p.targetMinutes ?? 0) >= 10 && (p.injuryHistoryCount ?? 0) <= 2)
     .sort((a, b) => b.overall - a.overall)[0];
   if (!trainPlayer) fail('玩家隊找不到符合條件的訓練對象（年輕、健康、潛力差 <7、上場時間 ≥10 分鐘）');
   const trainAge = trainPlayer.age;

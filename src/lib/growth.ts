@@ -168,7 +168,10 @@ export function computeGrowthDelta(
     delta = Math.min(delta, Math.max(0, headroom - 0.5));
     if (bust) reason = 'bust';
     else if (breakout) reason = 'breakout';
-    else if (injured || injuryCount >= 2) reason = 'injury';
+    // 主因歸屬（2026-12-09）：只看「當前受傷」——當前受傷成長 ×0.6 是實質影響；
+    // 傷病史每 1 次僅 −0.02 分（收斂後微調量級），不應僅因計數 ≥2 就把主因記為
+    // 傷病，否則生涯累計 2 傷後球員永遠拿不到 training／minutes 主因。
+    else if (injured) reason = 'injury';
     else if (minutesFactorOf(player) <= 0.6) reason = 'minutes';
     else if (player.trainingFocus && player.trainingFocus !== 'balanced') reason = 'training';
     else reason = 'age';
@@ -179,7 +182,9 @@ export function computeGrowthDelta(
     delta += rng.normal(0, G.growthRandomSd * 0.5);
     // 衰退不因隨機波動變成成長（老將不會一季回春）。
     delta = Math.min(delta, -0.1);
-    reason = injured || injuryCount >= 2 ? 'injury' : 'decline';
+    // 主因歸屬同成長側：只看「當前受傷」（另 −0.5 分）；傷病史衰退加成僅
+    // ×(1＋0.01×次數)，不單獨作為主因。
+    reason = injured ? 'injury' : 'decline';
   }
   // 單季變化夾取（防極端值；正常範圍遠小於此）。
   delta = Math.max(-6, Math.min(5, delta));

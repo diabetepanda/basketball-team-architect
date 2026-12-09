@@ -153,16 +153,16 @@ test('normalizeDraftPickSource／draftPickSourceOf：舊存檔缺欄位預設 es
 
 // ------------------------------------------------------------------ 版本設定
 
-test('VERSION／PHASE：階段文字唯一來源為「階段 6」', () => {
-  assert.equal(VERSION.phase, '階段 6');
-  assert.equal(VERSION.phaseNumber, 6);
+test('VERSION／PHASE：階段文字唯一來源為「階段 7」', () => {
+  assert.equal(VERSION.phase, '階段 7');
+  assert.equal(VERSION.phaseNumber, 7);
   assert.equal(VERSION.round, '');
-  assert.equal(VERSION.label, '階段 6');
-  assert.equal(PHASE, '階段 6');
-  assert.equal(phaseLabel(), '階段 6');
+  assert.equal(VERSION.label, '階段 7');
+  assert.equal(PHASE, '階段 7');
+  assert.equal(phaseLabel(), '階段 7');
   assert.equal(phaseLabel(), VERSION.label);
-  // 不得再是舊的階段 5 文字
-  assert.ok(!VERSION.label.includes('階段 5'), VERSION.label);
+  // 不得再是舊的階段 6 文字
+  assert.ok(!VERSION.label.includes('階段 6'), VERSION.label);
 });
 
 // ------------------------------------------------------------------ 接線（階段 5 修正回合）：source 寫入 trade.ts 三處
