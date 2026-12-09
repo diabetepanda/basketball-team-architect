@@ -74,6 +74,8 @@ export function renderPhase7Tables(data: TenSeasonResults): string {
   lines.push('');
   lines.push('現實 NBA 對照：每隊每季約 5–8 人次受傷、重傷約 1–2 人／隊、缺席 10+ 場約 15–20% 球員。注意：現實的缺席 10+ 場含輪休，本模型只計傷病，兩者差距須註明。');
   lines.push('');
+  lines.push('註：本表平均缺席場數只計已結案者（與 phase7-injury-probe 同口徑；探針單季 4.4–5.0 場）。傷病率逐季上升：每隊人次由 2026 年 6.3 升至 2035 年 11.4、缺席 10+ 場由 11.2% 升至 24.2%——主因疑為傷病史回饋（每次舊傷提高日後受傷機率）與生成球員耐久較低，10 季平均 9.7 人次／隊、缺席 10+ 場 20.9% 已超出真實區間，屬待追蹤的校準問題（本次未調傷病機率）。');
+  lines.push('');
   lines.push(`10 季總計：受傷 ${inj.totalIncidents} 人次（每隊每季 ${inj.incidentsPerTeamPerSeason} 人次）、重傷 ${inj.totalMajor} 人次（每隊每季 ${inj.majorPerTeamPerSeason} 人）、平均每起缺席 ${inj.avgGamesMissedPerIncident} 場、永久下降 ${inj.permanentDeclinePlayers} 人、缺席 10+ 場球員平均 ${inj.playersMissed10PlusPctAvg}%。`);
   lines.push('');
   lines.push('| 賽季 | 受傷人次 | 每隊人次 | 重傷人次 | 每隊重傷 | 平均缺席場數 | 永久下降人數 | 缺席 10+ 場球員 |');
@@ -116,6 +118,8 @@ export function renderPhase7Tables(data: TenSeasonResults): string {
   lines.push(`| <70 人數 | ${init.bands['<70'] ?? 0} | ${fin.bands['<70'] ?? 0} |`);
   lines.push('');
   lines.push(`10 年後前 10 名：${(growth.finalTop10 as Array<{ name: string; overall: number; age: number; teamId: string | null }>).map((p) => `${p.name} ${p.overall}（${p.age} 歲、${p.teamId ?? 'FA'}）`).join('、')}`);
+  lines.push('');
+  lines.push('註：初始分布為 2026 開季全部 528 名有隊球員（含 78 名雙向合約，多為年輕低能力者）；10 年後分布為 2036 開季名單內 450 人（雙向名額多已空出）。任務書參考值「中位數 75／均值約 77」為約數；實測初始均值 76.7、中位數 76（僅標準名單 450 人時均值 78.1、中位數 77）。10 年後均值 74.2，仍有通縮（−2.5），但較調校前（名單均值 78.1→73.8，−4.3）明顯改善；85+ 由 58 降至 29 人，仍在流失。');
   lines.push('');
 
   // ---- 表四：新秀 ----

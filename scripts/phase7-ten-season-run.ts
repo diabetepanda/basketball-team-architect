@@ -413,26 +413,35 @@ function main(): void {
       }
     }
 
-    // ---- 傷病統計（階段 7 傷病 §2）：本季 injuryHistory 條目＋季末仍在養傷者
-    // （後者尚未寫入 injuryHistory，否則季末重傷會被漏算到下一季；以
-    // startedOn 歸屬賽季，每起傷病只在其起始賽季計一次）。
+    // ---- 傷病統計（階段 7 傷病 §2）：口徑與 phase7-injury-probe.ts 一致——
+    // 人次＝已結案（injuryHistory，seasonYear＝本季）＋季末仍在養傷者；
+    // 平均缺席場數只計已結案者（季末仍在養傷者的缺席持續累計中，不計入平均，
+    // 否則長天數重傷會把平均拉高——探針 4.4–5.0 場即為此口徑）；
+    // 永久下降只計實質下降者（任一能力 ≤ −2；中傷 −1 微降不計，探針同口徑）。
     const injuryEntries = league.players.flatMap((p) => (p.injuryHistory ?? []).filter((h) => h.seasonYear === seasonYear).map((h) => ({ player: p, entry: h })));
     const activeStartedThisSeason = league.players
       .filter((p) => p.injury !== null && p.injury !== undefined && seasonYearForDate(p.injury.startedOn) === seasonYear)
-      .map((p) => ({ player: p, entry: { severity: p.injury!.severity, gamesMissed: p.injury!.gamesMissed, permanentDecline: {} as Record<string, number> } }));
+      .map((p) => ({ player: p, entry: { severity: p.injury!.severity, gamesMissed: p.injury!.gamesMissed, permanentDecline: {} as Record<string, number>, permanentEffect: p.injury!.permanentEffect } }));
     const allInjuryEntries = [...injuryEntries, ...activeStartedThisSeason];
     const missedByPlayer = new Map<string, number>();
     for (const { player, entry } of allInjuryEntries) {
       missedByPlayer.set(player.id, (missedByPlayer.get(player.id) ?? 0) + entry.gamesMissed);
     }
-    const totalMissed = [...missedByPlayer.values()].reduce((a, b) => a + b, 0);
+    const historyMissedSum = injuryEntries.reduce((a, x) => a + x.entry.gamesMissed, 0);
+    const permDeclinePlayerIds = new Set<string>();
+    for (const { player, entry } of injuryEntries) {
+      if (Object.values(entry.permanentDecline ?? {}).some((v) => (v ?? 0) <= -2)) permDeclinePlayerIds.add(player.id);
+    }
+    for (const { player, entry } of activeStartedThisSeason) {
+      if (Object.values(entry.permanentEffect ?? {}).some((v) => (v ?? 0) <= -2)) permDeclinePlayerIds.add(player.id);
+    }
     const injuryRow: InjurySeasonRow = {
       incidents: allInjuryEntries.length,
       incidentsPerTeam: Math.round((allInjuryEntries.length / 30) * 10) / 10,
       majorIncidents: allInjuryEntries.filter((x) => x.entry.severity === 'major').length,
       majorPerTeam: Math.round((allInjuryEntries.filter((x) => x.entry.severity === 'major').length / 30) * 10) / 10,
-      avgGamesMissedPerIncident: allInjuryEntries.length > 0 ? Math.round((totalMissed / allInjuryEntries.length) * 10) / 10 : 0,
-      permanentDeclinePlayers: new Set(injuryEntries.filter((x) => Object.keys(x.entry.permanentDecline ?? {}).length > 0).map((x) => x.player.id)).size,
+      avgGamesMissedPerIncident: injuryEntries.length > 0 ? Math.round((historyMissedSum / injuryEntries.length) * 10) / 10 : 0,
+      permanentDeclinePlayers: permDeclinePlayerIds.size,
       playersMissed10Plus: [...missedByPlayer.values()].filter((m) => m >= 10).length,
       playersMissed10PlusPct: rosteredAtStart.length > 0 ? Math.round(([...missedByPlayer.values()].filter((m) => m >= 10).length / rosteredAtStart.length) * 1000) / 10 : 0,
       rosteredPlayers: rosteredAtStart.length,
