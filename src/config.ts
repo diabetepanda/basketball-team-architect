@@ -15,11 +15,11 @@
 export const VERSION = {
   phase: '階段 7',
   phaseNumber: 7,
-  round: '',
+  round: '修正回合',
   /** 介面顯示用的完整階段文字，例：「階段 5 修正回合」。 */
-  label: '階段 7',
-  baseCommit: '9edaae8',
-  updated: '2026-12-09',
+  label: '階段 7 修正回合',
+  baseCommit: '6588e7c',
+  updated: '2026-12-10',
 } as const;
 
 /** 階段名稱（VERSION.phase 的別名，供介面端簡寫引用）。 */

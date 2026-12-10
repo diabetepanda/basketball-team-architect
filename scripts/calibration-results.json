@@ -11863,5 +11863,479 @@
       ],
       "maxSingleRatingDeltaPerSeason": 4
     }
+  },
+  "phase7bPlayoffs200": {
+    "source": "scripts/phase7b-playoff-200-run.ts（凍結例行賽種子 1、2；每組每凍結 100 次、季後賽種子 1001–1100；共 800 次季後賽）",
+    "generatedAt": "2026-12-10T08:07:18.143Z",
+    "note": "季後賽重複模擬：有傷病 vs 無傷病 vs 帶傷上陣扣減減半 vs 僅帶傷（診斷組）四組對照。合併首輪高種子勝率（n=400／組）：有傷病 1v8 68.8%／2v7 72.5%／3v6 63.5%／4v5 43.0%，皆低於階段 3 目標（90–95／85–90／70–80／50–60）；無傷病對照組亦未達標（77.3／78.5／58.8／58.3），故短缺主因不是傷病，而是兩個凍結例行賽的種子－強度倒掛（16 組首輪對戰中 8 組前 8 人均值為負差距）。拆解：季後賽中新傷只吃掉高種子約 2 個百分點（有傷病 − 僅帶傷：−2.5／−2.3／−1.8／+2.0pp）；真正吃掉優勢的是開打時已帶著的傷（僅帶傷 − 無傷病：−6.0／−3.7／+6.5／−17.3pp），且凍結季之間差異極大（凍結 1 的 1v8 帶傷效應約 0pp、凍結 2 達 −13.5pp）。帶傷上陣扣減減半幾乎不改變任何數字（±0.7pp 內），扣減不是問題所在。傷病集中度：季後賽 0.13 人次／場、每 100 球員場 0.81 人次；例行賽 0.135 人次／場、每 100 球員場 0.68 人次——按場次計無集中，按球員場次計高約 19%（季後賽輪替 8 人、分鐘較重，機制使然）。現實比較（約數、未逐季查核）：現實 1 號種子首輪勝率約九成以上、8 號種子從未奪冠、最低奪冠種子約為 6 號（1995 火箭）；模擬 1v8 68.8%、8 號種子 200 次奪冠 6 次（3%），與現實差距仍大，主因是名單強度跨度太窄（階段 3 §12.5 的結構性限制），不是傷病機制。詳見 phase7-design.md §11.10。",
+    "keyNumbers": {
+      "firstRoundWithInjuries": {
+        "1v8": {
+          "series": 400,
+          "highSeedWins": 275,
+          "highSeedWinPct": 68.8,
+          "wilson95": [
+            64,
+            73.1
+          ]
+        },
+        "2v7": {
+          "series": 400,
+          "highSeedWins": 290,
+          "highSeedWinPct": 72.5,
+          "wilson95": [
+            67.9,
+            76.6
+          ]
+        },
+        "3v6": {
+          "series": 400,
+          "highSeedWins": 254,
+          "highSeedWinPct": 63.5,
+          "wilson95": [
+            58.7,
+            68.1
+          ]
+        },
+        "4v5": {
+          "series": 400,
+          "highSeedWins": 172,
+          "highSeedWinPct": 43,
+          "wilson95": [
+            38.2,
+            47.9
+          ]
+        }
+      },
+      "firstRoundNoInjuries": {
+        "1v8": {
+          "series": 400,
+          "highSeedWins": 309,
+          "highSeedWinPct": 77.3,
+          "wilson95": [
+            72.9,
+            81.1
+          ]
+        },
+        "2v7": {
+          "series": 400,
+          "highSeedWins": 314,
+          "highSeedWinPct": 78.5,
+          "wilson95": [
+            74.2,
+            82.2
+          ]
+        },
+        "3v6": {
+          "series": 400,
+          "highSeedWins": 235,
+          "highSeedWinPct": 58.8,
+          "wilson95": [
+            53.9,
+            63.5
+          ]
+        },
+        "4v5": {
+          "series": 400,
+          "highSeedWins": 233,
+          "highSeedWinPct": 58.3,
+          "wilson95": [
+            53.4,
+            63
+          ]
+        }
+      },
+      "firstRoundHalfPenalty": {
+        "1v8": {
+          "series": 400,
+          "highSeedWins": 277,
+          "highSeedWinPct": 69.3,
+          "wilson95": [
+            64.6,
+            73.6
+          ]
+        },
+        "2v7": {
+          "series": 400,
+          "highSeedWins": 287,
+          "highSeedWinPct": 71.8,
+          "wilson95": [
+            67.1,
+            75.9
+          ]
+        },
+        "3v6": {
+          "series": 400,
+          "highSeedWins": 253,
+          "highSeedWinPct": 63.2,
+          "wilson95": [
+            58.4,
+            67.8
+          ]
+        },
+        "4v5": {
+          "series": 400,
+          "highSeedWins": 169,
+          "highSeedWinPct": 42.3,
+          "wilson95": [
+            37.5,
+            47.1
+          ]
+        }
+      },
+      "firstRoundCarryoverOnly": {
+        "1v8": {
+          "series": 400,
+          "highSeedWins": 285,
+          "highSeedWinPct": 71.3,
+          "wilson95": [
+            66.6,
+            75.5
+          ]
+        },
+        "2v7": {
+          "series": 400,
+          "highSeedWins": 299,
+          "highSeedWinPct": 74.8,
+          "wilson95": [
+            70.3,
+            78.8
+          ]
+        },
+        "3v6": {
+          "series": 400,
+          "highSeedWins": 261,
+          "highSeedWinPct": 65.3,
+          "wilson95": [
+            60.5,
+            69.8
+          ]
+        },
+        "4v5": {
+          "series": 400,
+          "highSeedWins": 164,
+          "highSeedWinPct": 41,
+          "wilson95": [
+            36.3,
+            45.9
+          ]
+        }
+      },
+      "seedChampionshipsWithInjuries": {
+        "1": 49,
+        "2": 71,
+        "3": 29,
+        "4": 7,
+        "5": 17,
+        "6": 11,
+        "7": 10,
+        "8": 6
+      },
+      "seedChampionshipsNoInjuries": {
+        "1": 44,
+        "2": 101,
+        "3": 10,
+        "4": 22,
+        "5": 9,
+        "6": 5,
+        "7": 8,
+        "8": 1
+      },
+      "seedChampionshipsHalfPenalty": {
+        "1": 48,
+        "2": 78,
+        "3": 28,
+        "4": 7,
+        "5": 14,
+        "6": 8,
+        "7": 11,
+        "8": 6
+      },
+      "seedChampionshipsCarryoverOnly": {
+        "1": 56,
+        "2": 83,
+        "3": 24,
+        "4": 1,
+        "5": 15,
+        "6": 6,
+        "7": 10,
+        "8": 5
+      },
+      "championSeedMean": {
+        "withInjuries": 2.88,
+        "noInjuries": 2.52,
+        "halfPenalty": 2.8,
+        "carryoverOnly": 2.6
+      },
+      "comparisons": {
+        "withMinusNoFirstRound": {
+          "1v8": {
+            "aPct": 68.8,
+            "bPct": 77.3,
+            "deltaPp": -8.5,
+            "n": 400
+          },
+          "2v7": {
+            "aPct": 72.5,
+            "bPct": 78.5,
+            "deltaPp": -6,
+            "n": 400
+          },
+          "3v6": {
+            "aPct": 63.5,
+            "bPct": 58.8,
+            "deltaPp": 4.7,
+            "n": 400
+          },
+          "4v5": {
+            "aPct": 43,
+            "bPct": 58.3,
+            "deltaPp": -15.3,
+            "n": 400
+          }
+        },
+        "withMinusNoChampionSeed1": 49,
+        "noChampionSeed1": 44,
+        "withChampionSeedMean": 2.88,
+        "noChampionSeedMean": 2.52,
+        "halfMinusWithFirstRound": {
+          "1v8": {
+            "aPct": 69.3,
+            "bPct": 68.8,
+            "deltaPp": 0.5,
+            "n": 400
+          },
+          "2v7": {
+            "aPct": 71.8,
+            "bPct": 72.5,
+            "deltaPp": -0.7,
+            "n": 400
+          },
+          "3v6": {
+            "aPct": 63.2,
+            "bPct": 63.5,
+            "deltaPp": -0.3,
+            "n": 400
+          },
+          "4v5": {
+            "aPct": 42.3,
+            "bPct": 43,
+            "deltaPp": -0.7,
+            "n": 400
+          }
+        },
+        "halfChampionSeed1": 48,
+        "halfChampionSeedMean": 2.8,
+        "withMinusCarryoverFirstRound": {
+          "1v8": {
+            "aPct": 68.8,
+            "bPct": 71.3,
+            "deltaPp": -2.5,
+            "n": 400
+          },
+          "2v7": {
+            "aPct": 72.5,
+            "bPct": 74.8,
+            "deltaPp": -2.3,
+            "n": 400
+          },
+          "3v6": {
+            "aPct": 63.5,
+            "bPct": 65.3,
+            "deltaPp": -1.8,
+            "n": 400
+          },
+          "4v5": {
+            "aPct": 43,
+            "bPct": 41,
+            "deltaPp": 2,
+            "n": 400
+          }
+        },
+        "carryoverMinusNoFirstRound": {
+          "1v8": {
+            "aPct": 71.3,
+            "bPct": 77.3,
+            "deltaPp": -6,
+            "n": 400
+          },
+          "2v7": {
+            "aPct": 74.8,
+            "bPct": 78.5,
+            "deltaPp": -3.7,
+            "n": 400
+          },
+          "3v6": {
+            "aPct": 65.3,
+            "bPct": 58.8,
+            "deltaPp": 6.5,
+            "n": 400
+          },
+          "4v5": {
+            "aPct": 41,
+            "bPct": 58.3,
+            "deltaPp": -17.3,
+            "n": 400
+          }
+        },
+        "carryoverChampionSeed1": 56,
+        "carryoverChampionSeedMean": 2.6
+      },
+      "injuriesWithInjuries": {
+        "totalEvents": 2322,
+        "games": 18009,
+        "eventsPerGame": 0.13,
+        "eventsPer100PlayerGames": 0.81,
+        "minor": 1190,
+        "moderate": 676,
+        "major": 456,
+        "worsened": 34,
+        "starEvents": 698,
+        "eventsPerSeriesPlayedBySeed": {
+          "1": 0.34,
+          "2": 0.32,
+          "3": 0.36,
+          "4": 0.28,
+          "5": 0.35,
+          "6": 0.4,
+          "7": 0.26,
+          "8": 0.44
+        },
+        "seriesPlayedBySeed": {
+          "1": 932,
+          "2": 1008,
+          "3": 831,
+          "4": 653,
+          "5": 789,
+          "6": 609,
+          "7": 586,
+          "8": 592
+        }
+      },
+      "injuriesHalfPenalty": {
+        "totalEvents": 2308,
+        "games": 18053,
+        "eventsPerGame": 0.13,
+        "eventsPer100PlayerGames": 0.8,
+        "minor": 1170,
+        "moderate": 679,
+        "major": 459,
+        "worsened": 34,
+        "starEvents": 681,
+        "eventsPerSeriesPlayedBySeed": {
+          "1": 0.34,
+          "2": 0.32,
+          "3": 0.36,
+          "4": 0.29,
+          "5": 0.34,
+          "6": 0.4,
+          "7": 0.25,
+          "8": 0.44
+        },
+        "seriesPlayedBySeed": {
+          "1": 936,
+          "2": 1002,
+          "3": 825,
+          "4": 647,
+          "5": 795,
+          "6": 617,
+          "7": 590,
+          "8": 588
+        }
+      },
+      "regularSeasonInjuriesPooled": {
+        "incidents": 333,
+        "perGame": 0.14,
+        "per100PlayerGames": 0.68,
+        "bySeverity": {
+          "minor": 196,
+          "moderate": 86,
+          "major": 51
+        }
+      },
+      "playoffAvgMeanWithInjuries": {
+        "pts": 110.1,
+        "poss": 99,
+        "fgPct": 47.3,
+        "threeAtt": 31.3,
+        "threePct": 35.5
+      },
+      "playoffAvgMeanNoInjuries": {
+        "pts": 110.4,
+        "poss": 99,
+        "fgPct": 47.4,
+        "threeAtt": 30.8,
+        "threePct": 35.5
+      },
+      "regularAvgPooled": {
+        "pts": 112.3,
+        "poss": 100.9,
+        "fgPct": 47.9,
+        "threeAtt": 31.9,
+        "threePct": 36
+      },
+      "frozenMatchupStrengthGaps": [
+        {
+          "regularSeed": 1,
+          "matchupStrengthGap": {
+            "1v8": {
+              "east": 1,
+              "west": -2.62
+            },
+            "2v7": {
+              "east": 3.5,
+              "west": -2.13
+            },
+            "3v6": {
+              "east": -1,
+              "west": 3.25
+            },
+            "4v5": {
+              "east": 3,
+              "west": -1
+            }
+          }
+        },
+        {
+          "regularSeed": 2,
+          "matchupStrengthGap": {
+            "1v8": {
+              "east": 0,
+              "west": 1.5
+            },
+            "2v7": {
+              "east": 4,
+              "west": -2.25
+            },
+            "3v6": {
+              "east": -1.12,
+              "west": 0.75
+            },
+            "4v5": {
+              "east": -1.88,
+              "west": -1.75
+            }
+          }
+        }
+      ],
+      "targets": {
+        "1v8": [
+          90,
+          95
+        ],
+        "2v7": [
+          85,
+          90
+        ],
+        "3v6": [
+          70,
+          80
+        ],
+        "4v5": [
+          50,
+          60
+        ]
+      }
+    }
   }
 }
