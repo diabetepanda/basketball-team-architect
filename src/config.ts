@@ -899,6 +899,15 @@ export const BALANCE = {
     // 階段 7 經濟調校 v2（2026-12-09）：19–29 歲成長加速約 20%——探針顯示
     // 人才管線補不上退休球星（85+ 由 58 跌至 28 人、期望薪資總量佔帽比由
     // 33 倍跌至 18 倍），新秀須更快兌現潛力，否則薪資總量永遠追不上底線。
+    // 階段 7 修正回合 7b 第二輪微調（2026-12-10）：25–29 歲基準再加碼
+    // （0.8/0.5/0.35/0.2/0.1 → 1.2/0.8/0.6/0.4/0.3，5 年合計 1.95 → 3.3）——
+    // 第一輪 10 季連跑後 85+ 仍由 58 跌至 35 人（2036 開季）、90+ 由 26 降至 8 人；
+    // 生涯探針（70 分新秀、上限 86）顯示 24 歲後幾乎停滯（79.9 → 81.8，5 年僅 +1.9，
+    // 站上 85 機率僅 18.7%）：球員 25 歲就觸頂、30 歲開始衰退，兌現上限的時間
+    // 只有 24 歲前 5 年，不夠。現實中球員 25–27 歲仍在進步、約 27–28 歲到頂，
+    // 舊曲線把巔峰期壓得太平。加碼後同探針 29 歲均值 82.94、站上 85 機率 30.2%；
+    // 再加 headroomFullScale 3 則為 83.10／35.3%。上限 82 者仍到不了 85
+    // （上限仍是硬約束），5 年後 bust／steal 幾乎不受影響（量測時未滿 25 歲）。
     ageBaseDelta: [
       { maxAge: 19, delta: 3.6 },
       { maxAge: 20, delta: 3.1 },
@@ -906,11 +915,11 @@ export const BALANCE = {
       { maxAge: 22, delta: 2.2 },
       { maxAge: 23, delta: 1.7 },
       { maxAge: 24, delta: 1.2 },
-      { maxAge: 25, delta: 0.8 },
-      { maxAge: 26, delta: 0.5 },
-      { maxAge: 27, delta: 0.35 },
-      { maxAge: 28, delta: 0.2 },
-      { maxAge: 29, delta: 0.1 },
+      { maxAge: 25, delta: 1.2 },
+      { maxAge: 26, delta: 0.8 },
+      { maxAge: 27, delta: 0.6 },
+      { maxAge: 28, delta: 0.4 },
+      { maxAge: 29, delta: 0.3 },
       { maxAge: 30, delta: -0.4 },
       { maxAge: 31, delta: -0.8 },
       { maxAge: 32, delta: -1.2 },
@@ -972,13 +981,34 @@ export const BALANCE = {
     growthRandomSd: 0.9,
     // bust：年輕＋高潛力差（上限 − 現值 ≥ bustHeadroom）者，每季有 bustChance
     // 機率幾乎不成長（成長 ×bustMultiplier，當季主因記為 bust）。
-    bustChance: 0.12,
+    // 階段 7 修正回合 7b：0.12 → 0.08——12% 時 5 年內至少 bust 一季的機率
+    // 約 47%，前 5 順位 bust 率 43.5%（10 季實測）；8% 時約 34%，仍保留
+    // 高順位水貨的現實感（見 phase7-design.md §11 現實比較）。
+    bustChance: 0.08,
     bustHeadroom: 7,
     bustMultiplier: 0.15,
     // breakout：低順位／落選＋年輕＋高工作態度者，每季有 breakoutChance 機率
     // 成長加倍（成長 ×breakoutMultiplier，當季主因記為 breakout）。
-    breakoutChance: 0.06,
-    breakoutMultiplier: 1.8,
+    // 階段 7 修正回合 7b：0.06 → 0.10、×1.8 → ×2.0——舊值下 15 順位以後
+    // steal 率僅 1.7%、落選 0/53，遠低於現實約 9–13%／2–4%（見 §11）。
+    breakoutChance: 0.10,
+    breakoutMultiplier: 2.0,
+    // 單一能力單季變化上限（階段 7 修正回合 7b，見 growth.ts applyPlayerGrowth）：
+    // 細項能力一季最多 ±N 點。無上限時二分搜尋放大倍率（最高 ×4）會讓單一
+    // 能力一季 +9–14（年輕球員籃板，10 季實測）或 −13（40 歲老將速度）。
+    // 上限 4 點仍容許明顯的單季進步（例：新秀籃板 55→59），只擋荒謬值。
+    maxSingleRatingDeltaPerSeason: 4,
+    // 成長側單季下限（階段 7 修正回合 7b）：基準 ≥0 的成長期球員一季最多
+    // 掉 N 點（含 bust 與隨機波動）；到頂者另見 computeGrowthDelta 的
+    // headroom ≤ 0.5 時變化為 0（舊版 min() 封頂讓正波動被砍、負波動全留，
+    // 到頂球員平均 −0.37／季，探針實測）。
+    growthMinDelta: -2,
+    // 接近上限減速（階段 7 修正回合 7b 第二輪微調，見 growth.ts computeGrowthDelta）：
+    // headroomScale = min(1, headroom / headroomFullScale)——上限差 ≥ 此值時全速、
+    // 差 1 時只剩 1/N 速。分母 4 → 3：生涯探針（70 分新秀、上限 86）29 歲
+    // 均值 81.78 → 81.88、站上 85 機率 18.7% → 21.3%（效果小，主因是
+    // 巔峰期基準太小、見下；但離上限 2 分時速度由 1/2 升為 2/3，仍有幫助）。
+    headroomFullScale: 3,
     // ---- 細項分配權重 ----
     // 成長：權重 ∝ 該項距上限的空間（上限＝潛力上限＋growthHeadroomBonus），
     // 弱項長得快；高工作態度／高爆發特質另有細項加權（見下）。
@@ -1102,8 +1132,18 @@ export const BALANCE = {
     oldAgeFloorPerYear: 0.15,
     oldAgeFloorCap: 0.6,
     // 年輕保護：年齡 < youngAge 且 overall ≥ youngOverall 者不退休。
-    youngAge: 28,
-    youngOverall: 80,
+    // 階段 7 修正回合 7b：28 歲／80 分 → 30 歲／70 分——10 季實測 25–29 歲
+    // 每季仍有 10–11 人退休（多為有能力的年輕球員），且 29 歲球星可能因
+    // 隨機波動掉到 80 分以下就失去保護；唯一例外是生涯重傷 ≥
+    // severeInjuryMajorCount 次者（重傷導致嚴重退化，見下）。
+    youngAge: 30,
+    youngOverall: 70,
+    // 重傷例外（階段 7 修正回合 7b）：30 歲以下高能力球員原則不退休，
+    // 唯一例外是生涯重傷達此次數者，以 severeInjuryYoungProbability 的
+    // 機率退休（生涯毀滅性傷病，例如連續兩次十字韌帶／阿基里斯腱重傷），
+    // 異動紀錄須寫明原因「重傷後退化」（見 retirementReasonOf）。
+    severeInjuryMajorCount: 2,
+    severeInjuryYoungProbability: 0.2,
     // 機率上限（再老的球員也有小機率再打一年；強制條款見下）。
     maxProbability: 0.95,
     // 強制退休：年齡 ≥ forceAge 且 overall < forceOverall 者，機率視為 1

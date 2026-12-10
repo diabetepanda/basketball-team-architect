@@ -267,13 +267,19 @@ export function rollInjury(player: Player, ctx: InjuryRollContext, rng: Rng): In
 
 /**
  * 重傷復出後的永久下降：把 injury.permanentEffect 的能力值 −N 套用到
- * ratings（下限 25），重算 Overall，回傳實際套用的下降量。
+ * ratings（下限 25），Overall 以「錨定」更新（舊 Overall ＋公式變化量），
+ * 回傳實際套用的下降量。
  * 輕傷／中傷的 permanentEffect 多為空物件或 −1，本函式照樣套用。
+ * 錨定（階段 7 修正回合 7b）：舊版直接以 computeOverall 重算 Overall——
+ * 存值與公式值本就有落差（Fox 存值 80、公式值 90；全聯盟 42 人公式−存值
+ * ≤ −5、92 人 ≥ ＋5），一次輕傷復出就能讓 Overall 憑空跳 ±7 以上，
+ * 與成長結算的錨定原則矛盾；改為只加公式變化量。
  */
 export function applyPermanentDecline(
   player: Player,
   injury: Injury,
 ): Partial<Record<RatingKey, number>> {
+  const beforeFormula = computeOverall(player.position, player.ratings);
   const applied: Partial<Record<RatingKey, number>> = {};
   for (const [key, delta] of Object.entries(injury.permanentEffect ?? {})) {
     if (typeof delta !== 'number' || delta === 0) continue;
@@ -284,7 +290,8 @@ export function applyPermanentDecline(
     applied[k] = after - before;
   }
   if (Object.keys(applied).length > 0) {
-    player.overall = computeOverall(player.position, player.ratings);
+    const afterFormula = computeOverall(player.position, player.ratings);
+    player.overall = Math.max(25, Math.min(99, Math.round(player.overall + (afterFormula - beforeFormula))));
   }
   return applied;
 }

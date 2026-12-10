@@ -30,6 +30,7 @@
 import { BALANCE } from '../config.ts';
 import type { GrowthReason, GrowthReportEntry, GrowthSeasonReport, League, Player, ProspectTrait, RatingKey } from '../types.ts';
 import { computeOverall } from './ratings.ts';
+import { defaultRotation } from './rotation.ts';
 import { RATING_KEYS } from './scouting.ts';
 import { focusRatingKeys, staffBonusOf, trainingGrowthMultiplier } from './training.ts';
 import type { Rng } from './rng.ts';
@@ -48,6 +49,36 @@ export function traitsOf(player: Player): ProspectTrait[] {
 
 function hasTrait(player: Player, trait: ProspectTrait): boolean {
   return traitsOf(player).includes(trait);
+}
+
+/** 上場時間分層預設值（與 buildLeagueFromRoster 同一口徑）：輪替外球員適用。 */
+export function tierMinutesOf(overall: number): number {
+  return overall >= 85 ? 32 : overall >= 78 ? 26 : overall >= 70 ? 18 : 10;
+}
+
+/**
+ * 成長結算前同步上場時間（階段 7 修正回合 7b）：
+ * Player.targetMinutes 在建聯盟時按 Overall 分層寫死、之後永不更新——
+ * 新秀 prospectToPlayer 寫 0、交易／簽約／角色變化皆不更新，導致新秀
+ * 成長永遠 ×0.5（19 歲新秀單季均值 +1.99，26 分鐘時 +3.87，探針實測），
+ * 是聯盟通縮的最大單一原因。結算前以各隊當下名單跑 defaultRotation
+ * （模擬實際用的同一套輪替：先發 30–36、替補 8–22），輪替內者取輪替
+ * 分鐘、輪替外者取 Overall 分層預設值；自由球員與雙向球員不動（無輪替）。
+ * 只在 applyOffseasonGrowth 結算時呼叫，不影響賽季中其他模組讀取的值。
+ */
+export function syncTargetMinutesFromRotation(league: League): void {
+  const byId = new Map(league.players.map((p) => [p.id, p]));
+  for (const team of league.teams ?? []) {
+    const roster = team.rosterIds
+      .map((id) => byId.get(id))
+      .filter((p): p is Player => p !== undefined && !p.retired);
+    if (roster.length === 0) continue;
+    const plan = defaultRotation(roster);
+    for (const p of roster) {
+      const mins = plan.targetMinutes[p.id];
+      p.targetMinutes = mins !== undefined ? mins : tierMinutesOf(p.overall);
+    }
+  }
 }
 
 /** 年齡基準變化（Overall 點數／季；取第一個 maxAge ≥ age 者）。 */
@@ -140,41 +171,53 @@ export function computeGrowthDelta(
 
   if (base >= 0) {
     // ---- 成長側 ----
-    // 越接近上限越慢：headroom 0 → 不成長、1 → 25%、≥4 → 全速。
-    const headroomScale = headroom <= 0 ? 0 : Math.min(1, headroom / 4);
-    delta = base * headroomScale;
-    delta *= curveFactorOf(player);
-    delta *= workEthicFactorOf(player);
-    delta *= minutesFactorOf(player);
-    delta *= trainingGrowthMultiplier(player);
-    delta *= staffBonusOf(league, player.teamId).coachGrowthBonus;
-    if (hasTrait(player, 'injuryProne')) delta *= G.injuryProneGrowthFactor;
-    if (injured) delta *= G.currentInjuryGrowthFactor;
-    delta -= G.injuryHistoryPerCount * injuryCount;
-    // bust：年輕＋高潛力差者，每季 12% 機率幾乎不成長。
+    // 越接近上限越慢：headroom 0 → 不成長、1 → 1/headroomFullScale、≥headroomFullScale → 全速。
+    const headroomScale = headroom <= 0 ? 0 : Math.min(1, headroom / G.headroomFullScale);
+    // 系統性成長（不含隨機波動）：上限封頂只封這一部分——舊版把封頂套在
+    // 「系統性＋隨機波動」的總和上（min(delta, max(0, headroom − 0.5))），
+    // 到頂者正波動被砍、負波動全留，平均 −0.37／季（探針實測）；新版隨機
+    // 波動對稱進出，超上限的部分由 applyPlayerGrowth 的整體夾取處理。
+    let systematic = base * headroomScale;
+    systematic *= curveFactorOf(player);
+    systematic *= workEthicFactorOf(player);
+    systematic *= minutesFactorOf(player);
+    systematic *= trainingGrowthMultiplier(player);
+    systematic *= staffBonusOf(league, player.teamId).coachGrowthBonus;
+    if (hasTrait(player, 'injuryProne')) systematic *= G.injuryProneGrowthFactor;
+    if (injured) systematic *= G.currentInjuryGrowthFactor;
+    systematic -= G.injuryHistoryPerCount * injuryCount;
+    // bust：年輕＋高潛力差者，每季 bustChance 機率幾乎不成長。
     if (player.age <= 24 && headroom >= G.bustHeadroom && rng.chance(G.bustChance)) {
       bust = true;
-      delta *= G.bustMultiplier;
+      systematic *= G.bustMultiplier;
     }
-    // breakout：低順位／落選＋年輕＋高工作態度者，每季 6% 機率成長加倍。
+    // breakout：低順位／落選＋年輕＋高工作態度者，每季 breakoutChance 機率成長加倍。
     const lowPick = player.draftPick === null || player.draftPick >= 31;
     if (!bust && lowPick && player.age <= 25 && hasTrait(player, 'highWorkEthic') && rng.chance(G.breakoutChance)) {
       breakout = true;
-      delta *= G.breakoutMultiplier;
+      systematic *= G.breakoutMultiplier;
     }
-    delta += rng.normal(0, G.growthRandomSd);
-    // 成長不超過上限：隨機波動也不得把 Overall 推過上限（以 headroom 為硬上限，
-    // 留 0.5 點餘裕給細項分配的四捨五入誤差）。
-    delta = Math.min(delta, Math.max(0, headroom - 0.5));
-    if (bust) reason = 'bust';
-    else if (breakout) reason = 'breakout';
-    // 主因歸屬（2026-12-09）：只看「當前受傷」——當前受傷成長 ×0.6 是實質影響；
-    // 傷病史每 1 次僅 −0.02 分（收斂後微調量級），不應僅因計數 ≥2 就把主因記為
-    // 傷病，否則生涯累計 2 傷後球員永遠拿不到 training／minutes 主因。
-    else if (injured) reason = 'injury';
-    else if (minutesFactorOf(player) <= 0.6) reason = 'minutes';
-    else if (player.trainingFocus && player.trainingFocus !== 'balanced') reason = 'training';
-    else reason = 'age';
+    if (headroom <= 0.5) {
+      // 已到上限者不再成長：系統性成長 ≈0，且不抽隨機波動——到頂者一季
+      // 變化為 0（持平），不再因不對稱封頂逐季下漂。bust／breakout 皆不
+      // 可能（bust 須 headroom ≥7；breakout 亦無意義），主因記為 age。
+      delta = 0;
+      reason = 'age';
+    } else {
+      systematic = Math.min(systematic, Math.max(0, headroom - 0.5));
+      delta = systematic + rng.normal(0, G.growthRandomSd);
+      // 成長側下限：成長期球員一季不掉超過 growthMinDelta。
+      delta = Math.max(delta, G.growthMinDelta);
+      if (bust) reason = 'bust';
+      else if (breakout) reason = 'breakout';
+      // 主因歸屬（2026-12-09）：只看「當前受傷」——當前受傷成長 ×0.6 是實質影響；
+      // 傷病史每 1 次僅 −0.02 分（收斂後微調量級），不應僅因計數 ≥2 就把主因記為
+      // 傷病，否則生涯累計 2 傷後球員永遠拿不到 training／minutes 主因。
+      else if (injured) reason = 'injury';
+      else if (minutesFactorOf(player) <= 0.6) reason = 'minutes';
+      else if (player.trainingFocus && player.trainingFocus !== 'balanced') reason = 'training';
+      else reason = 'age';
+    }
   } else {
     // ---- 衰退側 ----
     delta = base * declineFactorOf(player);
@@ -336,7 +379,8 @@ export function applyPlayerGrowth(
   const beforeOverall = player.overall;
   const beforeRatings = { ...player.ratings };
   const beforeFormula = computeOverall(player.position, beforeRatings);
-  const { overallDelta: target, reason } = computeGrowthDelta(player, league, rng);
+  const { overallDelta: target, reason: computedReason } = computeGrowthDelta(player, league, rng);
+  let reason = computedReason;
   const ceiling = potentialCeilingOf(player);
   // 幅度控制：calibrateOverall 分段斜率 1.0–1.45，加上成長權重集中在低細項
   // （低權重類別吸掉點數），固定換算會讓公式變化大幅偏離目標（實測：目標
@@ -346,9 +390,15 @@ export function applyPlayerGrowth(
   const baseDeltas = distributeRatingDeltas(player, target);
   const scaledDeltas = (m: number): Partial<Record<RatingKey, number>> => {
     const out: Partial<Record<RatingKey, number>> = {};
+    // 單一能力單季上限（階段 7 修正回合 7b）：縮放後每項夾在
+    // ±maxSingleRatingDeltaPerSeason。無上限時二分搜尋放大倍率（最高 ×4）
+    // 會讓單一能力一季 +9–14（籃板）或 −13（老將速度）；夾取後總量可能
+    // 略低於目標（安全方向），二分搜尋以夾取後的公式變化為準選倍率。
+    const cap = G.maxSingleRatingDeltaPerSeason;
     for (const k of Object.keys(baseDeltas) as RatingKey[]) {
       const v = Math.round(baseDeltas[k]! * m);
-      if (v !== 0) out[k] = v;
+      const c = Math.max(-cap, Math.min(cap, v));
+      if (c !== 0) out[k] = c;
     }
     return out;
   };
@@ -382,16 +432,27 @@ export function applyPlayerGrowth(
   // 故新值至多超過上限約 0.6，夾取即足夠，不需再逐點下修細項。
   player.overall = Math.max(25, Math.min(ceiling, Math.round(beforeOverall + formulaDelta)));
   const actualDelta = player.overall - beforeOverall;
-  // growthHistory：只存 Overall 變化與主因，只留最近 reportHistoryKeep 季。
-  const history = player.growthHistory ?? [];
-  history.push({ season: league.currentSeason, overallDelta: actualDelta, reason });
-  player.growthHistory = history.slice(-G.reportHistoryKeep);
-  if (Math.abs(actualDelta) < G.reportMinAbsDelta) return null;
+  // 訓練主因覆核（階段 7 修正回合 7b）：舊版只要 trainingFocus ≠ balanced
+  // 就記 training——AI 自動設定永遠不給 balanced，幾乎所有巔峰期球員的主因
+  // 都是 training（Fox 29 歲掉 7 分主因寫「訓練」即屬此類誤標，訓練重點在
+  // 成長側只改分配方向、總量經正規化不變，不應為淨退步背書）。改為：只有
+  // 變化最大的前 3 項能力中至少 2 項屬於訓練重點類，才保留 training，否則
+  // 降為 age。衰退側主因本來就是 decline／injury，不受影響。
   const topChanges = (Object.entries(player.ratings) as Array<[RatingKey, number]>)
     .map(([k, v]) => [k, v - beforeRatings[k]] as [RatingKey, number])
     .filter(([, d]) => d !== 0)
     .sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]) || a[0].localeCompare(b[0]))
     .slice(0, 3);
+  if (reason === 'training') {
+    const focusKeys = focusRatingKeys(player.trainingFocus);
+    const focusHits = topChanges.filter(([k]) => focusKeys.includes(k)).length;
+    if (focusHits < 2) reason = 'age';
+  }
+  // growthHistory：只存 Overall 變化與主因，只留最近 reportHistoryKeep 季。
+  const history = player.growthHistory ?? [];
+  history.push({ season: league.currentSeason, overallDelta: actualDelta, reason });
+  player.growthHistory = history.slice(-G.reportHistoryKeep);
+  if (Math.abs(actualDelta) < G.reportMinAbsDelta) return null;
   return { playerId: player.id, overallDelta: actualDelta, topChanges, reason };
 }
 
@@ -405,6 +466,9 @@ export function applyOffseasonGrowth(league: League, rng: Rng): GrowthSeasonRepo
   if (!league.growthReports) league.growthReports = [];
   const existing = league.growthReports.find((r) => r.season === season);
   if (existing) return existing;
+  // 結算前先同步上場時間（見 syncTargetMinutesFromRotation）：新秀與角色
+  // 變化者的 targetMinutes 否則永遠停在建聯盟／選秀當時的值。
+  syncTargetMinutesFromRotation(league);
   const entries: GrowthReportEntry[] = [];
   for (const player of league.players) {
     const entry = applyPlayerGrowth(player, league, rng);

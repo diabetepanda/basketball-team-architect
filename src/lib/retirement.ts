@@ -6,9 +6,10 @@
  *   直接離隊、不再參與續約／自由球員市場）。同一賽季重複呼叫為空操作
  *   （模組層 WeakMap 記錄已判定的賽季）。
  * - 機率：BALANCE.retirement 查表（年齡／能力）＋無合約加成＋傷病史加成，
- *   球星保護（85+ 機率 ×0.3，強制條款除外）、年輕保護（28 歲以下且 80+ 不退休），
+ *   球星保護（85+ 機率 ×0.3，強制條款除外）、年輕保護（30 歲以下且 70+ 不退休，
+ *   唯一例外是生涯重傷 ≥2 次者，見 retirementReasonOf／severeInjury*），
  *   夾在 [0, maxProbability]；40+ 且 overall < 75 強制退休（機率視為 1，
- *   真實球星不能 40 歲還打主力）。
+ *   真實球星不能 40 歲還打主力）。退休原因寫入異動紀錄與歷史紀錄的描述。
  * - 退休處理：從球隊名單與輪替移除、合約移除、teamId 置 null、retired=true、
  *   retiredSeason=當季；寫入 League.history（kind 'retirement'）與異動紀錄
  *   （Transaction type 'retirement'，見 personnelUtil.recordPersonnelMove）。
@@ -23,11 +24,43 @@ import type { Rng } from './rng.ts';
 
 const R = BALANCE.retirement;
 
+/** 生涯重傷次數（injuryHistory 的 severity === 'major' 者；舊存檔缺失視為 0）。 */
+export function majorInjuryCount(player: Player): number {
+  return (player.injuryHistory ?? []).filter((e) => e.severity === 'major').length;
+}
+
+/**
+ * 退休原因（供異動紀錄與歷史紀錄寫明；階段 7 修正回合 7b 新增——
+ * 舊版只寫「宣布退休」，年輕球員退休時無從分辨是年齡、能力還是傷病）。
+ */
+export function retirementReasonOf(player: Player): string {
+  if (
+    player.age < R.youngAge &&
+    player.overall >= R.youngOverall &&
+    majorInjuryCount(player) >= R.severeInjuryMajorCount
+  ) {
+    return '重傷後退化（生涯 2 次以上重傷）';
+  }
+  if (player.age >= R.forceAge && player.overall < R.forceOverall) return '年滿 40 歲且能力低於輪替水準';
+  if (!player.teamId && player.overall < R.rotationLevel) return '無合約且低於輪替水準';
+  if (player.age >= 36) return '年齡偏大、能力下滑';
+  return '能力下滑';
+}
+
 /** 退休機率（0–1；強制條款回傳 1）。純計算，不改球員。 */
 export function retirementProbability(player: Player): number {
   if (player.retired) return 0;
-  // 年輕保護：28 歲以下且 80+ 分不退休。
-  if (player.age < R.youngAge && player.overall >= R.youngOverall) return 0;
+  // 年輕保護（階段 7 修正回合 7b）：30 歲以下且 Overall ≥70 者不退休；
+  // 唯一例外是生涯重傷 ≥ severeInjuryMajorCount 次者（重傷導致嚴重退化），
+  // 以 severeInjuryYoungProbability 退休（球星保護另計）。
+  if (player.age < R.youngAge && player.overall >= R.youngOverall) {
+    if (majorInjuryCount(player) >= R.severeInjuryMajorCount) {
+      let p = R.severeInjuryYoungProbability;
+      if (player.overall >= R.starOverall) p *= R.starFactor;
+      return Math.max(0, Math.min(R.maxProbability, p));
+    }
+    return 0;
+  }
   // 強制退休：40+ 且 overall < 75（不受球星保護影響）。
   if (player.age >= R.forceAge && player.overall < R.forceOverall) return 1;
   let p = 0;
@@ -54,8 +87,8 @@ export function retirementProbability(player: Player): number {
   return Math.max(0, Math.min(R.maxProbability, p));
 }
 
-/** 單一球員退休處理（改球員與球隊名單、寫歷史與異動紀錄）。 */
-export function retirePlayer(league: League, player: Player): void {
+/** 單一球員退休處理（改球員與球隊名單、寫歷史與異動紀錄；原因寫入描述）。 */
+export function retirePlayer(league: League, player: Player, reason?: string): void {
   const teamId = player.teamId;
   if (teamId) {
     const team = findTeam(league, teamId);
@@ -77,11 +110,12 @@ export function retirePlayer(league: League, player: Player): void {
   player.health = 'healthy';
   player.injury = null;
   const name = displayName(player);
+  const retirementReason = reason ?? retirementReasonOf(player);
   recordPersonnelMove(league, {
     type: 'retirement',
     teamIds: teamId ? [teamId] : [],
     playerIds: [player.id],
-    description: `${name}（${player.age} 歲、Overall ${player.overall}）宣布退休`,
+    description: `${name}（${player.age} 歲、Overall ${player.overall}）宣布退休，原因：${retirementReason}`,
   });
 }
 
@@ -90,7 +124,7 @@ const retiredSeasons = new WeakMap<League, number>();
 
 export interface RetirementResult {
   season: number;
-  retired: Array<{ playerId: string; teamId: string | null; age: number; overall: number; probability: number }>;
+  retired: Array<{ playerId: string; teamId: string | null; age: number; overall: number; probability: number; reason: string }>;
 }
 
 /**
@@ -112,8 +146,9 @@ export function processRetirements(league: League, rng: Rng): RetirementResult {
       const teamId = player.teamId;
       const age = player.age;
       const overall = player.overall;
-      retirePlayer(league, player);
-      retired.push({ playerId: player.id, teamId, age, overall, probability: p });
+      const reason = retirementReasonOf(player);
+      retirePlayer(league, player, reason);
+      retired.push({ playerId: player.id, teamId, age, overall, probability: p, reason });
     }
   }
   return { season, retired };

@@ -52,6 +52,44 @@ test('新遊戲：LAL／BOS／OKC 各開一次，皆為全新 2026-27 季前', (
   }
 });
 
+test('新遊戲：同一隊 LAL 連開兩次，第二次仍為全新 2026-27 季前', () => {
+  const players = loadRosterPlayers();
+  const first = buildLeagueFromRoster(structuredClone(players), { seed: 1, userTeamId: 'LAL' });
+  // 模擬第一次遊戲打到 2027-28 的殘留狀態（panda 回報：LAL 重開有一次沒重置）。
+  first.currentSeason = 2027;
+  first.season.year = 2027;
+  first.season.id = '2027-28';
+  first.season.currentDate = '2027-10-20';
+  first.season.phase = 'regular';
+  first.season.standings = { LAL: { wins: 50, losses: 32 } };
+  first.season.championTeamId = 'LAL';
+  first.prospects = [{ id: 'old-prospect' } as never];
+  first.seasonHistory = [{ season: 2026, championTeamId: 'LAL' } as never];
+  first.games = [{ id: 'old-game' } as never];
+  first.transactions = [{ id: 'old-txn' } as never];
+  first.growthReports = [{ season: 2026, entries: [] } as never];
+  // 同一隊、同一份名單陣列再開一次：不得殘留第一次的任何賽季狀態。
+  const second = buildLeagueFromRoster(players, { seed: 1, userTeamId: 'LAL' });
+  assert.equal(second.currentSeason, 2026);
+  assert.equal(second.season.year, 2026);
+  assert.equal(second.season.id, '2026-27');
+  assert.equal(second.season.phase, 'preseason', '同一隊重開仍須為季前');
+  assert.equal(second.season.currentDate, '2026-10-20');
+  assert.deepEqual(second.season.standings, {});
+  assert.equal(second.season.championTeamId, null);
+  assert.deepEqual(second.prospects, []);
+  assert.deepEqual(second.seasonHistory, []);
+  assert.deepEqual(second.games, []);
+  assert.deepEqual(second.transactions, []);
+  assert.deepEqual(second.growthReports ?? [], [], '成長報告不得殘留');
+  // 球員能力值與名單檔一致（第一次遊戲的成長／傷病不得滲入新遊戲）。
+  const rosterById = new Map(loadRosterPlayers().map((p) => [p.id, p.overall]));
+  for (const p of second.players) {
+    assert.equal(p.overall, rosterById.get(p.id), `${p.name} 新遊戲 Overall 應與名單檔一致`);
+  }
+  assert.equal(first.currentSeason, 2027, '舊聯盟物件本身不被新遊戲改動');
+});
+
 test('新遊戲：舊聯盟打到 2027-28 後再開新遊戲，舊狀態不殘留', () => {
   const players = loadRosterPlayers();
   const old = buildLeagueFromRoster(structuredClone(players), { seed: 1, userTeamId: 'LAL' });

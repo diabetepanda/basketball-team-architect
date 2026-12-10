@@ -167,7 +167,7 @@ test('bust 機率：高順位年輕高潛力者有一定比例單季幾乎不成
     if (r.bust) busts += 1;
   }
   const rate = busts / n;
-  assert.ok(rate > 0.05 && rate < 0.25, `bust 率應在 5%–25%（設定 12%），實為 ${(rate * 100).toFixed(1)}%`);
+  assert.ok(rate > 0.05 && rate < 0.25, `bust 率應在 5%–25%（設定 8%，7b 由 12% 下調），實為 ${(rate * 100).toFixed(1)}%`);
 });
 
 test('上場時間影響：打不上球長得慢', () => {

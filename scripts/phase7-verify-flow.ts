@@ -301,12 +301,14 @@ function main(): void {
   );
 
   // ---- 5. 訓練頁設定 → 休賽期第一段（成長結算＋成長報告）----
-  // 訓練對象：玩家隊（LAL）年輕健康球員，潛力差 < 7（排除 bust 隨機）、上場時間 ≥10 分鐘
+  // 訓練對象：玩家隊（LAL）年輕健康球員，潛力差 ≤ 7（排除 bust 隨機）、上場時間 ≥10 分鐘
   // （minutesFactor 0.8＞0.6，排除 minutes 主因），如此設定 shooting＋high 後成長主因應為 training。
+  // 7b：潛力差門檻由 <7 放寬為 ≤7——錨定修正（復出不再直接重算 Overall）讓 Hardy／LaRavia
+  // 的存值比階段 7 低約 1 分、潛力差由 6 變 7；≤7 仍為小上限差，篩選意圖不變。
   // 傷病史 ≤2 次即可（2026-12-09 收斂後傷病史係數僅 −0.02／次，對成長主因無實質影響；
   // 計數修復前 Jaden Hardy 的計數恆為 0、修復後實為 2 次，舊門檻 <2 會把唯一候選人排除）。
   const trainPlayer = teamPlayers(league, league.userTeamId)
-    .filter((p) => !p.retired && !p.injury && p.age <= 24 && (p.potential - p.overall) < 7 && (p.targetMinutes ?? 0) >= 10 && (p.injuryHistoryCount ?? 0) <= 2)
+    .filter((p) => !p.retired && !p.injury && p.age <= 24 && (p.potential - p.overall) <= 7 && (p.targetMinutes ?? 0) >= 10 && (p.injuryHistoryCount ?? 0) <= 2)
     .sort((a, b) => b.overall - a.overall)[0];
   if (!trainPlayer) fail('玩家隊找不到符合條件的訓練對象（年輕、健康、潛力差 <7、上場時間 ≥10 分鐘）');
   const trainAge = trainPlayer.age;
@@ -353,7 +355,7 @@ function main(): void {
   checks.push(
     `訓練頁設定：${trainPlayer.name}（${trainPlayer.teamId}，${trainPlayer.age} 歲、OVR ${overallBeforeGrowth}→${overallAfterGrowth}）訓練重點 shooting、強度 high 已寫入且未被自動設定覆寫；` +
     `反事實對照（同一種子）：高強度成長目標 ${deltaHigh.overallDelta} vs 正常強度 ${deltaNormal.overallDelta}；` +
-    `休賽期第一段完成：成長結算 ${growthReport.entries.length} 人 Overall 變化 ≥1、訓練對象主因「${trainHistory.reason}」（應為 training）、` +
+    `休賽期第一段完成：成長結算 ${growthReport.entries.length} 人 Overall 變化 ≥1、訓練對象主因「${trainHistory.reason}」（7b 後：重點類佔前 3 大變化中 ≥2 項才記 training，否則記 age）、` +
     `全聯盟結算時在聯盟的未退休球員皆有 2026 季成長紀錄（結算後新生成 ${generatedAfterGrowth.length} 位補位自由球員無本季紀錄為正確）、無人超過潛力上限；到期處理 ${started.expiring?.decisions.length ?? 0} 項、生成補位自由球員 ${started.generatedCount} 人`,
   );
 

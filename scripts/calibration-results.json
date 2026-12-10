@@ -10047,5 +10047,1821 @@
         "draftHistory": 0.31
       }
     }
+  },
+  "phase7bEconomy": {
+    "source": "scripts/phase7b-ten-season-run.ts（種子 1–10，10 季）",
+    "generatedAt": "2026-12-10T07:51:30.138Z",
+    "note": "階段 7 修正回合（7b）經濟：人才管線修復後補發 10 季合計僅 $2.4M（1 隊次，目標 < $300M）、超稅平均 7.4 隊／季（目標約 4–8）、明星留人 87.1%（176/202）。逐季超稅 12／10／10／8／11／10／4／3／3／3 隊——前 6 季偏高、後 4 季偏低，分布不均（見 phase7-design.md §11.7）。階段 7 收尾版背景見 phase7Economy（v1 薪資帽 7%→4% 證偽、v2 管線修復、v3 補滿溢價＋單張上限）。",
+    "keyNumbers": {
+      "overTaxPerSeason": [
+        12,
+        10,
+        10,
+        8,
+        11,
+        10,
+        4,
+        3,
+        3,
+        3
+      ],
+      "avgOverTaxTeams": 7.4,
+      "shortfallTeams10Seasons": 1,
+      "shortfallTotalM": 2.4,
+      "shortfallPerSeason": [
+        {
+          "season": 2026,
+          "teams": 1,
+          "totalUsd": 2448944
+        },
+        {
+          "season": 2027,
+          "teams": 0,
+          "totalUsd": 0
+        },
+        {
+          "season": 2028,
+          "teams": 0,
+          "totalUsd": 0
+        },
+        {
+          "season": 2029,
+          "teams": 0,
+          "totalUsd": 0
+        },
+        {
+          "season": 2030,
+          "teams": 0,
+          "totalUsd": 0
+        },
+        {
+          "season": 2031,
+          "teams": 0,
+          "totalUsd": 0
+        },
+        {
+          "season": 2032,
+          "teams": 0,
+          "totalUsd": 0
+        },
+        {
+          "season": 2033,
+          "teams": 0,
+          "totalUsd": 0
+        },
+        {
+          "season": 2034,
+          "teams": 0,
+          "totalUsd": 0
+        },
+        {
+          "season": 2035,
+          "teams": 0,
+          "totalUsd": 0
+        }
+      ],
+      "starRetentionRatePct": 87.1,
+      "starRetention": "176/202",
+      "medianPayrollMPerSeason": [
+        {
+          "season": 2026,
+          "medianM": 198.6
+        },
+        {
+          "season": 2027,
+          "medianM": 202.7
+        },
+        {
+          "season": 2028,
+          "medianM": 218.5
+        },
+        {
+          "season": 2029,
+          "medianM": 225.5
+        },
+        {
+          "season": 2030,
+          "medianM": 251.1
+        },
+        {
+          "season": 2031,
+          "medianM": 259.3
+        },
+        {
+          "season": 2032,
+          "medianM": 262.2
+        },
+        {
+          "season": 2033,
+          "medianM": 269.3
+        },
+        {
+          "season": 2034,
+          "medianM": 284.6
+        },
+        {
+          "season": 2035,
+          "medianM": 297.4
+        }
+      ],
+      "fillMaxFirstYearUsd": 4818000,
+      "fillMaxContract": {
+        "season": 2035,
+        "teamId": "GSW",
+        "playerId": "p-draft-2034-gen-37",
+        "playerName": "Desmond Harris",
+        "overall": 72,
+        "firstYear": 4818000,
+        "exception": "minimum"
+      },
+      "fillCapSpaceN10Seasons": 0,
+      "fillCapSpaceTotalM10Seasons": 0,
+      "fillPerSeason": [
+        {
+          "season": 2026,
+          "fillSigned": 16,
+          "maxFirstYearUsd": 2809000,
+          "maxPlayer": "Nick Martinelli（UTA，OVR 71，minimum）",
+          "capSpaceN": 0,
+          "capSpaceTotalUsd": 0
+        },
+        {
+          "season": 2027,
+          "fillSigned": 16,
+          "maxFirstYearUsd": 2502000,
+          "maxPlayer": "Mason Anderson（DEN，OVR 60，minimum）",
+          "capSpaceN": 0,
+          "capSpaceTotalUsd": 0
+        },
+        {
+          "season": 2028,
+          "fillSigned": 35,
+          "maxFirstYearUsd": 3001000,
+          "maxPlayer": "Stefan Joksimovic（DET，OVR 74，minimum）",
+          "capSpaceN": 0,
+          "capSpaceTotalUsd": 0
+        },
+        {
+          "season": 2029,
+          "fillSigned": 25,
+          "maxFirstYearUsd": 3211000,
+          "maxPlayer": "Noa Kovac（GSW，OVR 71，minimum）",
+          "capSpaceN": 0,
+          "capSpaceTotalUsd": 0
+        },
+        {
+          "season": 2030,
+          "fillSigned": 25,
+          "maxFirstYearUsd": 3435000,
+          "maxPlayer": "Dante King（MEM，OVR 74，minimum）",
+          "capSpaceN": 0,
+          "capSpaceTotalUsd": 0
+        },
+        {
+          "season": 2031,
+          "fillSigned": 34,
+          "maxFirstYearUsd": 3808000,
+          "maxPlayer": "Jonas Jankovic（UTA，OVR 73，minimum）",
+          "capSpaceN": 0,
+          "capSpaceTotalUsd": 0
+        },
+        {
+          "season": 2032,
+          "fillSigned": 24,
+          "maxFirstYearUsd": 3933000,
+          "maxPlayer": "Mason Wright（OKC，OVR 72，minimum）",
+          "capSpaceN": 0,
+          "capSpaceTotalUsd": 0
+        },
+        {
+          "season": 2033,
+          "fillSigned": 18,
+          "maxFirstYearUsd": 4209000,
+          "maxPlayer": "Emil Mensah（UTA，OVR 69，minimum）",
+          "capSpaceN": 0,
+          "capSpaceTotalUsd": 0
+        },
+        {
+          "season": 2034,
+          "fillSigned": 26,
+          "maxFirstYearUsd": 4503000,
+          "maxPlayer": "Terrence Morgan（LAL，OVR 74，minimum）",
+          "capSpaceN": 0,
+          "capSpaceTotalUsd": 0
+        },
+        {
+          "season": 2035,
+          "fillSigned": 22,
+          "maxFirstYearUsd": 4818000,
+          "maxPlayer": "Desmond Harris（GSW，OVR 72，minimum）",
+          "capSpaceN": 0,
+          "capSpaceTotalUsd": 0
+        }
+      ],
+      "totalViolations": 0,
+      "targets": {
+        "avgOverTaxTeams": "5-8",
+        "shortfall": "<$300M",
+        "starRetentionRatePct": ">=80",
+        "violations": 0
+      }
+    }
+  },
+  "phase7bPlayoffs": {
+    "source": "scripts/phase7b-ten-season-run.ts（種子 1–10，10 季）",
+    "generatedAt": "2026-12-10T07:51:30.138Z",
+    "note": "季後賽系列賽勝率與奪冠分布，對照階段 3（20 季驗收 1v8 67.5%、2v7 75%、奪冠 1 種子 7 次；repeat-200：1v8 82.0%、2v7 74.8%）。",
+    "keyNumbers": {
+      "firstRoundWinRateByMatchup": [
+        {
+          "matchup": "1v8",
+          "n": 20,
+          "highSeedWinRatePct": 90
+        },
+        {
+          "matchup": "2v7",
+          "n": 20,
+          "highSeedWinRatePct": 85
+        },
+        {
+          "matchup": "3v6",
+          "n": 20,
+          "highSeedWinRatePct": 75
+        },
+        {
+          "matchup": "4v5",
+          "n": 20,
+          "highSeedWinRatePct": 50
+        }
+      ],
+      "champions": [
+        {
+          "season": 2026,
+          "champion": "LAL",
+          "championSeed": 2
+        },
+        {
+          "season": 2027,
+          "champion": "LAL",
+          "championSeed": 1
+        },
+        {
+          "season": 2028,
+          "champion": "LAL",
+          "championSeed": 1
+        },
+        {
+          "season": 2029,
+          "champion": "DET",
+          "championSeed": 2
+        },
+        {
+          "season": 2030,
+          "champion": "DET",
+          "championSeed": 1
+        },
+        {
+          "season": 2031,
+          "champion": "LAL",
+          "championSeed": 1
+        },
+        {
+          "season": 2032,
+          "champion": "DAL",
+          "championSeed": 4
+        },
+        {
+          "season": 2033,
+          "champion": "SAS",
+          "championSeed": 1
+        },
+        {
+          "season": 2034,
+          "champion": "OKC",
+          "championSeed": 5
+        },
+        {
+          "season": 2035,
+          "champion": "POR",
+          "championSeed": 2
+        }
+      ],
+      "championSeeds": {
+        "1": 5,
+        "2": 3,
+        "4": 1,
+        "5": 1
+      },
+      "phase3Reference": {
+        "seasons20": {
+          "1v8": 67.5,
+          "2v7": 75,
+          "championSeed1": 7
+        },
+        "repeat200": {
+          "1v8": 82,
+          "2v7": 74.8
+        }
+      }
+    }
+  },
+  "phase7bInjuries": {
+    "source": "scripts/phase7b-ten-season-run.ts（種子 1–10，10 季）＋ scripts/phase7-injury-probe.ts（單季探針）",
+    "generatedAt": "2026-12-10T07:51:30.138Z",
+    "note": "傷病口徑與 injury-probe 一致：人次＝已結案＋季末仍在養傷者；平均缺席只計已結案者；永久下降只計任一能力 ≤ −2 者。現實對照：每隊每季約 5–8 人次、重傷約 1–2 人／隊、缺席 10+ 場約 15–20% 球員（後者含輪休，本模型只計傷病）。階段 7 收尾修正（2026-12-09）：傷病史回饋上限 2.0→1.4、每傷 0.12→0.06、每重傷 0.25→0.12、年齡 33–34／35+ 因子 1.3／1.5→1.2／1.35、生成球員耐久下限 65（診斷見 scripts/phase7-injury-diagnosis-results.json）。",
+    "keyNumbers": {
+      "totalIncidents": 2088,
+      "incidentsPerTeamPerSeason": 7,
+      "totalMajor": 341,
+      "majorPerTeamPerSeason": 1.1,
+      "avgGamesMissedPerIncident": 10.7,
+      "permanentDeclinePlayers": 324,
+      "playersMissed10PlusPctAvg": 14.6,
+      "perSeason": [
+        {
+          "season": 2026,
+          "incidents": 182,
+          "incidentsPerTeam": 6.1,
+          "majorIncidents": 26,
+          "majorPerTeam": 0.9,
+          "avgGamesMissedPerIncident": 8.8,
+          "permanentDeclinePlayers": 24,
+          "playersMissed10Plus": 52,
+          "playersMissed10PlusPct": 9.8,
+          "rosteredPlayers": 528
+        },
+        {
+          "season": 2027,
+          "incidents": 215,
+          "incidentsPerTeam": 7.2,
+          "majorIncidents": 33,
+          "majorPerTeam": 1.1,
+          "avgGamesMissedPerIncident": 12.5,
+          "permanentDeclinePlayers": 33,
+          "playersMissed10Plus": 81,
+          "playersMissed10PlusPct": 18,
+          "rosteredPlayers": 450
+        },
+        {
+          "season": 2028,
+          "incidents": 192,
+          "incidentsPerTeam": 6.4,
+          "majorIncidents": 30,
+          "majorPerTeam": 1,
+          "avgGamesMissedPerIncident": 8.1,
+          "permanentDeclinePlayers": 30,
+          "playersMissed10Plus": 58,
+          "playersMissed10PlusPct": 12.9,
+          "rosteredPlayers": 450
+        },
+        {
+          "season": 2029,
+          "incidents": 228,
+          "incidentsPerTeam": 7.6,
+          "majorIncidents": 40,
+          "majorPerTeam": 1.3,
+          "avgGamesMissedPerIncident": 11.3,
+          "permanentDeclinePlayers": 37,
+          "playersMissed10Plus": 70,
+          "playersMissed10PlusPct": 15.6,
+          "rosteredPlayers": 450
+        },
+        {
+          "season": 2030,
+          "incidents": 217,
+          "incidentsPerTeam": 7.2,
+          "majorIncidents": 32,
+          "majorPerTeam": 1.1,
+          "avgGamesMissedPerIncident": 9.6,
+          "permanentDeclinePlayers": 29,
+          "playersMissed10Plus": 60,
+          "playersMissed10PlusPct": 13.3,
+          "rosteredPlayers": 450
+        },
+        {
+          "season": 2031,
+          "incidents": 212,
+          "incidentsPerTeam": 7.1,
+          "majorIncidents": 31,
+          "majorPerTeam": 1,
+          "avgGamesMissedPerIncident": 12.4,
+          "permanentDeclinePlayers": 31,
+          "playersMissed10Plus": 71,
+          "playersMissed10PlusPct": 15.8,
+          "rosteredPlayers": 450
+        },
+        {
+          "season": 2032,
+          "incidents": 229,
+          "incidentsPerTeam": 7.6,
+          "majorIncidents": 38,
+          "majorPerTeam": 1.3,
+          "avgGamesMissedPerIncident": 9.2,
+          "permanentDeclinePlayers": 37,
+          "playersMissed10Plus": 68,
+          "playersMissed10PlusPct": 15.1,
+          "rosteredPlayers": 450
+        },
+        {
+          "season": 2033,
+          "incidents": 206,
+          "incidentsPerTeam": 6.9,
+          "majorIncidents": 36,
+          "majorPerTeam": 1.2,
+          "avgGamesMissedPerIncident": 12.4,
+          "permanentDeclinePlayers": 34,
+          "playersMissed10Plus": 74,
+          "playersMissed10PlusPct": 16.4,
+          "rosteredPlayers": 450
+        },
+        {
+          "season": 2034,
+          "incidents": 212,
+          "incidentsPerTeam": 7.1,
+          "majorIncidents": 36,
+          "majorPerTeam": 1.2,
+          "avgGamesMissedPerIncident": 12.1,
+          "permanentDeclinePlayers": 33,
+          "playersMissed10Plus": 66,
+          "playersMissed10PlusPct": 14.7,
+          "rosteredPlayers": 450
+        },
+        {
+          "season": 2035,
+          "incidents": 195,
+          "incidentsPerTeam": 6.5,
+          "majorIncidents": 39,
+          "majorPerTeam": 1.3,
+          "avgGamesMissedPerIncident": 10.6,
+          "permanentDeclinePlayers": 36,
+          "playersMissed10Plus": 65,
+          "playersMissed10PlusPct": 14.4,
+          "rosteredPlayers": 450
+        }
+      ],
+      "nbaReference": {
+        "incidentsPerTeamPerSeason": "5-8",
+        "majorPerTeamPerSeason": "1-2",
+        "missed10PlusPct": "15-20 (含輪休)"
+      }
+    }
+  },
+  "phase7bGrowth": {
+    "source": "scripts/phase7b-ten-season-run.ts（種子 1–10，10 季）",
+    "generatedAt": "2026-12-10T07:51:30.138Z",
+    "note": "成長：各年齡層平均單季 Overall 變化、聯盟 OVR 前 10 名逐季、10 年後能力分布 vs 初始（初始名單中位數 75／均值約 77）。",
+    "keyNumbers": {
+      "byAge": [
+        {
+          "band": "19-24",
+          "n": 3253,
+          "avgDelta": 1.58
+        },
+        {
+          "band": "25-29",
+          "n": 2411,
+          "avgDelta": 0.43
+        },
+        {
+          "band": "30-34",
+          "n": 1701,
+          "avgDelta": -1.08
+        },
+        {
+          "band": "35+",
+          "n": 391,
+          "avgDelta": -2.71
+        }
+      ],
+      "initialOverallDist": {
+        "mean": 76.7,
+        "median": 76,
+        "p25": 72,
+        "p75": 80,
+        "bands": {
+          "85+": 58,
+          "80-84": 78,
+          "75-79": 184,
+          "70-74": 160,
+          "<70": 48
+        }
+      },
+      "finalOverallDist": {
+        "season": 2036,
+        "mean": 76.6,
+        "median": 77,
+        "p25": 74,
+        "p75": 80,
+        "bands": {
+          "80-84": 84,
+          "75-79": 190,
+          "85+": 43,
+          "70-74": 71,
+          "<70": 62
+        },
+        "n": 450
+      },
+      "rosteredMeanPerSeason": [
+        {
+          "season": 2026,
+          "mean": 76.7,
+          "n85Plus": 58,
+          "n90Plus": 27
+        },
+        {
+          "season": 2027,
+          "mean": 77.5,
+          "n85Plus": 64,
+          "n90Plus": 29
+        },
+        {
+          "season": 2028,
+          "mean": 77.5,
+          "n85Plus": 63,
+          "n90Plus": 26
+        },
+        {
+          "season": 2029,
+          "mean": 77.4,
+          "n85Plus": 62,
+          "n90Plus": 30
+        },
+        {
+          "season": 2030,
+          "mean": 77.7,
+          "n85Plus": 65,
+          "n90Plus": 26
+        },
+        {
+          "season": 2031,
+          "mean": 77.5,
+          "n85Plus": 69,
+          "n90Plus": 24
+        },
+        {
+          "season": 2032,
+          "mean": 77.2,
+          "n85Plus": 72,
+          "n90Plus": 23
+        },
+        {
+          "season": 2033,
+          "mean": 77.4,
+          "n85Plus": 64,
+          "n90Plus": 21
+        },
+        {
+          "season": 2034,
+          "mean": 77.3,
+          "n85Plus": 58,
+          "n90Plus": 16
+        },
+        {
+          "season": 2035,
+          "mean": 77,
+          "n85Plus": 50,
+          "n90Plus": 14
+        }
+      ]
+    }
+  },
+  "phase7bRookies": {
+    "source": "scripts/phase7b-ten-season-run.ts（種子 1–10，10 季；2027–2031 屆，5 年後量測）",
+    "generatedAt": "2026-12-10T07:51:30.138Z",
+    "note": "新秀 5 年後 OVR 與順位關係。bust＝前 5 順位、5 年後 OVR < 75；steal＝15 順位以後 5 年後 OVR ≥ 78，或落選 5 年後 OVR ≥ 75。",
+    "keyNumbers": {
+      "definitions": {
+        "bust": "前 5 順位、5 年後 OVR < 75",
+        "steal": "15 順位以後 5 年後 OVR ≥ 78，或落選 5 年後 OVR ≥ 75"
+      },
+      "n": 350,
+      "bustRateTop5Pct": 0,
+      "bustNTop5": 0,
+      "top5N": 23,
+      "stealRate15PlusPct": 7,
+      "stealN15Plus": 16,
+      "pick15PlusN": 230,
+      "undraftedStealN": 2,
+      "undraftedN": 53,
+      "byBand": [
+        {
+          "band": "1-5",
+          "n": 23,
+          "meanOverall5y": 81.1,
+          "meanOverallAtDraft": 70.3
+        },
+        {
+          "band": "6-14",
+          "n": 44,
+          "meanOverall5y": 77.6,
+          "meanOverallAtDraft": 68.2
+        },
+        {
+          "band": "15-30",
+          "n": 80,
+          "meanOverall5y": 73.1,
+          "meanOverallAtDraft": 64.9
+        },
+        {
+          "band": "31-60",
+          "n": 150,
+          "meanOverall5y": 70.1,
+          "meanOverallAtDraft": 62.1
+        },
+        {
+          "band": "undrafted",
+          "n": 53,
+          "meanOverall5y": 67.4,
+          "meanOverallAtDraft": 60.7
+        }
+      ],
+      "bustExamples": [],
+      "stealExamples": [
+        {
+          "name": "Julian Brooks",
+          "draftYear": 2031,
+          "pick": 15,
+          "overallAtDraft": 67,
+          "overall5y": 80
+        },
+        {
+          "name": "Sayon Keita",
+          "draftYear": 2027,
+          "pick": 21,
+          "overallAtDraft": 63,
+          "overall5y": 79
+        },
+        {
+          "name": "Owen Anderson",
+          "draftYear": 2030,
+          "pick": 21,
+          "overallAtDraft": 67,
+          "overall5y": 79
+        },
+        {
+          "name": "Darius Carter",
+          "draftYear": 2030,
+          "pick": 26,
+          "overallAtDraft": 67,
+          "overall5y": 79
+        },
+        {
+          "name": "Tariq Brooks",
+          "draftYear": 2031,
+          "pick": 21,
+          "overallAtDraft": 66,
+          "overall5y": 79
+        }
+      ]
+    }
+  },
+  "phase7bTraining": {
+    "source": "scripts/phase7-training-probe.ts（20 歲、Overall 65、潛力 90、30 分鐘、耐久 75、無傷病史、balanced 訓練重點）",
+    "generatedAt": "2026-12-09T12:18:37.790Z",
+    "note": "訓練強度三檔對照：高強度成長較多、但受傷較多——不是永遠選高強度最划算。",
+    "keyNumbers": {
+      "growthAvgDeltaPerSeason": {
+        "light": {
+          "n": 500,
+          "avgDelta": 2.13
+        },
+        "normal": {
+          "n": 500,
+          "avgDelta": 2.68
+        },
+        "high": {
+          "n": 500,
+          "avgDelta": 3.34
+        }
+      },
+      "injuryPerGamePctAnalytic": {
+        "light": 0.79,
+        "normal": 0.99,
+        "high": 1.39
+      },
+      "injuryMonteCarlo82Games": {
+        "light": {
+          "players": 200,
+          "incidents": 134,
+          "incidentsPerPlayerSeason": 0.67,
+          "majorIncidents": 28,
+          "estGamesMissedPerPlayerSeason": 7.78
+        },
+        "normal": {
+          "players": 200,
+          "incidents": 163,
+          "incidentsPerPlayerSeason": 0.82,
+          "majorIncidents": 36,
+          "estGamesMissedPerPlayerSeason": 9.84
+        },
+        "high": {
+          "players": 200,
+          "incidents": 225,
+          "incidentsPerPlayerSeason": 1.13,
+          "majorIncidents": 45,
+          "estGamesMissedPerPlayerSeason": 13.06
+        }
+      },
+      "verdict": "高強度有取捨：單季成長 3.34（正常 2.68，＋25%），但每人每季受傷 1.13 人次（正常 0.82，＋38%）、預計缺席 13.06 場（正常 9.84 場）——不是永遠選高強度最划算。"
+    }
+  },
+  "phase7bExploits": {
+    "source": "tests/phase7b-fixes.test.ts（9 項）＋ tests/phase7b-stability.test.ts（2 項）",
+    "generatedAt": "2026-12-10T07:51:30.138Z",
+    "passed": "11/11",
+    "note": "階段 7 修正回合（7b）修正測試：年輕高能力不退休、重傷例外、退休原因寫入紀錄、單一能力單季上限 ±4、到頂不下漂、訓練重點不造成淨退步、新秀上場時間同步、永久下降錨定、聯盟能力穩定性（10 季後均值差 ≤1、85+ 終點 40–60、90+ 每季都有）。階段 7 漏洞測試 6/6（tests/phase7-exploits.test.ts）仍在全套 704 項內通過，見 phase7Exploits。",
+    "items": [
+      {
+        "id": "7b-1",
+        "name": "年輕高能力不退休（30 歲以下 OVR ≥70、無重傷史者機率為 0）",
+        "result": "pass",
+        "keyNumbers": {
+          "note": "含自由球員；唯一例外為生涯重傷 ≥2 次者（機率 0.2、球星 ×0.3）。"
+        }
+      },
+      {
+        "id": "7b-2",
+        "name": "單一能力單季上限 ±4（全名單 × 5 種子）",
+        "result": "pass",
+        "keyNumbers": {
+          "maxSingleRatingDeltaPerSeason": 4
+        }
+      },
+      {
+        "id": "7b-3",
+        "name": "到頂不下漂（200 種子恆為 0）",
+        "result": "pass",
+        "keyNumbers": {
+          "note": "25 歲 93/93 球員單季變化均值 0.00。"
+        }
+      },
+      {
+        "id": "7b-4",
+        "name": "訓練重點不造成淨退步（反事實：只換重點、總成長與全面訓練差 ≤1）",
+        "result": "pass",
+        "keyNumbers": {
+          "note": "24／27／33 歲 × 5 種子 × 6 重點，實測差全為 0。"
+        }
+      },
+      {
+        "id": "7b-5",
+        "name": "聯盟能力穩定性（10 季連跑結果檔斷言）",
+        "result": "pass",
+        "keyNumbers": {
+          "initialMean": 76.7,
+          "finalMean": 76.6,
+          "final85Plus": 43
+        }
+      }
+    ]
+  },
+  "phase7bRetirements": {
+    "source": "scripts/phase7b-ten-season-run.ts（種子 1–10，10 季）",
+    "generatedAt": "2026-12-10T07:51:30.138Z",
+    "note": "退休：每季人數、平均年齡、最年輕 5 位與原因、聯盟球員總數。7b：30 歲以下 OVR ≥70 者不退休（唯一例外為生涯重傷 ≥2 次），退休原因寫入異動紀錄。",
+    "keyNumbers": {
+      "total": 349,
+      "avgAge": 34.3,
+      "perSeason": [
+        {
+          "season": 2026,
+          "n": 5,
+          "avgAge": 38.8,
+          "avgOverall": 77.2,
+          "byAge": {
+            "35+": 5
+          },
+          "youngest5": [
+            {
+              "name": "Mason Plumlee",
+              "age": 37,
+              "overall": 72,
+              "reason": "年齡偏大、能力下滑"
+            },
+            {
+              "name": "James Harden",
+              "age": 38,
+              "overall": 85,
+              "reason": "年齡偏大、能力下滑"
+            },
+            {
+              "name": "Brook Lopez",
+              "age": 39,
+              "overall": 79,
+              "reason": "年齡偏大、能力下滑"
+            },
+            {
+              "name": "DeAndre Jordan",
+              "age": 39,
+              "overall": 74,
+              "reason": "年齡偏大、能力下滑"
+            },
+            {
+              "name": "Al Horford",
+              "age": 41,
+              "overall": 76,
+              "reason": "年滿 40 歲且能力低於輪替水準"
+            }
+          ],
+          "byReason": {
+            "年齡偏大、能力下滑": 4,
+            "年滿 40 歲且能力低於輪替水準": 1
+          },
+          "totalPlayers": 528
+        },
+        {
+          "season": 2027,
+          "n": 8,
+          "avgAge": 37,
+          "avgOverall": 75.3,
+          "byAge": {
+            "35+": 6,
+            "30-34": 2
+          },
+          "youngest5": [
+            {
+              "name": "Cormac Ryan",
+              "age": 30,
+              "overall": 70,
+              "reason": "無合約且低於輪替水準"
+            },
+            {
+              "name": "Alex Morales",
+              "age": 31,
+              "overall": 68,
+              "reason": "無合約且低於輪替水準"
+            },
+            {
+              "name": "Khris Middleton",
+              "age": 37,
+              "overall": 71,
+              "reason": "年齡偏大、能力下滑"
+            },
+            {
+              "name": "Paul George",
+              "age": 38,
+              "overall": 81,
+              "reason": "年齡偏大、能力下滑"
+            },
+            {
+              "name": "Jrue Holiday",
+              "age": 38,
+              "overall": 79,
+              "reason": "年齡偏大、能力下滑"
+            }
+          ],
+          "byReason": {
+            "年齡偏大、能力下滑": 5,
+            "年滿 40 歲且能力低於輪替水準": 1,
+            "無合約且低於輪替水準": 2
+          },
+          "totalPlayers": 593
+        },
+        {
+          "season": 2028,
+          "n": 25,
+          "avgAge": 35.4,
+          "avgOverall": 70.7,
+          "byAge": {
+            "35+": 20,
+            "30-34": 3,
+            "25-29": 1,
+            "19-24": 1
+          },
+          "youngest5": [
+            {
+              "name": "Braden Huff",
+              "age": 24,
+              "overall": 65,
+              "reason": "無合約且低於輪替水準"
+            },
+            {
+              "name": "Nate Bittle",
+              "age": 26,
+              "overall": 68,
+              "reason": "無合約且低於輪替水準"
+            },
+            {
+              "name": "Branden Carlson",
+              "age": 30,
+              "overall": 71,
+              "reason": "無合約且低於輪替水準"
+            },
+            {
+              "name": "Micah Potter",
+              "age": 31,
+              "overall": 72,
+              "reason": "無合約且低於輪替水準"
+            },
+            {
+              "name": "Svi Mykhailiuk",
+              "age": 32,
+              "overall": 70,
+              "reason": "無合約且低於輪替水準"
+            }
+          ],
+          "byReason": {
+            "年齡偏大、能力下滑": 3,
+            "無合約且低於輪替水準": 21,
+            "年滿 40 歲且能力低於輪替水準": 1
+          },
+          "totalPlayers": 655
+        },
+        {
+          "season": 2029,
+          "n": 26,
+          "avgAge": 32.5,
+          "avgOverall": 69.6,
+          "byAge": {
+            "25-29": 3,
+            "30-34": 10,
+            "35+": 9,
+            "19-24": 4
+          },
+          "youngest5": [
+            {
+              "name": "Darius Murphy",
+              "age": 24,
+              "overall": 64,
+              "reason": "無合約且低於輪替水準"
+            },
+            {
+              "name": "Mason Robinson",
+              "age": 24,
+              "overall": 62,
+              "reason": "無合約且低於輪替水準"
+            },
+            {
+              "name": "Cole Jackson",
+              "age": 24,
+              "overall": 62,
+              "reason": "無合約且低於輪替水準"
+            },
+            {
+              "name": "Derek Hall",
+              "age": 24,
+              "overall": 60,
+              "reason": "無合約且低於輪替水準"
+            },
+            {
+              "name": "Dante Nelson",
+              "age": 26,
+              "overall": 63,
+              "reason": "無合約且低於輪替水準"
+            }
+          ],
+          "byReason": {
+            "無合約且低於輪替水準": 19,
+            "能力下滑": 2,
+            "年滿 40 歲且能力低於輪替水準": 1,
+            "年齡偏大、能力下滑": 4
+          },
+          "totalPlayers": 700
+        },
+        {
+          "season": 2030,
+          "n": 25,
+          "avgAge": 33.8,
+          "avgOverall": 69.4,
+          "byAge": {
+            "35+": 15,
+            "30-34": 6,
+            "25-29": 1,
+            "19-24": 3
+          },
+          "youngest5": [
+            {
+              "name": "Ousmane Rossi",
+              "age": 24,
+              "overall": 62,
+              "reason": "無合約且低於輪替水準"
+            },
+            {
+              "name": "Na'jai Hines",
+              "age": 24,
+              "overall": 60,
+              "reason": "無合約且低於輪替水準"
+            },
+            {
+              "name": "Nikola Adeyemi",
+              "age": 24,
+              "overall": 60,
+              "reason": "無合約且低於輪替水準"
+            },
+            {
+              "name": "Tomislav Ivisic",
+              "age": 26,
+              "overall": 67,
+              "reason": "無合約且低於輪替水準"
+            },
+            {
+              "name": "LJ Cryer",
+              "age": 30,
+              "overall": 72,
+              "reason": "無合約且低於輪替水準"
+            }
+          ],
+          "byReason": {
+            "無合約且低於輪替水準": 21,
+            "年齡偏大、能力下滑": 2,
+            "能力下滑": 1,
+            "年滿 40 歲且能力低於輪替水準": 1
+          },
+          "totalPlayers": 744
+        },
+        {
+          "season": 2031,
+          "n": 47,
+          "avgAge": 33.2,
+          "avgOverall": 71.5,
+          "byAge": {
+            "30-34": 14,
+            "25-29": 6,
+            "35+": 23,
+            "19-24": 4
+          },
+          "youngest5": [
+            {
+              "name": "Xavier Martin",
+              "age": 24,
+              "overall": 68,
+              "reason": "無合約且低於輪替水準"
+            },
+            {
+              "name": "Christian Collins",
+              "age": 24,
+              "overall": 66,
+              "reason": "無合約且低於輪替水準"
+            },
+            {
+              "name": "Rashad Bell",
+              "age": 24,
+              "overall": 66,
+              "reason": "無合約且低於輪替水準"
+            },
+            {
+              "name": "Julian Thompson",
+              "age": 24,
+              "overall": 64,
+              "reason": "無合約且低於輪替水準"
+            },
+            {
+              "name": "Liam Young",
+              "age": 26,
+              "overall": 66,
+              "reason": "無合約且低於輪替水準"
+            }
+          ],
+          "byReason": {
+            "無合約且低於輪替水準": 32,
+            "重傷後退化（生涯 2 次以上重傷）": 4,
+            "年滿 40 歲且能力低於輪替水準": 2,
+            "能力下滑": 6,
+            "年齡偏大、能力下滑": 3
+          },
+          "totalPlayers": 789
+        },
+        {
+          "season": 2032,
+          "n": 42,
+          "avgAge": 32.8,
+          "avgOverall": 68.8,
+          "byAge": {
+            "35+": 19,
+            "30-34": 14,
+            "25-29": 4,
+            "19-24": 5
+          },
+          "youngest5": [
+            {
+              "name": "Malik Adams",
+              "age": 24,
+              "overall": 65,
+              "reason": "無合約且低於輪替水準"
+            },
+            {
+              "name": "Pavel Petrovic",
+              "age": 24,
+              "overall": 64,
+              "reason": "無合約且低於輪替水準"
+            },
+            {
+              "name": "Liam Davis",
+              "age": 24,
+              "overall": 61,
+              "reason": "無合約且低於輪替水準"
+            },
+            {
+              "name": "Tyrese Brown",
+              "age": 24,
+              "overall": 60,
+              "reason": "無合約且低於輪替水準"
+            },
+            {
+              "name": "Malachi Anderson",
+              "age": 24,
+              "overall": 60,
+              "reason": "無合約且低於輪替水準"
+            }
+          ],
+          "byReason": {
+            "無合約且低於輪替水準": 36,
+            "年滿 40 歲且能力低於輪替水準": 1,
+            "能力下滑": 5
+          },
+          "totalPlayers": 812
+        },
+        {
+          "season": 2033,
+          "n": 48,
+          "avgAge": 33.5,
+          "avgOverall": 69,
+          "byAge": {
+            "35+": 24,
+            "30-34": 18,
+            "25-29": 3,
+            "19-24": 3
+          },
+          "youngest5": [
+            {
+              "name": "Cameron Lewis",
+              "age": 24,
+              "overall": 68,
+              "reason": "無合約且低於輪替水準"
+            },
+            {
+              "name": "Zoran Okafor",
+              "age": 24,
+              "overall": 67,
+              "reason": "無合約且低於輪替水準"
+            },
+            {
+              "name": "Rasmus Mensah",
+              "age": 24,
+              "overall": 60,
+              "reason": "無合約且低於輪替水準"
+            },
+            {
+              "name": "Elias Mensah",
+              "age": 25,
+              "overall": 67,
+              "reason": "無合約且低於輪替水準"
+            },
+            {
+              "name": "Cole Thompson",
+              "age": 25,
+              "overall": 64,
+              "reason": "無合約且低於輪替水準"
+            }
+          ],
+          "byReason": {
+            "無合約且低於輪替水準": 43,
+            "能力下滑": 3,
+            "年齡偏大、能力下滑": 1,
+            "重傷後退化（生涯 2 次以上重傷）": 1
+          },
+          "totalPlayers": 840
+        },
+        {
+          "season": 2034,
+          "n": 50,
+          "avgAge": 33.5,
+          "avgOverall": 71,
+          "byAge": {
+            "35+": 26,
+            "30-34": 17,
+            "25-29": 4,
+            "19-24": 3
+          },
+          "youngest5": [
+            {
+              "name": "Desmond Johnson",
+              "age": 20,
+              "overall": 68,
+              "reason": "重傷後退化（生涯 2 次以上重傷）"
+            },
+            {
+              "name": "Andre Murphy",
+              "age": 24,
+              "overall": 68,
+              "reason": "無合約且低於輪替水準"
+            },
+            {
+              "name": "Jonas Novak",
+              "age": 24,
+              "overall": 61,
+              "reason": "無合約且低於輪替水準"
+            },
+            {
+              "name": "Isaiah Thompson",
+              "age": 25,
+              "overall": 68,
+              "reason": "無合約且低於輪替水準"
+            },
+            {
+              "name": "Xavier Harris",
+              "age": 26,
+              "overall": 64,
+              "reason": "無合約且低於輪替水準"
+            }
+          ],
+          "byReason": {
+            "無合約且低於輪替水準": 36,
+            "年齡偏大、能力下滑": 4,
+            "年滿 40 歲且能力低於輪替水準": 1,
+            "能力下滑": 7,
+            "重傷後退化（生涯 2 次以上重傷）": 2
+          },
+          "totalPlayers": 862
+        },
+        {
+          "season": 2035,
+          "n": 73,
+          "avgAge": 32.9,
+          "avgOverall": 70,
+          "byAge": {
+            "35+": 34,
+            "30-34": 22,
+            "25-29": 12,
+            "19-24": 5
+          },
+          "youngest5": [
+            {
+              "name": "Max Kovac",
+              "age": 24,
+              "overall": 69,
+              "reason": "無合約且低於輪替水準"
+            },
+            {
+              "name": "Jalen Mitchell",
+              "age": 24,
+              "overall": 68,
+              "reason": "無合約且低於輪替水準"
+            },
+            {
+              "name": "Rashad Garcia",
+              "age": 24,
+              "overall": 63,
+              "reason": "無合約且低於輪替水準"
+            },
+            {
+              "name": "Derek Brooks",
+              "age": 24,
+              "overall": 62,
+              "reason": "無合約且低於輪替水準"
+            },
+            {
+              "name": "Jalen King",
+              "age": 24,
+              "overall": 60,
+              "reason": "無合約且低於輪替水準"
+            }
+          ],
+          "byReason": {
+            "無合約且低於輪替水準": 63,
+            "年齡偏大、能力下滑": 2,
+            "能力下滑": 6,
+            "年滿 40 歲且能力低於輪替水準": 1,
+            "重傷後退化（生涯 2 次以上重傷）": 1
+          },
+          "totalPlayers": 882
+        }
+      ],
+      "totalPlayersPerSeason": [
+        {
+          "season": 2026,
+          "totalPlayers": 528
+        },
+        {
+          "season": 2027,
+          "totalPlayers": 593
+        },
+        {
+          "season": 2028,
+          "totalPlayers": 655
+        },
+        {
+          "season": 2029,
+          "totalPlayers": 700
+        },
+        {
+          "season": 2030,
+          "totalPlayers": 744
+        },
+        {
+          "season": 2031,
+          "totalPlayers": 789
+        },
+        {
+          "season": 2032,
+          "totalPlayers": 812
+        },
+        {
+          "season": 2033,
+          "totalPlayers": 840
+        },
+        {
+          "season": 2034,
+          "totalPlayers": 862
+        },
+        {
+          "season": 2035,
+          "totalPlayers": 882
+        }
+      ],
+      "byReason10Seasons": {
+        "年齡偏大、能力下滑": 28,
+        "年滿 40 歲且能力低於輪替水準": 10,
+        "無合約且低於輪替水準": 273,
+        "能力下滑": 30,
+        "重傷後退化（生涯 2 次以上重傷）": 8
+      }
+    }
+  },
+  "phase7bSave": {
+    "source": "scripts/phase7b-ten-season-run.ts（種子 1–10，10 季）＋ src/lib/rollover.ts 階段 7 再壓縮",
+    "generatedAt": "2026-12-10T07:51:30.138Z",
+    "note": "存檔大小須 < 6 MB。階段 7 再壓縮：能力值元組＋場均／命中率重算＋topChanges 下標，10 季 7.19MB→約 5.9MB。",
+    "keyNumbers": {
+      "saveMBLastSeason": 5.72,
+      "saveBreakdownMB": {
+        "players": 2.53,
+        "games": 0.36,
+        "history": 1.35,
+        "contracts": 0.26,
+        "seasonHistory": 2.7,
+        "transactions": 1.44,
+        "archivedGames": 2.35,
+        "prospects": 0,
+        "draftHistory": 0.3
+      }
+    }
+  },
+  "phase7bExtremes": {
+    "source": "scripts/phase7b-ten-season-run.ts（種子 1–10，10 季）",
+    "generatedAt": "2026-12-10T07:51:30.138Z",
+    "note": "7b 新增：單一能力單季變化最大 10 例（上限 ±4 點）、OVR 單季變化最大升／降各 10 例與原因、38 歲以上先發名單。",
+    "keyNumbers": {
+      "ratingExtremes10Seasons": {
+        "topGains": [
+          {
+            "season": 2027,
+            "name": "Jalen Johnson",
+            "age": 26,
+            "teamId": "ATL",
+            "key": "block",
+            "delta": 4,
+            "overallDelta": 3
+          },
+          {
+            "season": 2027,
+            "name": "Jalen Johnson",
+            "age": 26,
+            "teamId": "ATL",
+            "key": "interiorDefense",
+            "delta": 4,
+            "overallDelta": 3
+          },
+          {
+            "season": 2027,
+            "name": "Jalen Johnson",
+            "age": 26,
+            "teamId": "ATL",
+            "key": "lateralQuickness",
+            "delta": 4,
+            "overallDelta": 3
+          },
+          {
+            "season": 2027,
+            "name": "Kingston Flemings",
+            "age": 21,
+            "teamId": "ATL",
+            "key": "acceleration",
+            "delta": 4,
+            "overallDelta": 5
+          },
+          {
+            "season": 2027,
+            "name": "Kingston Flemings",
+            "age": 21,
+            "teamId": "ATL",
+            "key": "ballHandle",
+            "delta": 4,
+            "overallDelta": 5
+          },
+          {
+            "season": 2027,
+            "name": "Kingston Flemings",
+            "age": 21,
+            "teamId": "ATL",
+            "key": "block",
+            "delta": 4,
+            "overallDelta": 5
+          },
+          {
+            "season": 2027,
+            "name": "Henri Veesaar",
+            "age": 24,
+            "teamId": "BOS",
+            "key": "defensiveRebound",
+            "delta": 4,
+            "overallDelta": 2
+          },
+          {
+            "season": 2027,
+            "name": "Henri Veesaar",
+            "age": 24,
+            "teamId": "BOS",
+            "key": "offensiveRebound",
+            "delta": 4,
+            "overallDelta": 2
+          },
+          {
+            "season": 2027,
+            "name": "Jalen Wilson",
+            "age": 27,
+            "teamId": "DET",
+            "key": "defensiveRebound",
+            "delta": 4,
+            "overallDelta": 2
+          },
+          {
+            "season": 2027,
+            "name": "Jalen Wilson",
+            "age": 27,
+            "teamId": "DET",
+            "key": "offensiveRebound",
+            "delta": 4,
+            "overallDelta": 2
+          }
+        ],
+        "topDeclines": [
+          {
+            "season": 2027,
+            "name": "CJ McCollum",
+            "age": 37,
+            "teamId": "NYK",
+            "key": "acceleration",
+            "delta": -4,
+            "overallDelta": -2
+          },
+          {
+            "season": 2027,
+            "name": "CJ McCollum",
+            "age": 37,
+            "teamId": "NYK",
+            "key": "speed",
+            "delta": -4,
+            "overallDelta": -2
+          },
+          {
+            "season": 2027,
+            "name": "CJ McCollum",
+            "age": 37,
+            "teamId": "NYK",
+            "key": "vertical",
+            "delta": -4,
+            "overallDelta": -2
+          },
+          {
+            "season": 2027,
+            "name": "Dorian Finney-Smith",
+            "age": 35,
+            "teamId": null,
+            "key": "acceleration",
+            "delta": -4,
+            "overallDelta": -2
+          },
+          {
+            "season": 2027,
+            "name": "Dorian Finney-Smith",
+            "age": 35,
+            "teamId": null,
+            "key": "lateralQuickness",
+            "delta": -4,
+            "overallDelta": -2
+          },
+          {
+            "season": 2027,
+            "name": "Dorian Finney-Smith",
+            "age": 35,
+            "teamId": null,
+            "key": "speed",
+            "delta": -4,
+            "overallDelta": -2
+          },
+          {
+            "season": 2027,
+            "name": "Paul George",
+            "age": 38,
+            "teamId": null,
+            "key": "acceleration",
+            "delta": -4,
+            "overallDelta": -3
+          },
+          {
+            "season": 2027,
+            "name": "Paul George",
+            "age": 38,
+            "teamId": null,
+            "key": "ballHandle",
+            "delta": -4,
+            "overallDelta": -3
+          },
+          {
+            "season": 2027,
+            "name": "Paul George",
+            "age": 38,
+            "teamId": null,
+            "key": "block",
+            "delta": -4,
+            "overallDelta": -3
+          },
+          {
+            "season": 2027,
+            "name": "Derrick White",
+            "age": 34,
+            "teamId": "POR",
+            "key": "acceleration",
+            "delta": -4,
+            "overallDelta": -2
+          }
+        ]
+      },
+      "ovrExtremes10Seasons": {
+        "topGains": [
+          {
+            "season": 2027,
+            "name": "Kingston Flemings",
+            "age": 21,
+            "teamId": "ATL",
+            "overallDelta": 5,
+            "reason": "age"
+          },
+          {
+            "season": 2027,
+            "name": "Ebuka Okorie",
+            "age": 21,
+            "teamId": null,
+            "overallDelta": 5,
+            "reason": "age"
+          },
+          {
+            "season": 2027,
+            "name": "Sayon Keita",
+            "age": 20,
+            "teamId": null,
+            "overallDelta": 5,
+            "reason": "age"
+          },
+          {
+            "season": 2027,
+            "name": "Dylan Mingo",
+            "age": 20,
+            "teamId": "HOU",
+            "overallDelta": 5,
+            "reason": "breakout"
+          },
+          {
+            "season": 2028,
+            "name": "Tristan Anderson",
+            "age": 20,
+            "teamId": "IND",
+            "overallDelta": 5,
+            "reason": "training"
+          },
+          {
+            "season": 2028,
+            "name": "Marquis Allen",
+            "age": 20,
+            "teamId": "MIL",
+            "overallDelta": 5,
+            "reason": "breakout"
+          },
+          {
+            "season": 2029,
+            "name": "Quentin Coleman",
+            "age": 22,
+            "teamId": "NOP",
+            "overallDelta": 5,
+            "reason": "age"
+          },
+          {
+            "season": 2029,
+            "name": "Brady Koehler",
+            "age": 23,
+            "teamId": null,
+            "overallDelta": 5,
+            "reason": "breakout"
+          },
+          {
+            "season": 2029,
+            "name": "Chris Adams",
+            "age": 20,
+            "teamId": "WAS",
+            "overallDelta": 5,
+            "reason": "training"
+          },
+          {
+            "season": 2029,
+            "name": "Elias Diallo",
+            "age": 21,
+            "teamId": null,
+            "overallDelta": 5,
+            "reason": "training"
+          }
+        ],
+        "topDeclines": [
+          {
+            "season": 2029,
+            "name": "Nicolas Batum",
+            "age": 41,
+            "teamId": null,
+            "overallDelta": -6,
+            "reason": "decline"
+          },
+          {
+            "season": 2029,
+            "name": "Harrison Barnes",
+            "age": 38,
+            "teamId": null,
+            "overallDelta": -5,
+            "reason": "decline"
+          },
+          {
+            "season": 2030,
+            "name": "Kyrie Irving",
+            "age": 39,
+            "teamId": null,
+            "overallDelta": -5,
+            "reason": "injury"
+          },
+          {
+            "season": 2031,
+            "name": "Buddy Hield",
+            "age": 39,
+            "teamId": null,
+            "overallDelta": -5,
+            "reason": "decline"
+          },
+          {
+            "season": 2031,
+            "name": "Damian Lillard",
+            "age": 42,
+            "teamId": null,
+            "overallDelta": -5,
+            "reason": "injury"
+          },
+          {
+            "season": 2031,
+            "name": "Tobias Harris",
+            "age": 40,
+            "teamId": null,
+            "overallDelta": -5,
+            "reason": "decline"
+          },
+          {
+            "season": 2032,
+            "name": "Kristaps Porzingis",
+            "age": 38,
+            "teamId": null,
+            "overallDelta": -5,
+            "reason": "decline"
+          },
+          {
+            "season": 2035,
+            "name": "OG Anunoby",
+            "age": 39,
+            "teamId": null,
+            "overallDelta": -5,
+            "reason": "decline"
+          },
+          {
+            "season": 2027,
+            "name": "James Harden",
+            "age": 39,
+            "teamId": null,
+            "overallDelta": -4,
+            "reason": "decline"
+          },
+          {
+            "season": 2027,
+            "name": "DeMar DeRozan",
+            "age": 39,
+            "teamId": null,
+            "overallDelta": -4,
+            "reason": "decline"
+          }
+        ]
+      },
+      "starters38Plus10Seasons": [
+        {
+          "season": 2026,
+          "name": "LeBron James",
+          "age": 41,
+          "overall": 90,
+          "teamId": "PHI"
+        },
+        {
+          "season": 2026,
+          "name": "Stephen Curry",
+          "age": 38,
+          "overall": 95,
+          "teamId": "GSW"
+        },
+        {
+          "season": 2026,
+          "name": "Kevin Durant",
+          "age": 38,
+          "overall": 92,
+          "teamId": "HOU"
+        },
+        {
+          "season": 2026,
+          "name": "Brook Lopez",
+          "age": 38,
+          "overall": 79,
+          "teamId": "LAC"
+        },
+        {
+          "season": 2027,
+          "name": "LeBron James",
+          "age": 42,
+          "overall": 87,
+          "teamId": "PHI"
+        },
+        {
+          "season": 2027,
+          "name": "Stephen Curry",
+          "age": 39,
+          "overall": 92,
+          "teamId": "GSW"
+        },
+        {
+          "season": 2027,
+          "name": "Kevin Durant",
+          "age": 39,
+          "overall": 90,
+          "teamId": "HOU"
+        },
+        {
+          "season": 2028,
+          "name": "Stephen Curry",
+          "age": 40,
+          "overall": 88,
+          "teamId": "GSW"
+        },
+        {
+          "season": 2029,
+          "name": "Stephen Curry",
+          "age": 41,
+          "overall": 84,
+          "teamId": "GSW"
+        },
+        {
+          "season": 2029,
+          "name": "Damian Lillard",
+          "age": 39,
+          "overall": 80,
+          "teamId": "POR"
+        },
+        {
+          "season": 2030,
+          "name": "Stephen Curry",
+          "age": 42,
+          "overall": 81,
+          "teamId": "GSW"
+        },
+        {
+          "season": 2031,
+          "name": "Anthony Davis",
+          "age": 38,
+          "overall": 81,
+          "teamId": "DAL"
+        },
+        {
+          "season": 2033,
+          "name": "Nikola Jokic",
+          "age": 38,
+          "overall": 85,
+          "teamId": "DEN"
+        },
+        {
+          "season": 2034,
+          "name": "Jalen Brunson",
+          "age": 38,
+          "overall": 85,
+          "teamId": "NYK"
+        },
+        {
+          "season": 2035,
+          "name": "Jalen Brunson",
+          "age": 39,
+          "overall": 81,
+          "teamId": "NYK"
+        }
+      ],
+      "maxSingleRatingDeltaPerSeason": 4
+    }
   }
 }
