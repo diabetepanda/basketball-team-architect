@@ -370,6 +370,11 @@ function applyRatingDeltas(
  * 回傳報告條目（|overallDelta| < reportMinAbsDelta 者回傳 null，但球員本身
  * 仍有結算——小幅變化照樣寫入 ratings 與 growthHistory）。
  */
+/** 前 5 順位（bust 永久下修只對此生效，見 applyPlayerGrowth）。 */
+function isTopFivePick(player: Player): boolean {
+  return player.draftPick != null && player.draftPick <= 5;
+}
+
 export function applyPlayerGrowth(
   player: Player,
   league: League,
@@ -379,8 +384,23 @@ export function applyPlayerGrowth(
   const beforeOverall = player.overall;
   const beforeRatings = { ...player.ratings };
   const beforeFormula = computeOverall(player.position, beforeRatings);
-  const { overallDelta: target, reason: computedReason } = computeGrowthDelta(player, league, rng);
+  const { overallDelta: target, reason: computedReason, bust } = computeGrowthDelta(player, league, rng);
   let reason = computedReason;
+  if (bust && isTopFivePick(player)) {
+    // 階段 7 第二輪修正（7c）：bust 永久下修隱藏潛力上限（見 config 註解）。
+    // 只扣當季成長不夠——7b 前 5 順位 bust 0/23。顯示用的 potential 不動。
+    // 第二版限定：下修只對前 5 順位生效——水貨是「高期望落空」，中後段
+    // 順位球員沒長起來是常態，不該永久截斷天花板；第一版不分順位下修，
+    // 10 季連跑 15 順位以後 steal 由 7.0% 跌到 3.5%、85+ 由 58 掉到 37。
+    const newCeiling = Math.max(
+      25,
+      Math.min(
+        potentialCeilingOf(player) - G.bustCeilingCut,
+        player.overall + G.bustCeilingCapAboveOverall,
+      ),
+    );
+    player.truePotentialCeiling = newCeiling;
+  }
   const ceiling = potentialCeilingOf(player);
   // 幅度控制：calibrateOverall 分段斜率 1.0–1.45，加上成長權重集中在低細項
   // （低權重類別吸掉點數），固定換算會讓公式變化大幅偏離目標（實測：目標

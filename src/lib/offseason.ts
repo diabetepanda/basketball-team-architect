@@ -83,7 +83,7 @@ import {
   addFreeAgentToMarket,
   type FreeAgencyState,
 } from './freeAgency.ts';
-import { extensionDemand, negotiateExtension } from './negotiation.ts';
+import { extensionDemand, negotiateExtension, signTwoWayContract } from './negotiation.ts';
 import { aiClaimWaivers, payrollBelowFloor, resolveWaivers, settleWaiversAfterCut, trimTeamToRegularLimits } from './waivers.ts';
 import { addDays } from './season.ts';
 import { upcomingSeasonYear } from './schedule.ts';
@@ -1046,6 +1046,44 @@ export function aiFillRosters(league: League, rng: Rng, opts: { autoUserTeam?: b
   return { signed, stillShort, floorFixed };
 }
 
+export interface FillTwoWayResult {
+  signed: Array<{ teamId: string; playerId: string }>;
+}
+
+/**
+ * AI 雙向名額補滿（階段 7 第二輪修正 7c，見 completeMarketTail 的呼叫註解）。
+ * 雙向名額上限 3 人（BALANCE.season.twoWayMax）；候選人為市場剩餘的
+ * 26 歲以下自由球員（年輕優先、再按 Overall 排序），RFA 除外（須走報價單
+ * 配對流程，不可由雙向合約繞過）。玩家球隊平時由玩家自己決定，自動模式
+ * 才由 AI 代補（與 aiFillRosters 同規則）。雙向合約 1 年 $678,882，
+ * 不佔標準名額、不計薪資帽（見 negotiation.signTwoWayContract）。
+ * 市場收尾時呼叫：標準名單先由 aiFillRosters 補滿，剩下的年輕自由球員
+ * 才進雙向名單；池子沒有年輕人時名額留空（真實球隊亦常留空雙向名額）。
+ */
+export function fillTwoWayRosters(league: League, opts: { autoUserTeam?: boolean } = {}): FillTwoWayResult {
+  const fa = getFreeAgencyState(league);
+  const signed: FillTwoWayResult['signed'] = [];
+  if (!fa) return { signed };
+  for (const team of league.teams) {
+    if (team.id === league.userTeamId && !opts.autoUserTeam) continue;
+    const tried = new Set<string>();
+    while ((team.twoWayIds ?? []).length < BALANCE.season.twoWayMax) {
+      const candidates = listUnsignedFreeAgents(fa, league)
+        .filter(({ player, entry }) => !tried.has(player.id) && !entry.isRfa && !player.retired && player.age <= 26)
+        .sort((a, b) => a.player.age - b.player.age || b.player.overall - a.player.overall);
+      if (candidates.length === 0) break;
+      const { player } = candidates[0];
+      const r = signTwoWayContract(league, team.id, player.id);
+      if (!r.ok) {
+        tried.add(player.id);
+        continue;
+      }
+      signed.push({ teamId: team.id, playerId: player.id });
+    }
+  }
+  return { signed };
+}
+
 export interface ShortfallDistributionResult {
   distributed: Array<{ teamId: string; total: number; entries: Array<{ playerId: string; amount: number }> }>;
   stillBelow: Array<{ teamId: string; payroll: number; floor: number }>;
@@ -1323,6 +1361,12 @@ function completeMarketTail(
   opts: BeginOffseasonOptions,
 ): { fill: FillRostersResult; trim: TrimRostersResult; claims: Array<{ playerId: string; claimedByTeamId: string }>; shortfall: ShortfallDistributionResult; gate: AdvanceGateResult } {
   const fill = aiFillRosters(league, rng, { autoUserTeam: opts.autoUserTeam });
+  // 階段 7 第二輪修正（7c）：AI 雙向名額補滿——雙向合約不是殘留功能
+  // （見 phase7-design.md §11.11）：開局名單有 94 名雙向球員、規則與
+  // 簽約入口（negotiation.signTwoWayContract）俱全，但全專案沒有任何 AI
+  // 呼叫端，雙向合約 1 年到期後無人再簽，10 年後雙向名單全空。市場收尾
+  // 時以 26 歲以下自由球員填空雙向名額（RFA 除外——須走報價單配對流程）。
+  const twoWay = fillTwoWayRosters(league, { autoUserTeam: opts.autoUserTeam });
   // 開季前裁員：自由球員市場後球隊可能超過例行賽 15 人上限（訓練營上限 21 人），
   // 須裁到 15 人開季檢查才會通過。
   const trim = trimRostersToRegularLimit(league, { autoUserTeam: opts.autoUserTeam });

@@ -248,6 +248,11 @@ export interface Player {
   retired?: boolean;
   /** 退休賽季（開季年；retired 為 true 時才有）。 */
   retiredSeason?: number;
+  /** 連續未簽約季數（階段 7 第二輪修正 7c，見 retirement.ts）：
+   * 每年休賽期退休判定時結算——有合約者歸 0、無合約者 ＋1（持有簽約權
+   * 者不計，見 processRetirements）。連續多季無人要的低能力自由球員
+   * 依此離開聯盟（去海外），不是永遠留在自由球員池裡。舊存檔缺失視為 0。 */
+  unsignedSeasons?: number;
   targetMinutes: number; /** 目標上場時間 */
   isUntouchable: boolean; /** 玩家標記「不可觸碰」（階段 5 交易用） */
   /** 掛上交易名單（階段 5 交易用）：AI 主動提案與估價時優先考慮此球員 */

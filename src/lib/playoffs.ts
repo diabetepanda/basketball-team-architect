@@ -28,6 +28,11 @@
  * 結果會不同，決定性測試即以此為準）。系列賽內受傷者之後幾場缺席，
  * 以本地 injuredSoFar 名單＋rotationWithoutInjured 的 excludeIds 實現
  * （不動聯盟物件）；復出／缺席計數由呼叫端在輪次結束後逐日推進。
+ * 階段 7 第二輪修正（7c）：系列賽中傷癒歸隊——開打時帶傷、預計復出日
+ * 落在本場比賽日（含）之前的球員，本場起回到輪替（不限分鐘、不扣能力，
+ * 不走帶傷上陣路徑）。判定以 injury.expectedReturnOn ≤ 比賽日為準、
+ * 每場重算（聯盟物件不動）；系列賽內新受傷者（injuredSoFar）不適用，
+ * 依既有設計整個系列賽不進輪替。附加賽同法處理。
  * 接線點：
  *   - simulatePlayIn(league, rng, opts?) → { games, seeds, eliminated }
  *   - simulatePlayoffs(league, rng, opts?) → PlayoffBracket
@@ -385,6 +390,9 @@ function resolvePlayThrough(
   teamId: string,
   opts: PostseasonGameOptions,
   rng: Rng,
+  /** 階段 7 第二輪修正（7c）：本場已傷癒歸隊者——不走帶傷上陣路徑
+   * （不限分鐘、不扣能力，見 playPostseasonGame）。 */
+  returned: ReadonlySet<string> = new Set(),
 ): { playIds: string[]; worsened: GameInjury[] } {
   const playIds: string[] = [];
   const worsened: GameInjury[] = [];
@@ -396,6 +404,8 @@ function resolvePlayThrough(
   for (const p of players) {
     // 系列賽內已受傷者（本地名單）不再帶傷上陣
     if (excluded.has(p.id)) continue;
+    // 已傷癒歸隊者不走帶傷上陣路徑
+    if (returned.has(p.id)) continue;
     if (!p.injury || p.injury.severity !== 'minor') continue;
     const explicit = opts.playThroughDecisions?.[p.id];
     const play = decidePlayThroughInjury(
@@ -445,18 +455,41 @@ function playPostseasonGame(
   const homePlayers = teamPlayers(league, opts.homeTeamId);
   const awayPlayers = teamPlayers(league, opts.awayTeamId);
 
+  // 階段 7 第二輪修正（7c）：系列賽中傷癒歸隊——開打時帶傷、預計復出日
+  // 落在本場比賽日（含）之前的球員，本場起回到輪替（不限分鐘、不扣能力）。
+  // 判定以 injury.expectedReturnOn ≤ 比賽日為準、每場重算（聯盟物件不動，
+  // 輪次結束後呼叫端以 advanceInjuries 推進才正式清掉傷病旗標）。
+  // 系列賽內新受傷者（excludeIds）不適用：依既有設計，系列賽內受傷者
+  // 整個系列賽不進輪替（即使預計復出日落在系列賽中）。
+  const excluded = new Set(opts.excludeIds ?? []);
+  const returnedFor = (players: Player[]): string[] =>
+    players
+      .filter(
+        (p) =>
+          p.injury != null &&
+          p.injury.expectedReturnOn != null &&
+          p.injury.expectedReturnOn <= opts.date &&
+          !excluded.has(p.id),
+      )
+      .map((p) => p.id);
+  const homeReturned = returnedFor(homePlayers);
+  const awayReturned = returnedFor(awayPlayers);
+
   // 階段 7：帶傷上陣決策＋惡化預抽（惡化者不打，傷病回傳給呼叫端套用）
-  const homePT = resolvePlayThrough(league, homePlayers, opts.homeTeamId, opts, rng);
-  const awayPT = resolvePlayThrough(league, awayPlayers, opts.awayTeamId, opts, rng);
+  const homePT = resolvePlayThrough(league, homePlayers, opts.homeTeamId, opts, rng, new Set(homeReturned));
+  const awayPT = resolvePlayThrough(league, awayPlayers, opts.awayTeamId, opts, rng, new Set(awayReturned));
   const injuries: GameInjury[] = [...homePT.worsened, ...awayPT.worsened];
 
   // 階段 7：硬上者納入輪替（季後賽輪替 8 人：先發 5＋替補 3）並限分鐘；
   // 系列賽內已受傷者（excludeIds）排除在外。
-  const rotationFor = (team: Team, players: Player[], playIds: string[]): RotationPlan => {
+  // 階段 7 第二輪修正（7c）：傷癒歸隊者亦納入輪替（includeIds），但不
+  // 限分鐘、不扣能力——與帶傷上陣者分開處理（caps 只套 playIds）。
+  const rotationFor = (team: Team, players: Player[], playIds: string[], returnedIds: string[]): RotationPlan => {
     let plan = resolveRotation(team, players, opts.rotationOverrides);
     const excludeIds = opts.excludeIds ?? [];
-    if (playIds.length > 0 || excludeIds.length > 0) {
-      plan = rotationWithoutInjured(plan, players, playIds, { benchSize: 3, excludeIds });
+    const includeIds = [...playIds, ...returnedIds];
+    if (includeIds.length > 0 || excludeIds.length > 0) {
+      plan = rotationWithoutInjured(plan, players, includeIds, { benchSize: 3, excludeIds });
       if (playIds.length > 0) {
         const caps: Record<string, number> = {};
         for (const id of playIds) caps[id] = playThroughPenalty().minutesCap;
@@ -465,8 +498,8 @@ function playPostseasonGame(
     }
     return plan;
   };
-  const homeRotation = rotationFor(homeTeam, homePlayers, homePT.playIds);
-  const awayRotation = rotationFor(awayTeam, awayPlayers, awayPT.playIds);
+  const homeRotation = rotationFor(homeTeam, homePlayers, homePT.playIds, homeReturned);
+  const awayRotation = rotationFor(awayTeam, awayPlayers, awayPT.playIds, awayReturned);
   const playThroughMap: Record<string, number> = {};
   for (const id of [...homePT.playIds, ...awayPT.playIds]) {
     playThroughMap[id] = playThroughPenalty().ratingPenalty;

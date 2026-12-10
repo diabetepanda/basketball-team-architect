@@ -516,6 +516,69 @@ test('結算：順延用完轉第二輪（合併進下一年次輪）、未用�
   }
 });
 
+// ------------------------------------------------------------------ 結算：合併後恢復可交易（7c）
+
+test('結算：保護順延／轉輪合併後，本年選秀權恢復可交易（7c）', () => {
+  // 順延合併：源籤結算前為有條件持有（tradeable=false），債權合併進下一年
+  // 同輪籤後，本年選秀權是原屬球隊的乾淨自家籤，必須恢復可交易。
+  // 舊版只清債權與保護、未恢復 tradeable，該籤永久無法交易（7b artifact
+  // 內修復、repo 未同步，見 trade.ts settleDraftPicksForSeason）。
+  {
+    const pick = syntheticProtectedPick({ id: 'PICK-ROLLOVER-7C', rolloversUsed: 0, tradeable: false });
+    const league = buildSyntheticLeague(pick);
+    const actions = settleDraftPicksForSeason(league, 2027, { draftOrder: syntheticOrder(2), draftOpen: true });
+    assert.equal(actions.find((a) => a.pickId === pick.id)?.action, 'rollover');
+    const after = afterSettle(league, pick.id);
+    assert.equal(after.tradeable, true, '順延合併後本年選秀權應恢復可交易');
+    assert.equal(after.owedTeamId, null);
+    assert.equal(after.protection, null);
+    assert.equal(after.currentTeamId, 'T01');
+    // 下一年承接債權者仍不可交易
+    const target = league.picks.find((p) => p.originalTeamId === 'T01' && p.season === 2028 && p.round === 1)!;
+    assert.equal(target.tradeable, false);
+    assert.equal(target.owedTeamId, 'T30');
+  }
+  // 轉輪合併：同理，本年首輪恢復可交易
+  {
+    const pick = syntheticProtectedPick({ id: 'PICK-CONVERT-7C', rolloversUsed: 1, tradeable: false });
+    const league = buildSyntheticLeague(pick);
+    const actions = settleDraftPicksForSeason(league, 2027, { draftOrder: syntheticOrder(2), draftOpen: true });
+    assert.equal(actions.find((a) => a.pickId === pick.id)?.action, 'convert');
+    const after = afterSettle(league, pick.id);
+    assert.equal(after.tradeable, true, '轉輪合併後本年首輪應恢復可交易');
+    assert.equal(after.owedTeamId, null);
+    assert.equal(after.protection, null);
+  }
+  // 轉輪退回舊做法（下一年次輪無乾淨籤可合併）：轉成的次輪籤歸受讓球隊、
+  // 無保護無債權，亦應恢復可交易
+  {
+    const pick = syntheticProtectedPick({ id: 'PICK-CONVERT-FALLBACK-7C', rolloversUsed: 1, tradeable: false });
+    const league = buildSyntheticLeague(pick);
+    const r2Next = league.picks.find((p) => p.originalTeamId === 'T01' && p.season === 2028 && p.round === 2)!;
+    r2Next.owedTeamId = 'T30'; // 弄髒下一年次輪籤，逼退回合併分支
+    const actions = settleDraftPicksForSeason(league, 2027, { draftOrder: syntheticOrder(2), draftOpen: true });
+    assert.equal(actions.find((a) => a.pickId === pick.id)?.action, 'convert');
+    const after = afterSettle(league, pick.id);
+    assert.equal(after.round, 2);
+    assert.equal(after.season, 2028);
+    assert.equal(after.currentTeamId, 'T30');
+    assert.equal(after.tradeable, true, '轉輪退回舊做法後次輪籤應恢復可交易');
+  }
+  // 對照：順延退回舊做法（無乾淨籤可合併、保護續留）時仍不可交易
+  {
+    const pick = syntheticProtectedPick({ id: 'PICK-ROLLOVER-FALLBACK-7C', rolloversUsed: 0, tradeable: false });
+    const league = buildSyntheticLeague(pick);
+    const r1Next = league.picks.find((p) => p.originalTeamId === 'T01' && p.season === 2028 && p.round === 1)!;
+    r1Next.owedTeamId = 'T30';
+    const actions = settleDraftPicksForSeason(league, 2027, { draftOrder: syntheticOrder(2), draftOpen: true });
+    assert.equal(actions.find((a) => a.pickId === pick.id)?.action, 'rollover');
+    const after = afterSettle(league, pick.id);
+    assert.equal(after.season, 2028);
+    assert.equal(after.protection !== null, true);
+    assert.equal(after.tradeable, false, '保護續留的順延籤仍不可交易');
+  }
+});
+
 // ------------------------------------------------------------------ 結算：有條件狀態清除
 
 test('結算：LAL 2028 首輪／次輪結算後可交易（有條件狀態清除）', () => {

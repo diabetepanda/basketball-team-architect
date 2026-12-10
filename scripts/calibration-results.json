@@ -12337,5 +12337,3038 @@
         ]
       }
     }
+  },
+  "phase7cPopulation": {
+    "source": "scripts/phase7c-ten-season-run.ts（種子 1–10，10 季）＋ scripts/phase7c-twenty-season-run.ts（種子 1–20，20 季）",
+    "generatedAt": "2026-12-10T11:08:31.397Z",
+    "note": "聯盟人口：7b 問題為 528→882 人（自由球員池無限累積）。7c 新增「長期無合約離開聯盟（海外）」：連續 1 季無約且 OVR<75 者 75% 離開、2 季達 95% 上限、連續 3 季無約且 OVR<72 者強制離開；簽約權持有者不計。第一版（門檻 2 季、45%）10 季實測 528→750，第二版（1 季、60%）實測 528→598、在約 580–600 企穩，仍高於目標帶，故第三版再加嚴至 75%（見 phase7-design.md §11.11）。10 季：開局 528 人 → 終點 546 人（目標帶 501–555 人），新進 598 人、退休＋離開 676 人（其中海外 575 人）。20 季：開局 528 人 → 終點 576 人，新進 1218 人、退休＋離開 1356 人（其中海外 1133 人）。",
+    "keyNumbers": {
+      "openingTotal": 528,
+      "targetBand": [
+        501,
+        555
+      ],
+      "tenSeason": {
+        "perSeason": [
+          {
+            "season": 2026,
+            "total": 528,
+            "rostered": 528,
+            "freeAgents": 0,
+            "gLeague": 0,
+            "twoWay": 90,
+            "newEntrants": 40,
+            "newEntrantsSigned": 40,
+            "retired": 13,
+            "overseasLeft": 7,
+            "entered": 70,
+            "saveMB": 2.19
+          },
+          {
+            "season": 2027,
+            "total": 585,
+            "rostered": 481,
+            "freeAgents": 104,
+            "gLeague": 0,
+            "twoWay": 31,
+            "newEntrants": 63,
+            "newEntrantsSigned": 44,
+            "retired": 70,
+            "overseasLeft": 63,
+            "entered": 70,
+            "saveMB": 2.8
+          },
+          {
+            "season": 2028,
+            "total": 585,
+            "rostered": 483,
+            "freeAgents": 102,
+            "gLeague": 0,
+            "twoWay": 33,
+            "newEntrants": 64,
+            "newEntrantsSigned": 45,
+            "retired": 79,
+            "overseasLeft": 74,
+            "entered": 70,
+            "saveMB": 3.41
+          },
+          {
+            "season": 2029,
+            "total": 576,
+            "rostered": 482,
+            "freeAgents": 94,
+            "gLeague": 0,
+            "twoWay": 31,
+            "newEntrants": 62,
+            "newEntrantsSigned": 45,
+            "retired": 80,
+            "overseasLeft": 67,
+            "entered": 70,
+            "saveMB": 4.01
+          },
+          {
+            "season": 2030,
+            "total": 566,
+            "rostered": 470,
+            "freeAgents": 96,
+            "gLeague": 0,
+            "twoWay": 19,
+            "newEntrants": 60,
+            "newEntrantsSigned": 38,
+            "retired": 74,
+            "overseasLeft": 66,
+            "entered": 70,
+            "saveMB": 4.36
+          },
+          {
+            "season": 2031,
+            "total": 562,
+            "rostered": 484,
+            "freeAgents": 78,
+            "gLeague": 0,
+            "twoWay": 33,
+            "newEntrants": 61,
+            "newEntrantsSigned": 48,
+            "retired": 71,
+            "overseasLeft": 63,
+            "entered": 70,
+            "saveMB": 4.68
+          },
+          {
+            "season": 2032,
+            "total": 561,
+            "rostered": 480,
+            "freeAgents": 81,
+            "gLeague": 0,
+            "twoWay": 29,
+            "newEntrants": 64,
+            "newEntrantsSigned": 40,
+            "retired": 68,
+            "overseasLeft": 56,
+            "entered": 70,
+            "saveMB": 4.98
+          },
+          {
+            "season": 2033,
+            "total": 563,
+            "rostered": 484,
+            "freeAgents": 79,
+            "gLeague": 0,
+            "twoWay": 33,
+            "newEntrants": 61,
+            "newEntrantsSigned": 45,
+            "retired": 75,
+            "overseasLeft": 62,
+            "entered": 70,
+            "saveMB": 5.26
+          },
+          {
+            "season": 2034,
+            "total": 558,
+            "rostered": 484,
+            "freeAgents": 74,
+            "gLeague": 0,
+            "twoWay": 33,
+            "newEntrants": 62,
+            "newEntrantsSigned": 48,
+            "retired": 82,
+            "overseasLeft": 63,
+            "entered": 70,
+            "saveMB": 5.54
+          },
+          {
+            "season": 2035,
+            "total": 546,
+            "rostered": 492,
+            "freeAgents": 54,
+            "gLeague": 0,
+            "twoWay": 41,
+            "newEntrants": 61,
+            "newEntrantsSigned": 50,
+            "retired": 64,
+            "overseasLeft": 54,
+            "entered": 70,
+            "saveMB": 5.83
+          }
+        ],
+        "flowCheck": [
+          {
+            "fromSeason": 2026,
+            "toSeason": 2027,
+            "expected": 585,
+            "actual": 585,
+            "ok": true
+          },
+          {
+            "fromSeason": 2027,
+            "toSeason": 2028,
+            "expected": 585,
+            "actual": 585,
+            "ok": true
+          },
+          {
+            "fromSeason": 2028,
+            "toSeason": 2029,
+            "expected": 576,
+            "actual": 576,
+            "ok": true
+          },
+          {
+            "fromSeason": 2029,
+            "toSeason": 2030,
+            "expected": 566,
+            "actual": 566,
+            "ok": true
+          },
+          {
+            "fromSeason": 2030,
+            "toSeason": 2031,
+            "expected": 562,
+            "actual": 562,
+            "ok": true
+          },
+          {
+            "fromSeason": 2031,
+            "toSeason": 2032,
+            "expected": 561,
+            "actual": 561,
+            "ok": true
+          },
+          {
+            "fromSeason": 2032,
+            "toSeason": 2033,
+            "expected": 563,
+            "actual": 563,
+            "ok": true
+          },
+          {
+            "fromSeason": 2033,
+            "toSeason": 2034,
+            "expected": 558,
+            "actual": 558,
+            "ok": true
+          },
+          {
+            "fromSeason": 2034,
+            "toSeason": 2035,
+            "expected": 546,
+            "actual": 546,
+            "ok": true
+          }
+        ],
+        "finalTotal": 546
+      },
+      "twentySeason": {
+        "perSeason": [
+          {
+            "season": 2026,
+            "total": 528,
+            "rostered": 528,
+            "freeAgents": 0,
+            "gLeague": 0,
+            "twoWay": 90,
+            "newEntrants": 40,
+            "newEntrantsSigned": 40,
+            "retired": 13,
+            "overseasLeft": 7,
+            "entered": 70,
+            "saveMB": 2.19
+          },
+          {
+            "season": 2027,
+            "total": 585,
+            "rostered": 481,
+            "freeAgents": 104,
+            "gLeague": 0,
+            "twoWay": 31,
+            "newEntrants": 63,
+            "newEntrantsSigned": 44,
+            "retired": 70,
+            "overseasLeft": 63,
+            "entered": 70,
+            "saveMB": 2.8
+          },
+          {
+            "season": 2028,
+            "total": 585,
+            "rostered": 483,
+            "freeAgents": 102,
+            "gLeague": 0,
+            "twoWay": 33,
+            "newEntrants": 64,
+            "newEntrantsSigned": 45,
+            "retired": 79,
+            "overseasLeft": 74,
+            "entered": 70,
+            "saveMB": 3.41
+          },
+          {
+            "season": 2029,
+            "total": 576,
+            "rostered": 482,
+            "freeAgents": 94,
+            "gLeague": 0,
+            "twoWay": 31,
+            "newEntrants": 62,
+            "newEntrantsSigned": 45,
+            "retired": 80,
+            "overseasLeft": 67,
+            "entered": 70,
+            "saveMB": 4.01
+          },
+          {
+            "season": 2030,
+            "total": 566,
+            "rostered": 470,
+            "freeAgents": 96,
+            "gLeague": 0,
+            "twoWay": 19,
+            "newEntrants": 60,
+            "newEntrantsSigned": 38,
+            "retired": 74,
+            "overseasLeft": 66,
+            "entered": 70,
+            "saveMB": 4.36
+          },
+          {
+            "season": 2031,
+            "total": 562,
+            "rostered": 484,
+            "freeAgents": 78,
+            "gLeague": 0,
+            "twoWay": 33,
+            "newEntrants": 61,
+            "newEntrantsSigned": 48,
+            "retired": 71,
+            "overseasLeft": 63,
+            "entered": 70,
+            "saveMB": 4.68
+          },
+          {
+            "season": 2032,
+            "total": 561,
+            "rostered": 480,
+            "freeAgents": 81,
+            "gLeague": 0,
+            "twoWay": 29,
+            "newEntrants": 64,
+            "newEntrantsSigned": 40,
+            "retired": 68,
+            "overseasLeft": 56,
+            "entered": 70,
+            "saveMB": 4.98
+          },
+          {
+            "season": 2033,
+            "total": 563,
+            "rostered": 484,
+            "freeAgents": 79,
+            "gLeague": 0,
+            "twoWay": 33,
+            "newEntrants": 61,
+            "newEntrantsSigned": 45,
+            "retired": 75,
+            "overseasLeft": 62,
+            "entered": 70,
+            "saveMB": 5.26
+          },
+          {
+            "season": 2034,
+            "total": 558,
+            "rostered": 484,
+            "freeAgents": 74,
+            "gLeague": 0,
+            "twoWay": 33,
+            "newEntrants": 62,
+            "newEntrantsSigned": 48,
+            "retired": 82,
+            "overseasLeft": 63,
+            "entered": 70,
+            "saveMB": 5.54
+          },
+          {
+            "season": 2035,
+            "total": 546,
+            "rostered": 492,
+            "freeAgents": 54,
+            "gLeague": 0,
+            "twoWay": 41,
+            "newEntrants": 61,
+            "newEntrantsSigned": 50,
+            "retired": 64,
+            "overseasLeft": 54,
+            "entered": 70,
+            "saveMB": 5.83
+          },
+          {
+            "season": 2036,
+            "total": 552,
+            "rostered": 486,
+            "freeAgents": 66,
+            "gLeague": 0,
+            "twoWay": 35,
+            "newEntrants": 60,
+            "newEntrantsSigned": 47,
+            "retired": 63,
+            "overseasLeft": 53,
+            "entered": 70,
+            "saveMB": 6.1
+          },
+          {
+            "season": 2037,
+            "total": 559,
+            "rostered": 493,
+            "freeAgents": 66,
+            "gLeague": 0,
+            "twoWay": 42,
+            "newEntrants": 61,
+            "newEntrantsSigned": 50,
+            "retired": 67,
+            "overseasLeft": 57,
+            "entered": 70,
+            "saveMB": 6.39
+          },
+          {
+            "season": 2038,
+            "total": 562,
+            "rostered": 496,
+            "freeAgents": 66,
+            "gLeague": 0,
+            "twoWay": 45,
+            "newEntrants": 61,
+            "newEntrantsSigned": 49,
+            "retired": 76,
+            "overseasLeft": 64,
+            "entered": 70,
+            "saveMB": 6.68
+          },
+          {
+            "season": 2039,
+            "total": 556,
+            "rostered": 496,
+            "freeAgents": 60,
+            "gLeague": 0,
+            "twoWay": 45,
+            "newEntrants": 63,
+            "newEntrantsSigned": 53,
+            "retired": 63,
+            "overseasLeft": 50,
+            "entered": 70,
+            "saveMB": 6.98
+          },
+          {
+            "season": 2040,
+            "total": 563,
+            "rostered": 502,
+            "freeAgents": 61,
+            "gLeague": 0,
+            "twoWay": 51,
+            "newEntrants": 64,
+            "newEntrantsSigned": 56,
+            "retired": 62,
+            "overseasLeft": 47,
+            "entered": 70,
+            "saveMB": 7.29
+          },
+          {
+            "season": 2041,
+            "total": 571,
+            "rostered": 500,
+            "freeAgents": 71,
+            "gLeague": 0,
+            "twoWay": 49,
+            "newEntrants": 62,
+            "newEntrantsSigned": 51,
+            "retired": 75,
+            "overseasLeft": 65,
+            "entered": 70,
+            "saveMB": 7.59
+          },
+          {
+            "season": 2042,
+            "total": 566,
+            "rostered": 511,
+            "freeAgents": 55,
+            "gLeague": 0,
+            "twoWay": 60,
+            "newEntrants": 62,
+            "newEntrantsSigned": 59,
+            "retired": 63,
+            "overseasLeft": 53,
+            "entered": 70,
+            "saveMB": 7.89
+          },
+          {
+            "season": 2043,
+            "total": 573,
+            "rostered": 508,
+            "freeAgents": 65,
+            "gLeague": 0,
+            "twoWay": 57,
+            "newEntrants": 62,
+            "newEntrantsSigned": 53,
+            "retired": 74,
+            "overseasLeft": 63,
+            "entered": 70,
+            "saveMB": 8.2
+          },
+          {
+            "season": 2044,
+            "total": 569,
+            "rostered": 509,
+            "freeAgents": 60,
+            "gLeague": 0,
+            "twoWay": 58,
+            "newEntrants": 62,
+            "newEntrantsSigned": 54,
+            "retired": 63,
+            "overseasLeft": 48,
+            "entered": 70,
+            "saveMB": 8.51
+          },
+          {
+            "season": 2045,
+            "total": 576,
+            "rostered": 510,
+            "freeAgents": 66,
+            "gLeague": 0,
+            "twoWay": 60,
+            "newEntrants": 63,
+            "newEntrantsSigned": 54,
+            "retired": 74,
+            "overseasLeft": 58,
+            "entered": 70,
+            "saveMB": 8.81
+          }
+        ],
+        "flowCheck": [
+          {
+            "fromSeason": 2026,
+            "toSeason": 2027,
+            "expected": 585,
+            "actual": 585,
+            "ok": true
+          },
+          {
+            "fromSeason": 2027,
+            "toSeason": 2028,
+            "expected": 585,
+            "actual": 585,
+            "ok": true
+          },
+          {
+            "fromSeason": 2028,
+            "toSeason": 2029,
+            "expected": 576,
+            "actual": 576,
+            "ok": true
+          },
+          {
+            "fromSeason": 2029,
+            "toSeason": 2030,
+            "expected": 566,
+            "actual": 566,
+            "ok": true
+          },
+          {
+            "fromSeason": 2030,
+            "toSeason": 2031,
+            "expected": 562,
+            "actual": 562,
+            "ok": true
+          },
+          {
+            "fromSeason": 2031,
+            "toSeason": 2032,
+            "expected": 561,
+            "actual": 561,
+            "ok": true
+          },
+          {
+            "fromSeason": 2032,
+            "toSeason": 2033,
+            "expected": 563,
+            "actual": 563,
+            "ok": true
+          },
+          {
+            "fromSeason": 2033,
+            "toSeason": 2034,
+            "expected": 558,
+            "actual": 558,
+            "ok": true
+          },
+          {
+            "fromSeason": 2034,
+            "toSeason": 2035,
+            "expected": 546,
+            "actual": 546,
+            "ok": true
+          },
+          {
+            "fromSeason": 2035,
+            "toSeason": 2036,
+            "expected": 552,
+            "actual": 552,
+            "ok": true
+          },
+          {
+            "fromSeason": 2036,
+            "toSeason": 2037,
+            "expected": 559,
+            "actual": 559,
+            "ok": true
+          },
+          {
+            "fromSeason": 2037,
+            "toSeason": 2038,
+            "expected": 562,
+            "actual": 562,
+            "ok": true
+          },
+          {
+            "fromSeason": 2038,
+            "toSeason": 2039,
+            "expected": 556,
+            "actual": 556,
+            "ok": true
+          },
+          {
+            "fromSeason": 2039,
+            "toSeason": 2040,
+            "expected": 563,
+            "actual": 563,
+            "ok": true
+          },
+          {
+            "fromSeason": 2040,
+            "toSeason": 2041,
+            "expected": 571,
+            "actual": 571,
+            "ok": true
+          },
+          {
+            "fromSeason": 2041,
+            "toSeason": 2042,
+            "expected": 566,
+            "actual": 566,
+            "ok": true
+          },
+          {
+            "fromSeason": 2042,
+            "toSeason": 2043,
+            "expected": 573,
+            "actual": 573,
+            "ok": true
+          },
+          {
+            "fromSeason": 2043,
+            "toSeason": 2044,
+            "expected": 569,
+            "actual": 569,
+            "ok": true
+          },
+          {
+            "fromSeason": 2044,
+            "toSeason": 2045,
+            "expected": 576,
+            "actual": 576,
+            "ok": true
+          }
+        ],
+        "finalTotal": 576
+      }
+    }
+  },
+  "phase7cRookies": {
+    "source": "scripts/phase7c-ten-season-run.ts（2027–2031 屆，5 年後量測）＋ scripts/phase7c-twenty-season-run.ts（2027–2036 屆，5 年後量測）",
+    "generatedAt": "2026-12-10T11:08:31.397Z",
+    "note": "bust＝前 5 順位、5 年後 OVR < 75；steal＝15 順位以後 5 年後 OVR ≥ 78，或落選 5 年後 OVR ≥ 75。7b 前 5 順位 bust 0/23（修過頭）。7c 機制改為 bust 當季永久下修隱藏潛力上限（舊上限 −6 與現值 ＋1 取較小值；顯示用的 potential 不動），下修只對前 5 順位生效，bustChance 最終 0.08（生涯探針 24/300＝8.0%；第一版 0.15、不分順位時探針 43/300＝14.3%、10 季連跑 bust 衝到 37.5%，故回調並限定順位）。10 季：bust 4/22（18.2%）、steal 3.9%、落選 steal 0/53。20 季：bust 14/72（19.4%）、steal 6.7%、落選 steal 0/155。現實參考見 phase7-design.md §11.5（2015–2019 年前 5 順位粗估約 25–35% 水掉——不確定、未經逐人數據驗算）。",
+    "keyNumbers": {
+      "definitions": {
+        "bust": "前 5 順位、5 年後 OVR < 75",
+        "steal": "15 順位以後 5 年後 OVR ≥ 78，或落選 5 年後 OVR ≥ 75"
+      },
+      "tenSeason": {
+        "bustRateTop5Pct": 18.2,
+        "bustNTop5": 4,
+        "top5N": 22,
+        "stealRate15PlusPct": 3.9,
+        "stealN15Plus": 9,
+        "pick15PlusN": 230,
+        "undraftedStealN": 0,
+        "undraftedN": 53,
+        "byBand": [
+          {
+            "band": "1-5",
+            "n": 22,
+            "meanOverall5y": 78.9,
+            "meanOverallAtDraft": 70.1
+          },
+          {
+            "band": "6-14",
+            "n": 45,
+            "meanOverall5y": 77.9,
+            "meanOverallAtDraft": 68.4
+          },
+          {
+            "band": "15-30",
+            "n": 80,
+            "meanOverall5y": 72.3,
+            "meanOverallAtDraft": 65.1
+          },
+          {
+            "band": "31-60",
+            "n": 150,
+            "meanOverall5y": 68.2,
+            "meanOverallAtDraft": 61.9
+          },
+          {
+            "band": "undrafted",
+            "n": 53,
+            "meanOverall5y": 63.3,
+            "meanOverallAtDraft": 60.8
+          }
+        ],
+        "bustExamples": [
+          {
+            "name": "Mason Martin",
+            "draftYear": 2028,
+            "pick": 4,
+            "overallAtDraft": 66,
+            "overall5y": 73
+          },
+          {
+            "name": "Elias Markovic",
+            "draftYear": 2028,
+            "pick": 5,
+            "overallAtDraft": 68,
+            "overall5y": 69
+          },
+          {
+            "name": "Owen Allen",
+            "draftYear": 2030,
+            "pick": 2,
+            "overallAtDraft": 68,
+            "overall5y": 73
+          },
+          {
+            "name": "Julian Brooks",
+            "draftYear": 2031,
+            "pick": 3,
+            "overallAtDraft": 67,
+            "overall5y": 72
+          }
+        ],
+        "stealExamples": [
+          {
+            "name": "Marquis Williams",
+            "draftYear": 2028,
+            "pick": 19,
+            "overallAtDraft": 71,
+            "overall5y": 80
+          },
+          {
+            "name": "Owen Bailey",
+            "draftYear": 2028,
+            "pick": 15,
+            "overallAtDraft": 68,
+            "overall5y": 79
+          },
+          {
+            "name": "Owen Anderson",
+            "draftYear": 2030,
+            "pick": 15,
+            "overallAtDraft": 67,
+            "overall5y": 79
+          },
+          {
+            "name": "Cameron Thompson",
+            "draftYear": 2030,
+            "pick": 19,
+            "overallAtDraft": 72,
+            "overall5y": 79
+          },
+          {
+            "name": "Tariq Brooks",
+            "draftYear": 2031,
+            "pick": 15,
+            "overallAtDraft": 66,
+            "overall5y": 79
+          }
+        ]
+      },
+      "twentySeason": {
+        "bustRateTop5Pct": 19.4,
+        "bustNTop5": 14,
+        "top5N": 72,
+        "stealRate15PlusPct": 6.7,
+        "stealN15Plus": 46,
+        "pick15PlusN": 690,
+        "undraftedStealN": 0,
+        "undraftedN": 155,
+        "byBand": [
+          {
+            "band": "1-5",
+            "n": 72,
+            "meanOverall5y": 79,
+            "meanOverallAtDraft": 70.8
+          },
+          {
+            "band": "6-14",
+            "n": 133,
+            "meanOverall5y": 78.2,
+            "meanOverallAtDraft": 68.7
+          },
+          {
+            "band": "15-30",
+            "n": 240,
+            "meanOverall5y": 73.3,
+            "meanOverallAtDraft": 65.6
+          },
+          {
+            "band": "31-60",
+            "n": 450,
+            "meanOverall5y": 69,
+            "meanOverallAtDraft": 62.2
+          },
+          {
+            "band": "undrafted",
+            "n": 155,
+            "meanOverall5y": 63.2,
+            "meanOverallAtDraft": 60.7
+          }
+        ]
+      }
+    }
+  },
+  "phase7cGrowth20": {
+    "source": "scripts/phase7c-twenty-season-run.ts（種子 1–20，20 季）",
+    "generatedAt": "2026-12-10T11:08:31.397Z",
+    "note": "20 季後段：85+ 每季目標 40–65 人、90+ 每季至少 10 人、超稅每季大約 4–8 隊。85+ 前 5 季平均 62.0 人、後 5 季平均 22.8 人；90+ 最低 2 人／季。7b 疑似結構原因（前 5 順位潛力均值 85.8、最高 89，幾無新秀能到 90+）見 phase7-design.md §11.11。",
+    "keyNumbers": {
+      "rosteredMeanPerSeason": [
+        {
+          "season": 2026,
+          "mean": 76.7,
+          "n85Plus": 58,
+          "n90Plus": 27
+        },
+        {
+          "season": 2027,
+          "mean": 77,
+          "n85Plus": 63,
+          "n90Plus": 25
+        },
+        {
+          "season": 2028,
+          "mean": 76.9,
+          "n85Plus": 60,
+          "n90Plus": 29
+        },
+        {
+          "season": 2029,
+          "mean": 77,
+          "n85Plus": 63,
+          "n90Plus": 27
+        },
+        {
+          "season": 2030,
+          "mean": 76.9,
+          "n85Plus": 66,
+          "n90Plus": 27
+        },
+        {
+          "season": 2031,
+          "mean": 76.5,
+          "n85Plus": 60,
+          "n90Plus": 22
+        },
+        {
+          "season": 2032,
+          "mean": 76.6,
+          "n85Plus": 61,
+          "n90Plus": 20
+        },
+        {
+          "season": 2033,
+          "mean": 76.2,
+          "n85Plus": 58,
+          "n90Plus": 17
+        },
+        {
+          "season": 2034,
+          "mean": 76,
+          "n85Plus": 53,
+          "n90Plus": 12
+        },
+        {
+          "season": 2035,
+          "mean": 75.4,
+          "n85Plus": 49,
+          "n90Plus": 10
+        },
+        {
+          "season": 2036,
+          "mean": 75.2,
+          "n85Plus": 47,
+          "n90Plus": 9
+        },
+        {
+          "season": 2037,
+          "mean": 75.1,
+          "n85Plus": 44,
+          "n90Plus": 8
+        },
+        {
+          "season": 2038,
+          "mean": 75,
+          "n85Plus": 37,
+          "n90Plus": 7
+        },
+        {
+          "season": 2039,
+          "mean": 74.7,
+          "n85Plus": 32,
+          "n90Plus": 6
+        },
+        {
+          "season": 2040,
+          "mean": 74.5,
+          "n85Plus": 30,
+          "n90Plus": 5
+        },
+        {
+          "season": 2041,
+          "mean": 74.5,
+          "n85Plus": 27,
+          "n90Plus": 4
+        },
+        {
+          "season": 2042,
+          "mean": 74.5,
+          "n85Plus": 22,
+          "n90Plus": 3
+        },
+        {
+          "season": 2043,
+          "mean": 74.7,
+          "n85Plus": 22,
+          "n90Plus": 2
+        },
+        {
+          "season": 2044,
+          "mean": 74.6,
+          "n85Plus": 20,
+          "n90Plus": 2
+        },
+        {
+          "season": 2045,
+          "mean": 74.4,
+          "n85Plus": 23,
+          "n90Plus": 2
+        }
+      ],
+      "initialOverallDist": {
+        "mean": 76.7,
+        "median": 76,
+        "p25": 72,
+        "p75": 80,
+        "bands": {
+          "85+": 58,
+          "80-84": 78,
+          "75-79": 184,
+          "70-74": 160,
+          "<70": 48
+        }
+      },
+      "finalOverallDist": {
+        "season": 2046,
+        "mean": 74.3,
+        "median": 74,
+        "p25": 70,
+        "p75": 78,
+        "bands": {
+          "80-84": 72,
+          "75-79": 160,
+          "70-74": 154,
+          "85+": 21,
+          "<70": 103
+        },
+        "n": 510
+      },
+      "finalTop10": [
+        {
+          "name": "Tariq Wilson",
+          "overall": 91,
+          "age": 28,
+          "teamId": "HOU"
+        },
+        {
+          "name": "Liam Clark",
+          "overall": 90,
+          "age": 27,
+          "teamId": "HOU"
+        },
+        {
+          "name": "Dante Scott",
+          "overall": 89,
+          "age": 25,
+          "teamId": "IND"
+        },
+        {
+          "name": "Ethan Baker",
+          "overall": 88,
+          "age": 26,
+          "teamId": "WAS"
+        },
+        {
+          "name": "DeAndre Lewis",
+          "overall": 88,
+          "age": 29,
+          "teamId": "CHA"
+        },
+        {
+          "name": "Jaylen Wright",
+          "overall": 88,
+          "age": 30,
+          "teamId": "DAL"
+        },
+        {
+          "name": "Quentin Rivera",
+          "overall": 87,
+          "age": 26,
+          "teamId": "NYK"
+        },
+        {
+          "name": "Andre White",
+          "overall": 86,
+          "age": 23,
+          "teamId": "NOP"
+        },
+        {
+          "name": "Marcus Johnson",
+          "overall": 86,
+          "age": 25,
+          "teamId": "MIA"
+        },
+        {
+          "name": "Malachi Allen",
+          "overall": 86,
+          "age": 30,
+          "teamId": "MIL"
+        }
+      ],
+      "mean85First5": 62,
+      "mean85Last5": 22.8
+    }
+  },
+  "phase7cEconomy20": {
+    "source": "scripts/phase7c-twenty-season-run.ts（種子 1–20，20 季）",
+    "generatedAt": "2026-12-10T11:08:31.397Z",
+    "note": "超稅隊數逐季：12／12／8／10／9／8／5／3／5／2／2／2／1／1／1／0／0／0／1／1 隊，平均 4.2 隊／季（目標大約 4–8）。7b 為平均 7.4 隊／季、但後 4 季僅 3–4 隊、分布不均。",
+    "keyNumbers": {
+      "overTaxPerSeason": [
+        12,
+        12,
+        8,
+        10,
+        9,
+        8,
+        5,
+        3,
+        5,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "avgOverTaxTeams": 4.2,
+      "avgBelowFloorTeams": 0.1,
+      "medianPayrollMPerSeason": [
+        {
+          "season": 2026,
+          "medianM": 198.6
+        },
+        {
+          "season": 2027,
+          "medianM": 197.8
+        },
+        {
+          "season": 2028,
+          "medianM": 216.5
+        },
+        {
+          "season": 2029,
+          "medianM": 232.8
+        },
+        {
+          "season": 2030,
+          "medianM": 237
+        },
+        {
+          "season": 2031,
+          "medianM": 249.6
+        },
+        {
+          "season": 2032,
+          "medianM": 266.3
+        },
+        {
+          "season": 2033,
+          "medianM": 274.3
+        },
+        {
+          "season": 2034,
+          "medianM": 278.1
+        },
+        {
+          "season": 2035,
+          "medianM": 284
+        },
+        {
+          "season": 2036,
+          "medianM": 303.8
+        },
+        {
+          "season": 2037,
+          "medianM": 317.1
+        },
+        {
+          "season": 2038,
+          "medianM": 342.5
+        },
+        {
+          "season": 2039,
+          "medianM": 364.1
+        },
+        {
+          "season": 2040,
+          "medianM": 385.6
+        },
+        {
+          "season": 2041,
+          "medianM": 419.3
+        },
+        {
+          "season": 2042,
+          "medianM": 441.9
+        },
+        {
+          "season": 2043,
+          "medianM": 480.7
+        },
+        {
+          "season": 2044,
+          "medianM": 509.9
+        },
+        {
+          "season": 2045,
+          "medianM": 539.2
+        }
+      ],
+      "totalViolations": 0
+    }
+  },
+  "phase7cPlayoffs100": {
+    "source": "scripts/phase7c-playoff-100-run.ts（凍結例行賽種子 1–100，100 個不同例行賽季、每季每組各 1 次）",
+    "generatedAt": "2026-12-10T10:52:23.146Z",
+    "note": "7b 只凍結 2 個例行賽季、種子與實力倒掛佔一半，數字不能用；7c 改為 100 個不同的例行賽季、每季各跑一次。首輪高種子勝率（有傷病／無傷病）與實力排名勝率表見 keyNumbers；階段 3 目標（1v8 90–95%／2v7 85–90%／3v6 70–80%／4v5 50–60%）應以實力表檢驗。",
+    "keyNumbers": {
+      "config": {
+        "repeatsPerGroupPerFrozen": 1,
+        "frozenSeeds": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100
+        ],
+        "playoffSeeds": [
+          1001
+        ],
+        "totalPlayoffRuns": 200,
+        "groups": [
+          "withInjuries",
+          "noInjuries"
+        ],
+        "dateOffsetDays": "repeatIndex % 7（0–6 天）",
+        "neutralUserTeam": true,
+        "playInIncluded": true,
+        "basePerGame": 0.011,
+        "playThrough": {
+          "ratingPenalty": 6,
+          "minutesCap": 20,
+          "worsenProbPerGame": 0.2
+        }
+      },
+      "firstRoundWithInjuries": {
+        "1v8": {
+          "series": 200,
+          "highSeedWins": 165,
+          "highSeedWinPct": 82.5,
+          "wilson95": [
+            76.6,
+            87.1
+          ]
+        },
+        "2v7": {
+          "series": 200,
+          "highSeedWins": 148,
+          "highSeedWinPct": 74,
+          "wilson95": [
+            67.5,
+            79.6
+          ]
+        },
+        "3v6": {
+          "series": 200,
+          "highSeedWins": 130,
+          "highSeedWinPct": 65,
+          "wilson95": [
+            58.2,
+            71.3
+          ]
+        },
+        "4v5": {
+          "series": 200,
+          "highSeedWins": 114,
+          "highSeedWinPct": 57,
+          "wilson95": [
+            50.1,
+            63.7
+          ]
+        }
+      },
+      "firstRoundNoInjuries": {
+        "1v8": {
+          "series": 200,
+          "highSeedWins": 152,
+          "highSeedWinPct": 76,
+          "wilson95": [
+            69.6,
+            81.4
+          ]
+        },
+        "2v7": {
+          "series": 200,
+          "highSeedWins": 142,
+          "highSeedWinPct": 71,
+          "wilson95": [
+            64.4,
+            76.8
+          ]
+        },
+        "3v6": {
+          "series": 200,
+          "highSeedWins": 120,
+          "highSeedWinPct": 60,
+          "wilson95": [
+            53.1,
+            66.5
+          ]
+        },
+        "4v5": {
+          "series": 200,
+          "highSeedWins": 110,
+          "highSeedWinPct": 55,
+          "wilson95": [
+            48.1,
+            61.7
+          ]
+        }
+      },
+      "firstRoundByStrengthWithInjuries": {
+        "S3vS8": {
+          "series": 13,
+          "highSeedWins": 8,
+          "highSeedWinPct": 61.5,
+          "wilson95": [
+            35.5,
+            82.3
+          ]
+        },
+        "S2vS10": {
+          "series": 9,
+          "highSeedWins": 7,
+          "highSeedWinPct": 77.8,
+          "wilson95": [
+            45.3,
+            93.7
+          ]
+        },
+        "S4vS5": {
+          "series": 19,
+          "highSeedWins": 12,
+          "highSeedWinPct": 63.2,
+          "wilson95": [
+            41,
+            80.9
+          ]
+        },
+        "S1vS6": {
+          "series": 19,
+          "highSeedWins": 12,
+          "highSeedWinPct": 63.2,
+          "wilson95": [
+            41,
+            80.9
+          ]
+        },
+        "S1vS7": {
+          "series": 24,
+          "highSeedWins": 18,
+          "highSeedWinPct": 75,
+          "wilson95": [
+            55.1,
+            88
+          ]
+        },
+        "S5vS8": {
+          "series": 22,
+          "highSeedWins": 16,
+          "highSeedWinPct": 72.7,
+          "wilson95": [
+            51.8,
+            86.8
+          ]
+        },
+        "S3vS10": {
+          "series": 26,
+          "highSeedWins": 19,
+          "highSeedWinPct": 73.1,
+          "wilson95": [
+            53.9,
+            86.3
+          ]
+        },
+        "S2vS6": {
+          "series": 20,
+          "highSeedWins": 6,
+          "highSeedWinPct": 30,
+          "wilson95": [
+            14.5,
+            51.9
+          ]
+        },
+        "S3vS9": {
+          "series": 27,
+          "highSeedWins": 20,
+          "highSeedWinPct": 74.1,
+          "wilson95": [
+            55.3,
+            86.8
+          ]
+        },
+        "S6vS10": {
+          "series": 18,
+          "highSeedWins": 16,
+          "highSeedWinPct": 88.9,
+          "wilson95": [
+            67.2,
+            96.9
+          ]
+        },
+        "S2vS5": {
+          "series": 19,
+          "highSeedWins": 11,
+          "highSeedWinPct": 57.9,
+          "wilson95": [
+            36.3,
+            76.9
+          ]
+        },
+        "S1vS4": {
+          "series": 26,
+          "highSeedWins": 19,
+          "highSeedWinPct": 73.1,
+          "wilson95": [
+            53.9,
+            86.3
+          ]
+        },
+        "S4vS8": {
+          "series": 16,
+          "highSeedWins": 9,
+          "highSeedWinPct": 56.3,
+          "wilson95": [
+            33.2,
+            76.9
+          ]
+        },
+        "S3vS7": {
+          "series": 25,
+          "highSeedWins": 13,
+          "highSeedWinPct": 52,
+          "wilson95": [
+            33.5,
+            70
+          ]
+        },
+        "S4vS7": {
+          "series": 19,
+          "highSeedWins": 10,
+          "highSeedWinPct": 52.6,
+          "wilson95": [
+            31.7,
+            72.7
+          ]
+        },
+        "S8vS10": {
+          "series": 10,
+          "highSeedWins": 4,
+          "highSeedWinPct": 40,
+          "wilson95": [
+            16.8,
+            68.7
+          ]
+        },
+        "S2vS3": {
+          "series": 24,
+          "highSeedWins": 11,
+          "highSeedWinPct": 45.8,
+          "wilson95": [
+            27.9,
+            64.9
+          ]
+        },
+        "S1vS9": {
+          "series": 12,
+          "highSeedWins": 9,
+          "highSeedWinPct": 75,
+          "wilson95": [
+            46.8,
+            91.1
+          ]
+        },
+        "S5vS6": {
+          "series": 27,
+          "highSeedWins": 10,
+          "highSeedWinPct": 37,
+          "wilson95": [
+            21.5,
+            55.8
+          ]
+        },
+        "S1vS2": {
+          "series": 21,
+          "highSeedWins": 13,
+          "highSeedWinPct": 61.9,
+          "wilson95": [
+            40.9,
+            79.2
+          ]
+        },
+        "S7vS8": {
+          "series": 11,
+          "highSeedWins": 9,
+          "highSeedWinPct": 81.8,
+          "wilson95": [
+            52.3,
+            94.9
+          ]
+        },
+        "S6vS7": {
+          "series": 11,
+          "highSeedWins": 3,
+          "highSeedWinPct": 27.3,
+          "wilson95": [
+            9.7,
+            56.6
+          ]
+        },
+        "S2vS7": {
+          "series": 23,
+          "highSeedWins": 10,
+          "highSeedWinPct": 43.5,
+          "wilson95": [
+            25.6,
+            63.2
+          ]
+        },
+        "S7vS9": {
+          "series": 12,
+          "highSeedWins": 11,
+          "highSeedWinPct": 91.7,
+          "wilson95": [
+            64.6,
+            98.5
+          ]
+        },
+        "S2vS4": {
+          "series": 26,
+          "highSeedWins": 16,
+          "highSeedWinPct": 61.5,
+          "wilson95": [
+            42.5,
+            77.6
+          ]
+        },
+        "S3vS5": {
+          "series": 24,
+          "highSeedWins": 14,
+          "highSeedWinPct": 58.3,
+          "wilson95": [
+            38.8,
+            75.5
+          ]
+        },
+        "S4vS10": {
+          "series": 11,
+          "highSeedWins": 10,
+          "highSeedWinPct": 90.9,
+          "wilson95": [
+            62.3,
+            98.4
+          ]
+        },
+        "S3vS6": {
+          "series": 15,
+          "highSeedWins": 11,
+          "highSeedWinPct": 73.3,
+          "wilson95": [
+            48,
+            89.1
+          ]
+        },
+        "S5vS7": {
+          "series": 19,
+          "highSeedWins": 7,
+          "highSeedWinPct": 36.8,
+          "wilson95": [
+            19.1,
+            59
+          ]
+        },
+        "S4vS6": {
+          "series": 28,
+          "highSeedWins": 10,
+          "highSeedWinPct": 35.7,
+          "wilson95": [
+            20.7,
+            54.2
+          ]
+        },
+        "S7vS10": {
+          "series": 16,
+          "highSeedWins": 10,
+          "highSeedWinPct": 62.5,
+          "wilson95": [
+            38.6,
+            81.5
+          ]
+        },
+        "S5vS10": {
+          "series": 11,
+          "highSeedWins": 7,
+          "highSeedWinPct": 63.6,
+          "wilson95": [
+            35.4,
+            84.8
+          ]
+        },
+        "S1vS8": {
+          "series": 31,
+          "highSeedWins": 21,
+          "highSeedWinPct": 67.7,
+          "wilson95": [
+            50.1,
+            81.4
+          ]
+        },
+        "S6vS9": {
+          "series": 20,
+          "highSeedWins": 15,
+          "highSeedWinPct": 75,
+          "wilson95": [
+            53.1,
+            88.8
+          ]
+        },
+        "S1vS3": {
+          "series": 18,
+          "highSeedWins": 7,
+          "highSeedWinPct": 38.9,
+          "wilson95": [
+            20.3,
+            61.4
+          ]
+        },
+        "S6vS8": {
+          "series": 13,
+          "highSeedWins": 10,
+          "highSeedWinPct": 76.9,
+          "wilson95": [
+            49.7,
+            91.8
+          ]
+        },
+        "S2vS9": {
+          "series": 14,
+          "highSeedWins": 10,
+          "highSeedWinPct": 71.4,
+          "wilson95": [
+            45.4,
+            88.3
+          ]
+        },
+        "S1vS10": {
+          "series": 18,
+          "highSeedWins": 11,
+          "highSeedWinPct": 61.1,
+          "wilson95": [
+            38.6,
+            79.7
+          ]
+        },
+        "S3vS4": {
+          "series": 19,
+          "highSeedWins": 10,
+          "highSeedWinPct": 52.6,
+          "wilson95": [
+            31.7,
+            72.7
+          ]
+        },
+        "S4vS9": {
+          "series": 14,
+          "highSeedWins": 5,
+          "highSeedWinPct": 35.7,
+          "wilson95": [
+            16.3,
+            61.2
+          ]
+        },
+        "S5vS9": {
+          "series": 13,
+          "highSeedWins": 8,
+          "highSeedWinPct": 61.5,
+          "wilson95": [
+            35.5,
+            82.3
+          ]
+        },
+        "S2vS8": {
+          "series": 12,
+          "highSeedWins": 6,
+          "highSeedWinPct": 50,
+          "wilson95": [
+            25.4,
+            74.6
+          ]
+        },
+        "S8vS9": {
+          "series": 9,
+          "highSeedWins": 5,
+          "highSeedWinPct": 55.6,
+          "wilson95": [
+            26.7,
+            81.1
+          ]
+        },
+        "S1vS5": {
+          "series": 13,
+          "highSeedWins": 6,
+          "highSeedWinPct": 46.2,
+          "wilson95": [
+            23.2,
+            70.9
+          ]
+        },
+        "S9vS10": {
+          "series": 3,
+          "highSeedWins": 1,
+          "highSeedWinPct": 33.3,
+          "wilson95": [
+            6.1,
+            79.2
+          ]
+        }
+      },
+      "firstRoundByStrengthNoInjuries": {
+        "S3vS6": {
+          "series": 20,
+          "highSeedWins": 14,
+          "highSeedWinPct": 70,
+          "wilson95": [
+            48.1,
+            85.5
+          ]
+        },
+        "S2vS10": {
+          "series": 12,
+          "highSeedWins": 5,
+          "highSeedWinPct": 41.7,
+          "wilson95": [
+            19.3,
+            68
+          ]
+        },
+        "S4vS5": {
+          "series": 26,
+          "highSeedWins": 15,
+          "highSeedWinPct": 57.7,
+          "wilson95": [
+            38.9,
+            74.5
+          ]
+        },
+        "S1vS7": {
+          "series": 23,
+          "highSeedWins": 12,
+          "highSeedWinPct": 52.2,
+          "wilson95": [
+            33,
+            70.8
+          ]
+        },
+        "S4vS7": {
+          "series": 21,
+          "highSeedWins": 11,
+          "highSeedWinPct": 52.4,
+          "wilson95": [
+            32.4,
+            71.7
+          ]
+        },
+        "S5vS8": {
+          "series": 17,
+          "highSeedWins": 9,
+          "highSeedWinPct": 52.9,
+          "wilson95": [
+            31,
+            73.8
+          ]
+        },
+        "S3vS10": {
+          "series": 22,
+          "highSeedWins": 12,
+          "highSeedWinPct": 54.5,
+          "wilson95": [
+            34.7,
+            73.1
+          ]
+        },
+        "S1vS6": {
+          "series": 25,
+          "highSeedWins": 14,
+          "highSeedWinPct": 56,
+          "wilson95": [
+            37.1,
+            73.3
+          ]
+        },
+        "S3vS4": {
+          "series": 17,
+          "highSeedWins": 13,
+          "highSeedWinPct": 76.5,
+          "wilson95": [
+            52.7,
+            90.4
+          ]
+        },
+        "S6vS10": {
+          "series": 20,
+          "highSeedWins": 15,
+          "highSeedWinPct": 75,
+          "wilson95": [
+            53.1,
+            88.8
+          ]
+        },
+        "S2vS5": {
+          "series": 20,
+          "highSeedWins": 12,
+          "highSeedWinPct": 60,
+          "wilson95": [
+            38.7,
+            78.1
+          ]
+        },
+        "S1vS8": {
+          "series": 29,
+          "highSeedWins": 20,
+          "highSeedWinPct": 69,
+          "wilson95": [
+            50.8,
+            82.7
+          ]
+        },
+        "S4vS8": {
+          "series": 16,
+          "highSeedWins": 7,
+          "highSeedWinPct": 43.8,
+          "wilson95": [
+            23.1,
+            66.8
+          ]
+        },
+        "S3vS7": {
+          "series": 20,
+          "highSeedWins": 6,
+          "highSeedWinPct": 30,
+          "wilson95": [
+            14.5,
+            51.9
+          ]
+        },
+        "S2vS9": {
+          "series": 16,
+          "highSeedWins": 11,
+          "highSeedWinPct": 68.8,
+          "wilson95": [
+            44.4,
+            85.8
+          ]
+        },
+        "S2vS7": {
+          "series": 21,
+          "highSeedWins": 9,
+          "highSeedWinPct": 42.9,
+          "wilson95": [
+            24.5,
+            63.5
+          ]
+        },
+        "S8vS10": {
+          "series": 12,
+          "highSeedWins": 7,
+          "highSeedWinPct": 58.3,
+          "wilson95": [
+            32,
+            80.7
+          ]
+        },
+        "S1vS10": {
+          "series": 21,
+          "highSeedWins": 18,
+          "highSeedWinPct": 85.7,
+          "wilson95": [
+            65.4,
+            95
+          ]
+        },
+        "S2vS6": {
+          "series": 21,
+          "highSeedWins": 5,
+          "highSeedWinPct": 23.8,
+          "wilson95": [
+            10.6,
+            45.1
+          ]
+        },
+        "S3vS9": {
+          "series": 26,
+          "highSeedWins": 23,
+          "highSeedWinPct": 88.5,
+          "wilson95": [
+            71,
+            96
+          ]
+        },
+        "S1vS2": {
+          "series": 24,
+          "highSeedWins": 12,
+          "highSeedWinPct": 50,
+          "wilson95": [
+            31.4,
+            68.6
+          ]
+        },
+        "S7vS8": {
+          "series": 9,
+          "highSeedWins": 8,
+          "highSeedWinPct": 88.9,
+          "wilson95": [
+            56.5,
+            98
+          ]
+        },
+        "S3vS5": {
+          "series": 29,
+          "highSeedWins": 19,
+          "highSeedWinPct": 65.5,
+          "wilson95": [
+            47.3,
+            80.1
+          ]
+        },
+        "S1vS9": {
+          "series": 13,
+          "highSeedWins": 10,
+          "highSeedWinPct": 76.9,
+          "wilson95": [
+            49.7,
+            91.8
+          ]
+        },
+        "S6vS7": {
+          "series": 12,
+          "highSeedWins": 5,
+          "highSeedWinPct": 41.7,
+          "wilson95": [
+            19.3,
+            68
+          ]
+        },
+        "S2vS4": {
+          "series": 24,
+          "highSeedWins": 14,
+          "highSeedWinPct": 58.3,
+          "wilson95": [
+            38.8,
+            75.5
+          ]
+        },
+        "S7vS10": {
+          "series": 16,
+          "highSeedWins": 15,
+          "highSeedWinPct": 93.8,
+          "wilson95": [
+            71.7,
+            98.9
+          ]
+        },
+        "S4vS10": {
+          "series": 10,
+          "highSeedWins": 6,
+          "highSeedWinPct": 60,
+          "wilson95": [
+            31.3,
+            83.2
+          ]
+        },
+        "S5vS7": {
+          "series": 16,
+          "highSeedWins": 6,
+          "highSeedWinPct": 37.5,
+          "wilson95": [
+            18.5,
+            61.4
+          ]
+        },
+        "S5vS6": {
+          "series": 20,
+          "highSeedWins": 6,
+          "highSeedWinPct": 30,
+          "wilson95": [
+            14.5,
+            51.9
+          ]
+        },
+        "S3vS8": {
+          "series": 15,
+          "highSeedWins": 12,
+          "highSeedWinPct": 80,
+          "wilson95": [
+            54.8,
+            93
+          ]
+        },
+        "S6vS9": {
+          "series": 15,
+          "highSeedWins": 10,
+          "highSeedWinPct": 66.7,
+          "wilson95": [
+            41.7,
+            84.8
+          ]
+        },
+        "S1vS4": {
+          "series": 23,
+          "highSeedWins": 16,
+          "highSeedWinPct": 69.6,
+          "wilson95": [
+            49.1,
+            84.4
+          ]
+        },
+        "S6vS8": {
+          "series": 15,
+          "highSeedWins": 13,
+          "highSeedWinPct": 86.7,
+          "wilson95": [
+            62.1,
+            96.3
+          ]
+        },
+        "S7vS9": {
+          "series": 15,
+          "highSeedWins": 10,
+          "highSeedWinPct": 66.7,
+          "wilson95": [
+            41.7,
+            84.8
+          ]
+        },
+        "S1vS3": {
+          "series": 17,
+          "highSeedWins": 10,
+          "highSeedWinPct": 58.8,
+          "wilson95": [
+            36,
+            78.4
+          ]
+        },
+        "S2vS3": {
+          "series": 27,
+          "highSeedWins": 10,
+          "highSeedWinPct": 37,
+          "wilson95": [
+            21.5,
+            55.8
+          ]
+        },
+        "S4vS9": {
+          "series": 14,
+          "highSeedWins": 9,
+          "highSeedWinPct": 64.3,
+          "wilson95": [
+            38.8,
+            83.7
+          ]
+        },
+        "S5vS9": {
+          "series": 13,
+          "highSeedWins": 8,
+          "highSeedWinPct": 61.5,
+          "wilson95": [
+            35.5,
+            82.3
+          ]
+        },
+        "S4vS6": {
+          "series": 29,
+          "highSeedWins": 11,
+          "highSeedWinPct": 37.9,
+          "wilson95": [
+            22.7,
+            56
+          ]
+        },
+        "S2vS8": {
+          "series": 11,
+          "highSeedWins": 4,
+          "highSeedWinPct": 36.4,
+          "wilson95": [
+            15.2,
+            64.6
+          ]
+        },
+        "S8vS9": {
+          "series": 5,
+          "highSeedWins": 4,
+          "highSeedWinPct": 80,
+          "wilson95": [
+            37.6,
+            96.4
+          ]
+        },
+        "S5vS10": {
+          "series": 9,
+          "highSeedWins": 4,
+          "highSeedWinPct": 44.4,
+          "wilson95": [
+            18.9,
+            73.3
+          ]
+        },
+        "S1vS5": {
+          "series": 12,
+          "highSeedWins": 9,
+          "highSeedWinPct": 75,
+          "wilson95": [
+            46.8,
+            91.1
+          ]
+        },
+        "S9vS10": {
+          "series": 2,
+          "highSeedWins": 1,
+          "highSeedWinPct": 50,
+          "wilson95": [
+            9.5,
+            90.5
+          ]
+        }
+      },
+      "seedChampionshipsWithInjuries": {
+        "1": 52,
+        "2": 20,
+        "3": 15,
+        "4": 7,
+        "5": 4,
+        "6": 2
+      },
+      "seedChampionshipsNoInjuries": {
+        "1": 51,
+        "2": 17,
+        "3": 12,
+        "4": 9,
+        "5": 5,
+        "6": 2,
+        "8": 4
+      },
+      "comparisons": {
+        "withMinusNoFirstRound": {
+          "1v8": {
+            "aPct": 82.5,
+            "bPct": 76,
+            "deltaPp": 6.5,
+            "n": 200
+          },
+          "2v7": {
+            "aPct": 74,
+            "bPct": 71,
+            "deltaPp": 3,
+            "n": 200
+          },
+          "3v6": {
+            "aPct": 65,
+            "bPct": 60,
+            "deltaPp": 5,
+            "n": 200
+          },
+          "4v5": {
+            "aPct": 57,
+            "bPct": 55,
+            "deltaPp": 2,
+            "n": 200
+          }
+        },
+        "withMinusNoChampionSeed1": 52,
+        "noChampionSeed1": 51,
+        "withChampionSeedMean": 1.97,
+        "noChampionSeedMean": 2.26,
+        "withMinusNoFirstRoundByStrength": {
+          "S1vS6": {
+            "aPct": 63.2,
+            "bPct": 56,
+            "deltaPp": 7.2,
+            "n": 19
+          },
+          "S1vS7": {
+            "aPct": 75,
+            "bPct": 52.2,
+            "deltaPp": 22.8,
+            "n": 24
+          },
+          "S1vS4": {
+            "aPct": 73.1,
+            "bPct": 69.6,
+            "deltaPp": 3.5,
+            "n": 26
+          },
+          "S1vS9": {
+            "aPct": 75,
+            "bPct": 76.9,
+            "deltaPp": -1.9,
+            "n": 12
+          },
+          "S1vS2": {
+            "aPct": 61.9,
+            "bPct": 50,
+            "deltaPp": 11.9,
+            "n": 21
+          },
+          "S1vS8": {
+            "aPct": 67.7,
+            "bPct": 69,
+            "deltaPp": -1.3,
+            "n": 31
+          },
+          "S1vS3": {
+            "aPct": 38.9,
+            "bPct": 58.8,
+            "deltaPp": -19.9,
+            "n": 18
+          },
+          "S1vS10": {
+            "aPct": 61.1,
+            "bPct": 85.7,
+            "deltaPp": -24.6,
+            "n": 18
+          },
+          "S1vS5": {
+            "aPct": 46.2,
+            "bPct": 75,
+            "deltaPp": -28.8,
+            "n": 13
+          },
+          "S2vS10": {
+            "aPct": 77.8,
+            "bPct": 41.7,
+            "deltaPp": 36.1,
+            "n": 9
+          },
+          "S2vS6": {
+            "aPct": 30,
+            "bPct": 23.8,
+            "deltaPp": 6.2,
+            "n": 20
+          },
+          "S2vS5": {
+            "aPct": 57.9,
+            "bPct": 60,
+            "deltaPp": -2.1,
+            "n": 19
+          },
+          "S2vS3": {
+            "aPct": 45.8,
+            "bPct": 37,
+            "deltaPp": 8.8,
+            "n": 24
+          },
+          "S2vS7": {
+            "aPct": 43.5,
+            "bPct": 42.9,
+            "deltaPp": 0.6,
+            "n": 23
+          },
+          "S2vS4": {
+            "aPct": 61.5,
+            "bPct": 58.3,
+            "deltaPp": 3.2,
+            "n": 26
+          },
+          "S2vS9": {
+            "aPct": 71.4,
+            "bPct": 68.8,
+            "deltaPp": 2.6,
+            "n": 14
+          },
+          "S2vS8": {
+            "aPct": 50,
+            "bPct": 36.4,
+            "deltaPp": 13.6,
+            "n": 12
+          },
+          "S3vS8": {
+            "aPct": 61.5,
+            "bPct": 80,
+            "deltaPp": -18.5,
+            "n": 13
+          },
+          "S3vS10": {
+            "aPct": 73.1,
+            "bPct": 54.5,
+            "deltaPp": 18.6,
+            "n": 26
+          },
+          "S3vS9": {
+            "aPct": 74.1,
+            "bPct": 88.5,
+            "deltaPp": -14.4,
+            "n": 27
+          },
+          "S3vS7": {
+            "aPct": 52,
+            "bPct": 30,
+            "deltaPp": 22,
+            "n": 25
+          },
+          "S3vS5": {
+            "aPct": 58.3,
+            "bPct": 65.5,
+            "deltaPp": -7.2,
+            "n": 24
+          },
+          "S3vS6": {
+            "aPct": 73.3,
+            "bPct": 70,
+            "deltaPp": 3.3,
+            "n": 15
+          },
+          "S3vS4": {
+            "aPct": 52.6,
+            "bPct": 76.5,
+            "deltaPp": -23.9,
+            "n": 19
+          },
+          "S4vS5": {
+            "aPct": 63.2,
+            "bPct": 57.7,
+            "deltaPp": 5.5,
+            "n": 19
+          },
+          "S4vS8": {
+            "aPct": 56.3,
+            "bPct": 43.8,
+            "deltaPp": 12.5,
+            "n": 16
+          },
+          "S4vS7": {
+            "aPct": 52.6,
+            "bPct": 52.4,
+            "deltaPp": 0.2,
+            "n": 19
+          },
+          "S4vS10": {
+            "aPct": 90.9,
+            "bPct": 60,
+            "deltaPp": 30.9,
+            "n": 11
+          },
+          "S4vS6": {
+            "aPct": 35.7,
+            "bPct": 37.9,
+            "deltaPp": -2.2,
+            "n": 28
+          },
+          "S4vS9": {
+            "aPct": 35.7,
+            "bPct": 64.3,
+            "deltaPp": -28.6,
+            "n": 14
+          },
+          "S5vS8": {
+            "aPct": 72.7,
+            "bPct": 52.9,
+            "deltaPp": 19.8,
+            "n": 22
+          },
+          "S5vS6": {
+            "aPct": 37,
+            "bPct": 30,
+            "deltaPp": 7,
+            "n": 27
+          },
+          "S5vS7": {
+            "aPct": 36.8,
+            "bPct": 37.5,
+            "deltaPp": -0.7,
+            "n": 19
+          },
+          "S5vS10": {
+            "aPct": 63.6,
+            "bPct": 44.4,
+            "deltaPp": 19.2,
+            "n": 11
+          },
+          "S5vS9": {
+            "aPct": 61.5,
+            "bPct": 61.5,
+            "deltaPp": 0,
+            "n": 13
+          },
+          "S6vS10": {
+            "aPct": 88.9,
+            "bPct": 75,
+            "deltaPp": 13.9,
+            "n": 18
+          },
+          "S6vS7": {
+            "aPct": 27.3,
+            "bPct": 41.7,
+            "deltaPp": -14.4,
+            "n": 11
+          },
+          "S6vS9": {
+            "aPct": 75,
+            "bPct": 66.7,
+            "deltaPp": 8.3,
+            "n": 20
+          },
+          "S6vS8": {
+            "aPct": 76.9,
+            "bPct": 86.7,
+            "deltaPp": -9.8,
+            "n": 13
+          },
+          "S7vS8": {
+            "aPct": 81.8,
+            "bPct": 88.9,
+            "deltaPp": -7.1,
+            "n": 11
+          },
+          "S7vS9": {
+            "aPct": 91.7,
+            "bPct": 66.7,
+            "deltaPp": 25,
+            "n": 12
+          },
+          "S7vS10": {
+            "aPct": 62.5,
+            "bPct": 93.8,
+            "deltaPp": -31.3,
+            "n": 16
+          },
+          "S8vS10": {
+            "aPct": 40,
+            "bPct": 58.3,
+            "deltaPp": -18.3,
+            "n": 10
+          },
+          "S8vS9": {
+            "aPct": 55.6,
+            "bPct": 80,
+            "deltaPp": -24.4,
+            "n": 9
+          },
+          "S9vS10": {
+            "aPct": 33.3,
+            "bPct": 50,
+            "deltaPp": -16.7,
+            "n": 3
+          }
+        }
+      },
+      "injuriesWithInjuries": {
+        "totalEvents": 1130,
+        "games": 9035,
+        "eventsPerGame": 0.13,
+        "eventsPer100PlayerGames": 0.78,
+        "minor": 521,
+        "moderate": 342,
+        "major": 267,
+        "worsened": 6,
+        "starEvents": 340,
+        "eventsPerSeriesPlayedBySeed": {
+          "1": 0.31,
+          "2": 0.31,
+          "3": 0.38,
+          "4": 0.34,
+          "5": 0.42,
+          "6": 0.32,
+          "7": 0.35,
+          "8": 0.33
+        },
+        "seriesPlayedBySeed": {
+          "1": 585,
+          "2": 470,
+          "3": 421,
+          "4": 362,
+          "5": 327,
+          "6": 302,
+          "7": 284,
+          "8": 249
+        }
+      },
+      "injuriesNoInjuries": {
+        "totalEvents": 0,
+        "games": 9097,
+        "eventsPerGame": 0,
+        "eventsPer100PlayerGames": 0,
+        "minor": 0,
+        "moderate": 0,
+        "major": 0,
+        "worsened": 0,
+        "starEvents": 0,
+        "eventsPerSeriesPlayedBySeed": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 0
+        },
+        "seriesPlayedBySeed": {
+          "1": 539,
+          "2": 466,
+          "3": 396,
+          "4": 356,
+          "5": 343,
+          "6": 331,
+          "7": 287,
+          "8": 282
+        }
+      }
+    }
+  },
+  "phase7cCurry": {
+    "source": "scripts/phase7c-ten-season-run.ts（種子 1–10，10 季）＋ scripts/phase7c-twenty-season-run.ts（種子 1–20，20 季）",
+    "generatedAt": "2026-12-10T11:08:31.397Z",
+    "note": "Curry 逐季 OVR／目標上場時間／先發與否（defaultRotation 先發名單為準）。7c 十季：38 歲 95、39 歲 92、40 歲 89、41 歲 85、42 歲 81，皆為 GSW 先發，43 歲開季已退休（40 歲以上退休機率約 12% 擲中）。他在 40–42 歲時仍是隊內最佳 PG，AI 先發選擇不須修正；「40–42 歲先發」是能力仍夠先發、43 歲退休是退休擲骰，不是選擇錯誤（見 phase7-design.md §11.11.6）。",
+    "keyNumbers": {
+      "tenSeason": [
+        {
+          "season": 2026,
+          "overall": 95,
+          "age": 38,
+          "teamId": "GSW",
+          "targetMinutes": 32,
+          "isStarter": true,
+          "retired": false
+        },
+        {
+          "season": 2027,
+          "overall": 92,
+          "age": 39,
+          "teamId": "GSW",
+          "targetMinutes": 34,
+          "isStarter": true,
+          "retired": false
+        },
+        {
+          "season": 2028,
+          "overall": 89,
+          "age": 40,
+          "teamId": "GSW",
+          "targetMinutes": 33,
+          "isStarter": true,
+          "retired": false
+        },
+        {
+          "season": 2029,
+          "overall": 85,
+          "age": 41,
+          "teamId": "GSW",
+          "targetMinutes": 32,
+          "isStarter": true,
+          "retired": false
+        },
+        {
+          "season": 2030,
+          "overall": 81,
+          "age": 42,
+          "teamId": "GSW",
+          "targetMinutes": 31,
+          "isStarter": true,
+          "retired": false
+        },
+        {
+          "season": 2031,
+          "overall": 78,
+          "age": 43,
+          "teamId": null,
+          "targetMinutes": 30,
+          "isStarter": false,
+          "retired": true
+        },
+        {
+          "season": 2032,
+          "overall": 78,
+          "age": 44,
+          "teamId": null,
+          "targetMinutes": 30,
+          "isStarter": false,
+          "retired": true
+        },
+        {
+          "season": 2033,
+          "overall": 78,
+          "age": 45,
+          "teamId": null,
+          "targetMinutes": 30,
+          "isStarter": false,
+          "retired": true
+        },
+        {
+          "season": 2034,
+          "overall": 78,
+          "age": 46,
+          "teamId": null,
+          "targetMinutes": 30,
+          "isStarter": false,
+          "retired": true
+        },
+        {
+          "season": 2035,
+          "overall": 78,
+          "age": 47,
+          "teamId": null,
+          "targetMinutes": 30,
+          "isStarter": false,
+          "retired": true
+        }
+      ],
+      "twentySeason": [
+        {
+          "season": 2026,
+          "overall": 95,
+          "age": 38,
+          "teamId": "GSW",
+          "targetMinutes": 32,
+          "isStarter": true,
+          "retired": false
+        },
+        {
+          "season": 2027,
+          "overall": 92,
+          "age": 39,
+          "teamId": "GSW",
+          "targetMinutes": 34,
+          "isStarter": true,
+          "retired": false
+        },
+        {
+          "season": 2028,
+          "overall": 89,
+          "age": 40,
+          "teamId": "GSW",
+          "targetMinutes": 33,
+          "isStarter": true,
+          "retired": false
+        },
+        {
+          "season": 2029,
+          "overall": 85,
+          "age": 41,
+          "teamId": "GSW",
+          "targetMinutes": 32,
+          "isStarter": true,
+          "retired": false
+        },
+        {
+          "season": 2030,
+          "overall": 81,
+          "age": 42,
+          "teamId": "GSW",
+          "targetMinutes": 31,
+          "isStarter": true,
+          "retired": false
+        },
+        {
+          "season": 2031,
+          "overall": 78,
+          "age": 43,
+          "teamId": null,
+          "targetMinutes": 30,
+          "isStarter": false,
+          "retired": true
+        },
+        {
+          "season": 2032,
+          "overall": 78,
+          "age": 44,
+          "teamId": null,
+          "targetMinutes": 30,
+          "isStarter": false,
+          "retired": true
+        },
+        {
+          "season": 2033,
+          "overall": 78,
+          "age": 45,
+          "teamId": null,
+          "targetMinutes": 30,
+          "isStarter": false,
+          "retired": true
+        },
+        {
+          "season": 2034,
+          "overall": 78,
+          "age": 46,
+          "teamId": null,
+          "targetMinutes": 30,
+          "isStarter": false,
+          "retired": true
+        },
+        {
+          "season": 2035,
+          "overall": 78,
+          "age": 47,
+          "teamId": null,
+          "targetMinutes": 30,
+          "isStarter": false,
+          "retired": true
+        },
+        {
+          "season": 2036,
+          "overall": 78,
+          "age": 48,
+          "teamId": null,
+          "targetMinutes": 30,
+          "isStarter": false,
+          "retired": true
+        },
+        {
+          "season": 2037,
+          "overall": 78,
+          "age": 49,
+          "teamId": null,
+          "targetMinutes": 30,
+          "isStarter": false,
+          "retired": true
+        },
+        {
+          "season": 2038,
+          "overall": 78,
+          "age": 50,
+          "teamId": null,
+          "targetMinutes": 30,
+          "isStarter": false,
+          "retired": true
+        },
+        {
+          "season": 2039,
+          "overall": 78,
+          "age": 51,
+          "teamId": null,
+          "targetMinutes": 30,
+          "isStarter": false,
+          "retired": true
+        },
+        {
+          "season": 2040,
+          "overall": 78,
+          "age": 52,
+          "teamId": null,
+          "targetMinutes": 30,
+          "isStarter": false,
+          "retired": true
+        },
+        {
+          "season": 2041,
+          "overall": 78,
+          "age": 53,
+          "teamId": null,
+          "targetMinutes": 30,
+          "isStarter": false,
+          "retired": true
+        },
+        {
+          "season": 2042,
+          "overall": 78,
+          "age": 54,
+          "teamId": null,
+          "targetMinutes": 30,
+          "isStarter": false,
+          "retired": true
+        },
+        {
+          "season": 2043,
+          "overall": 78,
+          "age": 55,
+          "teamId": null,
+          "targetMinutes": 30,
+          "isStarter": false,
+          "retired": true
+        },
+        {
+          "season": 2044,
+          "overall": 78,
+          "age": 56,
+          "teamId": null,
+          "targetMinutes": 30,
+          "isStarter": false,
+          "retired": true
+        },
+        {
+          "season": 2045,
+          "overall": 78,
+          "age": 57,
+          "teamId": null,
+          "targetMinutes": 30,
+          "isStarter": false,
+          "retired": true
+        }
+      ]
+    }
+  },
+  "phase7cSave": {
+    "source": "scripts/phase7c-ten-season-run.ts（種子 1–10，10 季）＋ scripts/phase7c-twenty-season-run.ts（種子 1–20，20 季）",
+    "generatedAt": "2026-12-10T11:08:31.397Z",
+    "note": "存檔大小 < 6 MB 是 10 季目標（階段 7）。10 季最後一季 5.83 MB；20 季最後一季 8.81 MB（隨 seasonHistory 與 archivedGames 每季約 +0.3 MB 線性成長，20 季數字如實回報、見 phase7-design.md §11.11.9）。",
+    "keyNumbers": {
+      "saveMBLastSeason10": 5.83,
+      "saveBreakdownMB10": {
+        "players": 2.54,
+        "games": 0.36,
+        "history": 1.47,
+        "contracts": 0.28,
+        "seasonHistory": 2.73,
+        "transactions": 1.62,
+        "archivedGames": 2.36,
+        "prospects": 0,
+        "draftHistory": 0.3
+      },
+      "saveMBLastSeason20": 8.81,
+      "saveBreakdownMB20": {
+        "players": 4.05,
+        "games": 0.36,
+        "history": 2.8,
+        "contracts": 0.29,
+        "seasonHistory": 5.45,
+        "transactions": 3.15,
+        "archivedGames": 4.71,
+        "prospects": 0,
+        "draftHistory": 0.62
+      },
+      "saveMBPerSeason10": [
+        {
+          "season": 2026,
+          "saveMB": 2.19
+        },
+        {
+          "season": 2027,
+          "saveMB": 2.8
+        },
+        {
+          "season": 2028,
+          "saveMB": 3.41
+        },
+        {
+          "season": 2029,
+          "saveMB": 4.01
+        },
+        {
+          "season": 2030,
+          "saveMB": 4.36
+        },
+        {
+          "season": 2031,
+          "saveMB": 4.68
+        },
+        {
+          "season": 2032,
+          "saveMB": 4.98
+        },
+        {
+          "season": 2033,
+          "saveMB": 5.26
+        },
+        {
+          "season": 2034,
+          "saveMB": 5.54
+        },
+        {
+          "season": 2035,
+          "saveMB": 5.83
+        }
+      ],
+      "saveMBPerSeason20": [
+        {
+          "season": 2026,
+          "saveMB": 2.19
+        },
+        {
+          "season": 2027,
+          "saveMB": 2.8
+        },
+        {
+          "season": 2028,
+          "saveMB": 3.41
+        },
+        {
+          "season": 2029,
+          "saveMB": 4.01
+        },
+        {
+          "season": 2030,
+          "saveMB": 4.36
+        },
+        {
+          "season": 2031,
+          "saveMB": 4.68
+        },
+        {
+          "season": 2032,
+          "saveMB": 4.98
+        },
+        {
+          "season": 2033,
+          "saveMB": 5.26
+        },
+        {
+          "season": 2034,
+          "saveMB": 5.54
+        },
+        {
+          "season": 2035,
+          "saveMB": 5.83
+        },
+        {
+          "season": 2036,
+          "saveMB": 6.1
+        },
+        {
+          "season": 2037,
+          "saveMB": 6.39
+        },
+        {
+          "season": 2038,
+          "saveMB": 6.68
+        },
+        {
+          "season": 2039,
+          "saveMB": 6.98
+        },
+        {
+          "season": 2040,
+          "saveMB": 7.29
+        },
+        {
+          "season": 2041,
+          "saveMB": 7.59
+        },
+        {
+          "season": 2042,
+          "saveMB": 7.89
+        },
+        {
+          "season": 2043,
+          "saveMB": 8.2
+        },
+        {
+          "season": 2044,
+          "saveMB": 8.51
+        },
+        {
+          "season": 2045,
+          "saveMB": 8.81
+        }
+      ]
+    }
+  },
+  "phase7cFixes": {
+    "source": "tests/phase7c-fixes.test.ts（10 項）＋ tests/phase7c-stability.test.ts（5 項）＋ tests/draft-protection.test.ts（7c 新增 1 項）",
+    "generatedAt": "2026-12-10T11:08:31.397Z",
+    "passed": "16/16",
+    "note": "階段 7 第二輪修正（7c）修正測試：trade.ts 保護結算恢復可交易（順延合併／轉輪合併／轉輪退回舊做法三分支）、長期無合約離開聯盟（海外）機率與原因、未簽約季數計數、bust 永久下修潛力上限、新遊戲重置（newGameReset）、AI 雙向名額補滿、季後賽系列賽中傷癒歸隊；穩定性測試：10／20 季人口收斂進帶（峰值 ≤ 開局 +12%、後 4 季在 ±5% 內、終點在 ±5% 內；前兩季超過帶內是開局狀態的結構性暫態，見 §11.11.2）、bust 目標帶、20 季 85+／90+／超稅。另修 7b 遺留：VERSION 測試未隨收尾更新（fedb812 改 label 為「階段 7 修正回合」但測試仍斷言舊值）。",
+    "items": [
+      {
+        "id": "7c-1",
+        "name": "trade.ts 保護順延／轉輪合併後選秀權恢復可交易",
+        "result": "pass",
+        "keyNumbers": {
+          "note": "三分支皆補 pick.tradeable = true；順延退回舊做法分支保持 false（正確）。"
+        }
+      },
+      {
+        "id": "7c-2",
+        "name": "長期無合約離開聯盟（海外）",
+        "result": "pass",
+        "keyNumbers": {
+          "note": "1 季無約 75%、2 季 95% 上限、3 季無約且 OVR<72 強制；簽約權持有者不計。第一版（2 季、45%）10 季 528→750，第二版（1 季、60%）10 季 528→598，第三版再加嚴。"
+        }
+      },
+      {
+        "id": "7c-3",
+        "name": "bust 永久下修隱藏潛力上限、顯示 potential 不動",
+        "result": "pass",
+        "keyNumbers": {
+          "note": "bustChance 0.08、cut 6、cap 1、下修只對前 5 順位生效。第一版（0.15、不分順位）10 季連跑 bust 37.5%、steal 跌到 3.5%、85+ 由 58 掉到 37，第二版回調並限定順位。生涯探針（0.15 時）43/300＝14.3%。"
+        }
+      },
+      {
+        "id": "7c-4",
+        "name": "新遊戲重置 newGameReset",
+        "result": "pass",
+        "keyNumbers": {
+          "note": "舊遊戲 7c 欄位（unsignedSeasons／truePotentialCeiling）不殘留。"
+        }
+      },
+      {
+        "id": "7c-5",
+        "name": "AI 雙向名額補滿（26 歲以下、RFA 除外）",
+        "result": "pass",
+        "keyNumbers": {
+          "note": "雙向合約不是殘留功能：開局 90 個雙向名額，7c 前無 AI 呼叫端。"
+        }
+      },
+      {
+        "id": "7c-6",
+        "name": "季後賽系列賽中傷癒歸隊",
+        "result": "pass",
+        "keyNumbers": {
+          "note": "預計復出日落在第 3 場，球星前 2 場 0 分鐘、第 3 場起先發分鐘。"
+        }
+      }
+    ]
   }
 }

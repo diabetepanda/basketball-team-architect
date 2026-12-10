@@ -32,8 +32,18 @@ export function majorInjuryCount(player: Player): number {
 /**
  * 退休原因（供異動紀錄與歷史紀錄寫明；階段 7 修正回合 7b 新增——
  * 舊版只寫「宣布退休」，年輕球員退休時無從分辨是年齡、能力還是傷病）。
+ * 階段 7 第二輪修正（7c）：長期無合約離開聯盟者原因寫「離開聯盟（海外）」，
+ * 與一般退休區分（機制相同：retired=true、離開名單／市場）。
  */
 export function retirementReasonOf(player: Player): string {
+  if (
+    !player.teamId &&
+    !player.draftRights &&
+    (player.unsignedSeasons ?? 0) >= R.unsignedExitMinSeasons &&
+    player.overall < R.unsignedExitBelowOverall
+  ) {
+    return '長期無合約，離開聯盟（海外）';
+  }
   if (
     player.age < R.youngAge &&
     player.overall >= R.youngOverall &&
@@ -50,6 +60,20 @@ export function retirementReasonOf(player: Player): string {
 /** 退休機率（0–1；強制條款回傳 1）。純計算，不改球員。 */
 export function retirementProbability(player: Player): number {
   if (player.retired) return 0;
+  // 長期無合約離開聯盟（階段 7 第二輪修正 7c）：連續多季無約的低能力
+  // 自由球員離開聯盟（去海外），不適用年輕保護——連續多季無約本身就是
+  // 沒人要的證據。簽約權持有者不計（見 processRetirements 的計數規則）。
+  if (
+    !player.teamId &&
+    !player.draftRights &&
+    (player.unsignedSeasons ?? 0) >= R.unsignedExitMinSeasons &&
+    player.overall < R.unsignedExitBelowOverall
+  ) {
+    const seasons = player.unsignedSeasons ?? 0;
+    if (seasons >= R.unsignedExitForceSeasons && player.overall < R.unsignedExitForceOverall) return 1;
+    const p = R.unsignedExitBase + R.unsignedExitPerExtraSeason * (seasons - R.unsignedExitMinSeasons);
+    return Math.max(0, Math.min(R.maxProbability, p));
+  }
   // 年輕保護（階段 7 修正回合 7b）：30 歲以下且 Overall ≥70 者不退休；
   // 唯一例外是生涯重傷 ≥ severeInjuryMajorCount 次者（重傷導致嚴重退化），
   // 以 severeInjuryYoungProbability 退休（球星保護另計）。
@@ -138,6 +162,15 @@ export function processRetirements(league: League, rng: Rng): RetirementResult {
   }
   retiredSeasons.set(league, season);
   const retired: RetirementResult['retired'] = [];
+  // 階段 7 第二輪修正（7c）：結算連續未簽約季數（本季判定前先更新，
+  // 判定即以新值計）。有合約者歸 0；無合約且無簽約權者 ＋1（簽約權持有者
+  // 不計——未簽約是球隊保留決定）；已退休者不動。退休判定在合約到期處理
+  // 之前（見 offseason.startOffseason），到期球員當時仍掛隊、不會誤算。
+  for (const player of league.players) {
+    if (player.retired) continue;
+    if (player.teamId) player.unsignedSeasons = 0;
+    else if (!player.draftRights) player.unsignedSeasons = (player.unsignedSeasons ?? 0) + 1;
+  }
   for (const player of league.players) {
     if (player.retired) continue;
     const p = retirementProbability(player);
