@@ -1,0 +1,1720 @@
+{
+  "generatedAt": "2026-12-11T15:12:02.119Z",
+  "latest": true,
+  "methodology": "guided 連跑：背景模擬 2026-27（種子 1）→ 每季 12 關全部交給 AI → 開季快照 → runFullSeason（種子＝季序、AI 提案一律拒絕）→ startGuidedOffseason；與 phase9b 差異：休賽期走 guided 12 關（含季前賽/moratorium/職員挖角），開季快照在 guided opening 後量測；補位 generateCount=0",
+  "seasons": 20,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "rows": [
+    {
+      "season": 2026,
+      "seed": 1,
+      "champion": "TOR",
+      "opening": {
+        "n": 450,
+        "mean": 78.1,
+        "n85Plus": 65,
+        "n90Plus": 24,
+        "overTaxTeams": 11
+      },
+      "overTaxTeams": 11,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 35.2,
+      "demandsThisSeason": null,
+      "coreWatchCount": 2,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 2,
+      "coreDetail": [
+        {
+          "playerId": "MIL-tyler-herro",
+          "teamId": "MIL",
+          "overall": 85,
+          "age": 26,
+          "outcome": "retained",
+          "nowTeamId": "MIL"
+        },
+        {
+          "playerId": "GSW-jimmy-butler",
+          "teamId": "GSW",
+          "overall": 85,
+          "age": 37,
+          "outcome": "retained",
+          "nowTeamId": "GSW"
+        }
+      ],
+      "saveMB": 2.82,
+      "violations": [],
+      "totalPayrollM": 6363,
+      "faSigned": 197,
+      "draftSignedRound2": 30,
+      "retired": 6,
+      "notifications": [
+        "staffPoach",
+        "playerOption"
+      ]
+    },
+    {
+      "season": 2027,
+      "seed": 2,
+      "champion": "PHI",
+      "opening": {
+        "n": 450,
+        "mean": 77.8,
+        "n85Plus": 68,
+        "n90Plus": 25,
+        "overTaxTeams": 13
+      },
+      "overTaxTeams": 13,
+      "shortfallUsd": 7002918,
+      "offseasonSeconds": 46.6,
+      "demandsThisSeason": 0,
+      "coreWatchCount": 4,
+      "coreLetGoCount": 4,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 0,
+      "coreDetail": [
+        {
+          "playerId": "BKN-michael-porter-jr",
+          "teamId": "BKN",
+          "overall": 85,
+          "age": 29,
+          "outcome": "freeDeparture",
+          "nowTeamId": "LAC"
+        },
+        {
+          "playerId": "DAL-kyrie-irving",
+          "teamId": "DAL",
+          "overall": 85,
+          "age": 35,
+          "outcome": "freeDeparture",
+          "nowTeamId": "PHI"
+        },
+        {
+          "playerId": "MEM-ty-jerome",
+          "teamId": "SAC",
+          "overall": 86,
+          "age": 30,
+          "outcome": "freeDeparture",
+          "nowTeamId": "MEM"
+        },
+        {
+          "playerId": "SAC-domantas-sabonis",
+          "teamId": "MEM",
+          "overall": 85,
+          "age": 31,
+          "outcome": "freeDeparture",
+          "nowTeamId": "BOS"
+        }
+      ],
+      "saveMB": 3.56,
+      "violations": [],
+      "totalPayrollM": 6784,
+      "faSigned": 217,
+      "draftSignedRound2": 30,
+      "retired": 49,
+      "notifications": [
+        "draftTradeOffer",
+        "playerOption",
+        "playerOption",
+        "playerOption",
+        "playerOption"
+      ]
+    },
+    {
+      "season": 2028,
+      "seed": 3,
+      "champion": "ATL",
+      "opening": {
+        "n": 450,
+        "mean": 78.1,
+        "n85Plus": 73,
+        "n90Plus": 25,
+        "overTaxTeams": 15
+      },
+      "overTaxTeams": 15,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 69.5,
+      "demandsThisSeason": 0,
+      "coreWatchCount": 2,
+      "coreLetGoCount": 1,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 1,
+      "coreDetail": [
+        {
+          "playerId": "BKN-michael-porter-jr",
+          "teamId": "LAC",
+          "overall": 85,
+          "age": 30,
+          "outcome": "retained",
+          "nowTeamId": "LAC"
+        },
+        {
+          "playerId": "MEM-ty-jerome",
+          "teamId": "MEM",
+          "overall": 86,
+          "age": 31,
+          "outcome": "freeDeparture",
+          "nowTeamId": "MIA"
+        }
+      ],
+      "saveMB": 4.36,
+      "violations": [],
+      "totalPayrollM": 7584,
+      "faSigned": 255,
+      "draftSignedRound2": 28,
+      "retired": 57,
+      "notifications": [
+        "staffPoach"
+      ]
+    },
+    {
+      "season": 2029,
+      "seed": 4,
+      "champion": "OKC",
+      "opening": {
+        "n": 450,
+        "mean": 78.3,
+        "n85Plus": 79,
+        "n90Plus": 27,
+        "overTaxTeams": 19
+      },
+      "overTaxTeams": 19,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 76,
+      "demandsThisSeason": 2,
+      "coreWatchCount": 7,
+      "coreLetGoCount": 3,
+      "coreSoldCount": 1,
+      "coreRetainedCount": 3,
+      "coreDetail": [
+        {
+          "playerId": "IND-tyrese-haliburton",
+          "teamId": "IND",
+          "overall": 88,
+          "age": 29,
+          "outcome": "retained",
+          "nowTeamId": "IND"
+        },
+        {
+          "playerId": "MIA-bam-adebayo",
+          "teamId": "BOS",
+          "overall": 86,
+          "age": 32,
+          "outcome": "freeDeparture",
+          "nowTeamId": "LAL"
+        },
+        {
+          "playerId": "MIA-giannis-antetokounmpo",
+          "teamId": "MIA",
+          "overall": 92,
+          "age": 34,
+          "outcome": "sold",
+          "nowTeamId": "SAS"
+        },
+        {
+          "playerId": "MIL-tyler-herro",
+          "teamId": "MIL",
+          "overall": 88,
+          "age": 29,
+          "outcome": "retained",
+          "nowTeamId": "MIL"
+        },
+        {
+          "playerId": "MEM-ty-jerome",
+          "teamId": "MIA",
+          "overall": 85,
+          "age": 32,
+          "outcome": "freeDeparture",
+          "nowTeamId": "NYK"
+        },
+        {
+          "playerId": "NOP-zion-williamson",
+          "teamId": "NOP",
+          "overall": 89,
+          "age": 29,
+          "outcome": "retained",
+          "nowTeamId": "NOP"
+        },
+        {
+          "playerId": "NOP-trey-murphy-iii",
+          "teamId": "BKN",
+          "overall": 85,
+          "age": 29,
+          "outcome": "freeDeparture",
+          "nowTeamId": "NYK"
+        }
+      ],
+      "saveMB": 4.98,
+      "violations": [],
+      "totalPayrollM": 8037,
+      "faSigned": 245,
+      "draftSignedRound2": 30,
+      "retired": 73,
+      "notifications": [
+        "draftTradeOffer"
+      ]
+    },
+    {
+      "season": 2030,
+      "seed": 5,
+      "champion": "DET",
+      "opening": {
+        "n": 450,
+        "mean": 78.3,
+        "n85Plus": 81,
+        "n90Plus": 30,
+        "overTaxTeams": 17
+      },
+      "overTaxTeams": 17,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 73.8,
+      "demandsThisSeason": 2,
+      "coreWatchCount": 5,
+      "coreLetGoCount": 1,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 4,
+      "coreDetail": [
+        {
+          "playerId": "BOS-jayson-tatum",
+          "teamId": "BOS",
+          "overall": 93,
+          "age": 32,
+          "outcome": "retained",
+          "nowTeamId": "BOS"
+        },
+        {
+          "playerId": "NYK-karl-anthony-towns",
+          "teamId": "BOS",
+          "overall": 88,
+          "age": 34,
+          "outcome": "retained",
+          "nowTeamId": "BOS"
+        },
+        {
+          "playerId": "NYK-og-anunoby",
+          "teamId": "BOS",
+          "overall": 85,
+          "age": 33,
+          "outcome": "retained",
+          "nowTeamId": "BOS"
+        },
+        {
+          "playerId": "MEM-ty-jerome",
+          "teamId": "NYK",
+          "overall": 85,
+          "age": 33,
+          "outcome": "freeDeparture",
+          "nowTeamId": "GSW"
+        },
+        {
+          "playerId": "NOP-trey-murphy-iii",
+          "teamId": "NYK",
+          "overall": 85,
+          "age": 30,
+          "outcome": "retained",
+          "nowTeamId": "NYK"
+        }
+      ],
+      "saveMB": 5.38,
+      "violations": [],
+      "totalPayrollM": 8585,
+      "faSigned": 221,
+      "draftSignedRound2": 30,
+      "retired": 89,
+      "notifications": [
+        "staffPoach"
+      ]
+    },
+    {
+      "season": 2031,
+      "seed": 6,
+      "champion": "OKC",
+      "opening": {
+        "n": 450,
+        "mean": 78,
+        "n85Plus": 71,
+        "n90Plus": 28,
+        "overTaxTeams": 13
+      },
+      "overTaxTeams": 13,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 81.7,
+      "demandsThisSeason": 5,
+      "coreWatchCount": 0,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 0,
+      "coreDetail": [],
+      "saveMB": 5.68,
+      "violations": [],
+      "totalPayrollM": 8935,
+      "faSigned": 214,
+      "draftSignedRound2": 29,
+      "retired": 72,
+      "notifications": [
+        "staffPoach"
+      ]
+    },
+    {
+      "season": 2032,
+      "seed": 7,
+      "champion": "CHA",
+      "opening": {
+        "n": 450,
+        "mean": 77.6,
+        "n85Plus": 73,
+        "n90Plus": 27,
+        "overTaxTeams": 15
+      },
+      "overTaxTeams": 15,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 75.3,
+      "demandsThisSeason": 2,
+      "coreWatchCount": 3,
+      "coreLetGoCount": 2,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 1,
+      "coreDetail": [
+        {
+          "playerId": "IND-tyrese-haliburton",
+          "teamId": "PHX",
+          "overall": 86,
+          "age": 32,
+          "outcome": "freeDeparture",
+          "nowTeamId": "CHA"
+        },
+        {
+          "playerId": "MIL-tyler-herro",
+          "teamId": "PHX",
+          "overall": 87,
+          "age": 32,
+          "outcome": "freeDeparture",
+          "nowTeamId": "LAL"
+        },
+        {
+          "playerId": "PHX-devin-booker",
+          "teamId": "DEN",
+          "overall": 85,
+          "age": 35,
+          "outcome": "retained",
+          "nowTeamId": "DEN"
+        }
+      ],
+      "saveMB": 5.9,
+      "violations": [],
+      "totalPayrollM": 9577,
+      "faSigned": 213,
+      "draftSignedRound2": 30,
+      "retired": 68,
+      "notifications": [
+        "draftTradeOffer"
+      ]
+    },
+    {
+      "season": 2033,
+      "seed": 8,
+      "champion": "ATL",
+      "opening": {
+        "n": 450,
+        "mean": 76.7,
+        "n85Plus": 70,
+        "n90Plus": 27,
+        "overTaxTeams": 12
+      },
+      "overTaxTeams": 12,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 92.1,
+      "demandsThisSeason": 5,
+      "coreWatchCount": 1,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 1,
+      "coreDetail": [
+        {
+          "playerId": "MIL-brayden-burries",
+          "teamId": "PHX",
+          "overall": 85,
+          "age": 28,
+          "outcome": "retained",
+          "nowTeamId": "PHX"
+        }
+      ],
+      "saveMB": 6.2,
+      "violations": [],
+      "totalPayrollM": 9972,
+      "faSigned": 206,
+      "draftSignedRound2": 30,
+      "retired": 76,
+      "notifications": [
+        "staffPoach"
+      ]
+    },
+    {
+      "season": 2034,
+      "seed": 9,
+      "champion": "CHA",
+      "opening": {
+        "n": 450,
+        "mean": 76.6,
+        "n85Plus": 69,
+        "n90Plus": 24,
+        "overTaxTeams": 7
+      },
+      "overTaxTeams": 7,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 120.7,
+      "demandsThisSeason": 6,
+      "coreWatchCount": 2,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 2,
+      "coreDetail": [
+        {
+          "playerId": "CHI-noa-essengue",
+          "teamId": "DEN",
+          "overall": 86,
+          "age": 27,
+          "outcome": "retained",
+          "nowTeamId": "DEN"
+        },
+        {
+          "playerId": "MIL-brayden-burries",
+          "teamId": "PHX",
+          "overall": 86,
+          "age": 29,
+          "outcome": "retained",
+          "nowTeamId": "PHX"
+        }
+      ],
+      "saveMB": 6.5,
+      "violations": [],
+      "totalPayrollM": 10206,
+      "faSigned": 214,
+      "draftSignedRound2": 30,
+      "retired": 68,
+      "notifications": [
+        "staffPoach"
+      ]
+    },
+    {
+      "season": 2035,
+      "seed": 10,
+      "champion": "POR",
+      "opening": {
+        "n": 449,
+        "mean": 76,
+        "n85Plus": 58,
+        "n90Plus": 20,
+        "overTaxTeams": 6
+      },
+      "overTaxTeams": 6,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 131.9,
+      "demandsThisSeason": 3,
+      "coreWatchCount": 7,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 7,
+      "coreDetail": [
+        {
+          "playerId": "BKN-egor-demin",
+          "teamId": "BKN",
+          "overall": 88,
+          "age": 29,
+          "outcome": "retained",
+          "nowTeamId": "BKN"
+        },
+        {
+          "playerId": "BKN-nolan-traore",
+          "teamId": "IND",
+          "overall": 86,
+          "age": 29,
+          "outcome": "retained",
+          "nowTeamId": "IND"
+        },
+        {
+          "playerId": "CHI-caleb-wilson",
+          "teamId": "CHI",
+          "overall": 90,
+          "age": 29,
+          "outcome": "retained",
+          "nowTeamId": "CHI"
+        },
+        {
+          "playerId": "TOR-allen-graves",
+          "teamId": "MIL",
+          "overall": 85,
+          "age": 29,
+          "outcome": "retained",
+          "nowTeamId": "MIL"
+        },
+        {
+          "playerId": "SAS-dylan-harper",
+          "teamId": "MIA",
+          "overall": 91,
+          "age": 29,
+          "outcome": "retained",
+          "nowTeamId": "MIA"
+        },
+        {
+          "playerId": "SAS-carter-bryant",
+          "teamId": "NYK",
+          "overall": 86,
+          "age": 29,
+          "outcome": "retained",
+          "nowTeamId": "NYK"
+        },
+        {
+          "playerId": "UTA-ace-bailey",
+          "teamId": "SAC",
+          "overall": 91,
+          "age": 29,
+          "outcome": "retained",
+          "nowTeamId": "SAC"
+        }
+      ],
+      "saveMB": 6.79,
+      "violations": [],
+      "totalPayrollM": 10450,
+      "faSigned": 211,
+      "draftSignedRound2": 30,
+      "retired": 82,
+      "notifications": [
+        "staffPoach"
+      ]
+    },
+    {
+      "season": 2036,
+      "seed": 11,
+      "champion": "BOS",
+      "opening": {
+        "n": 450,
+        "mean": 75.6,
+        "n85Plus": 54,
+        "n90Plus": 15,
+        "overTaxTeams": 3
+      },
+      "overTaxTeams": 3,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 160.6,
+      "demandsThisSeason": 1,
+      "coreWatchCount": 4,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 4,
+      "coreDetail": [
+        {
+          "playerId": "MEM-cameron-boozer",
+          "teamId": "MEM",
+          "overall": 89,
+          "age": 29,
+          "outcome": "retained",
+          "nowTeamId": "MEM"
+        },
+        {
+          "playerId": "MIN-joan-beringer",
+          "teamId": "IND",
+          "overall": 88,
+          "age": 29,
+          "outcome": "retained",
+          "nowTeamId": "IND"
+        },
+        {
+          "playerId": "SAC-darius-acuff-jr",
+          "teamId": "SAC",
+          "overall": 91,
+          "age": 29,
+          "outcome": "retained",
+          "nowTeamId": "SAC"
+        },
+        {
+          "playerId": "p-draft-2027-braylon-mullins",
+          "teamId": "NYK",
+          "overall": 87,
+          "age": 29,
+          "outcome": "retained",
+          "nowTeamId": "NYK"
+        }
+      ],
+      "saveMB": 7.07,
+      "violations": [],
+      "totalPayrollM": 10921,
+      "faSigned": 221,
+      "draftSignedRound2": 30,
+      "retired": 63,
+      "notifications": [
+        "rfaOfferSheet"
+      ]
+    },
+    {
+      "season": 2037,
+      "seed": 12,
+      "champion": "BOS",
+      "opening": {
+        "n": 449,
+        "mean": 75.4,
+        "n85Plus": 52,
+        "n90Plus": 15,
+        "overTaxTeams": 4
+      },
+      "overTaxTeams": 4,
+      "shortfallUsd": 65801705,
+      "offseasonSeconds": 182.7,
+      "demandsThisSeason": 0,
+      "coreWatchCount": 3,
+      "coreLetGoCount": 1,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 1,
+      "coreDetail": [
+        {
+          "playerId": "NOP-jeremiah-fears",
+          "teamId": "DET",
+          "overall": 92,
+          "age": 31,
+          "outcome": "retained",
+          "nowTeamId": "DET"
+        },
+        {
+          "playerId": "NOP-derik-queen",
+          "teamId": "ATL",
+          "overall": 92,
+          "age": 32,
+          "outcome": "freeDeparture",
+          "nowTeamId": "UTA"
+        },
+        {
+          "playerId": "p-draft-2027-tyran-stokes",
+          "teamId": "BKN",
+          "overall": 88,
+          "age": 29,
+          "outcome": "retired",
+          "nowTeamId": null
+        }
+      ],
+      "saveMB": 7.41,
+      "violations": [],
+      "totalPayrollM": 11450,
+      "faSigned": 224,
+      "draftSignedRound2": 29,
+      "retired": 80,
+      "notifications": [
+        "staffPoach"
+      ]
+    },
+    {
+      "season": 2038,
+      "seed": 13,
+      "champion": "LAL",
+      "opening": {
+        "n": 449,
+        "mean": 75.2,
+        "n85Plus": 46,
+        "n90Plus": 10,
+        "overTaxTeams": 3
+      },
+      "overTaxTeams": 3,
+      "shortfallUsd": 8140609,
+      "offseasonSeconds": 213.6,
+      "demandsThisSeason": 3,
+      "coreWatchCount": 5,
+      "coreLetGoCount": 1,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 4,
+      "coreDetail": [
+        {
+          "playerId": "ATL-kingston-flemings",
+          "teamId": "MIL",
+          "overall": 86,
+          "age": 31,
+          "outcome": "freeDeparture",
+          "nowTeamId": "LAL"
+        },
+        {
+          "playerId": "CHI-caleb-wilson",
+          "teamId": "UTA",
+          "overall": 87,
+          "age": 32,
+          "outcome": "retained",
+          "nowTeamId": "UTA"
+        },
+        {
+          "playerId": "NOP-derik-queen",
+          "teamId": "UTA",
+          "overall": 91,
+          "age": 33,
+          "outcome": "retained",
+          "nowTeamId": "UTA"
+        },
+        {
+          "playerId": "SAS-carter-bryant",
+          "teamId": "POR",
+          "overall": 85,
+          "age": 32,
+          "outcome": "retained",
+          "nowTeamId": "POR"
+        },
+        {
+          "playerId": "p-draft-2028-gen-1",
+          "teamId": "NOP",
+          "overall": 88,
+          "age": 29,
+          "outcome": "retained",
+          "nowTeamId": "NOP"
+        }
+      ],
+      "saveMB": 7.78,
+      "violations": [],
+      "totalPayrollM": 11916,
+      "faSigned": 244,
+      "draftSignedRound2": 30,
+      "retired": 68,
+      "notifications": []
+    },
+    {
+      "season": 2039,
+      "seed": 14,
+      "champion": "GSW",
+      "opening": {
+        "n": 449,
+        "mean": 75.5,
+        "n85Plus": 46,
+        "n90Plus": 9,
+        "overTaxTeams": 4
+      },
+      "overTaxTeams": 4,
+      "shortfallUsd": 90193442,
+      "offseasonSeconds": 231.7,
+      "demandsThisSeason": 2,
+      "coreWatchCount": 6,
+      "coreLetGoCount": 1,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 5,
+      "coreDetail": [
+        {
+          "playerId": "MEM-cameron-boozer",
+          "teamId": "CLE",
+          "overall": 87,
+          "age": 32,
+          "outcome": "retained",
+          "nowTeamId": "CLE"
+        },
+        {
+          "playerId": "SAS-stephon-castle",
+          "teamId": "POR",
+          "overall": 88,
+          "age": 34,
+          "outcome": "retained",
+          "nowTeamId": "POR"
+        },
+        {
+          "playerId": "p-draft-2027-braylon-mullins",
+          "teamId": "HOU",
+          "overall": 85,
+          "age": 32,
+          "outcome": "retained",
+          "nowTeamId": "HOU"
+        },
+        {
+          "playerId": "p-draft-2028-gen-11",
+          "teamId": "CHI",
+          "overall": 88,
+          "age": 29,
+          "outcome": "retained",
+          "nowTeamId": "CHI"
+        },
+        {
+          "playerId": "p-draft-2028-gen-24",
+          "teamId": "PHI",
+          "overall": 85,
+          "age": 29,
+          "outcome": "retained",
+          "nowTeamId": "PHI"
+        },
+        {
+          "playerId": "p-draft-2029-gen-2",
+          "teamId": "TOR",
+          "overall": 86,
+          "age": 29,
+          "outcome": "freeDeparture",
+          "nowTeamId": "HOU"
+        }
+      ],
+      "saveMB": 8.14,
+      "violations": [],
+      "totalPayrollM": 13160,
+      "faSigned": 253,
+      "draftSignedRound2": 30,
+      "retired": 69,
+      "notifications": []
+    },
+    {
+      "season": 2040,
+      "seed": 15,
+      "champion": "IND",
+      "opening": {
+        "n": 450,
+        "mean": 75.6,
+        "n85Plus": 41,
+        "n90Plus": 7,
+        "overTaxTeams": 3
+      },
+      "overTaxTeams": 3,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 247.3,
+      "demandsThisSeason": 3,
+      "coreWatchCount": 4,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 4,
+      "coreDetail": [
+        {
+          "playerId": "p-draft-2029-gen-3",
+          "teamId": "LAC",
+          "overall": 85,
+          "age": 29,
+          "outcome": "retained",
+          "nowTeamId": "LAC"
+        },
+        {
+          "playerId": "p-draft-2029-gen-2",
+          "teamId": "HOU",
+          "overall": 85,
+          "age": 30,
+          "outcome": "retained",
+          "nowTeamId": "HOU"
+        },
+        {
+          "playerId": "p-draft-2030-gen-2",
+          "teamId": "ATL",
+          "overall": 85,
+          "age": 29,
+          "outcome": "retained",
+          "nowTeamId": "ATL"
+        },
+        {
+          "playerId": "p-draft-2030-gen-5",
+          "teamId": "NYK",
+          "overall": 88,
+          "age": 29,
+          "outcome": "retained",
+          "nowTeamId": "NYK"
+        }
+      ],
+      "saveMB": 8.44,
+      "violations": [],
+      "totalPayrollM": 13703,
+      "faSigned": 235,
+      "draftSignedRound2": 30,
+      "retired": 79,
+      "notifications": [
+        "staffPoach",
+        "rfaOfferSheet",
+        "rfaOfferSheet"
+      ]
+    },
+    {
+      "season": 2041,
+      "seed": 16,
+      "champion": "WAS",
+      "opening": {
+        "n": 449,
+        "mean": 75.3,
+        "n85Plus": 41,
+        "n90Plus": 9,
+        "overTaxTeams": 2
+      },
+      "overTaxTeams": 2,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 255.9,
+      "demandsThisSeason": 1,
+      "coreWatchCount": 3,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 3,
+      "coreDetail": [
+        {
+          "playerId": "CHA-kon-knueppel",
+          "teamId": "POR",
+          "overall": 85,
+          "age": 36,
+          "outcome": "retained",
+          "nowTeamId": "POR"
+        },
+        {
+          "playerId": "p-draft-2027-jordan-smith-jr",
+          "teamId": "POR",
+          "overall": 87,
+          "age": 33,
+          "outcome": "retained",
+          "nowTeamId": "POR"
+        },
+        {
+          "playerId": "p-draft-2030-gen-24",
+          "teamId": "PHX",
+          "overall": 85,
+          "age": 29,
+          "outcome": "retained",
+          "nowTeamId": "PHX"
+        }
+      ],
+      "saveMB": 8.74,
+      "violations": [],
+      "totalPayrollM": 14706,
+      "faSigned": 233,
+      "draftSignedRound2": 29,
+      "retired": 67,
+      "notifications": []
+    },
+    {
+      "season": 2042,
+      "seed": 17,
+      "champion": "OKC",
+      "opening": {
+        "n": 449,
+        "mean": 75.3,
+        "n85Plus": 46,
+        "n90Plus": 9,
+        "overTaxTeams": 2
+      },
+      "overTaxTeams": 2,
+      "shortfallUsd": 52667983,
+      "offseasonSeconds": 300.4,
+      "demandsThisSeason": 2,
+      "coreWatchCount": 1,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 1,
+      "coreDetail": [
+        {
+          "playerId": "p-draft-2032-gen-13",
+          "teamId": "MIN",
+          "overall": 90,
+          "age": 29,
+          "outcome": "retained",
+          "nowTeamId": "MIN"
+        }
+      ],
+      "saveMB": 9.05,
+      "violations": [],
+      "totalPayrollM": 15606,
+      "faSigned": 233,
+      "draftSignedRound2": 29,
+      "retired": 61,
+      "notifications": [
+        "staffPoach"
+      ]
+    },
+    {
+      "season": 2043,
+      "seed": 18,
+      "champion": "PHI",
+      "opening": {
+        "n": 450,
+        "mean": 75.4,
+        "n85Plus": 46,
+        "n90Plus": 10,
+        "overTaxTeams": 2
+      },
+      "overTaxTeams": 2,
+      "shortfallUsd": 21142731,
+      "offseasonSeconds": 340.3,
+      "demandsThisSeason": 1,
+      "coreWatchCount": 5,
+      "coreLetGoCount": 2,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 2,
+      "coreDetail": [
+        {
+          "playerId": "DAL-cooper-flagg",
+          "teamId": "UTA",
+          "overall": 89,
+          "age": 36,
+          "outcome": "retained",
+          "nowTeamId": "UTA"
+        },
+        {
+          "playerId": "p-draft-2027-bruce-branch-iii",
+          "teamId": "DAL",
+          "overall": 85,
+          "age": 34,
+          "outcome": "freeDeparture",
+          "nowTeamId": "GSW"
+        },
+        {
+          "playerId": "p-draft-2030-gen-3",
+          "teamId": "DET",
+          "overall": 88,
+          "age": 31,
+          "outcome": "freeDeparture",
+          "nowTeamId": "MIA"
+        },
+        {
+          "playerId": "p-draft-2032-gen-10",
+          "teamId": "DAL",
+          "overall": 85,
+          "age": 29,
+          "outcome": "retired",
+          "nowTeamId": null
+        },
+        {
+          "playerId": "p-draft-2032-gen-11",
+          "teamId": "CHA",
+          "overall": 86,
+          "age": 29,
+          "outcome": "retained",
+          "nowTeamId": "CHA"
+        }
+      ],
+      "saveMB": 9.36,
+      "violations": [],
+      "totalPayrollM": 17083,
+      "faSigned": 236,
+      "draftSignedRound2": 29,
+      "retired": 73,
+      "notifications": [
+        "staffPoach"
+      ]
+    },
+    {
+      "season": 2044,
+      "seed": 19,
+      "champion": "DEN",
+      "opening": {
+        "n": 449,
+        "mean": 75.5,
+        "n85Plus": 50,
+        "n90Plus": 12,
+        "overTaxTeams": 3
+      },
+      "overTaxTeams": 3,
+      "shortfallUsd": 25473508,
+      "offseasonSeconds": 355.8,
+      "demandsThisSeason": 2,
+      "coreWatchCount": 3,
+      "coreLetGoCount": 1,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 2,
+      "coreDetail": [
+        {
+          "playerId": "p-draft-2030-gen-3",
+          "teamId": "MIA",
+          "overall": 87,
+          "age": 32,
+          "outcome": "freeDeparture",
+          "nowTeamId": "POR"
+        },
+        {
+          "playerId": "p-draft-2032-gen-5",
+          "teamId": "GSW",
+          "overall": 93,
+          "age": 31,
+          "outcome": "retained",
+          "nowTeamId": "GSW"
+        },
+        {
+          "playerId": "p-draft-2034-gen-2",
+          "teamId": "PHX",
+          "overall": 92,
+          "age": 29,
+          "outcome": "retained",
+          "nowTeamId": "PHX"
+        }
+      ],
+      "saveMB": 9.7,
+      "violations": [],
+      "totalPayrollM": 18204,
+      "faSigned": 238,
+      "draftSignedRound2": 30,
+      "retired": 72,
+      "notifications": [
+        "staffPoach"
+      ]
+    },
+    {
+      "season": 2045,
+      "seed": 20,
+      "champion": "PHI",
+      "opening": {
+        "n": 449,
+        "mean": 75.6,
+        "n85Plus": 46,
+        "n90Plus": 13,
+        "overTaxTeams": 4
+      },
+      "overTaxTeams": 4,
+      "shortfallUsd": 9619740,
+      "offseasonSeconds": 379.6,
+      "demandsThisSeason": 0,
+      "coreWatchCount": 2,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 2,
+      "coreDetail": [
+        {
+          "playerId": "p-draft-2030-gen-3",
+          "teamId": "POR",
+          "overall": 85,
+          "age": 33,
+          "outcome": "retained",
+          "nowTeamId": "POR"
+        },
+        {
+          "playerId": "p-draft-2032-gen-13",
+          "teamId": "POR",
+          "overall": 87,
+          "age": 32,
+          "outcome": "retained",
+          "nowTeamId": "POR"
+        }
+      ],
+      "saveMB": 10.01,
+      "violations": [],
+      "totalPayrollM": 19536,
+      "faSigned": 246,
+      "draftSignedRound2": 30,
+      "retired": 63,
+      "notifications": [
+        "staffPoach",
+        "rfaOfferSheet",
+        "rfaOfferSheet"
+      ]
+    }
+  ],
+  "firstOffseasonSummaries": [
+    {
+      "step": "seasonReview",
+      "lines": [
+        "2026-27 總冠軍：多倫多暴龍（TOR），亞軍 POR",
+        "總決賽 MVP：科懷·雷納德",
+        "年度 MVP：尼古拉·約基奇",
+        "你的球隊 LAL：49 勝 33 敗，季後賽結果 conferenceFinals"
+      ],
+      "data": {
+        "championTeamId": "TOR",
+        "userRecord": {
+          "wins": 49,
+          "losses": 33
+        }
+      }
+    },
+    {
+      "step": "retirement",
+      "lines": [
+        "全聯盟退休 6 人",
+        "麥克·康利（39 歲，HOU）退休",
+        "安東尼·吉爾（34 歲，自由球員）退休",
+        "艾爾·霍弗德（41 歲，GSW）退休",
+        "梅森·普朗利（37 歲，SAC）退休",
+        "皮特·南斯（27 歲，自由球員）退休",
+        "巴巴·米勒（23 歲，自由球員）退休"
+      ],
+      "data": {
+        "retiredCount": 6,
+        "userRetired": 0
+      }
+    },
+    {
+      "step": "staff",
+      "lines": [
+        "AI 職員開除 4／聘用 4",
+        "挖角：Nicholas Nguyen → kept"
+      ],
+      "data": {
+        "aiFired": 4,
+        "aiHired": 4,
+        "poachStatus": "kept",
+        "cashCompensationTotal": 0
+      }
+    },
+    {
+      "step": "lottery",
+      "lines": [
+        "第 1 順位：IND",
+        "第 2 順位：CHI",
+        "第 3 順位：MIL",
+        "第 4 順位：MEM",
+        "第 5 順位：SAC",
+        "第 6 順位：DAL",
+        "第 7 順位：MIN",
+        "第 8 順位：NOP",
+        "第 9 順位：BKN",
+        "第 10 順位：LAC",
+        "第 11 順位：NYK",
+        "第 12 順位：BOS",
+        "第 13 順位：MIA",
+        "第 14 順位：PHX"
+      ],
+      "data": {
+        "revealedCount": 14
+      }
+    },
+    {
+      "step": "draft",
+      "lines": [
+        "選秀完成 60 順位",
+        "首輪簽約 30、次輪簽約 30、保留權利 0、落選進市場 10",
+        "選秀交易提案 0 筆"
+      ],
+      "data": {
+        "picks": 60,
+        "userPicks": [],
+        "signedRound1": 30,
+        "signedRound2": 30,
+        "rightsHeld": 0,
+        "undraftedToMarket": 10,
+        "tradeOffers": []
+      }
+    },
+    {
+      "step": "options",
+      "lines": [
+        "球員執行選項，留隊"
+      ],
+      "data": {
+        "decisions": 67
+      }
+    },
+    {
+      "step": "qualifyingOffers",
+      "lines": [
+        "自動續約／決定 242 項",
+        "進入自由市場（含 RFA）187 人"
+      ],
+      "data": {
+        "decisions": 242,
+        "released": 187,
+        "rfa": 29
+      }
+    },
+    {
+      "step": "freeAgency",
+      "lines": [
+        "自由市場簽約 197 人，你簽進 9 人",
+        "談判續約成交 0 筆"
+      ],
+      "data": {
+        "signed": 197,
+        "userSigned": 9,
+        "extensionsAccepted": 0
+      }
+    },
+    {
+      "step": "summerLeague",
+      "lines": [
+        "夏季聯賽 35 場、15 隊，球探誤差縮小"
+      ],
+      "data": {
+        "games": 35,
+        "players": 97
+      }
+    },
+    {
+      "step": "trainingCamp",
+      "lines": [
+        "戰術 fastThree，配合 99.7，化學反應 72"
+      ],
+      "data": {
+        "fitScore": 99.7,
+        "chemistry": 72
+      }
+    },
+    {
+      "step": "preseason",
+      "lines": [
+        "季前賽 70 場，你的球隊 5 勝 0 負",
+        "傷病 4 人次（傷病率為例行賽 0.2 倍）"
+      ],
+      "data": {
+        "games": 70,
+        "userWins": 5,
+        "userGames": 5,
+        "injuries": 4
+      }
+    },
+    {
+      "step": "opening",
+      "lines": [
+        "你的名單 15 人",
+        "補發 $0"
+      ],
+      "data": {
+        "userRosterCount": 15,
+        "shortfallTotal": 0,
+        "overTaxTeams": 11
+      }
+    }
+  ],
+  "popups": {
+    "expiringContract": {
+      "kind": "expiringContract",
+      "date": "2028-10-21",
+      "season": 2028,
+      "playerId": "LAL-jake-laravia",
+      "playerName": "傑克·拉拉維亞",
+      "teamId": "LAL",
+      "title": "傑克·拉拉維亞 合約即將到期",
+      "detail": "球員要求約 $11.0M／年 × 3 年；市場行情約 $12.2M／年。",
+      "pausing": true,
+      "source": "主鏈 2028-29 賽季"
+    },
+    "tradeDemand": null,
+    "minutesDemand": {
+      "kind": "minutesDemand",
+      "date": "2028-11-18",
+      "season": 2028,
+      "playerId": "LAL-quentin-grimes",
+      "playerName": "昆汀·葛萊姆斯",
+      "teamId": "LAL",
+      "title": "昆汀·葛萊姆斯 要求更多上場時間",
+      "detail": "預期約 30 分鐘，實際輪替約 18 分鐘，差距已持續 2 個檢查點。",
+      "pausing": true,
+      "source": "主鏈 2028-29 賽季"
+    }
+  },
+  "popupSearchSeeds": [],
+  "determinism": {
+    "seed": 7,
+    "hash1": "cfba6ed79ddc5f275d690b6ddfa62a46db059daeeb20edfa398534c580e3acbb",
+    "hash2": "cfba6ed79ddc5f275d690b6ddfa62a46db059daeeb20edfa398534c580e3acbb",
+    "identical": true,
+    "note": "同種子 createGuidedDynasty 背景季＋autoGuidedOffseason 兩次，每關摘要＋各隊名單＋通知 id 的 SHA-256 比對",
+    "mainChainFirstOffseasonHashNote": "b39ff65b155c60b9539978e7e573a927b22e5ebf26a55786b10cb99b3deb9ce0"
+  },
+  "aggregate": {
+    "meanOvrPerSeason": [
+      78.1,
+      77.8,
+      78.1,
+      78.3,
+      78.3,
+      78,
+      77.6,
+      76.7,
+      76.6,
+      76,
+      75.6,
+      75.4,
+      75.2,
+      75.5,
+      75.6,
+      75.3,
+      75.3,
+      75.4,
+      75.5,
+      75.6
+    ],
+    "n85PlusPerSeason": [
+      65,
+      68,
+      73,
+      79,
+      81,
+      71,
+      73,
+      70,
+      69,
+      58,
+      54,
+      52,
+      46,
+      46,
+      41,
+      41,
+      46,
+      46,
+      50,
+      46
+    ],
+    "n90PlusPerSeason": [
+      24,
+      25,
+      25,
+      27,
+      30,
+      28,
+      27,
+      27,
+      24,
+      20,
+      15,
+      15,
+      10,
+      9,
+      7,
+      9,
+      9,
+      10,
+      12,
+      13
+    ],
+    "overTaxPerSeason": [
+      11,
+      13,
+      15,
+      19,
+      17,
+      13,
+      15,
+      12,
+      7,
+      6,
+      3,
+      4,
+      3,
+      4,
+      3,
+      2,
+      2,
+      2,
+      3,
+      4
+    ],
+    "avgOverTaxTeams": 7.9,
+    "shortfallTotalUsd": 280042636,
+    "demandsPerSeason": [
+      null,
+      0,
+      0,
+      2,
+      2,
+      5,
+      2,
+      5,
+      6,
+      3,
+      1,
+      0,
+      3,
+      2,
+      3,
+      1,
+      2,
+      1,
+      2,
+      0
+    ],
+    "totalDemands": 40,
+    "coreLetGoPerSeason": [
+      {
+        "season": 2026,
+        "letGo": 0,
+        "watch": 2
+      },
+      {
+        "season": 2027,
+        "letGo": 4,
+        "watch": 4
+      },
+      {
+        "season": 2028,
+        "letGo": 1,
+        "watch": 2
+      },
+      {
+        "season": 2029,
+        "letGo": 3,
+        "watch": 7
+      },
+      {
+        "season": 2030,
+        "letGo": 1,
+        "watch": 5
+      },
+      {
+        "season": 2031,
+        "letGo": 0,
+        "watch": 0
+      },
+      {
+        "season": 2032,
+        "letGo": 2,
+        "watch": 3
+      },
+      {
+        "season": 2033,
+        "letGo": 0,
+        "watch": 1
+      },
+      {
+        "season": 2034,
+        "letGo": 0,
+        "watch": 2
+      },
+      {
+        "season": 2035,
+        "letGo": 0,
+        "watch": 7
+      },
+      {
+        "season": 2036,
+        "letGo": 0,
+        "watch": 4
+      },
+      {
+        "season": 2037,
+        "letGo": 1,
+        "watch": 3
+      },
+      {
+        "season": 2038,
+        "letGo": 1,
+        "watch": 5
+      },
+      {
+        "season": 2039,
+        "letGo": 1,
+        "watch": 6
+      },
+      {
+        "season": 2040,
+        "letGo": 0,
+        "watch": 4
+      },
+      {
+        "season": 2041,
+        "letGo": 0,
+        "watch": 3
+      },
+      {
+        "season": 2042,
+        "letGo": 0,
+        "watch": 1
+      },
+      {
+        "season": 2043,
+        "letGo": 2,
+        "watch": 5
+      },
+      {
+        "season": 2044,
+        "letGo": 1,
+        "watch": 3
+      },
+      {
+        "season": 2045,
+        "letGo": 0,
+        "watch": 2
+      }
+    ],
+    "totalCoreLetGo": 17,
+    "totalCoreWatch": 69,
+    "coreFreeDepartureRate": 24.6,
+    "avgOffseasonSeconds": 173.5,
+    "saveMBPerSeason": [
+      {
+        "season": 2026,
+        "saveMB": 2.82
+      },
+      {
+        "season": 2027,
+        "saveMB": 3.56
+      },
+      {
+        "season": 2028,
+        "saveMB": 4.36
+      },
+      {
+        "season": 2029,
+        "saveMB": 4.98
+      },
+      {
+        "season": 2030,
+        "saveMB": 5.38
+      },
+      {
+        "season": 2031,
+        "saveMB": 5.68
+      },
+      {
+        "season": 2032,
+        "saveMB": 5.9
+      },
+      {
+        "season": 2033,
+        "saveMB": 6.2
+      },
+      {
+        "season": 2034,
+        "saveMB": 6.5
+      },
+      {
+        "season": 2035,
+        "saveMB": 6.79
+      },
+      {
+        "season": 2036,
+        "saveMB": 7.07
+      },
+      {
+        "season": 2037,
+        "saveMB": 7.41
+      },
+      {
+        "season": 2038,
+        "saveMB": 7.78
+      },
+      {
+        "season": 2039,
+        "saveMB": 8.14
+      },
+      {
+        "season": 2040,
+        "saveMB": 8.44
+      },
+      {
+        "season": 2041,
+        "saveMB": 8.74
+      },
+      {
+        "season": 2042,
+        "saveMB": 9.05
+      },
+      {
+        "season": 2043,
+        "saveMB": 9.36
+      },
+      {
+        "season": 2044,
+        "saveMB": 9.7
+      },
+      {
+        "season": 2045,
+        "saveMB": 10.01
+      }
+    ],
+    "totalViolations": 0
+  },
+  "targets": {
+    "meanOvrMin": 75.2,
+    "meanOvrMax": 78.3,
+    "n85PlusMin": 41,
+    "n85PlusMax": 81,
+    "n90PlusMin": 7,
+    "n90PlusMax": 30,
+    "overTaxAvg": 7.9,
+    "shortfallTotalUsd": 280042636,
+    "finalSaveMB": 10.01
+  },
+  "totalSeconds": 4497.9
+}

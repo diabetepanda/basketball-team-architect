@@ -142,7 +142,9 @@ export function retirePlayer(league: League, player: Player, reason?: string): v
   });
 }
 
-// 模組層已判定賽季（WeakMap，不進存檔；同一賽季重複呼叫為空操作）。
+// 模組層已判定賽季（WeakMap；同一賽季重複呼叫為空操作）。
+// 階段 9B：另寫入 League 上的 retirementSettledSeason 進存檔——
+// 引導式休賽期讀檔後不得重抽退休判定（WeakMap 讀檔即消失）。
 const retiredSeasons = new WeakMap<League, number>();
 
 export interface RetirementResult {
@@ -156,10 +158,13 @@ export interface RetirementResult {
  */
 export function processRetirements(league: League, rng: Rng): RetirementResult {
   const season = league.currentSeason;
-  if (retiredSeasons.get(league) === season) {
+  const rec = league as unknown as Record<string, unknown>;
+  if (retiredSeasons.get(league) === season || rec.retirementSettledSeason === season) {
+    retiredSeasons.set(league, season);
     return { season, retired: [] };
   }
   retiredSeasons.set(league, season);
+  rec.retirementSettledSeason = season;
   const retired: RetirementResult['retired'] = [];
   // 階段 7 第二輪修正（7c）：結算連續未簽約季數（本季判定前先更新，
   // 判定即以新值計）。有合約者歸 0；無合約且無簽約權者 ＋1（簽約權持有者

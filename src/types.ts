@@ -924,6 +924,285 @@ export interface HistoryRecord {
   teamId: string | null; playerId: string | null;
 }
 
+
+// ------------------------------------------------------------------ 引導式王朝／休賽期（階段 9B，見 src/lib/guided.ts）
+
+/** 引導式休賽期 12 關（順序固定，不可跳關）。 */
+export type GuidedStepId =
+  | 'seasonReview' | 'retirement' | 'staff' | 'lottery' | 'draft' | 'options'
+  | 'qualifyingOffers' | 'freeAgency' | 'summerLeague' | 'trainingCamp'
+  | 'preseason' | 'opening';
+
+/** 王朝存檔後設資料（多王朝由 UI storage 以 id 分開保存；邏輯層只提供
+ * 建立／更新／驗證／萃取，互不影響靠每份存檔各自的 League 物件）。 */
+export interface DynastySaveMeta {
+  id: string;
+  name: string;
+  userTeamId: string;
+  seed: number;
+  createdAt: string;
+  updatedAt: string;
+  /** 目前賽季開季年（例：2027＝2027-28）。 */
+  currentSeason: number;
+  /** 玩家隊最近完成賽季戰績（無完成賽季時 null）。 */
+  record: { wins: number; losses: number; season: number } | null;
+  /** 目前引導步驟（無進行中休賽期時 null）。 */
+  step: GuidedStepId | 'done' | null;
+  /** 存檔格式版本（與 League.version 對齊）。 */
+  version: number;
+  /** 鐵人模式：決策與隨機結果一經寫入存檔不可重抽（guided 全程皆然，
+   * 鐵人旗標供 UI 鎖定讀檔／重開入口）。 */
+  ironman: boolean;
+  /** 職員挖角等現金補償累計入帳（USD，不計薪資帽）。 */
+  cashCompensationTotal?: number;
+}
+
+/** 引導通知（只有玩家相關事件入列：AI 交易提案、職員挖角、RFA 出價、
+ * 玩家出價的自由球員簽別隊、球員選項結果；AI 對 AI 行為不通知）。 */
+export interface GuidedNotification {
+  id: string;
+  kind: 'aiTradeProposal' | 'staffPoach' | 'rfaOfferSheet' | 'freeAgentSignedElsewhere'
+    | 'playerOption' | 'draftTradeOffer' | 'info';
+  date: string;
+  title: string;
+  detail: string;
+  playerId: string | null;
+  teamId: string | null;
+  staffId?: string | null;
+  read: boolean;
+}
+
+/** 每一關的完成摘要（供 UI 顯示與校準量測；lines 為繁中短句）。 */
+export interface GuidedStepSummary {
+  step: GuidedStepId;
+  title: string;
+  lines: string[];
+  /** 結構化數字（校準／UI 表格用；皆可序列化）。 */
+  data: Record<string, unknown>;
+  completedAt: string;
+  /** 本關是否由 AI 代行（autoGuidedStep）。 */
+  auto: boolean;
+}
+
+/** 別隊挖角玩家職員的確定性出價（結果進存檔，不可重抽）。 */
+export interface StaffPoachOffer {
+  id: string;
+  staffId: string;
+  staffName: string;
+  role: StaffRole;
+  fromTeamId: string;
+  currentSalary: number;
+  offeredSalary: number;
+  offeredYears: number;
+  /** 放人時挖角隊支付的現金補償。 */
+  compensation: number;
+  status: 'pending' | 'kept' | 'released';
+  resolvedSalary?: number;
+}
+
+/** AI 主動向玩家提出的選秀順位交易（payload 進存檔，可接受／拒絕）。 */
+export interface DraftTradeOffer {
+  id: string;
+  fromTeamId: string;
+  proposal: TradeProposal;
+  explanation: string;
+  status: 'pending' | 'accepted' | 'rejected' | 'expired';
+}
+
+/** 統一談判 session（續約／提前續約／自由球員共用，進存檔不重抽）。 */
+export interface GuidedNegotiationSession {
+  id: string;
+  kind: 'extension' | 'earlyExtension' | 'freeAgency';
+  playerId: string;
+  teamId: string;
+  seasonYear: number;
+  /** 球員預期年薪（均薪）與年限。 */
+  askingAvg: number;
+  askingYears: number;
+  factors: string[];
+  /** 財務長等級與估計誤差（百分點）；estimateOffsetPp 為 session 固定偏移，
+   * 估計值＝真實機率＋偏移（夾在 ±誤差內），不洩漏實際隨機結果。 */
+  cfoGrade: StaffGrade;
+  estimateErrorPp: number;
+  estimateOffsetPp: number;
+  roundsLeft: number;
+  status: 'open' | 'countered' | 'accepted' | 'broken' | 'signed';
+  /** 球員還價（只還一次）；null＝尚未還價。 */
+  counter: { years: number; avgAnnual: number; playerOption: boolean; teamOption: boolean; noTradeClause: boolean } | null;
+  /** 每次出價的紀錄（機率與隨機結果皆寫入存檔，讀檔不重抽）。 */
+  offers: Array<{
+    years: number; avgAnnual: number; annualSalaries: number[];
+    playerOption: boolean; teamOption: boolean; noTradeClause: boolean;
+    exception: string; acceptProbability: number; roll: number; accepted: boolean; date: string;
+  }>;
+  cooldownUntil: string | null;
+  /** moratorium 期間談成的口頭協議（7/6 起自動正式簽約）。 */
+  pendingAgreement: {
+    years: number; annualSalaries: number[]; exception: string;
+    playerOption: boolean; teamOption: boolean; noTradeClause: boolean;
+  } | null;
+  createdDate: string;
+  updatedDate: string;
+}
+
+/** 季前賽單場結果（獨立保存，不進例行賽／生涯數據）。 */
+export interface PreseasonGameResult {
+  id: string;
+  date: string;
+  homeTeamId: string;
+  awayTeamId: string;
+  homeScore: number;
+  awayScore: number;
+}
+
+/** 季前賽個人數據行（獨立保存）。 */
+export interface PreseasonPlayerLine {
+  playerId: string;
+  teamId: string;
+  games: number;
+  minutes: number;
+  points: number;
+  rebounds: number;
+  assists: number;
+}
+
+/** offseason WeakMap 狀態的可序列化形狀（guided 同步進存檔用）。 */
+export interface SerializedOffseasonState {
+  seasonYear: number;
+  started: boolean;
+  contractsDone: boolean;
+  freeAgencyDone: boolean;
+  generatedCount: number;
+  pending: Array<{ kind: string; playerId: string; teamId: string; description: string }>;
+  released: Array<{ playerId: string; prevTeamId: string | null; prevSalary: number | null; isRfa: boolean; qualifyingOffer: number | null; renounced?: boolean }>;
+  expiringResult: unknown;
+  log: string[];
+  preGrowthOverall: Record<string, number> | null;
+}
+
+/** freeAgency WeakMap 狀態的可序列化形狀（與 FreeAgencyState 同構）。 */
+export interface SerializedFreeAgencyState {
+  seasonYear: number;
+  startDate: string;
+  dayIndex: number;
+  maxDays: number;
+  closed: boolean;
+  difficulty: 'normal' | 'hard';
+  players: Record<string, {
+    playerId: string; prevTeamId: string | null; prevSalary: number | null;
+    askingSalary: number; askingYears: number; originalAsking: number;
+    decisionDay: number; decided: boolean; signedTeamId: string | null;
+    retries: number; isRfa: boolean;
+  }>;
+  offers: Record<string, Array<{
+    playerId: string; teamId: string; years: number; annualSalaries: number[];
+    exception: string; playerOption?: boolean; teamOption?: boolean; dpeId?: string;
+    dayIndex: number; date: string; avgAnnual: number;
+  }>>;
+  rfa: Record<string, {
+    playerId: string; originalTeamId: string; qualifyingOffer: number;
+    offerSheet: SerializedFreeAgencyState['offers'][string][number] | null;
+    matched: boolean | null; matchDeadlineDay: number;
+  }>;
+}
+
+/** negotiation WeakMap 狀態的可序列化形狀。 */
+export interface SerializedNegotiationState {
+  seasonYear: number;
+  cooldownUntil: Record<string, string>;
+  tenDayCounts: Record<string, number>;
+  extensionFailures: Record<string, number>;
+}
+
+/** 引導式休賽期完整狀態（League.guidedOffseason，進存檔）。 */
+export interface GuidedOffseasonState {
+  version: 1;
+  /** 即將開始的賽季開季年（例：2027 休賽期 → 2027-28）。 */
+  seasonYear: number;
+  /** 剛結束的賽季開季年。 */
+  completedSeason: number;
+  currentStep: GuidedStepId | 'done';
+  completedSteps: GuidedStepId[];
+  stepSummaries: Partial<Record<GuidedStepId, GuidedStepSummary>>;
+  /** 最近一次計算的待辦（guidedStepView 會即時重算並寫回）。 */
+  pendingRequirements: string[];
+  notifications: GuidedNotification[];
+  history: Array<{ seasonYear: number; step: GuidedStepId | 'dynasty'; action: string; detail: string; date: string }>;
+  timing: { startedAt: string; updatedAt: string; stepStartedAt: string };
+  /** 隨機動作計數器：每次隨機結果先寫入狀態再回傳，讀檔後計數延續不重抽。 */
+  rngCounter: number;
+  /** 各子系統結算旗標（冪等：重入／讀檔不重複結算）。 */
+  settled: Record<string, boolean>;
+  review?: {
+    championTeamId: string | null;
+    runnerUpTeamId: string | null;
+    fmvpPlayerId: string | null;
+    userRecord: { wins: number; losses: number } | null;
+    userPlayoffResult: string | null;
+    awards: Array<{ type: string; playerId: string | null; teamId: string | null }>;
+    lines: string[];
+  };
+  retirement?: {
+    retired: Array<{ playerId: string; name: string; teamId: string | null; age: number; overall: number; reason: string; isUserTeam: boolean }>;
+    growthChanged: number;
+  };
+  staff?: {
+    marketCount: number;
+    aiFired: number;
+    aiHired: number;
+    promoted: number;
+    demoted: number;
+    poachOffers: StaffPoachOffer[];
+    userActions: string[];
+  };
+  draft?: {
+    aiDraftDayTrades: number;
+    tradeOffers: DraftTradeOffer[];
+    signedRound1: number;
+    signedRound2: number;
+    rightsHeld: number;
+    undraftedToMarket: number;
+    userPicks: Array<{ pick: number; prospectId: string; name: string }>;
+  };
+  options?: { decisions: Array<{ playerId: string; teamId: string; action: string; detail: string }> };
+  qualifyingOffers?: { decisions: Array<{ playerId: string; teamId: string; action: string; detail: string }> };
+  freeAgency?: {
+    startDate: string;
+    moratoriumEndDate: string;
+    signingOpensDate: string;
+    dayIndex: number;
+    closed: boolean;
+    signedCount: number;
+    /** 玩家曾出價的球員（簽別隊時通知用）。 */
+    userTargetPlayerIds: string[];
+  };
+  summerLeague?: { lines: SummerLeagueLine[]; gamesPlayed: number; teamsPlayed: number };
+  trainingCamp?: {
+    userStarters: string[];
+    userTargetMinutes: Record<string, number>;
+    tacticsStyle: string | null;
+    fitScore: number | null;
+    chemistry: number | null;
+  };
+  preseason?: {
+    games: PreseasonGameResult[];
+    stats: PreseasonPlayerLine[];
+    injuries: Array<{ playerId: string; teamId: string; injuryName: string; severity: string; expectedReturnOn: string | null }>;
+    userStarMinutesCap: number;
+  };
+  opening?: {
+    checks: string[];
+    filled: Array<{ teamId: string; playerId: string }>;
+    trimmed: Array<{ teamId: string; playerId: string }>;
+    shortfallTotal: number;
+  };
+  negotiationSessions: Record<string, GuidedNegotiationSession>;
+  /** WeakMap 狀態同步（guided 使用時必須進存檔並能 restore）。 */
+  offseasonState: SerializedOffseasonState | null;
+  freeAgencyState: SerializedFreeAgencyState | null;
+  negotiationState: SerializedNegotiationState | null;
+}
+
 // ------------------------------------------------------------------ 聯盟 / 存檔
 export interface League {
   id: string; name: string;
@@ -1013,6 +1292,13 @@ export interface League {
   coreExtensionLog?: CoreExtensionRecord[];
   /** 要求上場時間偵測的連續檢查計數（key = playerId）。 */
   minutesDemandWatch?: Record<string, { season: number; count: number; lastCheckDate: string }>;
+  // ---- 階段 9B 新增（引導式王朝／休賽期，見 src/lib/guided.ts）----
+  /** 王朝存檔後設資料（多王朝由 UI 以 id 分開保存）。 */
+  dynasty?: DynastySaveMeta;
+  /** 進行中的引導式休賽期狀態（12 關狀態機，進存檔不重抽）。 */
+  guidedOffseason?: GuidedOffseasonState | null;
+  /** 歷屆引導式休賽期摘要（每季一筆，開季完成時歸檔）。 */
+  guidedHistory?: Array<{ seasonYear: number; summaries: Partial<Record<GuidedStepId, GuidedStepSummary>> }>;
 }
 
 /** 樂透參賽隊伍（階段 6 第二波，見 src/lib/lottery.ts）：

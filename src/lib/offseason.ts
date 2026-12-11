@@ -27,7 +27,7 @@
  * 狀態存在模組層 WeakMap，不進 league 存檔。
  */
 import { BALANCE } from '../config.ts';
-import type { Contract, League, Player, Team } from '../types.ts';
+import type { Contract, League, Player, SerializedOffseasonState, Team } from '../types.ts';
 import type { Rng } from './rng.ts';
 import { createRng, hashSeed } from './rng.ts';
 import { rolloverSeason } from './rollover.ts';
@@ -207,10 +207,16 @@ export function isRfaEligible(player: Player, seasonYear: number): boolean {
   return yearsOfService(player, seasonYear) <= 3;
 }
 
-function playerOptsOut(league: League, player: Player, contract: Contract): boolean {
+function playerOptsOut(
+  league: League, player: Player, contract: Contract, moraleAware = false,
+): boolean {
   // 球員跳出：市場價值高於目前年薪 5% 以上就跳出（去市場拿更大的約）。
+  // 階段 9B 引導式玩家隊球員選項另看士氣：士氣低落（<50）門檻降至
+  // 市場 ≥ 年薪 98% 即跳出想換環境；士氣高昂（≥80）門檻升至 110% 才跳。
   const market = expectedSalary(player, league.currentSeason);
-  return market > contractCurrentSalary(contract) * 1.05;
+  const morale = typeof player.morale === 'number' ? player.morale : 70;
+  const threshold = moraleAware ? (morale < 50 ? 0.98 : morale >= 80 ? 1.1 : 1.05) : 1.05;
+  return market > contractCurrentSalary(contract) * threshold;
 }
 
 function teamPicksUpOption(league: League, player: Player, contract: Contract): boolean {
@@ -269,8 +275,16 @@ function releaseToFreeAgency(
 export function processExpiringContracts(
   league: League,
   rng: Rng,
-  opts: { autoUserTeam?: boolean } = {},
+  opts: {
+    autoUserTeam?: boolean;
+    /** 階段 9B 引導式拆關：'options' 只處理選項（新秀選項＋球員／球隊選項）、
+     * 'expiring' 只處理到期（續約／QO／放棄）；預設 'all' 為舊行為。 */
+    scope?: 'all' | 'options' | 'expiring';
+    /** 階段 9B：玩家隊球員選項由球員依市場決定（不列 pending），結果回傳通知。 */
+    autoPlayerOptions?: boolean;
+  } = {},
 ): ProcessExpiringResult {
+  const scope = opts.scope ?? 'all';
   const state = getOrCreateState(league);
   const result: ProcessExpiringResult = { decisions: [], newFreeAgents: [], pending: [] };
   const expiredIds = new Set((league.expiredContracts ?? []).map((e) => e.playerId));
@@ -291,7 +305,7 @@ export function processExpiringContracts(
     // 第 3 年選項（yearsRemaining===2）與第 4 年選項（yearsRemaining===1）皆在此處理；
     // 通用分支只認 yearsRemaining===2，第 4 年選項若落到到期分支會被誤當到期合約續約／放棄。
     const rookieDue = rookieOptionDue(contract);
-    if (rookieDue) {
+    if (rookieDue && scope !== 'expiring') {
       const yearLabel = rookieDue === 'year3' ? '3' : '4';
       if (isUserTeam) {
         const pending: PendingDecision = {
@@ -311,10 +325,14 @@ export function processExpiringContracts(
       continue;
     }
 
+    // 新秀選項在 scope='expiring' 時跳過（已於 options 關處理；第 4 年選項
+    // yearsRemaining===1 不得落入到期分支誤處理）。
+    if (rookieDue && scope === 'expiring') continue;
     // ---- 選項（yearsRemaining === 2，選項年是下個賽季）----
     if (years === 2 && (contract.playerOption || contract.teamOption)) {
+      if (scope === 'expiring') continue;
       if (contract.playerOption) {
-        if (isUserTeam) {
+        if (isUserTeam && !opts.autoPlayerOptions) {
           const pending: PendingDecision = {
             kind: 'playerOption', playerId: player.id, teamId,
             description: `${displayName(player)}的球員選項：執行（留隊打最後一年，年薪 $${contractCurrentSalary(contract).toLocaleString('en-US')}）或跳出成為自由球員`,
@@ -323,7 +341,7 @@ export function processExpiringContracts(
           state.pending.push(pending);
           continue;
         }
-        if (playerOptsOut(league, player, contract)) {
+        if (playerOptsOut(league, player, contract, isUserTeam && opts.autoPlayerOptions === true)) {
           releaseToFreeAgency(league, player, contract, result, `${displayName(player)}跳出球員選項，成為自由球員`, 'optOut');
         } else {
           result.decisions.push({ playerId: player.id, teamId, action: 'optIn', detail: '球員執行選項，留隊' });
@@ -350,6 +368,7 @@ export function processExpiringContracts(
     }
 
     // ---- 到期（yearsRemaining === 1，或殘留的 expiredContracts）----
+    if (scope === 'options') continue;
     const isExpiring = years === 1 || (years === 0 && expiredIds.has(player.id));
     if (!isExpiring) continue;
     if (isUserTeam) {
@@ -448,8 +467,20 @@ export function processExpiringContracts(
     releaseToFreeAgency(league, player, contract, result, `${displayName(player)}合約到期，未獲續約，成為自由球員`);
   }
 
-  state.contractsDone = result.pending.length === 0;
-  state.expiringResult = result;
+  if (scope === 'all') {
+    state.contractsDone = result.pending.length === 0;
+    state.expiringResult = result;
+  } else {
+    // 引導式拆關：兩關結果合併保存，pending 以累計狀態為準。
+    state.contractsDone = state.pending.length === 0;
+    if (state.expiringResult) {
+      state.expiringResult.decisions.push(...result.decisions);
+      state.expiringResult.newFreeAgents.push(...result.newFreeAgents);
+      state.expiringResult.pending = [...state.pending];
+    } else {
+      state.expiringResult = result;
+    }
+  }
   for (const f of result.newFreeAgents) {
     if (!state.released.some((r) => r.playerId === f.playerId)) state.released.push({ ...f });
   }
@@ -1776,6 +1807,43 @@ export function getOffseasonProgress(league: League): { contractsDone: boolean; 
 }
 
 /** 供測試：重設模組狀態（測試間隔離用）。 */
+/** 階段 9B：休賽期狀態序列化（guided 同步進 League 存檔，讀檔不重抽）。 */
+export function exportOffseasonState(league: League): SerializedOffseasonState | null {
+  const s = states.get(league);
+  if (!s) return null;
+  return {
+    seasonYear: s.seasonYear,
+    started: s.started,
+    contractsDone: s.contractsDone,
+    freeAgencyDone: s.freeAgencyDone,
+    generatedCount: s.generatedCount,
+    pending: structuredClone(s.pending),
+    released: structuredClone(s.released),
+    expiringResult: s.expiringResult ? structuredClone(s.expiringResult) : null,
+    log: [...s.log],
+    preGrowthOverall: s.preGrowthOverall ? Object.fromEntries(s.preGrowthOverall) : null,
+  };
+}
+
+/** 階段 9B：由存檔還原休賽期狀態（覆寫 WeakMap）。 */
+export function restoreOffseasonState(league: League, data: SerializedOffseasonState | null): void {
+  if (!data) { states.delete(league); return; }
+  states.set(league, {
+    seasonYear: data.seasonYear,
+    started: data.started,
+    contractsDone: data.contractsDone,
+    freeAgencyDone: data.freeAgencyDone,
+    generatedCount: data.generatedCount,
+    pending: structuredClone(data.pending ?? []) as PendingDecision[],
+    released: structuredClone(data.released ?? []),
+    expiringResult: data.expiringResult
+      ? (structuredClone(data.expiringResult) as ProcessExpiringResult) : null,
+    log: [...(data.log ?? [])],
+    preGrowthOverall: data.preGrowthOverall
+      ? new Map(Object.entries(data.preGrowthOverall)) : null,
+  });
+}
+
 export function __clearOffseasonStateForTests(league: League): void {
   states.delete(league);
 }

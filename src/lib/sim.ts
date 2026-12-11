@@ -325,6 +325,8 @@ export function simulateGame(
     /** 階段 7：帶傷上陣的能力打折（playerId → 扣減點數，見 injuries.ts
      * playThroughPenalty；只影響表現能力值，不影響 durability）。 */
     playThrough?: Record<string, number>;
+    /** 階段 9B 季前賽：傷病率乘數（預設 1，例行賽平衡不變）。 */
+    injuryRateMultiplier?: number;
   },
 ): SimResult {
   const includePbp = opts?.includePlayByPlay ?? false;
@@ -394,6 +396,7 @@ export function simulateGame(
             // 階段 8：訓練員加成（受傷機率／復原天數）。
             trainerInjuryFactor: team.input.trainerInjuryFactor,
             trainerRecoveryFactor: team.input.trainerRecoveryFactor,
+            rateMultiplier: opts?.injuryRateMultiplier,
           },
           injuryRng,
         );

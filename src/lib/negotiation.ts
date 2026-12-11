@@ -13,7 +13,7 @@
  * - 談判狀態（冷卻期、10 天合約次數）存在模組層 WeakMap，不進 league 存檔。
  */
 import { BALANCE } from '../config.ts';
-import type { Contract, League, Player } from '../types.ts';
+import type { Contract, League, Player, SerializedNegotiationState } from '../types.ts';
 import {
   maxSalary,
   minimumSalaryForSeason,
@@ -500,6 +500,42 @@ export function signTenDayContract(
 }
 
 /** 供測試：重設模組狀態（測試間隔離用）。 */
+/** 階段 9B：由外部（guided 談判談崩）設定冷卻到期日。 */
+export function setNegotiationCooldown(league: League, playerId: string, untilDate: string): void {
+  getState(league).cooldownUntil.set(playerId, untilDate);
+}
+
+/** 階段 9B：記錄一次談判破裂（要價隨破裂次數上升，同 negotiateExtension）。 */
+export function recordNegotiationFailure(league: League, playerId: string): number {
+  const state = getState(league);
+  const n = (state.extensionFailures.get(playerId) ?? 0) + 1;
+  state.extensionFailures.set(playerId, n);
+  return n;
+}
+
+/** 階段 9B：談判狀態序列化（guided 同步進 League 存檔）。 */
+export function exportNegotiationState(league: League): SerializedNegotiationState | null {
+  const s = states.get(league);
+  if (!s) return null;
+  return {
+    seasonYear: s.seasonYear,
+    cooldownUntil: Object.fromEntries(s.cooldownUntil),
+    tenDayCounts: Object.fromEntries(s.tenDayCounts),
+    extensionFailures: Object.fromEntries(s.extensionFailures),
+  };
+}
+
+/** 階段 9B：由存檔還原談判狀態（覆寫 WeakMap）。 */
+export function restoreNegotiationState(league: League, data: SerializedNegotiationState | null): void {
+  if (!data) { states.delete(league); return; }
+  states.set(league, {
+    seasonYear: data.seasonYear,
+    cooldownUntil: new Map(Object.entries(data.cooldownUntil ?? {})),
+    tenDayCounts: new Map(Object.entries(data.tenDayCounts ?? {})),
+    extensionFailures: new Map(Object.entries(data.extensionFailures ?? {})),
+  });
+}
+
 export function __clearNegotiationStateForTests(league: League): void {
   states.delete(league);
 }

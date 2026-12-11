@@ -71,6 +71,9 @@ export interface InjuryRollContext {
    * 未傳時為 1.0（中性，舊測試不受影響）。 */
   trainerInjuryFactor?: number;
   trainerRecoveryFactor?: number;
+  /** 階段 9B 季前賽：整體傷病率乘數（預設 1＝例行賽口徑，不改平衡；
+   * 季前賽傳 BALANCE.guided.preseasonInjuryRateMultiplier）。 */
+  rateMultiplier?: number;
 }
 
 /** 比賽中受傷事件（sim.ts 回傳、season.ts 收集、流程層套用到聯盟）。 */
@@ -198,6 +201,7 @@ export function injuryProbability(player: Player, ctx: InjuryRollContext): numbe
   p *= trainingFactorFor(player, ctx);
   // 階段 8：訓練員加成（受傷機率乘數；未傳時為 1.0）。
   if (typeof ctx.trainerInjuryFactor === 'number') p *= ctx.trainerInjuryFactor;
+  if (typeof ctx.rateMultiplier === 'number') p *= ctx.rateMultiplier;
   return clamp(p, 0, 0.25);
 }
 

@@ -15,10 +15,10 @@
 export const VERSION = {
   phase: '階段 9',
   phaseNumber: 9,
-  round: '修正回合',
+  round: 'B',
   /** 介面顯示用的完整階段文字，例：「階段 5 修正回合」。 */
-  label: '階段 9 修正回合',
-  baseCommit: '68ad77e',
+  label: '階段 9B：引導式開局與休賽期流程',
+  baseCommit: 'a64620d',
   updated: '2026-12-11',
 } as const;
 
@@ -2015,8 +2015,58 @@ export const BALANCE = {
     /** 首頁儀表板最近重要事件筆數。 */
     dashboardRecentCount: 8,
   },
+  // ---- 引導式王朝／休賽期（階段 9B，見 src/lib/guided.ts）----
+  guided: {
+    /** 自由市場日期：7/1 開市談判，7/6 起才能正式簽約（moratorium 天數，
+     * dayIndex 0＝7/1，dayIndex >= 本值＝7/6 起可簽）。 */
+    faMoratoriumDays: 5,
+    /** 自由市場總天數（與既有 runFreeAgency 預設一致，不改平衡）。 */
+    faMarketDays: 30,
+    /** 職員挖角：每休賽期別隊挖角玩家職員的機率（確定性種子抽，結果進存檔）。 */
+    staffPoachChance: 0.55,
+    /** 挖角出價年薪＝現年薪 ×（1＋本值）；玩家加薪留人須至少匹配此年薪。 */
+    staffPoachRaisePct: 0.15,
+    /** 放人補償：挖角隊支付現年薪 × 本值的現金補償（入帳紀錄，不計薪資帽）。 */
+    staffPoachCompensationPct: 0.25,
+    /** 職員續約年限上限（年）與單次加薪上限比例。 */
+    staffExtensionMaxYears: 4,
+    staffExtensionMaxRaisePct: 0.5,
+    /** 選秀日 AI 主動向玩家提出順位交易的機率與每屆上限（防洗版）。 */
+    draftTradeOfferChance: 0.6,
+    draftTradeOfferMax: 2,
+    /** 季前賽：每隊 4–5 場；傷病率乘數（相對例行賽，不改例行賽平衡）、
+     * 化學反應小幅上升（點）、主力預設分鐘上限。 */
+    preseasonInjuryRateMultiplier: 0.2,
+    preseasonChemistryGain: 1.5,
+    preseasonStarMinutesCapDefault: 24,
+    preseasonStarOverall: 82,
+    /** 訓練營化學反應小幅上升（點，auto 與手動完成皆同）。 */
+    trainingCampChemistryGain: 1,
+    /** 談判（續約／提前續約／自由球員共用，見 guidedNegotiation.ts）。 */
+    negotiation: {
+      /** 每個 session 最多出價次數（還價一次另計，見設計文件）。 */
+      maxRounds: 3,
+      /** 殺價幅度選項（相對要價）。 */
+      discountSteps: [0, 0.05, 0.1, 0.2],
+      /** 出價＝要價（殺價 0%）時的同意機率。 */
+      baseAcceptAtAsk: 0.92,
+      /** 殺價每多 1（100%）同意機率下降幅度（線性）。 */
+      slopePerDiscount: 3.2,
+      minAccept: 0.03,
+      maxAccept: 0.97,
+      /** 條款對有效要價的影響：球員選項降價、球隊選項加價、NTC 降價。 */
+      playerOptionDiscount: 0.03,
+      teamOptionPremium: 0.04,
+      noTradeDiscount: 0.02,
+      /** 年限每比期望多 1 年，有效要價下降比例（安全感）；少 1 年則上升。 */
+      yearsPreferencePerYear: 0.01,
+      /** 財務長等級 → 同意機率估計誤差（百分點 ±pp）。 */
+      cfoEstimateErrorPpByGrade: { F: 12, D: 10, C: 8, B: 5, A: 3, 'A+': 2 } as Record<string, number>,
+      /** 談崩冷卻天數（與 BALANCE.salary.negotiationCooldownDays 同口徑）。 */
+      cooldownDays: 7,
+    },
+  },
 } as const;
-
 export const TEAMS_META: Array<{ id: string; name: string; nameZh: string; abbreviation: string; conference: 'East' | 'West'; division: string; city: string }> = [
   { id: 'ATL', name: 'Atlanta Hawks', nameZh: '亞特蘭大老鷹', abbreviation: 'ATL', conference: 'East', division: 'Southeast', city: 'Atlanta' },
   { id: 'BOS', name: 'Boston Celtics', nameZh: '波士頓塞爾提克', abbreviation: 'BOS', conference: 'East', division: 'Atlantic', city: 'Boston' },

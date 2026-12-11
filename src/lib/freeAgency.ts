@@ -27,7 +27,7 @@
  *   與 seasonFlow.ts 的季後賽進行中狀態同樣的已知限制。
  */
 import { BALANCE } from '../config.ts';
-import type { Contract, League, Player, Team } from '../types.ts';
+import type { Contract, League, Player, SerializedFreeAgencyState, Team } from '../types.ts';
 import type { Rng } from './rng.ts';
 import {
   capHoldAmount,
@@ -968,7 +968,12 @@ export function advanceFreeAgencyDay(
   state: FreeAgencyState,
   league: League,
   _rng: Rng,
+  opts: { signingAllowed?: boolean } = {},
 ): AdvanceDayResult {
+  // 階段 9B moratorium：signingAllowed=false 時只推進日期，
+  // 不做任何簽約決定（球員決定日順延、RFA 報價單不逾期成交），
+  // 要價亦不下降（談判期球員未被市場冷落，下降時鐘自開簽日起算）。
+  const signingAllowed = opts.signingAllowed !== false;
   // 階段 4 第二輪修正：已關閉的市場不再推進（結束市場後按「推進一天」
   // 不應讓已關閉的市場復活、球員繼續決定）。
   if (state.closed === true) {
@@ -989,6 +994,8 @@ export function advanceFreeAgencyDay(
   // - 市場尾段（第 askingLateMarketDay 天起）下降加速，確保市場結束前找到球隊。
   for (const entry of Object.values(state.players)) {
     if (entry.decided) continue;
+    // moratorium 期間要價照常下降（市場冷卻不因不能正式簽約而停滯；
+    // 與原 offseason 路徑同一經濟行為，避免 guided 價格系統性偏高）。
     if (state.dayIndex < 3) continue;
     const offers = state.offers[entry.playerId] ?? [];
     const bestAvg = offers.length > 0 ? Math.max(...offers.map((o) => o.avgAnnual)) : 0;
@@ -1005,6 +1012,15 @@ export function advanceFreeAgencyDay(
     }
   }
 
+  if (!signingAllowed) {
+    return {
+      dayIndex: state.dayIndex,
+      phase: freeAgencyPhase(state),
+      decisions: [],
+      askingDrops,
+      rfaAutoDeclined: [],
+    };
+  }
   // RFA 逾期未決 → 視為放棄配對
   for (const rfa of Object.values(state.rfa)) {
     if (rfa.offerSheet && rfa.matched === null && state.dayIndex > rfa.matchDeadlineDay) {
@@ -1465,6 +1481,18 @@ export function exceptionsUsedBy(team: Team): Partial<Record<ExceptionKind, bool
 }
 
 /** 供測試：重設模組狀態（測試間隔離用）。 */
+/** 階段 9B：市場狀態序列化（guided 同步進 League 存檔，讀檔不重抽）。 */
+export function exportFreeAgencyState(league: League): SerializedFreeAgencyState | null {
+  const s = states.get(league);
+  return s ? (structuredClone(s) as unknown as SerializedFreeAgencyState) : null;
+}
+
+/** 階段 9B：由存檔還原市場狀態（覆寫 WeakMap）。 */
+export function restoreFreeAgencyState(league: League, data: SerializedFreeAgencyState | null): void {
+  if (!data) { states.delete(league); return; }
+  states.set(league, structuredClone(data) as unknown as FreeAgencyState);
+}
+
 export function __clearFreeAgencyStateForTests(league: League): void {
   states.delete(league);
 }
