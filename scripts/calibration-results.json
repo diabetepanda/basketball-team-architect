@@ -16972,5 +16972,234 @@
       "totalPayrollUsd": 5832837744,
       "totalViolations20Seasons": 0
     }
+  },
+  "phase8TenSeason": {
+    "meanOvrPerSeason": [
+      77.9,
+      77.8,
+      77.9,
+      77.8,
+      78.2,
+      78,
+      78.2,
+      78.2,
+      77.9,
+      77.7
+    ],
+    "n85PlusPerSeason": [
+      58,
+      65,
+      70,
+      72,
+      73,
+      75,
+      74,
+      70,
+      62,
+      68
+    ],
+    "n90PlusPerSeason": [
+      25,
+      27,
+      24,
+      27,
+      26,
+      25,
+      26,
+      25,
+      22,
+      21
+    ],
+    "overTaxPerSeason": [
+      14,
+      14,
+      16,
+      14,
+      12,
+      13,
+      9,
+      13,
+      10,
+      7
+    ],
+    "shortfallTotalUsd": 0,
+    "finalSaveMB": 5.54,
+    "finalDistribution": {
+      "season": 2036,
+      "n": 450,
+      "mean": 77.3,
+      "n85Plus": 63,
+      "n90Plus": 17
+    }
+  },
+  "phase8TwentySeason": {
+    "meanOvrPerSeason": [
+      77.9,
+      77.8,
+      77.9,
+      77.8,
+      78.2,
+      78,
+      78.2,
+      78.2,
+      77.9,
+      77.7,
+      77.3,
+      77.3,
+      77.3,
+      76.8,
+      77.1,
+      77,
+      76.8,
+      77.3,
+      77.1,
+      77.1
+    ],
+    "n85PlusPerSeason": [
+      58,
+      65,
+      70,
+      72,
+      73,
+      75,
+      74,
+      70,
+      62,
+      68,
+      63,
+      62,
+      58,
+      59,
+      58,
+      50,
+      45,
+      46,
+      45,
+      44
+    ],
+    "n90PlusPerSeason": [
+      25,
+      27,
+      24,
+      27,
+      26,
+      25,
+      26,
+      25,
+      22,
+      21,
+      17,
+      17,
+      14,
+      12,
+      9,
+      12,
+      12,
+      10,
+      8,
+      9
+    ],
+    "overTaxPerSeason": [
+      14,
+      14,
+      16,
+      14,
+      12,
+      13,
+      9,
+      13,
+      10,
+      7,
+      7,
+      7,
+      3,
+      6,
+      6,
+      5,
+      4,
+      3,
+      3,
+      5
+    ],
+    "shortfallTotalUsd": 3886805,
+    "finalSaveMB": 7.99,
+    "finalDistribution": {
+      "season": 2046,
+      "n": 450,
+      "mean": 77.4,
+      "n85Plus": 44,
+      "n90Plus": 11
+    }
+  },
+  "phase8Experiments": {
+    "generatedAt": "2026-12-11T05:14:38.115Z",
+    "latest": true,
+    "staffExperiment": {
+      "team": "MIL",
+      "seed": 11,
+      "allF": {
+        "wins": 27,
+        "losses": 55
+      },
+      "allAplus": {
+        "wins": 42,
+        "losses": 40
+      },
+      "gapWins": 15,
+      "perRoleWinDeltaVsAllF": {
+        "headCoach": 16,
+        "assistantCoach": 0,
+        "scout": 0,
+        "cfo": 0,
+        "generalManager": 0,
+        "trainer": 2
+      },
+      "note": "其餘 29 隊保持開局職員；同一名單、同一種子，差異只來自 MIL 職員等級。"
+    },
+    "simExperiments": {
+      "games": 300,
+      "tacticsMatchedVsMismatched": {
+        "matched": {
+          "homeWins": 223,
+          "homePpg": 107.2,
+          "awayPpg": 98.1
+        },
+        "mismatched": {
+          "homeWins": 175,
+          "homePpg": 100.9,
+          "awayPpg": 97.8
+        },
+        "winGap": 48,
+        "ppgGap": 6.3
+      },
+      "noAlwaysBest": {
+        "badThree": {
+          "homeWins": 153,
+          "homePpg": 91.1,
+          "awayPpg": 91.7
+        },
+        "balanced": {
+          "homeWins": 170,
+          "homePpg": 96.4,
+          "awayPpg": 93.6
+        },
+        "winGap": -17
+      },
+      "moraleChemBestVsWorst": {
+        "best": {
+          "homeWins": 208,
+          "homePpg": 103,
+          "awayPpg": 95.2
+        },
+        "worst": {
+          "homeWins": 134,
+          "homePpg": 92.9,
+          "awayPpg": 95.2
+        },
+        "winGap": 74,
+        "ppgGap": 10.1
+      }
+    },
+    "seconds": 49
   }
 }
