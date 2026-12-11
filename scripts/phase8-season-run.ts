@@ -26,6 +26,28 @@ import { chemistryOf, moraleOf } from '../src/lib/morale.ts';
 import { BALANCE } from '../src/config.ts';
 import type { League, Player, StaffGrade } from '../src/types.ts';
 
+// 階段 8 修正回合 A/B：PHASE8B_DISABLE_EFFECTS=1 時關閉士氣／化學／戰術的
+// 比賽影響（simEffectCap=0、教練執行=0、配合懲罰=0、風格不符=0、三分佔比
+// 跟隨關閉、節奏回合與包夾係數=0），其餘機制（職員長期加成、士氣更新、
+// 續約要價等）照常。BALANCE 物件 runtime 覆寫，模組讀同一物件欄位。
+const EFFECTS_DISABLED = process.env.PHASE8B_DISABLE_EFFECTS === '1';
+if (EFFECTS_DISABLED) {
+  const b = BALANCE as unknown as {
+    chemistry: Record<string, number>; tactics: Record<string, number>;
+  };
+  b.chemistry.simEffectCap = 0;
+  b.tactics.coachExecutionPerScore = 0;
+  b.tactics.coachExecutionMax = 0;
+  b.tactics.fitPenaltyPerGap = 0;
+  b.tactics.fitPenaltyMax = 0;
+  b.tactics.styleMismatchPenalty = 0;
+  b.tactics.threeShareTendencyScale = 0;
+  b.tactics.threeShareMax = 0;
+  b.tactics.pacePossessionPer10 = 0;
+  b.tactics.doubleTeamTurnoverPer10 = 0;
+  b.tactics.doubleTeamFoulPer10 = 0;
+}
+
 function mean1(values: number[]): number {
   if (values.length === 0) return 0;
   return Math.round((values.reduce((a, b) => a + b, 0) / values.length) * 10) / 10;
@@ -41,9 +63,15 @@ interface SeasonRow {
     payrollMeanM: number; payrollMinM: number; payrollMaxM: number; overCapTeams: number;
     coachChanges: number; changedTeams: string[];
   };
-  morale: { mean: number; below50: number; atLeast80: number; demandsThisSeason: number };
-  chemistry: { mean: number; min: number; max: number };
+  morale: { mean: number; p25: number; p75: number; below50: number; atLeast80: number; demandsThisSeason: number; demandMeanOverall: number | null; withdrawalsThisSeason: number };
+  chemistry: { mean: number; p25: number; p75: number; min: number; max: number };
   violations: string[];
+}
+
+function pctile(values: number[], q: number): number {
+  if (values.length === 0) return 0;
+  const sorted = [...values].sort((a, b) => a - b);
+  return sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))]!;
 }
 
 function gradeCounts(league: League): Record<StaffGrade, number> {
@@ -87,6 +115,7 @@ function main(): void {
     const belowFloorTeams = payrolls.filter((p) => p < minLine).length;
     const coachBefore = new Map(league.teams.map((t) => [t.id, staffByRole(league, t.id, 'headCoach')?.id ?? null]));
     const demandsBefore = (league.tradeDemands ?? []).length;
+    const withdrawalsBefore = league.history.filter((h) => h.title.includes('撤回要求交易')).length;
 
     // 打完整季
     const tradeRng = createRng(seed * 100 + 7);
@@ -147,11 +176,19 @@ function main(): void {
       },
       morale: {
         mean: mean1(morales),
+        p25: pctile(morales, 0.25), p75: pctile(morales, 0.75),
         below50: morales.filter((m) => m < 50).length,
         atLeast80: morales.filter((m) => m >= 80).length,
         demandsThisSeason: (league.tradeDemands ?? []).length - demandsBefore,
+        demandMeanOverall: (() => {
+          const news = (league.tradeDemands ?? []).slice(demandsBefore);
+          if (news.length === 0) return null;
+          const ovrs = news.map((d) => league.players.find((p) => p.id === d.playerId)?.overall ?? 0);
+          return mean1(ovrs);
+        })(),
+        withdrawalsThisSeason: league.history.filter((h) => h.title.includes('撤回要求交易')).length - withdrawalsBefore,
       },
-      chemistry: { mean: mean1(chems), min: Math.min(...chems), max: Math.max(...chems) },
+      chemistry: { mean: mean1(chems), p25: pctile(chems, 0.25), p75: pctile(chems, 0.75), min: Math.min(...chems), max: Math.max(...chems) },
       violations,
     });
     const r = rows[rows.length - 1]!;
@@ -177,6 +214,7 @@ function main(): void {
   const out = {
     generatedAt: new Date().toISOString(),
     latest: true,
+    effectsDisabled: EFFECTS_DISABLED,
     seasons,
     seeds: runSeeds,
     openingMean2026: rows[0]?.opening.mean ?? 0,
@@ -195,10 +233,10 @@ function main(): void {
       gradeCountsPerSeason: rows.map((r) => ({ season: r.season, ...r.staff.gradeCounts })),
       coachChangesPerSeason: rows.map((r) => ({ season: r.season, changes: r.staff.coachChanges, teams: r.staff.changedTeams })),
       totalCoachChanges: rows.reduce((a, r) => a + r.staff.coachChanges, 0),
-      demandsPerSeason: rows.map((r) => ({ season: r.season, demands: r.morale.demandsThisSeason })),
+      demandsPerSeason: rows.map((r) => ({ season: r.season, demands: r.morale.demandsThisSeason, demandMeanOverall: r.morale.demandMeanOverall, withdrawals: r.morale.withdrawalsThisSeason })),
       totalDemands: rows.reduce((a, r) => a + r.morale.demandsThisSeason, 0),
-      moraleMeanPerSeason: rows.map((r) => ({ season: r.season, mean: r.morale.mean, below50: r.morale.below50, atLeast80: r.morale.atLeast80 })),
-      chemistryMeanPerSeason: rows.map((r) => ({ season: r.season, mean: r.chemistry.mean, min: r.chemistry.min, max: r.chemistry.max })),
+      moraleMeanPerSeason: rows.map((r) => ({ season: r.season, mean: r.morale.mean, p25: r.morale.p25, p75: r.morale.p75, below50: r.morale.below50, atLeast80: r.morale.atLeast80 })),
+      chemistryMeanPerSeason: rows.map((r) => ({ season: r.season, mean: r.chemistry.mean, p25: r.chemistry.p25, p75: r.chemistry.p75, min: r.chemistry.min, max: r.chemistry.max })),
       staffPayrollPerSeason: rows.map((r) => ({ season: r.season, meanM: r.staff.payrollMeanM, minM: r.staff.payrollMinM, maxM: r.staff.payrollMaxM, overCap: r.staff.overCapTeams })),
       totalViolations,
     },

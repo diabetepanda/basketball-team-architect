@@ -36,7 +36,7 @@ import { scheduleDatesForYear } from './schedule.ts';
  * 階段 8：為一場比賽組出帶職員／戰術／士氣加成的 SimTeamInput。
  * - tactics：該隊戰術設定；coach：總教練（戰術執行＋風格比對）；
  * - tacticsMod 以聯盟上下文算出（含總教練在職滿 30 天門檻）；
- * - moraleChemPct：士氣／化學反應命中率加減（夾 ±3pp）；
+ * - moraleChemPct：士氣／化學反應命中率加減（夾 ±0.7pp，修正回合）；
  * - trainerInjuryFactor／trainerRecoveryFactor：訓練員加成。
  * 舊聯盟（無職員／無士氣狀態）時各項退回中性值，不影響舊比賽。
  */

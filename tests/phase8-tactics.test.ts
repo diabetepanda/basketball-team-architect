@@ -70,7 +70,7 @@ test('戰術配合：三分傾向與陣容三分能力落差大時配合度低�
   assert.ok(misfit.notes.some((n) => n.includes('三分')));
 });
 
-test('戰術修正有上限：教練＋風格＋配合合計不超過 ±4pp', () => {
+test('戰術修正有上限：教練＋風格＋配合合計不超過 totalFgDeltaMax（修正回合 ±2pp）', () => {
   const { players, rotation } = mkShooterTeam('T1', 40);
   const coach = {
     id: 'c1', teamId: 'T1', name: 'Coach', role: 'headCoach' as const, salary: 1,
@@ -121,17 +121,16 @@ function playSeries(homeThree: number, homeTactics: Tactics, awayThree: number, 
 }
 
 test('戰術配合 vs 不配合有勝率差距：射手隊投三分贏、亂投三分輸', () => {
-  // 射手隊（三分 90、內線 10、速度 78）：配合的戰術＝三分傾向 85、節奏 78、低位 36；
-  // 不配合只改三分傾向為 15（其餘相同），同一對手、同一批種子、各 200 場。
-  // 配合時總落差約 5 → 配合懲罰僅 0.4pp；不配合時三分落差 75 → 懲罰封頂 3pp，
-  // 命中率差距約 2.6pp，應轉化為明確的勝率與得分差距。
+  // 射手隊（三分 90、內線 10、速度 78）：配合的戰術＝三分傾向 85、節奏 78、
+  // 低位 4（內線目標 10×0.4）；不配合只改三分傾向為 15（其餘相同），
+  // 同一對手、同一批種子、各 200 場。修正回合後配合懲罰上限 1pp。
   const matchedTactics = tacticsWith({
     threePointTendency: 85, pace: 78,
-    playMix: { pickAndRoll: 21, post: 36, drive: 21, motion: 22 },
+    playMix: { pickAndRoll: 32, post: 4, drive: 32, motion: 32 },
   });
   const mismatchedTactics = tacticsWith({
     threePointTendency: 15, pace: 78,
-    playMix: { pickAndRoll: 21, post: 36, drive: 21, motion: 22 },
+    playMix: { pickAndRoll: 32, post: 4, drive: 32, motion: 32 },
   });
   const matched = playSeries(90, matchedTactics, 70, 200, 1000);
   const mismatched = playSeries(90, mismatchedTactics, 70, 200, 1000);
@@ -139,14 +138,14 @@ test('戰術配合 vs 不配合有勝率差距：射手隊投三分贏、亂投�
   assert.ok(matched.homePpg > mismatched.homePpg, `配合場均 ${matched.homePpg.toFixed(1)} 分應高於不配合 ${mismatched.homePpg.toFixed(1)} 分`);
   assert.ok(matched.homeThreeAtt > mismatched.homeThreeAtt, '配合時三分出手應較多');
   // 沒有永遠最好的設定：非射手隊（三分 30、內線 70、速度 78）投大量三分應比均衡戰術更差。
-  // 內線能力 70 → 低位比重目標 (100−70)×0.4＝12。
+  // 內線能力 70 → 低位比重目標 70×0.4＝28。
   const badThree = playSeries(30, tacticsWith({
     threePointTendency: 85, pace: 78,
-    playMix: { pickAndRoll: 29, post: 12, drive: 29, motion: 30 },
+    playMix: { pickAndRoll: 24, post: 28, drive: 24, motion: 24 },
   }), 70, 200, 5000);
   const balanced = playSeries(30, tacticsWith({
     threePointTendency: 35, pace: 78,
-    playMix: { pickAndRoll: 29, post: 12, drive: 29, motion: 30 },
+    playMix: { pickAndRoll: 24, post: 28, drive: 24, motion: 24 },
   }), 70, 200, 5000);
   assert.ok(badThree.homeWins <= balanced.homeWins, `非射手亂投三分 ${badThree.homeWins} 勝不得多於均衡戰術 ${balanced.homeWins} 勝`);
 });

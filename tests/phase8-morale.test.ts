@@ -67,23 +67,24 @@ test('士氣更新：戰績好＋時間滿足時士氣上升', () => {
   assert.ok(moraleOf(league, 'star').morale >= before, '順境士氣不應下降');
 });
 
-test('球員與教練不合：連續不合 2 個月 → 公開要求交易＋歷史紀錄', () => {
+test('球員與教練不合：長期不合達門檻 → 公開要求交易＋歷史紀錄', () => {
   const league = mkMoraleLeague();
   const team = league.teams[0]!;
-  // 戰績差（20 勝）讓士氣同步低落：要求交易門檻還要求士氣 <55，
-  // 贏球隊的板凳球員即使不合也不會公開要求交易。
+  // 戰績差（20 勝）讓士氣同步低落；r1 提升為主力級（Overall ≥ demandMinOverall）。
   team.wins = 20;
   team.losses = 62;
-  // r1 已與教練不合一段時間（不合 65）；再連續兩個月坐板凳（目標 30、實際 5 分鐘），
-  // 不合升至 70 以上且連續 2 個月 → 公開要求交易（conflictMonthlyGain 為 5／月，
-  // 從 0 累積到 70 需約 14 個月，故測試以「長期不合已久」為起點）。
+  const r1 = league.players.find((p) => p.id === 'r1')!;
+  r1.overall = 82;
+  // r1 已與教練不合一段時間（不合 85）；坐板凳（目標 30、實際 5 分鐘）
+  // 使不合升至 demandThreshold（90）以上，連續 demandMonths（4）個月且
+  // 士氣跌破 demandMaxMorale（45）→ 公開要求交易（修正回合門檻）。
   team.rotation.targetMinutes = { star: 34, r1: 5, b1: 10 };
   team.rotation.starters = ['star', 'b1'];
-  moraleOf(league, 'r1').coachConflict = 65;
+  moraleOf(league, 'r1').coachConflict = 85;
   updateMoraleMonthly(league);
-  assert.equal(moraleOf(league, 'r1').tradeRequested, false, '第一個月不合剛達 70，未滿 2 個月，不應要求交易');
-  updateMoraleMonthly(league);
-  assert.equal(moraleOf(league, 'r1').tradeRequested, true, '連續 2 個月不合應要求交易');
+  assert.equal(moraleOf(league, 'r1').tradeRequested, false, '第一個月未滿連續月數，不應要求交易');
+  for (let i = 1; i < BALANCE.morale.demandMonths; i++) updateMoraleMonthly(league);
+  assert.equal(moraleOf(league, 'r1').tradeRequested, true, '長期不合＋士氣低落應要求交易');
   assert.equal((league.tradeDemands ?? []).length, 1);
   assert.equal(league.tradeDemands![0]?.playerId, 'r1');
   assert.ok(league.history.some((h) => h.title.includes('要求交易')), '要求交易應寫入歷史紀錄');
@@ -156,7 +157,7 @@ test('換季結算：留隊比例與換血懲罰依舊名單計算', () => {
   assert.equal(chemistryOf(league, 'T1').turnoverPenalty, BALANCE.chemistry.turnoverPenalty);
 });
 
-test('士氣／化學反應比賽影響不超過上限（±3pp）', () => {
+test('士氣／化學反應比賽影響不超過上限（±0.7pp，修正回合）', () => {
   const league = mkMoraleLeague();
   for (const p of league.players) moraleOf(league, p.id).morale = 0;
   chemistryOf(league, 'T1').score = 0;
@@ -164,8 +165,8 @@ test('士氣／化學反應比賽影響不超過上限（±3pp）', () => {
   for (const p of league.players) moraleOf(league, p.id).morale = 100;
   chemistryOf(league, 'T1').score = 100;
   assert.equal(simEffectForTeam(league, 'T1'), BALANCE.chemistry.simEffectCap);
-  for (const p of league.players) moraleOf(league, p.id).morale = 70;
-  chemistryOf(league, 'T1').score = 70;
+  for (const p of league.players) moraleOf(league, p.id).morale = BALANCE.morale.moraleNeutral;
+  chemistryOf(league, 'T1').score = BALANCE.chemistry.chemistryNeutral;
   assert.equal(simEffectForTeam(league, 'T1'), 0);
 });
 

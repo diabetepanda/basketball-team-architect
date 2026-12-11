@@ -70,7 +70,7 @@ import type { RotationPlan } from './sim.ts';
 import { advanceInjuries, applyGameInjuries, teamsPlayedOn } from './injuries.ts';
 import { generateLeagueStaff } from './staff.ts';
 import { defaultPlayerMorale, defaultTeamChemistry } from './morale.ts';
-import { applyAutoTacticsToAiTeams } from './tactics.ts';
+import { applyAutoTacticsToAllTeams } from './tactics.ts';
 
 // ------------------------------------------------------------------ 完整賽季摘要
 
@@ -386,7 +386,7 @@ export function buildLeagueFromRoster(
     t.phase = opts.teamPhases?.[t.id] ?? classifyTeam(league, t);
   }
   // 階段 8：開局生成 30 隊職員（總教練用真實姓名，其餘生成姓名）、
-  // 士氣／化學反應預設狀態、AI 球隊自動戰術（玩家隊保留預設戰術）。
+  // 士氣／化學反應預設狀態、全聯盟（含玩家隊）自動戰術——玩家預設戰術與 AI 同邏輯，不開局被扣配合分。
   // 新遊戲重置必須包含這三者（見 tests/phase8-reset.test.ts）。
   generateLeagueStaff(league, createRng(hashSeed(`phase8-opening:${league.id}:${opts.seed ?? 0}`)), dates.seasonStart);
   league.playerMorale = {};
@@ -399,7 +399,7 @@ export function buildLeagueFromRoster(
   for (const t of league.teams) {
     league.teamChemistry[t.id] = defaultTeamChemistry(t.id);
   }
-  applyAutoTacticsToAiTeams(league);
+  applyAutoTacticsToAllTeams(league);
   return league;
 }
 

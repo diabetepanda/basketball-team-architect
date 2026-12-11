@@ -4,14 +4,15 @@
  * - 士氣（每位球員，League.playerMorale）：受上場時間、角色、球隊戰績、
  *   合約公平性、明星隊友關係影響。每月更新一次（updateMoraleMonthly）。
  * - 教練不合（PlayerMoraleState.coachConflict）：角色或上場時間長期不符
- *   預期、或戰術風格衝突時累積；不合 ≥70 且連續 2 個月 → 球員公開要求
+ *   預期、或戰術風格衝突時累積；不合 ≥demandThreshold（90）連續 demandMonths（4）個月、主力級且士氣低落 → 公開要求
  *   交易（League.tradeDemands＋history 紀錄）；球隊戰績差（勝率 <35%）
  *   且 ≥3 人不滿 → 休賽期開除總教練（fireCoachIfNeeded，AI 與玩家隊皆然，
  *   皆寫入 history／異動紀錄）。
  * - 化學反應（每隊，League.teamChemistry）：受陣容穩定度（一起打球的時間）、
  *   角色是否清楚、球星之間關係影響；大幅換血後下降、每月慢慢回升。
- * - 比賽影響：球隊平均士氣＋化學反應合計，每偏離 70 一分 ±0.05pp，
- *   合計夾在 ±BALANCE.chemistry.simEffectCap（3pp）——小幅加減，
+ * - 比賽影響：球隊平均士氣＋化學反應合計，每偏離中性點
+ *   （BALANCE.morale.moraleNeutral／chemistry.chemistryNeutral）一分
+ *   ±0.02pp，合計夾在 ±BALANCE.chemistry.simEffectCap（0.7pp）——小幅加減，
  *   絕不能比能力值更重要（見 simEffectForTeam）。
  * - 續約意願：士氣低者續約要價提高（見 moraleRenewalMultiplier，
  *   negotiation.ts 接入）。
@@ -97,13 +98,13 @@ export interface MoraleUpdateResult {
 
 /**
  * 每月士氣更新（全聯盟或指定球隊）：
- * - 上場時間：實際目標分鐘與球員 targetMinutes 每差 5 分鐘 ∓3；
- * - 角色：預期先發卻坐板凳（或反之）∓6；
+ * - 上場時間：實際目標分鐘與球員 targetMinutes 每差 5 分鐘 ∓2（每月上限 −4，只對 Overall ≥70）；
+ * - 角色：預期先發卻坐板凳 −3（反之 ＋2）；
  * - 戰績：勝率每偏離 50% 十個百分點 ±2；
- * - 合約：年薪低於期望薪資每 20% −4；
+ * - 合約：年薪低於期望薪資 ×0.6 時每低 20% −2（每月上限 −4）；高於 ×1.3 時 ＋2；
  * - 明星隊友：隊上有 90+ 球星且戰績 ≥50% 時角色球員 ＋3；
- * - 教練不合：有「時間／角色不符」因素時每月 ＋8、無時每月 −5；
- *   不合 ≥70 連續 2 個月 → 要求交易（寫入 tradeDemands＋history）。
+ * - 教練不合：有「時間／角色不符」因素時每月 ＋5、無時每月 −5；
+ *   不合 ≥90 連續 4 個月、Overall ≥80 且士氣 <45 → 要求交易（寫入 tradeDemands＋history；修正回合門檻）。
  * 士氣夾 [0, 100]；不合夾 [0, 100]。
  */
 export function updateMoraleMonthly(
@@ -140,7 +141,7 @@ export function updateMoraleMonthly(
       const actualMin = plan.targetMinutes[player.id] ?? 0;
       const targetMin = player.targetMinutes ?? actualMin;
       const minGap = targetMin - actualMin;
-      if (minGap >= 5) {
+      if (minGap >= 5 && player.overall >= M.minutesPenaltyMinOverall) {
         // 每月上限 −minutesMaxPenalty：深板凳球員的目標分鐘（依能力分層
         // 訂，如 70+ 者 18 分鐘）天然高於實際（第 11 人之後約 0 分鐘），
         // 不封頂會讓半個聯盟每月固定 −6～−8、士氣長期崩跌（2026-12-11 校準）。
@@ -196,7 +197,10 @@ export function updateMoraleMonthly(
       // 向 reversionTarget 回拉 reversionRate，留住分布、不抹掉差異。
       st.morale = clamp(Math.round(st.morale + (M.reversionTarget - st.morale) * M.reversionRate), 0, 100);
       // 教練不合
-      const mismatch = minGap >= 10 || (expected === 'starter' && actual !== 'starter');
+      // 深板凳（<minutesPenaltyMinOverall）不累積不合：其目標分鐘天然高於
+      // 實際，屬結構性落差而非教練不合（修正回合修漂移之一）。
+      const mismatch = player.overall >= M.minutesPenaltyMinOverall
+        && (minGap >= 10 || (expected === 'starter' && actual !== 'starter'));
       if (mismatch) {
         st.coachConflict = clamp(st.coachConflict + M.conflictMonthlyGain, 0, 100);
         reasons.push('與教練在角色／上場時間上有分歧');
@@ -208,8 +212,16 @@ export function updateMoraleMonthly(
       } else {
         st.conflictMonths = 0;
       }
+      // 撤回要求交易（修正回合）：狀況改善——無角色／時間不符、不合已
+      // 降至 withdrawConflictMax 以下、士氣回升至 withdrawMinMorale 以上
+      // ——自動撤回，寫 history「撤回要求交易」。
+      if (st.tradeRequested && !mismatch && st.coachConflict <= M.withdrawConflictMax
+        && st.morale >= M.withdrawMinMorale) {
+        withdrawTradeDemand(league, player, team);
+        reasons.push('狀況改善，撤回要求交易');
+      }
       let demanded = false;
-      // 要求交易門檻：不合 ≥70 且連續 2 個月，且為輪替級以上球員（Overall
+      // 要求交易門檻：不合 ≥demandThreshold 連續 demandMonths 個月，且為主力級球員（Overall
       // ≥demandMinOverall）、且士氣已低落（<demandMaxMorale）。無後兩項
       // 門檻時，深板凳球員也會公開要求交易，第 2 季即爆出 100 人（2026-12-11 校準）。
       if (!st.tradeRequested && st.coachConflict >= M.demandThreshold && st.conflictMonths >= M.demandMonths
@@ -261,7 +273,8 @@ export function recordTradeDemand(league: League, player: Player, team: Team, re
 
 /**
  * 化學反應更新（每月一次，全聯盟）：
- * 目標值＝60 ＋ 穩定度加成（留隊比例每 10% ＋3）＋ 角色清楚度（＋5，
+ * 目標值＝targetBase ＋ 穩定度加成（留隊比例每 10% ＋stabilityPer10Pct）
+ * ＋ 角色清楚度（＋5，
  * 先發五人角色皆明確時）＋ 球星關係（兩名 85+ 且士氣皆 ≥60 時 ＋5；
  * 任一球星要求交易時 −10）− 換血殘留懲罰；每月向目標值移動 1/3，
  * 換血懲罰每月回升 2 點。化學反應夾 [0, 100]。
@@ -272,7 +285,7 @@ export function updateChemistryMonthly(league: League): Array<{ teamId: string; 
     const st = chemistryOf(league, team.id);
     const players = teamPlayers(league, team.id);
     const reasons: string[] = [];
-    let target = 60;
+    let target = C.targetBase;
     target += Math.round(st.continuity * 10) * C.stabilityPer10Pct;
     if (st.continuity >= 0.8) reasons.push(`陣容穩定（留隊比例 ${Math.round(st.continuity * 100)}%）`);
     else if (st.continuity < 0.6) reasons.push(`陣容變動大（留隊比例僅 ${Math.round(st.continuity * 100)}%）`);
@@ -328,18 +341,45 @@ export function settleChemistryForRollover(
   }
 }
 
+export interface SimEffectBreakdown {
+  avgMorale: number;
+  chemistry: number;
+  moraleNeutral: number;
+  chemistryNeutral: number;
+  /** (avgMorale − moraleNeutral) × moralePerPoint（未夾上限）。 */
+  moraleEffect: number;
+  /** (chemistry − chemistryNeutral) × chemistryPerPoint（未夾上限）。 */
+  chemistryEffect: number;
+  /** 合計夾在 ±simEffectCap 後的實際比賽修正（命中率小數）。 */
+  total: number;
+  simEffectCap: number;
+}
+
 /**
- * 球隊比賽士氣／化學反應修正（供 sim.ts 用）：
- * effect = (平均士氣 − 70) × moralePerPoint ＋ (化學反應 − 70) × chemistryPerPoint，
- * 夾在 ±simEffectCap（3pp）。回傳命中率加減（小數）。
+ * 球隊比賽士氣／化學反應修正明細（供 sim.ts 與介面顯示用）：
+ * total = clamp((平均士氣 − moraleNeutral) × moralePerPoint
+ *   ＋ (化學反應 − chemistryNeutral) × chemistryPerPoint, ±simEffectCap)。
  */
-export function simEffectForTeam(league: League, teamId: string): number {
+export function simEffectBreakdown(league: League, teamId: string): SimEffectBreakdown {
   const players = teamPlayers(league, teamId);
-  if (players.length === 0) return 0;
-  const avgMorale = players.reduce((s, p) => s + moraleOf(league, p.id).morale, 0) / players.length;
+  const avgMorale = players.length === 0
+    ? M.moraleNeutral
+    : players.reduce((s, p) => s + moraleOf(league, p.id).morale, 0) / players.length;
   const chem = chemistryOf(league, teamId).score;
-  const effect = (avgMorale - 70) * C.moralePerPoint + (chem - 70) * C.chemistryPerPoint;
-  return clamp(effect, -C.simEffectCap, C.simEffectCap);
+  const moraleEffect = (avgMorale - M.moraleNeutral) * C.moralePerPoint;
+  const chemistryEffect = (chem - C.chemistryNeutral) * C.chemistryPerPoint;
+  return {
+    avgMorale, chemistry: chem,
+    moraleNeutral: M.moraleNeutral, chemistryNeutral: C.chemistryNeutral,
+    moraleEffect, chemistryEffect,
+    total: players.length === 0 ? 0 : clamp(moraleEffect + chemistryEffect, -C.simEffectCap, C.simEffectCap),
+    simEffectCap: C.simEffectCap,
+  };
+}
+
+/** 球隊比賽士氣／化學反應修正（供 sim.ts 用）：見 simEffectBreakdown。 */
+export function simEffectForTeam(league: League, teamId: string): number {
+  return simEffectBreakdown(league, teamId).total;
 }
 
 /**
@@ -386,6 +426,28 @@ export function fireCoachIfNeeded(league: League, rng: Rng): Array<{ teamId: str
     out.push({ teamId: team.id, coachId: coach.id, coachName: coach.name, unhappy });
   }
   return out;
+}
+
+/** 撤回要求交易（狀況改善時由 updateMoraleMonthly 自動呼叫；寫 history）。 */
+export function withdrawTradeDemand(league: League, player: Player, team: Team): void {
+  for (const d of league.tradeDemands ?? []) {
+    if (d.playerId === player.id && !d.resolved) d.resolved = true;
+  }
+  const st = league.playerMorale?.[player.id];
+  if (st) {
+    st.tradeRequested = false;
+    st.conflictMonths = 0;
+  }
+  league.history.push({
+    id: `hist-withdraw-${player.id}-${league.season.currentDate}`,
+    season: league.currentSeason,
+    date: league.season.currentDate,
+    kind: 'trade',
+    title: `${player.name} 撤回要求交易`,
+    detail: `${player.name}（${team.abbreviation}）因上場時間／角色／戰績改善、與教練不合下降且士氣回升，撤回要求交易。`,
+    teamId: team.id,
+    playerId: player.id,
+  });
 }
 
 /** 解決要求交易（球員被交易／續約／不合緩解後呼叫）。 */

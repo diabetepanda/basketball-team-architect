@@ -113,7 +113,7 @@ export function trainingFatigueCoefficient(player: Player): number {
 /**
  * 職員加成（階段 8 已接上，見 src/lib/staff.ts staffBonusBreakdown）：
  * 助理教練成長乘數＝1 ＋ (平均等級分 − 2) × 0.02（F 0.94、A+ 1.06）；
- * 訓練員受傷乘數＝1 − (平均等級分 − 2) × 0.04（F 1.08、A+ 0.92）。
+ * 訓練員受傷乘數＝1 − (平均等級分 − 2) × 0.04（F 1.08、A+ 0.88）。
  * 兩者皆須在職滿 30 天才生效（未生效／無職員時為 1.0 中性）。
  * 無職員／無該角色時回傳 1.0。
  */

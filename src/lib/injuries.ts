@@ -66,7 +66,7 @@ export interface InjuryRollContext {
   /** 測試用：強制指定目錄名稱（須為該嚴重程度的目錄項目） */
   forceCatalogName?: string;
   /** 階段 8：訓練員加成（見 staff.ts staffBonusBreakdown）——
-   * trainerInjuryFactor：受傷機率乘數（A+ 0.92、F 1.08）；
+   * trainerInjuryFactor：受傷機率乘數（A+ 0.88、F 1.08）；
    * trainerRecoveryFactor：復原天數乘數（A+ 0.94、F 1.06）；
    * 未傳時為 1.0（中性，舊測試不受影響）。 */
   trainerInjuryFactor?: number;

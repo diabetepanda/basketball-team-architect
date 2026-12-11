@@ -55,7 +55,7 @@ export interface SimTeamInput {
    * 未傳時由 makeTeamState 以等級直算）。 */
   tacticsMod?: TacticsGameModifier;
   /** 階段 8：士氣／化學反應命中率加減（小數，如 0.02＝＋2pp；見 morale.ts
-   * simEffectForTeam，夾 ±3pp）。 */
+   * simEffectForTeam，夾 ±0.7pp，修正回合）。 */
   moraleChemPct?: number;
   /** 階段 8：訓練員受傷機率乘數（見 staff.ts；未傳時為 1.0）。 */
   trainerInjuryFactor?: number;

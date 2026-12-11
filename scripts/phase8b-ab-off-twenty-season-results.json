@@ -1,0 +1,2358 @@
+{
+  "generatedAt": "2026-12-11T07:56:01.800Z",
+  "latest": true,
+  "effectsDisabled": true,
+  "seasons": 20,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "openingMean2026": 77.9,
+  "finalDistribution": {
+    "season": 2046,
+    "n": 450,
+    "mean": 77.1,
+    "n85Plus": 51,
+    "n90Plus": 10
+  },
+  "finalSaveMB": 7.97,
+  "rows": [
+    {
+      "season": 2026,
+      "seed": 1,
+      "champion": "DEN",
+      "seconds": 30.1,
+      "opening": {
+        "n": 453,
+        "mean": 77.9,
+        "n85Plus": 58,
+        "n90Plus": 25
+      },
+      "overTaxTeams": 14,
+      "belowFloorTeams": 1,
+      "shortfallUsd": 0,
+      "population": 508,
+      "saveMB": 2.2,
+      "staff": {
+        "gradeCounts": {
+          "F": 8,
+          "D": 29,
+          "C": 57,
+          "B": 54,
+          "A": 28,
+          "A+": 5
+        },
+        "payrollMeanM": 10.54,
+        "payrollMinM": 6.24,
+        "payrollMaxM": 13.36,
+        "overCapTeams": 0,
+        "coachChanges": 1,
+        "changedTeams": [
+          "SAC"
+        ]
+      },
+      "morale": {
+        "mean": 57.3,
+        "p25": 50,
+        "p75": 64,
+        "below50": 103,
+        "atLeast80": 18,
+        "demandsThisSeason": 0,
+        "demandMeanOverall": null,
+        "withdrawalsThisSeason": 0
+      },
+      "chemistry": {
+        "mean": 68.6,
+        "p25": 67,
+        "p75": 71,
+        "min": 67,
+        "max": 72
+      },
+      "violations": []
+    },
+    {
+      "season": 2027,
+      "seed": 2,
+      "champion": "DET",
+      "seconds": 34.5,
+      "opening": {
+        "n": 450,
+        "mean": 77.8,
+        "n85Plus": 66,
+        "n90Plus": 27
+      },
+      "overTaxTeams": 14,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 541,
+      "saveMB": 2.79,
+      "staff": {
+        "gradeCounts": {
+          "F": 9,
+          "D": 25,
+          "C": 52,
+          "B": 59,
+          "A": 31,
+          "A+": 7
+        },
+        "payrollMeanM": 11.11,
+        "payrollMinM": 7.2,
+        "payrollMaxM": 14,
+        "overCapTeams": 0,
+        "coachChanges": 3,
+        "changedTeams": [
+          "CHI",
+          "IND",
+          "LAC"
+        ]
+      },
+      "morale": {
+        "mean": 57.3,
+        "p25": 49,
+        "p75": 67,
+        "below50": 115,
+        "atLeast80": 17,
+        "demandsThisSeason": 0,
+        "demandMeanOverall": null,
+        "withdrawalsThisSeason": 0
+      },
+      "chemistry": {
+        "mean": 66,
+        "p25": 65,
+        "p75": 67,
+        "min": 61,
+        "max": 71
+      },
+      "violations": []
+    },
+    {
+      "season": 2028,
+      "seed": 3,
+      "champion": "LAL",
+      "seconds": 36.4,
+      "opening": {
+        "n": 450,
+        "mean": 77.8,
+        "n85Plus": 64,
+        "n90Plus": 27
+      },
+      "overTaxTeams": 12,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 541,
+      "saveMB": 3.41,
+      "staff": {
+        "gradeCounts": {
+          "F": 9,
+          "D": 26,
+          "C": 50,
+          "B": 60,
+          "A": 31,
+          "A+": 8
+        },
+        "payrollMeanM": 11,
+        "payrollMinM": 7.2,
+        "payrollMaxM": 13.84,
+        "overCapTeams": 0,
+        "coachChanges": 3,
+        "changedTeams": [
+          "IND",
+          "MIL",
+          "SAC"
+        ]
+      },
+      "morale": {
+        "mean": 56.2,
+        "p25": 46,
+        "p75": 67,
+        "below50": 141,
+        "atLeast80": 24,
+        "demandsThisSeason": 3,
+        "demandMeanOverall": 81,
+        "withdrawalsThisSeason": 0
+      },
+      "chemistry": {
+        "mean": 63,
+        "p25": 60,
+        "p75": 65,
+        "min": 57,
+        "max": 69
+      },
+      "violations": []
+    },
+    {
+      "season": 2029,
+      "seed": 4,
+      "champion": "ATL",
+      "seconds": 43.7,
+      "opening": {
+        "n": 450,
+        "mean": 77.6,
+        "n85Plus": 65,
+        "n90Plus": 28
+      },
+      "overTaxTeams": 9,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 545,
+      "saveMB": 3.94,
+      "staff": {
+        "gradeCounts": {
+          "F": 9,
+          "D": 26,
+          "C": 50,
+          "B": 62,
+          "A": 29,
+          "A+": 10
+        },
+        "payrollMeanM": 11.11,
+        "payrollMinM": 7.2,
+        "payrollMaxM": 16.16,
+        "overCapTeams": 0,
+        "coachChanges": 3,
+        "changedTeams": [
+          "BOS",
+          "IND",
+          "SAC"
+        ]
+      },
+      "morale": {
+        "mean": 56.5,
+        "p25": 46,
+        "p75": 67,
+        "below50": 137,
+        "atLeast80": 17,
+        "demandsThisSeason": 7,
+        "demandMeanOverall": 83.4,
+        "withdrawalsThisSeason": 0
+      },
+      "chemistry": {
+        "mean": 61.4,
+        "p25": 59,
+        "p75": 64,
+        "min": 50,
+        "max": 68
+      },
+      "violations": []
+    },
+    {
+      "season": 2030,
+      "seed": 5,
+      "champion": "LAL",
+      "seconds": 37.2,
+      "opening": {
+        "n": 450,
+        "mean": 77.9,
+        "n85Plus": 67,
+        "n90Plus": 30
+      },
+      "overTaxTeams": 9,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 535,
+      "saveMB": 4.25,
+      "staff": {
+        "gradeCounts": {
+          "F": 8,
+          "D": 27,
+          "C": 51,
+          "B": 62,
+          "A": 30,
+          "A+": 10
+        },
+        "payrollMeanM": 10.99,
+        "payrollMinM": 5.84,
+        "payrollMaxM": 16.16,
+        "overCapTeams": 0,
+        "coachChanges": 5,
+        "changedTeams": [
+          "IND",
+          "MIA",
+          "MIL",
+          "WAS",
+          "SAC"
+        ]
+      },
+      "morale": {
+        "mean": 56.1,
+        "p25": 47,
+        "p75": 66,
+        "below50": 131,
+        "atLeast80": 16,
+        "demandsThisSeason": 7,
+        "demandMeanOverall": 82,
+        "withdrawalsThisSeason": 0
+      },
+      "chemistry": {
+        "mean": 60.3,
+        "p25": 58,
+        "p75": 64,
+        "min": 50,
+        "max": 66
+      },
+      "violations": []
+    },
+    {
+      "season": 2031,
+      "seed": 6,
+      "champion": "BKN",
+      "seconds": 49.1,
+      "opening": {
+        "n": 450,
+        "mean": 77.8,
+        "n85Plus": 72,
+        "n90Plus": 28
+      },
+      "overTaxTeams": 11,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 537,
+      "saveMB": 4.5,
+      "staff": {
+        "gradeCounts": {
+          "F": 9,
+          "D": 28,
+          "C": 52,
+          "B": 61,
+          "A": 30,
+          "A+": 10
+        },
+        "payrollMeanM": 10.69,
+        "payrollMinM": 5.2,
+        "payrollMaxM": 16.16,
+        "overCapTeams": 0,
+        "coachChanges": 4,
+        "changedTeams": [
+          "IND",
+          "MIL",
+          "TOR",
+          "WAS"
+        ]
+      },
+      "morale": {
+        "mean": 55.9,
+        "p25": 46,
+        "p75": 65,
+        "below50": 139,
+        "atLeast80": 25,
+        "demandsThisSeason": 10,
+        "demandMeanOverall": 80.9,
+        "withdrawalsThisSeason": 0
+      },
+      "chemistry": {
+        "mean": 59.7,
+        "p25": 57,
+        "p75": 64,
+        "min": 45,
+        "max": 67
+      },
+      "violations": []
+    },
+    {
+      "season": 2032,
+      "seed": 7,
+      "champion": "CLE",
+      "seconds": 33.5,
+      "opening": {
+        "n": 450,
+        "mean": 78,
+        "n85Plus": 80,
+        "n90Plus": 25
+      },
+      "overTaxTeams": 9,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 534,
+      "saveMB": 4.75,
+      "staff": {
+        "gradeCounts": {
+          "F": 9,
+          "D": 30,
+          "C": 50,
+          "B": 61,
+          "A": 33,
+          "A+": 9
+        },
+        "payrollMeanM": 10.57,
+        "payrollMinM": 5.04,
+        "payrollMaxM": 14.56,
+        "overCapTeams": 0,
+        "coachChanges": 5,
+        "changedTeams": [
+          "IND",
+          "TOR",
+          "WAS",
+          "NOP",
+          "PHX"
+        ]
+      },
+      "morale": {
+        "mean": 56.1,
+        "p25": 47,
+        "p75": 67,
+        "below50": 144,
+        "atLeast80": 22,
+        "demandsThisSeason": 4,
+        "demandMeanOverall": 82.5,
+        "withdrawalsThisSeason": 1
+      },
+      "chemistry": {
+        "mean": 59.5,
+        "p25": 58,
+        "p75": 63,
+        "min": 43,
+        "max": 67
+      },
+      "violations": []
+    },
+    {
+      "season": 2033,
+      "seed": 8,
+      "champion": "ORL",
+      "seconds": 18.8,
+      "opening": {
+        "n": 450,
+        "mean": 77.9,
+        "n85Plus": 78,
+        "n90Plus": 21
+      },
+      "overTaxTeams": 7,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 542,
+      "saveMB": 5,
+      "staff": {
+        "gradeCounts": {
+          "F": 9,
+          "D": 30,
+          "C": 52,
+          "B": 59,
+          "A": 35,
+          "A+": 9
+        },
+        "payrollMeanM": 10.59,
+        "payrollMinM": 5.04,
+        "payrollMaxM": 14.56,
+        "overCapTeams": 0,
+        "coachChanges": 2,
+        "changedTeams": [
+          "LAL",
+          "NOP"
+        ]
+      },
+      "morale": {
+        "mean": 56,
+        "p25": 46,
+        "p75": 66,
+        "below50": 146,
+        "atLeast80": 30,
+        "demandsThisSeason": 10,
+        "demandMeanOverall": 82,
+        "withdrawalsThisSeason": 0
+      },
+      "chemistry": {
+        "mean": 59.8,
+        "p25": 55,
+        "p75": 64,
+        "min": 50,
+        "max": 69
+      },
+      "violations": []
+    },
+    {
+      "season": 2034,
+      "seed": 9,
+      "champion": "ORL",
+      "seconds": 10.7,
+      "opening": {
+        "n": 450,
+        "mean": 77.6,
+        "n85Plus": 71,
+        "n90Plus": 22
+      },
+      "overTaxTeams": 9,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 538,
+      "saveMB": 5.22,
+      "staff": {
+        "gradeCounts": {
+          "F": 9,
+          "D": 32,
+          "C": 55,
+          "B": 56,
+          "A": 35,
+          "A+": 9
+        },
+        "payrollMeanM": 10.57,
+        "payrollMinM": 3.66,
+        "payrollMaxM": 14.56,
+        "overCapTeams": 0,
+        "coachChanges": 5,
+        "changedTeams": [
+          "MIL",
+          "WAS",
+          "GSW",
+          "PHX",
+          "POR"
+        ]
+      },
+      "morale": {
+        "mean": 57.2,
+        "p25": 46,
+        "p75": 68,
+        "below50": 149,
+        "atLeast80": 39,
+        "demandsThisSeason": 6,
+        "demandMeanOverall": 81.5,
+        "withdrawalsThisSeason": 5
+      },
+      "chemistry": {
+        "mean": 60,
+        "p25": 56,
+        "p75": 63,
+        "min": 52,
+        "max": 68
+      },
+      "violations": []
+    },
+    {
+      "season": 2035,
+      "seed": 10,
+      "champion": "MIN",
+      "seconds": 10.9,
+      "opening": {
+        "n": 450,
+        "mean": 77.4,
+        "n85Plus": 63,
+        "n90Plus": 24
+      },
+      "overTaxTeams": 6,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 523,
+      "saveMB": 5.5,
+      "staff": {
+        "gradeCounts": {
+          "F": 11,
+          "D": 34,
+          "C": 53,
+          "B": 55,
+          "A": 36,
+          "A+": 9
+        },
+        "payrollMeanM": 10.51,
+        "payrollMinM": 5.44,
+        "payrollMaxM": 14.56,
+        "overCapTeams": 0,
+        "coachChanges": 4,
+        "changedTeams": [
+          "TOR",
+          "WAS",
+          "PHX",
+          "POR"
+        ]
+      },
+      "morale": {
+        "mean": 57.5,
+        "p25": 47,
+        "p75": 70,
+        "below50": 149,
+        "atLeast80": 46,
+        "demandsThisSeason": 5,
+        "demandMeanOverall": 81.6,
+        "withdrawalsThisSeason": 3
+      },
+      "chemistry": {
+        "mean": 60,
+        "p25": 57,
+        "p75": 63,
+        "min": 48,
+        "max": 68
+      },
+      "violations": []
+    },
+    {
+      "season": 2036,
+      "seed": 11,
+      "champion": "MIN",
+      "seconds": 11.4,
+      "opening": {
+        "n": 450,
+        "mean": 77,
+        "n85Plus": 60,
+        "n90Plus": 20
+      },
+      "overTaxTeams": 5,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 521,
+      "saveMB": 5.75,
+      "staff": {
+        "gradeCounts": {
+          "F": 12,
+          "D": 34,
+          "C": 53,
+          "B": 56,
+          "A": 35,
+          "A+": 9
+        },
+        "payrollMeanM": 10.48,
+        "payrollMinM": 6.16,
+        "payrollMaxM": 13.92,
+        "overCapTeams": 0,
+        "coachChanges": 2,
+        "changedTeams": [
+          "TOR",
+          "PHX"
+        ]
+      },
+      "morale": {
+        "mean": 57.7,
+        "p25": 47,
+        "p75": 68,
+        "below50": 133,
+        "atLeast80": 43,
+        "demandsThisSeason": 1,
+        "demandMeanOverall": 82,
+        "withdrawalsThisSeason": 3
+      },
+      "chemistry": {
+        "mean": 61.4,
+        "p25": 57,
+        "p75": 64,
+        "min": 49,
+        "max": 68
+      },
+      "violations": []
+    },
+    {
+      "season": 2037,
+      "seed": 12,
+      "champion": "PHI",
+      "seconds": 12,
+      "opening": {
+        "n": 450,
+        "mean": 76.9,
+        "n85Plus": 53,
+        "n90Plus": 19
+      },
+      "overTaxTeams": 4,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 526,
+      "saveMB": 5.99,
+      "staff": {
+        "gradeCounts": {
+          "F": 16,
+          "D": 32,
+          "C": 53,
+          "B": 57,
+          "A": 34,
+          "A+": 9
+        },
+        "payrollMeanM": 10.36,
+        "payrollMinM": 6.88,
+        "payrollMaxM": 13.8,
+        "overCapTeams": 0,
+        "coachChanges": 4,
+        "changedTeams": [
+          "CHI",
+          "TOR",
+          "WAS",
+          "GSW"
+        ]
+      },
+      "morale": {
+        "mean": 58.1,
+        "p25": 50,
+        "p75": 68,
+        "below50": 110,
+        "atLeast80": 26,
+        "demandsThisSeason": 5,
+        "demandMeanOverall": 82.8,
+        "withdrawalsThisSeason": 5
+      },
+      "chemistry": {
+        "mean": 62.3,
+        "p25": 60,
+        "p75": 65,
+        "min": 52,
+        "max": 68
+      },
+      "violations": []
+    },
+    {
+      "season": 2038,
+      "seed": 13,
+      "champion": "MEM",
+      "seconds": 12.6,
+      "opening": {
+        "n": 450,
+        "mean": 77.1,
+        "n85Plus": 52,
+        "n90Plus": 19
+      },
+      "overTaxTeams": 5,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 529,
+      "saveMB": 6.24,
+      "staff": {
+        "gradeCounts": {
+          "F": 17,
+          "D": 35,
+          "C": 53,
+          "B": 58,
+          "A": 31,
+          "A+": 9
+        },
+        "payrollMeanM": 10.23,
+        "payrollMinM": 6.16,
+        "payrollMaxM": 13.62,
+        "overCapTeams": 0,
+        "coachChanges": 2,
+        "changedTeams": [
+          "CHI",
+          "LAC"
+        ]
+      },
+      "morale": {
+        "mean": 57.6,
+        "p25": 47,
+        "p75": 68,
+        "below50": 131,
+        "atLeast80": 28,
+        "demandsThisSeason": 8,
+        "demandMeanOverall": 81.8,
+        "withdrawalsThisSeason": 6
+      },
+      "chemistry": {
+        "mean": 62.3,
+        "p25": 61,
+        "p75": 64,
+        "min": 53,
+        "max": 70
+      },
+      "violations": []
+    },
+    {
+      "season": 2039,
+      "seed": 14,
+      "champion": "MEM",
+      "seconds": 13.5,
+      "opening": {
+        "n": 450,
+        "mean": 77.1,
+        "n85Plus": 54,
+        "n90Plus": 19
+      },
+      "overTaxTeams": 5,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 521,
+      "saveMB": 6.45,
+      "staff": {
+        "gradeCounts": {
+          "F": 18,
+          "D": 37,
+          "C": 52,
+          "B": 57,
+          "A": 31,
+          "A+": 9
+        },
+        "payrollMeanM": 10.34,
+        "payrollMinM": 6,
+        "payrollMaxM": 16.82,
+        "overCapTeams": 0,
+        "coachChanges": 1,
+        "changedTeams": [
+          "DET"
+        ]
+      },
+      "morale": {
+        "mean": 56.8,
+        "p25": 50,
+        "p75": 64,
+        "below50": 112,
+        "atLeast80": 10,
+        "demandsThisSeason": 7,
+        "demandMeanOverall": 82.6,
+        "withdrawalsThisSeason": 5
+      },
+      "chemistry": {
+        "mean": 62.3,
+        "p25": 60,
+        "p75": 65,
+        "min": 53,
+        "max": 67
+      },
+      "violations": []
+    },
+    {
+      "season": 2040,
+      "seed": 15,
+      "champion": "SAC",
+      "seconds": 12.8,
+      "opening": {
+        "n": 450,
+        "mean": 77.1,
+        "n85Plus": 54,
+        "n90Plus": 15
+      },
+      "overTaxTeams": 2,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 512,
+      "saveMB": 6.71,
+      "staff": {
+        "gradeCounts": {
+          "F": 18,
+          "D": 40,
+          "C": 52,
+          "B": 55,
+          "A": 31,
+          "A+": 9
+        },
+        "payrollMeanM": 10.37,
+        "payrollMinM": 6,
+        "payrollMaxM": 16.46,
+        "overCapTeams": 0,
+        "coachChanges": 1,
+        "changedTeams": [
+          "NYK"
+        ]
+      },
+      "morale": {
+        "mean": 56.3,
+        "p25": 50,
+        "p75": 63,
+        "below50": 105,
+        "atLeast80": 12,
+        "demandsThisSeason": 5,
+        "demandMeanOverall": 81.2,
+        "withdrawalsThisSeason": 6
+      },
+      "chemistry": {
+        "mean": 62.7,
+        "p25": 62,
+        "p75": 65,
+        "min": 53,
+        "max": 68
+      },
+      "violations": []
+    },
+    {
+      "season": 2041,
+      "seed": 16,
+      "champion": "CHA",
+      "seconds": 15.7,
+      "opening": {
+        "n": 450,
+        "mean": 77.1,
+        "n85Plus": 53,
+        "n90Plus": 16
+      },
+      "overTaxTeams": 3,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 509,
+      "saveMB": 6.95,
+      "staff": {
+        "gradeCounts": {
+          "F": 21,
+          "D": 38,
+          "C": 53,
+          "B": 54,
+          "A": 31,
+          "A+": 9
+        },
+        "payrollMeanM": 10.16,
+        "payrollMinM": 4.84,
+        "payrollMaxM": 16.46,
+        "overCapTeams": 0,
+        "coachChanges": 1,
+        "changedTeams": [
+          "UTA"
+        ]
+      },
+      "morale": {
+        "mean": 56.7,
+        "p25": 49,
+        "p75": 64,
+        "below50": 115,
+        "atLeast80": 8,
+        "demandsThisSeason": 1,
+        "demandMeanOverall": 87,
+        "withdrawalsThisSeason": 3
+      },
+      "chemistry": {
+        "mean": 62.4,
+        "p25": 61,
+        "p75": 65,
+        "min": 53,
+        "max": 69
+      },
+      "violations": []
+    },
+    {
+      "season": 2042,
+      "seed": 17,
+      "champion": "GSW",
+      "seconds": 32.4,
+      "opening": {
+        "n": 450,
+        "mean": 76.7,
+        "n85Plus": 51,
+        "n90Plus": 12
+      },
+      "overTaxTeams": 7,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 517,
+      "saveMB": 7.18,
+      "staff": {
+        "gradeCounts": {
+          "F": 22,
+          "D": 38,
+          "C": 53,
+          "B": 54,
+          "A": 31,
+          "A+": 10
+        },
+        "payrollMeanM": 9.95,
+        "payrollMinM": 4,
+        "payrollMaxM": 16.34,
+        "overCapTeams": 0,
+        "coachChanges": 4,
+        "changedTeams": [
+          "BKN",
+          "DAL",
+          "MEM",
+          "UTA"
+        ]
+      },
+      "morale": {
+        "mean": 57.2,
+        "p25": 50,
+        "p75": 66,
+        "below50": 105,
+        "atLeast80": 7,
+        "demandsThisSeason": 7,
+        "demandMeanOverall": 80.4,
+        "withdrawalsThisSeason": 2
+      },
+      "chemistry": {
+        "mean": 62,
+        "p25": 59,
+        "p75": 65,
+        "min": 53,
+        "max": 71
+      },
+      "violations": []
+    },
+    {
+      "season": 2043,
+      "seed": 18,
+      "champion": "SAS",
+      "seconds": 14.5,
+      "opening": {
+        "n": 450,
+        "mean": 77.3,
+        "n85Plus": 57,
+        "n90Plus": 12
+      },
+      "overTaxTeams": 3,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 518,
+      "saveMB": 7.44,
+      "staff": {
+        "gradeCounts": {
+          "F": 23,
+          "D": 39,
+          "C": 57,
+          "B": 51,
+          "A": 30,
+          "A+": 10
+        },
+        "payrollMeanM": 9.77,
+        "payrollMinM": 4.48,
+        "payrollMaxM": 16.34,
+        "overCapTeams": 0,
+        "coachChanges": 5,
+        "changedTeams": [
+          "MIL",
+          "DAL",
+          "HOU",
+          "MEM",
+          "PHX"
+        ]
+      },
+      "morale": {
+        "mean": 55.4,
+        "p25": 48,
+        "p75": 63,
+        "below50": 125,
+        "atLeast80": 8,
+        "demandsThisSeason": 7,
+        "demandMeanOverall": 81.7,
+        "withdrawalsThisSeason": 4
+      },
+      "chemistry": {
+        "mean": 61.6,
+        "p25": 59,
+        "p75": 65,
+        "min": 53,
+        "max": 70
+      },
+      "violations": []
+    },
+    {
+      "season": 2044,
+      "seed": 19,
+      "champion": "DEN",
+      "seconds": 28,
+      "opening": {
+        "n": 450,
+        "mean": 77.1,
+        "n85Plus": 52,
+        "n90Plus": 12
+      },
+      "overTaxTeams": 5,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 523,
+      "saveMB": 7.71,
+      "staff": {
+        "gradeCounts": {
+          "F": 24,
+          "D": 39,
+          "C": 60,
+          "B": 48,
+          "A": 31,
+          "A+": 10
+        },
+        "payrollMeanM": 9.96,
+        "payrollMinM": 4.48,
+        "payrollMaxM": 16.34,
+        "overCapTeams": 0,
+        "coachChanges": 1,
+        "changedTeams": [
+          "PHX"
+        ]
+      },
+      "morale": {
+        "mean": 55.4,
+        "p25": 47,
+        "p75": 63,
+        "below50": 129,
+        "atLeast80": 9,
+        "demandsThisSeason": 8,
+        "demandMeanOverall": 82.3,
+        "withdrawalsThisSeason": 2
+      },
+      "chemistry": {
+        "mean": 61.8,
+        "p25": 61,
+        "p75": 65,
+        "min": 52,
+        "max": 68
+      },
+      "violations": []
+    },
+    {
+      "season": 2045,
+      "seed": 20,
+      "champion": "SAC",
+      "seconds": 24.1,
+      "opening": {
+        "n": 450,
+        "mean": 77,
+        "n85Plus": 49,
+        "n90Plus": 8
+      },
+      "overTaxTeams": 5,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 524,
+      "saveMB": 7.97,
+      "staff": {
+        "gradeCounts": {
+          "F": 24,
+          "D": 39,
+          "C": 64,
+          "B": 46,
+          "A": 31,
+          "A+": 10
+        },
+        "payrollMeanM": 10.06,
+        "payrollMinM": 6.9,
+        "payrollMaxM": 16.34,
+        "overCapTeams": 0,
+        "coachChanges": 2,
+        "changedTeams": [
+          "MIL",
+          "DAL"
+        ]
+      },
+      "morale": {
+        "mean": 55.4,
+        "p25": 48,
+        "p75": 62,
+        "below50": 122,
+        "atLeast80": 11,
+        "demandsThisSeason": 9,
+        "demandMeanOverall": 81.9,
+        "withdrawalsThisSeason": 3
+      },
+      "chemistry": {
+        "mean": 61.7,
+        "p25": 61,
+        "p75": 64,
+        "min": 52,
+        "max": 68
+      },
+      "violations": []
+    }
+  ],
+  "aggregate": {
+    "meanOvrPerSeason": [
+      77.9,
+      77.8,
+      77.8,
+      77.6,
+      77.9,
+      77.8,
+      78,
+      77.9,
+      77.6,
+      77.4,
+      77,
+      76.9,
+      77.1,
+      77.1,
+      77.1,
+      77.1,
+      76.7,
+      77.3,
+      77.1,
+      77
+    ],
+    "n85PlusPerSeason": [
+      58,
+      66,
+      64,
+      65,
+      67,
+      72,
+      80,
+      78,
+      71,
+      63,
+      60,
+      53,
+      52,
+      54,
+      54,
+      53,
+      51,
+      57,
+      52,
+      49
+    ],
+    "n90PlusPerSeason": [
+      25,
+      27,
+      27,
+      28,
+      30,
+      28,
+      25,
+      21,
+      22,
+      24,
+      20,
+      19,
+      19,
+      19,
+      15,
+      16,
+      12,
+      12,
+      12,
+      8
+    ],
+    "overTaxPerSeason": [
+      14,
+      14,
+      12,
+      9,
+      9,
+      11,
+      9,
+      7,
+      9,
+      6,
+      5,
+      4,
+      5,
+      5,
+      2,
+      3,
+      7,
+      3,
+      5,
+      5
+    ],
+    "avgOverTaxTeams": 7.2,
+    "shortfallTotalUsd": 0,
+    "saveMBPerSeason": [
+      {
+        "season": 2026,
+        "saveMB": 2.2
+      },
+      {
+        "season": 2027,
+        "saveMB": 2.79
+      },
+      {
+        "season": 2028,
+        "saveMB": 3.41
+      },
+      {
+        "season": 2029,
+        "saveMB": 3.94
+      },
+      {
+        "season": 2030,
+        "saveMB": 4.25
+      },
+      {
+        "season": 2031,
+        "saveMB": 4.5
+      },
+      {
+        "season": 2032,
+        "saveMB": 4.75
+      },
+      {
+        "season": 2033,
+        "saveMB": 5
+      },
+      {
+        "season": 2034,
+        "saveMB": 5.22
+      },
+      {
+        "season": 2035,
+        "saveMB": 5.5
+      },
+      {
+        "season": 2036,
+        "saveMB": 5.75
+      },
+      {
+        "season": 2037,
+        "saveMB": 5.99
+      },
+      {
+        "season": 2038,
+        "saveMB": 6.24
+      },
+      {
+        "season": 2039,
+        "saveMB": 6.45
+      },
+      {
+        "season": 2040,
+        "saveMB": 6.71
+      },
+      {
+        "season": 2041,
+        "saveMB": 6.95
+      },
+      {
+        "season": 2042,
+        "saveMB": 7.18
+      },
+      {
+        "season": 2043,
+        "saveMB": 7.44
+      },
+      {
+        "season": 2044,
+        "saveMB": 7.71
+      },
+      {
+        "season": 2045,
+        "saveMB": 7.97
+      }
+    ],
+    "populationPerSeason": [
+      {
+        "season": 2026,
+        "population": 508
+      },
+      {
+        "season": 2027,
+        "population": 541
+      },
+      {
+        "season": 2028,
+        "population": 541
+      },
+      {
+        "season": 2029,
+        "population": 545
+      },
+      {
+        "season": 2030,
+        "population": 535
+      },
+      {
+        "season": 2031,
+        "population": 537
+      },
+      {
+        "season": 2032,
+        "population": 534
+      },
+      {
+        "season": 2033,
+        "population": 542
+      },
+      {
+        "season": 2034,
+        "population": 538
+      },
+      {
+        "season": 2035,
+        "population": 523
+      },
+      {
+        "season": 2036,
+        "population": 521
+      },
+      {
+        "season": 2037,
+        "population": 526
+      },
+      {
+        "season": 2038,
+        "population": 529
+      },
+      {
+        "season": 2039,
+        "population": 521
+      },
+      {
+        "season": 2040,
+        "population": 512
+      },
+      {
+        "season": 2041,
+        "population": 509
+      },
+      {
+        "season": 2042,
+        "population": 517
+      },
+      {
+        "season": 2043,
+        "population": 518
+      },
+      {
+        "season": 2044,
+        "population": 523
+      },
+      {
+        "season": 2045,
+        "population": 524
+      }
+    ],
+    "gradeCountsPerSeason": [
+      {
+        "season": 2026,
+        "F": 8,
+        "D": 29,
+        "C": 57,
+        "B": 54,
+        "A": 28,
+        "A+": 5
+      },
+      {
+        "season": 2027,
+        "F": 9,
+        "D": 25,
+        "C": 52,
+        "B": 59,
+        "A": 31,
+        "A+": 7
+      },
+      {
+        "season": 2028,
+        "F": 9,
+        "D": 26,
+        "C": 50,
+        "B": 60,
+        "A": 31,
+        "A+": 8
+      },
+      {
+        "season": 2029,
+        "F": 9,
+        "D": 26,
+        "C": 50,
+        "B": 62,
+        "A": 29,
+        "A+": 10
+      },
+      {
+        "season": 2030,
+        "F": 8,
+        "D": 27,
+        "C": 51,
+        "B": 62,
+        "A": 30,
+        "A+": 10
+      },
+      {
+        "season": 2031,
+        "F": 9,
+        "D": 28,
+        "C": 52,
+        "B": 61,
+        "A": 30,
+        "A+": 10
+      },
+      {
+        "season": 2032,
+        "F": 9,
+        "D": 30,
+        "C": 50,
+        "B": 61,
+        "A": 33,
+        "A+": 9
+      },
+      {
+        "season": 2033,
+        "F": 9,
+        "D": 30,
+        "C": 52,
+        "B": 59,
+        "A": 35,
+        "A+": 9
+      },
+      {
+        "season": 2034,
+        "F": 9,
+        "D": 32,
+        "C": 55,
+        "B": 56,
+        "A": 35,
+        "A+": 9
+      },
+      {
+        "season": 2035,
+        "F": 11,
+        "D": 34,
+        "C": 53,
+        "B": 55,
+        "A": 36,
+        "A+": 9
+      },
+      {
+        "season": 2036,
+        "F": 12,
+        "D": 34,
+        "C": 53,
+        "B": 56,
+        "A": 35,
+        "A+": 9
+      },
+      {
+        "season": 2037,
+        "F": 16,
+        "D": 32,
+        "C": 53,
+        "B": 57,
+        "A": 34,
+        "A+": 9
+      },
+      {
+        "season": 2038,
+        "F": 17,
+        "D": 35,
+        "C": 53,
+        "B": 58,
+        "A": 31,
+        "A+": 9
+      },
+      {
+        "season": 2039,
+        "F": 18,
+        "D": 37,
+        "C": 52,
+        "B": 57,
+        "A": 31,
+        "A+": 9
+      },
+      {
+        "season": 2040,
+        "F": 18,
+        "D": 40,
+        "C": 52,
+        "B": 55,
+        "A": 31,
+        "A+": 9
+      },
+      {
+        "season": 2041,
+        "F": 21,
+        "D": 38,
+        "C": 53,
+        "B": 54,
+        "A": 31,
+        "A+": 9
+      },
+      {
+        "season": 2042,
+        "F": 22,
+        "D": 38,
+        "C": 53,
+        "B": 54,
+        "A": 31,
+        "A+": 10
+      },
+      {
+        "season": 2043,
+        "F": 23,
+        "D": 39,
+        "C": 57,
+        "B": 51,
+        "A": 30,
+        "A+": 10
+      },
+      {
+        "season": 2044,
+        "F": 24,
+        "D": 39,
+        "C": 60,
+        "B": 48,
+        "A": 31,
+        "A+": 10
+      },
+      {
+        "season": 2045,
+        "F": 24,
+        "D": 39,
+        "C": 64,
+        "B": 46,
+        "A": 31,
+        "A+": 10
+      }
+    ],
+    "coachChangesPerSeason": [
+      {
+        "season": 2026,
+        "changes": 1,
+        "teams": [
+          "SAC"
+        ]
+      },
+      {
+        "season": 2027,
+        "changes": 3,
+        "teams": [
+          "CHI",
+          "IND",
+          "LAC"
+        ]
+      },
+      {
+        "season": 2028,
+        "changes": 3,
+        "teams": [
+          "IND",
+          "MIL",
+          "SAC"
+        ]
+      },
+      {
+        "season": 2029,
+        "changes": 3,
+        "teams": [
+          "BOS",
+          "IND",
+          "SAC"
+        ]
+      },
+      {
+        "season": 2030,
+        "changes": 5,
+        "teams": [
+          "IND",
+          "MIA",
+          "MIL",
+          "WAS",
+          "SAC"
+        ]
+      },
+      {
+        "season": 2031,
+        "changes": 4,
+        "teams": [
+          "IND",
+          "MIL",
+          "TOR",
+          "WAS"
+        ]
+      },
+      {
+        "season": 2032,
+        "changes": 5,
+        "teams": [
+          "IND",
+          "TOR",
+          "WAS",
+          "NOP",
+          "PHX"
+        ]
+      },
+      {
+        "season": 2033,
+        "changes": 2,
+        "teams": [
+          "LAL",
+          "NOP"
+        ]
+      },
+      {
+        "season": 2034,
+        "changes": 5,
+        "teams": [
+          "MIL",
+          "WAS",
+          "GSW",
+          "PHX",
+          "POR"
+        ]
+      },
+      {
+        "season": 2035,
+        "changes": 4,
+        "teams": [
+          "TOR",
+          "WAS",
+          "PHX",
+          "POR"
+        ]
+      },
+      {
+        "season": 2036,
+        "changes": 2,
+        "teams": [
+          "TOR",
+          "PHX"
+        ]
+      },
+      {
+        "season": 2037,
+        "changes": 4,
+        "teams": [
+          "CHI",
+          "TOR",
+          "WAS",
+          "GSW"
+        ]
+      },
+      {
+        "season": 2038,
+        "changes": 2,
+        "teams": [
+          "CHI",
+          "LAC"
+        ]
+      },
+      {
+        "season": 2039,
+        "changes": 1,
+        "teams": [
+          "DET"
+        ]
+      },
+      {
+        "season": 2040,
+        "changes": 1,
+        "teams": [
+          "NYK"
+        ]
+      },
+      {
+        "season": 2041,
+        "changes": 1,
+        "teams": [
+          "UTA"
+        ]
+      },
+      {
+        "season": 2042,
+        "changes": 4,
+        "teams": [
+          "BKN",
+          "DAL",
+          "MEM",
+          "UTA"
+        ]
+      },
+      {
+        "season": 2043,
+        "changes": 5,
+        "teams": [
+          "MIL",
+          "DAL",
+          "HOU",
+          "MEM",
+          "PHX"
+        ]
+      },
+      {
+        "season": 2044,
+        "changes": 1,
+        "teams": [
+          "PHX"
+        ]
+      },
+      {
+        "season": 2045,
+        "changes": 2,
+        "teams": [
+          "MIL",
+          "DAL"
+        ]
+      }
+    ],
+    "totalCoachChanges": 58,
+    "demandsPerSeason": [
+      {
+        "season": 2026,
+        "demands": 0,
+        "demandMeanOverall": null,
+        "withdrawals": 0
+      },
+      {
+        "season": 2027,
+        "demands": 0,
+        "demandMeanOverall": null,
+        "withdrawals": 0
+      },
+      {
+        "season": 2028,
+        "demands": 3,
+        "demandMeanOverall": 81,
+        "withdrawals": 0
+      },
+      {
+        "season": 2029,
+        "demands": 7,
+        "demandMeanOverall": 83.4,
+        "withdrawals": 0
+      },
+      {
+        "season": 2030,
+        "demands": 7,
+        "demandMeanOverall": 82,
+        "withdrawals": 0
+      },
+      {
+        "season": 2031,
+        "demands": 10,
+        "demandMeanOverall": 80.9,
+        "withdrawals": 0
+      },
+      {
+        "season": 2032,
+        "demands": 4,
+        "demandMeanOverall": 82.5,
+        "withdrawals": 1
+      },
+      {
+        "season": 2033,
+        "demands": 10,
+        "demandMeanOverall": 82,
+        "withdrawals": 0
+      },
+      {
+        "season": 2034,
+        "demands": 6,
+        "demandMeanOverall": 81.5,
+        "withdrawals": 5
+      },
+      {
+        "season": 2035,
+        "demands": 5,
+        "demandMeanOverall": 81.6,
+        "withdrawals": 3
+      },
+      {
+        "season": 2036,
+        "demands": 1,
+        "demandMeanOverall": 82,
+        "withdrawals": 3
+      },
+      {
+        "season": 2037,
+        "demands": 5,
+        "demandMeanOverall": 82.8,
+        "withdrawals": 5
+      },
+      {
+        "season": 2038,
+        "demands": 8,
+        "demandMeanOverall": 81.8,
+        "withdrawals": 6
+      },
+      {
+        "season": 2039,
+        "demands": 7,
+        "demandMeanOverall": 82.6,
+        "withdrawals": 5
+      },
+      {
+        "season": 2040,
+        "demands": 5,
+        "demandMeanOverall": 81.2,
+        "withdrawals": 6
+      },
+      {
+        "season": 2041,
+        "demands": 1,
+        "demandMeanOverall": 87,
+        "withdrawals": 3
+      },
+      {
+        "season": 2042,
+        "demands": 7,
+        "demandMeanOverall": 80.4,
+        "withdrawals": 2
+      },
+      {
+        "season": 2043,
+        "demands": 7,
+        "demandMeanOverall": 81.7,
+        "withdrawals": 4
+      },
+      {
+        "season": 2044,
+        "demands": 8,
+        "demandMeanOverall": 82.3,
+        "withdrawals": 2
+      },
+      {
+        "season": 2045,
+        "demands": 9,
+        "demandMeanOverall": 81.9,
+        "withdrawals": 3
+      }
+    ],
+    "totalDemands": 110,
+    "moraleMeanPerSeason": [
+      {
+        "season": 2026,
+        "mean": 57.3,
+        "p25": 50,
+        "p75": 64,
+        "below50": 103,
+        "atLeast80": 18
+      },
+      {
+        "season": 2027,
+        "mean": 57.3,
+        "p25": 49,
+        "p75": 67,
+        "below50": 115,
+        "atLeast80": 17
+      },
+      {
+        "season": 2028,
+        "mean": 56.2,
+        "p25": 46,
+        "p75": 67,
+        "below50": 141,
+        "atLeast80": 24
+      },
+      {
+        "season": 2029,
+        "mean": 56.5,
+        "p25": 46,
+        "p75": 67,
+        "below50": 137,
+        "atLeast80": 17
+      },
+      {
+        "season": 2030,
+        "mean": 56.1,
+        "p25": 47,
+        "p75": 66,
+        "below50": 131,
+        "atLeast80": 16
+      },
+      {
+        "season": 2031,
+        "mean": 55.9,
+        "p25": 46,
+        "p75": 65,
+        "below50": 139,
+        "atLeast80": 25
+      },
+      {
+        "season": 2032,
+        "mean": 56.1,
+        "p25": 47,
+        "p75": 67,
+        "below50": 144,
+        "atLeast80": 22
+      },
+      {
+        "season": 2033,
+        "mean": 56,
+        "p25": 46,
+        "p75": 66,
+        "below50": 146,
+        "atLeast80": 30
+      },
+      {
+        "season": 2034,
+        "mean": 57.2,
+        "p25": 46,
+        "p75": 68,
+        "below50": 149,
+        "atLeast80": 39
+      },
+      {
+        "season": 2035,
+        "mean": 57.5,
+        "p25": 47,
+        "p75": 70,
+        "below50": 149,
+        "atLeast80": 46
+      },
+      {
+        "season": 2036,
+        "mean": 57.7,
+        "p25": 47,
+        "p75": 68,
+        "below50": 133,
+        "atLeast80": 43
+      },
+      {
+        "season": 2037,
+        "mean": 58.1,
+        "p25": 50,
+        "p75": 68,
+        "below50": 110,
+        "atLeast80": 26
+      },
+      {
+        "season": 2038,
+        "mean": 57.6,
+        "p25": 47,
+        "p75": 68,
+        "below50": 131,
+        "atLeast80": 28
+      },
+      {
+        "season": 2039,
+        "mean": 56.8,
+        "p25": 50,
+        "p75": 64,
+        "below50": 112,
+        "atLeast80": 10
+      },
+      {
+        "season": 2040,
+        "mean": 56.3,
+        "p25": 50,
+        "p75": 63,
+        "below50": 105,
+        "atLeast80": 12
+      },
+      {
+        "season": 2041,
+        "mean": 56.7,
+        "p25": 49,
+        "p75": 64,
+        "below50": 115,
+        "atLeast80": 8
+      },
+      {
+        "season": 2042,
+        "mean": 57.2,
+        "p25": 50,
+        "p75": 66,
+        "below50": 105,
+        "atLeast80": 7
+      },
+      {
+        "season": 2043,
+        "mean": 55.4,
+        "p25": 48,
+        "p75": 63,
+        "below50": 125,
+        "atLeast80": 8
+      },
+      {
+        "season": 2044,
+        "mean": 55.4,
+        "p25": 47,
+        "p75": 63,
+        "below50": 129,
+        "atLeast80": 9
+      },
+      {
+        "season": 2045,
+        "mean": 55.4,
+        "p25": 48,
+        "p75": 62,
+        "below50": 122,
+        "atLeast80": 11
+      }
+    ],
+    "chemistryMeanPerSeason": [
+      {
+        "season": 2026,
+        "mean": 68.6,
+        "p25": 67,
+        "p75": 71,
+        "min": 67,
+        "max": 72
+      },
+      {
+        "season": 2027,
+        "mean": 66,
+        "p25": 65,
+        "p75": 67,
+        "min": 61,
+        "max": 71
+      },
+      {
+        "season": 2028,
+        "mean": 63,
+        "p25": 60,
+        "p75": 65,
+        "min": 57,
+        "max": 69
+      },
+      {
+        "season": 2029,
+        "mean": 61.4,
+        "p25": 59,
+        "p75": 64,
+        "min": 50,
+        "max": 68
+      },
+      {
+        "season": 2030,
+        "mean": 60.3,
+        "p25": 58,
+        "p75": 64,
+        "min": 50,
+        "max": 66
+      },
+      {
+        "season": 2031,
+        "mean": 59.7,
+        "p25": 57,
+        "p75": 64,
+        "min": 45,
+        "max": 67
+      },
+      {
+        "season": 2032,
+        "mean": 59.5,
+        "p25": 58,
+        "p75": 63,
+        "min": 43,
+        "max": 67
+      },
+      {
+        "season": 2033,
+        "mean": 59.8,
+        "p25": 55,
+        "p75": 64,
+        "min": 50,
+        "max": 69
+      },
+      {
+        "season": 2034,
+        "mean": 60,
+        "p25": 56,
+        "p75": 63,
+        "min": 52,
+        "max": 68
+      },
+      {
+        "season": 2035,
+        "mean": 60,
+        "p25": 57,
+        "p75": 63,
+        "min": 48,
+        "max": 68
+      },
+      {
+        "season": 2036,
+        "mean": 61.4,
+        "p25": 57,
+        "p75": 64,
+        "min": 49,
+        "max": 68
+      },
+      {
+        "season": 2037,
+        "mean": 62.3,
+        "p25": 60,
+        "p75": 65,
+        "min": 52,
+        "max": 68
+      },
+      {
+        "season": 2038,
+        "mean": 62.3,
+        "p25": 61,
+        "p75": 64,
+        "min": 53,
+        "max": 70
+      },
+      {
+        "season": 2039,
+        "mean": 62.3,
+        "p25": 60,
+        "p75": 65,
+        "min": 53,
+        "max": 67
+      },
+      {
+        "season": 2040,
+        "mean": 62.7,
+        "p25": 62,
+        "p75": 65,
+        "min": 53,
+        "max": 68
+      },
+      {
+        "season": 2041,
+        "mean": 62.4,
+        "p25": 61,
+        "p75": 65,
+        "min": 53,
+        "max": 69
+      },
+      {
+        "season": 2042,
+        "mean": 62,
+        "p25": 59,
+        "p75": 65,
+        "min": 53,
+        "max": 71
+      },
+      {
+        "season": 2043,
+        "mean": 61.6,
+        "p25": 59,
+        "p75": 65,
+        "min": 53,
+        "max": 70
+      },
+      {
+        "season": 2044,
+        "mean": 61.8,
+        "p25": 61,
+        "p75": 65,
+        "min": 52,
+        "max": 68
+      },
+      {
+        "season": 2045,
+        "mean": 61.7,
+        "p25": 61,
+        "p75": 64,
+        "min": 52,
+        "max": 68
+      }
+    ],
+    "staffPayrollPerSeason": [
+      {
+        "season": 2026,
+        "meanM": 10.54,
+        "minM": 6.24,
+        "maxM": 13.36,
+        "overCap": 0
+      },
+      {
+        "season": 2027,
+        "meanM": 11.11,
+        "minM": 7.2,
+        "maxM": 14,
+        "overCap": 0
+      },
+      {
+        "season": 2028,
+        "meanM": 11,
+        "minM": 7.2,
+        "maxM": 13.84,
+        "overCap": 0
+      },
+      {
+        "season": 2029,
+        "meanM": 11.11,
+        "minM": 7.2,
+        "maxM": 16.16,
+        "overCap": 0
+      },
+      {
+        "season": 2030,
+        "meanM": 10.99,
+        "minM": 5.84,
+        "maxM": 16.16,
+        "overCap": 0
+      },
+      {
+        "season": 2031,
+        "meanM": 10.69,
+        "minM": 5.2,
+        "maxM": 16.16,
+        "overCap": 0
+      },
+      {
+        "season": 2032,
+        "meanM": 10.57,
+        "minM": 5.04,
+        "maxM": 14.56,
+        "overCap": 0
+      },
+      {
+        "season": 2033,
+        "meanM": 10.59,
+        "minM": 5.04,
+        "maxM": 14.56,
+        "overCap": 0
+      },
+      {
+        "season": 2034,
+        "meanM": 10.57,
+        "minM": 3.66,
+        "maxM": 14.56,
+        "overCap": 0
+      },
+      {
+        "season": 2035,
+        "meanM": 10.51,
+        "minM": 5.44,
+        "maxM": 14.56,
+        "overCap": 0
+      },
+      {
+        "season": 2036,
+        "meanM": 10.48,
+        "minM": 6.16,
+        "maxM": 13.92,
+        "overCap": 0
+      },
+      {
+        "season": 2037,
+        "meanM": 10.36,
+        "minM": 6.88,
+        "maxM": 13.8,
+        "overCap": 0
+      },
+      {
+        "season": 2038,
+        "meanM": 10.23,
+        "minM": 6.16,
+        "maxM": 13.62,
+        "overCap": 0
+      },
+      {
+        "season": 2039,
+        "meanM": 10.34,
+        "minM": 6,
+        "maxM": 16.82,
+        "overCap": 0
+      },
+      {
+        "season": 2040,
+        "meanM": 10.37,
+        "minM": 6,
+        "maxM": 16.46,
+        "overCap": 0
+      },
+      {
+        "season": 2041,
+        "meanM": 10.16,
+        "minM": 4.84,
+        "maxM": 16.46,
+        "overCap": 0
+      },
+      {
+        "season": 2042,
+        "meanM": 9.95,
+        "minM": 4,
+        "maxM": 16.34,
+        "overCap": 0
+      },
+      {
+        "season": 2043,
+        "meanM": 9.77,
+        "minM": 4.48,
+        "maxM": 16.34,
+        "overCap": 0
+      },
+      {
+        "season": 2044,
+        "meanM": 9.96,
+        "minM": 4.48,
+        "maxM": 16.34,
+        "overCap": 0
+      },
+      {
+        "season": 2045,
+        "meanM": 10.06,
+        "minM": 6.9,
+        "maxM": 16.34,
+        "overCap": 0
+      }
+    ],
+    "totalViolations": 0
+  },
+  "targets": {
+    "meanOvrWithin1OfOpening": false,
+    "meanOvrMin": 76.7,
+    "meanOvrMax": 78,
+    "meanOvrOverall": 77.4,
+    "n85PlusMin": 49,
+    "n85PlusMax": 80,
+    "n90PlusMin": 8,
+    "overTaxAvg": 7.2,
+    "shortfallTotalUsd": 0,
+    "staffOverCapTeamsTotal": 0
+  }
+}

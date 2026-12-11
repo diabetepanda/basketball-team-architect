@@ -82,17 +82,17 @@ test('職員薪資上限：超上限聘用被擋、剩餘額度算得出來', ()
   const p = mkPlayer('p1', 'T1', { overall: 80 });
   const t1 = mkTeam('T1', [p]);
   const league = mkLeague([t1], [p]);
-  // 先聘滿：A+ 總教練 $12M＋A+ 經理 $4.8M＝$16.8M，剩 $3.2M。
+  // 先聘滿：A+ 總教練 $12M＋A+ 經理 $4.8M＝$16.8M，上限 $17M（修正回合）剩 $0.2M。
   const coach = generateStaff(createRng(1), 'headCoach', { teamId: null, grade: 'A+' });
   const gm = generateStaff(createRng(2), 'generalManager', { teamId: null, grade: 'A+' });
   league.staff.push(coach, gm);
   assert.equal(hireStaff(league, 'T1', coach.id, '2027-06-15').ok, true);
   assert.equal(hireStaff(league, 'T1', gm.id, '2027-06-15').ok, true);
-  assert.equal(staffCapRemaining(league, 'T1'), 20_000_000 - 12_000_000 - 4_800_000);
-  // 再聘 A CFO（$2.4M）可過；再聘 A+ 訓練員（$1.8M）會超 $3.2M 上限（剩 $0.8M）。
-  const cfo = generateStaff(createRng(3), 'cfo', { teamId: null, grade: 'A' });
+  assert.equal(staffCapRemaining(league, 'T1'), BALANCE.staff.teamSalaryCap - 12_000_000 - 4_800_000);
+  // 再聘 F CFO（$0.6M）已超剩餘 $0.2M，應被擋；A+ 訓練員（$1.8M）同樣被擋。
+  const cfo = generateStaff(createRng(3), 'cfo', { teamId: null, grade: 'F' });
   league.staff.push(cfo);
-  assert.equal(hireStaff(league, 'T1', cfo.id, '2027-06-15').ok, true);
+  assert.equal(hireStaff(league, 'T1', cfo.id, '2027-06-15').ok, false);
   const trainer = generateStaff(createRng(4), 'trainer', { teamId: null, grade: 'A+' });
   league.staff.push(trainer);
   const blocked = hireStaff(league, 'T1', trainer.id, '2027-06-15');
@@ -138,7 +138,7 @@ test('職員加成明細：A+ 助理教練成長 1.06、A+ 訓練員受傷 0.88�
   assert.equal(b.trainerDeclineFactor, 0.85);
   assert.equal(b.cfoSalaryDiscount, -0.015);
   assert.ok(Math.abs(b.gmThresholdSlack - 0.02) < 1e-9, `GM 寬鬆應為 0.02，實際 ${b.gmThresholdSlack}`);
-  assert.equal(b.coachExecutionFgDelta, 0.03);
+  assert.ok(Math.abs(b.coachExecutionFgDelta - 0.0114) < 1e-9, `A+ 教練執行應為 +1.14pp（修正回合），實際 ${b.coachExecutionFgDelta}`);
   assert.equal(b.scoutGrade, 'A+');
   // F 級對照：成長 0.96（1 − 2×0.02）、受傷 1.08、財務長貴 1%。
   const league2 = mkLeague([mkTeam('T1', [p])], [p]);

@@ -21,6 +21,7 @@ import { BALANCE } from '../config.ts';
 import type { League, Player, Staff, Tactics, TacticsStyle, Team } from '../types.ts';
 import { staffBonusBreakdown, staffByRole } from './staff.ts';
 import { findTeam, teamPlayers } from './personnelUtil.ts';
+import { defaultRotation } from './rotation.ts';
 
 const T = BALANCE.tactics;
 
@@ -103,7 +104,10 @@ export function tacticsFit(players: Player[], rotationMinutes: Record<string, nu
   const rosterSpeed = wavg((p) => p.ratings.speed);
   const rosterDefense = wavg((p) => (p.ratings.perimeterDefense + p.ratings.interiorDefense) / 2);
   const threeGap = Math.abs(tactics.threePointTendency - rosterThreeAbility);
-  const insideGap = Math.abs(tactics.playMix.post - (100 - rosterInsideAbility) * 0.4);
+  // 低位比重目標＝內線能力×0.4（內線越強越該多打低位，與 autoTacticsForTeam
+  // 同一公式；修正回合前此處寫 (100−內線)×0.4，方向與自動戰術相反，
+  // 使自動戰術開局就被扣配合分）。
+  const insideGap = Math.abs(tactics.playMix.post - rosterInsideAbility * 0.4);
   const paceGap = Math.abs(tactics.pace - rosterSpeed);
   const fit = Math.max(0, 1 - (threeGap + insideGap + paceGap) / 300);
   if (threeGap > 25) {
@@ -132,8 +136,16 @@ export interface TacticsGameModifier {
   oppTurnoverDelta: number;
   /** 自身犯規率加減（包夾代價，每回合機率）。 */
   ownFoulDelta: number;
-  /** 明細（供測試與戰術頁顯示）。 */
-  detail: { coachExecution: number; styleMismatch: number; fitPenalty: number };
+  /** 明細（供測試與戰術頁顯示；介面直接顯示這些欄位，勿自行重算）：
+   * fgDelta = clamp(coachExecution + styleMismatch + fitPenalty, ±totalFgDeltaMax)；
+   * fitPenalty = −min(fitPenaltyMax, (threeGap+insideGap+paceGap)/10 × fitPenaltyPerGap)。 */
+  detail: {
+    coachExecution: number; styleMismatch: number; fitPenalty: number;
+    /** 配合度 0–1（tacticsFit.fit）。 */
+    fit: number;
+    threeGap: number; insideGap: number; paceGap: number;
+    rosterThreeAbility: number; rosterInsideAbility: number; rosterSpeed: number;
+  };
 }
 
 /**
@@ -155,7 +167,7 @@ export function tacticsGameModifier(
 ): TacticsGameModifier {
   const fit = tacticsFit(players, rotationMinutes, tactics);
   const threeGap = Math.abs(tactics.threePointTendency - fit.rosterThreeAbility);
-  const insideGap = Math.abs(tactics.playMix.post - (100 - fit.rosterInsideAbility) * 0.4);
+  const insideGap = Math.abs(tactics.playMix.post - fit.rosterInsideAbility * 0.4);
   const paceGap = Math.abs(tactics.pace - fit.rosterSpeed);
   const totalGap = threeGap + insideGap + paceGap;
   const fitPenalty = -Math.min(T.fitPenaltyMax, (totalGap / 10) * T.fitPenaltyPerGap);
@@ -188,7 +200,13 @@ export function tacticsGameModifier(
   const ownFoulDelta = (tactics.defense.doubleTeam / 10) * T.doubleTeamFoulPer10;
   return {
     fgDelta, threeShareDelta, possessionDelta, oppTurnoverDelta, ownFoulDelta,
-    detail: { coachExecution, styleMismatch, fitPenalty },
+    detail: {
+      coachExecution, styleMismatch, fitPenalty,
+      fit: fit.fit, threeGap, insideGap, paceGap,
+      rosterThreeAbility: fit.rosterThreeAbility,
+      rosterInsideAbility: fit.rosterInsideAbility,
+      rosterSpeed: fit.rosterSpeed,
+    },
   };
 }
 
@@ -205,7 +223,13 @@ export function tacticsGameModifier(
 export function autoTacticsForTeam(league: League, teamId: string): Tactics {
   const team = findTeam(league, teamId);
   const players = teamPlayers(league, teamId);
-  const rotation = team?.rotation.targetMinutes ?? {};
+  // 開局 Team.rotation.targetMinutes 為空（auto 輪替，實際輪替由
+  // defaultRotation 現算）：直接讀空物件會讓陣容能力全算 0、全聯盟
+  // 自動戰術都變成 pace 30／三分 20（修正回合發現）。空時用預設輪替。
+  const rawRotation = team?.rotation.targetMinutes ?? {};
+  const rotation = Object.keys(rawRotation).length > 0
+    ? rawRotation
+    : defaultRotation(players).targetMinutes;
   const fit = tacticsFit(players, rotation, team?.tactics ?? defaultTactics());
   const three = Math.round(Math.max(20, Math.min(80, fit.rosterThreeAbility)));
   const pace = Math.round(Math.max(30, Math.min(80, fit.rosterSpeed)));
@@ -254,10 +278,18 @@ export function defaultTactics(): Tactics {
   };
 }
 
-/** 為全聯盟 AI 球隊套用自動戰術（開局用；玩家隊保留預設戰術、可手動調）。 */
-export function applyAutoTacticsToAiTeams(league: League): void {
+/**
+ * 為全聯盟所有球隊（含玩家隊）套用自動戰術（開局用）。
+ * 修正回合：玩家隊預設戰術與 AI 用同一套 autoTacticsForTeam 邏輯，
+ * 不一開始就因 defaultTactics 與陣容不配合被扣分；玩家之後可手動調。
+ */
+export function applyAutoTacticsToAllTeams(league: League): void {
   for (const team of league.teams) {
-    if (team.id === league.userTeamId) continue;
     team.tactics = autoTacticsForTeam(league, team.id);
   }
+}
+
+/** 舊名（相容保留）：行為同 applyAutoTacticsToAllTeams，含玩家隊。 */
+export function applyAutoTacticsToAiTeams(league: League): void {
+  applyAutoTacticsToAllTeams(league);
 }

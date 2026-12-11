@@ -181,7 +181,7 @@ export function expectedSalary(
   const yos = yearsOfService(player, seasonYear);
   // 階段 7：傷病折扣（injurySalaryDiscount：傷病史＋當前受傷；無傷病史且
   // 健康者為 1.0，舊測試與舊經濟數字不受影響）。
-  // 階段 8：財務長折扣（cfoDiscount：A+ −3%／F ＋2%，見 staff.ts；
+  // 階段 8：財務長折扣（cfoDiscount：A+ −1.5%／F ＋1%，見 staff.ts；
   // 未傳時為 0，不影響舊測試與中立估價）。
   const cfo = 1 + (opts.cfoDiscount ?? 0);
   const raw = baseSalaryCapPct(player.overall) * cap * ageFactor(player.age, player.overall) * injurySalaryDiscount(player) * cfo;

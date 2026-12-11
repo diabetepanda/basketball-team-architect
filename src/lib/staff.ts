@@ -6,7 +6,7 @@
  *
  * 核心規則（全部數值見 BALANCE.staff）：
  * - 薪資：baseSalaryByRole（F 級基準）× gradeMultiplier（等級乘數）；
- *   全隊職員年薪總和不得超過 teamSalaryCap（$20M），超上限聘用直接擋下。
+ *   全隊職員年薪總和不得超過 teamSalaryCap（$17M，修正回合由 $20M 降），超上限聘用直接擋下。
  * - 加成生效門檻：在職滿 vestingDays（30 天）後才生效——反覆聘雇刷加成
  *   無效（剛聘者加成＝中性 1.0／0 折扣）。
  * - 解雇：付剩餘合約（剩餘年數 × 年薪）計入球隊死錢（Team.deadMoney，
@@ -513,6 +513,9 @@ export function ageStaff(league: League, rng: Rng): { promoted: number; demoted:
     s.age += 1;
     if (s.teamId) s.contractYearsRemaining = Math.max(0, s.contractYearsRemaining - 1);
     const keys = STAFF_SKILL_KEYS[s.role];
+    const skillsBefore = { ...s.skills };
+    const salaryBefore = s.salary;
+    const promotedBefore = promoted;
     for (const k of keys) {
       const cur = gradeScore(s.skills[k] ?? 'C');
       const pot = gradeScore(s.potential);
@@ -528,6 +531,14 @@ export function ageStaff(league: League, rng: Rng): { promoted: number; demoted:
     // 此處採「能力變、薪資跟著變」簡化——設計文件 §2.4 說明）。
     const mainGrade = s.skills[keys[0]!] ?? s.potential;
     s.salary = salaryForGrade(s.role, mainGrade);
+    // 升級加薪不得使全隊職員薪資超上限（修正回合上限降至 $17M 後，
+    // 升級加薪曾使一隊達 $17.24M）：超限則還原本次升級（能力與薪資）。
+    if (s.teamId && s.salary > salaryBefore
+      && teamStaffPayroll(league, s.teamId) > S.teamSalaryCap) {
+      s.skills = skillsBefore;
+      s.salary = salaryBefore;
+      promoted = promotedBefore;
+    }
   }
   return { promoted, demoted };
 }

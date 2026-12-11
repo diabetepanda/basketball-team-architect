@@ -17201,5 +17201,1961 @@
       }
     },
     "seconds": 49
+  },
+  "phase8bTenSeason": {
+    "meanOvrPerSeason": [
+      77.9,
+      77.8,
+      77.9,
+      77.6,
+      78,
+      77.8,
+      77.8,
+      77.7,
+      77.6,
+      77.2
+    ],
+    "n85PlusPerSeason": [
+      58,
+      64,
+      71,
+      66,
+      66,
+      69,
+      70,
+      71,
+      71,
+      66
+    ],
+    "n90PlusPerSeason": [
+      25,
+      26,
+      30,
+      29,
+      32,
+      32,
+      29,
+      28,
+      27,
+      23
+    ],
+    "overTaxPerSeason": [
+      14,
+      12,
+      10,
+      12,
+      9,
+      9,
+      9,
+      7,
+      11,
+      8
+    ],
+    "shortfallTotalUsd": 0,
+    "moraleMeanPerSeason": [
+      {
+        "season": 2026,
+        "mean": 57.4,
+        "p25": 50,
+        "p75": 64,
+        "below50": 105,
+        "atLeast80": 20
+      },
+      {
+        "season": 2027,
+        "mean": 56.2,
+        "p25": 47,
+        "p75": 65,
+        "below50": 144,
+        "atLeast80": 24
+      },
+      {
+        "season": 2028,
+        "mean": 55.7,
+        "p25": 46,
+        "p75": 65,
+        "below50": 158,
+        "atLeast80": 22
+      },
+      {
+        "season": 2029,
+        "mean": 56.6,
+        "p25": 46,
+        "p75": 68,
+        "below50": 139,
+        "atLeast80": 33
+      },
+      {
+        "season": 2030,
+        "mean": 57.4,
+        "p25": 47,
+        "p75": 68,
+        "below50": 133,
+        "atLeast80": 39
+      },
+      {
+        "season": 2031,
+        "mean": 58.1,
+        "p25": 47,
+        "p75": 69,
+        "below50": 133,
+        "atLeast80": 41
+      },
+      {
+        "season": 2032,
+        "mean": 58.3,
+        "p25": 47,
+        "p75": 68,
+        "below50": 137,
+        "atLeast80": 39
+      },
+      {
+        "season": 2033,
+        "mean": 57.4,
+        "p25": 47,
+        "p75": 68,
+        "below50": 145,
+        "atLeast80": 33
+      },
+      {
+        "season": 2034,
+        "mean": 58,
+        "p25": 47,
+        "p75": 69,
+        "below50": 133,
+        "atLeast80": 35
+      },
+      {
+        "season": 2035,
+        "mean": 58.3,
+        "p25": 47,
+        "p75": 70,
+        "below50": 124,
+        "atLeast80": 37
+      }
+    ],
+    "chemistryMeanPerSeason": [
+      {
+        "season": 2026,
+        "mean": 68.7,
+        "p25": 67,
+        "p75": 71,
+        "min": 67,
+        "max": 72
+      },
+      {
+        "season": 2027,
+        "mean": 66.2,
+        "p25": 66,
+        "p75": 67,
+        "min": 61,
+        "max": 71
+      },
+      {
+        "season": 2028,
+        "mean": 62.6,
+        "p25": 60,
+        "p75": 65,
+        "min": 57,
+        "max": 69
+      },
+      {
+        "season": 2029,
+        "mean": 61.2,
+        "p25": 59,
+        "p75": 63,
+        "min": 55,
+        "max": 68
+      },
+      {
+        "season": 2030,
+        "mean": 61.5,
+        "p25": 60,
+        "p75": 63,
+        "min": 54,
+        "max": 66
+      },
+      {
+        "season": 2031,
+        "mean": 61.3,
+        "p25": 59,
+        "p75": 64,
+        "min": 52,
+        "max": 67
+      },
+      {
+        "season": 2032,
+        "mean": 60.7,
+        "p25": 58,
+        "p75": 63,
+        "min": 53,
+        "max": 66
+      },
+      {
+        "season": 2033,
+        "mean": 61,
+        "p25": 58,
+        "p75": 63,
+        "min": 51,
+        "max": 67
+      },
+      {
+        "season": 2034,
+        "mean": 61.5,
+        "p25": 59,
+        "p75": 65,
+        "min": 52,
+        "max": 67
+      },
+      {
+        "season": 2035,
+        "mean": 61.4,
+        "p25": 59,
+        "p75": 64,
+        "min": 51,
+        "max": 68
+      }
+    ],
+    "demandsPerSeason": [
+      {
+        "season": 2026,
+        "demands": 0,
+        "demandMeanOverall": null,
+        "withdrawals": 0
+      },
+      {
+        "season": 2027,
+        "demands": 0,
+        "demandMeanOverall": null,
+        "withdrawals": 0
+      },
+      {
+        "season": 2028,
+        "demands": 4,
+        "demandMeanOverall": 83.5,
+        "withdrawals": 0
+      },
+      {
+        "season": 2029,
+        "demands": 6,
+        "demandMeanOverall": 81.2,
+        "withdrawals": 0
+      },
+      {
+        "season": 2030,
+        "demands": 4,
+        "demandMeanOverall": 82,
+        "withdrawals": 0
+      },
+      {
+        "season": 2031,
+        "demands": 5,
+        "demandMeanOverall": 81.6,
+        "withdrawals": 0
+      },
+      {
+        "season": 2032,
+        "demands": 1,
+        "demandMeanOverall": 84,
+        "withdrawals": 0
+      },
+      {
+        "season": 2033,
+        "demands": 5,
+        "demandMeanOverall": 82.2,
+        "withdrawals": 2
+      },
+      {
+        "season": 2034,
+        "demands": 4,
+        "demandMeanOverall": 80.8,
+        "withdrawals": 2
+      },
+      {
+        "season": 2035,
+        "demands": 6,
+        "demandMeanOverall": 81.5,
+        "withdrawals": 1
+      }
+    ],
+    "coachChangesPerSeason": [
+      {
+        "season": 2026,
+        "changes": 1,
+        "teams": [
+          "CHI"
+        ]
+      },
+      {
+        "season": 2027,
+        "changes": 2,
+        "teams": [
+          "BKN",
+          "NYK"
+        ]
+      },
+      {
+        "season": 2028,
+        "changes": 4,
+        "teams": [
+          "BOS",
+          "BKN",
+          "NYK",
+          "SAC"
+        ]
+      },
+      {
+        "season": 2029,
+        "changes": 3,
+        "teams": [
+          "BKN",
+          "ORL",
+          "MEM"
+        ]
+      },
+      {
+        "season": 2030,
+        "changes": 4,
+        "teams": [
+          "IND",
+          "GSW",
+          "MEM",
+          "MIN"
+        ]
+      },
+      {
+        "season": 2031,
+        "changes": 5,
+        "teams": [
+          "BOS",
+          "GSW",
+          "MEM",
+          "MIN",
+          "SAC"
+        ]
+      },
+      {
+        "season": 2032,
+        "changes": 4,
+        "teams": [
+          "BOS",
+          "NYK",
+          "ORL",
+          "SAC"
+        ]
+      },
+      {
+        "season": 2033,
+        "changes": 3,
+        "teams": [
+          "BKN",
+          "NYK",
+          "DEN"
+        ]
+      },
+      {
+        "season": 2034,
+        "changes": 2,
+        "teams": [
+          "DEN",
+          "MEM"
+        ]
+      },
+      {
+        "season": 2035,
+        "changes": 2,
+        "teams": [
+          "BKN",
+          "NYK"
+        ]
+      }
+    ],
+    "staffPayrollPerSeason": [
+      {
+        "season": 2026,
+        "meanM": 10.52,
+        "minM": 6.24,
+        "maxM": 13.06,
+        "overCap": 0
+      },
+      {
+        "season": 2027,
+        "meanM": 10.97,
+        "minM": 7.2,
+        "maxM": 14.36,
+        "overCap": 0
+      },
+      {
+        "season": 2028,
+        "meanM": 11.12,
+        "minM": 7.2,
+        "maxM": 13.84,
+        "overCap": 0
+      },
+      {
+        "season": 2029,
+        "meanM": 11.14,
+        "minM": 6.16,
+        "maxM": 13.92,
+        "overCap": 0
+      },
+      {
+        "season": 2030,
+        "meanM": 11.24,
+        "minM": 6.28,
+        "maxM": 13.92,
+        "overCap": 0
+      },
+      {
+        "season": 2031,
+        "meanM": 11.33,
+        "minM": 4.82,
+        "maxM": 13.92,
+        "overCap": 0
+      },
+      {
+        "season": 2032,
+        "meanM": 11.59,
+        "minM": 7.2,
+        "maxM": 16.82,
+        "overCap": 0
+      },
+      {
+        "season": 2033,
+        "meanM": 11.39,
+        "minM": 5.4,
+        "maxM": 16.82,
+        "overCap": 0
+      },
+      {
+        "season": 2034,
+        "meanM": 11.53,
+        "minM": 7.2,
+        "maxM": 16.7,
+        "overCap": 0
+      },
+      {
+        "season": 2035,
+        "meanM": 11.25,
+        "minM": 7.2,
+        "maxM": 16.38,
+        "overCap": 0
+      }
+    ],
+    "finalSaveMB": 5.45
+  },
+  "phase8bTwentySeason": {
+    "meanOvrPerSeason": [
+      77.9,
+      77.8,
+      77.9,
+      77.6,
+      78,
+      77.8,
+      77.8,
+      77.7,
+      77.6,
+      77.2,
+      77.2,
+      77.1,
+      77.1,
+      76.8,
+      76.8,
+      77.1,
+      77.1,
+      77.3,
+      77.3,
+      77.1
+    ],
+    "n85PlusPerSeason": [
+      58,
+      64,
+      71,
+      66,
+      66,
+      69,
+      70,
+      71,
+      71,
+      66,
+      63,
+      62,
+      53,
+      56,
+      57,
+      56,
+      48,
+      51,
+      55,
+      50
+    ],
+    "n90PlusPerSeason": [
+      25,
+      26,
+      30,
+      29,
+      32,
+      32,
+      29,
+      28,
+      27,
+      23,
+      21,
+      19,
+      16,
+      16,
+      17,
+      16,
+      11,
+      10,
+      9,
+      11
+    ],
+    "overTaxAvg": 7.5,
+    "shortfallTotalUsd": 0,
+    "moraleMeanPerSeason": [
+      57.4,
+      56.2,
+      55.7,
+      56.6,
+      57.4,
+      58.1,
+      58.3,
+      57.4,
+      58,
+      58.3,
+      57.5,
+      57.7,
+      57.5,
+      57.5,
+      57.1,
+      56,
+      55.9,
+      55.7,
+      55.5,
+      55.7
+    ],
+    "chemistryMeanPerSeason": [
+      68.7,
+      66.2,
+      62.6,
+      61.2,
+      61.5,
+      61.3,
+      60.7,
+      61,
+      61.5,
+      61.4,
+      61.5,
+      61.5,
+      61.7,
+      61.5,
+      61.6,
+      61.9,
+      61.6,
+      61,
+      60.7,
+      61.3
+    ],
+    "demandsPerSeason": [
+      0,
+      0,
+      4,
+      6,
+      4,
+      5,
+      1,
+      5,
+      4,
+      6,
+      4,
+      4,
+      6,
+      9,
+      1,
+      5,
+      3,
+      3,
+      8,
+      7
+    ],
+    "withdrawalsPerSeason": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      1,
+      0,
+      2,
+      5,
+      5,
+      7,
+      5,
+      4,
+      2,
+      3,
+      4
+    ],
+    "finalDistribution": {
+      "season": 2046,
+      "n": 450,
+      "mean": 77.2,
+      "n85Plus": 47,
+      "n90Plus": 11
+    },
+    "finalSaveMB": 7.96
+  },
+  "phase8bExperiments": {
+    "generatedAt": "2026-12-11T07:33:04.062Z",
+    "latest": true,
+    "coefficients": {
+      "simEffectCap": 0.007,
+      "moraleNeutral": 60,
+      "chemistryNeutral": 65,
+      "coachExecutionPerScore": 0.0038,
+      "coachExecutionMax": 0.012,
+      "styleMismatchPenalty": 0.005,
+      "fitPenaltyPerGap": 0.0025,
+      "fitPenaltyMax": 0.01,
+      "threeShareTendencyScale": 0.08,
+      "totalFgDeltaMax": 0.02,
+      "staffTeamSalaryCap": 17000000,
+      "demand": {
+        "threshold": 90,
+        "months": 4,
+        "minOverall": 80,
+        "maxMorale": 45
+      }
+    },
+    "beforePhase8": {
+      "generatedAt": "2026-12-11T05:14:38.115Z",
+      "latest": true,
+      "staffExperiment": {
+        "team": "MIL",
+        "seed": 11,
+        "allF": {
+          "wins": 27,
+          "losses": 55
+        },
+        "allAplus": {
+          "wins": 42,
+          "losses": 40
+        },
+        "gapWins": 15,
+        "perRoleWinDeltaVsAllF": {
+          "headCoach": 16,
+          "assistantCoach": 0,
+          "scout": 0,
+          "cfo": 0,
+          "generalManager": 0,
+          "trainer": 2
+        },
+        "note": "其餘 29 隊保持開局職員；同一名單、同一種子，差異只來自 MIL 職員等級。"
+      },
+      "simExperiments": {
+        "games": 300,
+        "tacticsMatchedVsMismatched": {
+          "matched": {
+            "homeWins": 223,
+            "homePpg": 107.2,
+            "awayPpg": 98.1
+          },
+          "mismatched": {
+            "homeWins": 175,
+            "homePpg": 100.9,
+            "awayPpg": 97.8
+          },
+          "winGap": 48,
+          "ppgGap": 6.3
+        },
+        "noAlwaysBest": {
+          "badThree": {
+            "homeWins": 153,
+            "homePpg": 91.1,
+            "awayPpg": 91.7
+          },
+          "balanced": {
+            "homeWins": 170,
+            "homePpg": 96.4,
+            "awayPpg": 93.6
+          },
+          "winGap": -17
+        },
+        "moraleChemBestVsWorst": {
+          "best": {
+            "homeWins": 208,
+            "homePpg": 103,
+            "awayPpg": 95.2
+          },
+          "worst": {
+            "homeWins": 134,
+            "homePpg": 92.9,
+            "awayPpg": 95.2
+          },
+          "winGap": 74,
+          "ppgGap": 10.1
+        }
+      },
+      "seconds": 49
+    },
+    "staffExperiment": {
+      "team": "MIL",
+      "seeds": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "winsByConfig": {
+        "allF": [
+          36,
+          32,
+          35,
+          33,
+          28,
+          29,
+          32,
+          30
+        ],
+        "allAplus": [
+          33,
+          34,
+          41,
+          48,
+          36,
+          43,
+          41,
+          37
+        ],
+        "headCoach_Aplus_restF": [
+          42,
+          36,
+          41,
+          41,
+          41,
+          36,
+          39,
+          39
+        ],
+        "assistantCoach_Aplus_restF": [
+          36,
+          32,
+          35,
+          33,
+          28,
+          29,
+          32,
+          30
+        ],
+        "scout_Aplus_restF": [
+          36,
+          32,
+          35,
+          33,
+          28,
+          29,
+          32,
+          30
+        ],
+        "cfo_Aplus_restF": [
+          36,
+          32,
+          35,
+          33,
+          28,
+          29,
+          32,
+          30
+        ],
+        "generalManager_Aplus_restF": [
+          36,
+          32,
+          35,
+          33,
+          28,
+          29,
+          32,
+          30
+        ],
+        "trainer_Aplus_restF": [
+          34,
+          32,
+          35,
+          40,
+          30,
+          32,
+          30,
+          30
+        ]
+      },
+      "meanWins": {
+        "allF": 31.88,
+        "allAplus": 39.13,
+        "headCoach_Aplus_restF": 39.38,
+        "assistantCoach_Aplus_restF": 31.88,
+        "scout_Aplus_restF": 31.88,
+        "cfo_Aplus_restF": 31.88,
+        "generalManager_Aplus_restF": 31.88,
+        "trainer_Aplus_restF": 32.88
+      },
+      "gapWinsAllAplusVsAllF": 7.25,
+      "perRoleWinDeltaVsAllF": {
+        "headCoach": 7.5,
+        "assistantCoach": 0,
+        "scout": 0,
+        "cfo": 0,
+        "generalManager": 0,
+        "trainer": 1
+      },
+      "note": "8 種子平均；其餘 29 隊保持開局職員；同一名單，差異只來自 MIL 職員等級。"
+    },
+    "simExperiments": {
+      "games": 600,
+      "tacticsMatchedVsMismatched": {
+        "matched": {
+          "homeWins": 405,
+          "winPct": 67.5,
+          "homePpg": 107.68,
+          "awayPpg": 100.48,
+          "marginPpg": 7.19
+        },
+        "mismatched": {
+          "homeWins": 365,
+          "winPct": 60.83,
+          "homePpg": 104.86,
+          "awayPpg": 100.68,
+          "marginPpg": 4.18
+        },
+        "winGap": 40,
+        "winPctGapPp": 6.67,
+        "ppgGap": 2.82
+      },
+      "noAlwaysBestExtreme": {
+        "badThree": {
+          "homeWins": 259,
+          "winPct": 43.17,
+          "homePpg": 95.15,
+          "awayPpg": 96.49,
+          "marginPpg": -1.34
+        },
+        "balanced": {
+          "homeWins": 302,
+          "winPct": 50.33,
+          "homePpg": 97.13,
+          "awayPpg": 96.11,
+          "marginPpg": 1.02
+        },
+        "winGap": -43,
+        "winPctGapPp": 7.16,
+        "ppgGap": 1.98
+      },
+      "moraleChemBestVsWorst": {
+        "cap": 0.007,
+        "best": {
+          "homeWins": 341,
+          "winPct": 56.83,
+          "homePpg": 102.1,
+          "awayPpg": 99.01,
+          "marginPpg": 3.08
+        },
+        "worst": {
+          "homeWins": 319,
+          "winPct": 53.17,
+          "homePpg": 100.13,
+          "awayPpg": 98.78,
+          "marginPpg": 1.36
+        },
+        "winGap": 22,
+        "winPctGapPp": 3.66,
+        "ppgGap": 1.97,
+        "marginGapPpg": 1.72
+      }
+    },
+    "longTerm": {
+      "assistantCoachGrowth": {
+        "method": "全聯盟助理教練同等級、同一批球員連做 5 次休賽期成長結算（年齡逐年+1、同種子 777），比較初始 ≤24 歲 cohort Overall 變化。受潛力上限封頂，屬受控口徑。",
+        "cohortAgeMax": 24,
+        "settlements": 5,
+        "aplus": {
+          "n": 180,
+          "totalDelta": 1175,
+          "meanDelta": 6.53
+        },
+        "f": {
+          "n": 180,
+          "totalDelta": 1045,
+          "meanDelta": 5.81
+        },
+        "meanDeltaGap": 0.72,
+        "totalDeltaGap": 130
+      },
+      "cfo": {
+        "method": "全聯盟財務長同等級，對全體在隊球員算 expectedSalaryForTeam 總和；5 季名目合計為同 cohort 不變口徑（實際簽約只涵蓋當年自由球員，屬上限口徑）。",
+        "leagueExpectedSalaryTotalAplusUsd": 5469022103,
+        "leagueExpectedSalaryTotalFUsd": 5582149630,
+        "perSeasonSavingUsd": 113127527,
+        "perTeamPerSeasonSavingUsd": 3770918,
+        "fiveSeasonNominalSavingUsd": 565637635,
+        "savingPctOfF": 2.03
+      },
+      "generalManager": {
+        "method": "MIL 與其他 29 隊單換單提案（薪資比 0.75–1.33、每隊至多 20 筆），evaluateCore record:false 評估 MIL 接受率；經理只微調盈餘門檻（A+ 10%／F 14%），合法性與硬性檢查不放寬。",
+        "aplus": {
+          "proposals": 580,
+          "accepts": 167,
+          "counters": 5,
+          "acceptRatePct": 28.79
+        },
+        "f": {
+          "proposals": 580,
+          "accepts": 165,
+          "counters": 5,
+          "acceptRatePct": 28.45
+        },
+        "acceptRateGapPp": 0.34,
+        "marginalSubset": {
+          "aplus": {
+            "proposals": 13,
+            "accepts": 4,
+            "acceptRatePct": 30.77
+          },
+          "f": {
+            "proposals": 13,
+            "accepts": 2,
+            "acceptRatePct": 15.38
+          },
+          "acceptRateGapPp": 15.39
+        }
+      },
+      "scout": {
+        "method": "10 屆生成新秀（2028–2037，非真實名單、每屆 70 人），bias=0、選秀日、未重點觀察；MAE 為估計 vs 真實值平均絕對誤差；top14 為以估計潛力選前 14 名的真實潛力均值。",
+        "classes": 10,
+        "prospectsPerClass": 70,
+        "byGrade": {
+          "F": {
+            "potentialMae": 2.17,
+            "overallMae": 1.74,
+            "top14ByEstimateMeanTruePotential": 91.14
+          },
+          "D": {
+            "potentialMae": 1.75,
+            "overallMae": 1.44,
+            "top14ByEstimateMeanTruePotential": 91.32
+          },
+          "C": {
+            "potentialMae": 1.35,
+            "overallMae": 1.1,
+            "top14ByEstimateMeanTruePotential": 91.44
+          },
+          "B": {
+            "potentialMae": 0.93,
+            "overallMae": 0.71,
+            "top14ByEstimateMeanTruePotential": 91.61
+          },
+          "A": {
+            "potentialMae": 0.66,
+            "overallMae": 0.47,
+            "top14ByEstimateMeanTruePotential": 91.66
+          },
+          "A+": {
+            "potentialMae": 0.48,
+            "overallMae": 0.37,
+            "top14ByEstimateMeanTruePotential": 91.68
+          }
+        },
+        "oracleTop14MeanTruePotential": 91.74
+      }
+    },
+    "staffCapAnalysis": {
+      "capUsd": 17000000,
+      "allAplusUsd": 25800000,
+      "fiveAplusCoachCUsd": 17800000,
+      "coachAplusRestBUsd": 18440000,
+      "openingPayrollMeanUsd": 10130000,
+      "openingPayrollMaxUsd": 13060000,
+      "openingPayrollMinUsd": 6240000,
+      "openingOverCapTeams": 0
+    },
+    "seconds": 324
+  },
+  "phase8bAbComparison": {
+    "method": "同種子鏈 1–20 各跑 20 季：全開（phase8b-twenty-season）vs 關閉士氣／化學／戰術比賽影響（PHASE8B_DISABLE_EFFECTS=1：simEffectCap=0、教練執行=0、配合懲罰=0、風格不符=0、三分佔比跟隨=0、節奏／包夾係數=0；職員長期加成與士氣更新照常）。",
+    "effectsOn": {
+      "meanOvrPerSeason": [
+        77.9,
+        77.8,
+        77.9,
+        77.6,
+        78,
+        77.8,
+        77.8,
+        77.7,
+        77.6,
+        77.2,
+        77.2,
+        77.1,
+        77.1,
+        76.8,
+        76.8,
+        77.1,
+        77.1,
+        77.3,
+        77.3,
+        77.1
+      ],
+      "meanOvrRange": [
+        76.8,
+        78
+      ],
+      "n85PlusPerSeason": [
+        58,
+        64,
+        71,
+        66,
+        66,
+        69,
+        70,
+        71,
+        71,
+        66,
+        63,
+        62,
+        53,
+        56,
+        57,
+        56,
+        48,
+        51,
+        55,
+        50
+      ],
+      "n85PlusMeanLast10": 55.1,
+      "n90PlusPerSeason": [
+        25,
+        26,
+        30,
+        29,
+        32,
+        32,
+        29,
+        28,
+        27,
+        23,
+        21,
+        19,
+        16,
+        16,
+        17,
+        16,
+        11,
+        10,
+        9,
+        11
+      ],
+      "overTaxAvg": 7.5,
+      "shortfallTotalUsd": 0,
+      "finalDistribution": {
+        "season": 2046,
+        "n": 450,
+        "mean": 77.2,
+        "n85Plus": 47,
+        "n90Plus": 11
+      },
+      "finalSaveMB": 7.96,
+      "moraleMeanPerSeason": [
+        57.4,
+        56.2,
+        55.7,
+        56.6,
+        57.4,
+        58.1,
+        58.3,
+        57.4,
+        58,
+        58.3,
+        57.5,
+        57.7,
+        57.5,
+        57.5,
+        57.1,
+        56,
+        55.9,
+        55.7,
+        55.5,
+        55.7
+      ],
+      "chemistryMeanPerSeason": [
+        68.7,
+        66.2,
+        62.6,
+        61.2,
+        61.5,
+        61.3,
+        60.7,
+        61,
+        61.5,
+        61.4,
+        61.5,
+        61.5,
+        61.7,
+        61.5,
+        61.6,
+        61.9,
+        61.6,
+        61,
+        60.7,
+        61.3
+      ],
+      "demandsPerSeason": [
+        0,
+        0,
+        4,
+        6,
+        4,
+        5,
+        1,
+        5,
+        4,
+        6,
+        4,
+        4,
+        6,
+        9,
+        1,
+        5,
+        3,
+        3,
+        8,
+        7
+      ],
+      "withdrawalsPerSeason": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        1,
+        0,
+        2,
+        5,
+        5,
+        7,
+        5,
+        4,
+        2,
+        3,
+        4
+      ],
+      "coachChangesPerSeason": [
+        1,
+        2,
+        4,
+        3,
+        4,
+        5,
+        4,
+        3,
+        2,
+        2,
+        4,
+        5,
+        5,
+        3,
+        5,
+        2,
+        3,
+        1,
+        3,
+        2
+      ],
+      "staffPayrollMeanMPerSeason": [
+        10.52,
+        10.97,
+        11.12,
+        11.14,
+        11.24,
+        11.33,
+        11.59,
+        11.39,
+        11.53,
+        11.25,
+        11.33,
+        11.29,
+        11.22,
+        11.04,
+        10.84,
+        11.01,
+        11.11,
+        10.89,
+        10.8,
+        10.79
+      ],
+      "staffPayrollMaxMPerSeason": [
+        13.06,
+        14.36,
+        13.84,
+        13.92,
+        13.92,
+        13.92,
+        16.82,
+        16.82,
+        16.7,
+        16.38,
+        16.38,
+        16.38,
+        16.38,
+        16.38,
+        16.38,
+        16.38,
+        16.38,
+        16.38,
+        16.38,
+        16.14
+      ],
+      "staffOverCapTotal": 0
+    },
+    "effectsOff": {
+      "meanOvrPerSeason": [
+        77.9,
+        77.8,
+        77.8,
+        77.6,
+        77.9,
+        77.8,
+        78,
+        77.9,
+        77.6,
+        77.4,
+        77,
+        76.9,
+        77.1,
+        77.1,
+        77.1,
+        77.1,
+        76.7,
+        77.3,
+        77.1,
+        77
+      ],
+      "meanOvrRange": [
+        76.7,
+        78
+      ],
+      "n85PlusPerSeason": [
+        58,
+        66,
+        64,
+        65,
+        67,
+        72,
+        80,
+        78,
+        71,
+        63,
+        60,
+        53,
+        52,
+        54,
+        54,
+        53,
+        51,
+        57,
+        52,
+        49
+      ],
+      "n85PlusMeanLast10": 53.5,
+      "n90PlusPerSeason": [
+        25,
+        27,
+        27,
+        28,
+        30,
+        28,
+        25,
+        21,
+        22,
+        24,
+        20,
+        19,
+        19,
+        19,
+        15,
+        16,
+        12,
+        12,
+        12,
+        8
+      ],
+      "overTaxAvg": 7.2,
+      "shortfallTotalUsd": 0,
+      "finalDistribution": {
+        "season": 2046,
+        "n": 450,
+        "mean": 77.1,
+        "n85Plus": 51,
+        "n90Plus": 10
+      },
+      "finalSaveMB": 7.97,
+      "moraleMeanPerSeason": [
+        57.3,
+        57.3,
+        56.2,
+        56.5,
+        56.1,
+        55.9,
+        56.1,
+        56,
+        57.2,
+        57.5,
+        57.7,
+        58.1,
+        57.6,
+        56.8,
+        56.3,
+        56.7,
+        57.2,
+        55.4,
+        55.4,
+        55.4
+      ],
+      "chemistryMeanPerSeason": [
+        68.6,
+        66,
+        63,
+        61.4,
+        60.3,
+        59.7,
+        59.5,
+        59.8,
+        60,
+        60,
+        61.4,
+        62.3,
+        62.3,
+        62.3,
+        62.7,
+        62.4,
+        62,
+        61.6,
+        61.8,
+        61.7
+      ],
+      "demandsPerSeason": [
+        0,
+        0,
+        3,
+        7,
+        7,
+        10,
+        4,
+        10,
+        6,
+        5,
+        1,
+        5,
+        8,
+        7,
+        5,
+        1,
+        7,
+        7,
+        8,
+        9
+      ],
+      "withdrawalsPerSeason": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        5,
+        3,
+        3,
+        5,
+        6,
+        5,
+        6,
+        3,
+        2,
+        4,
+        2,
+        3
+      ],
+      "coachChangesPerSeason": [
+        1,
+        3,
+        3,
+        3,
+        5,
+        4,
+        5,
+        2,
+        5,
+        4,
+        2,
+        4,
+        2,
+        1,
+        1,
+        1,
+        4,
+        5,
+        1,
+        2
+      ],
+      "staffPayrollMeanMPerSeason": [
+        10.54,
+        11.11,
+        11,
+        11.11,
+        10.99,
+        10.69,
+        10.57,
+        10.59,
+        10.57,
+        10.51,
+        10.48,
+        10.36,
+        10.23,
+        10.34,
+        10.37,
+        10.16,
+        9.95,
+        9.77,
+        9.96,
+        10.06
+      ],
+      "staffPayrollMaxMPerSeason": [
+        13.36,
+        14,
+        13.84,
+        16.16,
+        16.16,
+        16.16,
+        14.56,
+        14.56,
+        14.56,
+        14.56,
+        13.92,
+        13.8,
+        13.62,
+        16.82,
+        16.46,
+        16.46,
+        16.34,
+        16.34,
+        16.34,
+        16.34
+      ],
+      "staffOverCapTotal": 0
+    },
+    "phase8Before": {
+      "meanOvrPerSeason": [
+        77.9,
+        77.8,
+        77.9,
+        77.8,
+        78.2,
+        78,
+        78.2,
+        78.2,
+        77.9,
+        77.7,
+        77.3,
+        77.3,
+        77.3,
+        76.8,
+        77.1,
+        77,
+        76.8,
+        77.3,
+        77.1,
+        77.1
+      ],
+      "meanOvrRange": [
+        76.8,
+        78.2
+      ],
+      "n85PlusPerSeason": [
+        58,
+        65,
+        70,
+        72,
+        73,
+        75,
+        74,
+        70,
+        62,
+        68,
+        63,
+        62,
+        58,
+        59,
+        58,
+        50,
+        45,
+        46,
+        45,
+        44
+      ],
+      "n85PlusMeanLast10": 53,
+      "n90PlusPerSeason": [
+        25,
+        27,
+        24,
+        27,
+        26,
+        25,
+        26,
+        25,
+        22,
+        21,
+        17,
+        17,
+        14,
+        12,
+        9,
+        12,
+        12,
+        10,
+        8,
+        9
+      ],
+      "overTaxAvg": 8.55,
+      "shortfallTotalUsd": 3886805,
+      "finalDistribution": {
+        "season": 2046,
+        "n": 450,
+        "mean": 77.4,
+        "n85Plus": 44,
+        "n90Plus": 11
+      },
+      "finalSaveMB": 7.99,
+      "moraleMeanPerSeason": [
+        59.8,
+        54.3,
+        51,
+        51,
+        50,
+        48.5,
+        47.6,
+        49.9,
+        49.8,
+        48.9,
+        49.5,
+        49.1,
+        48.5,
+        48.9,
+        48.5,
+        50,
+        48.2,
+        47.6,
+        47.3,
+        45.8
+      ],
+      "chemistryMeanPerSeason": [
+        75.5,
+        72.9,
+        69,
+        67.9,
+        67.4,
+        66.5,
+        66.2,
+        67,
+        68,
+        66.4,
+        65.9,
+        64.8,
+        64.5,
+        64.3,
+        65.1,
+        64.4,
+        63.8,
+        64.2,
+        65.1,
+        64.8
+      ],
+      "demandsPerSeason": [
+        0,
+        0,
+        28,
+        16,
+        18,
+        34,
+        25,
+        22,
+        18,
+        15,
+        14,
+        25,
+        17,
+        15,
+        14,
+        12,
+        16,
+        21,
+        23,
+        17
+      ],
+      "withdrawalsPerSeason": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "coachChangesPerSeason": [
+        4,
+        4,
+        4,
+        5,
+        7,
+        5,
+        3,
+        6,
+        4,
+        1,
+        6,
+        2,
+        4,
+        2,
+        4,
+        3,
+        4,
+        4,
+        5,
+        7
+      ],
+      "staffPayrollMeanMPerSeason": [
+        10.67,
+        10.96,
+        11.02,
+        11.05,
+        10.93,
+        11.09,
+        11.06,
+        10.92,
+        10.52,
+        10.54,
+        9.97,
+        10.18,
+        10.34,
+        10.39,
+        10.36,
+        10.47,
+        10.48,
+        10.47,
+        10.12,
+        9.83
+      ],
+      "staffPayrollMaxMPerSeason": [
+        16.16,
+        16.16,
+        16.16,
+        16.16,
+        17.24,
+        19.96,
+        19.96,
+        19.96,
+        19.96,
+        19.96,
+        19.96,
+        19.96,
+        19.96,
+        19.96,
+        19.96,
+        19.96,
+        15.96,
+        15.96,
+        15.96,
+        15.96
+      ],
+      "staffOverCapTotal": 0
+    },
+    "phase7dFinal": {
+      "season": 2046,
+      "n": 450,
+      "mean": 77.2,
+      "median": 77,
+      "p25": 73,
+      "p75": 80,
+      "n85Plus": 55,
+      "n90Plus": 13
+    }
+  },
+  "phase8bBeforeAfter": {
+    "moraleChem": {
+      "before": "74 勝差/300（24.7pp）、場均差 10.1",
+      "after": {
+        "cap": 0.007,
+        "best": {
+          "homeWins": 341,
+          "winPct": 56.83,
+          "homePpg": 102.1,
+          "awayPpg": 99.01,
+          "marginPpg": 3.08
+        },
+        "worst": {
+          "homeWins": 319,
+          "winPct": 53.17,
+          "homePpg": 100.13,
+          "awayPpg": 98.78,
+          "marginPpg": 1.36
+        },
+        "winGap": 22,
+        "winPctGapPp": 3.66,
+        "ppgGap": 1.97,
+        "marginGapPpg": 1.72
+      }
+    },
+    "tactics": {
+      "before": "48 勝差/300（16pp）、場均差 6.3",
+      "after": {
+        "matched": {
+          "homeWins": 405,
+          "winPct": 67.5,
+          "homePpg": 107.68,
+          "awayPpg": 100.48,
+          "marginPpg": 7.19
+        },
+        "mismatched": {
+          "homeWins": 365,
+          "winPct": 60.83,
+          "homePpg": 104.86,
+          "awayPpg": 100.68,
+          "marginPpg": 4.18
+        },
+        "winGap": 40,
+        "winPctGapPp": 6.67,
+        "ppgGap": 2.82
+      }
+    },
+    "staff": {
+      "before": "MIL 全 A+ 42 vs 全 F 27（單種子）；總教練 +16",
+      "after": {
+        "team": "MIL",
+        "seeds": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "winsByConfig": {
+          "allF": [
+            36,
+            32,
+            35,
+            33,
+            28,
+            29,
+            32,
+            30
+          ],
+          "allAplus": [
+            33,
+            34,
+            41,
+            48,
+            36,
+            43,
+            41,
+            37
+          ],
+          "headCoach_Aplus_restF": [
+            42,
+            36,
+            41,
+            41,
+            41,
+            36,
+            39,
+            39
+          ],
+          "assistantCoach_Aplus_restF": [
+            36,
+            32,
+            35,
+            33,
+            28,
+            29,
+            32,
+            30
+          ],
+          "scout_Aplus_restF": [
+            36,
+            32,
+            35,
+            33,
+            28,
+            29,
+            32,
+            30
+          ],
+          "cfo_Aplus_restF": [
+            36,
+            32,
+            35,
+            33,
+            28,
+            29,
+            32,
+            30
+          ],
+          "generalManager_Aplus_restF": [
+            36,
+            32,
+            35,
+            33,
+            28,
+            29,
+            32,
+            30
+          ],
+          "trainer_Aplus_restF": [
+            34,
+            32,
+            35,
+            40,
+            30,
+            32,
+            30,
+            30
+          ]
+        },
+        "meanWins": {
+          "allF": 31.88,
+          "allAplus": 39.13,
+          "headCoach_Aplus_restF": 39.38,
+          "assistantCoach_Aplus_restF": 31.88,
+          "scout_Aplus_restF": 31.88,
+          "cfo_Aplus_restF": 31.88,
+          "generalManager_Aplus_restF": 31.88,
+          "trainer_Aplus_restF": 32.88
+        },
+        "gapWinsAllAplusVsAllF": 7.25,
+        "perRoleWinDeltaVsAllF": {
+          "headCoach": 7.5,
+          "assistantCoach": 0,
+          "scout": 0,
+          "cfo": 0,
+          "generalManager": 0,
+          "trainer": 1
+        },
+        "note": "8 種子平均；其餘 29 隊保持開局職員；同一名單，差異只來自 MIL 職員等級。"
+      }
+    },
+    "moraleDrift": {
+      "before": [
+        59.8,
+        54.3,
+        51,
+        51,
+        50,
+        48.5,
+        47.6,
+        49.9,
+        49.8,
+        48.9
+      ],
+      "after": [
+        57.4,
+        56.2,
+        55.7,
+        56.6,
+        57.4,
+        58.1,
+        58.3,
+        57.4,
+        58,
+        58.3
+      ]
+    },
+    "chemistryDrift": {
+      "before": [
+        75.5,
+        72.9,
+        69,
+        67.9,
+        67.4,
+        66.5,
+        66.2,
+        67,
+        68,
+        66.4
+      ],
+      "after": [
+        68.7,
+        66.2,
+        62.6,
+        61.2,
+        61.5,
+        61.3,
+        60.7,
+        61,
+        61.5,
+        61.4
+      ]
+    },
+    "demands": {
+      "before": [
+        0,
+        0,
+        28,
+        16,
+        18,
+        34,
+        25,
+        22,
+        18,
+        15
+      ],
+      "after": [
+        0,
+        0,
+        4,
+        6,
+        4,
+        5,
+        1,
+        5,
+        4,
+        6
+      ]
+    }
   }
 }
