@@ -83,10 +83,10 @@ import {
   trimRostersToRegularLimit, type PendingDecision,
 } from './offseason.ts';
 import {
-  advanceFreeAgencyDay, closeFreeAgencyMarket, createFreeAgencyState,
-  expectedSalary, freeAgencyPhase, getFreeAgencyState, issueQualifyingOffer,
-  listUnsignedFreeAgents, pendingRfaMatches, resolveRfaMatch, signPlayerFromOffer,
-  submitOffer,
+  addFreeAgentToMarket, advanceFreeAgencyDay, closeFreeAgencyMarket,
+  createFreeAgencyState, expectedSalary, freeAgencyPhase, getFreeAgencyState,
+  issueQualifyingOffer, listUnsignedFreeAgents, pendingRfaMatches,
+  resolveRfaMatch, signPlayerFromOffer, submitOffer,
   type FreeAgencyState,
 } from './freeAgency.ts';
 import { extensionDemand } from './negotiation.ts';
@@ -100,11 +100,11 @@ import { applyGameInjuries } from './injuries.ts';
 import { syncTeamPhases } from './aiBehavior.ts';
 import { addDays } from './season.ts';
 import { scheduleDatesForYear, seasonIdForYear } from './schedule.ts';
-import { aiClaimWaivers, resolveWaivers } from './waivers.ts';
+import { aiClaimWaivers, resolveWaivers, waiverStatus } from './waivers.ts';
 import { runAiTrades } from './tradeAi.ts';
 import {
   GUIDED_STEPS, GUIDED_STEP_DESCRIPTIONS, GUIDED_STEP_TITLES,
-  addGuidedNotification, nextGuidedRng, recordGuidedHistory,
+  addGuidedNotification, derivedGuidedRng, nextGuidedRng, recordGuidedHistory,
   requireGuidedState, restoreGuidedWeakMaps, syncGuidedWeakMaps,
   touchDynastyMeta,
 } from './guidedState.ts';
@@ -2056,11 +2056,52 @@ export function guidedPreseasonView(league: League) {
 // ------------------------------------------------------------------ 開季
 
 export interface GuidedOpeningCheck {
+  /** 全聯盟合規（所有球隊名單 14–15 且無玩家待決事項）；僅供顯示／結算後檢查。 */
   ok: boolean;
   issues: string[];
+  /**
+   * 只擋玩家完成開季關的事項：玩家隊名單不合規＋玩家待決事項。
+   * AI 球隊名單問題不在此列——結算時由 AI 補滿／裁員處理，不擋玩家。
+   */
+  userIssues: string[];
   userRosterCount: number;
   userMissing: number;
   teams: Array<{ teamId: string; rosterCount: number; payroll: number; overTax: boolean; issues: string[] }>;
+}
+
+/** 玩家待決事項（休賽期 pending＋自家 RFA 配對；只列玩家隊）。 */
+function userPendingDecisions(league: League): string[] {
+  const out: string[] = [];
+  for (const d of getOffseasonPendingDecisions(league)) {
+    if (d.teamId === league.userTeamId) out.push(`待決定：${d.description}`);
+  }
+  const fa = getFreeAgencyState(league);
+  if (fa) {
+    for (const rfa of pendingRfaMatches(fa)) {
+      if (rfa.originalTeamId === league.userTeamId
+        && !out.some((s) => s.includes(rfa.playerId))) {
+        out.push(`待決定：RFA ${rfa.playerId} 報價單配對`);
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * 開季擋關事項（只看玩家）：玩家隊名單 <14 缺人／>15 超編、玩家待決事項。
+ * AI 隊超編／缺人不在此列，advance 時 settleOpening 一併結算處理。
+ */
+function userOpeningBlockers(league: League): string[] {
+  const out: string[] = [];
+  const userTeam = findTeam(league, league.userTeamId)!;
+  const count = standardCountOf(userTeam);
+  if (count < BALANCE.salary.rosterMinRegular) {
+    out.push(`你的名單 ${count} 人，仍缺 ${BALANCE.salary.rosterMinRegular - count} 人（開季需 ${BALANCE.salary.rosterMinRegular}–${BALANCE.salary.rosterMaxRegular} 人，可一鍵底薪補滿）`);
+  } else if (count > BALANCE.salary.rosterMaxRegular) {
+    out.push(`你的名單 ${count} 人，超編 ${count - BALANCE.salary.rosterMaxRegular} 人（開季需 ${BALANCE.salary.rosterMinRegular}–${BALANCE.salary.rosterMaxRegular} 人，請先裁員或交易）`);
+  }
+  out.push(...userPendingDecisions(league));
+  return out;
 }
 
 /** 開季合規檢查：名單 14–15、待決事項、職員空缺（警告）、薪資概況。 */
@@ -2080,22 +2121,13 @@ export function guidedOpeningCheck(league: League): GuidedOpeningCheck {
   for (const t of teams) {
     for (const issue of t.issues) issues.push(`${t.teamId}：${issue}`);
   }
-  for (const d of getOffseasonPendingDecisions(league)) {
-    issues.push(`待決定：${d.description}`);
-  }
-  const fa = getFreeAgencyState(league);
-  if (fa) {
-    for (const rfa of pendingRfaMatches(fa)) {
-      if (rfa.originalTeamId === league.userTeamId) {
-        issues.push(`待決定：RFA ${rfa.playerId} 報價單配對`);
-      }
-    }
-  }
+  issues.push(...userPendingDecisions(league));
   const userTeam = findTeam(league, league.userTeamId)!;
   const userCount = standardCountOf(userTeam);
   return {
     ok: issues.length === 0,
     issues,
+    userIssues: userOpeningBlockers(league),
     userRosterCount: userCount,
     userMissing: Math.max(0, BALANCE.salary.rosterMinRegular - userCount),
     teams,
@@ -2104,34 +2136,63 @@ export function guidedOpeningCheck(league: League): GuidedOpeningCheck {
 
 /**
  * 一鍵底薪補滿（玩家隊；合法底薪例外、位置結構優先）：
- * 從市場剩餘自由球員以底薪簽到 14 人（缺 PG／C 覆蓋時優先該位置）。
+ * 先從市場剩餘自由球員以底薪簽到 14 人（缺 PG／C 覆蓋時優先該位置）；
+ * 市場池簽空（或市場已關閉且無未簽約者）時，擴大候選池至聯盟中無合約、
+ * 不在任何隊名單的球員（G League 池、落選者等），登記進市場後走同一條
+ * submitOffer／signPlayerFromOffer 驗證以底薪簽約。排除：有 draftRights 者、
+ * 已在隊者、仍有合約者、已退休者、讓渡名單上者、市場已決定（已簽約）者。
+ * detail 與 violations 一致：缺人簽不到時明說缺幾人、市場與無合約池剩餘幾人。
  */
 export function guidedFillUserRosterMinimum(
   league: League,
 ): { ok: boolean; violations: string[]; signed: string[]; detail: string } {
   const g = requireGuidedState(league);
   const fa = getFreeAgencyState(league);
-  if (!fa) return { ok: false, violations: ['自由市場尚未建立'], signed: [], detail: '' };
+  if (!fa) {
+    return { ok: false, violations: ['自由市場尚未建立'], signed: [], detail: '自由市場尚未建立，無法補人' };
+  }
   if (!signingAllowedNow(league) && !fa.closed) {
-    return { ok: false, violations: ['moratorium 期間不能正式簽約（7/6 起）'], signed: [], detail: '' };
+    return {
+      ok: false,
+      violations: ['moratorium 期間不能正式簽約（7/6 起）'],
+      signed: [],
+      detail: 'moratorium 期間不能正式簽約（7/6 起），尚未補人',
+    };
   }
   const team = findTeam(league, league.userTeamId)!;
   const signed: string[] = [];
   const tried = new Set<string>();
+  // 市場外無合約池（尚未登記進市場者；已登記者走市場候選，不重複計算）。
+  const expandedPool = (): Player[] => {
+    const rostered = new Set(league.teams.flatMap((t) => t.rosterIds));
+    return league.players.filter((p) =>
+      p.teamId === null && !p.draftRights && !p.retired && !rostered.has(p.id)
+      && !findContract(league, p.id) && !fa.players[p.id]
+      && !waiverStatus(league, p.id).onWaivers);
+  };
   while (standardCountOf(team) < BALANCE.salary.rosterMinRegular) {
     const roster = teamPlayers(league, team.id);
     const hasPg = roster.some((p) => p.position === 'PG' || (p.secondaryPositions ?? []).includes('PG'));
     const hasC = roster.some((p) => p.position === 'C' || (p.secondaryPositions ?? []).includes('C'));
-    const candidates = listUnsignedFreeAgents(fa, league)
-      .filter(({ player }) => !tried.has(player.id) && !player.draftRights)
-      .sort((a, b) => {
-        const cover = (p: Player) =>
-          ((!hasPg && (p.position === 'PG' || (p.secondaryPositions ?? []).includes('PG')))
-            || (!hasC && (p.position === 'C' || (p.secondaryPositions ?? []).includes('C')))) ? 0 : 1;
-        return cover(a.player) - cover(b.player) || b.player.overall - a.player.overall;
-      });
-    if (candidates.length === 0) break;
-    const { player } = candidates[0]!;
+    const byCoverThenOverall = (a: Player, b: Player) => {
+      const cover = (p: Player) =>
+        ((!hasPg && (p.position === 'PG' || (p.secondaryPositions ?? []).includes('PG')))
+          || (!hasC && (p.position === 'C' || (p.secondaryPositions ?? []).includes('C')))) ? 0 : 1;
+      return cover(a) - cover(b) || b.overall - a.overall;
+    };
+    let player = listUnsignedFreeAgents(fa, league)
+      .map(({ player: p }) => p)
+      .filter((p) => !tried.has(p.id) && !p.draftRights && p.teamId === null)
+      .sort(byCoverThenOverall)[0];
+    if (!player) {
+      // 市場池已空：擴大到聯盟無合約池，登記進市場後同一條驗證簽約。
+      player = expandedPool()
+        .filter((p) => !tried.has(p.id))
+        .sort(byCoverThenOverall)[0];
+      if (!player) break;
+      addFreeAgentToMarket(fa, league, player.id, null,
+        derivedGuidedRng(league, 'fill-minimum-pool'));
+    }
     const offer: Offer = {
       playerId: player.id, teamId: team.id, years: 1,
       annualSalaries: [minimumSalaryForSeason(yearsOfService(player, g.seasonYear), g.seasonYear)],
@@ -2145,28 +2206,56 @@ export function guidedFillUserRosterMinimum(
     signed.push(player.id);
   }
   syncGuidedWeakMaps(league);
-  const missing = Math.max(0, BALANCE.salary.rosterMinRegular - standardCountOf(team));
+  const count = standardCountOf(team);
+  const missing = Math.max(0, BALANCE.salary.rosterMinRegular - count);
+  if (missing === 0) {
+    return {
+      ok: true,
+      violations: [],
+      signed,
+      detail: signed.length > 0
+        ? `以底薪補進 ${signed.length} 人，名單達 ${count} 人`
+        : `名單已達 ${count} 人，無需補人`,
+    };
+  }
+  const marketRemaining = listUnsignedFreeAgents(fa, league)
+    .filter(({ player }) => !player.draftRights && player.teamId === null).length;
+  const poolRemaining = expandedPool().length;
+  const reason = `仍缺 ${missing} 人（市場未簽約剩餘 ${marketRemaining} 人、聯盟無合約池剩餘 ${poolRemaining} 人，皆無法以底薪簽下）`;
   return {
-    ok: missing === 0,
-    violations: missing > 0 ? [`市場剩餘球員不足，仍缺 ${missing} 人`] : [],
+    ok: false,
+    violations: [reason],
     signed,
-    detail: signed.length > 0 ? `以底薪補進 ${signed.length} 人` : '名單已達 14 人，無需補人',
+    detail: signed.length > 0 ? `以底薪補進 ${signed.length} 人，${reason}` : reason,
   };
 }
 
 
-function settleOpening(league: League, autoUserTeam: boolean): void {
+/**
+ * 開季結算：AI 交易（僅首次）→ AI 補滿／裁員／讓渡／補發。
+ * opts.force＝結算後仍不合規時的重試：只重跑補滿／裁員／讓渡／補發
+ * （不重跑 AI 交易，避免名單再被交易攪動；補發因 teamPayroll 已含
+ * shortfallDistribution 而冪等），filled／trimmed／shortfallTotal 累計。
+ */
+function settleOpening(
+  league: League,
+  autoUserTeam: boolean,
+  opts: { force?: boolean } = {},
+): void {
   const g = requireGuidedState(league);
-  if (g.settled.opening) return;
+  if (g.settled.opening && !opts.force) return;
+  const isRetry = g.settled.opening === true;
   const dates = scheduleDatesForYear(g.seasonYear);
   league.season.currentDate = addDays(dates.seasonStart, -1);
   const rng = nextGuidedRng(league, 'opening');
   // 休賽期 AI 交易（原路徑校準口徑：市場後 3 輪 AI 交易再裁員；
-  // guided 開季結算比照，避免超編老將直接被裁掉流失）。
-  for (const back of [14, 7, 0]) {
-    runAiTrades(league, addDays(league.season.currentDate, -back), rng, {
-      includeUserTeam: autoUserTeam,
-    });
+  // guided 開季結算比照，避免超編老將直接被裁掉流失）。重試不重跑。
+  if (!isRetry) {
+    for (const back of [14, 7, 0]) {
+      runAiTrades(league, addDays(league.season.currentDate, -back), rng, {
+        includeUserTeam: autoUserTeam,
+      });
+    }
   }
   // AI 補滿＋守底線、裁員到 15、讓渡認領、補發（與 completeMarketTail 同口徑）。
   const fill = aiFillRosters(league, rng, { autoUserTeam });
@@ -2179,15 +2268,22 @@ function settleOpening(league: League, autoUserTeam: boolean): void {
   const shortfall = distributeShortfall(league);
   syncTeamPhases(league);
   syncInfoEventsFromLeague(league);
+  const prev = g.opening;
   g.opening = {
     checks: guidedOpeningCheck(league).issues,
-    filled: fill.signed,
-    trimmed: trim.waived.map((w) => ({ teamId: w.teamId, playerId: w.playerId })),
-    shortfallTotal: shortfall.distributed.reduce((s, d) => s + d.total, 0),
+    filled: [...(prev?.filled ?? []), ...fill.signed],
+    trimmed: [
+      ...(prev?.trimmed ?? []),
+      ...trim.waived.map((w) => ({ teamId: w.teamId, playerId: w.playerId })),
+    ],
+    shortfallTotal: (prev?.shortfallTotal ?? 0)
+      + shortfall.distributed.reduce((s, d) => s + d.total, 0),
+    settleAttempts: (prev?.settleAttempts ?? 0) + 1,
+    nonCompliantAcknowledged: prev?.nonCompliantAcknowledged,
   };
   g.settled.opening = true;
   recordGuidedHistory(league, 'opening', 'settle',
-    `開季結算：補滿簽約 ${fill.signed.length}、裁員 ${trim.waived.length}、補發 $${g.opening.shortfallTotal.toLocaleString('en-US')}`);
+    `開季結算${isRetry ? '（重試）' : ''}：補滿簽約 ${fill.signed.length}、裁員 ${trim.waived.length}、補發 $${g.opening.shortfallTotal.toLocaleString('en-US')}`);
   syncGuidedWeakMaps(league);
 }
 
@@ -2284,10 +2380,24 @@ function pendingRequirementsOf(league: League): string[] {
       if (!g.settled.preseason) out.push('季前賽尚未進行');
       break;
     case 'opening': {
+      if (!g.settled.opening) {
+        // 結算前只擋玩家自己的事：玩家隊名單不合規＋玩家待決事項。
+        // AI 隊超編／缺人不擋玩家，advance 時 settleOpening 一併處理；
+        // 玩家合規時 pending 為空，canAdvance=true，手動完成即結算。
+        out.push(...userOpeningBlockers(league));
+        break;
+      }
+      // 結算後：玩家待決事項永遠擋（須玩家決定）；球隊名單不合規
+      // 先如實列出原因並說明出路，玩家再按一次完成（或交給 AI）後
+      // nonCompliantAcknowledged 寫入，重試結算一次仍不合規也放行，
+      // 不讓 settled 旗標把玩家卡死。
+      out.push(...userPendingDecisions(league));
       const check = guidedOpeningCheck(league);
-      out.push(...check.issues);
-      if (!g.settled.opening && check.issues.length === 0) {
-        out.push('開季結算尚未完成（補滿／裁員／補發）');
+      const rosterIssues = check.teams.flatMap(
+        (t) => t.issues.map((issue) => `${t.teamId}：${issue}`));
+      if (rosterIssues.length > 0 && !g.opening?.nonCompliantAcknowledged) {
+        out.push(...rosterIssues.map((issue) => `開季結算後仍不合規：${issue}`));
+        out.push('可再按一次「完成」重試結算（補滿／裁員／讓渡），若仍無法合規將帶著上述狀態開季；或交給 AI 結算');
       }
       break;
     }
@@ -2442,15 +2552,19 @@ function summarizeStep(league: League, step: GuidedStepId): { lines: string[]; d
     }
     case 'opening': {
       const check = guidedOpeningCheck(league);
+      const nonCompliant = check.teams.filter((t) => t.issues.length > 0);
       return {
         lines: [
           `你的名單 ${check.userRosterCount} 人`,
           `補發 $${(g.opening?.shortfallTotal ?? 0).toLocaleString('en-US')}`,
+          ...nonCompliant.map((t) =>
+            `結算後仍不合規：${t.teamId} 名單 ${t.rosterCount} 人（${t.issues.join('；')}）`),
         ],
         data: {
           userRosterCount: check.userRosterCount,
           shortfallTotal: g.opening?.shortfallTotal ?? 0,
           overTaxTeams: check.teams.filter((t) => t.overTax).length,
+          nonCompliantTeams: nonCompliant.map((t) => t.teamId),
         },
       };
     }
@@ -2565,11 +2679,23 @@ export function advanceGuidedStep(
   }
   // 離開前結算：訓練營化學／開季結算。
   if (g.currentStep === 'trainingCamp' && g.settled.trainingCampSet) finishTrainingCamp(league);
-  if (g.currentStep === 'opening' && !g.settled.opening) {
-    const check = guidedOpeningCheck(league);
-    if (check.ok) settleOpening(league, false);
+  if (g.currentStep === 'opening') {
+    if (!g.settled.opening) {
+      // 玩家合規即結算（AI 補滿／裁員／讓渡／補發）；AI 隊問題不擋玩家。
+      if (userOpeningBlockers(league).length === 0) settleOpening(league, false);
+    } else if (g.opening?.nonCompliantAcknowledged
+      && guidedOpeningCheck(league).teams.some((t) => t.issues.length > 0)) {
+      // 已向玩家說明結算後不合規：完成前重試結算一次，仍不合規也放行。
+      settleOpening(league, false, { force: true });
+    }
   }
   const missing = pendingRequirementsOf(league);
+  if (g.currentStep === 'opening' && g.settled.opening && missing.length > 0
+    && guidedOpeningCheck(league).teams.some((t) => t.issues.length > 0)
+    && g.opening && !g.opening.nonCompliantAcknowledged) {
+    // 本次回傳已列明原因與出路；下一次完成走重試＋放行路徑。
+    g.opening.nonCompliantAcknowledged = true;
+  }
   g.pendingRequirements = missing;
   if (missing.length > 0) {
     syncGuidedWeakMaps(league);
@@ -2724,7 +2850,11 @@ export function autoGuidedStep(
       if (!g.settled.preseason) guidedRunPreseason(league, {});
       break;
     case 'opening':
-      settleOpening(league, true);
+      // 交給 AI：已結算但不合規時 force 重試（含玩家隊補滿／裁員）；
+      // AI 結算後仍不合規也放行（原因留在 opening.checks 與本關摘要），
+      // 不讓 auto 路徑卡死。玩家待決事項仍由 pendingRequirements 擋下。
+      settleOpening(league, true, { force: g.settled.opening === true });
+      if (g.opening) g.opening.nonCompliantAcknowledged = true;
       break;
     case 'done':
       return { ok: false, missing: ['休賽期已完成'], step: 'done' };

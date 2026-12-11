@@ -1195,6 +1195,13 @@ export interface GuidedOffseasonState {
     filled: Array<{ teamId: string; playerId: string }>;
     trimmed: Array<{ teamId: string; playerId: string }>;
     shortfallTotal: number;
+    /** 開季結算執行次數（含結算後不合規時的重試；舊存檔缺失視為 1）。 */
+    settleAttempts?: number;
+    /**
+     * 結算後仍有球隊名單不合規且已向玩家說明（advance 回傳原因後寫入）：
+     * 下一次完成會先重試結算一次，仍不合規也放行開季，避免 settled 旗標卡死。
+     */
+    nonCompliantAcknowledged?: boolean;
   };
   negotiationSessions: Record<string, GuidedNegotiationSession>;
   /** WeakMap 狀態同步（guided 使用時必須進存檔並能 restore）。 */

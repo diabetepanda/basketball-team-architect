@@ -25,8 +25,12 @@ import {
 } from '../src/lib/guided.ts';
 import { BALANCE } from '../src/config.ts';
 import { findContract } from '../src/lib/personnelUtil.ts';
+import {
+  createFreeAgencyState, closeFreeAgencyMarket,
+} from '../src/lib/freeAgency.ts';
+import { createRng } from '../src/lib/rng.ts';
 import { mkLeague, mkPlayer, mkTeam, mkContract, fillRoster } from './phase4-helpers.ts';
-import type { League, Player } from '../src/types.ts';
+import type { League, Player, Position, Team } from '../src/types.ts';
 
 // ---------------------------------------------------------------- 純函式
 
@@ -337,4 +341,152 @@ test('9B 談判 session：殺價表／還價一次／序列化不重抽', () => 
     JSON.parse(JSON.stringify(restored.guidedOffseason?.negotiationSessions[sessionId])),
     JSON.parse(JSON.stringify(league.guidedOffseason?.negotiationSessions[sessionId])),
   );
+});
+
+// ---------------------------------------------------------------- 開季關修復
+// 小聯盟直接偽造 opening 狀態（市場已關閉），不跑完整王朝。
+
+const OPENING_POSITIONS: Position[] = ['PG', 'SG', 'SF', 'PF', 'C'];
+
+function openingLeague(sizes: Record<string, number>): { league: League; teams: Team[] } {
+  const teams = Object.keys(sizes).map((id) => mkTeam(id, []));
+  const league = mkLeague(teams, [], {
+    userTeamId: 'T1', seasonYear: 2027, currentDate: '2027-10-20',
+  });
+  for (const team of teams) {
+    const players: Player[] = [];
+    for (let i = 0; i < sizes[team.id]!; i++) {
+      const p = mkPlayer(`${team.id}-p${i}`, team.id, {
+        overall: 72, age: 27, position: OPENING_POSITIONS[i % 5],
+      });
+      league.players.push(p);
+      players.push(p);
+      mkContract(league, p, team.id, [12_000_000, 12_000_000], { yearsRemaining: 2 });
+    }
+    team.rosterIds = players.map((p) => p.id);
+  }
+  league.guidedOffseason = {
+    version: 1, seasonYear: 2027, completedSeason: 2026, currentStep: 'opening',
+    completedSteps: [], stepSummaries: {}, pendingRequirements: [], notifications: [],
+    history: [],
+    timing: { startedAt: '2027-06-25', updatedAt: '2027-06-25', stepStartedAt: '2027-06-25' },
+    rngCounter: 0, settled: {}, negotiationSessions: {},
+    offseasonState: null, freeAgencyState: null, negotiationState: null,
+    freeAgency: {
+      startDate: '2027-07-01', moratoriumEndDate: '2027-07-05',
+      signingOpensDate: '2027-07-06', dayIndex: 30, closed: true,
+      signedCount: 0, userTargetPlayerIds: [],
+    },
+  } as never;
+  closeFreeAgencyMarket(createFreeAgencyState(league, { rng: createRng(7) }));
+  return { league, teams };
+}
+
+test('9B 開季修復 (a)：AI 隊超編不擋玩家，玩家合規可手動完成並結算全聯盟', () => {
+  const { league } = openingLeague({ T1: 14, T2: 18, T3: 14, T4: 17 });
+  // 全聯盟檢查仍如實列 AI 超編，但擋關事項（userIssues／pending）為空
+  const check = guidedOpeningCheck(league);
+  assert.equal(check.ok, false);
+  assert.ok(check.issues.some((i) => i.startsWith('T2：')));
+  assert.deepEqual(check.userIssues, []);
+  const view = guidedStepView(league);
+  assert.deepEqual(view.pendingRequirements, []);
+  assert.equal(view.canAdvance, true);
+  // 手動完成：結算 AI 裁員／讓渡後全聯盟 14–15 人，進入 done
+  const r = advanceGuidedStep(league);
+  assert.equal(r.ok, true, r.missing.join(';'));
+  assert.equal(r.step, 'done');
+  for (const team of league.teams) {
+    assert.ok(team.rosterIds.length >= 14 && team.rosterIds.length <= 15,
+      `${team.id} 名單 ${team.rosterIds.length}`);
+  }
+});
+
+test('9B 開季修復：擋關只列玩家隊缺人／超編，不列 AI 隊問題', () => {
+  const short = openingLeague({ T1: 12, T2: 18, T3: 14, T4: 14 }).league;
+  const view = guidedStepView(short);
+  assert.equal(view.canAdvance, false);
+  assert.ok(view.pendingRequirements.some((s) => s.includes('仍缺 2 人')));
+  assert.ok(!view.pendingRequirements.some((s) => s.includes('T2')));
+  assert.equal(advanceGuidedStep(short).ok, false);
+  assert.notEqual(short.guidedOffseason?.settled.opening, true);
+
+  const over = openingLeague({ T1: 16, T2: 14, T3: 14, T4: 14 }).league;
+  assert.ok(guidedStepView(over).pendingRequirements
+    .some((s) => s.includes('超編 1 人')));
+});
+
+test('9B 開季修復 (b)：市場池空時一鍵補滿擴大至無合約池（G League），不簽 draftRights', () => {
+  const { league, teams } = openingLeague({ T1: 12, T2: 14 });
+  // 市場未簽約者為 0（無 pool='freeAgent' 球員）；聯盟無合約池有 G League 球員，
+  // 其中能力最高者有 draftRights，必須跳過。
+  const rightsHeld = mkPlayer('gl-rights', null, { overall: 80, age: 22, pool: 'gLeague' });
+  rightsHeld.draftRights = { teamId: 'T2', expiryYear: 2030 };
+  league.players.push(
+    rightsHeld,
+    mkPlayer('gl-0', null, { overall: 68, age: 23, pool: 'gLeague', position: 'PG' }),
+    mkPlayer('gl-1', null, { overall: 67, age: 24, pool: 'gLeague', position: 'C' }),
+    mkPlayer('gl-2', null, { overall: 66, age: 25, pool: 'gLeague' }),
+  );
+  assert.ok(guidedStepView(league).pendingRequirements
+    .some((s) => s.includes('仍缺 2 人')));
+  const fill = guidedFillUserRosterMinimum(league);
+  assert.equal(fill.ok, true, fill.violations.join(';'));
+  assert.deepEqual(fill.signed, ['gl-0', 'gl-1']);
+  assert.match(fill.detail, /補進 2 人/);
+  assert.equal(teams[0]!.rosterIds.length, 14);
+  for (const id of fill.signed) {
+    const p = league.players.find((x) => x.id === id)!;
+    assert.equal(p.teamId, 'T1');
+    assert.equal(p.pool, undefined);
+    assert.ok(findContract(league, id), `${id} 應有底薪合約`);
+  }
+  assert.equal(rightsHeld.teamId, null);
+  // 補滿後手動完成開季
+  assert.equal(advanceGuidedStep(league).ok, true);
+  assert.equal(guidedStepView(league).step, 'done');
+});
+
+test('9B 開季修復 (c)：真的無人可簽時 detail 與 violations 一致且 ok:false', () => {
+  const { league } = openingLeague({ T1: 12, T2: 14 });
+  // 無合約池僅剩不可簽者：draftRights 持有者與已退休者
+  const rightsHeld = mkPlayer('gl-rights', null, { overall: 80, age: 22, pool: 'gLeague' });
+  rightsHeld.draftRights = { teamId: 'T2', expiryYear: 2030 };
+  const retired = mkPlayer('fa-retired', null, { overall: 75, age: 38, pool: 'gLeague' });
+  retired.retired = true;
+  league.players.push(rightsHeld, retired);
+  const fill = guidedFillUserRosterMinimum(league);
+  assert.equal(fill.ok, false);
+  assert.deepEqual(fill.signed, []);
+  assert.match(fill.violations[0]!, /仍缺 2 人/);
+  assert.match(fill.detail, /仍缺 2 人/);
+  assert.match(fill.detail, /市場未簽約剩餘 0 人/);
+  assert.match(fill.detail, /無合約池剩餘 0 人/);
+  assert.ok(!fill.detail.includes('無需補人'));
+});
+
+test('9B 開季修復 (d)：結算後仍不合規先說明、再按完成重試結算後放行；交給 AI 直接放行', () => {
+  // AI 隊 T2 只有 8 人且全聯盟無人可簽：結算也補不滿
+  const { league } = openingLeague({ T1: 14, T2: 8, T3: 14, T4: 14 });
+  const first = advanceGuidedStep(league);
+  assert.equal(first.ok, false);
+  assert.ok(first.missing.some((s) => s.includes('結算後仍不合規') && s.includes('T2')));
+  assert.ok(first.missing.some((s) => s.includes('再按一次')));
+  assert.equal(league.guidedOffseason?.settled.opening, true);
+  // 說明後不再卡死：可再次完成（重試結算一次，仍不合規也開季）
+  assert.equal(guidedStepView(league).canAdvance, true);
+  const second = advanceGuidedStep(league);
+  assert.equal(second.ok, true, second.missing.join(';'));
+  assert.equal(second.step, 'done');
+  assert.equal(league.guidedOffseason?.opening?.settleAttempts, 2);
+  assert.ok(second.summary!.lines.some((s) => s.includes('結算後仍不合規：T2')));
+  assert.ok((league.guidedOffseason?.opening?.checks ?? [])
+    .some((s) => s.startsWith('T2：')));
+
+  // 交給 AI 路徑：同情境一次完成，不卡死
+  const auto = openingLeague({ T1: 14, T2: 8, T3: 14, T4: 14 }).league;
+  const r = autoGuidedStep(auto);
+  assert.equal(r.ok, true, r.missing.join(';'));
+  assert.equal(r.step, 'done');
+  assert.ok(r.summary!.lines.some((s) => s.includes('結算後仍不合規：T2')));
 });
