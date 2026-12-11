@@ -65,6 +65,7 @@ import {
   type DeadMoneyEntry,
 } from './personnelUtil.ts';
 import { findDpe, injurySalaryDiscount, useDpe } from './injuries.ts';
+import { staffBonusBreakdown } from './staff.ts';
 
 // ------------------------------------------------------------------ 型別
 
@@ -174,17 +175,32 @@ function ageFactor(age: number, overall: number): number {
 export function expectedSalary(
   player: Player,
   seasonYear: number,
-  opts: { difficulty?: 'normal' | 'hard' } = {},
+  opts: { difficulty?: 'normal' | 'hard'; cfoDiscount?: number } = {},
 ): number {
   const cap = salaryCapForSeason(seasonYear);
   const yos = yearsOfService(player, seasonYear);
   // 階段 7：傷病折扣（injurySalaryDiscount：傷病史＋當前受傷；無傷病史且
   // 健康者為 1.0，舊測試與舊經濟數字不受影響）。
-  const raw = baseSalaryCapPct(player.overall) * cap * ageFactor(player.age, player.overall) * injurySalaryDiscount(player);
+  // 階段 8：財務長折扣（cfoDiscount：A+ −3%／F ＋2%，見 staff.ts；
+  // 未傳時為 0，不影響舊測試與中立估價）。
+  const cfo = 1 + (opts.cfoDiscount ?? 0);
+  const raw = baseSalaryCapPct(player.overall) * cap * ageFactor(player.age, player.overall) * injurySalaryDiscount(player) * cfo;
   const hard = opts.difficulty === 'hard' ? 1.15 : 1;
   return Math.round(
     Math.max(minimumSalaryForSeason(yos, seasonYear), Math.min(maxSalary(yos, cap), raw * hard)),
   );
+}
+
+/**
+ * 階段 8：聯盟感知期望薪資——以該隊財務長的折扣調整期望薪資
+ * （cfoSalaryDiscount，見 staff.ts staffBonusBreakdown；未生效／無財務長時為 0）。
+ * 中立估價（valuation.ts）請用不帶球隊的 expectedSalary。
+ */
+export function expectedSalaryForTeam(league: League, player: Player, seasonYear: number): number {
+  const discount = player.teamId
+    ? staffBonusBreakdown(league, player.teamId).cfoSalaryDiscount
+    : 0;
+  return expectedSalary(player, seasonYear, { cfoDiscount: discount });
 }
 
 /** 期望年限：球星 4 年、主力 3 年、輪替 2 年、邊緣 1 年。 */

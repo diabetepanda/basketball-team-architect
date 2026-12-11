@@ -51,6 +51,7 @@ import { enforceOpeningDayRosters, getOffseasonPendingDecisions, getOffseasonPro
 import { getDraftProgress } from './draft.ts';
 import { runDailyTradeDuties, type AiTradeProposalPayload } from './tradeFlow.ts';
 import { advanceInjuries, applyGameInjuries, severityZh, teamsPlayedOn, type GameInjury } from './injuries.ts';
+import { updateChemistryMonthly, updateMoraleMonthly } from './morale.ts';
 import { findPlayer } from './personnelUtil.ts';
 
 export type SeasonPhase = Season['phase'];
@@ -703,6 +704,13 @@ export function advanceDay(league: League, rng: Rng, opts: AdvanceOptions = {}):
   // 再做每日推進（復出／復發／缺席場數計數；gamesToday 供缺席計數用）。
   const injuryApply = applyGameInjuries(league, dayInjuries, nextDate);
   advanceInjuries(league, nextDate, rng, { gamesToday: teamsPlayedOn(played, nextDate) });
+
+  // 7a3. 階段 8：每月 1 日更新士氣與化學反應（上場時間／角色／戰績／合約
+  // 皆以當下狀態計；要求交易與教練不合累積亦在此觸發，見 morale.ts）。
+  if (nextDate.endsWith('-01') && nextDate >= s.seasonStart && nextDate <= s.seasonEnd) {
+    updateMoraleMonthly(league);
+    updateChemistryMonthly(league);
+  }
 
   // 7b. 每日交易流程工作（階段 5）：讓渡每日結算（無讓渡條目時為空操作）
   // ＋定期 AI 交易掃描＋AI 主動向玩家隊提案（opts.enableAiTrades 時）。

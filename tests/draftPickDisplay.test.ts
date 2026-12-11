@@ -153,16 +153,15 @@ test('normalizeDraftPickSource／draftPickSourceOf：舊存檔缺欄位預設 es
 
 // ------------------------------------------------------------------ 版本設定
 
-test('VERSION／PHASE：階段文字唯一來源為「階段 7 修正回合」', () => {
-  assert.equal(VERSION.phase, '階段 7');
-  assert.equal(VERSION.phaseNumber, 7);
-  // 階段 7 修正回合收尾（fedb812）：label 改為「階段 7 修正回合」，與公開版
-  // artifact 頂部顯示一致；舊斷言（round ''、label「階段 7」）為修正回合前的
-  // 寫法，未隨收尾更新，屬 7b 遺留、非 7c 回歸（見 7c 回報）。
-  assert.equal(VERSION.round, '修正回合');
-  assert.equal(VERSION.label, '階段 7 修正回合');
-  assert.equal(PHASE, '階段 7');
-  assert.equal(phaseLabel(), '階段 7 修正回合');
+test('VERSION／PHASE：階段文字唯一來源為「階段 8」', () => {
+  assert.equal(VERSION.phase, '階段 8');
+  assert.equal(VERSION.phaseNumber, 8);
+  // 階段 8 收尾：round 回到 ''、label 為「階段 8」，與公開版 artifact 頂部
+  // 顯示一致；舊斷言（階段 7 修正回合）為階段 7 的寫法。
+  assert.equal(VERSION.round, '');
+  assert.equal(VERSION.label, '階段 8');
+  assert.equal(PHASE, '階段 8');
+  assert.equal(phaseLabel(), '階段 8');
   assert.equal(phaseLabel(), VERSION.label);
   // 不得再是舊的階段 6 文字
   assert.ok(!VERSION.label.includes('階段 6'), VERSION.label);

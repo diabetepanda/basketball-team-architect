@@ -37,6 +37,7 @@ import { scheduleDatesForYear } from './schedule.ts';
 import { addDaysISO, contractCurrentSalary, findContract, findPlayer, findTeam } from './personnelUtil.ts';
 import { midLevelAmount, playerCurrentSalary } from './salary.ts';
 import { trainingInjuryCoefficient } from './training.ts';
+import { staffBonusBreakdown } from './staff.ts';
 
 // ------------------------------------------------------------------ 型別
 
@@ -64,6 +65,12 @@ export interface InjuryRollContext {
   forceSeverity?: InjurySeverity;
   /** 測試用：強制指定目錄名稱（須為該嚴重程度的目錄項目） */
   forceCatalogName?: string;
+  /** 階段 8：訓練員加成（見 staff.ts staffBonusBreakdown）——
+   * trainerInjuryFactor：受傷機率乘數（A+ 0.92、F 1.08）；
+   * trainerRecoveryFactor：復原天數乘數（A+ 0.94、F 1.06）；
+   * 未傳時為 1.0（中性，舊測試不受影響）。 */
+  trainerInjuryFactor?: number;
+  trainerRecoveryFactor?: number;
 }
 
 /** 比賽中受傷事件（sim.ts 回傳、season.ts 收集、流程層套用到聯盟）。 */
@@ -189,6 +196,8 @@ export function injuryProbability(player: Player, ctx: InjuryRollContext): numbe
   );
   p *= historyFactor;
   p *= trainingFactorFor(player, ctx);
+  // 階段 8：訓練員加成（受傷機率乘數；未傳時為 1.0）。
+  if (typeof ctx.trainerInjuryFactor === 'number') p *= ctx.trainerInjuryFactor;
   return clamp(p, 0, 0.25);
 }
 
@@ -221,9 +230,12 @@ export function buildInjury(
   date: string,
   rng: Rng,
   seasonYear?: number,
+  opts: { trainerRecoveryFactor?: number } = {},
 ): Injury {
   const year = seasonYear ?? seasonYearForDate(date);
-  const recoveryDays = rng.nextInt(entry.recoveryDaysMin, entry.recoveryDaysMax);
+  // 階段 8：訓練員復原加成——復原天數 × trainerRecoveryFactor（A+ 0.94、F 1.06）。
+  const recoveryFactor = opts.trainerRecoveryFactor ?? 1;
+  const recoveryDays = Math.max(1, Math.round(rng.nextInt(entry.recoveryDaysMin, entry.recoveryDaysMax) * recoveryFactor));
   const expectedReturnOn = addDaysISO(date, recoveryDays);
   const seasonEnd = seasonEndForYear(year);
   const severityZh = entry.severity === 'minor' ? '輕傷' : entry.severity === 'moderate' ? '中傷' : '重傷';
@@ -260,7 +272,9 @@ export function rollInjury(player: Player, ctx: InjuryRollContext, rng: Rng): In
   }
   if (pool.length === 0) return null;
   const entry = rng.pick(pool);
-  return buildInjury(player, entry, ctx.date, rng, ctx.seasonYear);
+  return buildInjury(player, entry, ctx.date, rng, ctx.seasonYear, {
+    trainerRecoveryFactor: ctx.trainerRecoveryFactor,
+  });
 }
 
 // ------------------------------------------------------------------ 復出與永久下降
@@ -278,14 +292,20 @@ export function rollInjury(player: Player, ctx: InjuryRollContext, rng: Rng): In
 export function applyPermanentDecline(
   player: Player,
   injury: Injury,
+  /** 階段 8：訓練員永久下降機率乘數（A+ 0.90、F 1.10）——下降量向零截斷
+   * 縮放（例：−4 × 0.9 → −3、−1 × 0.9 → 0），未傳時為 1.0。 */
+  trainerDeclineFactor?: number,
 ): Partial<Record<RatingKey, number>> {
   const beforeFormula = computeOverall(player.position, player.ratings);
   const applied: Partial<Record<RatingKey, number>> = {};
   for (const [key, delta] of Object.entries(injury.permanentEffect ?? {})) {
     if (typeof delta !== 'number' || delta === 0) continue;
     const k = key as RatingKey;
+    // 訓練員加成：下降量向零截斷縮放（好訓練員讓永久傷害變小）。
+    const scaled = trainerDeclineFactor !== undefined ? Math.trunc(delta * trainerDeclineFactor) : delta;
+    if (scaled === 0) continue;
     const before = player.ratings[k];
-    const after = clamp(before + delta, 25, 99);
+    const after = clamp(before + scaled, 25, 99);
     player.ratings[k] = after;
     applied[k] = after - before;
   }
@@ -311,7 +331,7 @@ export interface RecoveryResult {
  * 舊傷的缺席場數先記入 injuryHistory；未復發時套用永久下降、
  * 把舊傷記入 injuryHistory、清除 injury、health 回 healthy。
  */
-export function recoverInjury(player: Player, date: string, rng: Rng): RecoveryResult {
+export function recoverInjury(player: Player, date: string, rng: Rng, opts: { trainerDeclineFactor?: number } = {}): RecoveryResult {
   const empty: RecoveryResult = { recovered: false, recurred: false, appliedDecline: {} };
   const injury = player.injury;
   if (!injury) return empty;
@@ -343,7 +363,7 @@ export function recoverInjury(player: Player, date: string, rng: Rng): RecoveryR
     recordNewInjury(player, next);
     return { recovered: false, recurred: true, appliedDecline: {} };
   }
-  const appliedDecline = applyPermanentDecline(player, injury);
+  const appliedDecline = applyPermanentDecline(player, injury, opts.trainerDeclineFactor);
   entry.permanentDecline = appliedDecline;
   if (!Array.isArray(player.injuryHistory)) player.injuryHistory = [];
   player.injuryHistory.push(entry);
@@ -559,10 +579,19 @@ export function advanceInjuries(
 ): AdvanceInjuriesResult {
   const recovered: string[] = [];
   const recurred: string[] = [];
+  // 階段 8：各隊訓練員永久下降加成（復出時套用；以當日為準）。
+  const declineByTeam = new Map<string, number>();
   for (const player of league.players) {
     if (!player.injury) continue;
     const before = player.injury;
-    const result = recoverInjury(player, date, rng);
+    let declineFactor: number | undefined;
+    if (player.teamId) {
+      if (!declineByTeam.has(player.teamId)) {
+        declineByTeam.set(player.teamId, staffBonusBreakdown(league, player.teamId, date).trainerDeclineFactor);
+      }
+      declineFactor = declineByTeam.get(player.teamId);
+    }
+    const result = recoverInjury(player, date, rng, { trainerDeclineFactor: declineFactor });
     if (result.recovered) recovered.push(player.id);
     else if (result.recurred) recurred.push(player.id);
     else if (player.injury) {

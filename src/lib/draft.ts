@@ -38,7 +38,7 @@ import type {
 } from '../types.ts';
 import type { Rng } from './rng.ts';
 import { generateDraftClass, prospectToPlayer } from './draftProspects.ts';
-import { publicProspectView, teamProspectView, defaultScoutState } from './scouting.ts';
+import { publicProspectViewForLeague, teamProspectViewForLeague, defaultScoutState } from './scouting.ts';
 import type { TeamProspectView } from './scouting.ts';
 import { drawLottery, buildDraftOrder, buildDraftSlots, createLotteryRng, revealLotteryAll } from './lottery.ts';
 import {
@@ -67,6 +67,7 @@ import {
 } from './personnelUtil.ts';
 import { remainingGuaranteedSalary, waivePlayer } from './waivers.ts';
 import { scheduleDatesForYear, upcomingSeasonYear } from './schedule.ts';
+import { lockScoutSnapshot } from './staff.ts';
 
 // ------------------------------------------------------------------ 狀態機
 
@@ -100,7 +101,7 @@ export function isDraftDone(state: DraftState): boolean {
 /** 該隊在本次選秀的全部視圖（供 AI 選人與介面排序用；只含估計值）。 */
 export function teamViewsForDraft(league: League, teamId: string): TeamProspectView[] {
   const scoutState = league.draftScoutState ?? defaultScoutState();
-  return (league.prospects ?? []).map((p) => teamProspectView(p, teamId, scoutState));
+  return (league.prospects ?? []).map((p) => teamProspectViewForLeague(league, p, teamId, scoutState));
 }
 
 // ------------------------------------------------------------------ AI 選人
@@ -271,7 +272,7 @@ export function makePick(
   player.pool = undefined;
   league.players.push(player);
   const scoutState = league.draftScoutState ?? defaultScoutState();
-  const view = publicProspectView(prospect, scoutState);
+  const view = publicProspectViewForLeague(league, prospect, scoutState);
   const result: DraftPickResult = {
     pick: slot.pick,
     round: slot.round,
@@ -524,6 +525,9 @@ export function runDraftPhase(
   league.draftLottery = lottery;
   league.lotteryReveal = { year: draftYear, revealedCount: 0 };
   league.draftScoutState = { ...league.draftScoutState, daysToDraft: 30 };
+  // 階段 8：選秀前 30 天鎖定各隊球探等級快照（見 staff.ts lockScoutSnapshot）——
+  // 當屆評估一律用快照等級，臨時換球探不改變當屆評估。
+  lockScoutSnapshot(league, lotteryDate);
 
   // 4) 順位與保護結算（draftOpen：自家選秀權保留待選，不作廢）。
   const order = buildDraftOrder(league, lottery, rng);
@@ -557,7 +561,7 @@ export function runDraftPhase(
       const signed = signRookieScale(league, player, r.pick, draftYear, { date: draftDate });
       if (signed) signedRound1 += 1;
     } else {
-      const view = teamProspectView(prospect, r.teamId, scoutState);
+      const view = teamProspectViewForLeague(league, prospect, r.teamId, scoutState);
       if (view.estimatedOverall >= BALANCE.draft.secondRoundSignEstimateThreshold) {
         const signed = signSecondRound(league, player, draftYear, { date: draftDate });
         if (signed) signedRound2 += 1;

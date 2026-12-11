@@ -1,0 +1,71 @@
+{
+  "generatedAt": "2026-12-11T05:14:38.115Z",
+  "latest": true,
+  "staffExperiment": {
+    "team": "MIL",
+    "seed": 11,
+    "allF": {
+      "wins": 27,
+      "losses": 55
+    },
+    "allAplus": {
+      "wins": 42,
+      "losses": 40
+    },
+    "gapWins": 15,
+    "perRoleWinDeltaVsAllF": {
+      "headCoach": 16,
+      "assistantCoach": 0,
+      "scout": 0,
+      "cfo": 0,
+      "generalManager": 0,
+      "trainer": 2
+    },
+    "note": "其餘 29 隊保持開局職員；同一名單、同一種子，差異只來自 MIL 職員等級。"
+  },
+  "simExperiments": {
+    "games": 300,
+    "tacticsMatchedVsMismatched": {
+      "matched": {
+        "homeWins": 223,
+        "homePpg": 107.2,
+        "awayPpg": 98.1
+      },
+      "mismatched": {
+        "homeWins": 175,
+        "homePpg": 100.9,
+        "awayPpg": 97.8
+      },
+      "winGap": 48,
+      "ppgGap": 6.3
+    },
+    "noAlwaysBest": {
+      "badThree": {
+        "homeWins": 153,
+        "homePpg": 91.1,
+        "awayPpg": 91.7
+      },
+      "balanced": {
+        "homeWins": 170,
+        "homePpg": 96.4,
+        "awayPpg": 93.6
+      },
+      "winGap": -17
+    },
+    "moraleChemBestVsWorst": {
+      "best": {
+        "homeWins": 208,
+        "homePpg": 103,
+        "awayPpg": 95.2
+      },
+      "worst": {
+        "homeWins": 134,
+        "homePpg": 92.9,
+        "awayPpg": 95.2
+      },
+      "winGap": 74,
+      "ppgGap": 10.1
+    }
+  },
+  "seconds": 49
+}

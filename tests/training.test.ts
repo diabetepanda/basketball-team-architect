@@ -155,21 +155,28 @@ test('autoSetTraining：只設 AI 球隊、跳過退休者與自由球員', () =
   assert.equal(retired.trainingFocus, null, '退休者不應被設定');
 });
 
-test('職員加成預留接口：無職員為 1.0，有設定值即讀取', () => {
+test('職員加成（階段 8）：無職員為 1.0；助理教練／訓練員等級決定加成，須在職滿 30 天才生效', () => {
   const p = mkTrainingPlayer('s1', 'T1');
   const league = mkLeague([mkTeam('T1', [p])], [p]);
   assert.deepEqual(staffBonusOf(league, 'T1'), { coachGrowthBonus: 1.0, trainerInjuryBonus: 1.0 });
-  const coach: Staff = {
-    id: 'coach-1', teamId: 'T1', name: 'Coach', role: 'headCoach', salary: 1,
-    skills: {}, potential: 'B', coachGrowthBonus: 1.2,
+  // A+ 助理教練（在職已久）：成長 ×1.06；A+ 訓練員：受傷 ×0.88（1 − 3×0.04）。
+  const assistant: Staff = {
+    id: 'asst-1', teamId: 'T1', name: 'Assistant', role: 'assistantCoach', salary: 1,
+    age: 40, contractYearsRemaining: 2, hiredOn: '2026-10-01',
+    skills: { offense: 'A+', defense: 'A+' }, potential: 'A+',
   };
   const trainer: Staff = {
     id: 'trainer-1', teamId: 'T1', name: 'Trainer', role: 'trainer', salary: 1,
-    skills: {}, potential: 'B', trainerInjuryBonus: 0.9,
+    age: 40, contractYearsRemaining: 2, hiredOn: '2026-10-01',
+    skills: { medical: 'A+', conditioning: 'A+' }, potential: 'A+',
   };
-  league.staff.push(coach, trainer);
-  assert.deepEqual(staffBonusOf(league, 'T1'), { coachGrowthBonus: 1.2, trainerInjuryBonus: 0.9 });
+  league.staff.push(assistant, trainer);
+  assert.deepEqual(staffBonusOf(league, 'T1'), { coachGrowthBonus: 1.06, trainerInjuryBonus: 0.88 });
   assert.deepEqual(staffBonusOf(league, null), { coachGrowthBonus: 1.0, trainerInjuryBonus: 1.0 });
+  // 剛聘用（在職未滿 30 天）：加成不生效，回中性 1.0。
+  assistant.hiredOn = '2027-06-01';
+  trainer.hiredOn = '2027-06-01';
+  assert.deepEqual(staffBonusOf(league, 'T1'), { coachGrowthBonus: 1.0, trainerInjuryBonus: 1.0 });
 });
 
 test('原始碼檢查：training.ts 不使用 Math.random（決定性要求）', () => {

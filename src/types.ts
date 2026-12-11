@@ -20,6 +20,9 @@ import type { PlayerSeasonLine } from './lib/seasonStats.ts';
 export type Position = 'PG' | 'SG' | 'SF' | 'PF' | 'C';
 export type Hand = 'R' | 'L';
 export type BadgeTier = 'bronze' | 'silver' | 'gold' | 'hof';
+export type StaffRole = 'headCoach' | 'assistantCoach' | 'scout' | 'cfo' | 'generalManager' | 'trainer';
+/** 總教練偏好戰術風格（階段 8）：與玩家設定的戰術風格不符時執行打折。 */
+export type TacticsStyle = 'fastThree' | 'post' | 'defense' | 'balanced';
 export type StaffGrade = 'F' | 'D' | 'C' | 'B' | 'A' | 'A+';
 export type InjurySeverity = 'minor' | 'moderate' | 'major';
 export type ContractType = 'standard' | 'rookieScale' | 'tenDay' | 'minimum' | 'midLevel' | 'bird';
@@ -553,12 +556,69 @@ export interface Staff {
   id: string; teamId: string | null;
   name: string; role: StaffRole;
   salary: number; /** 年薪 USD */
+  /** 年齡（歲）。 */
+  age: number;
+  /** 合約剩餘年數（含當季）。 */
+  contractYearsRemaining: number;
+  /** 到職日（YYYY-MM-DD）：加成須在職滿 BALANCE.staff.vestingDays 後才生效。 */
+  hiredOn: string;
+  /** 總教練偏好戰術風格（僅 headCoach 有值；其餘角色為 undefined）。 */
+  style?: TacticsStyle;
+  /** 各職位技能（階段 8）：
+   * - headCoach: { offense, defense }（戰術能力）＋ style；
+   * - assistantCoach: { offense, defense }（成長加成取兩者平均）；
+   * - scout: { evaluation }（評估準確度，決定球探誤差等級）；
+   * - cfo: { finance }（財務規劃，談判折扣）；
+   * - generalManager: { trading }（交易能力，門檻寬鬆）；
+   * - trainer: { medical, conditioning }（醫療復原／體能，取兩者平均）。
+   * 舊存檔／舊 Staff 物件缺此欄位時以 potential 補齊（見 staff.ts normalizeStaff）。 */
   skills: Record<string, StaffGrade>; /** 依 role 而定，例：headCoach={offense, defense, potential}；trainer 欄位先留空物件，階段 8 補 */
   potential: StaffGrade;
   /** 階段 7 預留（階段 8 才接）：主教練成長加成（乘數，現階段固定 1.0 中性）；
    * 訓練員受傷加成（乘數，現階段固定 1.0 中性——值越小受傷越少，見 training.ts）。 */
   coachGrowthBonus?: number;
   trainerInjuryBonus?: number;
+}
+
+/** 球員士氣狀態（階段 8，見 src/lib/morale.ts）：每位球員一筆，存入 League.playerMorale。 */
+export interface PlayerMoraleState {
+  playerId: string;
+  /** 士氣 0–100（開局 BALANCE.morale.initial）。 */
+  morale: number;
+  /** 與教練不合程度 0–100（0＝融洽，100＝決裂）。 */
+  coachConflict: number;
+  /** 不合持續月數（連續 ≥ 門檻時累計，供要求交易判定用）。 */
+  conflictMonths: number;
+  /** 是否已公開要求交易。 */
+  tradeRequested: boolean;
+  /** 士氣主要原因（繁中短句，供球員詳情顯示）。 */
+  reasons: string[];
+}
+
+/** 球隊化學反應狀態（階段 8，見 src/lib/morale.ts）：每隊一筆，存入 League.teamChemistry。 */
+export interface TeamChemistryState {
+  teamId: string;
+  /** 化學反應 0–100（開局 BALANCE.chemistry.initial）。 */
+  score: number;
+  /** 上季留隊球員佔名單比例 0–1（休賽期結算時更新）。 */
+  continuity: number;
+  /** 大幅換血後的殘留懲罰（點數，每月回升直至 0）。 */
+  turnoverPenalty: number;
+  /** 化學反應主要原因（繁中短句，供陣容頁顯示）。 */
+  reasons: string[];
+}
+
+/** 球員要求交易紀錄（階段 8）：寫入 League.tradeDemands 與 history。 */
+export interface TradeDemand {
+  id: string;
+  playerId: string;
+  teamId: string;
+  date: string; /** YYYY-MM-DD：提出日 */
+  season: number;
+  /** 提出原因（繁中短句）。 */
+  reason: string;
+  /** 是否已解決（被交易／續約／不合緩解後由 morale.ts 清除）。 */
+  resolved: boolean;
 }
 
 // ------------------------------------------------------------------ 比賽 / 賽季
@@ -813,6 +873,20 @@ export interface League {
   /** 階段 7：其他球隊重大傷病的資訊事件列表（見 InjuryNotice）；
    * 舊存檔缺失時視為空陣列。 */
   injuryNotices?: InjuryNotice[];
+  /** 階段 8：職員市場（休賽期可聘候選人，見 src/lib/staff.ts）；
+   * 舊存檔缺失時視為空陣列，下一休賽期重建。 */
+  staffMarket?: Staff[];
+  /** 階段 8：球員士氣狀態（key = playerId，見 PlayerMoraleState）；
+   * 舊存檔缺失時以預設值補齊（見 staff.ts normalizeLeaguePhase8）。 */
+  playerMorale?: Record<string, PlayerMoraleState>;
+  /** 階段 8：球隊化學反應狀態（key = teamId，見 TeamChemistryState）。 */
+  teamChemistry?: Record<string, TeamChemistryState>;
+  /** 階段 8：球員要求交易紀錄（見 TradeDemand）。 */
+  tradeDemands?: TradeDemand[];
+  /** 階段 8：球探評估快照（防臨時換球探作弊）：選秀前
+   * BALANCE.draft.scout.lockDaysBeforeDraft 天鎖定各隊球探等級，
+   * 當屆評估一律用快照等級，不用臨時換上的球探。未鎖定時為 undefined。 */
+  scoutSnapshot?: { seasonYear: number; lockedDate: string; gradeByTeam: Record<string, StaffGrade> };
 }
 
 /** 樂透參賽隊伍（階段 6 第二波，見 src/lib/lottery.ts）：

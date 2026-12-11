@@ -44,7 +44,8 @@ import {
   teamPlayers,
   yearsOfService,
 } from './personnelUtil.ts';
-import { birdRightsOnFreeAgent, expectedSalary, getFreeAgencyState, rosterPhaseForSeasonPhase, teamCapHoldsTotal } from './freeAgency.ts';
+import { birdRightsOnFreeAgent, expectedSalary, expectedSalaryForTeam, getFreeAgencyState, rosterPhaseForSeasonPhase, teamCapHoldsTotal } from './freeAgency.ts';
+import { moraleRenewalMultiplier } from './morale.ts';
 
 /** 談判破裂冷卻期（天），取自 BALANCE.salary.negotiationCooldownDays。 */
 export const NEGOTIATION_COOLDOWN_DAYS = BALANCE.salary.negotiationCooldownDays;
@@ -264,13 +265,24 @@ export function extensionDemand(league: League, player: Player): ExtensionDemand
     multiplier += 0.05 * failures;
     factors.push(`先前談判破裂 ${failures} 次，要價 ＋${5 * failures}%`);
   }
+  // 階段 8：士氣影響續約意願——士氣低者要價提高（士氣 30 者 ＋10%）、
+  // 士氣 ≥80 者要價 −3%（見 morale.ts moraleRenewalMultiplier）。
+  const morale = typeof player.morale === 'number' ? player.morale : 70;
+  const moraleMult = moraleRenewalMultiplier(morale);
+  if (moraleMult !== 1) {
+    multiplier *= moraleMult;
+    factors.push(morale < 50
+      ? `球員士氣低落（${Math.round(morale)}），要價 ＋${Math.round((moraleMult - 1) * 100)}%`
+      : `球員士氣高昂（${Math.round(morale)}），要價 −${Math.round((1 - moraleMult) * 100)}%`);
+  }
+  // 階段 8：財務長折扣——期望薪資以該隊財務長折扣調整（A+ 便宜 3%）。
   // 階段 4c：要價不得超過頂薪——士氣加成後可能衝破 maxSalary（例：7–9 年資
   // 球星要價已是 30% 頂薪、再 ×1.1），續約報價隨即被 validateOffer 以頂薪
   // 違規擋下、明星永遠續不了約。頂薪是硬上限，超出的部分直接夾取（非降價，
   // 是合法上限），並列入因素說明。
   const cap = salaryCapForSeason(league.currentSeason);
   const max = maxSalary(yearsOfService(player, league.currentSeason), cap);
-  let askingAvg = Math.round(expectedSalary(player, league.currentSeason) * multiplier);
+  let askingAvg = Math.round(expectedSalaryForTeam(league, player, league.currentSeason) * multiplier);
   if (askingAvg > max) {
     askingAvg = max;
     factors.push('要價已達頂薪上限');

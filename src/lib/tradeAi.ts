@@ -58,6 +58,7 @@ import { playerYearsRemaining } from './salary.ts';
 import { createRng, type Rng } from './rng.ts';
 import { remainingGuaranteedSalary } from './waivers.ts';
 import { displayName, findContract, findPlayer, findTeam, standardCountOf, teamPlayers } from './personnelUtil.ts';
+import { staffBonusBreakdown } from './staff.ts';
 
 const TAI = BALANCE.tradeAi;
 const V = BALANCE.valuation;
@@ -612,7 +613,12 @@ export function evaluateCore(
   const aiTeam = findTeam(league, aiTeamId);
   const otherTeamId = aiTeamId === proposal.toTeamId ? proposal.fromTeamId : proposal.toTeamId;
   const fatigue = fatigueFor(league, proposal.fromTeamId, proposal.toTeamId, date);
-  const threshold = (opts.acceptSurplusPct ?? TAI.acceptSurplusPct) + fatigue.thresholdBonusPct;
+  // 階段 8：球隊經理加成——門檻微調（A+ −2pp、F ＋2pp），只在合法性檢查
+  // （validateTrade，見下）與硬性檢查（hardChecks）全部通過後才生效：
+  // threshold 在此處先算、但只在步驟 4（硬性檢查之後）使用，故加成絕不
+  // 放寬規則本身，只微調盈餘門檻。
+  const gmSlack = staffBonusBreakdown(league, aiTeamId, date).gmThresholdSlack;
+  const threshold = (opts.acceptSurplusPct ?? TAI.acceptSurplusPct) + fatigue.thresholdBonusPct - gmSlack;
   const finish = (ev: AiTradeEvaluation): AiTradeEvaluation => {
     if (opts.record) {
       const outcome = ev.decision === 'accept' ? 'accepted' : ev.decision === 'counter' ? 'countered' : 'rejected';

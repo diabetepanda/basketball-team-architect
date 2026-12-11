@@ -28,10 +28,11 @@
  * - 區間端點為整數（四捨五入），且中心含未知偏差，無法由端點反推真實值。
  */
 import { BALANCE } from '../config.ts';
-import type { DraftProspect, Player, Position, Ratings, ScoutState, StaffGrade } from '../types.ts';
+import type { DraftProspect, League, Player, Position, Ratings, ScoutState, StaffGrade } from '../types.ts';
 import { computeOverall, RATING_CATEGORIES, categoryAverages } from './ratings.ts';
 import type { RatingCategory } from './ratings.ts';
 import { createRng, hashSeed } from './rng.ts';
+import { scoutGradeForDraft } from './staff.ts';
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 
@@ -320,6 +321,35 @@ export function teamProspectView(
     focused: false,
   });
   return { ...toPublicView(prospect, est, false), teamId };
+}
+
+/**
+ * 階段 8：聯盟感知視圖——球探等級取自該隊自家球探（staff.ts），
+ * 選秀前 30 天鎖定快照時用快照等級（見 staff.ts scoutGradeForDraft）；
+ * 無職員時退回 scoutState.grade（預設 C）。AI 各隊亦同（各用自家球探）。
+ */
+export function teamProspectViewForLeague(
+  league: League,
+  prospect: DraftProspect,
+  teamId: string,
+  scoutState: ScoutState,
+): TeamProspectView {
+  return teamProspectView(prospect, teamId, {
+    ...scoutState,
+    grade: scoutGradeForDraft(league, teamId),
+  });
+}
+
+/** 階段 8：玩家視圖（聯盟感知版）——玩家隊球探等級決定誤差半寬。 */
+export function publicProspectViewForLeague(
+  league: League,
+  prospect: DraftProspect,
+  scoutState: ScoutState,
+): PublicProspectView {
+  return publicProspectView(prospect, {
+    ...scoutState,
+    grade: scoutGradeForDraft(league, league.userTeamId),
+  });
 }
 
 /**

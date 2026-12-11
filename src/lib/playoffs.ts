@@ -56,7 +56,7 @@ import { simulateGame, type RotationPlan } from './sim.ts';
 import { applyMinutesCap, defaultRotation, rotationWithoutInjured, validateTargetMinutes } from './rotation.ts';
 import { computeStandings, rankConference, type StandingRow } from './standings.ts';
 import { aggregateSeasonStats, type PlayerSeasonLine } from './seasonStats.ts';
-import { addDays } from './season.ts';
+import { addDays, phase8SimTeamInput } from './season.ts';
 import type { Rng } from './rng.ts';
 import { decidePlayThroughInjury, maybeWorsenPlayThrough, playThroughPenalty, type GameInjury } from './injuries.ts';
 
@@ -510,18 +510,9 @@ function playPostseasonGame(
       gameId: opts.gameId,
       date: opts.date,
       season: league.currentSeason,
-      home: {
-        teamId: homeTeam.id,
-        players: structuredClone(homePlayers),
-        rotation: homeRotation,
-        isBackToBack: false,
-      },
-      away: {
-        teamId: awayTeam.id,
-        players: structuredClone(awayPlayers),
-        rotation: awayRotation,
-        isBackToBack: false,
-      },
+      // 階段 8：戰術／總教練／士氣／化學反應／訓練員加成一併傳入（季後賽亦同）。
+      home: phase8SimTeamInput(league, homeTeam, structuredClone(homePlayers), homeRotation, opts.date, false),
+      away: phase8SimTeamInput(league, awayTeam, structuredClone(awayPlayers), awayRotation, opts.date, false),
     },
     rng,
     { includePlayByPlay: false, postseason: true, injuries: true, playThrough: playThroughMap },

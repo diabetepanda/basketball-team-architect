@@ -46,6 +46,8 @@ import { normalizeContract, normalizeTeam, taxLineForSeason, teamPayrollForSeaso
 import { syncPlayerContractSnapshot } from './personnelUtil.ts';
 import { normalizeLeagueTradeFields } from './trade.ts';
 import { recoverInjury, removeExpiredDpes } from './injuries.ts';
+import { normalizeLeaguePhase8 } from './staff.ts';
+import { settleChemistryForRollover } from './morale.ts';
 import { RATING_KEYS } from './scouting.ts';
 import type { ArchivedGame, AwardType, Contract, ExpiredContract, GrowthSeasonRecord, GrowthSeasonReport, League, PlayerSeasonHistory, Ratings, RatingKey } from '../types.ts';
 import type { PlayerSeasonLine } from './seasonStats.ts';
@@ -504,6 +506,9 @@ export function deserializeLeague(json: string): League {
   // normalizeLeagueTradeFields 只補缺失欄位、不憑空產生選秀權（開局 420 張
   // 由 buildLeagueFromRoster 建出，見 trade.ts createInitialDraftPicks）。
   normalizeLeagueTradeFields(data as League);
+  // 階段 8：缺職員／士氣／化學反應欄位的舊存檔補齊（見 staff.ts
+  // normalizeLeaguePhase8）：無職員時生成 30 隊職員、缺欄位補預設值。
+  normalizeLeaguePhase8(data as League);
   return data as League;
 }
 
@@ -539,6 +544,17 @@ export function rolloverSeason(league: League, rng: Rng): RolloverResult {
   const archived = archiveSeasonGames(league, fromSeason);
   const toSeason = fromSeason + 1;
   const dates = scheduleDatesForYear(toSeason);
+
+  // 階段 8：化學反應換季結算——以休賽期開始前拍下的舊名單（見 offseason.ts
+  // startOffseason 的 phase8PrevRosters）對照現名單算留隊比例；無快照時
+  // 以現名單視為全數留隊（continuity＝1，不懲罰）。
+  const prevRec = (league as unknown as Record<string, unknown>).phase8PrevRosters as Record<string, string[]> | undefined;
+  const prevRosters = new Map<string, Set<string>>();
+  for (const team of league.teams) {
+    const prev = prevRec?.[team.id];
+    prevRosters.set(team.id, new Set(prev ?? team.rosterIds));
+  }
+  settleChemistryForRollover(league, prevRosters);
 
   // 階段 4：重複納稅年數以上季（換季前）的總薪資是否超過稅線判定，
   // 須在合約遞減／到期標記前先算好，否則到期球員改計 cap hold 後總薪資會失真。

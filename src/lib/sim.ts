@@ -21,12 +21,13 @@
  */
 
 import { BALANCE } from '../config.ts';
-import type { Game, GameEvent, Player, PlayerBoxScore, PlayerTendencies, Position, Ratings } from '../types.ts';
+import type { Game, GameEvent, Player, PlayerBoxScore, PlayerTendencies, Position, Ratings, Staff, Tactics } from '../types.ts';
 import { rollInjury, type GameInjury } from './injuries.ts';
 import { computeTendencies, estimateTeamPpg } from './ratings.ts';
 import { createRng, hashSeed } from './rng.ts';
 import { validateTargetMinutes } from './rotation.ts';
 import type { Rng } from './rng.ts';
+import { tacticsGameModifier, type TacticsGameModifier } from './tactics.ts';
 
 // ------------------------------------------------------------------ 規則／實作常數（非調校係數，留在本檔）
 /** 單節分鐘數（NBA 規則） */
@@ -46,6 +47,20 @@ export interface SimTeamInput {
   players: Player[];
   rotation: RotationPlan;
   isBackToBack: boolean;
+  /** 階段 8：球隊戰術設定（未傳時不套用戰術修正，舊比賽不受影響）。 */
+  tactics?: Tactics;
+  /** 階段 8：總教練（戰術執行與風格比對用；未傳時不套用教練修正）。 */
+  coach?: Staff;
+  /** 階段 8：預先算好的戰術修正（流程層以聯盟上下文算出、含在職門檻；
+   * 未傳時由 makeTeamState 以等級直算）。 */
+  tacticsMod?: TacticsGameModifier;
+  /** 階段 8：士氣／化學反應命中率加減（小數，如 0.02＝＋2pp；見 morale.ts
+   * simEffectForTeam，夾 ±3pp）。 */
+  moraleChemPct?: number;
+  /** 階段 8：訓練員受傷機率乘數（見 staff.ts；未傳時為 1.0）。 */
+  trainerInjuryFactor?: number;
+  /** 階段 8：訓練員復原天數乘數（未傳時為 1.0）。 */
+  trainerRecoveryFactor?: number;
 }
 
 export interface SimGameInput {
@@ -215,6 +230,11 @@ interface TeamState {
   quarterStartScore: number;
   /** 階段 7：本場因傷退場的球員 id（退場後不再上場，換人邏輯須排除） */
   injuredOut: Set<string>;
+  /** 階段 8：戰術修正（fgDelta／threeShareDelta／possessionDelta／
+   * 包夾失誤與犯規；無戰術時為全零修正）。 */
+  tacticsMod: TacticsGameModifier;
+  /** 階段 8：士氣／化學反應命中率加減（小數）。 */
+  moraleChemPct: number;
 }
 
 function emptyBox(playerId: string): PlayerBoxScore {
@@ -371,6 +391,9 @@ export function simulateGame(
             minutes: team.input.rotation.targetMinutes[id] ?? 0,
             fatigue: p.fatigue,
             isBackToBack: team.input.isBackToBack,
+            // 階段 8：訓練員加成（受傷機率／復原天數）。
+            trainerInjuryFactor: team.input.trainerInjuryFactor,
+            trainerRecoveryFactor: team.input.trainerRecoveryFactor,
           },
           injuryRng,
         );
@@ -434,7 +457,7 @@ export function simulateGame(
   // 例行賽 pace 乘數為 1，不動。
   const paceMult = postseason ? BALANCE.playoffs.pace : 1;
   const targetPossessions = (): number =>
-    clamp(Math.round(BALANCE.sim.possessionsBase * paceMult + combinedPace + rng.normal(0, 1.5)), 92, 106);
+    clamp(Math.round(BALANCE.sim.possessionsBase * paceMult + combinedPace + (home.tacticsMod.possessionDelta + away.tacticsMod.possessionDelta) / 2 + rng.normal(0, 1.5)), 92, 106);
 
   /** 把整場回合數拆到四節（帶雜訊，第四節補足總和） */
   const splitQuarters = (total: number): number[] => {
@@ -624,8 +647,8 @@ export function simulateGame(
     for (const id of off.onCourt) if (!off.box.has(id)) off.box.set(id, emptyBox(id));
     for (const id of def.onCourt) if (!def.box.has(id)) def.box.set(id, emptyBox(id));
 
-    // 一般犯規（不中斷回合，只記在犯規者身上）
-    if (rng.chance(BALANCE.sim.nonShootingFoulRate)) {
+    // 一般犯規（不中斷回合，只記在犯規者身上；階段 8：包夾多者自身犯規＋）
+    if (rng.chance(BALANCE.sim.nonShootingFoulRate + def.tacticsMod.ownFoulDelta)) {
       const defPool = onCourtPlayers(def);
       const foulPool = defPool.filter(p => (def.box.get(p.id)?.fouls ?? 0) < 6);
       const fouler = rng.pick(foulPool.length ? foulPool : defPool);
@@ -649,7 +672,8 @@ export function simulateGame(
     let pTo = BALANCE.sim.turnoverRate
       * (1 + (75 - handlerHandle) * 0.006)
       * (1 + (defStealAvg - 75) * 0.003)
-      + handlerFatigue * 0.002;
+      + handlerFatigue * 0.002
+      + def.tacticsMod.oppTurnoverDelta; // 階段 8：對手包夾提升失誤率
     pTo = clamp(pTo, 0.05, 0.28);
     if (rng.chance(pTo)) {
       off.box.get(handler.id)!.turnovers += 1;
@@ -765,7 +789,10 @@ export function simulateGame(
         - (defSkill - 75) * BALANCE.sim.defenseSlope
         + (cons - 75) * 0.001
         - fatiguePenalty(off.minutes.get(currentShooter.id)!, off.input.isBackToBack) * 0.002
-        + (off.strength - def.strength) * BALANCE.sim.strengthSlope;
+        + (off.strength - def.strength) * BALANCE.sim.strengthSlope
+        // 階段 8：戰術執行／配合＋士氣／化學反應（合計小幅加減，見 tactics.ts／morale.ts）。
+        + off.tacticsMod.fgDelta
+        + off.moraleChemPct;
       if (off.isHome) pMake += BALANCE.sim.homeFgBoost;
       // 季後賽防守加成：命中率 ×(1 − BALANCE.playoffs.defense)，見 config 註解；
       // 只在季後賽／附加賽生效（postseason 由 playPostseasonGame 傳入），
@@ -1045,6 +1072,28 @@ function makeTeamState(input: SimTeamInput, isHome: boolean): TeamState {
     if (!byId.has(id)) throw new Error(`輪替中有未知球員 ${id}（${input.teamId}）`);
   }
   const { tendencies } = resolveTeamTendencies(input);
+  // 階段 8：戰術修正——三分佔比調整直接改 tendencies（每位球員的 three
+  // 佔比 ±threeShareDelta，其餘四項按比例重分，總和保持為 1）。
+  const tacticsMod: TacticsGameModifier = input.tacticsMod
+    ?? (input.tactics
+      ? tacticsGameModifier(input.players, input.rotation.targetMinutes, input.tactics, input.coach)
+      : { fgDelta: 0, threeShareDelta: 0, possessionDelta: 0, oppTurnoverDelta: 0, ownFoulDelta: 0, detail: { coachExecution: 0, styleMismatch: 0, fitPenalty: 0 } });
+  if (tacticsMod.threeShareDelta !== 0) {
+    for (const [id, t] of tendencies) {
+      const three = clamp(t.three + tacticsMod.threeShareDelta, 0.02, 0.9);
+      const rest = 1 - three;
+      const oldRest = Math.max(0.01, 1 - t.three);
+      const scale = rest / oldRest;
+      tendencies.set(id, {
+        ...t,
+        three,
+        midRange: t.midRange * scale,
+        drive: t.drive * scale,
+        post: t.post * scale,
+        pickAndRoll: t.pickAndRoll * scale,
+      });
+    }
+  }
   const minutes = new Map<string, number>();
   for (const id of [...input.rotation.starters, ...input.rotation.benchOrder]) minutes.set(id, 0);
   for (const id of Object.keys(input.rotation.targetMinutes)) {
@@ -1055,5 +1104,7 @@ function makeTeamState(input: SimTeamInput, isHome: boolean): TeamState {
     onCourt: [...input.rotation.starters],
     minutes, box: new Map(), score: 0, possessions: 0, quarterStartScore: 0,
     injuredOut: new Set<string>(),
+    tacticsMod,
+    moraleChemPct: input.moraleChemPct ?? 0,
   };
 }

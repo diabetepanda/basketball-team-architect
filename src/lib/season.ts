@@ -25,8 +25,45 @@ import { defaultRotation } from './rotation.ts';
 import { computeStandings } from './standings.ts';
 import type { Game, League, Player, Team } from '../types.ts';
 import type { Rng } from './rng.ts';
-import type { RotationPlan } from './sim.ts';
+import type { RotationPlan, SimTeamInput } from './sim.ts';
 import type { GameInjury } from './injuries.ts';
+import { staffBonusBreakdown, staffByRole } from './staff.ts';
+import { simEffectForTeam, updateChemistryMonthly, updateMoraleMonthly } from './morale.ts';
+import { tacticsGameModifier } from './tactics.ts';
+import { scheduleDatesForYear } from './schedule.ts';
+
+/**
+ * 階段 8：為一場比賽組出帶職員／戰術／士氣加成的 SimTeamInput。
+ * - tactics：該隊戰術設定；coach：總教練（戰術執行＋風格比對）；
+ * - tacticsMod 以聯盟上下文算出（含總教練在職滿 30 天門檻）；
+ * - moraleChemPct：士氣／化學反應命中率加減（夾 ±3pp）；
+ * - trainerInjuryFactor／trainerRecoveryFactor：訓練員加成。
+ * 舊聯盟（無職員／無士氣狀態）時各項退回中性值，不影響舊比賽。
+ */
+export function phase8SimTeamInput(
+  league: League,
+  team: Team,
+  players: Player[],
+  rotation: RotationPlan,
+  date: string,
+  isBackToBack: boolean,
+): SimTeamInput {
+  const bonuses = staffBonusBreakdown(league, team.id, date);
+  const coach = staffByRole(league, team.id, 'headCoach');
+  const tacticsMod = tacticsGameModifier(players, rotation.targetMinutes, team.tactics, coach, date, league);
+  return {
+    teamId: team.id,
+    players,
+    rotation,
+    isBackToBack,
+    tactics: team.tactics,
+    coach,
+    tacticsMod,
+    moraleChemPct: simEffectForTeam(league, team.id),
+    trainerInjuryFactor: bonuses.trainerInjuryFactor,
+    trainerRecoveryFactor: bonuses.trainerRecoveryFactor,
+  };
+}
 
 /** YYYY-MM-DD 加減天數（用 UTC 避開時區問題） */
 export function addDays(dateStr: string, days: number): string {
@@ -94,22 +131,13 @@ export function simulateDayDetailed(league: League, date: string, rng: Rng): Day
     if (awayPlayers.length === 0) throw new Error(`推進失敗：${scheduled.awayTeamId} 沒有球員可出賽`);
 
     // 傳複本給模擬端，避免模擬過程意外改到聯盟的球員物件
+    // 階段 8：戰術／總教練／士氣／化學反應／訓練員加成一併傳入（見 phase8SimTeamInput）。
     const input = {
       gameId: scheduled.id,
       date: scheduled.date,
       season: scheduled.season,
-      home: {
-        teamId: homeTeam.id,
-        players: structuredClone(homePlayers),
-        rotation: resolveRotation(homeTeam, homePlayers),
-        isBackToBack: isBackToBack(league.games, homeTeam.id, date),
-      },
-      away: {
-        teamId: awayTeam.id,
-        players: structuredClone(awayPlayers),
-        rotation: resolveRotation(awayTeam, awayPlayers),
-        isBackToBack: isBackToBack(league.games, awayTeam.id, date),
-      },
+      home: phase8SimTeamInput(league, homeTeam, structuredClone(homePlayers), resolveRotation(homeTeam, homePlayers), scheduled.date, isBackToBack(league.games, homeTeam.id, date)),
+      away: phase8SimTeamInput(league, awayTeam, structuredClone(awayPlayers), resolveRotation(awayTeam, awayPlayers), scheduled.date, isBackToBack(league.games, awayTeam.id, date)),
     };
     const result = simulateGame(input, rng, { includePlayByPlay: false, injuries: true });
     if (!result || typeof result !== 'object' || !result.game) {
@@ -155,6 +183,8 @@ export function simulateUntil(
   let stoppedEarly = false;
   let cursor = addDays(league.season.currentDate, 1);
   let lastDate = league.season.currentDate;
+  // 階段 8 月更新的賽季區間（見下，每月 1 日觸發）。
+  const sched = scheduleDatesForYear(league.currentSeason);
   while (cursor <= endDate) {
     if (shouldStop?.()) {
       stoppedEarly = true;
@@ -165,6 +195,15 @@ export function simulateUntil(
     const day = simulateDayDetailed(league, cursor, rng);
     played.push(...day.played);
     lastDate = cursor;
+    // 階段 8：每月 1 日更新士氣與化學反應（與 seasonFlow.advanceDay 的
+    // 7a3 鉤子相同條件；advanceDay 不走 simulateUntil，故不會重複觸發。
+    // 未接此處時，runFullSeason 路徑整季只在休賽期更新一次，士氣／化學
+    // 幾乎不動——2026-12-11 校準探針發現後補接）。
+    const s = sched;
+    if (cursor.endsWith('-01') && cursor >= s.seasonStart && cursor <= s.seasonEnd) {
+      updateMoraleMonthly(league);
+      updateChemistryMonthly(league);
+    }
     // 每日鉤子（階段 5 整合：交易定期掃描、讓渡每日結算等流程層工作由此觸發；
     // 在當天比賽模擬完、寫回前呼叫——鉤子內的操作（交易／認領）會影響之後
     // 幾天的比賽名單，呼叫端須傳明確的 date，不得依賴 league.season.currentDate，

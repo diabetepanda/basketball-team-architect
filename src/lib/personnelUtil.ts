@@ -549,6 +549,24 @@ export function findTeam(league: League, teamId: string): Team | undefined {
   return league.teams.find((t) => t.id === teamId);
 }
 
+/**
+ * 某隊最近一季勝率（階段 8）：例行賽進行中用 team.wins／losses；
+ * 換季後勝敗已歸零時，改讀最近一筆 seasonHistory 的 teamRecords。
+ * 沒有紀錄時回 0.5。供休賽期教練開除／AI 職員決策用——runFullSeason
+ * 內含換季，休賽期流程跑在新賽季、team.wins 已是 0–0，直接讀 wins
+ * 會讓所有球隊勝率都變 0.5、戰績差的教練永遠不被開除（2026-12-11 校準發現）。
+ */
+export function lastSeasonWinPct(league: League, teamId: string): number {
+  const team = findTeam(league, teamId);
+  const played = (team?.wins ?? 0) + (team?.losses ?? 0);
+  if (played > 0) return (team?.wins ?? 0) / played;
+  const history = league.seasonHistory ?? [];
+  const last = history[history.length - 1];
+  const rec = last?.teamRecords?.find((r) => r.teamId === teamId);
+  if (rec && rec.wins + rec.losses > 0) return rec.wins / (rec.wins + rec.losses);
+  return 0.5;
+}
+
 export function findContract(league: League, playerId: string): Contract | undefined {
   return (league.contracts ?? []).find((c) => c.playerId === playerId);
 }

@@ -122,6 +122,7 @@ function buildLeague(): League {
     teams: [mkTeam('T1', [p1, p2]), mkTeam('T2', [p3, p4])],
     players,
     prospects: [], picks: [], draftPicks: [], staff: [],
+    staffMarket: [], playerMorale: {}, teamChemistry: {}, tradeDemands: [],
     games: [
       mkGame('g1', '2026-10-21', 'T1', 'T2'),
       mkGame('g2', '2026-10-22', 'T2', 'T1'),

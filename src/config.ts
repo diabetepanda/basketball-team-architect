@@ -13,13 +13,13 @@
  * 更新為該次提交的 commit。
  */
 export const VERSION = {
-  phase: '階段 7',
-  phaseNumber: 7,
-  round: '修正回合',
+  phase: '階段 8',
+  phaseNumber: 8,
+  round: '',
   /** 介面顯示用的完整階段文字，例：「階段 5 修正回合」。 */
-  label: '階段 7 修正回合',
-  baseCommit: '6588e7c',
-  updated: '2026-12-10',
+  label: '階段 8',
+  baseCommit: 'c83a35e',
+  updated: '2026-12-11',
 } as const;
 
 /** 階段名稱（VERSION.phase 的別名，供介面端簡寫引用）。 */
@@ -1521,6 +1521,9 @@ export const BALANCE = {
       biasSd: 3.0, // 每名新秀固定球探偏差（常態 sd 3，夾 ±biasMax；正＝高估、負＝低估）
       biasMax: 6,
       teamBiasSd: 3.0, // AI 各隊對同一名新秀的偏差 sd（與玩家偏差獨立）
+      // 階段 8：評估快照鎖定——選秀前此天數鎖定各隊球探等級（見 staff.ts
+      // lockScoutSnapshot），當屆評估用快照等級；臨時換球探不改變當屆評估。
+      lockDaysBeforeDraft: 30,
     },
     // ---- 新秀合約（階段 6 第二波，見 src/lib/rookieContracts.ts／salary.ts）----
     // 2025 梯首輪新秀合約 120% 表（4 年年薪，USD；來源見
@@ -1583,6 +1586,191 @@ export const BALANCE = {
     // pack 成每季一條摘要字串（隊伍＋比分，不留 id／日期／各節比分），
     // 以 archivedGamesSummary 寫出；最近 N 季維持現有元組格式。
     archivedGamesSummaryAfterSeasons: 3,
+  },
+  // ---- 職員（階段 8，見 src/lib/staff.ts）----
+  // 薪資行情來源：公開報導的估算區間（見 phase8-design.md §2.5）——
+  // 總教練約 $2M–$15M（頂級如 Kerr／Spoelstra 約 $15M–$17M，見
+  // Spotrac／ESPN 報導；遊戲內 A+ 封頂 $12M 以免職員薪資壓過底薪球員）、
+  // 助理教練約 $0.3M–$2.5M、球探約 $0.15M–$1.5M、財務長約 $0.5M–$3M、
+  // 球隊經理約 $0.5M–$5M、訓練員約 $0.25M–$2M。以下皆標「估算」，
+  // baseSalaryByRole 為該職位 F 級基準年薪，gradeMultiplier 為各等級乘數。
+  staff: {
+    // 職員團隊總薪資上限（USD／季）：六職 A+ 全滿約 $26M，$20M 上限迫使
+    // 玩家取捨（不可能每個職位都請 A+）；超上限聘用直接擋下。
+    teamSalaryCap: 20_000_000,
+    // 加成生效門檻：在職滿此天數後職員加成才生效（防反覆聘雇刷加成）。
+    vestingDays: 30,
+    // 解雇冷卻：同一職位解雇後此天數內不得再聘同一人（防刷）。
+    rehireCooldownDays: 90,
+    // 職員合約年限範圍（年）：新聘時 rng 在此區間抽。
+    contractYearsMin: 1,
+    contractYearsMax: 4,
+    // 各職位 F 級基準年薪（USD）與等級乘數（F→A+）。
+    baseSalaryByRole: {
+      headCoach: 2_000_000,
+      assistantCoach: 400_000,
+      scout: 200_000,
+      cfo: 600_000,
+      generalManager: 800_000,
+      trainer: 300_000,
+    } as Record<string, number>,
+    gradeMultiplier: { F: 1.0, D: 1.4, C: 2.0, B: 2.8, A: 4.0, 'A+': 6.0 } as Record<string, number>,
+    // 等級分數（F=0 … A+=5）：所有加成公式以此線性內插，C 級（2 分）為中性。
+    gradeScore: { F: 0, D: 1, C: 2, B: 3, A: 4, 'A+': 5 } as Record<string, number>,
+    // 助理教練成長加成：growthMult = 1 + (score − 2) × assistantGrowthPerScore；
+    // F 0.94、A+ 1.06（±6%，小幅）。
+    assistantGrowthPerScore: 0.02,
+    // 主教練成長加成（coachGrowthBonus）：同助理教練公式，但主教練只影響
+    // 戰術執行（見 tactics），不另加成長；此鍵保留供日後微調，現值 0。
+    headCoachGrowthPerScore: 0,
+    // 訓練員受傷機率乘數：injuryFactor = 1 − (score − 2) × trainerInjuryPerScore；
+    // F 1.08、A+ 0.92（±8%，適度）。
+    trainerInjuryPerScore: 0.04,
+    // 訓練員復原天數乘數：recoveryFactor = 1 − (score − 2) × trainerRecoveryPerScore；
+    // F 1.06、A+ 0.94。
+    trainerRecoveryPerScore: 0.03,
+    // 訓練員重傷永久下降機率乘數：declineFactor = 1 − (score − 2) × trainerDeclinePerScore；
+    // F 1.10、A+ 0.90。
+    trainerDeclinePerScore: 0.05,
+    // 財務長期望薪資折扣：discount = (score − 2) × cfoDiscountPerScore；
+    // A+ −1.5%（便宜 1.5%）、F ＋1%（貴 1%），夾在 ±cfoDiscountMax。
+    // 2026-12-11 校準：初版 ±3% 使全聯盟薪資系統性通縮——20 季連跑
+    // 超稅均 7.6 隊（7d 8.8）、第 15／17 季最低薪資線補發共 $12.0M（7d $0）；
+    // 改為 ±1.5% 後重跑（見 §7）。
+    cfoDiscountPerScore: 0.005,
+    cfoDiscountMax: 0.015,
+    // 球隊經理交易門檻寬鬆：thresholdSlack = (score − 2) × gmSlackPerScore
+    // （以盈餘百分點計）；A+ −2pp、F ＋2pp，夾在 ±gmSlackMax。只在合法性
+    // 檢查與硬性檢查全部通過後才微調門檻，絕不放寬規則本身。
+    gmSlackPerScore: 0.01,
+    gmSlackMax: 0.02,
+    // 職員能力成長／衰退（每季休賽期一次，見 staff.ts ageStaff）：
+    // 潛力高且年輕者有機率升一級、年長者有機率降一級。
+    // 2026-12-11 校準：初版 55 歲起每年 25%／技能降級，10 季後 F 級
+    // 職員 9→52 人（29%）、職員薪資均 $10.22M→$7.97M，全聯盟職員
+    // 品質系統性崩跌（與「小幅成長或衰退」的設計意圖不符）；先改為 58 歲
+    // 起每年 12%，10 季後 F 級 7→26 人仍偏多、20 季後 F 級 61 人（34%）
+    // 且均值第 16 季跌至 76.7（7d ±1 帶外）、最低薪資線補發 $12.0M；
+    // 再改為 58 歲起每年 6%／技能、年輕成長 30%／年（上限 50 歲），
+    // 讓老化是緩慢漂移而非崩跌（見 §7 20 季重跑）。
+    ageDeclineStart: 58, // 此年齡起每年有機率降一級
+    ageDeclineChance: 0.06,
+    youngGrowthMaxAge: 50, // 此年齡以下、潛力高於現值者有機率升一級
+    youngGrowthChance: 0.3,
+    // 職員市場（每個休賽期）：每職位生成此人數候選人。
+    marketPerRole: 2,
+    // AI 職員決策：戰績勝率低於此值者，休賽期有此機率開除總教練。
+    aiFireCoachWinPct: 0.35,
+    aiFireCoachChance: 0.7,
+    // 開局職員等級分布權重（rng 加權抽）：多為 B／C，A+ 稀少。
+    openingGradeWeights: { F: 0.05, D: 0.15, C: 0.35, B: 0.3, A: 0.12, 'A+': 0.03 } as Record<string, number>,
+  },
+  // ---- 戰術（階段 8，見 src/lib/tactics.ts）----
+  tactics: {
+    // 戰術執行（總教練戰術能力）：executionFgDelta = (avgOffDefScore − 2) × coachExecutionPerScore
+    // （命中率百分點）；F −2.0pp、A+ ＋3.0pp，夾在 ±coachExecutionMax。
+    coachExecutionPerScore: 0.01,
+    coachExecutionMax: 0.03,
+    // 總教練偏好風格與玩家設定戰術不符時的執行打折（命中率百分點）。
+    styleMismatchPenalty: 0.015,
+    // 戰術與陣容配合：三分傾向與陣容三分能力落差每 10 點（0–100 尺度）扣
+    // fitPenaltyPerGap 命中率百分點；低位／切入比重與陣容內線能力同理
+    // （共用同一係數）。配合差者三分出手佔比亦被壓低（見 threeSharePenalty）。
+    fitPenaltyPerGap: 0.008,
+    fitPenaltyMax: 0.03,
+    // 三分出手佔比：跟隨三分傾向設定（50 為中性，每偏離 10 點佔比 ±2pp，
+    // 夾 ±threeShareMax）；傾向高但射手少時，佔比照樣上升、效率由配合
+    // 懲罰（fitPenalty）打折——「亂投三分」的效果差，體現在命中率而非
+    // 出手數被系統偷改。舊 threeSharePenaltyPerGap（只壓低）已移除：
+    // 它讓 85 與 15 傾向的出手數完全相同，戰術幾乎不影響比賽。
+    threeShareTendencyScale: 0.2,
+    threeShareMax: 0.1,
+    // 戰術總影響上限（命中率百分點，含教練執行＋風格＋配合三項合計）。
+    totalFgDeltaMax: 0.04,
+    // 防守戰術：包夾頻率每 10 點提升對手失誤率 0.2pp、但自身犯規率 ＋0.3pp；
+    // 換防率高降低錯位懲罰（見 tactics.ts）。以下為係數（失誤率為每回合機率）。
+    doubleTeamTurnoverPer10: 0.002,
+    doubleTeamFoulPer10: 0.003,
+    // 節奏：pace 每高於 50 十點，回合數 ＋0.5（與 BALANCE.sim.possessionsPaceRange
+    // 並行的小幅調整，夾在 ±pacePossessionMax）。
+    pacePossessionPer10: 0.5,
+    pacePossessionMax: 1.5,
+  },
+  // ---- 士氣（階段 8，見 src/lib/morale.ts）----
+  morale: {
+    // 士氣 0–100，開局 70。每季／每月更新（見 morale.ts updateMorale）。
+    initial: 70,
+    // 均值回歸：每月士氣向 reversionTarget 回拉 reversionRate（見 morale.ts）。
+    reversionTarget: 60,
+    reversionRate: 0.08,
+    // 上場時間：實際分鐘與目標分鐘每差 5 分鐘，士氣 ∓minutesPerGap，
+    // 每月上限 −minutesMaxPenalty。
+    minutesPerGap: 2,
+    minutesMaxPenalty: 4,
+    // 角色：先發／替補／邊緣與球員預期角色（依 Overall 分層）不符時 ∓roleMismatch。
+    roleMismatch: 3,
+    // 球隊戰績：勝率每高於／低於 50% 十個百分點，士氣 ±recordPer10Pct。
+    recordPer10Pct: 2,
+    // 合約公平性：年薪低於期望薪資 ×contractUnfairThreshold 時，每低 20%
+    // 士氣 −contractUnfairPer20Pct，每月上限 −contractUnfairMaxPerMonth；
+    // 年薪高於期望 ×contractOverpayThreshold 時每月 ＋contractOverpayBonus。
+    contractUnfairThreshold: 0.7,
+    contractUnfairPer20Pct: 2,
+    contractUnfairMaxPerMonth: 4,
+    contractOverpayThreshold: 1.3,
+    contractOverpayBonus: 2,
+    // 明星隊友：隊上有 90+ 球星且戰績 ≥50% 時，角色球員士氣 ＋starTeammateBonus。
+    starTeammateBonus: 3,
+    // 教練不合（coachConflict 0–100）：每月因角色／時間不符或風格衝突累積；
+    // conflictMonthlyGain 為每月基礎累積（有不符因素時），無不符時每月衰減
+    // conflictMonthlyDecay。
+    conflictMonthlyGain: 5,
+    conflictMonthlyDecay: 5,
+    // 要求交易門檻：不合 ≥demandThreshold 且連續 demandMonths 個月，
+    // 且球員 Overall ≥demandMinOverall、士氣 <demandMaxMorale 時才要求交易。
+    demandThreshold: 70,
+    demandMonths: 2,
+    demandMinOverall: 75,
+    demandMaxMorale: 55,
+    // 教練被開除門檻：戰績勝率低於 fireWinPct 且不合 ≥fireConflictThreshold
+    // 的球員達 fireUnhappyCount 人時，休賽期開除總教練。
+    fireWinPct: 0.35,
+    fireConflictThreshold: 70,
+    fireUnhappyCount: 3,
+    // 續約要價：士氣每低於 50 十分，續約要價 ＋renewalPer10Below50
+    // （士氣 30 者要價 ＋10%）；士氣 ≥80 者要價 −renewalDiscountHigh（留隊意願高）。
+    renewalPer10Below50: 0.05,
+    renewalDiscountHigh: 0.03,
+    renewalHighMorale: 80,
+    // 士氣對比賽的影響（見 chemistry.simEffectCap 共用上限）：單一球員士氣
+    // 不直接進模擬，以球隊平均士氣計（見 chemistry）。
+  },
+  // ---- 球隊化學反應（階段 8，見 src/lib/morale.ts）----
+  chemistry: {
+    // 化學反應 0–100，開局 60。
+    initial: 60,
+    // 陣容穩定度：上季留隊球員佔名單比例（continuity）每 10%，化學反應 ＋stabilityPer10Pct。
+    // 2026-12-11 校準：每 10% ＋3 時，開局 continuity＝1 的全聯盟目標值
+    // 高達 90、整季後化學均 88.8、隊間幾乎無差異（87–92）；改為 ＋1.5，
+    // 目標值約 75（穩定隊）～57（換血隊），以 70 中性點為中心拉開分布。
+    stabilityPer10Pct: 1.5,
+    // 大幅換血懲罰：單季換入先發級球員（Overall ≥78）達 turnoverStars 人的
+    // 該季，化學反應 −turnoverPenalty，之後每月回升 turnoverRecoveryPerMonth。
+    turnoverStars: 2,
+    turnoverPenalty: 12,
+    turnoverRecoveryPerMonth: 2,
+    // 角色清楚度：先發五人角色皆有明確分工時 ＋roleClarityBonus。
+    roleClarityBonus: 5,
+    // 球星關係：兩名 85+ 球星同隊且皆士氣 ≥60 時 ＋starRelationBonus；
+    // 任一球星要求交易時 −starRelationPenalty。
+    starRelationBonus: 5,
+    starRelationPenalty: 10,
+    // 比賽影響上限（命中率百分點，士氣＋化學反應合計）：單場影響不超過此值。
+    simEffectCap: 0.03,
+    // 球隊平均士氣每偏離 70 一分，比賽命中率 ∓／± moralePerPoint。
+    moralePerPoint: 0.0005,
+    // 化學反應每偏離 70 一分，比賽命中率 ∓／± chemistryPerPoint。
+    chemistryPerPoint: 0.0005,
   },
 } as const;
 

@@ -21,6 +21,7 @@ import type { League, Player, RatingKey, Staff, TrainingFocus, TrainingIntensity
 import { RATING_CATEGORIES } from './ratings.ts';
 import type { RatingCategory } from './ratings.ts';
 import type { Rng } from './rng.ts';
+import { staffBonusBreakdown } from './staff.ts';
 
 /** 訓練重點 → 細項能力鍵（與 ratings.ts 的六大類對齊；'inside' 為內線類組合）。 */
 export const TRAINING_FOCUS_RATINGS: Record<TrainingFocus, readonly RatingKey[]> = {
@@ -110,10 +111,10 @@ export function trainingFatigueCoefficient(player: Player): number {
 }
 
 /**
- * 職員加成（階段 8 預留接口）：
- * 讀取該隊主教練的 coachGrowthBonus（成長乘數）與訓練員的
- * trainerInjuryBonus（受傷乘數，值越小受傷越少）；現階段兩欄位固定 1.0
- * 中性（見 types.ts Staff），回傳皆為 1.0；階段 8 接職員系統後即生效。
+ * 職員加成（階段 8 已接上，見 src/lib/staff.ts staffBonusBreakdown）：
+ * 助理教練成長乘數＝1 ＋ (平均等級分 − 2) × 0.02（F 0.94、A+ 1.06）；
+ * 訓練員受傷乘數＝1 − (平均等級分 − 2) × 0.04（F 1.08、A+ 0.92）。
+ * 兩者皆須在職滿 30 天才生效（未生效／無職員時為 1.0 中性）。
  * 無職員／無該角色時回傳 1.0。
  */
 export function staffBonusOf(
@@ -121,12 +122,10 @@ export function staffBonusOf(
   teamId: string | null,
 ): { coachGrowthBonus: number; trainerInjuryBonus: number } {
   if (!teamId) return { coachGrowthBonus: 1.0, trainerInjuryBonus: 1.0 };
-  const staff: Staff[] = (league.staff ?? []).filter((s) => s.teamId === teamId);
-  const coach = staff.find((s) => s.role === 'headCoach');
-  const trainer = staff.find((s) => s.role === 'trainer');
+  const b = staffBonusBreakdown(league, teamId);
   return {
-    coachGrowthBonus: coach?.coachGrowthBonus ?? 1.0,
-    trainerInjuryBonus: trainer?.trainerInjuryBonus ?? 1.0,
+    coachGrowthBonus: b.assistantGrowthMultiplier,
+    trainerInjuryBonus: b.trainerInjuryFactor,
   };
 }
 

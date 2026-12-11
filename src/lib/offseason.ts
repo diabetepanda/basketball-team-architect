@@ -89,6 +89,8 @@ import { addDays } from './season.ts';
 import { upcomingSeasonYear } from './schedule.ts';
 // 階段 6 第二波：新秀合約第 3、4 年球隊選項（rookieContracts.ts 不 import 本檔，無循環）。
 import { rookieOptionDue, aiDecideRookieOption, applyRookieOptionPickup, processHeldDraftRights } from './rookieContracts.ts';
+import { runOffseasonStaff } from './staff.ts';
+import { fireCoachIfNeeded, updateChemistryMonthly, updateMoraleMonthly } from './morale.ts';
 
 // ------------------------------------------------------------------ 定位
 
@@ -1262,6 +1264,26 @@ export function startOffseason(
   if (trained.length > 0 || growth.entries.length > 0 || retirements.retired.length > 0) {
     state.log.push(
       `成長結算：${growth.entries.length} 人 Overall 變化 ≥1（AI 訓練設定 ${trained.length} 人）；退休 ${retirements.retired.length} 人`,
+    );
+  }
+  // 階段 8：職員休賽期流程（市場刷新 → AI 聘用／解雇 → 職員老化）＋
+  // 教練開除檢查（戰績差＋多人不滿）＋季末士氣／化學反應更新。
+  // 以 league 上的 phase8StaffSeason 守冪等（同季重入 startOffseason 不重跑）。
+  const phase8Rec = league as unknown as Record<string, unknown>;
+  if (phase8Rec.phase8StaffSeason !== league.currentSeason) {
+    phase8Rec.phase8StaffSeason = league.currentSeason;
+    // 階段 8：換季化學反應結算用——先拍下休賽期開始前的舊名單。
+    phase8Rec.phase8PrevRosters = Object.fromEntries(
+      league.teams.map((t) => [t.id, [...t.rosterIds]]),
+    );
+    const staffSummary = runOffseasonStaff(league, rng, league.season.currentDate);
+    const firedCoaches = fireCoachIfNeeded(league, rng);
+    const moraleUpdates = updateMoraleMonthly(league);
+    updateChemistryMonthly(league);
+    const demands = moraleUpdates.filter((u) => u.tradeRequested).length;
+    state.log.push(
+      `職員：市場 ${staffSummary.market} 人、AI 開除 ${staffSummary.fired} 人／聘用 ${staffSummary.hired} 人、能力升 ${staffSummary.promoted} 級／降 ${staffSummary.demoted} 級；`
+      + `教練開除 ${firedCoaches.length} 人；要求交易新增 ${demands} 人`,
     );
   }
   let expiring = state.expiringResult;

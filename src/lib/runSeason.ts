@@ -38,7 +38,7 @@
  */
 import { BALANCE, TEAMS_META } from '../config.ts';
 import type { AwardBallot, Game, League, PlayoffBracketResult, PlayoffResult, Player, Team } from '../types.ts';
-import { createRng } from './rng.ts';
+import { createRng, hashSeed } from './rng.ts';
 import type { Rng } from './rng.ts';
 import { generateSchedule, scheduleDatesForYear, seasonIdForYear } from './schedule.ts';
 import { addDays, applySimulatedGames, simulateUntil } from './season.ts';
@@ -68,6 +68,9 @@ import { DRAFT_PICK_OWNERSHIP } from './draftPickOwnershipData.ts';
 import type { PlayoffRunner, PlayInResult as FlowPlayInResult, PlayoffSeries as FlowPlayoffSeries, PlayoffBracket as FlowPlayoffBracket } from './seasonFlow.ts';
 import type { RotationPlan } from './sim.ts';
 import { advanceInjuries, applyGameInjuries, teamsPlayedOn } from './injuries.ts';
+import { generateLeagueStaff } from './staff.ts';
+import { defaultPlayerMorale, defaultTeamChemistry } from './morale.ts';
+import { applyAutoTacticsToAiTeams } from './tactics.ts';
 
 // ------------------------------------------------------------------ 完整賽季摘要
 
@@ -382,6 +385,21 @@ export function buildLeagueFromRoster(
   for (const t of league.teams) {
     t.phase = opts.teamPhases?.[t.id] ?? classifyTeam(league, t);
   }
+  // 階段 8：開局生成 30 隊職員（總教練用真實姓名，其餘生成姓名）、
+  // 士氣／化學反應預設狀態、AI 球隊自動戰術（玩家隊保留預設戰術）。
+  // 新遊戲重置必須包含這三者（見 tests/phase8-reset.test.ts）。
+  generateLeagueStaff(league, createRng(hashSeed(`phase8-opening:${league.id}:${opts.seed ?? 0}`)), dates.seasonStart);
+  league.playerMorale = {};
+  league.teamChemistry = {};
+  league.tradeDemands = [];
+  league.staffMarket = [];
+  for (const p of league.players) {
+    if (p.teamId) league.playerMorale[p.id] = defaultPlayerMorale(p.id);
+  }
+  for (const t of league.teams) {
+    league.teamChemistry[t.id] = defaultTeamChemistry(t.id);
+  }
+  applyAutoTacticsToAiTeams(league);
   return league;
 }
 
