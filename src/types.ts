@@ -22,7 +22,7 @@ export type Hand = 'R' | 'L';
 export type BadgeTier = 'bronze' | 'silver' | 'gold' | 'hof';
 export type StaffGrade = 'F' | 'D' | 'C' | 'B' | 'A' | 'A+';
 export type InjurySeverity = 'minor' | 'moderate' | 'major';
-export type ContractType = 'standard' | 'rookieScale' | 'twoWay' | 'tenDay' | 'minimum' | 'midLevel' | 'bird';
+export type ContractType = 'standard' | 'rookieScale' | 'tenDay' | 'minimum' | 'midLevel' | 'bird';
 export type TeamPhase = 'contender' | 'competitive' | 'rebuilding';
 export type AiPersonality = 'conservative' | 'aggressive' | 'youthFirst' | 'veteranFirst' | 'balanced';
 
@@ -184,7 +184,7 @@ export interface Contract {
   /** 簽約時使用的例外；null = 例外未知（舊存檔／匯入資料） */
   signingException:
     | 'capSpace' | 'fullMLE' | 'taxpayerMLE' | 'room' | 'minimum'
-    | 'bird' | 'earlyBird' | 'nonBird' | 'rookieScale' | 'twoWay' | 'tenDay' | 'dpe' | null;
+    | 'bird' | 'earlyBird' | 'nonBird' | 'rookieScale' | 'tenDay' | 'dpe' | null;
   /** Bird 權利種類：full = 連續在隊 ≥3 年、early = 2 年、nonBird = 1 年、none = 無 */
   birdRights: 'full' | 'early' | 'nonBird' | 'none';
   /** 連續在隊年數（與 Player.yearsInTeam 同步） */
@@ -289,7 +289,7 @@ export interface Player {
   /** 落選新秀（階段 6 選秀後未被選中、進入自由球員市場者）。 */
   isUndraftedRookie?: boolean;
   gleagueTeam?: string | null; /** G League 所屬球隊（僅 G League 池） */
-  nbaRights?: string | null; /** 持有 NBA 權利的球隊縮寫，如雙向合約所屬隊（僅 G League 池） */
+  nbaRights?: string | null; /** 持有 NBA 權利的球隊縮寫（僅 G League 池） */
   createdAt: string; updatedAt: string;
 }
 
@@ -302,7 +302,6 @@ export interface Team {
   city: string;
   colors: { primary: string; secondary: string };
   rosterIds: string[]; /** 15 人上限；順序 = 先發在前（階段 1 先用此順序） */
-  twoWayIds: string[];
   gLeagueIds: string[];
   /** 戰術（階段 8 才可調，階段 1 先給預設值） */
   tactics: Tactics;
@@ -944,7 +943,7 @@ export interface RosterImportFile {
     jersey?: number | null; age: number; heightCm: number; weightKg: number; wingspanCm?: number | null;
     hand?: Hand | null; nationality?: string; draftYear?: number | null; draftPick?: number | null; yearsInTeam?: number;
     salary2026_27?: number | null; contractYearsRemaining?: number | null;
-    contractType?: 'standard' | 'twoWay' | 'freeAgent'; /** 雙向合約不佔 15 人名單；freeAgent = 自由球員／G League 池（teamId 為 null） */
+    contractType?: 'standard' | 'freeAgent'; /** freeAgent = 自由球員／G League 池（teamId 為 null） */
     pool?: 'freeAgent' | 'gLeague'; gleagueTeam?: string | null; nbaRights?: string | null;
     playerOption?: boolean; teamOption?: boolean; noTradeClause?: boolean; guaranteed?: boolean;
     stats2025_26?: { gp?: number; mpg?: number; ppg?: number; rpg?: number; apg?: number; spg?: number; bpg?: number; fgPct?: number; threePct?: number; ftPct?: number } | null;

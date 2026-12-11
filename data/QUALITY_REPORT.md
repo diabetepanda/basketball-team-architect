@@ -1,40 +1,43 @@
 # 名單品質報告（階段 1）
 
-產生時間：2026-12-08T08:12:33.942Z
+產生時間：2026-12-11T02:32:32.446Z
 球員總數：585
 
 | 球隊 | 人數 | 總薪資 | 狀態 | 年薪未知人數 | 最高 OVR |
 |---|---|---|---|---|---|
-| ATL 亞特蘭大老鷹 | 15（雙向 3） | $193.4M | 超過薪資帽 | 0 | Jalen Johnson OVR 87 |
-| BOS 波士頓塞爾提克 | 14（雙向 3） | $198.7M | 超過薪資帽 | 0 | Jayson Tatum OVR 94 |
-| BKN 布魯克林籃網 | 15（雙向 3） | $160.1M | 帽內 | 0 | Michael Porter Jr. OVR 84 |
-| CHA 夏洛特黃蜂 | 15（雙向 3） | $161.7M | 帽內 | 0 | Kon Knueppel OVR 84 |
-| CHI 芝加哥公牛 | 14（雙向 3） | $164.3M | 帽內 | 0 | Josh Giddey OVR 83 |
-| CLE 克里夫蘭騎士 | 14（雙向 3） | $218.4M | 超過奢侈稅線 | 0 | Donovan Mitchell OVR 92 |
-| DET 底特律活塞 | 15（雙向 3） | $189.5M | 超過薪資帽 | 0 | Cade Cunningham OVR 95 |
-| IND 印第安納溜馬 | 14（雙向 3） | $207.7M | 超過奢侈稅線 | 0 | Tyrese Haliburton OVR 90 |
-| MIA 邁阿密熱火 | 14（雙向 3） | $209.3M | 超過奢侈稅線 | 0 | Giannis Antetokounmpo OVR 97 |
-| MIL 密爾瓦基公鹿 | 15（雙向 3） | $160.2M | 帽內 | 0 | Tyler Herro OVR 85 |
-| NYK 紐約尼克 | 14（雙向 3） | $223.9M | 超過奢侈稅線 | 0 | Jalen Brunson OVR 95 |
-| ORL 奧蘭多魔術 | 15（雙向 3） | $212.6M | 超過奢侈稅線 | 0 | Franz Wagner OVR 89 |
-| PHI 費城 76 人 | 14（雙向 3） | $206.6M | 超過奢侈稅線 | 0 | Tyrese Maxey OVR 93 |
-| TOR 多倫多暴龍 | 14（雙向 3） | $201.2M | 超過奢侈稅線 | 0 | Kawhi Leonard OVR 93 |
-| WAS 華盛頓巫師 | 14（雙向 4） | $191.5M | 超過薪資帽 | 0 | Anthony Davis OVR 92 |
-| DAL 達拉斯獨行俠 | 15（雙向 3） | $177.2M | 超過薪資帽 | 0 | Cooper Flagg OVR 91 |
-| DEN 丹佛金塊 | 14（雙向 3） | $219.1M | 超過奢侈稅線 | 0 | Nikola Jokic OVR 95 |
-| GSW 金州勇士 | 15（雙向 3） | $219.8M | 超過奢侈稅線 | 0 | Stephen Curry OVR 95 |
-| HOU 休士頓火箭 | 14（雙向 3） | $200.4M | 超過薪資帽 | 0 | Kevin Durant OVR 92 |
-| LAC 洛杉磯快艇 | 15（雙向 4） | $185.1M | 超過薪資帽 | 0 | Darius Garland OVR 84 |
-| LAL 洛杉磯湖人 | 15（雙向 3） | $197.1M | 超過薪資帽 | 0 | Luka Doncic OVR 97 |
-| MEM 曼菲斯灰熊 | 15（雙向 4） | $119.8M | 低於最低薪資線 | 0 | Ty Jerome OVR 86 |
-| MIN 明尼蘇達灰狼 | 14（雙向 3） | $213.3M | 超過奢侈稅線 | 0 | Anthony Edwards OVR 95 |
-| NOP 紐奧良鵜鶘 | 15（雙向 3） | $199.9M | 超過薪資帽 | 0 | Zion Williamson OVR 87 |
-| OKC 奧克拉荷馬雷霆 | 15（雙向 3） | $218.1M | 超過奢侈稅線 | 0 | Shai Gilgeous-Alexander OVR 97 |
-| PHX 鳳凰城太陽 | 14（雙向 3） | $186.1M | 超過薪資帽 | 0 | Devin Booker OVR 92 |
-| POR 波特蘭拓荒者 | 14（雙向 3） | $191.8M | 超過薪資帽 | 0 | Deni Avdija OVR 89 |
-| SAC 沙加緬度國王 | 14（雙向 4） | $192.6M | 超過薪資帽 | 0 | Domantas Sabonis OVR 86 |
-| SAS 聖安東尼奧馬刺 | 14（雙向 3） | $196.1M | 超過薪資帽 | 0 | Victor Wembanyama OVR 98 |
-| UTA 猶他爵士 | 15（雙向 3） | $181.6M | 超過薪資帽 | 0 | Jaren Jackson Jr. OVR 86 |
+| ATL 亞特蘭大老鷹 | 15 | $193.4M | 超過薪資帽 | 0 | Jalen Johnson OVR 87 |
+| BOS 波士頓塞爾提克 | 15 | $201.2M | 超過奢侈稅線 | 0 | Jayson Tatum OVR 94 |
+| BKN 布魯克林籃網 | 15 | $160.1M | 帽內 | 0 | Michael Porter Jr. OVR 84 |
+| CHA 夏洛特黃蜂 | 15 | $161.7M | 帽內 | 0 | Kon Knueppel OVR 84 |
+| CHI 芝加哥公牛 | 15 | $167.2M | 超過薪資帽 | 0 | Josh Giddey OVR 83 |
+| CLE 克里夫蘭騎士 | 15 | $221.5M | 超過奢侈稅線 | 1 | Donovan Mitchell OVR 92 |
+| DET 底特律活塞 | 15 | $189.5M | 超過薪資帽 | 0 | Cade Cunningham OVR 95 |
+| IND 印第安納溜馬 | 15 | $210.3M | 超過奢侈稅線 | 1 | Tyrese Haliburton OVR 90 |
+| MIA 邁阿密熱火 | 15 | $212.4M | 超過奢侈稅線 | 1 | Giannis Antetokounmpo OVR 97 |
+| MIL 密爾瓦基公鹿 | 15 | $160.2M | 帽內 | 0 | Tyler Herro OVR 85 |
+| NYK 紐約尼克 | 15 | $226.3M | 超過奢侈稅線 | 1 | Jalen Brunson OVR 95 |
+| ORL 奧蘭多魔術 | 15 | $212.6M | 超過奢侈稅線 | 0 | Franz Wagner OVR 89 |
+| PHI 費城 76 人 | 15 | $209.7M | 超過奢侈稅線 | 1 | Tyrese Maxey OVR 93 |
+| TOR 多倫多暴龍 | 15 | $204.3M | 超過奢侈稅線 | 0 | Kawhi Leonard OVR 93 |
+| WAS 華盛頓巫師 | 15 | $194.5M | 超過薪資帽 | 0 | Anthony Davis OVR 92 |
+| DAL 達拉斯獨行俠 | 15 | $177.2M | 超過薪資帽 | 0 | Cooper Flagg OVR 91 |
+| DEN 丹佛金塊 | 15 | $221.7M | 超過奢侈稅線 | 0 | Nikola Jokic OVR 95 |
+| GSW 金州勇士 | 15 | $219.8M | 超過奢侈稅線 | 0 | Stephen Curry OVR 95 |
+| HOU 休士頓火箭 | 15 | $203.0M | 超過奢侈稅線 | 1 | Kevin Durant OVR 92 |
+| LAC 洛杉磯快艇 | 15 | $185.1M | 超過薪資帽 | 0 | Darius Garland OVR 84 |
+| LAL 洛杉磯湖人 | 15 | $197.1M | 超過薪資帽 | 0 | Luka Doncic OVR 97 |
+| MEM 曼菲斯灰熊 | 15 | $119.8M | 低於最低薪資線 | 0 | Ty Jerome OVR 86 |
+| MIN 明尼蘇達灰狼 | 15 | $214.6M | 超過奢侈稅線 | 0 | Anthony Edwards OVR 95 |
+| NOP 紐奧良鵜鶘 | 15 | $199.9M | 超過薪資帽 | 0 | Zion Williamson OVR 87 |
+| OKC 奧克拉荷馬雷霆 | 15 | $218.1M | 超過奢侈稅線 | 0 | Shai Gilgeous-Alexander OVR 97 |
+| PHX 鳳凰城太陽 | 15 | $190.0M | 超過薪資帽 | 1 | Devin Booker OVR 92 |
+| POR 波特蘭拓荒者 | 15 | $194.6M | 超過薪資帽 | 1 | Deni Avdija OVR 89 |
+| SAC 沙加緬度國王 | 15 | $194.8M | 超過薪資帽 | 1 | Domantas Sabonis OVR 86 |
+| SAS 聖安東尼奧馬刺 | 15 | $198.6M | 超過薪資帽 | 1 | Victor Wembanyama OVR 98 |
+| UTA 猶他爵士 | 15 | $181.6M | 超過薪資帽 | 0 | Jaren Jackson Jr. OVR 86 |
+
+7d 雙向合約移除：遞補標準名額 16 人、其餘 78 人改為自由球員（MIL／LAC 標準 16 人超編，由開季強制裁員處理）。
+
 
 薪資帽 $165.0M｜奢侈稅線 $200.4M｜最低薪資線 $148.5M
 
@@ -46,7 +49,7 @@
 
 ## 自由球員池／G League 池（2026-12-07）
 
-- 自由球員 36 人，最高 OVR Bruce Brown 79；G League 21 人，最高 OVR Mark Sears 75。
+- 自由球員 114 人，最高 OVR Bruce Brown 79；G League 21 人，最高 OVR Mark Sears 75。
 - 自由球員以 NBA 2025-26 數據換算；G League 數據經 ×0.5 強度折算後換算，公式 Overall 再線性壓縮進 67–75（邊緣輪替區間，Sears 85→75）；兩池球員體重以位置 BMI 估算，皆標「估算」。
 - 排除：Batum 已在快艇名單內；Sochan／Orlando Robinson／Trey Alexander／J.D. Davison 兩池同名，保留自由球員版（NBA 數據），Davison 的 G League 版已自來源檔移除。
 
@@ -55,7 +58,7 @@
 - Overall 採用 2K 公開評分 527 人（標「2K」），我方估算 58 人（標「估算」）；細項能力值皆為我方估算。
 - 全聯盟 Overall 分布：93+ 13 人；85–92 45 人；76–84 234 人；68–75 292 人；60–67 1 人。
 - 前 20 名：Victor Wembanyama 98、Giannis Antetokounmpo 97、Luka Doncic 97、Shai Gilgeous-Alexander 97、Cade Cunningham 95、Jalen Brunson 95、Nikola Jokic 95、Stephen Curry 95、Anthony Edwards 95、Jayson Tatum 94、Karl-Anthony Towns 93、Tyrese Maxey 93、Kawhi Leonard 93、Donovan Mitchell 92、Anthony Davis 92、Kevin Durant 92、Devin Booker 92、Jaylen Brown 91、Scottie Barnes 91、Cooper Flagg 91。
-- 2K 名單補入 59 人（板凳末端／雙向／新秀），皆為雙向合約、年薪以雙向薪資估算；Batum 未出現在 2K 快艇名單上，依「不要更動球隊」指示保留在快艇，Overall 為估算。
+- 2K 名單補入 59 人（板凳末端／新秀），7d 已移除雙向合約：其中遞補標準名額者為底薪 1 年、其餘改為自由球員；Batum 未出現在 2K 快艇名單上，依「不要更動球隊」指示保留在快艇，Overall 為估算。
 
 ## 出手傾向（2026-12-08，真實出手數據；小樣本生涯量測修正見下）
 

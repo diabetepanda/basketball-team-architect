@@ -290,7 +290,6 @@ function detachPlayer(league: League, player: Player, contract: Contract | undef
   const team = player.teamId ? findTeam(league, player.teamId) : undefined;
   if (team) {
     team.rosterIds = team.rosterIds.filter((id) => id !== player.id);
-    team.twoWayIds = team.twoWayIds.filter((id) => id !== player.id);
   }
   if (contract && league.contracts) {
     league.contracts = league.contracts.filter((c) => c.id !== contract.id);
@@ -426,7 +425,7 @@ export interface TrimTeamResult {
 
 /**
  * 單隊裁員到例行賽上限（階段 5 修正回合）：
- * 標準名單 >15 人或雙向 >3 人時，依「死錢最少、價值最低」順序裁員
+ * 標準名單 >15 人時，依「死錢最少、價值最低」順序裁員
  * （剩餘保障薪資少者先、同死錢 Overall 低者先、同 Overall 年薪高者先，
  * 與 offseason.trimRostersToRegularLimit 原有順序一致），走讓渡名單。
  * 供 trade.applyTrade（交易後自動裁員）、offseason.trimRostersToRegularLimit、
@@ -454,18 +453,7 @@ export function trimTeamToRegularLimits(
       .sort((a, b) => a.guaranteed - b.guaranteed || a.player.overall - b.player.overall || b.salary - a.salary)[0];
   while (standardCountOf(team) > BALANCE.salary.rosterMaxRegular) {
     const cut = pickCut(
-      teamPlayers(league, team.id).filter((p) => !(team.twoWayIds ?? []).includes(p.id)),
-    );
-    if (!cut) break;
-    const result = waivePlayer(league, cut.player.id, { viaWaivers: true, date });
-    if (!result.ok) break;
-    waived.push({ teamId: team.id, playerId: cut.player.id, deadMoneyTotal: result.deadMoneyTotal });
-  }
-  while ((team.twoWayIds ?? []).length > BALANCE.salary.twoWayMax) {
-    const cut = pickCut(
-      (team.twoWayIds ?? [])
-        .map((id) => findPlayer(league, id))
-        .filter((p): p is Player => !!p),
+      teamPlayers(league, team.id),
     );
     if (!cut) break;
     const result = waivePlayer(league, cut.player.id, { viaWaivers: true, date });
@@ -661,16 +649,10 @@ export function claimOffWaivers(
   } else {
     violations.push(`讓渡認領只能用薪資空間或底薪例外，不得使用 ${exception}`);
   }
-  // 名單空間：雙向合約認領走雙向名額（≤3 人），標準合約認領走標準名單
+  // 名單空間：認領走標準名單
   // （賽季進行中上限 15 人；休賽期／選秀／自由球員／夏季聯賽／訓練營用 21 人）。
-  // 舊版不分合約種類一律加進 rosterIds：雙向球員被認領後佔標準名額、
-  // standardCountOf（rosterIds 長度）與 isTwoWayPlayer（合約種類）計數口徑打架，
-  // 交易驗證會少算 1 名標準球員、簽約驗證（validateOffer）亦然。
-  const isTwoWayClaim = entry.contractSnapshot.type === 'twoWay';
   const inSeasonPhase = ['regular', 'tradeDeadline', 'allStar', 'playIn', 'playoffs', 'finals', 'awards'].includes(league.season.phase);
-  const rosterCheck = isTwoWayClaim
-    ? checkRosterLimits(standardCountOf(team), (team.twoWayIds ?? []).length + 1, inSeasonPhase ? 'regular' : 'offseason')
-    : checkRosterLimits(standardCountOf(team) + 1, (team.twoWayIds ?? []).length, inSeasonPhase ? 'regular' : 'offseason');
+  const rosterCheck = checkRosterLimits(standardCountOf(team) + 1, inSeasonPhase ? 'regular' : 'offseason');
   if (!rosterCheck.ok) violations.push(...rosterCheck.issues);
   if (violations.length > 0) return { ok: false, violations };
 
@@ -695,14 +677,7 @@ export function claimOffWaivers(
   league.contracts.push(contract);
   player.teamId = claimingTeamId;
   player.pool = undefined;
-  // 認領歸位（階段 5 修正回合）：雙向合約進雙向名單、標準合約進標準名單，
-  // 與上方的名單檢查同一口徑（舊版一律進 rosterIds，見上方說明）。
-  if (isTwoWayClaim) {
-    if (!team.twoWayIds) team.twoWayIds = [];
-    team.twoWayIds.push(playerId);
-  } else {
-    team.rosterIds.push(playerId);
-  }
+  team.rosterIds.push(playerId);
   syncPlayerContractSnapshot(player, contract);
   getWaiverList(league).delete(playerId);
   // 讓渡結果：認領方與日期寫入期滿結果紀錄（期滿結算時可查是被誰認領），
@@ -767,16 +742,11 @@ export function aiClaimWaivers(
     for (const team of order) {
       if (team.id === entry.waivedByTeamId) continue;
       if (team.id === league.userTeamId && !opts.autoUserTeam) continue;
-      // 名單須有空間：標準合約認領須標準名單 <15 人（休賽期裁員後認領亦以
+      // 名單須有空間：標準名單 <15 人（休賽期裁員後認領亦以
       // 15 人為上限——認領發生在 trim 之後、開季檢查之前，超過 15 人會讓
       // gate 失敗，故休賽期亦不放寬到 21 人；手動認領 claimOffWaivers
-      // 仍可用 21 人上限，超編時由開季檢查／開季強制裁員接住）；
-      // 雙向合約認領須雙向名額 <3 人（舊版一律看標準名單：標準滿 15 人時
-      // 雙向認領亦被擋、雙向滿 3 人時標準認領誤放——皆已修正）。
-      const isTwoWayEntry = entry.contractSnapshot.type === 'twoWay';
-      if (isTwoWayEntry) {
-        if ((team.twoWayIds ?? []).length >= BALANCE.salary.twoWayMax) continue;
-      } else if (standardCountOf(team) >= BALANCE.salary.rosterMaxRegular) {
+      // 仍可用 21 人上限，超編時由開季檢查／開季強制裁員接住）。
+      if (standardCountOf(team) >= BALANCE.salary.rosterMaxRegular) {
         continue;
       }
       const r = claimOffWaivers(league, team.id, entry.playerId, { exception: 'capSpace', date });

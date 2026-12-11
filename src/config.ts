@@ -36,7 +36,6 @@ export const BALANCE = {
     regularSeasonGames: 82,
     rosterMax: 15,
     activeMax: 13,
-    twoWayMax: 3,
     minRoster: 14, // 賽季中名單下限（規則檢查用，階段 4/5；任務書定 14 人，與 salary.rosterMinRegular 一致）
   },
   salary: {
@@ -96,8 +95,6 @@ export const BALANCE = {
       3_524_115, // 9 年
       3_876_529, // 10 年以上
     ],
-    // 雙向合約年薪＝新秀底薪一半（2026-27 官方精確值 $678,882；2025-26 為 $636,435）
-    twoWaySalary: 678_882,
     // 新秀薪資表（2026-27 首年年薪，順位 1–30，120% 值）：
     // 2026 梯薪資表未單獨列表（見研究檔 caveat），本表由 2025 梯 120% 表
     // × 薪資帽成長率（164,961,000／154,647,000 ≈ 1.0667）推算、取整到千位，
@@ -122,11 +119,11 @@ export const BALANCE = {
     // 合約年限上限：一般 4 年、Bird 續約 5 年
     maxContractYears: 4,
     maxContractYearsBird: 5,
-    // 名單人數：休賽期標準名單最多 21 人；例行賽 14–15 人標準＋最多 3 雙向
+    // 名單人數：休賽期標準名單最多 21 人；例行賽 14–15 人標準
+    // （階段 7 第三輪修正 7d：雙向合約已移除，不再有雙向名額）
     rosterMaxOffseason: 21,
     rosterMinRegular: 14,
     rosterMaxRegular: 15,
-    twoWayMax: 3,
     // 重複奢侈稅：連續 3 季以上超過稅線即為重複納稅隊
     repeaterThresholdYears: 3,
     // Stretch 攤提：剩餘年數 ×2＋1 年
@@ -640,7 +637,7 @@ export const BALANCE = {
     recentSigningTradeBlockDays: 60,
     // ---- 交易規則（階段 5，見 src/lib/trade.ts；數字來源見
     // ~/workspace/research_notes/basketball-sim-phase1/trade-rules-2025-26.md）----
-    // 薪資匹配分級（超帽球隊換入上限；換入／換出以當季年薪計，雙向合約不計）：
+    // 薪資匹配分級（超帽球隊換入上限；換入／換出以當季年薪計）：
     // 換出 $0–$7.5M：200%＋$250,000；$7.5M–$29M：換出＋$7,500,000；
     // $29M 以上：125%＋$250,000；超稅球隊一律 125%＋$250,000。
     // 官方／簡化標示（研究檔 §1 查核結果）：
@@ -908,6 +905,14 @@ export const BALANCE = {
     // 舊曲線把巔峰期壓得太平。加碼後同探針 29 歲均值 82.94、站上 85 機率 30.2%；
     // 再加 headroomFullScale 3 則為 83.10／35.3%。上限 82 者仍到不了 85
     // （上限仍是硬約束），5 年後 bust／steal 幾乎不受影響（量測時未滿 25 歲）。
+    // 7d 第三輪修正（2026-12-11）：25–29 歲再加碼至 1.6/1.2/0.9/0.6/0.4
+    // （5 年合計 3.3 → 4.7）——天花板拉高後須有成長預算把球員推近新上限，
+    // 否則峰值與上限的落差會吃掉加肥的上尾。
+    // 7d v2（2026-12-11）：回調至 1.4/1.0/0.7/0.5/0.3（合計 3.9）——v1
+    // 20 季連跑 85+ 在 2027–2032 年衝到 66–74（目標上限 65），主因是
+    // 真實球員在巔峰期被加碼推過 85；生成球員的流入改由天花板（只影響
+    // 生成新秀）補，成長預算回調只壓真實球員的 early hump。
+    // （生涯探針：回調使每屆峰值 85+ 由 10.83 降至 10.07，代價約 0.76 人／屆。）
     ageBaseDelta: [
       { maxAge: 19, delta: 3.6 },
       { maxAge: 20, delta: 3.1 },
@@ -915,10 +920,10 @@ export const BALANCE = {
       { maxAge: 22, delta: 2.2 },
       { maxAge: 23, delta: 1.7 },
       { maxAge: 24, delta: 1.2 },
-      { maxAge: 25, delta: 1.2 },
-      { maxAge: 26, delta: 0.8 },
-      { maxAge: 27, delta: 0.6 },
-      { maxAge: 28, delta: 0.4 },
+      { maxAge: 25, delta: 1.4 },
+      { maxAge: 26, delta: 1.0 },
+      { maxAge: 27, delta: 0.7 },
+      { maxAge: 28, delta: 0.5 },
       { maxAge: 29, delta: 0.3 },
       { maxAge: 30, delta: -0.4 },
       { maxAge: 31, delta: -0.8 },
@@ -1020,6 +1025,13 @@ export const BALANCE = {
     // steal 率僅 1.7%、落選 0/53，遠低於現實約 9–13%／2–4%（見 §11）。
     breakoutChance: 0.10,
     breakoutMultiplier: 2.0,
+    // 落選翻身 breakout（7d，見 growth.ts computeGrowthDelta）：落選者
+    // （draftPick null）＋年輕＋高工作態度者，另有獨立一輪
+    // undraftedBreakoutChance 機率成長 ×undraftedBreakoutMultiplier（與
+    // 一般 breakout 獨立擲骰；兩者皆中時只乘一次落選倍率，不疊乘）。
+    // 7c 實測落選 5 年後 ≥75 為 0/155——落選者須有很小但真實的翻身管道。
+    undraftedBreakoutChance: 0.10,
+    undraftedBreakoutMultiplier: 2.0,
     // 單一能力單季變化上限（階段 7 修正回合 7b，見 growth.ts applyPlayerGrowth）：
     // 細項能力一季最多 ±N 點。無上限時二分搜尋放大倍率（最高 ×4）會讓單一
     // 能力一季 +9–14（年輕球員籃板，10 季實測）或 −13（40 歲老將速度）。
@@ -1423,32 +1435,48 @@ export const BALANCE = {
     // 參照：近年 2K 新秀狀元約 72–80（2024 狀元 Risacher 約 72、Wembanyama 84 為特例），
     // 本遊戲聯盟中位數 76、輪替帶 68–75，故狀元平均取 74（大多為輪替、少數直接先發）。
     // 階段 7 經濟調校 v2（2026-12-09）：均值＋1（73→74），新秀進聯盟即強 1 分。
+    // 7d v2（2026-12-11）：全帶再 ＋1——v1 20 季連跑均值由 77.9 漂至 76.0，
+    // 生成球員進聯盟時的即戰力須再補 1 分，否則中段球員永遠追不上開局分布。
     overallByPickBand: [
-      { maxPick: 1, mean: 74, sd: 2.5 },
-      { maxPick: 5, mean: 71, sd: 2.5 },
-      { maxPick: 10, mean: 69, sd: 2.5 },
-      { maxPick: 14, mean: 67.5, sd: 2.5 },
-      { maxPick: 20, mean: 66, sd: 2.5 },
-      { maxPick: 30, mean: 64.5, sd: 2.5 },
-      { maxPick: 45, mean: 63, sd: 2.5 },
-      { maxPick: 60, mean: 61.5, sd: 2.5 },
-      { maxPick: 70, mean: 60, sd: 2.5 },
+      { maxPick: 1, mean: 75, sd: 2.5 },
+      { maxPick: 5, mean: 72, sd: 2.5 },
+      { maxPick: 10, mean: 70, sd: 2.5 },
+      { maxPick: 14, mean: 68.5, sd: 2.5 },
+      { maxPick: 20, mean: 67, sd: 2.5 },
+      { maxPick: 30, mean: 65.5, sd: 2.5 },
+      { maxPick: 45, mean: 64, sd: 2.5 },
+      { maxPick: 60, mean: 62.5, sd: 2.5 },
+      { maxPick: 70, mean: 61, sd: 2.5 },
     ],
     // 潛力上限目標（同 band；狀元平均 87、約 8% 機率 ≥92）。
-    // 階段 7 經濟調校 v2（2026-12-09）：均值＋2——探針顯示每屆潛力 85+ 僅約
-    // 2.6 人、實際兌現約 1–1.5 人／年，遠低於 85+ 球星流失約 3 人／年
-    // （85+ 由 58 跌至 28 人）；＋2 後潛力 85+ 約 5.3 人／屆，管線約可打平流失。
-    // 潛力上限均值（階段 6；7c 第二輪修正調高前四帶各 +3，見下方註解）。
+    // 階段 7 經濟調校 v2（2026-12-09）：均值＋1（73→74），新秀進聯盟即強 1 分。
+    // 7d 長期衰退修正（2026-12-11）：假說探針判定 panda 的推測正確——
+    // 開局真實球員均值 76.7、85+ 58 人（11.0%）、90+ 25 人（4.7%），
+    // 第 15–20 季生成球員均值僅 74.4、85+ 3.9%、90+ 0.4%，每屆 5 年後
+    // 僅 1.6 人站上 85+（穩態需 5.8 人／屆，供需比 0.28）。生涯探針
+    // （40 屆、30 分鐘、12 年）基線：每屆峰值 85+ 6.43 人、90+ 1.40 人，
+    // 天花板 ≥85 者每屆 10.8 人、兌現率約 60%、天花板 ≥90 者每屆 3.25 人、
+    // 兌現率約 43%——全季實測兌現約為探針的一半（上場時間／淘汰），故
+    // 探針目標訂為每屆峰值 85+ 約 12–13 人、90+ 約 3.5–4.5 人。
+    // v1（前四帶均值各 +4、15–30 順位 +3、31–60 順位 +1、落選帶 +1；
+    // 標準差 3.5→4.5）：探針每屆峰值 85+ 10.83 人、90+ 3.63 人。
+    // v1 20 季連跑未達標：均值 77.9→76.0（−1.9）、85+ 峰值 74 後跌至
+    // 37–40、90+ 末期 6–12、落選 5 年後 ≥75 仍 0/155——生成球員流入
+    // 仍不足，且均值持續下漂。v2（2026-12-11）：前四帶不動（已夠強，
+    // 再加會撞 ceilingMax 96 的截斷），15–30 順位再 +3、31–60 順位再 +3、
+    // 落選帶再 +2，15 順位以後標準差 4.5→5.0（加肥中後段上尾，靠量取勝）；
+    // 入選即戰力 overallByPickBand 全帶 +1（均值下漂須從進聯盟即補）。
+    // 天花板只影響生成新秀（真實球員上限為資料固定值），故不動開局分布。
     ceilingByPickBand: [
-      { maxPick: 1, mean: 90, sd: 3.5 },
-      { maxPick: 5, mean: 88, sd: 3.5 },
-      { maxPick: 10, mean: 86, sd: 3.5 },
-      { maxPick: 14, mean: 84, sd: 3.5 },
-      { maxPick: 20, mean: 80, sd: 3.5 },
-      { maxPick: 30, mean: 78, sd: 3.5 },
-      { maxPick: 45, mean: 76, sd: 3.5 },
-      { maxPick: 60, mean: 74, sd: 3.5 },
-      { maxPick: 70, mean: 72, sd: 3.5 },
+      { maxPick: 1, mean: 94, sd: 4.5 },
+      { maxPick: 5, mean: 92, sd: 4.5 },
+      { maxPick: 10, mean: 90, sd: 4.5 },
+      { maxPick: 14, mean: 88, sd: 4.5 },
+      { maxPick: 20, mean: 86, sd: 5.0 },
+      { maxPick: 30, mean: 84, sd: 5.0 },
+      { maxPick: 45, mean: 80, sd: 5.0 },
+      { maxPick: 60, mean: 78, sd: 5.0 },
+      { maxPick: 70, mean: 75, sd: 5.0 },
     ],
     // 7c 後段下滑修正（2026-12-10）：20 季連跑 85+ 由 58 掉到 13 人、
     // 90+ 由 27 掉到 1 人、超稅後段歸 0——開局真實名單的球星老去後，
@@ -1464,6 +1492,15 @@ export const BALANCE = {
     trueOverallMax: 85,
     ceilingMinGap: 2, // 潛力上限至少比當前能力高 N 分
     ceilingMax: 96,
+    // 落選秀 gem 尾巴（7d，見 draft.ts 步驟 11）：落選新秀轉自由球員時，
+    // undraftedGemChance 機率真實上限 ＋undraftedGemCeilingBonus（封頂
+    // ceilingMax）。球探在選秀時看到的 scoutedPotential 不變——gem 只在
+    // 落選轉球員時揭曉，選秀 AI 不會因此提前選走他，翻身只發生在落選者身上。
+    // v2（2026-12-11）：8% → 12%、＋8 → ＋10——v1 20 季連跑落選 5 年後
+    // ≥75 仍 0/155：落選者多在第一個休賽期就海外離開（75%），gem 須更多、
+    // 更強才有人活到長出來。
+    undraftedGemChance: 0.12,
+    undraftedGemCeilingBonus: 10,
     // 對手強度係數（學院／海外統計的解讀折扣：高中與弱聯盟數據打折）。
     opponentStrength: { college: 1.0, overseasEuroLeague: 0.95, overseasNbl: 0.9, overseasOther: 0.8, highSchool: 0.55, gLeague: 0.9 },
     // 年齡範圍（依來源；開季日年齡）
@@ -1539,6 +1576,13 @@ export const BALANCE = {
     /** 第二輪簽約門檻（AI 決定簽約或保留簽約權用）：該隊球探估計 Overall
      * ≥ 此值即簽底薪合約，否則保留簽約權（見 rookieContracts.ts）。 */
     secondRoundSignEstimateThreshold: 62,
+  },
+  // ---- 存檔（見 src/lib/rollover.ts）----
+  save: {
+    // 超過 N 季以前的逐場比賽只留摘要（見 rollover.ts 第 9 項）：該季比賽
+    // pack 成每季一條摘要字串（隊伍＋比分，不留 id／日期／各節比分），
+    // 以 archivedGamesSummary 寫出；最近 N 季維持現有元組格式。
+    archivedGamesSummaryAfterSeasons: 3,
   },
 } as const;
 

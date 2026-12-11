@@ -6,10 +6,12 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { validateRosterImport } from '../src/lib/validate.ts';
 import { enrichPlayer, estimatePotential, computeTendencies, estimateTeamPpg, usesCareerThreeShare, peerThreeShare } from '../src/lib/ratings.ts';
 import { defaultRotation } from '../src/lib/rotation.ts';
+import { minimumSalaryForSeason, yearsOfServiceOf } from '../src/lib/salary.ts';
 import { BALANCE, TEAMS_META } from '../src/config.ts';
 
-/** 雙向合約球員（研究筆記點名，不佔 15 人名單） */
-const TWO_WAY_NAMES = new Set([
+/** 舊雙向合約球員（研究筆記點名；7d 已移除雙向合約，此表僅用作
+ * 「遞補標準名額／轉自由球員」的識別，不再決定 contractType） */
+const LEGACY_TWO_WAY_NAMES = new Set([
   'RayJ Dennis', 'Jalen Wilson', 'Rafael Castro', // ATL
   'Devin Carter', 'Dillon Mitchell', 'Amari Williams', // BOS
   'Chaney Johnson', 'Grant Nelson', 'Tyler Bilodeau', // BKN
@@ -27,10 +29,18 @@ const TWO_WAY_NAMES = new Set([
 
 const east = JSON.parse(readFileSync('data/roster-east-raw.json', 'utf8'));
 const west = JSON.parse(readFileSync('data/roster-west-raw.json', 'utf8'));
+/** 7d：舊雙向合約球員 id（遞補標準名額／轉自由球員的識別用，不寫入 JSON）。 */
+const legacyTwoWayIds = new Set<string>();
 const rawPlayers = [...(Array.isArray(east) ? east : east.players ?? []), ...(Array.isArray(west) ? west : west.players ?? [])]
   // 正規化：研究員交來的 salary 可能包在 contract 物件裡，先攤平成頂層欄位
   .map((p: any) => {
     const c = p.contract ?? {};
+    // 7d：雙向合約已移除，名單內球員一律為標準合約；舊雙向合約者
+    // （研究筆記點名；BOS 三人有薪資 $678,882 所以不能只看年薪 null）
+    // 只記入識別集合，由下方的 post-pass 決定遞補或轉自由球員。
+    if (LEGACY_TWO_WAY_NAMES.has(p.name) || (p.salary2026_27 ?? c.salary2026_27) == null) {
+      if (p.id) legacyTwoWayIds.add(p.id);
+    }
     return {
       ...p,
       salary2026_27: p.salary2026_27 ?? c.salary2026_27 ?? null,
@@ -39,8 +49,7 @@ const rawPlayers = [...(Array.isArray(east) ? east : east.players ?? []), ...(Ar
       teamOption: p.teamOption ?? c.teamOption ?? false,
       noTradeClause: p.noTradeClause ?? c.noTrade ?? false,
       guaranteed: p.guaranteed ?? c.guaranteed ?? true,
-      // 雙向合約名單（東西區研究筆記點名；BOS 三人有薪資 $678,882 所以不能只看年薪 null）
-      contractType: p.contractType ?? (TWO_WAY_NAMES.has(p.name) || (p.salary2026_27 ?? c.salary2026_27) == null ? 'twoWay' : 'standard'),
+      contractType: 'standard',
     };
   });
 console.log(`raw 球員數：東 ${Array.isArray(east) ? east.length : '?'} / 西 ${Array.isArray(west) ? west.length : '?'} / 合計 ${rawPlayers.length}`);
@@ -164,11 +173,12 @@ for (const p of poolPlayers) {
   const n = normName(p.name);
   const team = twoKTeamByName.get(n) ?? (NAME_ALIASES[n] ? twoKTeamByName.get(normName(NAME_ALIASES[n])) : undefined);
   if (!team) continue;
-  p.teamId = team; p.contractType = 'twoWay'; p.pool = undefined;
-  p.dataNotes = `${p.dataNotes}；2K 名單顯示為 ${team} 雙向合約，已移入該隊名單`;
+  p.teamId = team; p.contractType = 'standard'; p.pool = undefined;
+  if (p.id) legacyTwoWayIds.add(p.id); // 7d：舊雙向合約識別（遞補／轉自由球員用）
+  p.dataNotes = `${p.dataNotes}；2K 名單顯示為 ${team} 球員，已移入該隊名單（原雙向合約，7d 已移除雙向合約）`;
   movedToTeams++;
 }
-console.log(`G League 池 ${movedToTeams} 人依 2K 名單移入球隊（雙向合約）`);
+console.log(`G League 池 ${movedToTeams} 人依 2K 名單移入球隊（7d：雙向合約已移除，改列標準合約）`);
 // (2) 2K 有、我方缺的 59 名板凳末端／雙向／新秀（data/2k-missing-58.json，實為 59 人，見其 notes）：
 //     以雙向合約補入，無出賽數據故細項以位置先驗估算，Overall 採用 2K 值，年薪以雙向薪資估算。
 const missingRaw = JSON.parse(readFileSync('data/2k-missing-58.json', 'utf8'));
@@ -179,10 +189,11 @@ const missingPlayers: any[] = missingRaw.map((m: any) => ({
   weightKg: estWeight(m.position, m.heightCm), wingspanCm: null, hand: null, nationality: 'unknown',
   draftYear: null, draftPick: null, yearsInTeam: 0, stats2025_26: null, contract: null,
   salary2026_27: null, contractYearsRemaining: null, playerOption: false, teamOption: false,
-  noTradeClause: false, guaranteed: false, contractType: 'twoWay',
-  dataNotes: `2K 名單補入（2026-12-08）；無 2025-26 出賽數據，細項能力值以位置先驗估算；Overall 採用 2K 公開評分；年薪未知，以雙向薪資估算；體重以位置 BMI 估算`,
+  noTradeClause: false, guaranteed: false, contractType: 'standard',
+  dataNotes: `2K 名單補入（2026-12-08）；無 2025-26 出賽數據，細項能力值以位置先驗估算；Overall 採用 2K 公開評分；年薪未知，以底薪估算；體重以位置 BMI 估算`,
 }));
-console.log(`2K 缺失補入 ${missingPlayers.length} 人（雙向合約）`);
+for (const mp of missingPlayers) legacyTwoWayIds.add(mp.id); // 7d：舊雙向合約識別（遞補／轉自由球員用）
+console.log(`2K 缺失補入 ${missingPlayers.length} 人（7d：雙向合約已移除，改列標準合約）`);
 // (3) 台灣繁體譯名（data/namezh-tw-2026-12-08.json，527 人＋30 隊；59 名新球員譯名另見 data/2k-missing-58-namezh.json）
 const nameZhRaw = JSON.parse(readFileSync('data/namezh-tw-2026-12-08.json', 'utf8'));
 const nameZhById = new Map<string, string>(nameZhRaw.players.map((p: any) => [p.id, p.nameZh]));
@@ -198,10 +209,8 @@ const importFile = {
   teams: TEAMS_META.map((t) => ({ ...t, nameZh: teamZhById.get(t.id) ?? t.nameZh })),
   players: [...rawPlayers, ...poolPlayers, ...missingPlayers],
 };
-const v = validateRosterImport(importFile);
-console.log(`驗證：ok=${v.ok}，teams=${v.teamCount}，players=${v.playerCount}，issues=${v.issues.length}`);
-for (const i of v.issues) console.log(`  [${i.level}] ${i.field}：${i.message}`);
-if (!v.ok) { console.error('驗證失敗，停止組裝（先修 raw 檔再重跑）。'); process.exit(1); }
+// 驗證移到能力值換算與 7d 雙向 post-pass 之後（見下方）：MIL／LAC 開局
+// 標準合約 16 人，須先由 post-pass 決定遞補／轉自由球員，驗證時每隊才 ≤15 人。
 
 const enriched = [...rawPlayers, ...poolPlayers, ...missingPlayers].map((p: any) => {
   // 台灣繁體譯名：對照表為準；59 名新球員用另表；都沒有就保留原值
@@ -232,7 +241,7 @@ const enriched = [...rawPlayers, ...poolPlayers, ...missingPlayers].map((p: any)
   const { ratings, overall } = enrichPlayer({ position: p.position, age: p.age, stats2025_26: p.stats2025_26 ?? null, ratings: p.ratings ?? null });
   const adopted = adopt2k(overall);
   const salaryKnown = typeof p.salary2026_27 === 'number';
-  const contractType = p.contractType ?? (salaryKnown ? 'standard' : 'twoWay');
+  const contractType = 'standard'; // 7d：雙向合約已移除，名單內球員一律標準合約
   const stats = p.stats2025_26 ?? {};
   const noStats = ['ppg', 'rpg', 'apg'].every((k) => stats[k] == null);
   const notes = [
@@ -247,9 +256,54 @@ const enriched = [...rawPlayers, ...poolPlayers, ...missingPlayers].map((p: any)
     ratings, ...adopted,
     dataSource: salaryKnown && !noStats ? 'verified' : noStats ? 'estimated' : 'unknown',
     dataNotes: notes || null,
-    salary2026_27: salaryKnown ? p.salary2026_27 : BALANCE.salary.twoWaySalary,
+    // 7d：年薪未知者以當季底薪表估算（依年資），不再用雙向薪資。
+    salary2026_27: salaryKnown ? p.salary2026_27 : minimumSalaryForSeason(yearsOfServiceOf(p as any, 2026), 2026),
   };
 });
+
+// ---- 階段 7 第三輪修正（7d）：雙向合約已移除，開局名單 post-pass ----
+// 每隊空出的標準名額（15 − 非舊雙向標準合約人數），由該隊 Overall 最高的
+// 舊雙向球員遞補為標準底薪合約（1 年、年薪按年資取底薪表）；其餘舊雙向
+// 球員改為自由球員（teamId null、pool 'freeAgent'、contractType 'freeAgent'、
+// 年薪與合約年數清空、合約快照清空）。非舊雙向的標準合約球員一律留隊；
+// MIL／LAC 標準 16 人、無空位，不遞補，超編由開季強制裁員處理（見 phase5b 測試）。
+// 舊雙向球員中具真實標準合約者（Nance／Vukcevic，見合約檔）若在此被轉為
+// 自由球員，由 scripts/apply-contracts.ts 依合約檔 teamId 恢復回隊。
+let promoted7d = 0;
+let demoted7d = 0;
+for (const t of TEAMS_META) {
+  const teamPlayers = enriched.filter((p: any) => p.teamId === t.id);
+  const nonLegacyStd = teamPlayers.filter((p: any) => !legacyTwoWayIds.has(p.id)).length;
+  const slots = Math.max(0, BALANCE.salary.rosterMaxRegular - nonLegacyStd);
+  const legacy = teamPlayers.filter((p: any) => legacyTwoWayIds.has(p.id)).sort((a: any, b: any) => b.overall - a.overall);
+  for (const p of legacy.slice(0, slots)) {
+    p.contractType = 'standard';
+    p.salary2026_27 = minimumSalaryForSeason(yearsOfServiceOf(p as any, 2026), 2026);
+    p.contractYearsRemaining = 1;
+    p.guaranteed = false;
+    p.contract = null;
+    p.dataNotes = p.dataNotes ? `${p.dataNotes}；7d：原雙向合約球員遞補標準名額，底薪 1 年` : '7d：原雙向合約球員遞補標準名額，底薪 1 年';
+    promoted7d++;
+  }
+  for (const p of legacy.slice(slots)) {
+    p.teamId = null;
+    p.pool = 'freeAgent';
+    p.contractType = 'freeAgent';
+    p.salary2026_27 = null;
+    p.contractYearsRemaining = null;
+    p.guaranteed = false;
+    p.contract = null;
+    p.dataNotes = p.dataNotes ? `${p.dataNotes}；7d：未遞補標準名額，改為自由球員` : '7d：未遞補標準名額，改為自由球員';
+    demoted7d++;
+  }
+}
+console.log(`7d 雙向合約移除：遞補標準名額 ${promoted7d} 人，其餘 ${demoted7d} 人改為自由球員`);
+
+// 驗證（能力值換算與 7d post-pass 之後跑：每隊標準名單須 ≤15 人才通過）。
+const v = validateRosterImport({ meta: importFile.meta, teams: importFile.teams, players: enriched });
+console.log(`驗證：ok=${v.ok}，teams=${v.teamCount}，players=${v.playerCount}，issues=${v.issues.length}`);
+for (const i of v.issues) console.log(`  [${i.level}] ${i.field}：${i.message}`);
+if (!v.ok) { console.error('驗證失敗，停止組裝（先修 raw 檔再重跑）。'); process.exit(1); }
 
 // ---- 出手傾向（2026-12-08，階段 2 修正；2026-12-08 改以真實出手數據為主） ----
 // usage 需要同隊輪替得分上下文，故第二遍才算：每隊以 defaultRotation 排輪替 →
@@ -324,17 +378,17 @@ console.log(`出手傾向：${enriched.filter((p: any) => p.tendencies).length} 
 const lines: string[] = ['# 名單品質報告（階段 1）', '', `產生時間：${new Date().toISOString()}`, `球員總數：${enriched.length}`, ''];
 const perTeam: string[] = [];
 for (const t of TEAMS_META) {
-  const ps = enriched.filter((p: any) => p.teamId === t.id && p.contractType !== 'twoWay');
-  const tw = enriched.filter((p: any) => p.teamId === t.id && p.contractType === 'twoWay');
+  const ps = enriched.filter((p: any) => p.teamId === t.id);
   const total = ps.reduce((a: number, p: any) => a + (p.salary2026_27 ?? 0), 0);
   const unknown = ps.filter((p: any) => p.dataSource === 'unknown').length;
   const top = [...ps].sort((a: any, b: any) => b.overall - a.overall)[0];
   const status = total > BALANCE.salary.luxuryTaxLine ? '超過奢侈稅線' : total > BALANCE.salary.cap ? '超過薪資帽' : total < BALANCE.salary.minTeamSalary ? '低於最低薪資線' : '帽內';
-  perTeam.push(`| ${t.id} ${t.nameZh} | ${ps.length}（雙向 ${tw.length}） | $${(total / 1e6).toFixed(1)}M | ${status} | ${unknown} | ${top ? `${top.name} OVR ${top.overall}` : '—'} |`);
+  perTeam.push(`| ${t.id} ${t.nameZh} | ${ps.length} | $${(total / 1e6).toFixed(1)}M | ${status} | ${unknown} | ${top ? `${top.name} OVR ${top.overall}` : '—'} |`);
 }
 lines.push('| 球隊 | 人數 | 總薪資 | 狀態 | 年薪未知人數 | 最高 OVR |');
 lines.push('|---|---|---|---|---|---|');
 lines.push(...perTeam);
+lines.push('', `7d 雙向合約移除：遞補標準名額 ${promoted7d} 人、其餘 ${demoted7d} 人改為自由球員（MIL／LAC 標準 16 人超編，由開季強制裁員處理）。`, '');
 lines.push('', `薪資帽 $${(BALANCE.salary.cap / 1e6).toFixed(1)}M｜奢侈稅線 $${(BALANCE.salary.luxuryTaxLine / 1e6).toFixed(1)}M｜最低薪資線 $${(BALANCE.salary.minTeamSalary / 1e6).toFixed(1)}M`, '');
 lines.push('## 能力值分布', '');
 const ovrs = enriched.map((p: any) => p.overall).sort((a: number, b: number) => a - b);
@@ -357,7 +411,7 @@ lines.push('', '## 2K Overall 採用（2026-12-08）', '');
 lines.push(`- Overall 採用 2K 公開評分 ${adoptedCount} 人（標「2K」），我方估算 ${enriched.length - adoptedCount} 人（標「估算」）；細項能力值皆為我方估算。`);
 lines.push(`- 全聯盟 Overall 分布：93+ ${bandCount('93+')} 人；85–92 ${bandCount('85–92')} 人；76–84 ${bandCount('76–84')} 人；68–75 ${bandCount('68–75')} 人；60–67 ${bandCount('60–67')} 人。`);
 lines.push(`- 前 20 名：${top20.map((p: any) => `${p.name} ${p.overall}`).join('、')}。`);
-lines.push('- 2K 名單補入 59 人（板凳末端／雙向／新秀），皆為雙向合約、年薪以雙向薪資估算；Batum 未出現在 2K 快艇名單上，依「不要更動球隊」指示保留在快艇，Overall 為估算。');
+lines.push('- 2K 名單補入 59 人（板凳末端／新秀），7d 已移除雙向合約：其中遞補標準名額者為底薪 1 年、其餘改為自由球員；Batum 未出現在 2K 快艇名單上，依「不要更動球隊」指示保留在快艇，Overall 為估算。');
 const key3 = ['Luka Doncic', 'Stephen Curry', 'Shai Gilgeous-Alexander', 'Walker Kessler', 'Rudy Gobert', 'Brook Lopez', 'Jalen Duren'];
 const key3Str = key3.map((n) => { const pp = enriched.find((q: any) => q.name === n); return pp ? `${n} ${pp.tendencies.three}` : `${n} —`; }).join('、');
 lines.push('', '## 出手傾向（2026-12-08，真實出手數據；小樣本生涯量測修正見下）', '');

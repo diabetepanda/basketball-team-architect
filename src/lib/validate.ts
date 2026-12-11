@@ -35,11 +35,7 @@ export function validateRosterImport(data: unknown): ValidationResult {
 
   const playerIds = new Set<string>();
   const perTeam = new Map<string, number>();
-  const perTeamTwoWay = new Map<string, number>();
   for (const p of d.players!) {
-    if ((p as { contractType?: string }).contractType === 'twoWay') {
-      perTeamTwoWay.set(p.teamId, (perTeamTwoWay.get(p.teamId) ?? 0) + 1);
-    }
     const label = p.id || p.name || '(未命名)';
     if (!p.id) { err('players[].id', '球員缺少 id'); continue; }
     if (playerIds.has(p.id)) err(`players.${p.id}`, `球員 id 重複：${p.id}`);
@@ -47,7 +43,7 @@ export function validateRosterImport(data: unknown): ValidationResult {
     // teamId 為 null = 自由球員／G League 池，不佔任何球隊名單，不計入 15 人上限
     if (p.teamId != null) {
       if (!teamIds.has(p.teamId)) err(`players.${p.id}.teamId`, `teamId ${p.teamId} 不存在於 teams`);
-      if ((p as { contractType?: string }).contractType !== 'twoWay') perTeam.set(p.teamId, (perTeam.get(p.teamId) ?? 0) + 1);
+      perTeam.set(p.teamId, (perTeam.get(p.teamId) ?? 0) + 1);
     }
     if (!p.name) err(`players.${p.id}.name`, '缺少姓名');
     if (!POSITIONS.has(p.position)) err(`players.${p.id}.position`, `位置必須是 PG/SG/SF/PF/C，收到 ${p.position}`);
@@ -64,9 +60,6 @@ export function validateRosterImport(data: unknown): ValidationResult {
   for (const [teamId, n] of perTeam) {
     if (n > 15) err(`teams.${teamId}`, `名單 ${n} 人，超過 15 人上限`);
     if (n < 8) warn(`teams.${teamId}`, `名單只有 ${n} 人，少於正常輪替人數`);
-  }
-  for (const [teamId, n] of perTeamTwoWay) {
-    if (n > 3) warn(`teams.${teamId}`, `雙向合約 ${n} 人，超過 3 人上限`);
   }
   return { ok: !issues.some(i => i.level === 'error'), issues, teamCount: teamIds.size, playerCount: playerIds.size };
 }

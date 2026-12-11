@@ -63,7 +63,7 @@ export function tierMinutesOf(overall: number): number {
  * 成長永遠 ×0.5（19 歲新秀單季均值 +1.99，26 分鐘時 +3.87，探針實測），
  * 是聯盟通縮的最大單一原因。結算前以各隊當下名單跑 defaultRotation
  * （模擬實際用的同一套輪替：先發 30–36、替補 8–22），輪替內者取輪替
- * 分鐘、輪替外者取 Overall 分層預設值；自由球員與雙向球員不動（無輪替）。
+ * 分鐘、輪替外者取 Overall 分層預設值；自由球員不動（無輪替）。
  * 只在 applyOffseasonGrowth 結算時呼叫，不影響賽季中其他模組讀取的值。
  */
 export function syncTargetMinutesFromRotation(league: League): void {
@@ -196,6 +196,13 @@ export function computeGrowthDelta(
     if (!bust && lowPick && player.age <= 25 && hasTrait(player, 'highWorkEthic') && rng.chance(G.breakoutChance)) {
       breakout = true;
       systematic *= G.breakoutMultiplier;
+    }
+    // 7d 落選翻身：落選者（draftPick null）＋年輕＋高工作態度者，另有獨立
+    // 一輪 undraftedBreakoutChance 機率成長加倍（與一般 breakout 獨立擲骰；
+    // 兩者皆中時只乘一次落選倍率，不疊乘）。落選 5 年後 ≥75 在 7c 為 0/155。
+    if (!bust && !breakout && player.draftPick === null && player.age <= 25 && hasTrait(player, 'highWorkEthic') && rng.chance(G.undraftedBreakoutChance)) {
+      breakout = true;
+      systematic *= G.undraftedBreakoutMultiplier;
     }
     if (headroom <= 0.5) {
       // 已到上限者不再成長：系統性成長 ≈0，且不抽隨機波動——到頂者一季

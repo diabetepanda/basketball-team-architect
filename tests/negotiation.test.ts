@@ -2,7 +2,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRng } from '../src/lib/rng.ts';
-import { BALANCE } from '../src/config.ts';
 import {
   NEGOTIATION_COOLDOWN_DAYS,
   extensionDemand,
@@ -12,7 +11,6 @@ import {
   negotiationSeasonLabelForYear,
   proposeOffer,
   signTenDayContract,
-  signTwoWayContract,
   __clearNegotiationStateForTests,
 } from '../src/lib/negotiation.ts';
 import { minimumSalaryForSeason } from '../src/lib/salary.ts';
@@ -156,28 +154,6 @@ test('10 天合約：金額＝當季底薪 ×10/177，每隊每季最多 2 張',
   const third = signTenDayContract(league, 'T1', fa.id);
   assert.equal(third.ok, false);
   assert.ok(third.violations.some((v) => v.includes('2 張')), third.violations.join('；'));
-  __clearNegotiationStateForTests(league);
-});
-
-test('雙向合約：年薪 678,882（2026-27 官方值）、不佔 15 人名單、上限 3 人', () => {
-  const { league, t1 } = buildLeague();
-  assert.equal(BALANCE.salary.twoWaySalary, 678_882);
-  const players = [1, 2, 3, 4].map((i) => {
-    const p = mkPlayer(`fa-tw-${i}`, null, { overall: 62, age: 21, pool: 'gLeague' });
-    league.players.push(p);
-    return p;
-  });
-  for (let i = 0; i < 3; i++) {
-    const r = signTwoWayContract(league, 'T1', players[i].id);
-    assert.equal(r.ok, true, r.violations.join('；'));
-    assert.equal(r.contract!.type, 'twoWay');
-    assert.equal(r.contract!.annualSalaries[0], 678_882);
-  }
-  assert.equal(t1.twoWayIds.length, 3);
-  assert.equal(t1.rosterIds.length, 14, '雙向合約不佔標準名單');
-  const fourth = signTwoWayContract(league, 'T1', players[3].id);
-  assert.equal(fourth.ok, false);
-  assert.ok(fourth.violations.some((v) => v.includes('雙向名額已滿')), fourth.violations.join('；'));
   __clearNegotiationStateForTests(league);
 });
 

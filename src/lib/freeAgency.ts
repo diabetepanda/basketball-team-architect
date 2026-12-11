@@ -565,12 +565,7 @@ function avgAnnualOf(offer: Offer): number {
 
 /**
  * 簽標準合約時的名單檢查（階段 4b）：
- * 只認「標準名單」超編／不足的問題。雙向名額超編是球隊既有狀態、
- * 不是這張標準簽約造成的——舊版把雙向超編也算進來，導致雙向 4 人的球隊
- * （MEM／SAC／WAS 開季資料現況）整個休賽期一張標準合約都簽不下來、
- * 補滿流程空轉（見 phase4b-diagnosis.md D8b）。雙向超編仍由
- * checkRosterLimits／canAdvanceToNextSeason 在開季檢查時擋下，
- * 不是在每一張標準報價上重複擋。
+ * 只認「標準名單」超編／不足的問題（7d 已移除雙向合約，此處即全部名單檢查）。
  * 階段 5 修正回合：上限依當下階段取——例行賽 15 人、休賽期／訓練營 21 人。
  * 舊版寫死 'offseason'，例行賽簽人時只擋 >21 人（validateOffer 另有 15 人
  * 上限故實務上未漏簽，但兩處口徑不一致）。休賽期類階段與 trade.ts 的
@@ -589,7 +584,7 @@ export function rosterPhaseForSeasonPhase(phase: League['season']['phase']): 'of
 }
 
 function standardRosterIssues(team: Team, seasonPhase: League['season']['phase']): string[] {
-  const check = checkRosterLimits(standardCountOf(team) + 1, team.twoWayIds.length, rosterPhaseForSeasonPhase(seasonPhase));
+  const check = checkRosterLimits(standardCountOf(team) + 1, rosterPhaseForSeasonPhase(seasonPhase));
   return check.issues.filter((issue) => issue.includes('標準名單'));
 }
 
@@ -710,7 +705,7 @@ export function submitOffer(
     dpeCtx = { id: dpe.id, amount: dpe.amount };
   }
 
-  // 薪資規則＋名單上限（標準名單部分；雙向超編不擋標準簽約，見 standardRosterIssues）
+  // 薪資規則＋名單上限（標準名單部分，見 standardRosterIssues）
   // 階段 4 第二輪修正：Bird 例外須傳入該隊對此球員的權利等級（前東家對照），
   // 否則 validateOffer 對自由球員的 Bird 報價直接擋下（fail closed）。
   const validation = validateOffer(

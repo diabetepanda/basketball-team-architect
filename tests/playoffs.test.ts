@@ -66,7 +66,7 @@ function mkTeam(id: string, players: Player[], conference: 'East' | 'West', divi
   return {
     id, name: id, nameZh: id, abbreviation: id, conference, division, city: id,
     colors: { primary: '#000000', secondary: '#ffffff' },
-    rosterIds: players.map((p) => p.id), twoWayIds: [], gLeagueIds: [],
+    rosterIds: players.map((p) => p.id), gLeagueIds: [],
     tactics: defaultTactics(),
     rotation: defaultRotation(players),
     staffIds: [], draftPickIds: [], phase: 'competitive', aiPersonality: 'balanced',

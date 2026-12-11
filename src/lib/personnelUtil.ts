@@ -576,13 +576,6 @@ export function lastSeasonRecord(
   return { wins: rec.wins, losses: rec.losses };
 }
 
-export function teamTwoWayPlayers(league: League, teamId: string): Player[] {
-  const team = findTeam(league, teamId);
-  if (!team) return [];
-  const ids = new Set(team.twoWayIds);
-  return league.players.filter((p) => ids.has(p.id));
-}
-
 /** 標準名單人數（rosterIds 計數；與 checkRosterLimits 的輸入一致）。 */
 export function standardCountOf(team: Team): number {
   return team.rosterIds.length;

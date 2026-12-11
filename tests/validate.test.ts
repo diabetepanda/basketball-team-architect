@@ -121,12 +121,12 @@ test('薪資檢查：三條線判斷正確（2026-27 官方數字）', () => {
   assert.equal(under.underFloor, true);
 });
 
-test('自由球員池／G League 池：73 人、teamId 皆 null、無重複 id、G League 折算合理（2026-12-07；2026-12-08 移除重複的 Davison 並壓縮 G League Overall）', () => {
+test('自由球員池／G League 池：132 人、teamId 皆 null、無重複 id、G League 折算合理（2026-12-07；2026-12-08 移除重複的 Davison 並壓縮 G League Overall；7d 雙向移除：75 名舊雙向未遞補者改為自由球員）', () => {
   const d = JSON.parse(readFileSync('data/roster-2026-27.json', 'utf8'));
   assert.equal(d.players.length, 585, `總人數應為 585（527＋2K 補入 59，減重複的 Davison 1 人），實際 ${d.players.length}`);
   const pool = d.players.filter((p: any) => p.teamId == null);
-  assert.equal(pool.length, 57, `池內人數應為 57（77 減 Batum、3 名兩池同名、16 名依 2K 名單移入球隊），實際 ${pool.length}`);
-  assert.equal(pool.filter((p: any) => p.pool === 'freeAgent').length, 36, '自由球員應為 36 人（37 減 Batum）');
+  assert.equal(pool.length, 132, `池內人數應為 132（57 原池＋75 名 7d 轉自由球員的舊雙向），實際 ${pool.length}`);
+  assert.equal(pool.filter((p: any) => p.pool === 'freeAgent').length, 111, '自由球員應為 111 人（36＋75）');
   assert.equal(pool.filter((p: any) => p.pool === 'gLeague').length, 21, 'G League 應為 21 人（40 減 3 名兩池同名再減 16 名依 2K 名單移入球隊）');
   assert.equal(new Set(d.players.map((p: any) => p.id)).size, d.players.length, '全聯盟 id 不可重複');
   assert.equal(d.players.filter((p: any) => p.name === 'Nicolas Batum').length, 1, 'Batum 只應出現一次（快艇）');
@@ -134,7 +134,12 @@ test('自由球員池／G League 池：73 人、teamId 皆 null、無重複 id�
   const davisons = d.players.filter((p: any) => p.name.replace(/\./g, '') === 'JD Davison');
   assert.equal(davisons.length, 1, `Davison 只應出現一次，實際 ${davisons.length}`);
   assert.equal(davisons[0].pool, 'freeAgent', '留下的 Davison 應為自由球員版');
-  assert.ok(pool.every((p: any) => p.dataSource === 'estimated' && p.contractType === 'freeAgent'), '池內球員皆為 estimated／freeAgent');
+  assert.ok(pool.every((p: any) => p.contractType === 'freeAgent'), '池內球員皆為 freeAgent');
+  assert.ok(pool.every((p: any) => p.salary2026_27 == null), '池內球員皆無年薪');
+  // 原池 57 人皆為 estimated；7d 轉入的 75 人保留原 dataSource（verified／estimated／unknown 皆有）
+  const originalPool = pool.filter((p: any) => !(p.dataNotes ?? '').includes('7d：未遞補'));
+  assert.equal(originalPool.length, 57, `原池應為 57 人，實際 ${originalPool.length}`);
+  assert.ok(originalPool.every((p: any) => p.dataSource === 'estimated'), '原池內球員皆為 estimated');
   const gl = pool.filter((p: any) => p.pool === 'gLeague');
   assert.ok(Math.max(...gl.map((p: any) => p.overall)) <= 75, `G League 壓縮後最高 OVR 應 ≤ 75，實際 ${Math.max(...gl.map((p: any) => p.overall))}`);
   const sears = pool.find((p: any) => p.name === 'Mark Sears');
@@ -162,14 +167,16 @@ test('2K Overall 採用：Kessler／Sexton／Pritchard 對上 2K 值並標 2K；
   const estimated = d.players.filter((p: any) => p.overallSource === 'estimated').length;
   assert.equal(estimated, 58, `估算的應為 58 人（自由球員 36＋G League 21＋Batum），實際 ${estimated}`);
   // 依 2K 名單移入球隊的 G League 球員：不得再留在自由池子裡
-  const moved = d.players.filter((p: any) => p.teamId != null && (p.dataNotes ?? '').includes('已移入該隊名單'));
+  // （7d：16 人中 4 人遞補標準名額留隊、12 人轉自由球員，故以全部 16 人計）
+  const moved = d.players.filter((p: any) => (p.dataNotes ?? '').includes('已移入該隊名單'));
   assert.equal(moved.length, 16, `依 2K 移入球隊的應為 16 人，實際 ${moved.length}`);
-  // 皆為雙向合約，但 Pete Nance 例外：2026-12-08 BRef 驗證證實其為標準合約
-  // （見 contracts-2025-26.json；階段 4 整合改判），其餘 15 人仍為雙向。
-  // 另一改判者 Baba Miller 本就隨東／西區名單進隊、不在這 16 名移入者內。
-  const movedStandard = moved.filter((p: any) => p.contractType === 'standard').map((p: any) => p.name).sort();
-  assert.deepEqual(movedStandard, ['Pete Nance']);
-  assert.ok(moved.filter((p: any) => p.contractType !== 'standard').every((p: any) => p.contractType === 'twoWay'), '移入球隊者除 Nance 外皆為雙向合約');
+  const movedInTeam = moved.filter((p: any) => p.teamId != null);
+  assert.equal(movedInTeam.length, 4, `移入後留隊的應為 4 人，實際 ${movedInTeam.length}`);
+  // 7d 已移除雙向合約：移入者皆為標準合約；其中 Pete Nance 具 BRef 驗證的
+  // 標準合約（見 contracts-2025-26.json），其餘 15 人為遞補或轉自由球員後的狀態。
+  // 另一具真實標準合約者 Baba Miller 本就隨東／西區名單進隊、不在這 16 名移入者內。
+  assert.ok(moved.every((p: any) => p.contractType === 'standard' || p.contractType === 'freeAgent'), '移入球隊者應為標準合約或自由球員（7d 無雙向合約）');
+  assert.ok(!moved.some((p: any) => p.contractType === 'twoWay'), '不應再有雙向合約');
   // 全聯盟分布應貼近 2K：93+ 約 13 人、中位數約 76
   const ovrs = d.players.map((p: any) => p.overall).sort((a: number, b: number) => a - b);
   assert.equal(ovrs.filter((o: number) => o >= 93).length, 13, '93+ 應為 13 人');

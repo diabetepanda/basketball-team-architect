@@ -304,12 +304,8 @@ export function buildLeagueFromRoster(
     division: t.division,
     city: t.city,
     colors: { primary: '#000000', secondary: '#ffffff' },
-    // 標準名單與雙向名單分開：contractType === 'twoWay' 者進 twoWayIds，
-    // 其餘進 rosterIds。舊版把全部球員塞進 rosterIds，導致 standardCountOf
-    // 把雙向球員也算成標準名單（17–19 人），開季檢查永遠過不了
-    // （階段 4 整合修正；比賽輪替仍以 teamId 選人，不受影響）。
-    rosterIds: players.filter((p) => p.teamId === t.id && (p as { contractType?: string }).contractType !== 'twoWay').map((p) => p.id),
-    twoWayIds: players.filter((p) => p.teamId === t.id && (p as { contractType?: string }).contractType === 'twoWay').map((p) => p.id),
+    // 全部球員進 rosterIds（7d 已移除雙向合約）。
+    rosterIds: players.filter((p) => p.teamId === t.id).map((p) => p.id),
     gLeagueIds: [],
     deadMoney: deadByTeam.get(t.id) ?? [],
     gLeagueIds: [],
@@ -420,10 +416,10 @@ export function runFullSeason(league: League, rng: Rng, opts: RunFullSeasonOptio
   league.season.phase = 'regular';
 
   // 階段 5 修正回合：開季前名單檢查＋強制裁員——休賽期／季前交易用 21 人上限
-  // 把球隊推到 16–17 人、或開局資料本身超編（MIL／LAC 標準 16 人、MEM 雙向
-  // 4 人），若無開季檢查會帶著 16 人打完整季。本函式在第一天開打前把超編球隊
-  // 裁回 15 人（雙向 3 人），走讓渡並立即結算；名單已合法時為空操作、可重複
-  // 呼叫（中途停止後再次呼叫 runFullSeason 繼續推進時亦然）。
+  // 把球隊推到 16–17 人、或開局資料本身超編（MIL／LAC 標準 16 人），若無開季
+  // 檢查會帶著 16 人打完整季。本函式在第一天開打前把超編球隊裁回 15 人，走讓渡
+  // 並立即結算；名單已合法時為空操作、可重複呼叫（中途停止後再次呼叫
+  // runFullSeason 繼續推進時亦然）。
   // 注意：沿用上一輪整合修掉的「換季後階段殘留」教訓——此處只裁員、不動 phase。
   const openingDayTrim = enforceOpeningDayRosters(league);
 

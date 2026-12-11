@@ -94,9 +94,14 @@ describe('階段 6b：存檔壓縮 round-trip', () => {
   it('舊比賽只留比分摘要（各節比分清掉）、近季完整保留；球員數據逐項還原', () => {
     const league = leagueWithOldData();
     const back = deserializeLeague(serializeLeague(league));
-    const oldGame = back.archivedGames!.find((g) => g.id === 'g-old')!;
+    // 7d：2026 舊比賽已 pack 成摘要，讀入後 id 為內容衍生的合成 id——
+    // 按季／隊伍找，不再按原 id 找；比分保留、各節比分與日期不保留。
+    const oldGame = back.archivedGames!.find((g) => g.season === 2026 && g.homeTeamId === 'T1' && g.awayTeamId === 'T2')!;
     assert.equal(oldGame.quarterScores, null, '2026 舊比賽各節比分應清掉');
     assert.equal(oldGame.homeScore, 110, '舊比賽比分應保留');
+    assert.equal(oldGame.awayScore, 105, '舊比賽客隊比分應保留');
+    assert.equal(oldGame.date, '', '舊比賽日期不保留（摘要只留隊伍＋比分）');
+    assert.ok(oldGame.id.startsWith('g-sum-2026-T1-T2-110-105-'), `舊比賽 id 應為內容衍生的合成 id，實際 ${oldGame.id}`);
     const recentGame = back.archivedGames!.find((g) => g.id === 'g-recent')!;
     assert.deepEqual(recentGame.quarterScores, { home: [28, 27, 30, 25], away: [25, 26, 24, 30] }, '2029 近季比賽各節比分應保留');
     const s2026 = back.seasonHistory!.find((s) => s.season === 2026)!;
@@ -205,5 +210,85 @@ describe('階段 7：存檔再壓縮 round-trip（能力值元組／場均重算
     const rawOld = JSON.parse(JSON.stringify(league)) as Record<string, unknown>;
     const backOld = deserializeLeague(JSON.stringify(rawOld));
     assert.deepEqual(backOld.growthReports![0]!.entries[0]!.topChanges, [['closeShot', 2], ['speed', 1]], '舊字串鍵 topChanges 應讀入');
+  });
+});
+
+describe('階段 7 第三輪修正（7d）：舊季比賽摘要化', () => {
+  function leagueWithManyOldGames() {
+    const p1 = mkPlayer('p1', 'T1', { overall: 80, age: 28 });
+    const league = mkLeague([mkTeam('T1', [p1]), mkTeam('T2', [])], [p1], { userTeamId: 'T1', seasonYear: 2030 });
+    // 2026（舊季，< 2027）：兩場同隊同分（序號區分 id）＋一場不同比分；
+    // 2027（邊界，＝ currentSeason−3）：維持元組；2029（近季）：維持元組。
+    league.archivedGames = [
+      { id: 'g-26a', season: 2026, date: '2026-11-01', homeTeamId: 'T1', awayTeamId: 'T2', homeScore: 110, awayScore: 105, quarterScores: { home: [28, 27, 30, 25], away: [25, 26, 24, 30] } },
+      { id: 'g-26b', season: 2026, date: '2026-11-03', homeTeamId: 'T1', awayTeamId: 'T2', homeScore: 110, awayScore: 105, quarterScores: { home: [30, 30, 25, 25], away: [20, 25, 30, 30] } },
+      { id: 'g-26c', season: 2026, date: '2026-11-05', homeTeamId: 'T2', awayTeamId: 'T1', homeScore: 98, awayScore: 101, quarterScores: null },
+      { id: 'g-27', season: 2027, date: '2027-11-01', homeTeamId: 'T1', awayTeamId: 'T2', homeScore: 120, awayScore: 115, quarterScores: { home: [30, 30, 30, 30], away: [28, 29, 28, 30] } },
+      { id: 'g-29', season: 2029, date: '2029-11-01', homeTeamId: 'T1', awayTeamId: 'T2', homeScore: 99, awayScore: 97, quarterScores: { home: [25, 25, 25, 24], away: [24, 24, 24, 25] } },
+    ];
+    return league;
+  }
+
+  it('舊季比賽寫成每季一條摘要字串，近 3 季維持元組', () => {
+    const league = leagueWithManyOldGames();
+    const json = serializeLeague(league);
+    const raw = JSON.parse(json) as Record<string, unknown>;
+    assert.deepEqual(
+      raw.archivedGamesSummary,
+      { '2026': 'T1:T2:110-105;T1:T2:110-105;T2:T1:98-101' },
+      '2026 三場應 pack 成一條摘要字串（隊伍＋比分，不留 id／日期／各節）',
+    );
+    const tuples = raw.archivedGames as unknown[][];
+    assert.equal(tuples.length, 2, '2027 與 2029 兩場應維持元組');
+    assert.deepEqual(tuples.map((t) => t[0]), ['g-27', 'g-29'], '元組應保留原 id');
+    assert.ok(!json.includes('g-26a') && !json.includes('2026-11-01'), '舊季 id 與日期不應寫出');
+  });
+
+  it('摘要展開：場數／隊伍／比分完整，同隊同分以序號區分 id；球員數據與歷史紀錄不受影響', () => {
+    const league = leagueWithManyOldGames();
+    league.seasonHistory = [
+      {
+        season: 2026, championTeamId: 'T1', runnerUpTeamId: 'T2', fmvpPlayerId: 'p1',
+        awards: [], leaders: { scoring: 'p1', rebounding: null, assists: null },
+        teamRecords: [], playerSeasons: [{ playerId: 'p1', teamId: 'T1', regular: line({ fgMade: 456 }), playoff: null, awards: ['MVP'] }],
+      },
+    ];
+    league.history = [
+      { id: 'h2', season: 2026, date: '2026-06-20', kind: 'championship', title: '舊冠軍', detail: 'x', teamId: 'T1', playerId: null },
+    ];
+    const back = deserializeLeague(serializeLeague(league));
+    assert.equal(back.archivedGames!.length, 5, '讀入後比賽總場數應不變（3 舊＋2 近）');
+    const old26 = back.archivedGames!.filter((g) => g.season === 2026);
+    assert.deepEqual(
+      old26.map((g) => [g.homeTeamId, g.awayTeamId, g.homeScore, g.awayScore]),
+      [['T1', 'T2', 110, 105], ['T1', 'T2', 110, 105], ['T2', 'T1', 98, 101]],
+      '舊季隊伍與比分應完整還原（含重複比分場次）',
+    );
+    assert.deepEqual(
+      old26.map((g) => g.id),
+      ['g-sum-2026-T1-T2-110-105-0', 'g-sum-2026-T1-T2-110-105-1', 'g-sum-2026-T2-T1-98-101-2'],
+      '同隊同分場次以季內序號區分合成 id',
+    );
+    assert.ok(old26.every((g) => g.quarterScores === null && g.date === ''), '舊季各節比分與日期不保留');
+    assert.equal(back.archivedGames!.find((g) => g.id === 'g-29')!.homeScore, 99, '近季比賽應原樣保留');
+    assert.equal(back.seasonHistory![0]!.playerSeasons[0]!.regular.fgPct, 0.456, '球員生涯數據應完整保留');
+    assert.deepEqual(back.seasonHistory![0]!.playerSeasons[0]!.awards, ['MVP'], '球員獎項應完整保留');
+    assert.deepEqual(back.history!.map((h) => h.id), ['h2'], '歷史紀錄（冠軍）應完整保留');
+  });
+
+  it('摘要 round-trip 冪等；舊存檔無摘要鍵時照讀', () => {
+    const league = leagueWithManyOldGames();
+    const once = serializeLeague(league);
+    const back = deserializeLeague(once);
+    // 冪等：第一次讀入時 normalizeTeam 會補齊 mkLeague 未寫的預設欄位，
+    // 故比「補齊後再 round-trip」，而非比第一次（見上方既有測試同款註解）。
+    const twice = serializeLeague(back);
+    assert.equal(serializeLeague(deserializeLeague(twice)), twice, '補齊後再次 round-trip 應逐字相同（冪等）');
+    assert.equal(serializeLeague(deserializeLeague(serializeLeague(back))), serializeLeague(back), '二次 round-trip 亦冪等');
+    // 舊存檔：無 archivedGamesSummary 鍵、舊季比賽為物件形。
+    const rawOld = JSON.parse(JSON.stringify(league)) as Record<string, unknown>;
+    const backOld = deserializeLeague(JSON.stringify(rawOld));
+    assert.equal(backOld.archivedGames!.length, 5, '舊形狀存檔應照讀（5 場）');
+    assert.equal(backOld.archivedGames!.find((g) => g.id === 'g-26a')!.homeScore, 110, '舊形狀舊比賽比分應保留');
   });
 });

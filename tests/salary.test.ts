@@ -75,7 +75,6 @@ function mkTeam(
   id: string,
   rosterIds: string[],
   over: {
-    twoWayIds?: string[];
     deadMoney?: Array<{ playerId: string; amount: number; seasonsRemaining: number }>;
     exceptionsUsed?: Partial<Record<'fullMLE' | 'taxpayerMLE' | 'room', boolean>>;
     repeaterTaxYears?: number;
@@ -84,7 +83,7 @@ function mkTeam(
   return {
     id, name: id, nameZh: id, abbreviation: id, conference: 'East', division: 'Atlantic', city: id,
     colors: { primary: '#000000', secondary: '#ffffff' },
-    rosterIds, twoWayIds: over.twoWayIds ?? [], gLeagueIds: [],
+    rosterIds, gLeagueIds: [],
     tactics: {
       pace: 50, threePointTendency: 50,
       playMix: { pickAndRoll: 25, post: 25, drive: 25, motion: 25 },
@@ -240,22 +239,21 @@ test('birdRightsForYears／yearsOfServiceOf：年資推斷', () => {
 
 // ------------------------------------------------------------------ 球隊薪資
 
-test('teamPayroll：帽下球隊——payroll 含死錢、不含雙向，capSpace 與例外正確', () => {
+test('teamPayroll：帽下球隊——payroll 含死錢與全隊標準合約薪資，capSpace 與例外正確', () => {
   const players = [
     mkPlayer('T1-p1', 'T1', { salary: 50_000_000, contractYearsRemaining: 2 }),
     mkPlayer('T1-p2', 'T1', { salary: 30_000_000, contractYearsRemaining: 3 }),
     mkPlayer('T1-p3', 'T1', { salary: 10_000_000, contractYearsRemaining: 1 }),
-    mkPlayer('T1-tw', 'T1', { salary: 636_000, contractType: 'twoWay' }),
+    mkPlayer('T1-p4', 'T1', { salary: 636_000, contractType: 'standard' }),
   ];
-  const team = mkTeam('T1', ['T1-p1', 'T1-p2', 'T1-p3'], {
-    twoWayIds: ['T1-tw'],
+  const team = mkTeam('T1', ['T1-p1', 'T1-p2', 'T1-p3', 'T1-p4'], {
     deadMoney: [{ playerId: 'T1-cut', amount: 5_000_000, seasonsRemaining: 2 }],
   });
   const r = teamPayroll(team, players);
-  assert.equal(r.payroll, 95_000_000); // 90M 薪資＋5M 死錢，雙向不計
+  assert.equal(r.payroll, 95_636_000); // 90M 薪資＋636K 底薪＋5M 死錢（7d 已無雙向合約，底薪標準約計入）
   assert.equal(r.deadMoney, 5_000_000);
-  assert.equal(r.capSpace, 164_961_000 - 95_000_000);
-  assert.equal(r.roomBelowTax, 200_428_000 - 95_000_000);
+  assert.equal(r.capSpace, 164_961_000 - 95_636_000);
+  assert.equal(r.roomBelowTax, 200_428_000 - 95_636_000);
   assert.deepEqual(r.exceptionsAvailable, ['capSpace', 'minimum']);
 });
 
@@ -648,18 +646,16 @@ test('validateOffer：形狀錯誤——選項衝突、年薪陣列長度不符�
 
 // ------------------------------------------------------------------ 名單人數
 
-test('checkRosterLimits：休賽期最多 21 人、例行賽 14–15 人、雙向最多 3 人', () => {
-  assert.equal(checkRosterLimits(21, 3, 'offseason').ok, true);
-  assert.equal(checkRosterLimits(22, 3, 'offseason').ok, false);
-  assert.ok(checkRosterLimits(22, 3, 'offseason').issues.some((i) => i.includes('休賽期')));
-  assert.equal(checkRosterLimits(14, 3, 'regular').ok, true);
-  assert.equal(checkRosterLimits(15, 3, 'regular').ok, true);
-  assert.equal(checkRosterLimits(13, 3, 'regular').ok, false);
-  assert.ok(checkRosterLimits(13, 3, 'regular').issues.some((i) => i.includes('低於下限')));
-  assert.equal(checkRosterLimits(16, 3, 'regular').ok, false);
-  assert.equal(checkRosterLimits(14, 4, 'regular').ok, false);
-  assert.ok(checkRosterLimits(14, 4, 'regular').issues.some((i) => i.includes('雙向')));
-  assert.equal(checkRosterLimits(-1, 0, 'regular').ok, false);
+test('checkRosterLimits：休賽期最多 21 人、例行賽 14–15 人（7d：無雙向名額）', () => {
+  assert.equal(checkRosterLimits(21, 'offseason').ok, true);
+  assert.equal(checkRosterLimits(22, 'offseason').ok, false);
+  assert.ok(checkRosterLimits(22, 'offseason').issues.some((i) => i.includes('休賽期')));
+  assert.equal(checkRosterLimits(14, 'regular').ok, true);
+  assert.equal(checkRosterLimits(15, 'regular').ok, true);
+  assert.equal(checkRosterLimits(13, 'regular').ok, false);
+  assert.ok(checkRosterLimits(13, 'regular').issues.some((i) => i.includes('低於下限')));
+  assert.equal(checkRosterLimits(16, 'regular').ok, false);
+  assert.equal(checkRosterLimits(-1, 'regular').ok, false);
 });
 
 // ------------------------------------------------------------------ Stretch／死錢／重複納稅
@@ -775,6 +771,7 @@ test('normalizeTeam：舊球隊補預設值，死錢項目清理', () => {
 test('contractsFromRoster：新欄位齊全，Bird 由 yearsInTeam 推斷', () => {
   const contracts = contractsFromRoster([
     { id: 'A-p1', teamId: 'A', contractYearsRemaining: 2, salary2026_27: 5_000_000, contractType: 'standard', yearsInTeam: 4 },
+    // 舊 roster 檔殘留的 contractType 'twoWay'（7d 已移除雙向合約）：忽略，一律轉標準合約。
     { id: 'A-p2', teamId: 'A', contractYearsRemaining: 1, salary2026_27: 636_000, contractType: 'twoWay', yearsInTeam: 0 },
     { id: 'A-p3', teamId: 'A', contractYearsRemaining: 0, salary2026_27: 10_000_000, yearsInTeam: 1 },
   ]);
@@ -786,8 +783,8 @@ test('contractsFromRoster：新欄位齊全，Bird 由 yearsInTeam 推斷', () =
   assert.equal(contracts[0].birdYears, 4);
   assert.equal(contracts[0].signingException, null);
   assert.equal(contracts[0].contractSource, 'estimated');
-  assert.equal(contracts[1].signingException, 'twoWay');
-  assert.equal(contracts[1].type, 'twoWay');
+  assert.equal(contracts[1].signingException, null);
+  assert.equal(contracts[1].type, 'standard');
   assert.deepEqual(contracts[2].salaryByYear, [10_000_000]); // 0 年缺口保留 1 筆
   assert.equal(contracts[2].yearsRemaining, 0);
 });
@@ -796,7 +793,7 @@ test('deserializeLeague：舊存檔 JSON 讀入時自動補齊合約與球隊新
   const oldSave = JSON.stringify({
     id: 'league-old', name: 'Old', currentSeason: 2026,
     season: { id: '2026-27', year: 2026, currentDate: '2026-10-20', phase: 'regular', standings: {}, championTeamId: null, awards: [] },
-    teams: [{ id: 'T1', name: 'T1', nameZh: 'T1', abbreviation: 'T1', conference: 'East', division: 'Atlantic', city: 'T1', colors: { primary: '#000', secondary: '#fff' }, rosterIds: ['T1-p1'], twoWayIds: [], gLeagueIds: [], tactics: {}, rotation: {}, staffIds: [], draftPickIds: [], phase: 'competitive', aiPersonality: 'balanced', wins: 0, losses: 0 }],
+    teams: [{ id: 'T1', name: 'T1', nameZh: 'T1', abbreviation: 'T1', conference: 'East', division: 'Atlantic', city: 'T1', colors: { primary: '#000', secondary: '#fff' }, rosterIds: ['T1-p1'], gLeagueIds: [], tactics: {}, rotation: {}, staffIds: [], draftPickIds: [], phase: 'competitive', aiPersonality: 'balanced', wins: 0, losses: 0 }],
     players: [],
     prospects: [], picks: [], staff: [], games: [], transactions: [], history: [],
     contracts: [{

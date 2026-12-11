@@ -1,7 +1,9 @@
 /** 階段 7 第二輪修正（7c）測試：trade.ts 保護結算恢復可交易（見
  * tests/draft-protection.test.ts 的 7c 測試）、長期無合約離開聯盟（海外）、
- * bust 永久下修潛力上限、新遊戲重置（newGameReset）、AI 雙向名額補滿、
- * 季後賽系列賽中傷癒歸隊。跑法：node --test tests/phase7c-fixes.test.ts */
+ * bust 永久下修潛力上限、新遊戲重置（newGameReset）、
+ * 季後賽系列賽中傷癒歸隊。跑法：node --test tests/phase7c-fixes.test.ts
+ * （7d 已移除雙向合約：原第四節 fillTwoWayRosters 兩項測試隨功能刪除，
+ * 無雙向合約的覆蓋見 tests/phase7d-no-two-way.test.ts） */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -16,9 +18,6 @@ import {
   __clearRetirementStateForTests,
 } from '../src/lib/retirement.ts';
 import { buildLeagueFromRoster } from '../src/lib/runSeason.ts';
-import { fillTwoWayRosters, __clearOffseasonStateForTests } from '../src/lib/offseason.ts';
-import { createFreeAgencyState, __clearFreeAgencyStateForTests } from '../src/lib/freeAgency.ts';
-import { findContract } from '../src/lib/personnelUtil.ts';
 import { simulateSeries } from '../src/lib/playoffs.ts';
 import { mkLeague, mkPlayer, mkTeam, baseRatings, fillRoster } from './phase4-helpers.ts';
 import type { Injury, Player, TrainingFocus } from '../src/types.ts';
@@ -155,65 +154,8 @@ test('newGameReset：舊遊戲打到一半重開新遊戲，7c 新增狀態不�
   assert.equal(old.currentSeason, 2027, '舊聯盟物件本身不被新遊戲改動');
 });
 
-// ------------------------------------------------------------------ 四、AI 雙向名額補滿
-
-test('fillTwoWayRosters：每隊以 26 歲以下自由球員填滿 3 個雙向名額、RFA 除外', () => {
-  const t1 = mkTeam('T1', [], { wins: 41, losses: 41 });
-  const t2 = mkTeam('T2', [], { wins: 41, losses: 41 });
-  const league = mkLeague([t1, t2], [], { userTeamId: 'T1', seasonYear: 2026 });
-  fillRoster(league, t1, 14, 70);
-  fillRoster(league, t2, 14, 70);
-  const youngIds: string[] = [];
-  for (const [id, age] of [['tw-20', 20], ['tw-22', 22], ['tw-24', 24], ['tw-25a', 25], ['tw-25b', 25], ['tw-26', 26]] as const) {
-    const p = mkPlayer(id, null, { age, overall: 62, pool: 'freeAgent' });
-    league.players.push(p);
-    youngIds.push(id);
-  }
-  const oldFa = mkPlayer('tw-old', null, { age: 30, overall: 70, pool: 'freeAgent' });
-  league.players.push(oldFa);
-  const rfa = mkPlayer('tw-rfa', null, { age: 21, overall: 68, pool: 'freeAgent' });
-  league.players.push(rfa);
-  createFreeAgencyState(league, {
-    rng: createRng(3),
-    extraFreeAgents: [{ playerId: 'tw-rfa', prevTeamId: 'T2', isRfa: true, qualifyingOffer: 2_000_000 }],
-  });
-  const result = fillTwoWayRosters(league, { autoUserTeam: true });
-  assert.equal(result.signed.length, 6, `兩隊各應簽滿 3 人，實為 ${result.signed.length}`);
-  for (const teamId of ['T1', 'T2']) {
-    const team = league.teams.find((t) => t.id === teamId)!;
-    assert.equal(team.twoWayIds.length, 3, `${teamId} 雙向名額應滿 3 人`);
-    for (const pid of team.twoWayIds) {
-      const contract = findContract(league, pid);
-      assert.ok(contract && contract.type === 'twoWay', `${pid} 應為雙向合約`);
-      const player = league.players.find((p) => p.id === pid)!;
-      assert.equal(player.teamId, teamId);
-      assert.ok(player.age <= 26, `${pid} 應為 26 歲以下，實為 ${player.age} 歲`);
-    }
-  }
-  assert.ok(!result.signed.some((s) => s.playerId === 'tw-rfa'), 'RFA 不得以雙向合約繞過報價單配對');
-  assert.ok(!result.signed.some((s) => s.playerId === 'tw-old'), '30 歲老將不進雙向名單');
-  assert.ok(result.signed.some((s) => s.playerId === 'tw-20'), '最年輕者應優先簽下');
-  __clearFreeAgencyStateForTests(league);
-  __clearOffseasonStateForTests(league);
-});
-
-test('fillTwoWayRosters：非自動模式不動玩家球隊的雙向名額', () => {
-  const t1 = mkTeam('T1', [], { wins: 41, losses: 41 });
-  const t2 = mkTeam('T2', [], { wins: 41, losses: 41 });
-  const league = mkLeague([t1, t2], [], { userTeamId: 'T1', seasonYear: 2026 });
-  fillRoster(league, t1, 14, 70);
-  fillRoster(league, t2, 14, 70);
-  for (const [id, age] of [['tw2-20', 20], ['tw2-22', 22], ['tw2-24', 24]] as const) {
-    league.players.push(mkPlayer(id, null, { age, overall: 62, pool: 'freeAgent' }));
-  }
-  createFreeAgencyState(league, { rng: createRng(4) });
-  const result = fillTwoWayRosters(league);
-  assert.equal(t1.twoWayIds.length, 0, '玩家球隊雙向名額應留給玩家自己決定');
-  assert.equal(t2.twoWayIds.length, 3, 'AI 球隊仍應填滿');
-  assert.ok(result.signed.every((s) => s.teamId === 'T2'));
-  __clearFreeAgencyStateForTests(league);
-  __clearOffseasonStateForTests(league);
-});
+// ------------------------------------------------------------------ 四、（7d 已移除雙向合約：原 fillTwoWayRosters 兩項測試刪除，
+// 無雙向合約的覆蓋見 tests/phase7d-no-two-way.test.ts）
 
 // ------------------------------------------------------------------ 五、季後賽系列賽中傷癒歸隊
 

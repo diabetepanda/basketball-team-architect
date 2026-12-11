@@ -118,7 +118,6 @@ export function retirePlayer(league: League, player: Player, reason?: string): v
     const team = findTeam(league, teamId);
     if (team) {
       team.rosterIds = team.rosterIds.filter((id) => id !== player.id);
-      team.twoWayIds = team.twoWayIds.filter((id) => id !== player.id);
       team.rotation.starters = team.rotation.starters.filter((id) => id !== player.id);
       team.rotation.benchOrder = team.rotation.benchOrder.filter((id) => id !== player.id);
       delete team.rotation.targetMinutes[player.id];

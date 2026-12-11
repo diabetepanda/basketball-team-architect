@@ -59,7 +59,7 @@ export function mkTeam(id: string, players: Player[], opts: MkTeamOpts = {}): Te
     conference: 'East', division: 'Atlantic', city: id,
     colors: { primary: '#000000', secondary: '#ffffff' },
     rosterIds: players.filter((p) => p.teamId === id).map((p) => p.id),
-    twoWayIds: [], gLeagueIds: [],
+    gLeagueIds: [],
     tactics: {
       pace: 50, threePointTendency: 50,
       playMix: { pickAndRoll: 25, post: 25, drive: 25, motion: 25 },

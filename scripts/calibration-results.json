@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T12:07:34.556Z",
+  "generatedAt": "2026-12-11T03:49:14.022Z",
   "page": {
     "title": "階段 4 校準",
     "subtitle": "模擬數據校準（階段 2 基準）＋自由球員／薪資／休賽期十季驗收（階段 4）",
@@ -15370,5 +15370,1607 @@
         }
       }
     ]
+  },
+  "phase7dHypothesis": {
+    "source": "scripts/phase7d-hypothesis-probe.ts（單一時間線 20 季，種子 1–20）",
+    "generatedAt": "2026-12-11T02:35:42.520Z",
+    "note": "panda 的推測「開局真實球員評分分布比遊戲生成的新秀長大後的分布還高，老球星退休後補不上」：正確。開局（2026，全真實球員）：均值 76.7、85+ 58 人（11%）、90+ 25 人（4.7%）；第 15–20 季生成球員平均：均值 74.4、85+ 3.9%、90+ 0.4%；每屆 5 年後平均 85+ 1.6 人、90+ 0.13 人（穩態需 5.8 人／屆，供需比 0.28）；落選 5 年後 ≥75 為 0/155。",
+    "keyNumbers": {
+      "verdict": "正確",
+      "openingDistribution": {
+        "n": 528,
+        "mean": 76.7,
+        "median": 76,
+        "p25": 72,
+        "p75": 80,
+        "n85Plus": 58,
+        "n90Plus": 25,
+        "pct85Plus": 11,
+        "pct90Plus": 4.7
+      },
+      "lateGeneratedAvgDistribution": {
+        "n": 495,
+        "mean": 74.4,
+        "median": 74.6,
+        "p25": 70.8,
+        "p75": 78,
+        "n85Plus": 19,
+        "n90Plus": 2,
+        "pct85Plus": 3.9,
+        "pct90Plus": 0.4
+      },
+      "seasonDistributions": [
+        {
+          "season": 2026,
+          "all": {
+            "n": 528,
+            "mean": 76.7,
+            "median": 76,
+            "p25": 72,
+            "p75": 80,
+            "n85Plus": 58,
+            "n90Plus": 25,
+            "pct85Plus": 11,
+            "pct90Plus": 4.7
+          },
+          "opening": {
+            "n": 528,
+            "mean": 76.7,
+            "median": 76,
+            "p25": 72,
+            "p75": 80,
+            "n85Plus": 58,
+            "n90Plus": 25,
+            "pct85Plus": 11,
+            "pct90Plus": 4.7
+          },
+          "generated": {
+            "n": 0,
+            "mean": 0,
+            "median": 0,
+            "p25": 0,
+            "p75": 0,
+            "n85Plus": 0,
+            "n90Plus": 0,
+            "pct85Plus": 0,
+            "pct90Plus": 0
+          }
+        },
+        {
+          "season": 2027,
+          "all": {
+            "n": 481,
+            "mean": 77,
+            "median": 76,
+            "p25": 72,
+            "p75": 80,
+            "n85Plus": 63,
+            "n90Plus": 27,
+            "pct85Plus": 13.1,
+            "pct90Plus": 5.6
+          },
+          "opening": {
+            "n": 437,
+            "mean": 77.9,
+            "median": 77,
+            "p25": 74,
+            "p75": 81,
+            "n85Plus": 63,
+            "n90Plus": 27,
+            "pct85Plus": 14.4,
+            "pct90Plus": 6.2
+          },
+          "generated": {
+            "n": 44,
+            "mean": 68.3,
+            "median": 69,
+            "p25": 64,
+            "p75": 71,
+            "n85Plus": 0,
+            "n90Plus": 0,
+            "pct85Plus": 0,
+            "pct90Plus": 0
+          }
+        },
+        {
+          "season": 2028,
+          "all": {
+            "n": 483,
+            "mean": 76.9,
+            "median": 77,
+            "p25": 73,
+            "p75": 80,
+            "n85Plus": 60,
+            "n90Plus": 25,
+            "pct85Plus": 12.4,
+            "pct90Plus": 5.2
+          },
+          "opening": {
+            "n": 395,
+            "mean": 78.8,
+            "median": 78,
+            "p25": 75,
+            "p75": 81,
+            "n85Plus": 60,
+            "n90Plus": 25,
+            "pct85Plus": 15.2,
+            "pct90Plus": 6.3
+          },
+          "generated": {
+            "n": 88,
+            "mean": 68.6,
+            "median": 68,
+            "p25": 65,
+            "p75": 72,
+            "n85Plus": 0,
+            "n90Plus": 0,
+            "pct85Plus": 0,
+            "pct90Plus": 0
+          }
+        },
+        {
+          "season": 2029,
+          "all": {
+            "n": 482,
+            "mean": 77,
+            "median": 77,
+            "p25": 73,
+            "p75": 81,
+            "n85Plus": 63,
+            "n90Plus": 29,
+            "pct85Plus": 13.1,
+            "pct90Plus": 6
+          },
+          "opening": {
+            "n": 361,
+            "mean": 79.6,
+            "median": 79,
+            "p25": 75,
+            "p75": 83,
+            "n85Plus": 63,
+            "n90Plus": 29,
+            "pct85Plus": 17.5,
+            "pct90Plus": 8
+          },
+          "generated": {
+            "n": 121,
+            "mean": 69.1,
+            "median": 69,
+            "p25": 66,
+            "p75": 72,
+            "n85Plus": 0,
+            "n90Plus": 0,
+            "pct85Plus": 0,
+            "pct90Plus": 0
+          }
+        },
+        {
+          "season": 2030,
+          "all": {
+            "n": 470,
+            "mean": 76.9,
+            "median": 77,
+            "p25": 72,
+            "p75": 81,
+            "n85Plus": 66,
+            "n90Plus": 27,
+            "pct85Plus": 14,
+            "pct90Plus": 5.7
+          },
+          "opening": {
+            "n": 324,
+            "mean": 80,
+            "median": 79,
+            "p25": 76,
+            "p75": 83,
+            "n85Plus": 65,
+            "n90Plus": 27,
+            "pct85Plus": 20.1,
+            "pct90Plus": 8.3
+          },
+          "generated": {
+            "n": 146,
+            "mean": 70,
+            "median": 70,
+            "p25": 67,
+            "p75": 72,
+            "n85Plus": 1,
+            "n90Plus": 0,
+            "pct85Plus": 0.7,
+            "pct90Plus": 0
+          }
+        },
+        {
+          "season": 2031,
+          "all": {
+            "n": 484,
+            "mean": 76.5,
+            "median": 76,
+            "p25": 72,
+            "p75": 81,
+            "n85Plus": 60,
+            "n90Plus": 26,
+            "pct85Plus": 12.4,
+            "pct90Plus": 5.4
+          },
+          "opening": {
+            "n": 292,
+            "mean": 80.3,
+            "median": 79,
+            "p25": 76,
+            "p75": 83,
+            "n85Plus": 59,
+            "n90Plus": 26,
+            "pct85Plus": 20.2,
+            "pct90Plus": 8.9
+          },
+          "generated": {
+            "n": 192,
+            "mean": 70.6,
+            "median": 70.5,
+            "p25": 67,
+            "p75": 74,
+            "n85Plus": 1,
+            "n90Plus": 0,
+            "pct85Plus": 0.5,
+            "pct90Plus": 0
+          }
+        },
+        {
+          "season": 2032,
+          "all": {
+            "n": 480,
+            "mean": 76.6,
+            "median": 76,
+            "p25": 72,
+            "p75": 81,
+            "n85Plus": 61,
+            "n90Plus": 22,
+            "pct85Plus": 12.7,
+            "pct90Plus": 4.6
+          },
+          "opening": {
+            "n": 275,
+            "mean": 80.3,
+            "median": 79,
+            "p25": 76,
+            "p75": 83,
+            "n85Plus": 57,
+            "n90Plus": 22,
+            "pct85Plus": 20.7,
+            "pct90Plus": 8
+          },
+          "generated": {
+            "n": 205,
+            "mean": 71.7,
+            "median": 71,
+            "p25": 68,
+            "p75": 75,
+            "n85Plus": 4,
+            "n90Plus": 0,
+            "pct85Plus": 2,
+            "pct90Plus": 0
+          }
+        },
+        {
+          "season": 2033,
+          "all": {
+            "n": 484,
+            "mean": 76.2,
+            "median": 76,
+            "p25": 71,
+            "p75": 81,
+            "n85Plus": 58,
+            "n90Plus": 20,
+            "pct85Plus": 12,
+            "pct90Plus": 4.1
+          },
+          "opening": {
+            "n": 243,
+            "mean": 80.3,
+            "median": 79,
+            "p25": 76,
+            "p75": 83,
+            "n85Plus": 53,
+            "n90Plus": 20,
+            "pct85Plus": 21.8,
+            "pct90Plus": 8.2
+          },
+          "generated": {
+            "n": 241,
+            "mean": 72.1,
+            "median": 71,
+            "p25": 69,
+            "p75": 76,
+            "n85Plus": 5,
+            "n90Plus": 0,
+            "pct85Plus": 2.1,
+            "pct90Plus": 0
+          }
+        },
+        {
+          "season": 2034,
+          "all": {
+            "n": 484,
+            "mean": 76,
+            "median": 75.5,
+            "p25": 72,
+            "p75": 80,
+            "n85Plus": 53,
+            "n90Plus": 16,
+            "pct85Plus": 11,
+            "pct90Plus": 3.3
+          },
+          "opening": {
+            "n": 209,
+            "mean": 80.2,
+            "median": 79,
+            "p25": 75,
+            "p75": 84,
+            "n85Plus": 46,
+            "n90Plus": 16,
+            "pct85Plus": 22,
+            "pct90Plus": 7.7
+          },
+          "generated": {
+            "n": 275,
+            "mean": 72.9,
+            "median": 72,
+            "p25": 69,
+            "p75": 77,
+            "n85Plus": 7,
+            "n90Plus": 0,
+            "pct85Plus": 2.5,
+            "pct90Plus": 0
+          }
+        },
+        {
+          "season": 2035,
+          "all": {
+            "n": 492,
+            "mean": 75.4,
+            "median": 75,
+            "p25": 71,
+            "p75": 79,
+            "n85Plus": 49,
+            "n90Plus": 12,
+            "pct85Plus": 10,
+            "pct90Plus": 2.4
+          },
+          "opening": {
+            "n": 171,
+            "mean": 80,
+            "median": 79,
+            "p25": 75,
+            "p75": 84,
+            "n85Plus": 41,
+            "n90Plus": 12,
+            "pct85Plus": 24,
+            "pct90Plus": 7
+          },
+          "generated": {
+            "n": 321,
+            "mean": 73,
+            "median": 73,
+            "p25": 70,
+            "p75": 77,
+            "n85Plus": 8,
+            "n90Plus": 0,
+            "pct85Plus": 2.5,
+            "pct90Plus": 0
+          }
+        },
+        {
+          "season": 2036,
+          "all": {
+            "n": 486,
+            "mean": 75.2,
+            "median": 75,
+            "p25": 71,
+            "p75": 79,
+            "n85Plus": 47,
+            "n90Plus": 10,
+            "pct85Plus": 9.7,
+            "pct90Plus": 2.1
+          },
+          "opening": {
+            "n": 146,
+            "mean": 79.6,
+            "median": 78.5,
+            "p25": 75,
+            "p75": 84,
+            "n85Plus": 35,
+            "n90Plus": 10,
+            "pct85Plus": 24,
+            "pct90Plus": 6.8
+          },
+          "generated": {
+            "n": 340,
+            "mean": 73.3,
+            "median": 73,
+            "p25": 70,
+            "p75": 77,
+            "n85Plus": 12,
+            "n90Plus": 0,
+            "pct85Plus": 3.5,
+            "pct90Plus": 0
+          }
+        },
+        {
+          "season": 2037,
+          "all": {
+            "n": 493,
+            "mean": 75.1,
+            "median": 75,
+            "p25": 71,
+            "p75": 79,
+            "n85Plus": 44,
+            "n90Plus": 9,
+            "pct85Plus": 8.9,
+            "pct90Plus": 1.8
+          },
+          "opening": {
+            "n": 111,
+            "mean": 80.1,
+            "median": 79,
+            "p25": 75,
+            "p75": 84,
+            "n85Plus": 26,
+            "n90Plus": 9,
+            "pct85Plus": 23.4,
+            "pct90Plus": 8.1
+          },
+          "generated": {
+            "n": 382,
+            "mean": 73.6,
+            "median": 73,
+            "p25": 70,
+            "p75": 77,
+            "n85Plus": 18,
+            "n90Plus": 0,
+            "pct85Plus": 4.7,
+            "pct90Plus": 0
+          }
+        },
+        {
+          "season": 2038,
+          "all": {
+            "n": 496,
+            "mean": 75,
+            "median": 74.5,
+            "p25": 71,
+            "p75": 78,
+            "n85Plus": 37,
+            "n90Plus": 8,
+            "pct85Plus": 7.5,
+            "pct90Plus": 1.6
+          },
+          "opening": {
+            "n": 89,
+            "mean": 79.7,
+            "median": 78,
+            "p25": 74,
+            "p75": 83,
+            "n85Plus": 19,
+            "n90Plus": 8,
+            "pct85Plus": 21.3,
+            "pct90Plus": 9
+          },
+          "generated": {
+            "n": 407,
+            "mean": 73.9,
+            "median": 74,
+            "p25": 70,
+            "p75": 77,
+            "n85Plus": 18,
+            "n90Plus": 0,
+            "pct85Plus": 4.4,
+            "pct90Plus": 0
+          }
+        },
+        {
+          "season": 2039,
+          "all": {
+            "n": 496,
+            "mean": 74.7,
+            "median": 75,
+            "p25": 71,
+            "p75": 78,
+            "n85Plus": 32,
+            "n90Plus": 7,
+            "pct85Plus": 6.5,
+            "pct90Plus": 1.4
+          },
+          "opening": {
+            "n": 61,
+            "mean": 80.1,
+            "median": 79,
+            "p25": 75,
+            "p75": 83,
+            "n85Plus": 13,
+            "n90Plus": 6,
+            "pct85Plus": 21.3,
+            "pct90Plus": 9.8
+          },
+          "generated": {
+            "n": 435,
+            "mean": 74,
+            "median": 74,
+            "p25": 70,
+            "p75": 77,
+            "n85Plus": 19,
+            "n90Plus": 1,
+            "pct85Plus": 4.4,
+            "pct90Plus": 0.2
+          }
+        },
+        {
+          "season": 2040,
+          "all": {
+            "n": 502,
+            "mean": 74.5,
+            "median": 74,
+            "p25": 70,
+            "p75": 78,
+            "n85Plus": 30,
+            "n90Plus": 6,
+            "pct85Plus": 6,
+            "pct90Plus": 1.2
+          },
+          "opening": {
+            "n": 40,
+            "mean": 80.3,
+            "median": 80,
+            "p25": 74,
+            "p75": 86,
+            "n85Plus": 11,
+            "n90Plus": 4,
+            "pct85Plus": 27.5,
+            "pct90Plus": 10
+          },
+          "generated": {
+            "n": 462,
+            "mean": 74,
+            "median": 74,
+            "p25": 70,
+            "p75": 77,
+            "n85Plus": 19,
+            "n90Plus": 2,
+            "pct85Plus": 4.1,
+            "pct90Plus": 0.4
+          }
+        },
+        {
+          "season": 2041,
+          "all": {
+            "n": 500,
+            "mean": 74.5,
+            "median": 75,
+            "p25": 71,
+            "p75": 78,
+            "n85Plus": 27,
+            "n90Plus": 5,
+            "pct85Plus": 5.4,
+            "pct90Plus": 1
+          },
+          "opening": {
+            "n": 24,
+            "mean": 81.8,
+            "median": 80.5,
+            "p25": 77,
+            "p75": 86,
+            "n85Plus": 8,
+            "n90Plus": 3,
+            "pct85Plus": 33.3,
+            "pct90Plus": 12.5
+          },
+          "generated": {
+            "n": 476,
+            "mean": 74.1,
+            "median": 74,
+            "p25": 70,
+            "p75": 78,
+            "n85Plus": 19,
+            "n90Plus": 2,
+            "pct85Plus": 4,
+            "pct90Plus": 0.4
+          }
+        },
+        {
+          "season": 2042,
+          "all": {
+            "n": 511,
+            "mean": 74.5,
+            "median": 75,
+            "p25": 71,
+            "p75": 78,
+            "n85Plus": 22,
+            "n90Plus": 4,
+            "pct85Plus": 4.3,
+            "pct90Plus": 0.8
+          },
+          "opening": {
+            "n": 20,
+            "mean": 80.7,
+            "median": 81,
+            "p25": 76,
+            "p75": 83,
+            "n85Plus": 3,
+            "n90Plus": 2,
+            "pct85Plus": 15,
+            "pct90Plus": 10
+          },
+          "generated": {
+            "n": 491,
+            "mean": 74.2,
+            "median": 74,
+            "p25": 70,
+            "p75": 78,
+            "n85Plus": 19,
+            "n90Plus": 2,
+            "pct85Plus": 3.9,
+            "pct90Plus": 0.4
+          }
+        },
+        {
+          "season": 2043,
+          "all": {
+            "n": 508,
+            "mean": 74.7,
+            "median": 75,
+            "p25": 71,
+            "p75": 78,
+            "n85Plus": 22,
+            "n90Plus": 3,
+            "pct85Plus": 4.3,
+            "pct90Plus": 0.6
+          },
+          "opening": {
+            "n": 11,
+            "mean": 79.7,
+            "median": 80,
+            "p25": 73,
+            "p75": 80,
+            "n85Plus": 3,
+            "n90Plus": 1,
+            "pct85Plus": 27.3,
+            "pct90Plus": 9.1
+          },
+          "generated": {
+            "n": 497,
+            "mean": 74.6,
+            "median": 75,
+            "p25": 71,
+            "p75": 78,
+            "n85Plus": 19,
+            "n90Plus": 2,
+            "pct85Plus": 3.8,
+            "pct90Plus": 0.4
+          }
+        },
+        {
+          "season": 2044,
+          "all": {
+            "n": 509,
+            "mean": 74.6,
+            "median": 75,
+            "p25": 72,
+            "p75": 78,
+            "n85Plus": 20,
+            "n90Plus": 2,
+            "pct85Plus": 3.9,
+            "pct90Plus": 0.4
+          },
+          "opening": {
+            "n": 4,
+            "mean": 83,
+            "median": 83.5,
+            "p25": 76,
+            "p75": 86,
+            "n85Plus": 2,
+            "n90Plus": 0,
+            "pct85Plus": 50,
+            "pct90Plus": 0
+          },
+          "generated": {
+            "n": 505,
+            "mean": 74.5,
+            "median": 75,
+            "p25": 72,
+            "p75": 78,
+            "n85Plus": 18,
+            "n90Plus": 2,
+            "pct85Plus": 3.6,
+            "pct90Plus": 0.4
+          }
+        },
+        {
+          "season": 2045,
+          "all": {
+            "n": 510,
+            "mean": 74.4,
+            "median": 75,
+            "p25": 71,
+            "p75": 78,
+            "n85Plus": 23,
+            "n90Plus": 2,
+            "pct85Plus": 4.5,
+            "pct90Plus": 0.4
+          },
+          "opening": {
+            "n": 3,
+            "mean": 82.3,
+            "median": 83,
+            "p25": 78,
+            "p75": 83,
+            "n85Plus": 1,
+            "n90Plus": 0,
+            "pct85Plus": 33.3,
+            "pct90Plus": 0
+          },
+          "generated": {
+            "n": 507,
+            "mean": 74.4,
+            "median": 75,
+            "p25": 71,
+            "p75": 78,
+            "n85Plus": 22,
+            "n90Plus": 2,
+            "pct85Plus": 4.3,
+            "pct90Plus": 0.4
+          }
+        },
+        {
+          "season": 2046,
+          "all": {
+            "n": 510,
+            "mean": 74.3,
+            "median": 74,
+            "p25": 70,
+            "p75": 78,
+            "n85Plus": 21,
+            "n90Plus": 2,
+            "pct85Plus": 4.1,
+            "pct90Plus": 0.4
+          },
+          "opening": {
+            "n": 2,
+            "mean": 78.5,
+            "median": 78.5,
+            "p25": 75,
+            "p75": 75,
+            "n85Plus": 0,
+            "n90Plus": 0,
+            "pct85Plus": 0,
+            "pct90Plus": 0
+          },
+          "generated": {
+            "n": 508,
+            "mean": 74.3,
+            "median": 74,
+            "p25": 70,
+            "p75": 78,
+            "n85Plus": 21,
+            "n90Plus": 2,
+            "pct85Plus": 4.1,
+            "pct90Plus": 0.4
+          }
+        }
+      ],
+      "perClass5y": [
+        {
+          "draftYear": 2027,
+          "n": 70,
+          "n85Plus": 2,
+          "n90Plus": 0,
+          "undraftedN": 10,
+          "undrafted75Plus": 0,
+          "undraftedPeak75Plus": 0
+        },
+        {
+          "draftYear": 2028,
+          "n": 70,
+          "n85Plus": 1,
+          "n90Plus": 0,
+          "undraftedN": 10,
+          "undrafted75Plus": 0,
+          "undraftedPeak75Plus": 0
+        },
+        {
+          "draftYear": 2029,
+          "n": 70,
+          "n85Plus": 1,
+          "n90Plus": 0,
+          "undraftedN": 11,
+          "undrafted75Plus": 0,
+          "undraftedPeak75Plus": 0
+        },
+        {
+          "draftYear": 2030,
+          "n": 70,
+          "n85Plus": 4,
+          "n90Plus": 0,
+          "undraftedN": 11,
+          "undrafted75Plus": 0,
+          "undraftedPeak75Plus": 0
+        },
+        {
+          "draftYear": 2031,
+          "n": 70,
+          "n85Plus": 0,
+          "n90Plus": 0,
+          "undraftedN": 11,
+          "undrafted75Plus": 0,
+          "undraftedPeak75Plus": 0
+        },
+        {
+          "draftYear": 2032,
+          "n": 70,
+          "n85Plus": 2,
+          "n90Plus": 0,
+          "undraftedN": 11,
+          "undrafted75Plus": 0,
+          "undraftedPeak75Plus": 0
+        },
+        {
+          "draftYear": 2033,
+          "n": 70,
+          "n85Plus": 1,
+          "n90Plus": 0,
+          "undraftedN": 11,
+          "undrafted75Plus": 0,
+          "undraftedPeak75Plus": 0
+        },
+        {
+          "draftYear": 2034,
+          "n": 70,
+          "n85Plus": 2,
+          "n90Plus": 0,
+          "undraftedN": 10,
+          "undrafted75Plus": 0,
+          "undraftedPeak75Plus": 0
+        },
+        {
+          "draftYear": 2035,
+          "n": 70,
+          "n85Plus": 2,
+          "n90Plus": 0,
+          "undraftedN": 10,
+          "undrafted75Plus": 0,
+          "undraftedPeak75Plus": 0
+        },
+        {
+          "draftYear": 2036,
+          "n": 70,
+          "n85Plus": 0,
+          "n90Plus": 0,
+          "undraftedN": 10,
+          "undrafted75Plus": 0,
+          "undraftedPeak75Plus": 0
+        },
+        {
+          "draftYear": 2037,
+          "n": 70,
+          "n85Plus": 2,
+          "n90Plus": 1,
+          "undraftedN": 10,
+          "undrafted75Plus": 0,
+          "undraftedPeak75Plus": 0
+        },
+        {
+          "draftYear": 2038,
+          "n": 70,
+          "n85Plus": 2,
+          "n90Plus": 1,
+          "undraftedN": 10,
+          "undrafted75Plus": 0,
+          "undraftedPeak75Plus": 0
+        },
+        {
+          "draftYear": 2039,
+          "n": 70,
+          "n85Plus": 2,
+          "n90Plus": 0,
+          "undraftedN": 10,
+          "undrafted75Plus": 0,
+          "undraftedPeak75Plus": 0
+        },
+        {
+          "draftYear": 2040,
+          "n": 70,
+          "n85Plus": 2,
+          "n90Plus": 0,
+          "undraftedN": 10,
+          "undrafted75Plus": 0,
+          "undraftedPeak75Plus": 0
+        },
+        {
+          "draftYear": 2041,
+          "n": 70,
+          "n85Plus": 1,
+          "n90Plus": 0,
+          "undraftedN": 10,
+          "undrafted75Plus": 0,
+          "undraftedPeak75Plus": 0
+        }
+      ],
+      "undrafted5y": {
+        "n": 155,
+        "reached75Plus": 0,
+        "peaked75Plus": 0,
+        "meanOverall5y": 63.2,
+        "meanCeiling": 71.2
+      }
+    }
+  },
+  "phase7dCareerProbe": {
+    "source": "scripts/phase7d-career-probe.ts（40 屆、30 分鐘、12 年生涯，v2 參數）",
+    "generatedAt": "2026-12-11T02:53:12.147Z",
+    "note": "生涯探針（每屆 70 人全取、12 年成長）：v2 每屆峰值 85+ 13.5 人、90+ 4.6 人、5 年後 85+ 5.3 人、90+ 1.2 人；bust（前 5 順位）7.5%、steal（15 順位以後）32.1%、落選 steal 22.5%（探針給每人 30 分鐘，實測兌現約為探針的一半，見 phase7-design.md §11.12）。7c 基線：峰值 85+ 6.43 人、90+ 1.40 人；v1：10.83／3.63 人。",
+    "keyNumbers": {
+      "classes": 40,
+      "perClass": {
+        "peak85": 13.5,
+        "peak90": 4.6,
+        "y5_85": 5.3,
+        "y5_90": 1.2
+      },
+      "bands": {
+        "top5": {
+          "n": 200,
+          "meanPeak": 85.9,
+          "peak85": 124,
+          "peak90": 64,
+          "mean5y": 83.8,
+          "y5_85": 89,
+          "y5_90": 32,
+          "bust": 15,
+          "steal": 0
+        },
+        "pick6_14": {
+          "n": 360,
+          "meanPeak": 83.8,
+          "peak85": 160,
+          "peak90": 64,
+          "mean5y": 80.5,
+          "y5_85": 65,
+          "y5_90": 12,
+          "bust": 0,
+          "steal": 0
+        },
+        "pick15_30": {
+          "n": 640,
+          "meanPeak": 80.4,
+          "peak85": 142,
+          "peak90": 35,
+          "mean5y": 77.6,
+          "y5_85": 45,
+          "y5_90": 4,
+          "bust": 0,
+          "steal": 332
+        },
+        "pick31_60": {
+          "n": 1200,
+          "meanPeak": 76.7,
+          "peak85": 102,
+          "peak90": 18,
+          "mean5y": 73.9,
+          "y5_85": 13,
+          "y5_90": 0,
+          "bust": 0,
+          "steal": 298
+        },
+        "undrafted": {
+          "n": 400,
+          "meanPeak": 74.6,
+          "peak85": 12,
+          "peak90": 3,
+          "mean5y": 71.3,
+          "y5_85": 0,
+          "y5_90": 0,
+          "bust": 0,
+          "steal": 90
+        }
+      },
+      "bustTop5Rate": 7.5,
+      "steal15PlusRate": 32.1,
+      "undraftedStealRate": 22.5
+    }
+  },
+  "phase7dGrowth20": {
+    "source": "scripts/phase7d-twenty-season-run.ts（種子 1–20，20 季，v2 最終參數）",
+    "generatedAt": "2026-12-11T03:20:12.554Z",
+    "note": "20 季目標：均值每季與開局（77.9）相差 1 以內、85+ 每季 40–65 人、90+ 每季 ≥10 人。實測：均值 76.6–77.9（未達成）、85+ 52–77 人（未達成）、90+ 最低 7 人（未達成）。85+ 前 5 季平均 64.6 人、後 5 季平均 53.6 人；終點（2046 開季）：均值 77.2、85+ 55 人、90+ 13 人。",
+    "keyNumbers": {
+      "openingMean": 77.9,
+      "meanOvrPerSeason": [
+        77.9,
+        77.8,
+        77.8,
+        77.7,
+        77.9,
+        77.7,
+        77.7,
+        77.8,
+        77.8,
+        77.6,
+        77.2,
+        77.1,
+        77.1,
+        76.8,
+        76.9,
+        77,
+        76.6,
+        76.9,
+        77,
+        77
+      ],
+      "n85PlusPerSeason": [
+        58,
+        67,
+        64,
+        67,
+        67,
+        75,
+        77,
+        73,
+        73,
+        68,
+        63,
+        63,
+        63,
+        60,
+        59,
+        56,
+        52,
+        54,
+        54,
+        52
+      ],
+      "n90PlusPerSeason": [
+        25,
+        28,
+        24,
+        27,
+        27,
+        24,
+        26,
+        21,
+        20,
+        21,
+        16,
+        14,
+        16,
+        15,
+        14,
+        13,
+        12,
+        9,
+        9,
+        7
+      ],
+      "finalDistribution": {
+        "season": 2046,
+        "n": 450,
+        "mean": 77.2,
+        "median": 77,
+        "p25": 73,
+        "p75": 80,
+        "n85Plus": 55,
+        "n90Plus": 13
+      },
+      "targets": {
+        "meanOvrWithin1OfOpening": false,
+        "meanOvrMin": 76.6,
+        "meanOvrMax": 77.9,
+        "meanOvrOverall": 77.4,
+        "n85PlusAllWithin40_65": false,
+        "n85PlusMin": 52,
+        "n85PlusMax": 77,
+        "n90PlusAllAtLeast10": false,
+        "n90PlusMin": 7,
+        "overTaxAvg4_8": false,
+        "overTaxAvg": 8.8,
+        "shortfallTotalUnder500M": true,
+        "shortfallTotalUsd": 0,
+        "bustWithin15_30": true,
+        "bustRate": 18.9
+      },
+      "mean85First5": 64.6,
+      "mean85Last5": 53.6
+    }
+  },
+  "phase7dGrowth30": {
+    "source": "scripts/phase7d-season-run.ts 30（種子 1–30，30 季，v2 最終參數）",
+    "generatedAt": "2026-12-11T03:37:30.966Z",
+    "note": "30 季漂移檢查：均值 76.6–77.9（開局 77.9）、85+ 48–77 人、90+ 最低 7 人；終點（2056 開季）：均值 77.2、85+ 54 人、90+ 14 人。",
+    "keyNumbers": {
+      "openingMean": 77.9,
+      "meanOvrPerSeason": [
+        77.9,
+        77.8,
+        77.8,
+        77.7,
+        77.9,
+        77.7,
+        77.7,
+        77.8,
+        77.8,
+        77.6,
+        77.2,
+        77.1,
+        77.1,
+        76.8,
+        76.9,
+        77,
+        76.6,
+        76.9,
+        77,
+        77,
+        77.2,
+        77.2,
+        77.5,
+        77.4,
+        77.3,
+        77.5,
+        77.5,
+        77.3,
+        77.3,
+        77.4
+      ],
+      "n85PlusPerSeason": [
+        58,
+        67,
+        64,
+        67,
+        67,
+        75,
+        77,
+        73,
+        73,
+        68,
+        63,
+        63,
+        63,
+        60,
+        59,
+        56,
+        52,
+        54,
+        54,
+        52,
+        55,
+        49,
+        49,
+        53,
+        48,
+        48,
+        49,
+        51,
+        56,
+        56
+      ],
+      "n90PlusPerSeason": [
+        25,
+        28,
+        24,
+        27,
+        27,
+        24,
+        26,
+        21,
+        20,
+        21,
+        16,
+        14,
+        16,
+        15,
+        14,
+        13,
+        12,
+        9,
+        9,
+        7,
+        13,
+        12,
+        12,
+        8,
+        11,
+        13,
+        15,
+        15,
+        16,
+        15
+      ],
+      "finalDistribution": {
+        "season": 2056,
+        "n": 450,
+        "mean": 77.2,
+        "median": 77,
+        "p25": 73,
+        "p75": 81,
+        "n85Plus": 54,
+        "n90Plus": 14
+      },
+      "targets": {
+        "meanOvrWithin1OfOpening": false,
+        "meanOvrMin": 76.6,
+        "meanOvrMax": 77.9,
+        "meanOvrOverall": 77.4,
+        "n85PlusAllWithin40_65": false,
+        "n85PlusMin": 48,
+        "n85PlusMax": 77,
+        "n90PlusAllAtLeast10": false,
+        "n90PlusMin": 7,
+        "overTaxAvg4_8": true,
+        "overTaxAvg": 7.7,
+        "shortfallTotalUnder500M": true,
+        "shortfallTotalUsd": 0,
+        "bustWithin15_30": false,
+        "bustRate": 13.7
+      }
+    }
+  },
+  "phase7dRookies": {
+    "source": "scripts/phase7d-twenty-season-run.ts（2027–2041 屆，5 年後量測）",
+    "generatedAt": "2026-12-11T03:20:12.554Z",
+    "note": "bust＝前 5 順位、5 年後 OVR < 75；steal＝15 順位以後 5 年後 OVR ≥ 78，或落選 5 年後 OVR ≥ 75。20 季：bust 14/74（18.9%）、steal 13.5%（114/845）、落選 5 年後 ≥75 為 0/155（0%）；每屆平均 5 年後 85+ 3.6 人、90+ 0.53 人。",
+    "keyNumbers": {
+      "perClass5y": [
+        {
+          "draftYear": 2027,
+          "n85": 3,
+          "n90": 0,
+          "n": 70
+        },
+        {
+          "draftYear": 2028,
+          "n85": 3,
+          "n90": 0,
+          "n": 70
+        },
+        {
+          "draftYear": 2029,
+          "n85": 1,
+          "n90": 0,
+          "n": 70
+        },
+        {
+          "draftYear": 2030,
+          "n85": 8,
+          "n90": 1,
+          "n": 70
+        },
+        {
+          "draftYear": 2031,
+          "n85": 4,
+          "n90": 2,
+          "n": 70
+        },
+        {
+          "draftYear": 2032,
+          "n85": 6,
+          "n90": 0,
+          "n": 70
+        },
+        {
+          "draftYear": 2033,
+          "n85": 2,
+          "n90": 0,
+          "n": 70
+        },
+        {
+          "draftYear": 2034,
+          "n85": 6,
+          "n90": 1,
+          "n": 70
+        },
+        {
+          "draftYear": 2035,
+          "n85": 4,
+          "n90": 1,
+          "n": 70
+        },
+        {
+          "draftYear": 2036,
+          "n85": 2,
+          "n90": 0,
+          "n": 70
+        },
+        {
+          "draftYear": 2037,
+          "n85": 3,
+          "n90": 1,
+          "n": 70
+        },
+        {
+          "draftYear": 2038,
+          "n85": 5,
+          "n90": 1,
+          "n": 70
+        },
+        {
+          "draftYear": 2039,
+          "n85": 2,
+          "n90": 0,
+          "n": 70
+        },
+        {
+          "draftYear": 2040,
+          "n85": 1,
+          "n90": 0,
+          "n": 70
+        },
+        {
+          "draftYear": 2041,
+          "n85": 4,
+          "n90": 1,
+          "n": 70
+        }
+      ],
+      "perClass5yAvg85": 3.6,
+      "perClass5yAvg90": 0.53,
+      "bustTop5": {
+        "n": 74,
+        "bust": 14,
+        "rate": 18.9
+      },
+      "steal15Plus": {
+        "n": 845,
+        "steal": 114,
+        "rate": 13.5
+      },
+      "undrafted5y": {
+        "n": 155,
+        "reached75Plus": 0,
+        "rate": 0
+      }
+    }
+  },
+  "phase7dEconomy20": {
+    "source": "scripts/phase7d-twenty-season-run.ts（種子 1–20，20 季）",
+    "generatedAt": "2026-12-11T03:20:12.554Z",
+    "note": "超稅隊數逐季：14／15／15／14／14／12／12／10／9／7／9／7／8／7／5／3／5／3／4／3 隊，平均 8.8 隊／季（目標大約 4–8）。補最低薪資線 20 季合計 $0.0M（0 隊次，目標 < $500M）。7c 為超稅均值 4.2 隊／季、補發 $1,733.2M。",
+    "keyNumbers": {
+      "overTaxPerSeason": [
+        14,
+        15,
+        15,
+        14,
+        14,
+        12,
+        12,
+        10,
+        9,
+        7,
+        9,
+        7,
+        8,
+        7,
+        5,
+        3,
+        5,
+        3,
+        4,
+        3
+      ],
+      "avgOverTaxTeams": 8.8,
+      "shortfallPerSeason": [
+        {
+          "season": 2026,
+          "teams": 0,
+          "totalUsd": 0
+        },
+        {
+          "season": 2027,
+          "teams": 0,
+          "totalUsd": 0
+        },
+        {
+          "season": 2028,
+          "teams": 0,
+          "totalUsd": 0
+        },
+        {
+          "season": 2029,
+          "teams": 0,
+          "totalUsd": 0
+        },
+        {
+          "season": 2030,
+          "teams": 0,
+          "totalUsd": 0
+        },
+        {
+          "season": 2031,
+          "teams": 0,
+          "totalUsd": 0
+        },
+        {
+          "season": 2032,
+          "teams": 0,
+          "totalUsd": 0
+        },
+        {
+          "season": 2033,
+          "teams": 0,
+          "totalUsd": 0
+        },
+        {
+          "season": 2034,
+          "teams": 0,
+          "totalUsd": 0
+        },
+        {
+          "season": 2035,
+          "teams": 0,
+          "totalUsd": 0
+        },
+        {
+          "season": 2036,
+          "teams": 0,
+          "totalUsd": 0
+        },
+        {
+          "season": 2037,
+          "teams": 0,
+          "totalUsd": 0
+        },
+        {
+          "season": 2038,
+          "teams": 0,
+          "totalUsd": 0
+        },
+        {
+          "season": 2039,
+          "teams": 0,
+          "totalUsd": 0
+        },
+        {
+          "season": 2040,
+          "teams": 0,
+          "totalUsd": 0
+        },
+        {
+          "season": 2041,
+          "teams": 0,
+          "totalUsd": 0
+        },
+        {
+          "season": 2042,
+          "teams": 0,
+          "totalUsd": 0
+        },
+        {
+          "season": 2043,
+          "teams": 0,
+          "totalUsd": 0
+        },
+        {
+          "season": 2044,
+          "teams": 0,
+          "totalUsd": 0
+        },
+        {
+          "season": 2045,
+          "teams": 0,
+          "totalUsd": 0
+        }
+      ],
+      "shortfallTeamsTotal": 0,
+      "shortfallTotalUsd": 0
+    }
+  },
+  "phase7dSave": {
+    "source": "scripts/phase7d-save-measure.ts（種子 1–10，10 季，v2 參數＋7d 摘要壓縮）",
+    "generatedAt": "2026-12-11T03:43:26.091Z",
+    "note": "7d 摘要壓縮：超過 3 季以前的逐場比賽 pack 成每季一條摘要字串（隊伍＋比分），以 archivedGamesSummary 寫出；最近 3 季維持元組。10 季存檔 5.23 MB（目標 < 6 MB）；20 季存檔 7.58 MB（目標 < 8 MB，連跑實測）；50 季估算見 phase7-design.md §11.12（以 20 季 7.58 MB → 30 季 9.97 MB（每季約 +0.24 MB）線性外推）。球員生涯數據（seasonHistory）與歷史紀錄完整保留。",
+    "keyNumbers": {
+      "saveMBPerSeason": [
+        {
+          "season": 0,
+          "saveMB": 1
+        },
+        {
+          "season": 2026,
+          "saveMB": 2.03
+        },
+        {
+          "season": 2027,
+          "saveMB": 2.59
+        },
+        {
+          "season": 2028,
+          "saveMB": 3.19
+        },
+        {
+          "season": 2029,
+          "saveMB": 3.7
+        },
+        {
+          "season": 2030,
+          "saveMB": 3.98
+        },
+        {
+          "season": 2031,
+          "saveMB": 4.25
+        },
+        {
+          "season": 2032,
+          "saveMB": 4.48
+        },
+        {
+          "season": 2033,
+          "saveMB": 4.72
+        },
+        {
+          "season": 2034,
+          "saveMB": 4.97
+        },
+        {
+          "season": 2035,
+          "saveMB": 5.23
+        }
+      ],
+      "saveMB10Seasons": 5.23,
+      "saveMB20Seasons": 7.58,
+      "sectionsMBLastMeasured": {
+        "id": 0,
+        "name": 0,
+        "currentSeason": 0,
+        "season": 0,
+        "teams": 0.05,
+        "players": 1.765,
+        "prospects": 0,
+        "picks": 0.089,
+        "staff": 0,
+        "games": 0.36,
+        "transactions": 0.646,
+        "history": 0.578,
+        "seasonHistory": 0.541,
+        "contracts": 0.263,
+        "expiredContracts": 0.007,
+        "archivedGames": 0.273,
+        "growthReports": 0.254,
+        "userTeamId": 0,
+        "seed": 0,
+        "createdAt": 0,
+        "updatedAt": 0,
+        "version": 0,
+        "disabledPlayerExceptions": 0,
+        "injuryNotices": 0.009,
+        "tradeFatigue": 0.011,
+        "aiTradeProposalLog": 0.002,
+        "draftClassMeta": 0,
+        "draftScoutState": 0,
+        "draftLottery": 0.002,
+        "lotteryReveal": 0,
+        "draftState": 0.021,
+        "draftHistory": 0.22,
+        "archivedGamesSummary": 0.138,
+        "_total": 5.23
+      }
+    }
+  },
+  "phase7dNoTwoWay": {
+    "source": "scripts/assemble.ts＋scripts/apply-contracts.ts（2026-12-11 重產）＋ scripts/phase7d-twenty-season-run.ts",
+    "generatedAt": "2026-12-11T03:49:14.022Z",
+    "note": "設計決定是「不做雙向合約」。開局資料：舊雙向 90 人中 15 人遞補為標準底薪合約（1 年、按年資取底薪表）、75 人改為自由球員（另 3 名具真實標準合約者 Nance／Vukcevic／Baba Miller 恢復回隊）；在隊 528→453 人、自由球員池 36→111 人、G League 池 21 人不變、總計 585 人不變；在隊薪資總額 $5,832,837,744（遊戲薪資較舊制 +$41,218,000＝15 名遞補底薪合計）；27 隊 15 人、MIL／LAC／WAS 16 人（開季強制裁員各裁 1 人）。20 季連跑：總違規 0、逐日名單違規 0 天。",
+    "keyNumbers": {
+      "openingInTeam": 453,
+      "openingFreeAgents": 111,
+      "openingGLeague": 21,
+      "openingTotal": 585,
+      "promotedStandard": 15,
+      "demotedToFreeAgent": 75,
+      "restoredToTeam": 3,
+      "overStandardRoster": [
+        "LAC",
+        "MIL",
+        "WAS"
+      ],
+      "totalPayrollUsd": 5832837744,
+      "totalViolations20Seasons": 0
+    }
   }
 }

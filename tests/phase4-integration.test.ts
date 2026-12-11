@@ -8,11 +8,11 @@
  * 3. 舊存檔相容：舊形狀存檔讀入補齊、新形狀存檔 round-trip 不變。
  *
  * 已知資料狀態（套用後、開季前，見 scripts/apply-contracts-report.json）：
- * - LAC、MIL 標準名單 16 人（Nance／Miller 依 BRef 改判為標準合約所致），
- *   SAC、WAS 標準名單 15 人（Cardwell／Vukcevic 依 2026-12-08 選項稽核
- *   改判為標準合約所致），其餘 26 隊 14–15 人；僅 MEM 雙向 4 人，其餘 3 人。
- *   開季第一季的 gate 會列出這 3 隊；第一季打完、合約到期釋出後，
- *   休賽期補滿流程會把名單帶回 14–15 人（見本檔第 2 項斷言）。
+ * - MIL、LAC、WAS 標準名單 16 人（Nance／Baba Miller／Vukcevic 具真實標準合約，
+ *   7d 恢復回隊所致），其餘 27 隊 15 人；7d 已移除雙向合約。
+ *   開季第一季的 gate 會列出這 3 隊；開季強制裁員會在第一天把他們裁回 15 人，
+ *   第一季打完、合約到期釋出後，休賽期補滿流程會把名單帶回 14–15 人
+ *   （見本檔第 2 項斷言）。
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -60,7 +60,8 @@ test('整合：合約套用——重點球員年薪／年限／來源正確', ()
   assert.equal(byId.get('ORL-jonathan-isaac')!.salaryByYear[0], 10_449_421);
   // Klay：名單 $7,660,317 是獨行俠 dead cap，MIA 現役 $5,600,000
   assert.equal(byId.get('MIA-klay-thompson')!.salaryByYear[0], 5_600_000);
-  // Nance、Miller：名單誤列雙向，BRef 證實標準合約
+  // Nance、Baba Miller：BRef 證實標準合約（7d：assemble 曾列舊雙向，
+  // apply-contracts 依合約檔 teamId 恢復回隊）
   const nance = byId.get('GL-pete-nance')!;
   assert.equal(nance.type, 'standard');
   assert.equal(nance.salaryByYear[0], 2_537_526);
@@ -68,10 +69,11 @@ test('整合：合約套用——重點球員年薪／年限／來源正確', ()
   assert.equal(miller.type, 'standard');
   assert.equal(miller.yearsRemaining, 4);
   assert.deepEqual(miller.salaryByYear, [1_705_630, 2_294_370, 2_694_363, 2_918_152]);
-  // 雙向球員：2026-27 精確值 $678,882、1 年、estimated
+  // 遞補標準名額的舊雙向球員（7d）：底薪 1 年、無保障、estimated
   const tw = byId.get('BOS-devin-carter')!;
-  assert.equal(tw.type, 'twoWay');
-  assert.deepEqual(tw.salaryByYear, [678_882]);
+  assert.equal(tw.type, 'standard');
+  assert.deepEqual(tw.salaryByYear, [2_449_000]);
+  assert.equal(tw.yearsRemaining, 1);
   assert.equal(tw.contractSource, 'estimated');
   // 全部 435 名 BRef 驗證者：合約與研究檔年份陣列逐人一致
   let verified = 0;
@@ -114,12 +116,17 @@ test('整合：被拒選項年陣列截斷——六名 2024 梯球員 2027-28 �
 test('整合：合約套用——各隊薪資總額與獨立重算一致、死錢正確', () => {
   const league = buildLeague();
   // 獨立重算：研究檔 2026-27 年薪（標準合約者）＋死錢，按遊戲隊伍歸屬加總。
+  // 7d：roster-only 遞補者以名單底薪計（合約檔仍為舊雙向薪資 $678,882）；
+  // 未遞補、已轉自由球員者 teamId 為 null，不計入。
   const expected: Record<string, number> = {};
   for (const c of contractsData.players) {
     const p = rosterData.players.find((x) => x.id === c.playerId)!;
-    if (!p.teamId || (p as { contractType?: string }).contractType === 'twoWay') continue;
+    if (!p.teamId) continue;
     if (c.verification === 'not-found') continue;
-    expected[p.teamId] = (expected[p.teamId] ?? 0) + (c.salaries['2026-27'] ?? 0);
+    const sal = c.verification === 'roster-only'
+      ? (p.salary2026_27 ?? 0)
+      : (c.salaries['2026-27'] ?? 0);
+    expected[p.teamId] = (expected[p.teamId] ?? 0) + sal;
   }
   for (const d of rosterData.deadMoney) {
     expected[d.teamId] = (expected[d.teamId] ?? 0) + d.amount;
@@ -133,40 +140,36 @@ test('整合：合約套用——各隊薪資總額與獨立重算一致、死�
   assert.equal(memDead.length, 4);
   assert.equal(memDead.reduce((s, d) => s + d.amount, 0), 13_488_913);
   assert.equal(rosterData.deadMoney.reduce((s, d) => s + d.amount, 0), 49_701_705);
-  // 開季 12 隊超稅、僅 MEM 低於最低薪資線（資料現況，非流程違規；
-  // HOU $200,412,291 距稅線 $200,428,000 僅差 $15,709，未超稅）
+  // 開季 14 隊超稅、僅 MEM 低於最低薪資線（資料現況，非流程違規；
+  // 7d 遞補底薪使 HOU（＋$2,538,000）與另一隊越過稅線，舊值 12 隊）
   const overTax = league.teams.filter(
     (t) => teamPayrollForSeason(t, league.players, 2026, league.contracts).payroll > BALANCE.salary.luxuryTaxLine,
   );
-  assert.equal(overTax.length, 12);
+  assert.equal(overTax.length, 14);
   const belowFloor = league.teams.filter(
     (t) => teamPayrollForSeason(t, league.players, 2026, league.contracts).payroll < BALANCE.salary.minTeamSalary,
   );
   assert.deepEqual(belowFloor.map((t) => t.id), ['MEM']);
 });
 
-test('整合：聯盟建構——雙向球員進 twoWayIds、不佔標準名單', () => {
+test('整合：聯盟建構——7d 無雙向合約，全隊皆標準名單', () => {
   const league = buildLeague();
   for (const team of league.teams) {
-    const twPlayers = league.players.filter(
-      (p) => p.teamId === team.id && (p as { contractType?: string }).contractType === 'twoWay',
-    );
-    assert.deepEqual([...team.twoWayIds].sort(), twPlayers.map((p) => p.id).sort(), team.id);
+    assert.equal('twoWayIds' in team, false, `${team.id} 不應有 twoWayIds`);
     assert.equal(standardCountOf(team), league.players.filter(
-      (p) => p.teamId === team.id && (p as { contractType?: string }).contractType !== 'twoWay',
+      (p) => p.teamId === team.id,
     ).length, team.id);
+    assert.ok(league.contracts.every((c) => c.type === 'standard'), '合約一律為標準合約');
   }
-  // 已知資料狀態：LAC、MIL 標準 16 人；僅 MEM 雙向 4 人
-  // （SAC、WAS 雙向 4→3：Cardwell／Vukcevic 依 2026-12-08 選項稽核改判標準約）
+  // 已知資料狀態：MIL、LAC、WAS 標準 16 人（具真實標準合約者恢復回隊所致），其餘 15 人
   const overStd = league.teams.filter((t) => standardCountOf(t) > 15).map((t) => t.id).sort();
-  assert.deepEqual(overStd, ['LAC', 'MIL']);
-  const overTw = league.teams.filter((t) => t.twoWayIds.length > 3).map((t) => t.id).sort();
-  assert.deepEqual(overTw, ['MEM']);
+  assert.deepEqual(overStd, ['LAC', 'MIL', 'WAS']);
+  const underStd = league.teams.filter((t) => standardCountOf(t) < 15).map((t) => t.id).sort();
+  assert.deepEqual(underStd, [], '除超編 3 隊外皆應為 15 人');
   // 其餘隊伍皆在規則內
   for (const team of league.teams) {
     if (overStd.includes(team.id)) continue;
-    assert.ok(checkRosterLimits(standardCountOf(team), team.twoWayIds.length, 'regular').ok
-      || team.twoWayIds.length > 3, team.id);
+    assert.ok(checkRosterLimits(standardCountOf(team), 'regular').ok, team.id);
   }
 });
 
@@ -179,7 +182,7 @@ test('整合：休賽期完整走完一輪——選項→QO→自由球員→補
   assert.equal(off.waitingForUser, false, '自動流程跑完不應停等');
   assert.ok(off.freeAgency.signed > 0, `自由球員市場應有成交，實際 ${off.freeAgency.signed}`);
   assert.ok(off.expiring.decisions.length > 0, '應有到期合約決定');
-  // 開季檢查：名單人數與雙向人數皆合法（第一季的 3 隊資料超編應已被到期釋出消化）
+  // 開季檢查：名單人數皆合法（第一季的 3 隊資料超編應已被開季強制裁員消化）
   const gate = canAdvanceToNextSeason(league);
   assert.equal(gate.ok, true, `開季檢查未通過：${gate.issues.join('；')}`);
   // 自由球員成交皆有合法合約：每張新合約皆通過 validateOffer 的年限／頂薪規則

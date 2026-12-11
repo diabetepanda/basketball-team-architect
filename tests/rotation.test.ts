@@ -10,7 +10,7 @@ const rosterFile = JSON.parse(readFileSync(rosterPath, 'utf-8')) as {
   players: Player[];
 };
 
-/** 湖人標準名單（15 人，排除雙向合約） */
+/** 湖人標準名單（15 人） */
 const lalPlayers = rosterFile.players.filter(
   p => p.teamId === 'LAL' && (p as unknown as { contractType?: string }).contractType === 'standard',
 ) as Player[];

@@ -50,7 +50,6 @@ import {
   applyTrade,
   daysBetween,
   draftPickList,
-  isTwoWayPlayer,
   tradeDeadlineForYear,
   validateTrade,
 } from './trade.ts';
@@ -429,7 +428,7 @@ export function incomingWaiveCost(
   const outgoingIds = aiTeam.id === proposal.toTeamId ? (proposal.toPlayers ?? []) : (proposal.fromPlayers ?? []);
   const isStandard = (id: string): boolean => {
     const p = findPlayer(league, id);
-    return !!p && !isTwoWayPlayer(league, p);
+    return !!p;
   };
   const afterCount = standardCountOf(aiTeam)
     - outgoingIds.filter(isStandard).length
@@ -822,14 +821,11 @@ function buildCounter(
 // ------------------------------------------------------------------ 交易區塊
 
 /** 該隊交易區塊的球員 id：掛上交易名單者優先；其餘為非核心的老將、合約到期者、重建隊球員。
- * 只列標準名單球員——雙向合約球員不列入（1 換 1 換來雙向球員會讓標準名單
- * 超過 15 人或雙向名單超過 3 人，validateTrade 一律擋下，列入只是浪費掃描；
- * 雙向球員價值亦低，無交易意義）。 */
+ * 只列標準名單球員。 */
 export function tradeBlockPlayerIds(team: Team, league: League): string[] {
   const cores = new Set(corePlayerIds(team, league));
   return teamPlayers(league, team.id)
     .filter((p) => {
-      if (isTwoWayPlayer(league, p)) return false;
       if (p.onTradeBlock) return true;
       if (cores.has(p.id)) return false;
       if (p.age >= 32) return true;
@@ -873,7 +869,7 @@ export function maybeProposeTradeToPlayer(
   const playerCandidates = [
     ...tradeBlockPlayerIds(playerTeam, league),
     ...teamPlayers(league, playerTeamId)
-      .filter((p) => !isCorePlayer(playerTeam, league, p.id) && p.overall >= 72 && !p.isUntouchable && !isTwoWayPlayer(league, p))
+      .filter((p) => !isCorePlayer(playerTeam, league, p.id) && p.overall >= 72 && !p.isUntouchable)
       .map((p) => p.id),
   ];
   const seen = new Set<string>();
@@ -1018,7 +1014,6 @@ class TradeScanCache {
  * 標準名單球員（Overall 高者先）補齊到上限。補齊是必要的：互利交易多半是
  * 「年輕球員換老將」的位置／時間線互換——年輕角色球員既非老將、亦非合約
  * 到期者，不在交易區塊內，只看區塊永遠找不到互利組合。
- * 雙向合約球員不列入（見 tradeBlockPlayerIds）。
  */
 export function aiTradeCandidateIds(team: Team, league: League, maxCount: number): string[] {
   const block = tradeBlockPlayerIds(team, league);
@@ -1026,7 +1021,7 @@ export function aiTradeCandidateIds(team: Team, league: League, maxCount: number
   const cores = new Set(corePlayerIds(team, league));
   const seen = new Set(block);
   const fill = teamPlayers(league, team.id)
-    .filter((p) => !seen.has(p.id) && !cores.has(p.id) && !p.isUntouchable && !isTwoWayPlayer(league, p))
+    .filter((p) => !seen.has(p.id) && !cores.has(p.id) && !p.isUntouchable)
     .sort((a, b) => b.overall - a.overall || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
     .map((p) => p.id);
   return [...block, ...fill].slice(0, maxCount);

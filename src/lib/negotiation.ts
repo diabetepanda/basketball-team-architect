@@ -9,7 +9,7 @@
  * - 談判破裂冷卻期：7 天內不得再與同一球員談判。
  *   天數在 BALANCE.salary.negotiationCooldownDays（階段 4 整合移入設定檔），
  *   本模組的 NEGOTIATION_COOLDOWN_DAYS 為其 re-export（供測試引用）。
- * - 賽季中 10 天合約、雙向合約簽約。
+ * - 賽季中 10 天合約簽約（7d 已移除雙向合約）。
  * - 談判狀態（冷卻期、10 天合約次數）存在模組層 WeakMap，不進 league 存檔。
  */
 import { BALANCE } from '../config.ts';
@@ -483,57 +483,6 @@ export function signTenDayContract(
     teamIds: [teamId],
     playerIds: [playerId],
     description: `${teamId} 以 10 天合約簽下 ${displayName(player)}（$${amount.toLocaleString('en-US')}，本季第 ${used + 1} 張）`,
-  });
-  return { ok: true, violations: [], contract };
-}
-
-// ------------------------------------------------------------------ 雙向合約
-
-export interface TwoWayResult {
-  ok: boolean;
-  violations: string[];
-  contract?: Contract;
-}
-
-/**
- * 雙向合約簽約：年薪 BALANCE.salary.twoWaySalary，雙向名額上限 3 人，
- * 不佔 15 人標準名單。對象為自由球員或 G League 池球員。
- */
-export function signTwoWayContract(
-  league: League,
-  teamId: string,
-  playerId: string,
-): TwoWayResult {
-  const player = findPlayer(league, playerId);
-  if (!player) return { ok: false, violations: [`找不到球員 ${playerId}`] };
-  const team = findTeam(league, teamId);
-  if (!team) return { ok: false, violations: [`找不到球隊 ${teamId}`] };
-  if (player.teamId !== null) {
-    return { ok: false, violations: [`${displayName(player)}目前仍有球隊，不能簽雙向合約`] };
-  }
-  if (team.twoWayIds.length >= BALANCE.season.twoWayMax) {
-    return { ok: false, violations: [`雙向名額已滿 ${BALANCE.season.twoWayMax} 人，無法再簽雙向合約`] };
-  }
-  const contract = buildContract({
-    id: `contract-${playerId}-twoway-${league.currentSeason}`,
-    playerId,
-    teamId,
-    type: 'twoWay',
-    annualSalaries: [BALANCE.salary.twoWaySalary],
-    exception: 'minimum',
-    signedOn: league.season.currentDate,
-  });
-  if (!league.contracts) league.contracts = [];
-  league.contracts.push(contract);
-  player.teamId = teamId;
-  player.pool = undefined;
-  team.twoWayIds.push(playerId);
-  syncPlayerContractSnapshot(player, contract);
-  recordPersonnelMove(league, {
-    type: 'signing',
-    teamIds: [teamId],
-    playerIds: [playerId],
-    description: `${teamId} 以雙向合約簽下 ${displayName(player)}（$${BALANCE.salary.twoWaySalary.toLocaleString('en-US')}）`,
   });
   return { ok: true, violations: [], contract };
 }

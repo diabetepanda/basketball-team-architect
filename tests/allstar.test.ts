@@ -79,7 +79,7 @@ function mkTeam(id: string, players: Player[], conference: 'East' | 'West'): Tea
   return {
     id, name: id, nameZh: id, abbreviation: id, conference, division: 'Atlantic', city: id,
     colors: { primary: '#000000', secondary: '#ffffff' },
-    rosterIds: players.map((p) => p.id), twoWayIds: [], gLeagueIds: [],
+    rosterIds: players.map((p) => p.id), gLeagueIds: [],
     tactics: defaultTactics(),
     rotation: { starters: [], benchOrder: [], targetMinutes: {}, auto: true },
     staffIds: [], draftPickIds: [], phase: 'competitive', aiPersonality: 'balanced',

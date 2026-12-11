@@ -420,9 +420,7 @@ export function trimTeamToOffseasonLimit(
   const waived: string[] = [];
   const max = BALANCE.salary.rosterMaxOffseason;
   while (standardCountOf(team) > max) {
-    const candidates = teamPlayers(league, team.id).filter(
-      (p) => !(team.twoWayIds ?? []).includes(p.id),
-    );
+    const candidates = teamPlayers(league, team.id);
     if (candidates.length === 0) break;
     const sorted = [...candidates].sort((a, b) => {
       const ca = league.contracts.find((c) => c.playerId === a.id);
@@ -597,6 +595,16 @@ export function runDraftPhase(
     player.pool = 'freeAgent';
     player.draftPick = null;
     player.isUndraftedRookie = true;
+    // 7d 落選秀 gem 尾巴（見 BALANCE.draft.undraftedGemChance）：
+    // 極少數落選新秀藏著被球探低估的真實上限——選秀時球探看到的
+    // scoutedPotential 不變（estimateProspect 在選秀前已快照），gem 只在
+    // 落選轉球員時揭曉，故選秀 AI 不會因此提前選走他；翻身只發生在落選者身上。
+    if (rng.chance(BALANCE.draft.undraftedGemChance)) {
+      player.truePotentialCeiling = Math.min(
+        player.truePotentialCeiling + BALANCE.draft.undraftedGemCeilingBonus,
+        BALANCE.draft.ceilingMax,
+      );
+    }
     player.dataNotes = `${prospect.draftYear} 選秀落選新秀（${prospect.dataSource === 'real' ? '真實預測名單' : '隨機生成'}），可簽底薪合約`;
     league.players.push(player);
   }

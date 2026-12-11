@@ -78,7 +78,7 @@ function finishSigning(
 function rosterHasRoom(league: League, teamId: string): boolean {
   const team = findTeam(league, teamId);
   if (!team) return false;
-  const check = checkRosterLimits(standardCountOf(team) + 1, team.twoWayIds.length, 'offseason');
+  const check = checkRosterLimits(standardCountOf(team) + 1, 'offseason');
   return check.ok;
 }
 
@@ -197,7 +197,6 @@ export function holdDraftRights(
   const team = findTeam(league, holderId);
   if (team) {
     team.rosterIds = team.rosterIds.filter((id) => id !== player.id);
-    team.twoWayIds = team.twoWayIds.filter((id) => id !== player.id);
   }
   player.teamId = null;
   player.pool = 'freeAgent';

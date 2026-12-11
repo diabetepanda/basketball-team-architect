@@ -73,7 +73,7 @@ function mkTeam(id: string, players: Player[]): Team {
   return {
     id, name: id, nameZh: id, abbreviation: id, conference: 'East', division: 'Atlantic', city: id,
     colors: { primary: '#000000', secondary: '#ffffff' },
-    rosterIds: players.map((p) => p.id), twoWayIds: [], gLeagueIds: [],
+    rosterIds: players.map((p) => p.id), gLeagueIds: [],
     tactics: {
       pace: 50, threePointTendency: 50,
       playMix: { pickAndRoll: 25, post: 25, drive: 25, motion: 25 },

@@ -16,7 +16,7 @@
  *    玩家球隊的 RFA 被別隊開報價單時暫停，等玩家決定配對與否。
  * 3. 補滿名單：AI 球隊補到 14 人、守住最低薪資線（補不上時差額補發，見 distributeShortfall）；
  *    無選秀前每年生成一批補位自由球員（見 freeAgency.generateReplacementFreeAgents）。
- * 4. 開季檢查：全部球隊名單 14–15 人、雙向 ≤3 人、無待決事項，
+ * 4. 開季檢查：全部球隊名單 14–15 人、無待決事項，
  *    才能推進到下一季（見 canAdvanceToNextSeason）。
  *
  * 定位（classifyTeam）：依上季戰績與輪替前 8 人平均 Overall 推算
@@ -83,7 +83,7 @@ import {
   addFreeAgentToMarket,
   type FreeAgencyState,
 } from './freeAgency.ts';
-import { extensionDemand, negotiateExtension, signTwoWayContract } from './negotiation.ts';
+import { extensionDemand, negotiateExtension } from './negotiation.ts';
 import { aiClaimWaivers, payrollBelowFloor, resolveWaivers, settleWaiversAfterCut, trimTeamToRegularLimits } from './waivers.ts';
 import { addDays } from './season.ts';
 import { upcomingSeasonYear } from './schedule.ts';
@@ -232,14 +232,10 @@ function teamPicksUpOption(league: League, player: Player, contract: Contract): 
   return market >= contractCurrentSalary(contract) * 0.9;
 }
 
-/** 球員離隊時從球隊名單移除（標準與雙向兩邊都要清，見下方說明）。 */
-function detachFromTeam(team: { rosterIds: string[]; twoWayIds: string[] } | undefined, playerId: string): void {
+/** 球員離隊時從球隊名單移除。 */
+function detachFromTeam(team: { rosterIds: string[] } | undefined, playerId: string): void {
   if (!team) return;
   team.rosterIds = team.rosterIds.filter((id) => id !== playerId);
-  // 雙向名單也要清：舊版只清 rosterIds，到期雙向球員會永遠佔著 twoWayIds，
-  // 球隊雙向人數卡在 4 人、之後所有 submitOffer 都被名單檢查擋下
-  // （階段 4 整合修正；waivers.ts 的 detachPlayer 本來就兩邊都清）。
-  team.twoWayIds = team.twoWayIds.filter((id) => id !== playerId);
 }
 
 function releaseToFreeAgency(
@@ -1040,48 +1036,10 @@ export function aiFillRosters(league: League, rng: Rng, opts: { autoUserTeam?: b
     }
     const after = payrollBelowFloor(league, team.id);
     if (!after.below) floorFixed.push({ teamId: team.id, payroll: after.payroll, floor: after.floor });
-    const check = checkRosterLimits(standardCountOf(team), team.twoWayIds.length, 'regular');
+    const check = checkRosterLimits(standardCountOf(team), 'regular');
     if (!check.ok) stillShort.push({ teamId: team.id, standardCount: standardCountOf(team), issues: check.issues });
   }
   return { signed, stillShort, floorFixed };
-}
-
-export interface FillTwoWayResult {
-  signed: Array<{ teamId: string; playerId: string }>;
-}
-
-/**
- * AI 雙向名額補滿（階段 7 第二輪修正 7c，見 completeMarketTail 的呼叫註解）。
- * 雙向名額上限 3 人（BALANCE.season.twoWayMax）；候選人為市場剩餘的
- * 26 歲以下自由球員（年輕優先、再按 Overall 排序），RFA 除外（須走報價單
- * 配對流程，不可由雙向合約繞過）。玩家球隊平時由玩家自己決定，自動模式
- * 才由 AI 代補（與 aiFillRosters 同規則）。雙向合約 1 年 $678,882，
- * 不佔標準名額、不計薪資帽（見 negotiation.signTwoWayContract）。
- * 市場收尾時呼叫：標準名單先由 aiFillRosters 補滿，剩下的年輕自由球員
- * 才進雙向名單；池子沒有年輕人時名額留空（真實球隊亦常留空雙向名額）。
- */
-export function fillTwoWayRosters(league: League, opts: { autoUserTeam?: boolean } = {}): FillTwoWayResult {
-  const fa = getFreeAgencyState(league);
-  const signed: FillTwoWayResult['signed'] = [];
-  if (!fa) return { signed };
-  for (const team of league.teams) {
-    if (team.id === league.userTeamId && !opts.autoUserTeam) continue;
-    const tried = new Set<string>();
-    while ((team.twoWayIds ?? []).length < BALANCE.season.twoWayMax) {
-      const candidates = listUnsignedFreeAgents(fa, league)
-        .filter(({ player, entry }) => !tried.has(player.id) && !entry.isRfa && !player.retired && player.age <= 26)
-        .sort((a, b) => a.player.age - b.player.age || b.player.overall - a.player.overall);
-      if (candidates.length === 0) break;
-      const { player } = candidates[0];
-      const r = signTwoWayContract(league, team.id, player.id);
-      if (!r.ok) {
-        tried.add(player.id);
-        continue;
-      }
-      signed.push({ teamId: team.id, playerId: player.id });
-    }
-  }
-  return { signed };
 }
 
 export interface ShortfallDistributionResult {
@@ -1104,7 +1062,6 @@ export function distributeShortfall(league: League): ShortfallDistributionResult
     if (!info.below) continue;
     const shortfall = info.floor - info.payroll;
     const salaries = teamPlayers(league, team.id)
-      .filter((p) => !team.twoWayIds.includes(p.id))
       .map((p) => {
         const c = findContract(league, p.id);
         return { playerId: p.id, salary: c ? contractCurrentSalary(c) : 0 };
@@ -1151,8 +1108,7 @@ export interface TrimRostersResult {
  * 在裁員後即以認領日（＋2 天）跑 aiClaimWaivers、再以結算日（＋3 天）
  * 跑 resolveWaivers（見下方），認領數由連跑腳本統計。
  * 階段 5 修正回合：裁員邏輯抽到 waivers.trimTeamToRegularLimits 共用
- * （本函式僅保留「逐隊呼叫＋玩家球隊跳過」的外殼），雙向名單 >3 人時亦裁
- * （舊版只裁標準名單，雙向超編者開季檢查永遠不通過）。
+ * （本函式僅保留「逐隊呼叫＋玩家球隊跳過」的外殼）。
  */
 export function trimRostersToRegularLimit(
   league: League,
@@ -1176,18 +1132,18 @@ export interface OpeningDayEnforcementResult {
   /** 讓渡期滿無人認領、進入自由球員市場的球員。 */
   cleared: string[];
   /** 裁員後仍超編的球隊（理論上不應發生：裁員失敗時才列入）。 */
-  stillOver: Array<{ teamId: string; standardCount: number; twoWayCount: number; issues: string[] }>;
+  stillOver: Array<{ teamId: string; standardCount: number; issues: string[] }>;
   /** 標準名單低於 14 人的球隊（裁員修不了，須由補滿流程處理；列出供呼叫端檢查）。 */
   belowMin: Array<{ teamId: string; standardCount: number }>;
 }
 
 /**
  * 開季強制裁員（階段 5 修正回合）：
- * 進入例行賽時，每隊標準名單須為 14–15 人、雙向 ≤3 人。休賽期／季前交易
+ * 進入例行賽時，每隊標準名單須為 14–15 人。休賽期／季前交易
  * 用 21 人上限合法地把球隊推到 16–17 人，之後若無裁員或開季檢查，球隊會
  * 帶著 16 人開季、例行賽規則反而把他鎖死在 16 人；開局資料本身亦超編
- * （MIL／LAC 標準 16 人、MEM 雙向 4 人，見 options-audit-2026-12-08.md）。
- * 本函式在開季第一天前把超編球隊裁回 15 人（雙向裁回 3 人），沿用既有裁員
+ * （MIL／LAC 標準 16 人，見 options-audit-2026-12-08.md）。
+ * 本函式在開季第一天前把超編球隊裁回 15 人，沿用既有裁員
  * 邏輯（死錢最少、價值最低者先裁，走讓渡名單），並立即結算讓渡
  * （認領日＋2 天、結算日＋3 天，與 completeMarketTail 同一寫法），避免被裁
  * 球員在無逐日推進的流程裡一直停在讓渡名單上。
@@ -1212,10 +1168,9 @@ export function enforceOpeningDayRosters(
   const belowMin: OpeningDayEnforcementResult['belowMin'] = [];
   for (const team of league.teams) {
     const sc = standardCountOf(team);
-    const tw = (team.twoWayIds ?? []).length;
-    if (sc > BALANCE.salary.rosterMaxRegular || tw > BALANCE.salary.twoWayMax) {
-      const check = checkRosterLimits(sc, tw, 'regular');
-      stillOver.push({ teamId: team.id, standardCount: sc, twoWayCount: tw, issues: check.issues });
+    if (sc > BALANCE.salary.rosterMaxRegular) {
+      const check = checkRosterLimits(sc, 'regular');
+      stillOver.push({ teamId: team.id, standardCount: sc, issues: check.issues });
     }
     if (sc < BALANCE.salary.rosterMinRegular) {
       belowMin.push({ teamId: team.id, standardCount: sc });
@@ -1232,13 +1187,13 @@ export interface AdvanceGateResult {
 }
 
 /**
- * 推進到下一季的檢查：全部球隊標準名單 14–15 人、雙向 ≤3 人，
+ * 推進到下一季的檢查：全部球隊標準名單 14–15 人，
  * 且無玩家待決事項（到期球員、RFA 配對）。有問題即擋下並列出原因。
  */
 export function canAdvanceToNextSeason(league: League): AdvanceGateResult {
   const issues: string[] = [];
   for (const team of league.teams) {
-    const check = checkRosterLimits(standardCountOf(team), team.twoWayIds.length, 'regular');
+    const check = checkRosterLimits(standardCountOf(team), 'regular');
     for (const issue of check.issues) {
       issues.push(`${team.id}：${issue}`);
     }
@@ -1361,12 +1316,6 @@ function completeMarketTail(
   opts: BeginOffseasonOptions,
 ): { fill: FillRostersResult; trim: TrimRostersResult; claims: Array<{ playerId: string; claimedByTeamId: string }>; shortfall: ShortfallDistributionResult; gate: AdvanceGateResult } {
   const fill = aiFillRosters(league, rng, { autoUserTeam: opts.autoUserTeam });
-  // 階段 7 第二輪修正（7c）：AI 雙向名額補滿——雙向合約不是殘留功能
-  // （見 phase7-design.md §11.11）：開局名單有 94 名雙向球員、規則與
-  // 簽約入口（negotiation.signTwoWayContract）俱全，但全專案沒有任何 AI
-  // 呼叫端，雙向合約 1 年到期後無人再簽，10 年後雙向名單全空。市場收尾
-  // 時以 26 歲以下自由球員填空雙向名額（RFA 除外——須走報價單配對流程）。
-  const twoWay = fillTwoWayRosters(league, { autoUserTeam: opts.autoUserTeam });
   // 開季前裁員：自由球員市場後球隊可能超過例行賽 15 人上限（訓練營上限 21 人），
   // 須裁到 15 人開季檢查才會通過。
   const trim = trimRostersToRegularLimit(league, { autoUserTeam: opts.autoUserTeam });

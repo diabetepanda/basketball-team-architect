@@ -11,11 +11,11 @@
  * - 薪資匹配：有薪資空間的隊伍，交易後薪資不超過薪資帽即可直接吸收；
  *   超帽隊伍換入上限分級（換出 $0–$7.5M：200%＋$25 萬；$7.5M–$29M：
  *   換出＋$750 萬；$29M 以上：125%＋$25 萬）；超稅隊伍一律 125%＋$25 萬。
- *   換入／換出以當季年薪計，雙向合約不計。
+ *   換入／換出以當季年薪計。
  * - TPE（交易特例）：可用來吸收別隊球員（吸收額度 ≤ TPE 金額），不能與
  *   其他球員薪資合併使用（TPE 吸收的部分不計入薪資匹配，剩餘部分才按換出
  *   薪資算匹配；絕不把 TPE 額度加進換出薪資），也不能用來簽自由球員。
- * - 名單限制：例行賽 14–15 人標準＋最多 3 雙向；休賽期最多 21 人。
+ * - 名單限制：例行賽 14–15 人標準；休賽期最多 21 人。
  * - 交易限制：剛簽約自由球員（簽約後 3 個月或 12 月 15 日，取較晚者）、
  *   剛交易來的球員 60 天內不得與其他球員合併換出、剛續約加薪 ≥20% 者
  *   6 個月內不得交易、不可交易條款（no-trade clause）、交易截止日後
@@ -993,7 +993,7 @@ export function validateTpeFreeAgentSigning(
 
 // ------------------------------------------------------------------ 薪資
 
-/** 球員當季年薪（交易用；雙向合約不計為 0；合約已到期者為 0）。
+/** 球員當季年薪（交易用；合約已到期者為 0）。
  * 優先讀正規合約 salaryByYear[0]，其次讀球員快照，無資料時以該年資底薪估算。 */
 export function playerTradeSalary(league: League, player: Player): number {
   if (playerIsExpired(player)) return 0;
@@ -1002,14 +1002,6 @@ export function playerTradeSalary(league: League, player: Player): number {
   const snap = playerCurrentSalary(player);
   if (snap !== null) return snap;
   return minimumSalary(yearsOfServiceOf(player, league.currentSeason));
-}
-
-/** 該球員對所屬球隊是否為雙向合約（雙向合約不計薪資、不佔標準名單）。 */
-export function isTwoWayPlayer(league: League, player: Player): boolean {
-  const team = player.teamId ? findTeam(league, player.teamId) : undefined;
-  if (team && (team.twoWayIds ?? []).includes(player.id)) return true;
-  const contract = findContract(league, player.id);
-  return contract?.type === 'twoWay';
 }
 
 /** 薪資匹配上限（超帽球隊；待查核初值，見 BALANCE.trade）：
@@ -1340,7 +1332,7 @@ export function validateTrade(
       return dpe;
     }
     const first = incomingPlayers[0]!;
-    const firstSalary = isTwoWayPlayer(league, first) ? 0 : playerTradeSalary(league, first);
+    const firstSalary = playerTradeSalary(league, first);
     if (firstSalary > dpe.amount) {
       violations.push(
         `傷病特例（DPE）額度不足：${team.id} 用特例 ${dpeId} 換入 ${displayName(first)}，其薪資 ${fmt(firstSalary)} 超過特例額度 ${fmt(dpe.amount)}（DPE 只能換入薪資不超過額度的一名球員）`,
@@ -1403,9 +1395,9 @@ export function validateTrade(
   checkPlayerRestrictions(fromPlayerObjs, fromTeam);
   checkPlayerRestrictions(toPlayerObjs, toTeam);
 
-  // 薪資匹配（雙向合約不計；TPE／DPE 吸收的部分不計入匹配，剩餘部分才按換出薪資算）
+  // 薪資匹配（TPE／DPE 吸收的部分不計入匹配，剩餘部分才按換出薪資算）
   const salaryOf = (players: Player[]): number =>
-    players.reduce((sum, p) => sum + (isTwoWayPlayer(league, p) ? 0 : playerTradeSalary(league, p)), 0);
+    players.reduce((sum, p) => sum + playerTradeSalary(league, p), 0);
   const checkSalary = (
     team: Team,
     outgoingPlayers: Player[],
@@ -1476,14 +1468,9 @@ export function validateTrade(
   checkSalary(toTeam, toPlayerObjs, fromPlayerObjs, toTpe, toDpe);
 
   // 名單限制（交易後雙方皆須在限制內）
-  const countAfter = (team: Team, outPlayers: Player[], inPlayers: Player[]): { standard: number; twoWay: number } => {
-    const outStandard = outPlayers.filter((p) => !isTwoWayPlayer(league, p)).length;
-    const outTwoWay = outPlayers.length - outStandard;
-    const inStandard = inPlayers.filter((p) => !isTwoWayPlayer(league, p)).length;
-    const inTwoWay = inPlayers.length - inStandard;
+  const countAfter = (team: Team, outPlayers: Player[], inPlayers: Player[]): { standard: number } => {
     return {
-      standard: team.rosterIds.length - outStandard + inStandard,
-      twoWay: (team.twoWayIds ?? []).length - outTwoWay + inTwoWay,
+      standard: team.rosterIds.length - outPlayers.length + inPlayers.length,
     };
   };
   const rosterPhase = OFFSEASON_PHASES.has(league.season.phase) ? 'offseason' : 'regular';
@@ -1492,10 +1479,10 @@ export function validateTrade(
     [toTeam, toPlayerObjs, fromPlayerObjs],
   ] as const) {
     const after = countAfter(team, outP, inP);
-    const check = checkRosterLimits(after.standard, after.twoWay, rosterPhase);
+    const check = checkRosterLimits(after.standard, rosterPhase);
     for (const issue of check.issues) {
       violations.push(
-        `名單限制：交易後 ${team.id} ${issue}（標準名單 ${after.standard} 人、雙向 ${after.twoWay} 人；${rosterPhase === 'offseason' ? '休賽期標準名單上限 21 人' : '例行賽標準名單須為 14–15 人'}）`,
+        `名單限制：交易後 ${team.id} ${issue}（標準名單 ${after.standard} 人；${rosterPhase === 'offseason' ? '休賽期標準名單上限 21 人' : '例行賽標準名單須為 14–15 人'}）`,
       );
     }
   }
@@ -1580,7 +1567,7 @@ function describeSide(
  * 交易後自動裁員（階段 5 修正回合）：休賽期／季前交易用 21 人上限合法地
  * 把球隊推到 16–17 人，之後若無裁員或開季檢查，球隊會帶著 16 人開季、
  * 例行賽規則反而把他鎖死在 16 人；故成交後任一方標準名單 >15 人
- * （或雙向 >3 人）即依裁員計畫立刻裁掉（走讓渡，死錢最少、價值最低者先裁，
+ * 即依裁員計畫立刻裁掉（走讓渡，死錢最少、價值最低者先裁，
  * 與開季前裁員同一順序——執行面近似 tradeAi.incomingWaiveCost 的裁員計畫；
  * 該函式留在 tradeAi.ts 作 AI 估價用，本處不直接引用以避免 trade↔tradeAi
  * 循環 import），並立即結算讓渡。例行賽交易驗證已擋 >15 人，此處為空操作。
@@ -1622,22 +1609,15 @@ export function applyTrade(
   }
   const cap = salaryCapForSeason(seasonYear);
   const salaryOf = (players: Player[]): number =>
-    players.reduce((sum, p) => sum + (isTwoWayPlayer(league, p) ? 0 : playerTradeSalary(league, p)), 0);
+    players.reduce((sum, p) => sum + playerTradeSalary(league, p), 0);
   const fromOut = salaryOf(fromPlayers);
   const toOut = salaryOf(toPlayers);
 
   // ---- 移動球員：名單、teamId、Bird 年數歸零、交易取得日、輪替移除 ----
   const movePlayers = (players: Player[], from: Team, to: Team): void => {
     for (const p of players) {
-      const twoWay = isTwoWayPlayer(league, p);
-      if (twoWay) {
-        from.twoWayIds = (from.twoWayIds ?? []).filter((id) => id !== p.id);
-        if (!to.twoWayIds) to.twoWayIds = [];
-        to.twoWayIds.push(p.id);
-      } else {
-        from.rosterIds = from.rosterIds.filter((id) => id !== p.id);
-        to.rosterIds.push(p.id);
-      }
+      from.rosterIds = from.rosterIds.filter((id) => id !== p.id);
+      to.rosterIds.push(p.id);
       p.teamId = to.id;
       p.yearsInTeam = 0; // 換隊後連續在隊年數歸零（Bird 權利重新累計）
       // 輪替：被換走的人移出原隊輪替（先發／板凳／目標分鐘皆清）
@@ -1708,7 +1688,6 @@ export function applyTrade(
     if (before <= cap) return; // 薪資帽下隊伍不產生 TPE（直接以薪資空間吸收）
     if (outgoing <= incoming) return;
     const topPlayer = (team === fromTeam ? fromPlayers : toPlayers)
-      .filter((p) => !isTwoWayPlayer(league, p))
       .sort((a, b) => playerTradeSalary(league, b) - playerTradeSalary(league, a))[0];
     const tpe: TradeException = {
       id: nextTpeId(league, team.id, date),

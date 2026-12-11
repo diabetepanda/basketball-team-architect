@@ -39,9 +39,11 @@
  *   換季前先把舊賽季比賽歸檔（archiveSeasonGames），故歸檔後 league.games
  *   只剩新賽季賽程，存檔大小成長趨緩（見 scripts/measure-save.ts）。
  */
+import { BALANCE } from '../config.ts';
 import { contractStartsNextSeason, generateSchedule, scheduleDatesForYear, seasonIdForYear } from './schedule.ts';
 import { addDays } from './season.ts';
 import { normalizeContract, normalizeTeam, taxLineForSeason, teamPayrollForSeason } from './salary.ts';
+import { syncPlayerContractSnapshot } from './personnelUtil.ts';
 import { normalizeLeagueTradeFields } from './trade.ts';
 import { recoverInjury, removeExpiredDpes } from './injuries.ts';
 import { RATING_KEYS } from './scouting.ts';
@@ -112,6 +114,17 @@ export function archiveSeasonGames(league: League, seasonYear: number): Archived
 //     10 季約 4500 筆摘要，物件形約 500KB、元組形約 200KB。
 //     記憶體內的聯盟物件不受影響（serialize 不修改原物件）；舊形狀
 //     （物件陣列）讀入時直接沿用；壓縮是冪等的（見 tests/growth.test.ts）。
+//  9. 階段 7 第三輪修正（7d）：超過 3 季以前的逐場比賽只留摘要——
+//     該季全部比賽 pack 成一條摘要字串（每場 `主隊:客隊:主分-客分`，以 `;`
+//     連接；隊伍皆為 3 碼 id、比分皆為整數，不需跳脫），以新鍵
+//     archivedGamesSummary（{season: string}）寫出；最近 3 季維持元組格式。
+//     deserialize 時摘要展開回 ArchivedGame 物件（id 為內容衍生的確定性
+//     合成 id `g-sum-{season}-{主}-{客}-{主分}-{客分}-{季內序號}`，日期與
+//     各節比分不保留：date 為 ''、quarterScores 為 null）；重序列化時舊季
+//     比賽依陣列順序重新 pack，字串逐字相同，故冪等。球員生涯數據
+//     （seasonHistory）與歷史紀錄（history）完整保留，不動。舊存檔無此鍵時
+//     跳過；archivedGames 不含任何邏輯程式讀取（只供翻閱／顯示），故摘要
+//     化不影響模擬。
 type GrowthReportEntryTuple = [string, number, string, Array<[number, number]>];
 type GrowthSeasonReportTuple = [number, GrowthReportEntryTuple[]];
 type GrowthHistoryTuple = [number, number, string];
@@ -282,13 +295,71 @@ function decodeArchivedGame(g: unknown): ArchivedGame {
   return g as ArchivedGame;
 }
 
+/** 7d 舊季比賽摘要：每場編為 `主隊:客隊:主分-客分`（隊伍皆 3 碼、比分皆整數）。 */
+function encodeArchivedGameSummaryEntry(g: ArchivedGame): string {
+  return `${g.homeTeamId}:${g.awayTeamId}:${g.homeScore}-${g.awayScore}`;
+}
+
+/** 7d：舊季比賽依季分組 pack 成摘要字串（{season: '場;場;…'}）。 */
+function encodeArchivedGamesSummary(games: ArchivedGame[]): Record<string, string> {
+  const bySeason = new Map<number, string[]>();
+  for (const g of games) {
+    const list = bySeason.get(g.season) ?? [];
+    list.push(encodeArchivedGameSummaryEntry(g));
+    bySeason.set(g.season, list);
+  }
+  const out: Record<string, string> = {};
+  for (const season of [...bySeason.keys()].sort((a, b) => a - b)) {
+    out[String(season)] = bySeason.get(season)!.join(';');
+  }
+  return out;
+}
+
+/** 7d：摘要字串展開回 ArchivedGame 物件（id 為內容衍生的確定性合成 id；
+ * 日期與各節比分不保留：date 為 ''、quarterScores 為 null）。 */
+function decodeArchivedGamesSummary(summary: unknown): ArchivedGame[] {
+  if (!summary || typeof summary !== 'object') return [];
+  const games: ArchivedGame[] = [];
+  const seasons = Object.keys(summary as Record<string, unknown>)
+    .map((s) => Number(s))
+    .filter((s) => Number.isInteger(s))
+    .sort((a, b) => a - b);
+  for (const season of seasons) {
+    const text = (summary as Record<string, unknown>)[String(season)];
+    if (typeof text !== 'string' || text.length === 0) continue;
+    const entries = text.split(';');
+    entries.forEach((entry, i) => {
+      // 隊伍 id 不含 ':'，故以 [^:]+ 切分無歧義（真實隊伍皆 3 碼，測試用 T1/T2 亦可）。
+      const m = /^([^:]+):([^:]+):(\d+)-(\d+)$/.exec(entry);
+      if (!m) return;
+      const [, homeTeamId, awayTeamId, homeScore, awayScore] = m as unknown as [string, string, string, string, string];
+      games.push({
+        id: `g-sum-${season}-${homeTeamId}-${awayTeamId}-${homeScore}-${awayScore}-${i}`,
+        season,
+        date: '',
+        homeTeamId: homeTeamId as string,
+        awayTeamId: awayTeamId as string,
+        homeScore: Number(homeScore),
+        awayScore: Number(awayScore),
+        quarterScores: null,
+      });
+    });
+  }
+  return games;
+}
+
 /** 聯盟序列化為 JSON 字串（League 全是純資料，可直接 JSON 化；box score 歸檔後體積已縮小，見本檔開頭）；
  * 階段 6b：序列化時壓縮（見上），不修改原物件。 */
 export function serializeLeague(league: League): string {
   const currentSeason = league.currentSeason;
   const out: Record<string, unknown> = { ...league };
   if (Array.isArray(league.archivedGames)) {
-    out.archivedGames = league.archivedGames.map((g) => encodeArchivedGame(g, currentSeason));
+    // 7d：超過 N 季以前的比賽只留摘要（見本檔開頭第 9 項）；最近 N 季維持元組格式。
+    const cutoff = currentSeason - BALANCE.save.archivedGamesSummaryAfterSeasons;
+    const recent = league.archivedGames.filter((g) => g.season >= cutoff);
+    const old = league.archivedGames.filter((g) => g.season < cutoff);
+    out.archivedGames = recent.map((g) => encodeArchivedGame(g, currentSeason));
+    out.archivedGamesSummary = encodeArchivedGamesSummary(old);
   }
   if (Array.isArray(league.seasonHistory)) {
     out.seasonHistory = league.seasonHistory.map((s) => ({
@@ -331,6 +402,40 @@ export function serializeLeague(league: League): string {
   return JSON.stringify(out);
 }
 
+/**
+ * 舊存檔雙向合約遷移（階段 7 第三輪修正 7d）：
+ * 7d 移除雙向合約。舊存檔的雙向合約由 salary.ts 的 normalizeContract
+ * 自動轉為標準合約（未知 type 歸 'standard'、未知 signingException 歸 null）；
+ * 本函式只處理球隊名單：team.twoWayIds 的球員併回 rosterIds，按 Overall
+ * 由高到低排序，標準名單 15 人上限內者留隊，超編者改為自由球員（合約移除、
+ * 快照清除），其餘欄位不動。須在 normalizeTeam 刪去 twoWayIds 殘留前呼叫。
+ * 新存檔無 twoWayIds 時為空操作。
+ */
+function normalizeLegacyTwoWay(league: League): void {
+  const byId = new Map(league.players.map((p) => [p.id, p]));
+  for (const team of league.teams) {
+    const rec = team as unknown as Record<string, unknown>;
+    const tw = rec.twoWayIds;
+    if (!Array.isArray(tw) || tw.length === 0) continue;
+    const extra = (tw as unknown[]).filter((id): id is string => typeof id === 'string' && !team.rosterIds.includes(id));
+    extra.sort((a, b) => (byId.get(b)?.overall ?? 0) - (byId.get(a)?.overall ?? 0));
+    for (const id of extra) {
+      const player = byId.get(id);
+      if (!player) continue;
+      if (team.rosterIds.length < BALANCE.salary.rosterMaxRegular) {
+        team.rosterIds.push(id);
+      } else {
+        player.teamId = null;
+        player.pool = 'freeAgent';
+        if (league.contracts) {
+          league.contracts = league.contracts.filter((c) => c.playerId !== id);
+        }
+        syncPlayerContractSnapshot(player, null);
+      }
+    }
+  }
+}
+
 /** 反序列化並做形狀檢查；形狀不符時拋錯（不靜默修補，避免壞檔被當成好檔讀入）。
  * 形狀通過後，以 salary.ts 的 normalizeContract／normalizeTeam 補齊階段 4 前
  * 舊存檔缺失的新欄位（見 salary.ts 的說明）。 */
@@ -352,8 +457,15 @@ export function deserializeLeague(json: string): League {
     throw new Error('讀檔失敗：存檔缺少 season／version');
   }
   // 階段 6b 壓縮還原（舊形狀物件陣列直接沿用；陣列形狀還原為物件）。
-  if (Array.isArray(rec.archivedGames)) {
-    rec.archivedGames = (rec.archivedGames as unknown[]).map((g) => decodeArchivedGame(g));
+  // 7d：舊季比賽摘要先展開（季由小到大），再接最近季的元組——歸檔依季順
+  // 序追加，故摘要季恆在元組季之前，陣列順序與原物件一致，重序列化冪等。
+  if (Array.isArray(rec.archivedGames) || rec.archivedGamesSummary !== undefined) {
+    const summaryGames = decodeArchivedGamesSummary(rec.archivedGamesSummary);
+    const tupleGames = Array.isArray(rec.archivedGames)
+      ? (rec.archivedGames as unknown[]).map((g) => decodeArchivedGame(g))
+      : [];
+    rec.archivedGames = [...summaryGames, ...tupleGames];
+    delete rec.archivedGamesSummary;
   }
   if (Array.isArray(rec.seasonHistory)) {
     rec.seasonHistory = (rec.seasonHistory as unknown[]).map((s) => {
@@ -385,6 +497,8 @@ export function deserializeLeague(json: string): League {
   if (Array.isArray(rec.contracts)) {
     rec.contracts = (rec.contracts as unknown[]).map((c) => normalizeContract(c));
   }
+  // 階段 7 第三輪修正（7d）：雙向合約遷移須在 normalizeTeam 刪去 twoWayIds 前跑。
+  normalizeLegacyTwoWay(data as League);
   rec.teams = (rec.teams as unknown[]).map((t) => normalizeTeam(t));
   // 舊存檔相容（階段 5）：選秀權新形狀／draftPicks 與 picks 同步／球隊 TPE 清單補齊。
   // normalizeLeagueTradeFields 只補缺失欄位、不憑空產生選秀權（開局 420 張
@@ -589,7 +703,9 @@ export function contractsFromRoster(
     const years = p.contract?.yearsRemaining ?? p.contractYearsRemaining ?? null;
     if (typeof years !== 'number') continue;
     const salary = p.contract?.salary2026_27 ?? p.salary2026_27 ?? null;
-    const isTwoWay = p.contractType === 'twoWay';
+    // 階段 7 第三輪修正（7d）：雙向合約已移除，匯入合約一律為標準合約
+    // （舊 roster 檔的 contractType 'twoWay' 在此忽略；開局資料本身亦已
+    // 在 assemble.ts 改為標準底薪／自由球員，見 phase7-design.md §11.12）。
     const birdYears = typeof p.yearsInTeam === 'number' ? Math.max(0, p.yearsInTeam) : 0;
     // 階段 4 快照欄位（有才用，無則退回舊預設）：
     const snapByYear = Array.isArray(p.contract?.salaryByYear)
@@ -616,7 +732,7 @@ export function contractsFromRoster(
       id: `contract-${p.id}`,
       playerId: p.id,
       teamId: p.teamId,
-      type: (isTwoWay ? 'twoWay' : 'standard') as Contract['type'],
+      type: 'standard' as Contract['type'],
       annualSalaries: salary === null ? [] : [salary],
       salaryByYear,
       yearsRemaining: years,
@@ -635,7 +751,7 @@ export function contractsFromRoster(
       extensionDate: null,
       extensionRaisePct: null,
       deadMoney: 0,
-      signingException: isTwoWay ? 'twoWay' : null,
+      signingException: null,
       birdRights: birdYears >= 3 ? 'full' : birdYears === 2 ? 'early' : birdYears === 1 ? 'nonBird' : 'none',
       birdYears,
       contractSource: p.contract?.contractSource === 'real' ? 'real' : 'estimated',

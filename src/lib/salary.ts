@@ -8,7 +8,7 @@
  *
  * 函式簽名為階段 4 的固定 API（自由球員／談判／裁員／休賽期模組直接引用）。
  * 與 stub 的差異（皆為任務書要求或真實規則修正，呼叫端不需改動）：
- * - teamPayroll：改按 teamId 篩選、排除雙向合約、計入死錢與 cap hold；
+ * - teamPayroll：改按 teamId 篩選、計入死錢與 cap hold；
  *   另保留可選第 3 參數 seasonYear（freeAgency／negotiation／waivers 皆以此呼叫）。
  * - minimumSalary：改用真實 2025-26 底薪表（stub 的 2–4／6–9 年資值為概數）。
  * - capHoldAmount：無上一季薪資資料時以該年資底薪估算（stub 以 Overall 估算為暫代）。
@@ -48,7 +48,7 @@ import type { Contract, Player, Team } from '../types.ts';
 
 // ------------------------------------------------------------------ 型別
 
-/** 簽約時可用的例外／空間種類（不含 rookieScale／twoWay／tenDay，那三種不在 Offer 內） */
+/** 簽約時可用的例外／空間種類（不含 rookieScale／tenDay，那兩種不在 Offer 內） */
 export type ExceptionKind =
   | 'capSpace' | 'fullMLE' | 'taxpayerMLE' | 'room' | 'minimum'
   | 'bird' | 'earlyBird' | 'nonBird' | 'dpe';
@@ -72,7 +72,7 @@ export type BirdRights = 'full' | 'early' | 'nonBird' | 'none';
 
 /** 球隊薪資總覽（stub 時代的介面名，保留相容）。 */
 export interface TeamPayroll {
-  payroll: number; /** 標準合約當季薪資＋死錢（不含雙向合約、不含 cap hold） */
+  payroll: number; /** 標準合約當季薪資＋死錢（不含 cap hold） */
   deadMoney: number; /** 當季死錢總額（已含在 payroll 內，單獨列出） */
   capSpace: number; /** 薪資帽 − payroll − cap hold（可為負數，表示超帽） */
   roomBelowTax: number; /** 奢侈稅線 − payroll（可為負數，表示超稅） */
@@ -325,10 +325,9 @@ export function exceptionUsed(team: Team, kind: 'fullMLE' | 'taxpayerMLE' | 'roo
 }
 
 /** 球隊薪資總覽（指定賽季；contracts 為可選的正規合約表）。
- * - payroll：標準合約當季薪資＋死錢；不含雙向合約、不含 cap hold。
+ * - payroll：標準合約當季薪資＋死錢；不含 cap hold。
  * - 到期合約的球員（rollover 寫入快照的 expired 標記）不計薪資，改計 cap hold；
  *   匯入缺口（yearsRemaining 為 0 但無 expired 標記者）視為仍在合約內，計薪資。
- * - 雙向合約不佔薪資帽、不計入 payroll。
  * - roomBelowTax 未計入 cap hold（hold 在續約談判前可放棄，稅以實際薪資為準）。
  * - exceptionsAvailable 的 room 為啟發式判定（見 phase4-design.md §2.6）。
  * - 未傳入 contracts 時以球員快照判定到期；傳入時以合約為準（同樣讀快照的 expired 標記）。 */
@@ -341,15 +340,12 @@ export function teamPayrollForSeason(
   const cap = salaryCapForSeason(seasonYear);
   const tax = taxLineForSeason(seasonYear);
   const contractByPlayer = new Map((contracts ?? []).map((c) => [c.playerId, c]));
-  const twoWay = new Set(team.twoWayIds ?? []);
   let salaries = 0;
   let holds = 0;
   const birdKinds = new Set<'bird' | 'earlyBird' | 'nonBird'>();
 
   for (const p of players) {
     if (p.teamId !== team.id) continue;
-    if (twoWay.has(p.id)) continue;
-    if (snap(p).contractType === 'twoWay') continue;
     const yos = yearsOfServiceOf(p, seasonYear);
     const fallback = minimumSalary(yos);
     const c = contractByPlayer.get(p.id);
@@ -617,7 +613,7 @@ export function validateOffer(
   // 10 季明星留人率從 88% 掉到 38%。目標球員已在該隊名單內（續約）時不加 1。
   const rosterLimit = ctx.phase === 'offseason' ? BALANCE.salary.rosterMaxOffseason : BALANCE.salary.rosterMaxRegular;
   const standardCount = players.filter(
-    (p) => p.teamId === team.id && !(team.twoWayIds ?? []).includes(p.id) && snap(p).contractType !== 'twoWay',
+    (p) => p.teamId === team.id,
   ).length;
   const alreadyOnTeam = playerKnown && player.teamId === team.id;
   const after = standardCount + (alreadyOnTeam ? 0 : 1);
@@ -632,14 +628,14 @@ export function validateOffer(
 
 // ------------------------------------------------------------------ 名單人數
 
-/** 名單人數檢查：休賽期標準名單最多 21 人；例行賽標準名單 14–15 人；雙向合約最多 3 人。 */
+/** 名單人數檢查：休賽期標準名單最多 21 人；例行賽標準名單 14–15 人。
+ * 階段 7 第三輪修正（7d）：雙向合約已移除，本函式不再收雙向人數。 */
 export function checkRosterLimits(
   standardCount: number,
-  twoWayCount: number,
   phase: 'offseason' | 'regular',
 ): { ok: boolean; issues: string[] } {
   const issues: string[] = [];
-  if (standardCount < 0 || twoWayCount < 0) {
+  if (standardCount < 0) {
     issues.push('人數不可為負數');
   }
   if (phase === 'offseason') {
@@ -653,9 +649,6 @@ export function checkRosterLimits(
     if (standardCount > BALANCE.salary.rosterMaxRegular) {
       issues.push(`例行賽標準名單 ${standardCount} 人，超過上限 ${BALANCE.salary.rosterMaxRegular} 人`);
     }
-  }
-  if (twoWayCount > BALANCE.salary.twoWayMax) {
-    issues.push(`雙向合約 ${twoWayCount} 人，超過上限 ${BALANCE.salary.twoWayMax} 人`);
   }
   return { ok: issues.length === 0, issues };
 }
@@ -678,10 +671,10 @@ export function isRepeaterTeam(repeaterTaxYears: number): boolean {
 
 const SIGNING_EXCEPTIONS = new Set([
   'capSpace', 'fullMLE', 'taxpayerMLE', 'room', 'minimum',
-  'bird', 'earlyBird', 'nonBird', 'rookieScale', 'twoWay', 'tenDay',
+  'bird', 'earlyBird', 'nonBird', 'rookieScale', 'tenDay',
 ]);
 const BIRD_RIGHTS = new Set(['full', 'early', 'nonBird', 'none']);
-const CONTRACT_TYPES = new Set(['standard', 'rookieScale', 'twoWay', 'tenDay', 'minimum', 'midLevel', 'bird']);
+const CONTRACT_TYPES = new Set(['standard', 'rookieScale', 'tenDay', 'minimum', 'midLevel', 'bird']);
 
 /** 舊合約讀入補齊（階段 4 前的存檔缺新欄位時以合理預設補齊）：
  * - salaryByYear 缺失 → 由 annualSalaries 複製；皆缺失 → 以新秀底薪估算。
@@ -822,6 +815,9 @@ export function normalizeTeam(raw: unknown): Team {
     throw new Error('球隊資料不是物件，無法讀入');
   }
   const t = raw as Team;
+  // 階段 7 第三輪修正（7d）：雙向合約已移除，舊存檔殘留的 twoWayIds 直接丟棄
+  // （該批球員的去向由 deserializeLeague 的 normalizeLegacyTwoWay 處理）。
+  delete (t as unknown as Record<string, unknown>).twoWayIds;
   if (!Array.isArray(t.deadMoney)) t.deadMoney = [];
   t.deadMoney = t.deadMoney
     .filter((e) => e && typeof e === 'object')

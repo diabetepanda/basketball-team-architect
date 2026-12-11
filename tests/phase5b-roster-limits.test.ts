@@ -3,10 +3,11 @@
  * 覆蓋任務書的三項單元測試：
  * - 交易後超上限被擋（例行賽 1 換 2／2 換 1 低於下限，validateTrade／
  *   proposeTrade／evaluateOffer 同一套入口）；
- * - 開季強制裁員到 15 人（enforceOpeningDayRosters，含雙向超編與玩家球隊）；
+ * - 開季強制裁員到 15 人（enforceOpeningDayRosters，含玩家球隊）；
  * - 讓渡中不進自由球員名單（waive 後 pool 隱藏、市場登記移除，期滿才回市場）。
- * 另覆蓋：休賽期交易後自動裁員（applyTrade）、雙向認領歸位、10 天約當季底薪、
- * standardRosterIssues 依階段取上限、雙向超編球隊的交易驗證、advanceDay 開幕日裁員。
+ * 另覆蓋：休賽期交易後自動裁員（applyTrade）、標準認領歸位、10 天約當季底薪、
+ * standardRosterIssues 依階段取上限、超編球隊的交易驗證、advanceDay 開幕日裁員。
+ * （7d 已移除雙向合約：原雙向認領／雙向超編測試已改寫為標準名單版。）
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -33,7 +34,7 @@ import {
   waiverStatus,
   __clearWaiverStateForTests,
 } from '../src/lib/waivers.ts';
-import { signTenDayContract, signTwoWayContract } from '../src/lib/negotiation.ts';
+import { signTenDayContract } from '../src/lib/negotiation.ts';
 import { minimumSalaryForSeason } from '../src/lib/salary.ts';
 import { standardCountOf } from '../src/lib/personnelUtil.ts';
 import { buildLeagueFromRoster } from '../src/lib/runSeason.ts';
@@ -126,30 +127,23 @@ test('休賽期交易上限 21 人，但 applyTrade 成交後自動裁員回 15 
   __clearFreeAgencyStateForTests(league);
 });
 
-test('開季強制裁員：16 人隊與雙向 4 人隊（含玩家球隊）皆裁回上限', () => {
+test('開季強制裁員：16 人隊（含玩家球隊）裁回 15 人', () => {
   const t1ps = Array.from({ length: 16 }, (_, i) => mkPlayer(`T1-p${i}`, 'T1', { overall: 70, age: 25, yearsInTeam: 1 }));
   const t2ps = Array.from({ length: 14 }, (_, i) => mkPlayer(`T2-p${i}`, 'T2', { overall: 70, age: 25, yearsInTeam: 1 }));
-  const tw = Array.from({ length: 4 }, (_, i) => mkPlayer(`T2-tw${i}`, 'T2', { overall: 65, age: 22 }));
   const t1 = mkTeam('T1', t1ps);
-  const t2 = mkTeam('T2', [...t2ps, ...tw]);
-  t2.twoWayIds = tw.map((p) => p.id);
-  // 雙向球員不佔 rosterIds（buildLeagueFromRoster 的同一規則）。
-  t2.rosterIds = t2ps.map((p) => p.id);
-  const league = mkLeague([t1, t2], [...t1ps, ...t2ps, ...tw], { userTeamId: 'T1', phase: 'regular', currentDate: '2026-10-20' });
+  const t2 = mkTeam('T2', t2ps);
+  const league = mkLeague([t1, t2], [...t1ps, ...t2ps], { userTeamId: 'T1', phase: 'regular', currentDate: '2026-10-20' });
   for (const p of [...t1ps, ...t2ps]) mkContract(league, p, p.teamId!, [1_270_000], { yearsRemaining: 2 });
-  for (const p of tw) mkContract(league, p, 'T2', [678_882], { yearsRemaining: 2, type: 'twoWay' });
   const r = enforceOpeningDayRosters(league, { date: '2026-10-20' });
   assert.equal(standardCountOf(t1), 15, 'T1（玩家球隊）16 人應裁到 15 人');
   // T2 標準名單 14 人不裁；但讓渡結算時 T2 可能認領 T1 被裁者（T2 薪資空間
   // 充足），故為 14 或 15 人皆合法。
   assert.ok(standardCountOf(t2) >= 14 && standardCountOf(t2) <= 15, `T2 標準名單應在 14–15 人，實際 ${standardCountOf(t2)} 人`);
-  assert.equal(t2.twoWayIds.length, 3, 'T2 雙向 4 人應裁到 3 人');
-  assert.equal(r.waived.length, 2, '共裁 2 人（T1 標準 1 人、T2 雙向 1 人）');
+  assert.equal(r.waived.length, 1, '共裁 1 人（T1 標準 1 人）');
   assert.deepEqual(r.stillOver, [], '裁員後不應仍有超編');
   assert.deepEqual(r.belowMin, [], '裁員後不應有低於下限');
   // 裁員寫進異動紀錄與死錢（T1 被裁者為 Overall 最低／死錢最少者）。
   assert.ok(league.transactions.some((t) => t.type === 'waive' && t.teamIds.includes('T1')));
-  assert.ok(league.transactions.some((t) => t.type === 'waive' && t.teamIds.includes('T2')));
   const t1Dead = (t1 as unknown as { deadMoney: Array<{ amount: number }> }).deadMoney ?? [];
   assert.ok(t1Dead.length > 0, 'T1 應有裁員死錢');
   // 冪等：再呼叫一次不做任何事。
@@ -199,21 +193,28 @@ test('讓渡中不進自由球員名單：期滿無人認領才變自由球員',
   __clearFreeAgencyStateForTests(league);
 });
 
-test('雙向認領進雙向名單：不佔標準名額', () => {
-  const { league, t1, t2 } = twoTeam(); // 休賽期，兩隊皆 15 人標準、0 雙向
-  const fa = mkPlayer('fa-tw', null, { overall: 65, age: 22, pool: 'freeAgent' });
+test('標準認領進標準名單：底薪約被裁後由他隊以底薪例外認領', () => {
+  const { league, t1, t2 } = twoTeam(); // 休賽期，兩隊皆 15 人標準
+  // 先讓 T2 騰出 1 個名額（直接裁 1 人進市場），再讓 T1 簽 1 名底薪自由球員後裁掉走讓渡。
+  assert.equal(waivePlayer(league, 'T2-p14', { viaWaivers: false, date: '2027-06-15' }).ok, true);
+  assert.equal(standardCountOf(t2), 14);
+  const fa = mkPlayer('fa-claim', null, { overall: 68, age: 24, pool: 'freeAgent' });
   league.players.push(fa);
-  const signed = signTwoWayContract(league, 'T1', fa.id);
-  assert.equal(signed.ok, true, signed.violations.join('；'));
-  assert.equal(t1.twoWayIds.length, 1);
+  const state = createFreeAgencyState(league, { rng: createRng(3) });
+  const offer = {
+    playerId: fa.id, teamId: 'T1', years: 1,
+    annualSalaries: [minimumSalaryForSeason(5, league.currentSeason)], exception: 'minimum' as const,
+  };
+  assert.equal(submitOffer(state, league, offer).ok, true);
+  assert.equal(signPlayerFromOffer(state, league, fa.id, offer).ok, true);
+  assert.equal(standardCountOf(t1), 16);
   const waived = waivePlayer(league, fa.id, { viaWaivers: true, date: '2027-06-15' });
   assert.equal(waived.ok, true);
-  // T2 以底薪例外認領（首年 $678,882 ≤ 底薪）。
+  // T2 以底薪例外認領（首年為底薪水準）。
   const claimed = claimOffWaivers(league, 'T2', fa.id, { exception: 'minimum', date: '2027-06-15' });
   assert.equal(claimed.ok, true, claimed.violations.join('；'));
-  assert.ok(t2.twoWayIds.includes(fa.id), '雙向認領應進雙向名單');
-  assert.ok(!t2.rosterIds.includes(fa.id), '雙向認領不應進標準名單');
-  assert.equal(standardCountOf(t2), 15, '標準名單人數不變');
+  assert.ok(t2.rosterIds.includes(fa.id), '標準認領應進標準名單');
+  assert.equal(standardCountOf(t2), 15, '認領後 T2 應為 15 人');
   assert.equal(getWaiverOutcome(league, fa.id)?.outcome, 'claimed');
   __clearWaiverStateForTests(league);
   __clearFreeAgencyStateForTests(league);
@@ -252,49 +253,47 @@ test('standardRosterIssues 依階段取上限：例行賽 15 人隊簽第 16 人
   __clearFreeAgencyStateForTests(league);
 });
 
-test('雙向超編球隊的交易驗證：4 雙向時無辜交易亦被擋，開季裁員後放行', () => {
+test('超編球隊的交易驗證：16 人時無辜交易亦被擋，開季裁員後放行', () => {
   const { league, t1 } = twoTeam({ phase: 'regular', date: '2027-01-15' });
-  // T1 雙向補到 4 人（開局資料 MEM 現況）。
-  for (let i = 0; i < 4; i++) {
-    const p = mkPlayer(`T1-tw${i}`, 'T1', { overall: 65, age: 22 });
-    league.players.push(p);
-    t1.twoWayIds.push(p.id);
-    mkContract(league, p, 'T1', [678_882], { yearsRemaining: 2, type: 'twoWay' });
-  }
-  assert.equal(t1.twoWayIds.length, 4);
-  // 1 換 1（名單人數不變）仍被擋：雙向 4 人本身已違規。
+  // T1 補到 16 人（超例行賽上限）。
+  const extra = mkPlayer('T1-extra', 'T1', { overall: 65, age: 22 });
+  league.players.push(extra);
+  t1.rosterIds.push(extra.id);
+  mkContract(league, extra, 'T1', [2_000_000], { yearsRemaining: 1, guaranteed: [true] });
+  assert.equal(standardCountOf(t1), 16);
+  // 1 換 1（名單人數不變）仍被擋：16 人本身已違規。
   const p = proposal(['T1-p6'], ['T2-p6']);
   const v = validateTrade(league, p, '2027-01-15');
   assert.equal(v.ok, false);
-  assert.ok(v.violations.some((x) => x.includes('雙向合約')), `違規應提到雙向合約：${v.violations.join('；')}`);
-  // 開季強制裁員把雙向裁回 3 人後，同一筆交易驗證通過。
+  assert.ok(v.violations.some((x) => x.includes('名單')), `違規應提到名單：${v.violations.join('；')}`);
+  // 開季強制裁員把 T1 裁回 15 人後，同一筆交易驗證通過。
   const r = enforceOpeningDayRosters(league, { date: '2027-01-15' });
   assert.equal(r.waived.length, 1);
-  assert.equal(t1.twoWayIds.length, 3);
+  assert.equal(standardCountOf(t1), 15);
   const v2 = validateTrade(league, p, '2027-01-15');
   assert.equal(v2.ok, true, v2.violations.join('；'));
   __clearWaiverStateForTests(league);
   __clearFreeAgencyStateForTests(league);
 });
 
-test('advanceDay 開幕日：MIL／LAC 16 人與 MEM 雙向 4 人在第一天開打前裁回上限', () => {
+test('advanceDay 開幕日：MIL／LAC／WAS 16 人在第一天開打前裁回 15 人', () => {
   const data = JSON.parse(readFileSync('data/roster-2026-27.json', 'utf8'));
   const players = (data.players as Player[]).filter((p) => p.teamId);
   const league = buildLeagueFromRoster(structuredClone(players), { seed: 1, deadMoney: data.deadMoney });
-  // 開局現況：MIL／LAC 標準 16 人、MEM 雙向 4 人。
+  // 開局現況（7d）：MIL／LAC／WAS 標準 16 人（具真實標準合約者恢復回隊所致），其餘 15 人。
   const mil = league.teams.find((t) => t.id === 'MIL')!;
   const lac = league.teams.find((t) => t.id === 'LAC')!;
-  const mem = league.teams.find((t) => t.id === 'MEM')!;
+  const was = league.teams.find((t) => t.id === 'WAS')!;
   assert.equal(standardCountOf(mil), 16);
   assert.equal(standardCountOf(lac), 16);
-  assert.equal(mem.twoWayIds.length, 4);
+  assert.equal(standardCountOf(was), 16);
   assert.equal(league.season.currentDate, '2026-10-20', '開季前一天');
   const r = advanceDay(league, createRng(1));
   assert.ok(r.openingDayTrim, '開幕日應回報開季強制裁員結果');
-  assert.equal(r.openingDayTrim!.waived.length, 3, '應裁 3 人（MIL／LAC 各 1、MEM 雙向 1）');
+  assert.equal(r.openingDayTrim!.waived.length, 3, '應裁 3 人（MIL／LAC／WAS 各 1）');
   assert.equal(standardCountOf(mil), 15);
   assert.equal(standardCountOf(lac), 15);
-  assert.equal(mem.twoWayIds.length, 3);
+  assert.equal(standardCountOf(was), 15);
   assert.deepEqual(r.openingDayTrim!.stillOver, [], '裁員後不應仍有超編');
   // buildLeagueFromRoster 不產生賽程（league.games 為空、seasonStart 未定義），
   // 開幕日無比賽可打是資料現況——本測試只驗證開幕日裁員與日期推進；

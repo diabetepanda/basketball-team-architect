@@ -531,7 +531,7 @@ export interface AdvanceResult {
   /** 階段 5：本日定期掃描執行的 AI 對 AI 交易筆數（未到掃描間隔時為 0）。 */
   aiTradesExecuted: number;
   /** 階段 5 修正回合：本日為開幕日（例行賽第一天）時，開季強制裁員的結果
-   * （超編球隊裁回 15 人／雙向 3 人；非開幕日或名單已合法時為 null）。 */
+   * （超編球隊裁回 15 人；非開幕日或名單已合法時為 null）。 */
   openingDayTrim?: OpeningDayEnforcementResult | null;
 }
 
@@ -680,8 +680,8 @@ export function advanceDay(league: League, rng: Rng, opts: AdvanceOptions = {}):
 
   // 7. 推進一天：例行賽期間打當日比賽並寫回；季前賽／空檔日只移動日期
   // 7a. 開季強制裁員（階段 5 修正回合）：開幕日（例行賽第一天）開打前，
-  // 每隊標準名單須為 14–15 人、雙向 ≤3 人——休賽期／季前交易用 21 人上限
-  // 把球隊推到 16–17 人、或開局資料本身超編（MIL／LAC 16 人、MEM 雙向 4 人），
+  // 每隊標準名單須為 14–15 人——休賽期／季前交易用 21 人上限
+  // 把球隊推到 16–17 人、或開局資料本身超編（MIL／LAC 16 人），
   // 若無開季檢查會帶著 16 人打完整季。超編者在此裁回 15 人（走讓渡並立即
   // 結算）；名單已合法時為空操作。本函式只裁員、不動 phase。
   let openingDayTrim: OpeningDayEnforcementResult | null = null;
