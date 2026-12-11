@@ -11,8 +11,8 @@
  *
  * 定位同步：tradeAi 的估價／交易區塊依賴 team.phase（contender／
  * competitive／rebuilding），但 buildLeagueFromRoster 之後戰績會變；
- * 本層每次掃描前以 classifyTeam（offseason.ts）按當下戰績重算定位
- * （syncTeamPhases）。開局定位亦由 buildLeagueFromRoster 以同一函式推算。
+ * 本層每次掃描前以 aiBehavior.classifyTeamDynamic 綜合戰績／年齡／
+ * 核心合約／選秀權重算定位（syncTeamPhases，含遲滯與原因字串）。
  *
  * 交易截止日：沿用 schedule.ts 的 tradeDeadline（2026-27 為 2027-02-08），
  * 截止日後到總冠軍賽結束前禁交易（isTradeDeadlineBlocked，見 trade.ts）；
@@ -26,7 +26,9 @@ import type {
   TradeProposal,
   Transaction,
 } from '../types.ts';
-import { classifyTeam } from './offseason.ts';
+import { aiExtendCorePlayers } from './offseason.ts';
+import { syncTeamPhases as syncPhasesImpl, type PhaseChange } from './aiBehavior.ts';
+import { refreshDecisionEvents, syncInfoEventsFromLeague } from './events.ts';
 import { createRng, hashSeed, type Rng } from './rng.ts';
 import { playerCurrentSalary } from './salary.ts';
 import {
@@ -50,11 +52,10 @@ import { contractCurrentSalary, findContract, findPlayer, findTeam, teamPlayers 
 
 const TAI = BALANCE.tradeAi;
 
-/** 各隊定位按當下戰績重算（見模組說明）。 */
-export function syncTeamPhases(league: League): void {
-  for (const team of league.teams) {
-    team.phase = classifyTeam(league, team);
-  }
+/** 各隊定位動態重算並寫回存檔（階段 9：戰績／年齡／核心合約／選秀權
+ * ＋遲滯＋原因字串，見 aiBehavior.syncTeamPhases）；回傳本次切換清單。 */
+export function syncTeamPhases(league: League, opts: { force?: boolean } = {}): PhaseChange[] {
+  return syncPhasesImpl(league, opts);
 }
 
 // ------------------------------------------------------------------ 統一交易入口
@@ -392,7 +393,9 @@ export interface DailyTradeDutiesResult {
  *    無讓渡條目時為空操作。
  * 2. 定期 AI 交易掃描（opts.enableAiTrades 時）：按間隔執行 runAiTrades。
  * 3. AI 主動向玩家隊提案（opts.enableAiTrades 時）：頻率上限由
- *    maybeProposeTradeToPlayer 內部控制（每隊每季 2 次、全聯盟 30 天 1 次）。
+ *    maybeProposeTradeToPlayer 內部控制（BALANCE.ai.proposal）。
+ * 4. 每月 1 日檢查點（階段 9）：同步定位、AI 核心提前續約、刷新決策
+ *    事件（合約到期／要求交易／要求上場時間）、同步資訊事件。
  * date 須由呼叫端明確傳入（runFullSeason 的 onDay 在整段模擬完才寫回
  * currentDate，流程內不得以 league.season.currentDate 當作今天）。
  */
@@ -408,6 +411,14 @@ export function runDailyTradeDuties(
   }
   const trades = runScheduledAiTrades(league, date, rng);
   const proposal = checkAiTradeProposal(league, date, rng);
+  if (trades && trades.executed.length > 0) syncInfoEventsFromLeague(league);
+  // 每月檢查點：定位同步＋核心提前續約（例行賽）＋決策／資訊事件刷新。
+  if (date.endsWith('-01')) {
+    syncTeamPhases(league);
+    if (league.season.phase === 'regular') aiExtendCorePlayers(league, date);
+    refreshDecisionEvents(league, date);
+    syncInfoEventsFromLeague(league);
+  }
   return { trades, proposal, waiverCleared };
 }
 

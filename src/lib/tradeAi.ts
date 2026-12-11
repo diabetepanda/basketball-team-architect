@@ -59,6 +59,8 @@ import { createRng, type Rng } from './rng.ts';
 import { remainingGuaranteedSalary } from './waivers.ts';
 import { displayName, findContract, findPlayer, findTeam, standardCountOf, teamPlayers } from './personnelUtil.ts';
 import { staffBonusBreakdown } from './staff.ts';
+import { PHASE_ZH, tradeFrequencyMult, tradeThresholdBonus } from './aiBehavior.ts';
+import { pendingDecisionEvents, queueAiTradeProposalDecision } from './events.ts';
 
 const TAI = BALANCE.tradeAi;
 const V = BALANCE.valuation;
@@ -618,7 +620,9 @@ export function evaluateCore(
   // threshold 在此處先算、但只在步驟 4（硬性檢查之後）使用，故加成絕不
   // 放寬規則本身，只微調盈餘門檻。
   const gmSlack = staffBonusBreakdown(league, aiTeamId, date).gmThresholdSlack;
-  const threshold = (opts.acceptSurplusPct ?? TAI.acceptSurplusPct) + fatigue.thresholdBonusPct - gmSlack;
+  // 階段 9：保守個性要求較高盈餘（只加不減，反作弊門檻不得因定位／個性放寬）。
+  const personalityBonus = aiTeam ? tradeThresholdBonus(aiTeam) : 0;
+  const threshold = (opts.acceptSurplusPct ?? TAI.acceptSurplusPct) + fatigue.thresholdBonusPct - gmSlack + personalityBonus;
   const finish = (ev: AiTradeEvaluation): AiTradeEvaluation => {
     if (opts.record) {
       const outcome = ev.decision === 'accept' ? 'accepted' : ev.decision === 'counter' ? 'countered' : 'rejected';
@@ -852,10 +856,13 @@ export function getTradeBlock(league: League): TradeBlockEntry[] {
 // ------------------------------------------------------------------ AI 主動提案
 
 /**
- * AI 偶爾向玩家提交易（賽季中）。頻率上限：每隊每季最多 2 次、全聯盟每 30 天最多 1 次。
- * 提案須通過 validateTrade、對 AI 有盈餘（同一門檻）、且對玩家不至於明顯吃虧
- * （中立價值上玩家吃虧 ≤25%）。觸發時回傳提案與說明，由呼叫端自動暫停讓玩家決定；
- * 不觸發時回傳 null。觸發即寫入提案紀錄（計入頻率）。
+ * AI 偶爾向玩家提交易（賽季中）。頻率上限（BALANCE.ai.proposal）：全聯盟
+ * 每季最多 4 次、兩次間隔至少 21 天、同一隊每季最多 2 次。提案須符合
+ * 提案隊定位與需求（重建隊不收高齡老將、爭冠隊只收即戰力，候選排序依
+ * 定位）、通過 validateTrade、對 AI 有盈餘（玩家面 12% 門檻不放寬）、
+ * 且對玩家不至於明顯吃虧（中立價值上玩家吃虧 ≤25%）。
+ * 提案產生即寫入決策事件佇列（進存檔）；已有待處理提案時原樣回傳、
+ * 不重抽（讀檔後亦然）。觸發時回傳提案與說明，由呼叫端自動暫停讓玩家決定。
  */
 export function maybeProposeTradeToPlayer(
   league: League,
@@ -864,10 +871,25 @@ export function maybeProposeTradeToPlayer(
   rng?: Rng,
 ): AiTradeProposalToPlayer | null {
   ensureTradeAiFields(league);
+  // 已有待處理提案：原樣回傳存檔中的提案，不重抽。
+  const pendingProposal = pendingDecisionEvents(league)
+    .find((e) => e.kind === 'aiTradeProposal' && e.proposal);
+  if (pendingProposal?.proposal) {
+    // 同日已提案過：呼叫端當下已拿到提案，不再重複回傳；之後的日子
+    // （含讀檔後）原樣回傳待處理提案，不重抽新提案。
+    if (pendingProposal.date >= date) return null;
+    return {
+      proposal: structuredClone(pendingProposal.proposal),
+      explanation: pendingProposal.explanation ?? pendingProposal.detail,
+      fromTeamId: pendingProposal.proposal.fromTeamId,
+    };
+  }
   const r = rng ?? createRng(league.seed);
   const log = league.aiTradeProposalLog ?? [];
-  // 全聯盟 30 天內已有提案 → 不再煩玩家。
-  if (log.some((e) => daysBetween(e.date, date) >= 0 && daysBetween(e.date, date) < TAI.aiProposalCooldownDays)) {
+  const P = BALANCE.ai.proposal;
+  // 頻率上限：全聯盟每季次數與兩次間隔。
+  if (log.filter((e) => e.season === league.currentSeason).length >= P.maxPerSeason) return null;
+  if (log.some((e) => daysBetween(e.date, date) >= 0 && daysBetween(e.date, date) < P.minIntervalDays)) {
     return null;
   }
   const playerTeam = findTeam(league, playerTeamId);
@@ -895,14 +917,31 @@ export function maybeProposeTradeToPlayer(
     const seasonCount = log.filter(
       (e) => e.fromTeamId === aiTeam.id && e.season === league.currentSeason,
     ).length;
-    if (seasonCount >= TAI.aiProposalMaxPerTeamPerSeason) continue;
-    const aiBlock = tradeBlockPlayerIds(aiTeam, league);
+    if (seasonCount >= P.maxPerTeamPerSeason) continue;
+    // 候選排序依定位：重建隊先賣老將、爭冠隊先送年輕球員／籌碼換即戰力。
+    const aiBlock = tradeBlockPlayerIds(aiTeam, league)
+      .map((id) => findPlayer(league, id)).filter((p): p is Player => !!p)
+      .sort((a, b) => aiTeam.phase === 'rebuilding'
+        ? b.age - a.age || b.overall - a.overall
+        : aiTeam.phase === 'contender'
+          ? a.age - b.age || b.overall - a.overall
+          : b.overall - a.overall)
+      .map((p) => p.id);
+    const targetIds = playerIds
+      .map((id) => findPlayer(league, id)).filter((p): p is Player => !!p)
+      .sort((a, b) => aiTeam.phase === 'rebuilding'
+        ? a.age - b.age || b.overall - a.overall
+        : b.overall - a.overall)
+      .map((p) => p.id);
     for (const aiPlayerId of aiBlock) {
       const aiPlayer = findPlayer(league, aiPlayerId);
       if (!aiPlayer) continue;
-      for (const plPlayerId of playerIds) {
+      for (const plPlayerId of targetIds) {
         const plPlayer = findPlayer(league, plPlayerId);
         if (!plPlayer) continue;
+        // 定位需求硬篩：重建隊不收高齡老將、爭冠隊只收即戰力。
+        if (aiTeam.phase === 'rebuilding' && plPlayer.age >= 33) continue;
+        if (aiTeam.phase === 'contender' && plPlayer.overall < 75) continue;
         const s = screenSwap(cache, aiPlayer, plPlayer, [], [], aiTeam, playerTeam);
         if (s.surplusA < TAI.acceptSurplusPct || s.neutralA < TAI.neutralFloorPct) continue;
         if (s.neutralB < -TAI.playerFairnessMaxPct) continue;
@@ -925,11 +964,18 @@ export function maybeProposeTradeToPlayer(
           date, fromTeamId: aiTeam.id, toTeamId: playerTeamId, season: league.currentSeason,
         };
         league.aiTradeProposalLog?.push(entry);
-        return {
-          proposal,
-          explanation: `${aiTeam.nameZh}想用${displayName(aiPlayer)}換你的${displayName(plPlayer)}，你覺得如何？`,
-          fromTeamId: aiTeam.id,
-        };
+        const explanation = `${aiTeam.nameZh}（${PHASE_ZH[aiTeam.phase]}）想用${displayName(aiPlayer)}換你的${displayName(plPlayer)}，你覺得如何？`;
+        const reasonDirection = aiTeam.phase === 'rebuilding'
+          ? '重建隊出售老將、換取年輕資產'
+          : aiTeam.phase === 'contender'
+            ? '爭冠隊以年輕球員／籌碼換即戰力'
+            : '競爭隊補強陣容缺口';
+        queueAiTradeProposalDecision(league, {
+          date, season: league.currentSeason,
+          fromTeamId: aiTeam.id, toTeamId: playerTeamId,
+          proposal, explanation, reasonDirection,
+        });
+        return { proposal, explanation, fromTeamId: aiTeam.id };
       }
     }
   }
@@ -1028,7 +1074,12 @@ export function aiTradeCandidateIds(team: Team, league: League, maxCount: number
   const seen = new Set(block);
   const fill = teamPlayers(league, team.id)
     .filter((p) => !seen.has(p.id) && !cores.has(p.id) && !p.isUntouchable)
-    .sort((a, b) => b.overall - a.overall || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
+    // 階段 9：補齊排序依定位——重建隊先放老將上桌、爭冠隊先放年輕籌碼。
+    .sort((a, b) => team.phase === 'rebuilding'
+      ? b.age - a.age || b.overall - a.overall
+      : team.phase === 'contender'
+        ? a.age - b.age || b.overall - a.overall
+        : b.overall - a.overall || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
     .map((p) => p.id);
   return [...block, ...fill].slice(0, maxCount);
 }
@@ -1153,8 +1204,10 @@ export function findAiTradeOpportunities(
         if (out.length >= MAX_OPPORTUNITIES) break;
         // 基礎 1 換 1 快篩（A 隊收 pb、送 pa；B 隊相反）。
         const s = screenSwap(cache, pa, pb, [], [], teamA, teamB);
-        if (s.surplusA >= threshold && s.neutralA >= TAI.neutralFloorPct
-          && s.surplusB >= threshold && s.neutralB >= TAI.neutralFloorPct) {
+        const thresholdA = threshold + tradeThresholdBonus(teamA);
+        const thresholdB = threshold + tradeThresholdBonus(teamB);
+        if (s.surplusA >= thresholdA && s.neutralA >= TAI.neutralFloorPct
+          && s.surplusB >= thresholdB && s.neutralB >= TAI.neutralFloorPct) {
           const found = tryProposal({
             fromTeamId: teamA.id, toTeamId: teamB.id,
             fromPlayers: [pa.id], toPlayers: [pb.id], fromPicks: [], toPicks: [],
@@ -1174,8 +1227,8 @@ export function findAiTradeOpportunities(
             giver === teamA ? [pick] : [], giver === teamB ? [pick] : [],
             teamA, teamB,
           );
-          if (s2.surplusA < threshold || s2.neutralA < TAI.neutralFloorPct) continue;
-          if (s2.surplusB < threshold || s2.neutralB < TAI.neutralFloorPct) continue;
+          if (s2.surplusA < threshold + tradeThresholdBonus(teamA) || s2.neutralA < TAI.neutralFloorPct) continue;
+          if (s2.surplusB < threshold + tradeThresholdBonus(teamB) || s2.neutralB < TAI.neutralFloorPct) continue;
           const found2 = tryProposal({
             fromTeamId: teamA.id, toTeamId: teamB.id,
             fromPlayers: [pa.id], toPlayers: [pb.id],
@@ -1225,7 +1278,14 @@ export function runAiTrades(
       && (opp.proposal.fromTeamId === league.userTeamId || opp.proposal.toTeamId === league.userTeamId)) {
       continue;
     }
-    if (!r.chance(chance)) continue;
+    // 階段 9：個性影響交易頻率（激進隊較常成交、保守隊較少）；opts.chance
+    // 明確覆寫時（測試）不套乘數。門檻本身不因個性放寬（見 evaluateCore）。
+    const fromTeam = findTeam(league, opp.proposal.fromTeamId);
+    const toTeam = findTeam(league, opp.proposal.toTeamId);
+    const effectiveChance = opts.chance != null || !fromTeam || !toTeam
+      ? chance
+      : Math.min(1, chance * tradeFrequencyMult(fromTeam, toTeam));
+    if (!r.chance(effectiveChance)) continue;
     // 狀態可能已被前一筆交易改變：執行前重新驗證合法性與雙方盈餘。
     const preValidation = validateTrade(league, opp.proposal, date);
     if (!preValidation.ok) continue;

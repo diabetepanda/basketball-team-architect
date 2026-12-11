@@ -51,6 +51,12 @@ function dropFillers(league: League, team: Team, n: number): void {
 
 test('classifyTeam：55 勝為爭冠，20 勝為重建', () => {
   const { league, t1, t2 } = buildLeague();
+  // 階段 9 定位改為多因子（戰績＋陣容強度＋年齡＋核心合約＋選秀權）：
+  // buildLeague 的填充球員（Overall 74、25 歲）與 55 勝不相符，綜合分數
+  // 只有 8.8（競爭）；把 T1 陣容調成與 55 勝相符的爭冠輪替再驗證。
+  for (const p of league.players) {
+    if (p.teamId === 'T1') { p.overall = 82; p.age = 28; }
+  }
   assert.equal(classifyTeam(league, t1), 'contender');
   assert.equal(classifyTeam(league, t2), 'rebuilding');
   const mid = mkTeam('T3', [], { wins: 41, losses: 41 });

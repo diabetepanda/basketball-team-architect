@@ -42,7 +42,7 @@
  *   待玩家決定後再繼續；無待決事項時仍為 offseasonLocked。
  * - 下一季：須由整合層建立新 Season，本模組不開新季。
  */
-import type { Game, League, Season } from '../types.ts';
+import type { DecisionEvent, Game, League, Season } from '../types.ts';
 import { addDays, applySimulatedGames, simulateDayDetailed } from './season.ts';
 import { scheduleDatesForYear } from './schedule.ts';
 import type { RotationPlan } from './sim.ts';
@@ -53,6 +53,9 @@ import { runDailyTradeDuties, type AiTradeProposalPayload } from './tradeFlow.ts
 import { advanceInjuries, applyGameInjuries, severityZh, teamsPlayedOn, type GameInjury } from './injuries.ts';
 import { updateChemistryMonthly, updateMoraleMonthly } from './morale.ts';
 import { findPlayer } from './personnelUtil.ts';
+import {
+  pausingDecisionEvents, pauseEnabledFor, pendingDecisionEvents, queueInjuryDecision,
+} from './events.ts';
 
 export type SeasonPhase = Season['phase'];
 
@@ -483,6 +486,7 @@ export type PauseReason =
   | 'offseasonExpiring' // 休賽期：玩家球隊有未決定的到期球員事項
   | 'rfaMatch' // 休賽期：玩家球隊的 RFA 收到別隊報價單，待決定配對與否
   | 'injury' // 階段 7：玩家球隊有人受傷（比賽中受傷或復發），自動暫停通知
+  | 'decisionEvent' // 階段 9：新的需決策事件（合約到期／要求交易／要求上場時間等，依 eventSettings）
   | 'offseasonLocked'; // 已進入休賽期：自動推進在此停止，請由休賽期流程繼續（階段 4）
 
 export interface AdvanceOptions {
@@ -534,6 +538,9 @@ export interface AdvanceResult {
   /** 階段 5 修正回合：本日為開幕日（例行賽第一天）時，開季強制裁員的結果
    * （超編球隊裁回 15 人；非開幕日或名單已合法時為 null）。 */
   openingDayTrim?: OpeningDayEnforcementResult | null;
+  /** 階段 9：本次推進新建的待處理決策事件（無新事件時為空陣列）。
+   * 是否暫停依 league.eventSettings；關閉暫停的類型仍會出現在此清單。 */
+  decisionEvents: DecisionEvent[];
 }
 
 interface BoundaryHit {
@@ -604,8 +611,13 @@ export function advanceDay(league: League, rng: Rng, opts: AdvanceOptions = {}):
     phase: derivePhase(league),
     aiTradeProposal: null,
     aiTradesExecuted: 0,
+    decisionEvents: [],
     ...over,
   });
+
+  // 階段 9：推進前先記下既有待處理決策事件——只有「本次新建」且設定為
+  // 暫停的事件才會讓推進停下；玩家已看過、選擇繼續的舊事件不重複擋路。
+  const preExistingPendingIds = new Set(pendingDecisionEvents(league).map((e) => e.id));
 
   // 1. 停止回呼（每天推進前檢查）
   if (opts.shouldStop?.()) {
@@ -718,6 +730,23 @@ export function advanceDay(league: League, rng: Rng, opts: AdvanceOptions = {}):
   const duties = runDailyTradeDuties(league, nextDate, rng, { enableAiTrades: opts.enableAiTrades });
   const aiTradesExecuted = duties.trades?.executed.length ?? 0;
 
+  // 階段 9：自家球隊傷病整合進決策佇列（附傷勢與預估回歸日；是否暫停
+  // 依 opts.pauseOnInjury／eventSettings，事件本身永遠入列）。
+  for (const gi of injuryApply.userTeamInjuries) {
+    queueInjuryDecision(league, {
+      date: nextDate,
+      season: league.currentSeason,
+      teamId: league.userTeamId,
+      playerId: gi.playerId,
+      injuryName: gi.injury.injuryName,
+      severity: gi.injury.severity,
+      expectedReturnOn: gi.injury.expectedReturnOn,
+    });
+  }
+  const newDecisionEvents = pendingDecisionEvents(league)
+    .filter((e) => !preExistingPendingIds.has(e.id));
+  const newPausingEvents = newDecisionEvents.filter((e) => pauseEnabledFor(league, e.kind));
+
   const result = finish({
     played,
     reminder,
@@ -725,13 +754,14 @@ export function advanceDay(league: League, rng: Rng, opts: AdvanceOptions = {}):
     aiTradeProposal: duties.proposal,
     aiTradesExecuted,
     openingDayTrim,
+    decisionEvents: newDecisionEvents,
   });
 
   // 7c. AI 主動提案：自動暫停讓玩家決定（優先於截止日提醒與賽季結束暫停——
   // 提案已寫入提案紀錄、30 天內不會重提，若被其他暫停蓋掉玩家就看不到；
   // 截止日提醒仍保留在 result.reminder，賽季結束則在玩家決定後下一日
   // 以 waitingForPlayoffs 暫停接住）。
-  if (duties.proposal) {
+  if (duties.proposal && pauseEnabledFor(league, 'aiTradeProposal')) {
     const extra = reminder ? '（提醒：明天是交易截止日）' : '';
     return {
       ...result,
@@ -744,7 +774,7 @@ export function advanceDay(league: League, rng: Rng, opts: AdvanceOptions = {}):
   // pauseOnInjury=false 時只寫入不暫停）。通知含傷病名稱與預計復出日。
   // 優先順序在 AI 提案之後、交易截止日提醒之前：受傷是當天發生的事，
   // 截止日提醒仍保留在 result.reminder。
-  if (injuryApply.userTeamInjuries.length > 0 && (opts.pauseOnInjury ?? true)) {
+  if (injuryApply.userTeamInjuries.length > 0 && (opts.pauseOnInjury ?? pauseEnabledFor(league, 'injury'))) {
     const lines = injuryApply.userTeamInjuries.map((gi) => {
       const p = findPlayer(league, gi.playerId);
       const expected = gi.injury.expectedReturnOn ?? '整季報銷';
@@ -754,6 +784,19 @@ export function advanceDay(league: League, rng: Rng, opts: AdvanceOptions = {}):
       ...result,
       pauseReason: 'injury',
       pauseDetail: `你的球隊有人受傷：\n${lines.join('\n')}`,
+    };
+  }
+
+  // 7e. 階段 9：其他新建的需決策事件（合約即將到期／要求交易／要求更多
+  // 上場時間）依 eventSettings 暫停；設定關閉者不暫停、事件仍在佇列。
+  const otherPausing = newPausingEvents.filter(
+    (e) => e.kind !== 'aiTradeProposal' && e.kind !== 'injury',
+  );
+  if (otherPausing.length > 0) {
+    return {
+      ...result,
+      pauseReason: 'decisionEvent',
+      pauseDetail: otherPausing.map((e) => `- ${e.title}：${e.detail}`).join('\n'),
     };
   }
 
@@ -787,6 +830,7 @@ interface LoopOutcome {
   aiTradeProposal: AiTradeProposalPayload | null;
   aiTradesExecuted: number;
   openingDayTrim?: OpeningDayEnforcementResult | null;
+  decisionEvents?: DecisionEvent[];
 }
 
 /** 共用推進迴圈：每天呼叫 advanceDay，直到 shouldContinue 為 false、shouldStop 或暫停點 */
@@ -804,6 +848,7 @@ function advanceLoop(
   let aiTradeProposal: AiTradeProposalPayload | null = null;
   let aiTradesExecuted = 0;
   let openingDayTrim: OpeningDayEnforcementResult | null = null;
+  const decisionEvents: DecisionEvent[] = [];
   while (shouldContinue()) {
     const r = advanceDay(league, rng, opts);
     played.push(...r.played);
@@ -811,6 +856,7 @@ function advanceLoop(
     aiTradesExecuted += r.aiTradesExecuted;
     if (r.aiTradeProposal) aiTradeProposal = r.aiTradeProposal;
     if (r.openingDayTrim) openingDayTrim = r.openingDayTrim;
+    decisionEvents.push(...(r.decisionEvents ?? []));
     if (r.stoppedEarly) {
       stoppedEarly = true;
       break;
@@ -821,7 +867,7 @@ function advanceLoop(
       break;
     }
   }
-  return { played, stoppedEarly, pauseReason, pauseDetail, reminder, aiTradeProposal, aiTradesExecuted, openingDayTrim };
+  return { played, stoppedEarly, pauseReason, pauseDetail, reminder, aiTradeProposal, aiTradesExecuted, openingDayTrim, decisionEvents };
 }
 
 function packResult(league: League, outcome: LoopOutcome, reachedEvent: NextEvent | null): AdvanceResult {
@@ -837,6 +883,7 @@ function packResult(league: League, outcome: LoopOutcome, reachedEvent: NextEven
     aiTradeProposal: outcome.aiTradeProposal,
     aiTradesExecuted: outcome.aiTradesExecuted,
     openingDayTrim: outcome.openingDayTrim ?? null,
+    decisionEvents: outcome.decisionEvents ?? [],
   };
 }
 
@@ -891,6 +938,32 @@ export function advanceToNextEvent(league: League, rng: Rng, opts: AdvanceOption
   const outcome = advanceLoop(league, rng, opts, () => league.season.currentDate < target.date);
   // reachedEvent＝本次推進瞄準的事件（停在其當天，或停在它前一個暫停點時亦回報該事件）
   return packResult(league, outcome, outcome.stoppedEarly ? null : target);
+}
+
+
+/**
+ * 推進到下一個需決策事件（階段 9）：逐日推進，直到出現新的、設定為
+ * 暫停的決策事件（AI 提案／傷病／合約到期／要求交易／要求上場時間）
+ * 才停下；若先遇到其他暫停點（交易截止日提醒、賽季結束、季後賽輪次等）
+ * 則停在該處回報。已有待處理的暫停事件時不推進、直接回報該事件。
+ */
+export function advanceToNextDecisionEvent(
+  league: League,
+  rng: Rng,
+  opts: AdvanceOptions = {},
+): AdvanceResult {
+  const already = pausingDecisionEvents(league);
+  if (already.length > 0) {
+    return packResult(league, {
+      played: [], stoppedEarly: false,
+      pauseReason: 'decisionEvent',
+      pauseDetail: already.map((e) => `- ${e.title}：${e.detail}`).join('\n'),
+      reminder: null, aiTradeProposal: null, aiTradesExecuted: 0,
+      decisionEvents: already,
+    }, null);
+  }
+  const outcome = advanceLoop(league, rng, opts, () => true);
+  return packResult(league, outcome, milestoneOnDate(league, league.season.currentDate));
 }
 
 /** 推進到例行賽最後一天並打完當天比賽，停下回報 seasonEnd（已過季末則直接回報）。

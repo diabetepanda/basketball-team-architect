@@ -13,12 +13,12 @@
  * 更新為該次提交的 commit。
  */
 export const VERSION = {
-  phase: '階段 8 修正回合',
-  phaseNumber: 8,
-  round: '修正回合',
+  phase: '階段 9',
+  phaseNumber: 9,
+  round: '',
   /** 介面顯示用的完整階段文字，例：「階段 5 修正回合」。 */
-  label: '階段 8 修正回合',
-  baseCommit: 'd2a7f44',
+  label: '階段 9',
+  baseCommit: 'd3b53c1',
   updated: '2026-12-11',
 } as const;
 
@@ -1800,6 +1800,179 @@ export const BALANCE = {
     moralePerPoint: 0.0002,
     // 化學反應每偏離 chemistryNeutral 一分，比賽命中率 ∓／± chemistryPerPoint。
     chemistryPerPoint: 0.0002,
+  },
+  // ---- AI 球隊行為（階段 9，見 src/lib/aiBehavior.ts）----
+  // 定位分數（classifyTeamDynamic）：有戰績時以戰績為主、陣容強度為輔；
+  // 無戰績（開局）以輪替前 8 人平均 Overall 為主。輪替平均年齡、核心合約
+  // 剩餘年限、未來首輪資產皆為小幅修正，合計不應蓋過戰績本身。
+  // 遲滯（hysteresis）：已在某定位時，須跨過門檻再加 hysteresisMargin
+  // 才離開，避免季中每週在門檻邊緣來回跳；分數衝到 bigSwing 門檻外
+  // （戰績大幅變化）可直接跨兩級切換（爭冠↔重建）。
+  ai: {
+    classification: {
+      contenderThreshold: 10,
+      rebuildingThreshold: -4,
+      hysteresisMargin: 2.5,
+      bigSwingContenderScore: 13,
+      bigSwingRebuildingScore: -10,
+      /** 有戰績（≥20 場）時：(勝率−0.5)×recordWeight。50 勝約 +9.9、35 勝約 −6.6。 */
+      recordWeight: 90,
+      recordMinGames: 20,
+      /** 有戰績時強度修正：(前8平均−strengthCenter)×strengthWeightWithRecord，夾 ±strengthCapWithRecord。 */
+      strengthCenter: 80.5,
+      strengthWeightWithRecord: 1.2,
+      strengthCapWithRecord: 6,
+      /** 無戰績時強度主項：(前8平均−strengthCenter)×strengthWeightNoRecord（不夾取，開局分布靠它拉開）。 */
+      strengthWeightNoRecord: 2.5,
+      /** 輪替（前 10 人）平均年齡修正：(平均年齡−ageCenter)×ageWeight，夾 ±ageCap。
+       * 年長＝窗口在現在（偏爭冠）、年輕＝時間線在未來（偏重建）；只表時間線、不表強弱。 */
+      ageCenter: 27,
+      ageWeightWithRecord: 0.8,
+      ageCapWithRecord: 3.2,
+      ageWeightNoRecord: 1.2,
+      ageCapNoRecord: 4,
+      /** 核心（Overall 前 2 人）合約修正：平均剩餘年限查表（取第一個 minYears ≤ 平均年限者）。 */
+      coreContractBonus: [
+        { minYears: 3, bonus: 2 },
+        { minYears: 2, bonus: 1 },
+        { minYears: 1, bonus: -2 },
+        { minYears: 0, bonus: -3 },
+      ],
+      /** 未來首輪資產修正：未來 pickHorizonYears 年內持有首輪數與基準 pickBaselineCount
+       * （每年 1 張）之差 × pickWeight，夾 ±pickCap；符號依戰績／強度方向：
+       * 強隊多籤＝交易籌碼（加分）、弱隊多籤＝重建資產（扣分往重建）、
+       * 弱隊少籤＝無坦克誘因（小幅加分往競爭）。聯盟完全無選秀權資料時不計。 */
+      pickHorizonYears: 4,
+      pickBaselineCount: 4,
+      pickWeight: 0.6,
+      pickCap: 2.4,
+    },
+    /** 個性開局分布權重（rng 加權抽，見 assignAiPersonalities）：balanced 最多。 */
+    personalityWeights: {
+      conservative: 0.18, aggressive: 0.18, youthFirst: 0.18, veteranFirst: 0.18, balanced: 0.28,
+    } as Record<string, number>,
+    behavior: {
+      /** 交易估價定位／個性額外偏好（加在 valuation.preferenceMultiplier 的 adj 上，
+       * 合計夾 ±preferenceExtraCap；既有定位偏好不動，此為階段 9 的小幅增量）。 */
+      preferenceExtraCap: 0.06,
+      contenderWinNowBonus: 0.03, // 爭冠：Overall ≥ contenderWinNowMinOverall 即戰力加成
+      contenderWinNowMinOverall: 80,
+      contenderYoungPenalty: -0.02, // 爭冠：年輕球員折價（願意拿年輕人換即戰力）
+      contenderYoungMaxAge: 23,
+      rebuildingYoungBonus: 0.03, // 重建：年輕球員加成
+      rebuildingYoungMaxAge: 25,
+      rebuildingVeteranPenalty: -0.04, // 重建：老將折價（願意賣老將）
+      rebuildingVeteranMinAge: 31,
+      personalityAggressiveStarBonus: 0.02, // 激進：Overall ≥85
+      personalityConservativeStarPenalty: -0.02, // 保守：Overall ≥90
+      personalityConservativeYoungBonus: 0.02, // 保守：年齡 ≤25
+      personalityYouthBonus: 0.03, // 偏好年輕：年齡 ≤25
+      personalityYouthVeteranPenalty: -0.03, // 偏好年輕：年齡 ≥32
+      personalityVeteranBonus: 0.03, // 偏好老將：年齡 ≥30
+      personalityVeteranYoungPenalty: -0.02, // 偏好老將：年齡 ≤23
+      /** 選秀權估價額外乘數（乘在 valuation.pickValueBySlot 既有定位／個性乘數上，
+       * 合計夾 [pickMultMin, pickMultMax]）：爭冠折價（願意送籤）、重建溢價（想收籤）。 */
+      pickPhaseMult: { contender: 0.97, competitive: 1.0, rebuilding: 1.04 } as Record<string, number>,
+      pickPersonalityMult: {
+        conservative: 1.03, aggressive: 0.98, youthFirst: 1.02, veteranFirst: 0.98, balanced: 1.0,
+      } as Record<string, number>,
+      pickMultMin: 0.9,
+      pickMultMax: 1.12,
+      /** 交易接受門檻個性修正（百分點，只加不減——反作弊盈餘門檻不得放寬；
+       * 激進隊的差異表現在交易頻率，不是門檻）。 */
+      thresholdBonusByPersonality: {
+        conservative: 0.02, aggressive: 0, youthFirst: 0, veteranFirst: 0, balanced: 0,
+      } as Record<string, number>,
+      /** AI 對 AI 交易執行機率乘數（runAiTrades，取交易雙方平均、夾 [0.3, 2]）。 */
+      tradeFrequencyMultByPersonality: {
+        conservative: 0.6, aggressive: 1.5, youthFirst: 0.9, veteranFirst: 0.9, balanced: 1.0,
+      } as Record<string, number>,
+      /** 自由球員出價積極度：首年出價目標＝要價×offerAskingMult（有空間時；
+       * 仍受下方期望薪資上限與頂薪、可用空間夾取）。爭冠願意小幅溢價搶人，
+       * 重建不溢價（清空間優先）；底線溢價路徑（守最低薪資線）不受此乘數影響。 */
+      offerAskingMultByPhase: { contender: 1.05, competitive: 1.0, rebuilding: 0.98 } as Record<string, number>,
+      offerAskingMultByPersonality: {
+        conservative: 0.98, aggressive: 1.03, youthFirst: 1.0, veteranFirst: 1.0, balanced: 1.0,
+      } as Record<string, number>,
+      /** 出價上限（防爛合約）：首年不得超過期望薪資×maxOfferVsExpected
+       * （底線溢價 1 年約除外，見 offseason 說明；Bird 續約按要價、要價本身
+       * 已由 extensionDemand 夾在頂薪內）。個性再微調 ±personalityOfferCapAdj。 */
+      maxOfferVsExpectedByPhase: { contender: 1.12, competitive: 1.08, rebuilding: 1.05 } as Record<string, number>,
+      personalityOfferCapAdj: {
+        conservative: -0.02, aggressive: 0.02, youthFirst: 0, veteranFirst: 0, balanced: 0,
+      } as Record<string, number>,
+      /** 重建隊不簽長約老將：年齡 ≥ rebuildingVeteranAge 者合約年限上限。 */
+      rebuildingVeteranAge: 32,
+      rebuildingVeteranMaxYears: 1,
+      competitiveVeteranMaxYears: 3,
+      /** 超稅隊續約門檻（Overall）：爭冠隊願意進稅留中段核心（82+），
+       * 競爭／重建維持階段 7 的 85（BALANCE.salary.taxAwareRenewalMinOverall）。
+       * 2026-12-11 校準調參：首跑爭冠門檻 7 使半個聯盟成爭冠隊、超稅
+       * 13–17 隊（phase8b 平均 10.1）；改門檻 10／稅線 83 後超稅均 11.1 隊、
+       * 均值 76.4–78.0、90+ 最低 22、補發 $0.05M。曾再試重建門檻 −5.5＋
+       * 爭冠溢價 1.03＋重建 90+ 核心續約不設年齡上限，實測超稅均 12.4 隊、
+       * 90+ 最低 17 更差，故退回本組參數（單鏈 10 季變異大，見設計文件）。 */
+      taxRenewalMinOverallByPhase: { contender: 83, competitive: 85, rebuilding: 85 } as Record<string, number>,
+      /** 休賽期出價目標排序的位置缺口加權（Overall 點數）：該位置前二平均
+       * Overall 查表（與 valuation.needByTop2Avg 同區間精神，幅度較小）。
+       * 只改「先對誰出價」的順序，不改出價金額。 */
+      positionNeedBonusByTop2Avg: [
+        { maxAvg: 0, bonus: 4 },
+        { maxAvg: 69, bonus: 3 },
+        { maxAvg: 73, bonus: 2 },
+        { maxAvg: 77, bonus: 1 },
+        { maxAvg: 81, bonus: 0 },
+        { maxAvg: 84, bonus: -0.5 },
+        { maxAvg: 99, bonus: -1 },
+      ],
+      /** 出價排序的年齡偏好（Overall 點數，夾 ±agePreferenceCap）。 */
+      offerAgePreferenceCap: 1.5,
+      /** 重建隊輪替分鐘（只影響 AI 隊）：年齡 ≤ youngAge 者目標分鐘 +youngMinutesBonus，
+       * 年齡 ≥ veteranAge 者 −veteranMinutesPenalty，總和維持 240（見 aiBehavior）。 */
+      rebuildingRotation: { youngAge: 23, youngMinutesBonus: 4, veteranAge: 32, veteranMinutesPenalty: 4, maxMinutes: 40 },
+      /** 核心提前續約（合約最後一季、賽季中每月檢查，見 offseason.aiExtendCorePlayers）：
+       * Overall ≥ coreExtensionMinOverall 且為隊內前 coreExtensionTopN 人者優先續約；
+       * 重建隊只續年齡 < rebuildingCoreExtensionMaxAge 者（老核心留待市場／交易）。 */
+      coreExtensionMinOverall: 85,
+      coreExtensionTopN: 3,
+      rebuildingCoreExtensionMaxAge: 30,
+    },
+    /** AI 主動向玩家提案頻率（階段 9 收斂至此；tradeAi 既有鍵保留相容）：
+     * 全聯盟每季最多 maxPerSeason 次、兩次間隔至少 minIntervalDays 天、
+     * 同一隊每季最多 maxPerTeamPerSeason 次。提案仍須過玩家面 12% 盈餘門檻
+     * 與中立價值公平上限，頻率放寬不放寬價值門檻。 */
+    proposal: {
+      maxPerSeason: 4,
+      minIntervalDays: 21,
+      maxPerTeamPerSeason: 2,
+    },
+    /** 名單結構：每隊至少要有控衛（PG）與長人（C）覆蓋（主位置或副位置皆算）；
+     * 補滿流程優先補缺口位置，校準量測違規次數應為 0。 */
+    rosterStructure: {
+      requiredPositions: ['PG', 'C'] as const,
+    },
+  },
+  // ---- 事件通知（階段 9，見 src/lib/events.ts）----
+  events: {
+    /** 資訊事件重要門檻：他隊交易／簽約涉入球員 Overall ≥ 此值或首年年薪 ≥ 此值才列入。 */
+    importantOverall: 80,
+    importantSalaryUsd: 20_000_000,
+    /** 重大傷病資訊事件：只列重傷（major）。 */
+    majorInjuryOnly: true,
+    /** 事件保留上限（存檔大小控制）：資訊事件只留最近 maxInfoEvents 筆、
+     * 已解決決策事件只留最近 maxResolvedDecisionEvents 筆（待處理者永不截斷）。 */
+    maxInfoEvents: 300,
+    maxResolvedDecisionEvents: 100,
+    /** 合約即將到期決策事件：玩家隊 Overall ≥ 此值且合約剩 1 年者，在賽季中
+     * 檢查點（每月）產生一次（每季每人至多一筆，見 events.refreshDecisionEvents）。 */
+    expiringDecisionMinOverall: 78,
+    /** 要求更多上場時間偵測：主力（Overall ≥ 此值）目標分鐘與實際輪替分鐘
+     * 差距 ≥ minutesGap 且持續檢查點累計 ≥ consecutiveChecks 次才產生事件。 */
+    minutesDemandMinOverall: 78,
+    minutesDemandGap: 10,
+    minutesDemandConsecutiveChecks: 2,
+    /** 首頁儀表板最近重要事件筆數。 */
+    dashboardRecentCount: 8,
   },
 } as const;
 

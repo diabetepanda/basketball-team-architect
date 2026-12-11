@@ -62,7 +62,7 @@ import { allStarMvpScore, simulateAllStarGame, type AllStarResult } from './alls
 import { ballotsToAwards, selectAwards } from './awards.ts';
 import { appendSeasonHistory, recordSeason } from './history.ts';
 import { contractsFromRoster, rolloverSeason, type RolloverResult } from './rollover.ts';
-import { classifyTeam, enforceOpeningDayRosters, type OpeningDayEnforcementResult } from './offseason.ts';
+import { enforceOpeningDayRosters, type OpeningDayEnforcementResult } from './offseason.ts';
 import { createInitialDraftPicks, type DraftPickOwnershipData } from './trade.ts';
 import { DRAFT_PICK_OWNERSHIP } from './draftPickOwnershipData.ts';
 import type { PlayoffRunner, PlayInResult as FlowPlayInResult, PlayoffSeries as FlowPlayoffSeries, PlayoffBracket as FlowPlayoffBracket } from './seasonFlow.ts';
@@ -71,6 +71,8 @@ import { advanceInjuries, applyGameInjuries, teamsPlayedOn } from './injuries.ts
 import { generateLeagueStaff } from './staff.ts';
 import { defaultPlayerMorale, defaultTeamChemistry } from './morale.ts';
 import { applyAutoTacticsToAllTeams } from './tactics.ts';
+import { assignAiPersonalities, syncTeamPhases } from './aiBehavior.ts';
+import { ensureEventState } from './events.ts';
 
 // ------------------------------------------------------------------ 完整賽季摘要
 
@@ -382,9 +384,27 @@ export function buildLeagueFromRoster(
   // 階段 7 修正：本段舊版寫在 `return {...} as League;` 之後，是永遠執行
   // 不到的死碼（且 `league` 在該位置根本未定義）——開局 30 隊實際全是
   // 寫死的 'competitive'，定位機制等於休眠；現移到 return 之前真正執行。
-  for (const t of league.teams) {
-    t.phase = opts.teamPhases?.[t.id] ?? classifyTeam(league, t);
+  // 階段 9：開局個性以種子亂數生成（同種子兩次開局相同）、定位綜合判定
+  // 並寫入原因字串；opts.teamPhases 覆寫者保留覆寫定位、原因標明覆寫。
+  assignAiPersonalities(league, createRng(hashSeed(`phase9-personality:${opts.seed ?? 0}`)));
+  syncTeamPhases(league, { force: true });
+  if (opts.teamPhases) {
+    for (const t of league.teams) {
+      const override = opts.teamPhases[t.id];
+      if (override) {
+        t.phase = override;
+        t.phaseReason = `${t.phaseReason ?? ''}（開局覆寫定位）`;
+      }
+    }
   }
+  // 階段 9：事件佇列／設定／紀錄簿重置（新遊戲不帶舊事件）。
+  league.decisionEvents = [];
+  league.infoEvents = [];
+  league.eventSettings = undefined;
+  league.leagueRecords = undefined;
+  league.coreExtensionLog = [];
+  league.minutesDemandWatch = {};
+  ensureEventState(league);
   // 階段 8：開局生成 30 隊職員（總教練用真實姓名，其餘生成姓名）、
   // 士氣／化學反應預設狀態、全聯盟（含玩家隊）自動戰術——玩家預設戰術與 AI 同邏輯，不開局被扣配合分。
   // 新遊戲重置必須包含這三者（見 tests/phase8-reset.test.ts）。

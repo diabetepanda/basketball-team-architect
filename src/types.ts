@@ -312,6 +312,15 @@ export interface Team {
   staffIds: string[];
   draftPickIds: string[]; /** 擁有的未來選秀權 */
   phase: TeamPhase; aiPersonality: AiPersonality;
+  // ---- 階段 9 新增（AI 定位動態化，見 src/lib/aiBehavior.ts）----
+  /** 定位原因字串（繁體中文，給聯盟頁顯示；由 syncTeamPhases 寫入）。 */
+  phaseReason?: string;
+  /** 定位分數（classifyTeamDynamic 的 score；門檻見 BALANCE.ai.classification）。 */
+  phaseScore?: number;
+  /** 最近一次定位評估的賽季（開季年）。 */
+  phaseUpdatedSeason?: number;
+  /** 目前定位自哪一季起（遲滯與切換量測用；切換時更新）。 */
+  phaseSinceSeason?: number;
   /** 戰績快取，階段 2 比賽模擬後更新 */
   wins: number; losses: number;
   // ---- 階段 4 新增（舊存檔無此三欄位時 normalizeTeam 補預設值）----
@@ -621,6 +630,102 @@ export interface TradeDemand {
   resolved: boolean;
 }
 
+
+// ------------------------------------------------------------------ 事件通知（階段 9）
+/** 決策事件類型：需要玩家做決定（或至少知悉並確認）的事件。
+ * aiTradeProposal＝AI 向玩家提案；expiringContract＝自家核心合約即將到期；
+ * tradeDemand＝球員要求交易；minutesDemand＝球員要求更多上場時間；
+ * injury＝自家球隊傷病通報。 */
+export type DecisionEventKind =
+  | 'aiTradeProposal' | 'expiringContract' | 'tradeDemand' | 'minutesDemand' | 'injury';
+
+/** 事件暫停設定（進存檔）：哪些決策事件類型在推進時自動暫停。
+ * 預設全開；關閉者不暫停，但事件仍進決策佇列與列表。 */
+export interface EventSettings {
+  pauseOnAiTradeProposal: boolean;
+  pauseOnExpiringContract: boolean;
+  pauseOnTradeDemand: boolean;
+  pauseOnMinutesDemand: boolean;
+  pauseOnInjury: boolean;
+}
+
+/** 決策事件（League.decisionEvents 的一筆，見 src/lib/events.ts）。
+ * payload 依 kind 帶不同欄位（皆可序列化，讀檔不重抽）：
+ * - aiTradeProposal：proposal（完整 TradeProposal）、explanation、reasonDirection
+ * - expiringContract：askingAvg／askingYears（球員要求）、marketAvg（市場行情＝期望薪資）
+ * - tradeDemand／minutesDemand：reason；minutesDemand 另帶 targetMinutes／actualMinutes
+ * - injury：injuryName／severity／expectedReturnOn */
+export interface DecisionEvent {
+  id: string;
+  kind: DecisionEventKind;
+  date: string; /** YYYY-MM-DD：事件產生日 */
+  season: number;
+  teamId: string;
+  playerId: string | null;
+  title: string;
+  detail: string;
+  status: 'pending' | 'resolved' | 'dismissed';
+  resolvedDate?: string | null;
+  proposal?: TradeProposal;
+  explanation?: string;
+  reasonDirection?: string;
+  askingAvg?: number;
+  askingYears?: number;
+  marketAvg?: number;
+  targetMinutes?: number;
+  actualMinutes?: number;
+  injuryName?: string;
+  severity?: InjurySeverity;
+  expectedReturnOn?: string | null;
+}
+
+/** 資訊事件類型（他隊動態與聯盟大事，不需玩家決策）。 */
+export type InfoEventKind =
+  | 'trade' | 'signing' | 'extension' | 'record' | 'award' | 'milestone'
+  | 'injury' | 'coachChange' | 'tradeDemand' | 'championship' | 'retirement';
+
+/** 資訊事件（League.infoEvents 的一筆，見 src/lib/events.ts）。
+ * sourceId 為來源紀錄 id（transaction／history／injuryNotice／tradeDemand），
+ * 同步時去重用；自產事件（紀錄打破等）sourceId 為其自身 id。 */
+export interface InfoEvent {
+  id: string;
+  kind: InfoEventKind;
+  date: string; /** YYYY-MM-DD */
+  season: number;
+  teamId: string | null;
+  playerId: string | null;
+  title: string;
+  detail: string;
+  sourceId: string;
+}
+
+/** 聯盟單季紀錄（階段 9 簡單紀錄簿）：場均得分／籃板／助攻與球隊勝場的
+ * 歷史最佳（自本存檔開始追蹤；首季只建立基準、不發「打破紀錄」事件）。 */
+export interface LeagueRecordEntry {
+  season: number;
+  teamId: string | null;
+  playerId: string | null;
+  value: number;
+}
+export interface LeagueRecordBook {
+  ppg: LeagueRecordEntry | null;
+  rpg: LeagueRecordEntry | null;
+  apg: LeagueRecordEntry | null;
+  teamWins: LeagueRecordEntry | null;
+  /** 已結算到哪一季（避免重複結算同一季）。 */
+  settledThroughSeason: number | null;
+}
+
+/** AI 核心提前續約紀錄（階段 9，冪等與校準量測用）：同一球員同一季
+ * 只嘗試一次（成功或談判破裂皆記），避免每月重複觸發談判冷卻。 */
+export interface CoreExtensionRecord {
+  playerId: string;
+  teamId: string;
+  season: number;
+  date: string;
+  ok: boolean;
+}
+
 // ------------------------------------------------------------------ 比賽 / 賽季
 export interface GameEvent {
   id: string; gameId: string;
@@ -887,6 +992,19 @@ export interface League {
    * BALANCE.draft.scout.lockDaysBeforeDraft 天鎖定各隊球探等級，
    * 當屆評估一律用快照等級，不用臨時換上的球探。未鎖定時為 undefined。 */
   scoutSnapshot?: { seasonYear: number; lockedDate: string; gradeByTeam: Record<string, StaffGrade> };
+  // ---- 階段 9 新增（AI 行為與事件通知，見 aiBehavior.ts／events.ts）----
+  /** 決策事件佇列（待處理＋近期已解決；截斷規則見 BALANCE.events）。 */
+  decisionEvents?: DecisionEvent[];
+  /** 資訊事件列表（他隊重要交易／簽約、紀錄、獎項、重傷、教練更換等）。 */
+  infoEvents?: InfoEvent[];
+  /** 事件暫停設定（預設全開）。 */
+  eventSettings?: EventSettings;
+  /** 聯盟單季紀錄簿（場均得分／籃板／助攻、球隊勝場）。 */
+  leagueRecords?: LeagueRecordBook;
+  /** AI 核心提前續約嘗試紀錄（冪等＋量測）。 */
+  coreExtensionLog?: CoreExtensionRecord[];
+  /** 要求上場時間偵測的連續檢查計數（key = playerId）。 */
+  minutesDemandWatch?: Record<string, { season: number; count: number; lastCheckDate: string }>;
 }
 
 /** 樂透參賽隊伍（階段 6 第二波，見 src/lib/lottery.ts）：

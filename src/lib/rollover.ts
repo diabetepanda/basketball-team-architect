@@ -48,6 +48,8 @@ import { normalizeLeagueTradeFields } from './trade.ts';
 import { recoverInjury, removeExpiredDpes } from './injuries.ts';
 import { normalizeLeaguePhase8 } from './staff.ts';
 import { settleChemistryForRollover } from './morale.ts';
+import { normalizeLeaguePhase9, syncInfoEventsFromLeague } from './events.ts';
+import { syncTeamPhases } from './aiBehavior.ts';
 import { RATING_KEYS } from './scouting.ts';
 import type { ArchivedGame, AwardType, Contract, ExpiredContract, GrowthSeasonRecord, GrowthSeasonReport, League, PlayerSeasonHistory, Ratings, RatingKey } from '../types.ts';
 import type { PlayerSeasonLine } from './seasonStats.ts';
@@ -400,6 +402,19 @@ export function serializeLeague(league: League): string {
       return copy;
     });
   }
+  // 階段 9：事件量上限（寫入時已截斷，此處防禦性再截一次，控制存檔大小）。
+  if (Array.isArray(league.infoEvents)) {
+    out.infoEvents = league.infoEvents.slice()
+      .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
+      .slice(0, BALANCE.events.maxInfoEvents);
+  }
+  if (Array.isArray(league.decisionEvents)) {
+    const pending = league.decisionEvents.filter((e) => e.status === 'pending');
+    const done = league.decisionEvents.filter((e) => e.status !== 'pending')
+      .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
+      .slice(0, BALANCE.events.maxResolvedDecisionEvents);
+    out.decisionEvents = [...pending, ...done];
+  }
   out.draftPicks = undefined;
   return JSON.stringify(out);
 }
@@ -509,6 +524,8 @@ export function deserializeLeague(json: string): League {
   // 階段 8：缺職員／士氣／化學反應欄位的舊存檔補齊（見 staff.ts
   // normalizeLeaguePhase8）：無職員時生成 30 隊職員、缺欄位補預設值。
   normalizeLeaguePhase8(data as League);
+  // 階段 9：個性／定位原因／事件欄位補齊（見 events.normalizeLeaguePhase9）。
+  normalizeLeaguePhase9(data as League);
   return data as League;
 }
 
@@ -670,6 +687,10 @@ export function rolloverSeason(league: League, rng: Rng): RolloverResult {
     awards: [],
   };
   league.games = generateSchedule(toSeason, rng);
+  // 階段 9：換季後同步定位（戰績歸零、改讀上季 SeasonHistory＋遲滯）
+  // 與資訊事件（獎項／冠軍／紀錄打破結算入列）。
+  syncTeamPhases(league);
+  syncInfoEventsFromLeague(league);
   league.updatedAt = new Date().toISOString();
 
   return {

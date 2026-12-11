@@ -31,6 +31,7 @@ import { staffBonusBreakdown, staffByRole } from './staff.ts';
 import { simEffectForTeam, updateChemistryMonthly, updateMoraleMonthly } from './morale.ts';
 import { tacticsGameModifier } from './tactics.ts';
 import { scheduleDatesForYear } from './schedule.ts';
+import { adjustRotationForAiPhase } from './aiBehavior.ts';
 
 /**
  * 階段 8：為一場比賽組出帶職員／戰術／士氣加成的 SimTeamInput。
@@ -88,13 +89,15 @@ function isBackToBack(games: Game[], teamId: string, date: string): boolean {
  * 輪替：用該隊 Team.rotation；若 rotation.auto 為 true 或
  * targetMinutes 為空（或先發不滿 5 人），改用 defaultRotation。
  */
-function resolveRotation(team: Team, players: Player[]): RotationPlan {
+function resolveRotation(team: Team, players: Player[], league?: League): RotationPlan {
   const rot = team.rotation;
   const hasTargets = rot.targetMinutes && Object.keys(rot.targetMinutes).length > 0;
-  if (!rot.auto && hasTargets && rot.starters.length === 5) {
-    return { starters: rot.starters, benchOrder: rot.benchOrder, targetMinutes: rot.targetMinutes };
-  }
-  return defaultRotation(players);
+  const plan = !rot.auto && hasTargets && rot.starters.length === 5
+    ? { starters: rot.starters, benchOrder: rot.benchOrder, targetMinutes: rot.targetMinutes }
+    : defaultRotation(players);
+  // 階段 9：重建 AI 隊給年輕人上場時間（目標分鐘依年齡調整，總和 240）；
+  // 玩家隊與非重建隊不受影響。手動輪替的 AI 隊同樣調整（AI 無手動意圖）。
+  return adjustRotationForAiPhase(plan, players, team, league?.userTeamId === team.id);
 }
 
 function findTeam(league: League, teamId: string): Team {
@@ -136,8 +139,8 @@ export function simulateDayDetailed(league: League, date: string, rng: Rng): Day
       gameId: scheduled.id,
       date: scheduled.date,
       season: scheduled.season,
-      home: phase8SimTeamInput(league, homeTeam, structuredClone(homePlayers), resolveRotation(homeTeam, homePlayers), scheduled.date, isBackToBack(league.games, homeTeam.id, date)),
-      away: phase8SimTeamInput(league, awayTeam, structuredClone(awayPlayers), resolveRotation(awayTeam, awayPlayers), scheduled.date, isBackToBack(league.games, awayTeam.id, date)),
+      home: phase8SimTeamInput(league, homeTeam, structuredClone(homePlayers), resolveRotation(homeTeam, homePlayers, league), scheduled.date, isBackToBack(league.games, homeTeam.id, date)),
+      away: phase8SimTeamInput(league, awayTeam, structuredClone(awayPlayers), resolveRotation(awayTeam, awayPlayers, league), scheduled.date, isBackToBack(league.games, awayTeam.id, date)),
     };
     const result = simulateGame(input, rng, { includePlayByPlay: false, injuries: true });
     if (!result || typeof result !== 'object' || !result.game) {

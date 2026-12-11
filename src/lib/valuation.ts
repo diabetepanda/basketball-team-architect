@@ -31,6 +31,7 @@ import { expectedSalary } from './freeAgency.ts';
 import { injuryHistoryDiscount } from './injuries.ts';
 import { playerCurrentSalary, playerYearsRemaining } from './salary.ts';
 import { contractCurrentSalary, findContract } from './personnelUtil.ts';
+import { pickPreferenceMult, tradePreferenceExtra } from './aiBehavior.ts';
 
 // ------------------------------------------------------------------ 型別
 
@@ -272,6 +273,8 @@ export function preferenceMultiplier(player: Player, team: Team | undefined): nu
     if (age >= 30) adj += V.personalityVeteranBonus;
     else if (age <= 24) adj += V.personalityVeteranPenalty;
   }
+  // 階段 9：定位／個性行為差異的額外小幅偏好（BALANCE.ai.behavior，夾 ±0.06）。
+  adj += tradePreferenceExtra(player, team);
   return clamp(1 + adj, V.preferenceMultMin, V.preferenceMultMax);
 }
 
@@ -416,7 +419,9 @@ export function pickValueBySlot(
   if (!team) return discounted;
   const pickMult = clamp(
     (V.pickArchetypeMult[archetypeOf(team)] ?? 1)
-      * (V.pickPersonalityMult[personalityOf(team)] ?? 1),
+      * (V.pickPersonalityMult[personalityOf(team)] ?? 1)
+      // 階段 9：定位／個性選秀權行為乘數（爭冠折價願送籤、重建溢價想收籤）。
+      * pickPreferenceMult(team),
     V.preferenceMultMin,
     V.preferenceMultMax,
   );

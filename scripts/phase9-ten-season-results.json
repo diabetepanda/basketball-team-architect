@@ -1,0 +1,1137 @@
+{
+  "generatedAt": "2026-12-11T09:30:41.282Z",
+  "latest": true,
+  "methodology": "單鏈連跑（同 phase8 口徑）：同一聯盟連跑 N 季、種子 1–N；玩家一律拒絕 AI 提案、其餘決策事件季末標 dismissed",
+  "seasons": 10,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "openingPhaseCounts": {
+    "contender": 5,
+    "competitive": 23,
+    "rebuilding": 2
+  },
+  "personalityCounts": {
+    "conservative": 7,
+    "veteranFirst": 4,
+    "youthFirst": 8,
+    "balanced": 6,
+    "aggressive": 5
+  },
+  "openingMean2026": 77.9,
+  "finalDistribution": {
+    "season": 2036,
+    "n": 452,
+    "mean": 75.9,
+    "n85Plus": 60,
+    "n90Plus": 20
+  },
+  "finalSaveMB": 5.67,
+  "rows": [
+    {
+      "season": 2026,
+      "seed": 1,
+      "champion": "OKC",
+      "seconds": 42.8,
+      "opening": {
+        "n": 453,
+        "mean": 77.9,
+        "n85Plus": 58,
+        "n90Plus": 25
+      },
+      "overTaxTeams": 14,
+      "belowFloorTeams": 1,
+      "shortfallUsd": 0,
+      "population": 508,
+      "saveMB": 2.26,
+      "phaseCounts": {
+        "contender": 5,
+        "competitive": 23,
+        "rebuilding": 2
+      },
+      "phaseSwitches": 0,
+      "phaseSwitchDetail": [],
+      "phaseStats": {
+        "contender": {
+          "teams": 5,
+          "avgAge": 26.5,
+          "avgPayrollM": 210.4,
+          "overTaxTeams": 4
+        },
+        "competitive": {
+          "teams": 23,
+          "avgAge": 26.2,
+          "avgPayrollM": 196,
+          "overTaxTeams": 10
+        },
+        "rebuilding": {
+          "teams": 2,
+          "avgAge": 24.5,
+          "avgPayrollM": 161.4,
+          "overTaxTeams": 0
+        }
+      },
+      "aiTrades": 25,
+      "aiProposalsToPlayer": 4,
+      "coreWatchCount": 2,
+      "coreLetGoCount": 0,
+      "coreLetGo": [],
+      "coreExtensionAttempted": 2,
+      "coreExtensionSigned": 2,
+      "structureViolationsOpening": 0,
+      "structureViolationsAfterOffseason": 0,
+      "structureViolationDetail": [],
+      "demandsThisSeason": 0,
+      "infoEvents": 167,
+      "decisionEventsTotal": 5,
+      "validationsFailed": 0,
+      "violations": []
+    },
+    {
+      "season": 2027,
+      "seed": 2,
+      "champion": "CLE",
+      "seconds": 50.1,
+      "opening": {
+        "n": 450,
+        "mean": 77.9,
+        "n85Plus": 65,
+        "n90Plus": 26
+      },
+      "overTaxTeams": 13,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 537,
+      "saveMB": 2.91,
+      "phaseCounts": {
+        "contender": 10,
+        "competitive": 9,
+        "rebuilding": 11
+      },
+      "phaseSwitches": 16,
+      "phaseSwitchDetail": [
+        "ATL:competitive→rebuilding",
+        "CHA:competitive→rebuilding",
+        "CHI:competitive→rebuilding",
+        "DET:competitive→contender",
+        "IND:competitive→rebuilding",
+        "MIA:competitive→contender",
+        "NYK:contender→competitive",
+        "DAL:competitive→rebuilding",
+        "DEN:competitive→contender",
+        "GSW:competitive→contender",
+        "LAC:competitive→rebuilding",
+        "MEM:competitive→rebuilding",
+        "NOP:competitive→rebuilding",
+        "PHX:competitive→contender",
+        "POR:competitive→contender",
+        "SAC:competitive→rebuilding"
+      ],
+      "phaseStats": {
+        "contender": {
+          "teams": 10,
+          "avgAge": 27.4,
+          "avgPayrollM": 225.4,
+          "overTaxTeams": 6
+        },
+        "competitive": {
+          "teams": 9,
+          "avgAge": 27.9,
+          "avgPayrollM": 232.7,
+          "overTaxTeams": 7
+        },
+        "rebuilding": {
+          "teams": 11,
+          "avgAge": 24.7,
+          "avgPayrollM": 180.3,
+          "overTaxTeams": 0
+        }
+      },
+      "aiTrades": 14,
+      "aiProposalsToPlayer": 3,
+      "coreWatchCount": 4,
+      "coreLetGoCount": 4,
+      "coreLetGo": [
+        "IND-pascal-siakam(IND,85,33歲,rebuilding,隊內第2)",
+        "DAL-kyrie-irving(ATL,85,35歲,rebuilding,隊內第3)",
+        "MEM-ty-jerome(MEM,86,30歲,rebuilding,隊內第2)",
+        "SAC-domantas-sabonis(BKN,85,31歲,rebuilding,隊內第1)"
+      ],
+      "coreExtensionAttempted": 0,
+      "coreExtensionSigned": 0,
+      "structureViolationsOpening": 0,
+      "structureViolationsAfterOffseason": 0,
+      "structureViolationDetail": [],
+      "demandsThisSeason": 0,
+      "infoEvents": 300,
+      "decisionEventsTotal": 9,
+      "validationsFailed": 0,
+      "violations": []
+    },
+    {
+      "season": 2028,
+      "seed": 3,
+      "champion": "PHI",
+      "seconds": 62.2,
+      "opening": {
+        "n": 450,
+        "mean": 78,
+        "n85Plus": 67,
+        "n90Plus": 26
+      },
+      "overTaxTeams": 14,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 533,
+      "saveMB": 3.57,
+      "phaseCounts": {
+        "contender": 11,
+        "competitive": 8,
+        "rebuilding": 11
+      },
+      "phaseSwitches": 10,
+      "phaseSwitchDetail": [
+        "BOS:competitive→rebuilding",
+        "CHA:rebuilding→competitive",
+        "CLE:competitive→contender",
+        "MIL:rebuilding→competitive",
+        "TOR:competitive→contender",
+        "GSW:contender→rebuilding",
+        "MIN:competitive→contender",
+        "PHX:contender→competitive",
+        "POR:contender→competitive",
+        "UTA:competitive→contender"
+      ],
+      "phaseStats": {
+        "contender": {
+          "teams": 11,
+          "avgAge": 27.3,
+          "avgPayrollM": 243.7,
+          "overTaxTeams": 8
+        },
+        "competitive": {
+          "teams": 8,
+          "avgAge": 28.5,
+          "avgPayrollM": 241.7,
+          "overTaxTeams": 5
+        },
+        "rebuilding": {
+          "teams": 11,
+          "avgAge": 25,
+          "avgPayrollM": 202.9,
+          "overTaxTeams": 1
+        }
+      },
+      "aiTrades": 15,
+      "aiProposalsToPlayer": 1,
+      "coreWatchCount": 1,
+      "coreLetGoCount": 1,
+      "coreLetGo": [
+        "MEM-ty-jerome(GSW,85,31歲,rebuilding,隊內第2)"
+      ],
+      "coreExtensionAttempted": 0,
+      "coreExtensionSigned": 0,
+      "structureViolationsOpening": 0,
+      "structureViolationsAfterOffseason": 0,
+      "structureViolationDetail": [],
+      "demandsThisSeason": 5,
+      "infoEvents": 300,
+      "decisionEventsTotal": 11,
+      "validationsFailed": 0,
+      "violations": []
+    },
+    {
+      "season": 2029,
+      "seed": 4,
+      "champion": "CLE",
+      "seconds": 61.7,
+      "opening": {
+        "n": 451,
+        "mean": 78,
+        "n85Plus": 71,
+        "n90Plus": 31
+      },
+      "overTaxTeams": 13,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 525,
+      "saveMB": 4.14,
+      "phaseCounts": {
+        "contender": 11,
+        "competitive": 7,
+        "rebuilding": 12
+      },
+      "phaseSwitches": 10,
+      "phaseSwitchDetail": [
+        "BOS:rebuilding→competitive",
+        "CHA:competitive→contender",
+        "CHI:rebuilding→competitive",
+        "MIA:contender→rebuilding",
+        "NYK:competitive→rebuilding",
+        "ORL:competitive→rebuilding",
+        "WAS:competitive→rebuilding",
+        "DEN:contender→competitive",
+        "LAL:competitive→contender",
+        "NOP:rebuilding→competitive"
+      ],
+      "phaseStats": {
+        "contender": {
+          "teams": 11,
+          "avgAge": 27.7,
+          "avgPayrollM": 257.4,
+          "overTaxTeams": 7
+        },
+        "competitive": {
+          "teams": 7,
+          "avgAge": 28.8,
+          "avgPayrollM": 248.9,
+          "overTaxTeams": 3
+        },
+        "rebuilding": {
+          "teams": 12,
+          "avgAge": 25.3,
+          "avgPayrollM": 231.8,
+          "overTaxTeams": 3
+        }
+      },
+      "aiTrades": 21,
+      "aiProposalsToPlayer": 1,
+      "coreWatchCount": 0,
+      "coreLetGoCount": 0,
+      "coreLetGo": [],
+      "coreExtensionAttempted": 0,
+      "coreExtensionSigned": 0,
+      "structureViolationsOpening": 0,
+      "structureViolationsAfterOffseason": 0,
+      "structureViolationDetail": [],
+      "demandsThisSeason": 1,
+      "infoEvents": 300,
+      "decisionEventsTotal": 12,
+      "validationsFailed": 0,
+      "violations": []
+    },
+    {
+      "season": 2030,
+      "seed": 5,
+      "champion": "SAS",
+      "seconds": 65.8,
+      "opening": {
+        "n": 451,
+        "mean": 78,
+        "n85Plus": 70,
+        "n90Plus": 30
+      },
+      "overTaxTeams": 13,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 525,
+      "saveMB": 4.45,
+      "phaseCounts": {
+        "contender": 10,
+        "competitive": 8,
+        "rebuilding": 12
+      },
+      "phaseSwitches": 6,
+      "phaseSwitchDetail": [
+        "CHA:contender→rebuilding",
+        "CHI:competitive→rebuilding",
+        "MIA:rebuilding→competitive",
+        "DEN:competitive→contender",
+        "LAC:rebuilding→competitive",
+        "MIN:contender→competitive"
+      ],
+      "phaseStats": {
+        "contender": {
+          "teams": 10,
+          "avgAge": 28.5,
+          "avgPayrollM": 263.9,
+          "overTaxTeams": 5
+        },
+        "competitive": {
+          "teams": 8,
+          "avgAge": 29,
+          "avgPayrollM": 259.3,
+          "overTaxTeams": 4
+        },
+        "rebuilding": {
+          "teams": 12,
+          "avgAge": 25.4,
+          "avgPayrollM": 253.3,
+          "overTaxTeams": 4
+        }
+      },
+      "aiTrades": 13,
+      "aiProposalsToPlayer": 4,
+      "coreWatchCount": 1,
+      "coreLetGoCount": 1,
+      "coreLetGo": [
+        "NYK-jalen-brunson(NYK,93,34歲,rebuilding,隊內第1)"
+      ],
+      "coreExtensionAttempted": 0,
+      "coreExtensionSigned": 0,
+      "structureViolationsOpening": 0,
+      "structureViolationsAfterOffseason": 0,
+      "structureViolationDetail": [],
+      "demandsThisSeason": 5,
+      "infoEvents": 300,
+      "decisionEventsTotal": 19,
+      "validationsFailed": 0,
+      "violations": []
+    },
+    {
+      "season": 2031,
+      "seed": 6,
+      "champion": "ATL",
+      "seconds": 62.8,
+      "opening": {
+        "n": 451,
+        "mean": 77.5,
+        "n85Plus": 70,
+        "n90Plus": 28
+      },
+      "overTaxTeams": 14,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 522,
+      "saveMB": 4.74,
+      "phaseCounts": {
+        "contender": 11,
+        "competitive": 11,
+        "rebuilding": 8
+      },
+      "phaseSwitches": 15,
+      "phaseSwitchDetail": [
+        "ATL:rebuilding→competitive",
+        "BOS:competitive→contender",
+        "BKN:rebuilding→competitive",
+        "CHA:rebuilding→competitive",
+        "CHI:rebuilding→competitive",
+        "MIA:competitive→rebuilding",
+        "MIL:competitive→contender",
+        "TOR:contender→competitive",
+        "WAS:rebuilding→competitive",
+        "HOU:contender→competitive",
+        "LAC:competitive→rebuilding",
+        "MEM:rebuilding→competitive",
+        "NOP:competitive→contender",
+        "POR:competitive→contender",
+        "UTA:contender→competitive"
+      ],
+      "phaseStats": {
+        "contender": {
+          "teams": 11,
+          "avgAge": 28.8,
+          "avgPayrollM": 282.7,
+          "overTaxTeams": 7
+        },
+        "competitive": {
+          "teams": 11,
+          "avgAge": 27.7,
+          "avgPayrollM": 280.8,
+          "overTaxTeams": 7
+        },
+        "rebuilding": {
+          "teams": 8,
+          "avgAge": 26.2,
+          "avgPayrollM": 252,
+          "overTaxTeams": 0
+        }
+      },
+      "aiTrades": 16,
+      "aiProposalsToPlayer": 4,
+      "coreWatchCount": 4,
+      "coreLetGoCount": 2,
+      "coreLetGo": [
+        "IND-tyrese-haliburton(MIA,89,31歲,rebuilding,隊內第1)",
+        "MIA-bam-adebayo(NYK,85,34歲,rebuilding,隊內第1)"
+      ],
+      "coreExtensionAttempted": 2,
+      "coreExtensionSigned": 1,
+      "structureViolationsOpening": 0,
+      "structureViolationsAfterOffseason": 0,
+      "structureViolationDetail": [],
+      "demandsThisSeason": 5,
+      "infoEvents": 300,
+      "decisionEventsTotal": 26,
+      "validationsFailed": 0,
+      "violations": []
+    },
+    {
+      "season": 2032,
+      "seed": 7,
+      "champion": "PHI",
+      "seconds": 58.2,
+      "opening": {
+        "n": 452,
+        "mean": 77.4,
+        "n85Plus": 71,
+        "n90Plus": 28
+      },
+      "overTaxTeams": 15,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 518,
+      "saveMB": 4.99,
+      "phaseCounts": {
+        "contender": 12,
+        "competitive": 10,
+        "rebuilding": 8
+      },
+      "phaseSwitches": 11,
+      "phaseSwitchDetail": [
+        "ATL:competitive→contender",
+        "BOS:contender→competitive",
+        "BKN:competitive→rebuilding",
+        "DET:contender→competitive",
+        "ORL:rebuilding→competitive",
+        "TOR:competitive→rebuilding",
+        "HOU:competitive→contender",
+        "LAC:rebuilding→competitive",
+        "LAL:contender→competitive",
+        "PHX:competitive→contender",
+        "UTA:competitive→contender"
+      ],
+      "phaseStats": {
+        "contender": {
+          "teams": 12,
+          "avgAge": 28.9,
+          "avgPayrollM": 298.7,
+          "overTaxTeams": 5
+        },
+        "competitive": {
+          "teams": 10,
+          "avgAge": 28.5,
+          "avgPayrollM": 305.6,
+          "overTaxTeams": 7
+        },
+        "rebuilding": {
+          "teams": 8,
+          "avgAge": 26.5,
+          "avgPayrollM": 284.5,
+          "overTaxTeams": 3
+        }
+      },
+      "aiTrades": 12,
+      "aiProposalsToPlayer": 4,
+      "coreWatchCount": 4,
+      "coreLetGoCount": 1,
+      "coreLetGo": [
+        "SAC-maxime-raynaud(NYK,85,29歲,rebuilding,隊內第2)"
+      ],
+      "coreExtensionAttempted": 3,
+      "coreExtensionSigned": 0,
+      "structureViolationsOpening": 0,
+      "structureViolationsAfterOffseason": 0,
+      "structureViolationDetail": [],
+      "demandsThisSeason": 3,
+      "infoEvents": 300,
+      "decisionEventsTotal": 34,
+      "validationsFailed": 0,
+      "violations": []
+    },
+    {
+      "season": 2033,
+      "seed": 8,
+      "champion": "OKC",
+      "seconds": 49.4,
+      "opening": {
+        "n": 452,
+        "mean": 77.4,
+        "n85Plus": 69,
+        "n90Plus": 25
+      },
+      "overTaxTeams": 7,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 511,
+      "saveMB": 5.22,
+      "phaseCounts": {
+        "contender": 10,
+        "competitive": 11,
+        "rebuilding": 9
+      },
+      "phaseSwitches": 9,
+      "phaseSwitchDetail": [
+        "CHA:competitive→rebuilding",
+        "CHI:competitive→contender",
+        "ORL:competitive→rebuilding",
+        "DAL:rebuilding→competitive",
+        "DEN:contender→competitive",
+        "MEM:competitive→contender",
+        "NOP:contender→competitive",
+        "PHX:contender→competitive",
+        "UTA:contender→competitive"
+      ],
+      "phaseStats": {
+        "contender": {
+          "teams": 10,
+          "avgAge": 28.9,
+          "avgPayrollM": 306.8,
+          "overTaxTeams": 1
+        },
+        "competitive": {
+          "teams": 11,
+          "avgAge": 29.3,
+          "avgPayrollM": 312.5,
+          "overTaxTeams": 4
+        },
+        "rebuilding": {
+          "teams": 9,
+          "avgAge": 26.3,
+          "avgPayrollM": 307.1,
+          "overTaxTeams": 2
+        }
+      },
+      "aiTrades": 7,
+      "aiProposalsToPlayer": 1,
+      "coreWatchCount": 2,
+      "coreLetGoCount": 1,
+      "coreLetGo": [
+        "ORL-franz-wagner(GSW,90,32歲,rebuilding,隊內第1)"
+      ],
+      "coreExtensionAttempted": 1,
+      "coreExtensionSigned": 1,
+      "structureViolationsOpening": 0,
+      "structureViolationsAfterOffseason": 0,
+      "structureViolationDetail": [],
+      "demandsThisSeason": 5,
+      "infoEvents": 300,
+      "decisionEventsTotal": 38,
+      "validationsFailed": 0,
+      "violations": []
+    },
+    {
+      "season": 2034,
+      "seed": 9,
+      "champion": "OKC",
+      "seconds": 53.4,
+      "opening": {
+        "n": 452,
+        "mean": 76.8,
+        "n85Plus": 66,
+        "n90Plus": 24
+      },
+      "overTaxTeams": 6,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 51361,
+      "population": 499,
+      "saveMB": 5.46,
+      "phaseCounts": {
+        "contender": 11,
+        "competitive": 10,
+        "rebuilding": 9
+      },
+      "phaseSwitches": 9,
+      "phaseSwitchDetail": [
+        "MIA:rebuilding→competitive",
+        "DEN:competitive→rebuilding",
+        "HOU:contender→competitive",
+        "LAL:competitive→rebuilding",
+        "MIN:competitive→contender",
+        "NOP:competitive→contender",
+        "POR:contender→competitive",
+        "SAC:rebuilding→competitive",
+        "UTA:competitive→contender"
+      ],
+      "phaseStats": {
+        "contender": {
+          "teams": 11,
+          "avgAge": 29,
+          "avgPayrollM": 309.6,
+          "overTaxTeams": 1
+        },
+        "competitive": {
+          "teams": 10,
+          "avgAge": 28.6,
+          "avgPayrollM": 316.2,
+          "overTaxTeams": 2
+        },
+        "rebuilding": {
+          "teams": 9,
+          "avgAge": 26.7,
+          "avgPayrollM": 325.9,
+          "overTaxTeams": 3
+        }
+      },
+      "aiTrades": 15,
+      "aiProposalsToPlayer": 3,
+      "coreWatchCount": 5,
+      "coreLetGoCount": 3,
+      "coreLetGo": [
+        "CHA-brandon-miller(CHA,86,31歲,rebuilding,隊內第2)",
+        "IND-tyrese-haliburton(PHX,85,34歲,competitive,隊內第1)",
+        "ORL-franz-wagner(MIN,89,33歲,contender,隊內第2)"
+      ],
+      "coreExtensionAttempted": 4,
+      "coreExtensionSigned": 2,
+      "structureViolationsOpening": 0,
+      "structureViolationsAfterOffseason": 0,
+      "structureViolationDetail": [],
+      "demandsThisSeason": 1,
+      "infoEvents": 300,
+      "decisionEventsTotal": 46,
+      "validationsFailed": 0,
+      "violations": []
+    },
+    {
+      "season": 2035,
+      "seed": 10,
+      "champion": "CLE",
+      "seconds": 46.1,
+      "opening": {
+        "n": 452,
+        "mean": 76.4,
+        "n85Plus": 59,
+        "n90Plus": 22
+      },
+      "overTaxTeams": 2,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 494,
+      "saveMB": 5.67,
+      "phaseCounts": {
+        "contender": 13,
+        "competitive": 6,
+        "rebuilding": 11
+      },
+      "phaseSwitches": 13,
+      "phaseSwitchDetail": [
+        "ATL:contender→competitive",
+        "BOS:competitive→rebuilding",
+        "BKN:rebuilding→competitive",
+        "IND:rebuilding→competitive",
+        "MIA:competitive→contender",
+        "PHI:contender→competitive",
+        "WAS:competitive→contender",
+        "DAL:competitive→contender",
+        "LAC:competitive→contender",
+        "MIN:contender→rebuilding",
+        "PHX:competitive→rebuilding",
+        "POR:competitive→contender",
+        "SAC:competitive→rebuilding"
+      ],
+      "phaseStats": {
+        "contender": {
+          "teams": 13,
+          "avgAge": 28.4,
+          "avgPayrollM": 321.1,
+          "overTaxTeams": 1
+        },
+        "competitive": {
+          "teams": 6,
+          "avgAge": 29.2,
+          "avgPayrollM": 329.8,
+          "overTaxTeams": 1
+        },
+        "rebuilding": {
+          "teams": 11,
+          "avgAge": 26.6,
+          "avgPayrollM": 323.2,
+          "overTaxTeams": 0
+        }
+      },
+      "aiTrades": 7,
+      "aiProposalsToPlayer": 4,
+      "coreWatchCount": 3,
+      "coreLetGoCount": 0,
+      "coreLetGo": [],
+      "coreExtensionAttempted": 2,
+      "coreExtensionSigned": 1,
+      "structureViolationsOpening": 0,
+      "structureViolationsAfterOffseason": 0,
+      "structureViolationDetail": [],
+      "demandsThisSeason": 2,
+      "infoEvents": 300,
+      "decisionEventsTotal": 54,
+      "validationsFailed": 0,
+      "violations": []
+    }
+  ],
+  "aggregate": {
+    "meanOvrPerSeason": [
+      77.9,
+      77.9,
+      78,
+      78,
+      78,
+      77.5,
+      77.4,
+      77.4,
+      76.8,
+      76.4
+    ],
+    "n85PlusPerSeason": [
+      58,
+      65,
+      67,
+      71,
+      70,
+      70,
+      71,
+      69,
+      66,
+      59
+    ],
+    "n90PlusPerSeason": [
+      25,
+      26,
+      26,
+      31,
+      30,
+      28,
+      28,
+      25,
+      24,
+      22
+    ],
+    "overTaxPerSeason": [
+      14,
+      13,
+      14,
+      13,
+      13,
+      14,
+      15,
+      7,
+      6,
+      2
+    ],
+    "avgOverTaxTeams": 11.1,
+    "shortfallTotalUsd": 51361,
+    "saveMBPerSeason": [
+      {
+        "season": 2026,
+        "saveMB": 2.26
+      },
+      {
+        "season": 2027,
+        "saveMB": 2.91
+      },
+      {
+        "season": 2028,
+        "saveMB": 3.57
+      },
+      {
+        "season": 2029,
+        "saveMB": 4.14
+      },
+      {
+        "season": 2030,
+        "saveMB": 4.45
+      },
+      {
+        "season": 2031,
+        "saveMB": 4.74
+      },
+      {
+        "season": 2032,
+        "saveMB": 4.99
+      },
+      {
+        "season": 2033,
+        "saveMB": 5.22
+      },
+      {
+        "season": 2034,
+        "saveMB": 5.46
+      },
+      {
+        "season": 2035,
+        "saveMB": 5.67
+      }
+    ],
+    "phaseCountsPerSeason": [
+      {
+        "season": 2026,
+        "contender": 5,
+        "competitive": 23,
+        "rebuilding": 2,
+        "switches": 0
+      },
+      {
+        "season": 2027,
+        "contender": 10,
+        "competitive": 9,
+        "rebuilding": 11,
+        "switches": 16
+      },
+      {
+        "season": 2028,
+        "contender": 11,
+        "competitive": 8,
+        "rebuilding": 11,
+        "switches": 10
+      },
+      {
+        "season": 2029,
+        "contender": 11,
+        "competitive": 7,
+        "rebuilding": 12,
+        "switches": 10
+      },
+      {
+        "season": 2030,
+        "contender": 10,
+        "competitive": 8,
+        "rebuilding": 12,
+        "switches": 6
+      },
+      {
+        "season": 2031,
+        "contender": 11,
+        "competitive": 11,
+        "rebuilding": 8,
+        "switches": 15
+      },
+      {
+        "season": 2032,
+        "contender": 12,
+        "competitive": 10,
+        "rebuilding": 8,
+        "switches": 11
+      },
+      {
+        "season": 2033,
+        "contender": 10,
+        "competitive": 11,
+        "rebuilding": 9,
+        "switches": 9
+      },
+      {
+        "season": 2034,
+        "contender": 11,
+        "competitive": 10,
+        "rebuilding": 9,
+        "switches": 9
+      },
+      {
+        "season": 2035,
+        "contender": 13,
+        "competitive": 6,
+        "rebuilding": 11,
+        "switches": 13
+      }
+    ],
+    "totalPhaseSwitches": 99,
+    "aiTradesPerSeason": [
+      25,
+      14,
+      15,
+      21,
+      13,
+      16,
+      12,
+      7,
+      15,
+      7
+    ],
+    "totalAiTrades": 145,
+    "aiProposalsPerSeason": [
+      4,
+      3,
+      1,
+      1,
+      4,
+      4,
+      4,
+      1,
+      3,
+      4
+    ],
+    "totalAiProposals": 29,
+    "coreLetGoPerSeason": [
+      {
+        "season": 2026,
+        "letGo": 0,
+        "watch": 2
+      },
+      {
+        "season": 2027,
+        "letGo": 4,
+        "watch": 4
+      },
+      {
+        "season": 2028,
+        "letGo": 1,
+        "watch": 1
+      },
+      {
+        "season": 2029,
+        "letGo": 0,
+        "watch": 0
+      },
+      {
+        "season": 2030,
+        "letGo": 1,
+        "watch": 1
+      },
+      {
+        "season": 2031,
+        "letGo": 2,
+        "watch": 4
+      },
+      {
+        "season": 2032,
+        "letGo": 1,
+        "watch": 4
+      },
+      {
+        "season": 2033,
+        "letGo": 1,
+        "watch": 2
+      },
+      {
+        "season": 2034,
+        "letGo": 3,
+        "watch": 5
+      },
+      {
+        "season": 2035,
+        "letGo": 0,
+        "watch": 3
+      }
+    ],
+    "totalCoreLetGo": 13,
+    "totalCoreWatch": 26,
+    "coreExtensionPerSeason": [
+      {
+        "season": 2026,
+        "attempted": 2,
+        "signed": 2
+      },
+      {
+        "season": 2027,
+        "attempted": 0,
+        "signed": 0
+      },
+      {
+        "season": 2028,
+        "attempted": 0,
+        "signed": 0
+      },
+      {
+        "season": 2029,
+        "attempted": 0,
+        "signed": 0
+      },
+      {
+        "season": 2030,
+        "attempted": 0,
+        "signed": 0
+      },
+      {
+        "season": 2031,
+        "attempted": 2,
+        "signed": 1
+      },
+      {
+        "season": 2032,
+        "attempted": 3,
+        "signed": 0
+      },
+      {
+        "season": 2033,
+        "attempted": 1,
+        "signed": 1
+      },
+      {
+        "season": 2034,
+        "attempted": 4,
+        "signed": 2
+      },
+      {
+        "season": 2035,
+        "attempted": 2,
+        "signed": 1
+      }
+    ],
+    "totalCoreExtensionSigned": 7,
+    "structureViolationsPerSeason": [
+      {
+        "season": 2026,
+        "opening": 0,
+        "afterOffseason": 0
+      },
+      {
+        "season": 2027,
+        "opening": 0,
+        "afterOffseason": 0
+      },
+      {
+        "season": 2028,
+        "opening": 0,
+        "afterOffseason": 0
+      },
+      {
+        "season": 2029,
+        "opening": 0,
+        "afterOffseason": 0
+      },
+      {
+        "season": 2030,
+        "opening": 0,
+        "afterOffseason": 0
+      },
+      {
+        "season": 2031,
+        "opening": 0,
+        "afterOffseason": 0
+      },
+      {
+        "season": 2032,
+        "opening": 0,
+        "afterOffseason": 0
+      },
+      {
+        "season": 2033,
+        "opening": 0,
+        "afterOffseason": 0
+      },
+      {
+        "season": 2034,
+        "opening": 0,
+        "afterOffseason": 0
+      },
+      {
+        "season": 2035,
+        "opening": 0,
+        "afterOffseason": 0
+      }
+    ],
+    "totalStructureViolations": 0,
+    "demandsPerSeason": [
+      0,
+      0,
+      5,
+      1,
+      5,
+      5,
+      3,
+      5,
+      1,
+      2
+    ],
+    "totalDemands": 27,
+    "totalViolations": 0
+  },
+  "targets": {
+    "meanOvrMin": 76.4,
+    "meanOvrMax": 78,
+    "n85PlusMin": 58,
+    "n85PlusMax": 71,
+    "n90PlusMin": 22,
+    "overTaxAvg": 11.1,
+    "shortfallTotalUsd": 51361,
+    "structureViolationsTotal": 0,
+    "finalSaveMB": 5.67
+  }
+}

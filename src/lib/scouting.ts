@@ -102,13 +102,65 @@ export function estimateHalfWidth(
   daysToDraft: number,
   focused: boolean,
 ): number {
+  return halfWidthBreakdown(grade, exposure, daysToDraft, focused).current;
+}
+
+
+export interface HalfWidthBreakdown {
+  grade: StaffGrade;
+  /** 該等級的基礎半寬（曝光充足、選秀日當天、非重點觀察時的半寬）。 */
+  base: number;
+  /** 曝光乘數（低曝光 1.6 → 高曝光 0.8）。 */
+  exposureFactor: number;
+  /** 時間乘數（距選秀越遠越大，最高 1.5；選秀日為 1.0）。 */
+  timeFactor: number;
+  /** 重點觀察乘數（重點觀察 0.55，否則 1）。 */
+  focusFactor: number;
+  focused: boolean;
+  /** 夏季聯賽縮小乘數（打完夏季聯賽 0.8，否則 1）。 */
+  summerLeagueFactor: number;
+  /** 目前半寬＝base × 曝光 × 時間 × 重點觀察 × 夏季聯賽。 */
+  current: number;
+  /** 繁體中文原因字串，供介面顯示（說明目前值為何不等於基礎值）。 */
+  reason: string;
+}
+
+/**
+ * 誤差半寬拆解（階段 9）：供介面顯示「目前值」與「基礎值」的關係，
+ * 避免拿目前值跟基礎值直接比造成誤導（例：C 級 base 5.0，低曝光＋
+ * 距選秀遠時目前值可達 5.0×1.2×1.5＝9.0；F 級 base 8.0，目前值最高
+ * 8.0×1.6×1.5＝19.2——皆為設計公式的正常結果，非 bug）。
+ * 不回傳曝光原始數字、真實值或偏差（資訊隱藏不變）。
+ */
+export function halfWidthBreakdown(
+  grade: StaffGrade,
+  exposure: number,
+  daysToDraft: number,
+  focused: boolean,
+  summerLeagueShrink = 1,
+): HalfWidthBreakdown {
   const s = BALANCE.draft.scout;
   const base = s.baseHalfWidthByGrade[grade] ?? s.baseHalfWidthByGrade.C;
   const exposureFactor = s.exposureFactorLow - (s.exposureFactorLow - s.exposureFactorHigh) * clamp(exposure, 0, 1);
   const timeRatio = clamp(daysToDraft / s.daysToDraftFull, 0, 1);
   const timeFactor = 1 + (s.timeFactorMax - 1) * timeRatio;
   const focusFactor = focused ? s.focusFactor : 1;
-  return base * exposureFactor * timeFactor * focusFactor;
+  const current = base * exposureFactor * timeFactor * focusFactor * summerLeagueShrink;
+  const parts = [`${grade} 級基礎半寬 ${base.toFixed(1)}`];
+  parts.push(exposureFactor > 1.05
+    ? `曝光不足 ×${exposureFactor.toFixed(2)}`
+    : exposureFactor < 0.95
+      ? `曝光充足 ×${exposureFactor.toFixed(2)}`
+      : `曝光中等 ×${exposureFactor.toFixed(2)}`);
+  if (timeFactor > 1.01) parts.push(`距選秀尚遠 ×${timeFactor.toFixed(2)}`);
+  if (focused) parts.push(`重點觀察 ×${focusFactor.toFixed(2)}`);
+  if (summerLeagueShrink !== 1) parts.push(`夏季聯賽後 ×${summerLeagueShrink.toFixed(2)}`);
+  const reason = `${parts.join('、')} ＝ 目前半寬 ${current.toFixed(1)}`
+    + (current > base + 0.05 ? '（比基礎值大是曝光／時間因素，越接近選秀、曝光越高會自動縮小）' : '');
+  return {
+    grade, base, exposureFactor, timeFactor, focusFactor, focused,
+    summerLeagueFactor: summerLeagueShrink, current, reason,
+  };
 }
 
 export interface EstimateOptions {

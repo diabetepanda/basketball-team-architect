@@ -19,8 +19,8 @@
  * 4. 開季檢查：全部球隊名單 14–15 人、無待決事項，
  *    才能推進到下一季（見 canAdvanceToNextSeason）。
  *
- * 定位（classifyTeam）：依上季戰績與輪替前 8 人平均 Overall 推算
- * （爭冠／中段／重建），影響 AI 花錢或保留空間。
+ * 定位（classifyTeam，階段 9）：綜合戰績、輪替年齡、核心合約與選秀權
+ * 資產動態判定（爭冠／競爭／重建，含遲滯與原因字串），影響 AI 行為。
  *
  * 注意：本模組在換季「前」（offseason phase）執行；換季本身仍由
  * rollover.ts 的 rolloverSeason 執行（整合層在休賽期完成後呼叫）。
@@ -91,44 +91,29 @@ import { upcomingSeasonYear } from './schedule.ts';
 import { rookieOptionDue, aiDecideRookieOption, applyRookieOptionPickup, processHeldDraftRights } from './rookieContracts.ts';
 import { runOffseasonStaff } from './staff.ts';
 import { fireCoachIfNeeded, updateChemistryMonthly, updateMoraleMonthly } from './morale.ts';
+import {
+  classifyTeamDynamic, freeAgentTargetScore, isCoreExtensionCandidate,
+  maxOfferVsExpected, missingStructurePositions, offerAskingMult,
+  offerYearsFor, syncTeamPhases, taxRenewalMinOverall,
+} from './aiBehavior.ts';
+import { ensureEventState, syncInfoEventsFromLeague } from './events.ts';
 
 // ------------------------------------------------------------------ 定位
 
 export type TeamPosition = 'contender' | 'competitive' | 'rebuilding';
 
 /**
- * 球隊定位：上季戰績優先（休賽期處理時 wins／losses 仍是上季的），
- * 無戰績資料時以輪替前 8 人平均 Overall 推算。
- * 階段 4b 第二輪：腳本流程先換季（rollover 把戰績歸零）再跑休賽期，
- * 舊版此時 wins／losses 皆為 0、永遠退回 Overall 推算——聯盟前 8 人
- * 平均 Overall 幾乎都 ≥76，30 隊全是爭冠／中段、沒有重建隊，重建隊
- * 放走老將的規則永遠不觸發，是明星留人 186/186（100%）的主因。
- * 現改為：現值歸零時讀最近一季 SeasonHistory 的戰績。
- * 爭冠：勝率 ≥61%（約 50 勝）或平均 Overall ≥82；
- * 中段：勝率 ≥43%（約 35 勝）或平均 Overall ≥76；其餘重建。
+ * 球隊定位（階段 9 動態化，見 aiBehavior.classifyTeamDynamic）：綜合戰績
+ * （當季 ≥20 場用當季、否則上季 SeasonHistory、開局無戰績用陣容強度）、
+ * 輪替平均年齡、核心合約剩餘年限、未來首輪資產判定爭冠／競爭／重建，
+ * 並以 team.phase 為前一定位套遲滯，避免門檻邊緣亂跳。
+ * 本函式不寫入；syncTeamPhases 負責把定位＋原因字串寫回 Team 進存檔。
  */
 export function classifyTeam(league: League, team: Team): TeamPosition {
-  const played = team.wins + team.losses;
-  if (played >= 20) {
-    const pct = team.wins / played;
-    if (pct >= 0.61) return 'contender';
-    if (pct >= 0.43) return 'competitive';
-    return 'rebuilding';
-  }
-  const last = lastSeasonRecord(league, team.id);
-  if (last) {
-    const pct = last.wins / (last.wins + last.losses);
-    if (pct >= 0.61) return 'contender';
-    if (pct >= 0.43) return 'competitive';
-    return 'rebuilding';
-  }
-  const top8 = teamPlayers(league, team.id).sort((a, b) => b.overall - a.overall).slice(0, 8);
-  if (top8.length === 0) return 'rebuilding';
-  const avg = top8.reduce((s, p) => s + p.overall, 0) / top8.length;
-  if (avg >= 82) return 'contender';
-  if (avg >= 76) return 'competitive';
-  return 'rebuilding';
+  return classifyTeamDynamic(league, team, { previousPhase: team.phase }).phase;
 }
+
+export { classifyTeamDynamic, syncTeamPhases };
 
 // ------------------------------------------------------------------ 休賽期狀態
 
@@ -290,6 +275,9 @@ export function processExpiringContracts(
   const result: ProcessExpiringResult = { decisions: [], newFreeAgents: [], pending: [] };
   const expiredIds = new Set((league.expiredContracts ?? []).map((e) => e.playerId));
   const userTeamId = league.userTeamId;
+  // 階段 9：到期處理前先同步全聯盟定位（戰績／年齡／核心合約／選秀權＋遲滯），
+  // 續約門檻與稅線意願依最新定位判定，原因字串一併寫回存檔。
+  syncTeamPhases(league);
   void rng; // 目前 AI 到期決定皆為確定性規則，rng 保留供日後隨機決勝用。
 
   for (const contract of [...(league.contracts ?? [])]) {
@@ -400,22 +388,26 @@ export function processExpiringContracts(
     // 傷病折扣不列為續約門檻：探針顯示離隊與留人明星的傷病史折扣幾無差異
     // （均值 0.84 vs 0.85、重傷史占比 41% vs 40%），傷病只經由成長衰退
     // 間接影響 Overall，不再疊加懲罰。
-    const position = classifyTeam(league, findTeam(league, teamId)!);
-    const teamPayrollNow = teamPayroll(findTeam(league, teamId)!, teamPlayers(league, teamId), league.currentSeason).payroll;
+    const teamObj = findTeam(league, teamId)!;
+    const position = classifyTeam(league, teamObj);
+    const teamPayrollNow = teamPayroll(teamObj, teamPlayers(league, teamId), league.currentSeason).payroll;
     const teamOverTax = teamPayrollNow > taxLineForSeason(league.currentSeason);
     // 季末 Overall（成長結算前；直接呼叫本函式的測試／舊流程無快照時退回現值）。
     const seasonEndOverall = state.preGrowthOverall?.get(player.id) ?? player.overall;
     const isStar = seasonEndOverall >= BALANCE.salary.taxAwareRenewalMinOverall;
+    // 階段 9：爭冠隊願意進稅留中段核心（超稅續約門檻 82，見 BALANCE.ai.behavior）；
+    // 競爭／重建維持 85。重建隊球星年齡線仍以 isStar（85）認定，不放寬。
+    const taxStar = seasonEndOverall >= taxRenewalMinOverall(teamObj);
     const tryRenew =
       player.overall >= 78 &&
       (position !== 'rebuilding' ||
         player.age < (isStar ? BALANCE.salary.rebuildingStarRenewalMaxAge : 28)) &&
-      !(teamOverTax && !isStar);
+      !(teamOverTax && !taxStar);
     if (tryRenew) {
       const rights = contractBirdRights(contract, player);
       const exception: ExceptionKind = rights !== 'none' ? (rights === 'full' ? 'bird' : rights === 'early' ? 'earlyBird' : 'nonBird') : 'capSpace';
       const ask = extensionDemand(league, player).askingAvg;
-      const yearsWant = expectedYears(player);
+      const yearsWant = offerYearsFor(teamObj, player, expectedYears(player));
       // 階段 4c：年薪曲線用固定加薪 Math.floor(首年 × 5%)——舊版
       // Math.round(ask × (1 + 0.05i)) 在 0.05×首年小數 ≥0.5 時四捨五入多出 $1、
       // 剛好超過 5% 加薪上限（非 Bird 續約以 capSpace 續時即被擋；4b 第二輪
@@ -599,6 +591,8 @@ export function aiTeamsMakeOffers(
   const results: Array<{ teamId: string; playerId: string; ok: boolean; violations: string[] }> = [];
   const unsigned = listUnsignedFreeAgents(state, league);
   if (unsigned.length === 0) return results;
+  // 階段 9：出價前同步定位（每日一次），出價排序／積極度／年限依定位與個性。
+  syncTeamPhases(league);
   // 階段 4b 第三輪：未成交的報價是承諾，佔用球隊額度。舊版各隊第 1 天就把
   // 全部空間開給最高要價的球員（同一筆錢同時開給五個人），球星先決定把錢
   // 拿走，中段球員決定日時所有報價都已失效（空間被佔／中產被用），只能
@@ -683,12 +677,18 @@ export function aiTeamsMakeOffers(
       // 轉由有空間的球隊按要價簽走），與 processExpiringContracts 的續約
       // 門檻同一條線。玩家隊不受限（本函式本就不替玩家隊出價）。
       const overTaxNoBirdRenewal =
-        overTax && player.overall < BALANCE.salary.taxAwareRenewalMinOverall;
+        overTax && player.overall < taxRenewalMinOverall(team);
       if (entry.prevTeamId === team.id && !overTaxNoBirdRenewal) {
         const rights = contractBirdRights(findContract(league, player.id) ?? null, player);
         if (rights !== 'none') {
           exception = rights === 'full' ? 'bird' : rights === 'early' ? 'earlyBird' : 'nonBird';
-          firstYear = entry.askingSalary;
+          // 階段 9：出價積極度依定位／個性（爭冠小幅溢價搶人、重建不溢價），
+          // 且受期望薪資上限封頂（防爛合約，見 BALANCE.ai.behavior）。
+          firstYear = Math.min(
+            Math.round(entry.askingSalary * offerAskingMult(team)),
+            Math.round(expectedSalary(player, league.currentSeason) * maxOfferVsExpected(team)),
+            maxSalary(yearsOfService(player, league.currentSeason), salaryCapForSeason(league.currentSeason)),
+          );
         }
       }
       // 階段 7：底線溢價是否生效（首年高於要價 ×1.3）——生效者只簽 1 年
@@ -736,7 +736,12 @@ export function aiTeamsMakeOffers(
                 spaceAvail,
                 maxSalary(yearsOfService(player, league.currentSeason), salaryCapForSeason(league.currentSeason)),
               )
-            : entry.askingSalary;
+            : Math.min(
+                Math.round(entry.askingSalary * offerAskingMult(team)),
+                spaceAvail,
+                Math.round(expectedSalary(player, league.currentSeason) * maxOfferVsExpected(team)),
+                maxSalary(yearsOfService(player, league.currentSeason), salaryCapForSeason(league.currentSeason)),
+              );
           usedFloorPremium =
             floorGap > 0 &&
             firstYear > Math.round(entry.askingSalary * BALANCE.salary.floorPremiumPct);
@@ -772,11 +777,21 @@ export function aiTeamsMakeOffers(
       // 等球星報價有結果、空間釋放後再回頭以溢價出價。真沒空間的球隊
       // （空間 − hold < 要價）不受影響，仍按階梯出價；舊報價升級也不跳過。
       if (!ownOld && exception === 'minimum' && payrollInfo.capSpace - holds >= entry.askingSalary) return;
+      // 階段 9 出價上限（防爛合約）：非底線溢價報價首年不得超過期望薪資
+      // ×maxOfferVsExpected（定位／個性微調）。底線溢價（守最低薪資線的
+      // 1 年約）與補滿溢價是既有校準機制，不在此封頂（見設計文件）。
+      if (!usedFloorPremium && exception !== 'minimum') {
+        const capUsd = Math.round(
+          expectedSalary(player, league.currentSeason) * maxOfferVsExpected(team),
+        );
+        if (firstYear > capUsd) firstYear = Math.max(capUsd, minimumSalaryForSeason(yearsOfService(player, league.currentSeason), league.currentSeason));
+      }
       // 年限夾取（真實 CBA 中產／底薪細分上限，與 validateOffer 一致）：
       // 全額中產 4 年、縮水中產 2 年、空間中產 3 年、底薪 2 年、其餘沿用要價年限。
       // 階段 7：底線溢價報價只簽 1 年（見 config floorPremiumDealYears）。
       const years = Math.min(
-        entry.askingYears,
+        // 階段 9：重建隊不簽長約老將（年限上限依定位／年齡）。
+        offerYearsFor(team, player, entry.askingYears),
         exception === 'fullMLE' ? 4 : exception === 'taxpayerMLE' ? 2 : exception === 'room' ? 3 : exception === 'minimum' ? 2 : entry.askingYears,
         usedFloorPremium ? BALANCE.salary.floorPremiumDealYears : entry.askingYears,
       );
@@ -822,14 +837,20 @@ export function aiTeamsMakeOffers(
       }
       void rng; // 保留：日後 AI 出價順序／隨機決勝用。
     };
+    // 階段 9：出價目標依陣容位置缺口＋年齡偏好排序（補位置缺口優先），
+    // 只改先後順序、不改金額公式。
+    const ordered = unsigned.slice().sort((a, b) =>
+      freeAgentTargetScore(league, team, b.player) - freeAgentTargetScore(league, team, a.player)
+      || b.player.overall - a.player.overall
+      || (a.player.id < b.player.id ? -1 : 1));
     // 第一輪：新球員（尚無本隊報價者），每天最多 5 張新報價。
-    for (const item of unsigned) {
+    for (const item of ordered) {
       if (made >= BALANCE.freeAgency.maxOffersPerTeamPerDay) break;
       if (hasOwnOffer(item.player.id)) continue;
       consider(item);
     }
     // 第二輪：升級舊報價，只用第一輪剩下的空間，不佔當日額度。
-    for (const item of unsigned) {
+    for (const item of ordered) {
       if (!hasOwnOffer(item.player.id)) continue;
       consider(item);
     }
@@ -902,6 +923,57 @@ export function runFreeAgency(
   return { daysRun, signed: Object.values(fa.players).filter((e) => e.decided).length, remaining, stoppedForUserDecision };
 }
 
+
+// ------------------------------------------------------------------ 核心提前續約（階段 9）
+
+export interface CoreExtensionResult {
+  attempted: number;
+  signed: Array<{ teamId: string; playerId: string; years: number; askingAvg: number }>;
+}
+
+/**
+ * AI 核心提前續約（階段 9）：合約最後一季（yearsRemaining===1，談判規則
+ * 允許的提前續約時點）的賽季中，每月檢查點由 tradeFlow 呼叫——AI 隊
+ * 優先續約核心（Overall ≥ BALANCE.ai.behavior.coreExtensionMinOverall
+ * 且隊內前 N 人；重建隊只續年輕核心），按球員要價（extensionDemand）
+ * 談判，不等休賽期到期才處理，降低核心被放走的機率。
+ * 同一球員同一季只嘗試一次（coreExtensionLog 冪等，避免談判破裂冷卻
+ * 被每月重複觸發）。玩家隊不自動續約（玩家自己決定，決策事件會提醒）。
+ */
+export function aiExtendCorePlayers(league: League, date: string): CoreExtensionResult {
+  ensureEventState(league);
+  syncTeamPhases(league);
+  const result: CoreExtensionResult = { attempted: 0, signed: [] };
+  const log = league.coreExtensionLog!;
+  for (const team of league.teams) {
+    if (team.id === league.userTeamId) continue;
+    for (const player of teamPlayers(league, team.id)) {
+      if (!isCoreExtensionCandidate(league, team, player)) continue;
+      if (log.some((e) => e.playerId === player.id && e.season === league.currentSeason)) continue;
+      const contract = findContract(league, player.id)!;
+      const demand = extensionDemand(league, player);
+      const years = offerYearsFor(team, player, demand.askingYears);
+      const ask = Math.round(demand.askingAvg);
+      const step = Math.floor(ask * BALANCE.salary.maxRaiseNonBird);
+      const salaries = Array.from({ length: years }, (_, i) => ask + step * i);
+      const rights = contractBirdRights(contract, player);
+      const exception: ExceptionKind = rights !== 'none'
+        ? (rights === 'full' ? 'bird' : rights === 'early' ? 'earlyBird' : 'nonBird')
+        : 'capSpace';
+      result.attempted += 1;
+      const ext = negotiateExtension(league, player.id, { years, annualSalaries: salaries, exception });
+      log.push({
+        playerId: player.id, teamId: team.id, season: league.currentSeason,
+        date, ok: ext.accepted,
+      });
+      if (ext.accepted) {
+        result.signed.push({ teamId: team.id, playerId: player.id, years, askingAvg: ask });
+      }
+    }
+  }
+  return result;
+}
+
 // ------------------------------------------------------------------ AI 補滿名單／守住最低薪資線
 
 export interface FillRostersResult {
@@ -931,18 +1003,29 @@ export function aiFillRosters(league: League, rng: Rng, opts: { autoUserTeam?: b
     // 以外隊伍直接報價），而非整隊停補（階段 4 整合修正）；tried 集避免同一人
     // 反覆失敗造成無限迴圈。
     const tried = new Set<string>();
-    while (standardCountOf(team) < BALANCE.salary.rosterMinRegular) {
+    // 階段 9 名單結構：補到 14 人之外，若缺控衛／長人覆蓋且名單未滿 15 人，
+    // 繼續補一名能覆蓋缺口位置者（池中無此位置球員時停下，不憑空造人）。
+    while (standardCountOf(team) < BALANCE.salary.rosterMinRegular
+      || (missingStructurePositions(league, team).length > 0
+        && standardCountOf(team) < BALANCE.salary.rosterMaxRegular)) {
       // 補人優先簽 30 歲以下者；池裡沒有年輕人時改簽最年輕的老將（老將底薪），
       // 而非讓球隊開季缺人——無選秀（階段 6）的多季連跑中，自由球員池的
       // 年輕人三年內就會耗盡（2026-12-08 實測：年輕未簽約者 38→26→13→0），
       // 若堅持只簽年輕人，球隊會掉到 3–7 人、連 5 人先發都排不出來。
+      const missing = missingStructurePositions(league, team);
+      const coversMissing = (player: Player) => missing.length > 0
+        && missing.some((pos) => player.position === pos || (player.secondaryPositions ?? []).includes(pos));
       const unsigned = listUnsignedFreeAgents(fa, league)
         .filter(({ player }) => !tried.has(player.id))
         .sort((a, b) =>
+          (coversMissing(a.player) ? 0 : 1) - (coversMissing(b.player) ? 0 : 1) ||
           (a.player.age <= 30 ? 0 : 1) - (b.player.age <= 30 ? 0 : 1) ||
           a.player.age - b.player.age,
         );
       if (unsigned.length === 0) break;
+      // 已達 14 人、只為補結構缺口而簽時，池中無覆蓋者即停（不亂簽湊數）。
+      if (standardCountOf(team) >= BALANCE.salary.rosterMinRegular
+        && missing.length > 0 && !unsigned.some(({ player }) => coversMissing(player))) break;
       const { player } = unsigned[0];
       const offer: Offer = {
         playerId: player.id,
@@ -976,8 +1059,14 @@ export function aiFillRosters(league: League, rng: Rng, opts: { autoUserTeam?: b
       const holds = teamCapHoldsTotal(fa, league, team.id);
       const space = payrollInfo.capSpace - holds;
       const overTax = payrollInfo.payroll >= taxLineForSeason(league.currentSeason);
+      const missingPos = missingStructurePositions(league, team);
       const unsigned = listUnsignedFreeAgents(fa, league)
-        .sort((a, b) => b.player.overall - a.player.overall || b.entry.askingSalary - a.entry.askingSalary);
+        .sort((a, b) => {
+          const cover = (player: Player) => missingPos.some(
+            (pos) => player.position === pos || (player.secondaryPositions ?? []).includes(pos)) ? 0 : 1;
+          return cover(a.player) - cover(b.player)
+            || b.player.overall - a.player.overall || b.entry.askingSalary - a.entry.askingSalary;
+        });
       let signedOne = false;
       for (const { player, entry } of unsigned) {
         let exception: ExceptionKind;
@@ -1353,6 +1442,9 @@ function completeMarketTail(
   // 最低薪資線差額補發（階段 4b）：補滿＋裁員後仍低於底線的球隊，差額按真實規則
   // 補發給自家球員；停等時不補（名單未定，玩家決定後再次 resume 時再補）。
   const shortfall = distributeShortfall(league);
+  // 階段 9：休賽期收尾同步定位與資訊事件（重要簽約／續約／教練更換入列）。
+  syncTeamPhases(league);
+  syncInfoEventsFromLeague(league);
   getOrCreateState(league).freeAgencyDone = true;
   const gate = canAdvanceToNextSeason(league);
   return { fill, trim, claims, shortfall, gate };
