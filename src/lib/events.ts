@@ -106,6 +106,7 @@ export function addDecisionEvent(
 export function addInfoEvent(league: League, event: InfoEvent): InfoEvent | null {
   ensureEventState(league);
   if (league.infoEvents!.some((e) => e.sourceId === event.sourceId)) return null;
+  if (!event.teamIds?.length && event.teamId) event.teamIds = [event.teamId];
   league.infoEvents!.push(event);
   trimInfoEvents(league);
   return event;
@@ -203,7 +204,7 @@ export function queueInjuryDecision(league: League, input: InjuryDecisionInput):
 }
 
 /**
- * 每月檢查點刷新決策事件（冪等；tradeFlow 每月 1 日呼叫，測試可直接呼叫）：
+ * 決策事件刷新（冪等；修正回合起 tradeFlow 每日呼叫，事件發生當天入列）：
  * - 合約即將到期：玩家隊 Overall ≥ 門檻、合約剩 1 年者，每季每人一筆，
  *   附球員要求（extensionDemand）與市場行情（expectedSalary）。
  * - 要求交易：玩家隊未解決的 tradeDemands 入列。
@@ -223,6 +224,10 @@ export function refreshDecisionEvents(league: League, date: string): DecisionEve
     if (player.overall < E.expiringDecisionMinOverall) continue;
     const contract = findContract(league, player.id);
     if (!contract || contract.yearsRemaining !== 1) continue;
+    // 每日刷新效能：本季已產生過者直接跳過，不重算要價。
+    if (league.decisionEvents!.some(
+      (e) => e.id === `decision:expiringContract:${season}:${player.id}`,
+    )) continue;
     const demand = extensionDemand(league, player);
     const marketAvg = Math.round(expectedSalary(player, season + 1));
     const before = league.decisionEvents!.length;
@@ -277,7 +282,14 @@ export function refreshDecisionEvents(league: League, date: string): DecisionEve
       if (prev) delete watch[player.id];
       continue;
     }
-    if (prev && prev.lastCheckDate === date) continue; // 同日不重複計數
+    // 修正回合：每日刷新下，連續檢查以至少間隔 minutesDemandCheckIntervalDays
+    // 天計一次，維持原每月檢查點的時間尺度（同日／短期內不重複計數）。
+    if (prev && prev.season === season) {
+      const gapDays = Math.round(
+        (Date.parse(date) - Date.parse(prev.lastCheckDate)) / 86400000,
+      );
+      if (gapDays < E.minutesDemandCheckIntervalDays) continue;
+    }
     const count = prev && prev.season === season ? prev.count + 1 : 1;
     watch[player.id] = { season, count, lastCheckDate: date };
     if (count < E.minutesDemandConsecutiveChecks) continue;
@@ -301,12 +313,16 @@ export function refreshDecisionEvents(league: League, date: string): DecisionEve
 
 // ------------------------------------------------------------------ 資訊事件同步
 
-function isImportantMove(league: League, playerIds: string[]): boolean {
+function isImportantMove(
+  playerById: Map<string, { overall: number }>,
+  contractByPlayer: Map<string, Parameters<typeof contractCurrentSalary>[0]>,
+  playerIds: string[],
+): boolean {
   return playerIds.some((id) => {
-    const p = findPlayer(league, id);
+    const p = playerById.get(id);
     if (!p) return false;
     if (p.overall >= E.importantOverall) return true;
-    const c = findContract(league, id);
+    const c = contractByPlayer.get(id);
     return !!c && contractCurrentSalary(c) >= E.importantSalaryUsd;
   });
 }
@@ -324,18 +340,38 @@ function isImportantMove(league: League, playerIds: string[]): boolean {
 export function syncInfoEventsFromLeague(league: League): number {
   ensureEventState(league);
   let created = 0;
-  const push = (ev: InfoEvent) => { if (addInfoEvent(league, ev)) created += 1; };
+  // 修正回合每日同步效能：sourceId 集合與球員／合約索引只建一次，
+  // 避免每日掃描時逐筆線性查找（addInfoEvent 仍做最終去重）。
+  const knownSources = new Set((league.infoEvents ?? []).map((e) => e.sourceId));
+  const playerById = new Map(league.players.map((pl) => [pl.id, pl]));
+  const contractByPlayer = new Map(
+    (league.contracts ?? []).map((c) => [c.playerId, c]),
+  );
+  const push = (ev: InfoEvent) => {
+    if (knownSources.has(ev.sourceId)) return;
+    if (addInfoEvent(league, ev)) { created += 1; knownSources.add(ev.sourceId); }
+  };
+  // 資訊事件已達保留上限時，比最舊保留事件還舊的來源即使加入也會被
+  // 截斷移除，直接跳過，避免每日同步把全部歷史紀錄重複加入再截掉。
+  const retained = league.infoEvents ?? [];
+  const cutoffDate = retained.length >= E.maxInfoEvents
+    ? retained.reduce((min, e) => (e.date < min ? e.date : min), retained[0]!.date)
+    : null;
+  const beforeCutoff = (date: string) => cutoffDate != null && date < cutoffDate;
 
   for (const txn of league.transactions ?? []) {
+    if (beforeCutoff(txn.date)) continue;
     if (txn.type !== 'trade' && txn.type !== 'signing' && txn.type !== 'extension') continue;
     if (txn.teamIds.includes(league.userTeamId)) continue;
-    if (!isImportantMove(league, txn.playerIds)) continue;
+    if (knownSources.has(txn.id)) continue;
+    if (!isImportantMove(playerById, contractByPlayer, txn.playerIds)) continue;
     push({
       id: `info:${txn.id}`,
       kind: txn.type,
       date: txn.date,
       season: txn.season,
       teamId: txn.teamIds[0] ?? null,
+      teamIds: [...txn.teamIds],
       playerId: txn.playerIds[0] ?? null,
       title: txn.description,
       detail: txn.aiEvaluation ?? '',
@@ -344,6 +380,7 @@ export function syncInfoEventsFromLeague(league: League): number {
   }
 
   for (const h of league.history ?? []) {
+    if (beforeCutoff(h.date)) continue;
     if (h.title.includes('開除總教練') || h.title.includes('聘任總教練')) {
       push({
         id: `info:${h.id}`, kind: 'coachChange', date: h.date, season: h.season,
@@ -369,6 +406,7 @@ export function syncInfoEventsFromLeague(league: League): number {
   }
 
   for (const notice of league.injuryNotices ?? []) {
+    if (beforeCutoff(notice.date)) continue;
     if (E.majorInjuryOnly && notice.severity !== 'major') continue;
     if (notice.teamId === league.userTeamId) continue;
     const player = findPlayer(league, notice.playerId);
@@ -386,6 +424,7 @@ export function syncInfoEventsFromLeague(league: League): number {
   }
 
   for (const demand of league.tradeDemands ?? []) {
+    if (beforeCutoff(demand.date)) continue;
     if (demand.teamId === league.userTeamId) continue;
     const player = findPlayer(league, demand.playerId);
     push({
@@ -485,7 +524,12 @@ export interface InfoEventFilter {
 export function listInfoEvents(league: League, filter: InfoEventFilter = {}): InfoEvent[] {
   let list = (league.infoEvents ?? []).slice();
   if (filter.kinds?.length) list = list.filter((e) => filter.kinds!.includes(e.kind));
-  if (filter.teamId) list = list.filter((e) => e.teamId === filter.teamId);
+  if (filter.teamId) {
+    // 修正回合：交易對方隊也要查得到（teamIds 含雙方；舊存檔只有 teamId）。
+    list = list.filter(
+      (e) => e.teamId === filter.teamId || (e.teamIds ?? []).includes(filter.teamId!),
+    );
+  }
   list.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.id < b.id ? 1 : -1));
   return filter.limit != null ? list.slice(0, filter.limit) : list;
 }
@@ -576,7 +620,12 @@ export function normalizeLeaguePhase9(league: League): void {
       needsPhaseSync = true;
     }
   }
-  if (needsPhaseSync) syncTeamPhases(league);
+  // 修正回合：舊存檔資訊事件補 teamIds（篩選交易對方隊用）。
+  for (const ev of league.infoEvents ?? []) {
+    if (!ev.teamIds?.length && ev.teamId) ev.teamIds = [ev.teamId];
+  }
+  // 遷移首次評估不受切換窗口／最短維持限制（同開局 force）。
+  if (needsPhaseSync) syncTeamPhases(league, { force: true });
   trimDecisionEvents(league);
   trimInfoEvents(league);
 }

@@ -27,8 +27,8 @@ import type {
   Transaction,
 } from '../types.ts';
 import { aiExtendCorePlayers } from './offseason.ts';
-import { syncTeamPhases as syncPhasesImpl, type PhaseChange } from './aiBehavior.ts';
-import { refreshDecisionEvents, syncInfoEventsFromLeague } from './events.ts';
+import { isSellCoreCandidate, syncTeamPhases as syncPhasesImpl, type PhaseChange } from './aiBehavior.ts';
+import { ensureEventState, refreshDecisionEvents, syncInfoEventsFromLeague } from './events.ts';
 import { createRng, hashSeed, type Rng } from './rng.ts';
 import { playerCurrentSalary } from './salary.ts';
 import {
@@ -46,7 +46,7 @@ import {
   type AiTradeProposalToPlayer,
   type AiTradesResult,
 } from './tradeAi.ts';
-import { valuePlayerNeutral } from './valuation.ts';
+import { valuePick, valuePlayer, valuePlayerNeutral } from './valuation.ts';
 import { resolveWaivers } from './waivers.ts';
 import { contractCurrentSalary, findContract, findPlayer, findTeam, teamPlayers } from './personnelUtil.ts';
 
@@ -54,7 +54,10 @@ const TAI = BALANCE.tradeAi;
 
 /** 各隊定位動態重算並寫回存檔（階段 9：戰績／年齡／核心合約／選秀權
  * ＋遲滯＋原因字串，見 aiBehavior.syncTeamPhases）；回傳本次切換清單。 */
-export function syncTeamPhases(league: League, opts: { force?: boolean } = {}): PhaseChange[] {
+export function syncTeamPhases(
+  league: League,
+  opts: { force?: boolean; date?: string; window?: boolean } = {},
+): PhaseChange[] {
   return syncPhasesImpl(league, opts);
 }
 
@@ -318,7 +321,7 @@ export function checkAiTradeProposal(
   rng?: Rng,
 ): AiTradeProposalPayload | null {
   if (isTradeDeadlineBlocked(league, date)) return null;
-  syncTeamPhases(league);
+  syncTeamPhases(league, { date });
   const base: AiTradeProposalToPlayer | null = maybeProposeTradeToPlayer(league, league.userTeamId, date, rng);
   if (!base) return null;
   const direction = proposalReasonDirection(league, base.proposal, base.fromTeamId);
@@ -369,9 +372,219 @@ export function runScheduledAiTrades(
   const last = lastAiTradeRun.get(league);
   if (last && last.season === league.currentSeason && daysBetween(last.date, date) < interval) return null;
   lastAiTradeRun.set(league, { date, season: league.currentSeason });
-  syncTeamPhases(league);
+  syncTeamPhases(league, { date });
   const r = rng ?? createRng(hashSeed(`${league.seed}:${date}`));
   return runAiTrades(league, date, r);
+}
+
+
+// ------------------------------------------------------------------ 重建賣出到期核心
+
+export interface SellCoreResult {
+  sold: Array<{ teamId: string; playerId: string; toTeamId: string; detail: string }>;
+  attemptedCores: number;
+}
+
+/**
+ * 重建隊主動賣出到期核心（階段 9 修正回合）：合約最後一季的老核心
+ * 不續約就到期前交易換年輕球員／選秀權，不能白白離開。包裹搜尋以
+ * 中立價值快篩（雙方中立盈餘皆不低於護欄），成交裁決走既有
+ * proposeTrade AI-AI 路徑（validateTrade＋雙方 evaluateCore，含核心
+ * 保護 40% 盈餘與反作弊門檻，不放寬）。買家限爭冠／競爭 AI 隊。
+ * 結果寫入 coreExtensionLog（action sold／sellFailed，校準明細用）。
+ */
+export function aiSellExpiringCores(league: League, date: string): SellCoreResult {
+  ensureEventState(league);
+  const result: SellCoreResult = { sold: [], attemptedCores: 0 };
+  if (isTradeDeadlineBlocked(league, date)) return result;
+  syncTeamPhases(league, { date });
+  const B = BALANCE.ai.behavior;
+  const log = league.coreExtensionLog!;
+  // 中立價值快取（包裹搜尋效能：同一球員／選秀權只算一次）
+  const neutralCache = new Map<string, number>();
+  const neutralOf = (player: Player): number => {
+    let v = neutralCache.get(player.id);
+    if (v === undefined) {
+      v = valuePlayerNeutral(player, league);
+      neutralCache.set(player.id, v);
+    }
+    return v;
+  };
+  const teamValueCache = new Map<string, number>();
+  const valueToTeam = (player: Player, team: Team): number => {
+    const key = `${player.id}|${team.id}`;
+    let v = teamValueCache.get(key);
+    if (v === undefined) {
+      v = valuePlayer(player, league, { team });
+      teamValueCache.set(key, v);
+    }
+    return v;
+  };
+  const pickValueCache = new Map<string, number>();
+  const pickNeutralOf = (pickId: string, pick: Parameters<typeof valuePick>[0]): number => {
+    let v = pickValueCache.get(pickId);
+    if (v === undefined) {
+      v = valuePick(pick, league, {});
+      pickValueCache.set(pickId, v);
+    }
+    return v;
+  };
+  const pickTeamValueCache = new Map<string, number>();
+  const pickValueToTeam = (
+    pickId: string, pick: Parameters<typeof valuePick>[0], team: Team,
+  ): number => {
+    const key = `${pickId}|${team.id}`;
+    let v = pickTeamValueCache.get(key);
+    if (v === undefined) {
+      v = valuePick(pick, league, { team });
+      pickTeamValueCache.set(key, v);
+    }
+    return v;
+  };
+  const picksOf = (teamId: string, round: 1 | 2) => (league.draftPicks ?? league.picks ?? [])
+    .filter((pk) => (pk.currentTeamId ?? pk.ownerTeamId) === teamId
+      && pk.round === round && (pk.status == null || pk.status === 'held')
+      && pk.tradeable !== false && pk.season > league.currentSeason)
+    .sort((a, b) => a.season - b.season || (a.id < b.id ? -1 : 1));
+
+  for (const team of league.teams) {
+    if (team.id === league.userTeamId || team.phase !== 'rebuilding') continue;
+    for (const core of teamPlayers(league, team.id)) {
+      if (!isSellCoreCandidate(league, team, core)) continue;
+      if (log.some((e) => e.playerId === core.id && e.season === league.currentSeason
+        && e.action === 'sold')) continue;
+      // 賣出重試節流：未成交者只在 1–2 月（截止日前）再試一次，
+      // 每季最多兩輪搜尋，避免每月重跑昂貴的包裹評估。
+      const sellFailures = log.filter((e) => e.playerId === core.id
+        && e.season === league.currentSeason && e.action === 'sellFailed').length;
+      const month = Number(date.slice(5, 7));
+      if (sellFailures >= 2) continue;
+      if (sellFailures >= 1 && month !== 1 && month !== 2) continue;
+      result.attemptedCores += 1;
+      const coreValue = neutralOf(core);
+      const sellerFillers = teamPlayers(league, team.id)
+        .filter((q) => q.id !== core.id && q.overall <= 76 && !q.isUntouchable)
+        .sort((a, b) => a.overall - b.overall)
+        .slice(0, 2);
+      interface Pkg { proposal: TradeProposal; ratio: number; score: number }
+      const packages: Pkg[] = [];
+      // 買家優先序：爭冠隊優先，其次競爭隊；同定位以核心位置缺口大者先
+      // （位置需求視角差是賣家盈餘達核心保護門檻的關鍵）。
+      const corePosNeed = (t: Team): number => {
+        const atPos = teamPlayers(league, t.id)
+          .filter((x) => x.position === core.position
+            || (x.secondaryPositions ?? []).includes(core.position))
+          .sort((a, b) => b.overall - a.overall).slice(0, 2);
+        return atPos.length
+          ? atPos.reduce((sum, x) => sum + x.overall, 0) / atPos.length : 0;
+      };
+      const buyers = league.teams
+        .filter((t) => t.id !== team.id && t.id !== league.userTeamId && t.phase !== 'rebuilding')
+        .sort((a, b) => (a.phase === b.phase
+          ? corePosNeed(a) - corePosNeed(b) || (a.id < b.id ? -1 : 1)
+          : a.phase === 'contender' ? -1 : 1))
+        .slice(0, 14);
+      for (const buyer of buyers) {
+        const roster = teamPlayers(league, buyer.id).filter((q) => !q.isUntouchable);
+        const singles = roster
+          .filter((q) => q.age <= 31 && q.overall >= 70);
+        const returnSets: Player[][] = singles.map((q) => [q]);
+        // 年輕球員＋薪資填充的雙人包裹（名單人數由 validateTrade 把關）
+        const young = roster.filter((q) => q.age <= 25 && q.overall >= 70)
+          .sort((a, b) => b.overall - a.overall).slice(0, 3);
+        const fillers = roster.filter((q) => q.overall >= 68 && q.overall <= 80)
+          .sort((a, b) => currentSalaryOf(league, b) - currentSalaryOf(league, a)).slice(0, 3);
+        for (const y of young) {
+          for (const f of fillers) {
+            if (f.id !== y.id) returnSets.push([y, f]);
+          }
+        }
+        const pickOptions: Array<string[]> = [[]];
+        const second = picksOf(buyer.id, 2)[0];
+        const first = picksOf(buyer.id, 1)[0];
+        if (second) pickOptions.push([second.id]);
+        if (first) pickOptions.push([first.id]);
+        const pickById = new Map((league.draftPicks ?? league.picks ?? []).map((pk) => [pk.id, pk]));
+        for (const ret of returnSets) {
+          for (const sellerExtra of [[], ...sellerFillers.map((f) => [f])] as Player[][]) {
+            const outValue = coreValue
+              + sellerExtra.reduce((sum, q) => sum + neutralOf(q), 0);
+            for (const pickIds of pickOptions) {
+              const inValue = ret.reduce((sum, q) => sum + neutralOf(q), 0)
+                + pickIds.reduce((sum, id) => sum + pickNeutralOf(id, pickById.get(id)!), 0);
+              const ratio = inValue / Math.max(1, outValue);
+              // 中立護欄快篩：賣家不低於 -10%、買家不低於 -10%（ratio ≤ 1/0.9）
+              if (ratio < 0.9 || ratio > 1.11) continue;
+              // 雙方視角盈餘快篩排序：核心保護要求重建賣家盈餘 ≥40%
+              // （既有門檻不放寬），須靠位置需求／年輕偏好／選秀權偏好
+              // 的視角差才可能達成；以雙方盈餘距門檻的較小者排序，
+              // 先評估最有機會成交的包裹。
+              const sellerIn = ret.reduce((sum, q) => sum + valueToTeam(q, team), 0)
+                + pickIds.reduce(
+                  (sum, id) => sum + pickValueToTeam(id, pickById.get(id)!, team), 0,
+                );
+              const sellerOut = valueToTeam(core, team)
+                + sellerExtra.reduce((sum, q) => sum + valueToTeam(q, team), 0);
+              const buyerIn = valueToTeam(core, buyer)
+                + sellerExtra.reduce((sum, q) => sum + valueToTeam(q, buyer), 0);
+              const buyerOut = ret.reduce((sum, q) => sum + valueToTeam(q, buyer), 0)
+                + pickIds.reduce(
+                  (sum, id) => sum + pickValueToTeam(id, pickById.get(id)!, buyer), 0,
+                );
+              const sellerSurplus = (sellerIn - sellerOut) / Math.max(1, sellerOut);
+              const buyerSurplus = (buyerIn - buyerOut) / Math.max(1, buyerOut);
+              const youngBonus = ret.reduce(
+                (sum, q) => sum + (q.age <= 25 ? 0.02 : q.age <= 27 ? 0.01 : 0), 0,
+              ) + pickIds.length * 0.02;
+              const score = Math.min(sellerSurplus - 0.4, buyerSurplus - 0.02) + youngBonus;
+              packages.push({
+                proposal: {
+                  fromTeamId: team.id, toTeamId: buyer.id,
+                  fromPlayers: [core.id, ...sellerExtra.map((q) => q.id)],
+                  toPlayers: ret.map((q) => q.id),
+                  fromPicks: [], toPicks: pickIds,
+                },
+                ratio, score,
+              });
+            }
+          }
+        }
+      }
+      packages.sort((a, b) => b.score - a.score);
+      let soldDetail: string | null = null;
+      let soldTo: string | null = null;
+      let evaluations = 0;
+      for (const pkg of packages) {
+        if (evaluations >= B.sellCoreMaxEvaluations) break;
+        evaluations += 1;
+        const res = proposeTrade(league, pkg.proposal, date);
+        if (res.decision === 'accepted') {
+          soldTo = pkg.proposal.toTeamId;
+          const retNames = pkg.proposal.toPlayers
+            .map((id) => findPlayer(league, id)?.name ?? id).join('、');
+          const pickText = (pkg.proposal.toPicks ?? []).length
+            ? `＋選秀權 ${(pkg.proposal.toPicks ?? []).join('、')}` : '';
+          soldDetail = `賣至 ${soldTo}，換回 ${retNames}${pickText}`;
+          break;
+        }
+      }
+      if (soldDetail && soldTo) {
+        log.push({
+          playerId: core.id, teamId: team.id, season: league.currentSeason,
+          date, ok: true, action: 'sold', detail: soldDetail,
+        });
+        result.sold.push({ teamId: team.id, playerId: core.id, toTeamId: soldTo, detail: soldDetail });
+        syncInfoEventsFromLeague(league);
+      } else {
+        log.push({
+          playerId: core.id, teamId: team.id, season: league.currentSeason,
+          date, ok: false, action: 'sellFailed',
+          detail: `到期前賣出未成交（評估 ${evaluations} 組包裹，皆未過既有交易門檻）`,
+        });
+      }
+    }
+  }
+  return result;
 }
 
 // ------------------------------------------------------------------ 每日流程工作
@@ -406,19 +619,26 @@ export function runDailyTradeDuties(
   opts: { enableAiTrades?: boolean } = {},
 ): DailyTradeDutiesResult {
   const waiverCleared = resolveWaivers(league, { date, autoUserTeam: true });
-  if (!opts.enableAiTrades) {
-    return { trades: null, proposal: null, waiverCleared };
+  let trades: AiTradesResult | null = null;
+  let proposal: AiTradeProposalPayload | null = null;
+  if (opts.enableAiTrades) {
+    trades = runScheduledAiTrades(league, date, rng);
+    proposal = checkAiTradeProposal(league, date, rng);
   }
-  const trades = runScheduledAiTrades(league, date, rng);
-  const proposal = checkAiTradeProposal(league, date, rng);
-  if (trades && trades.executed.length > 0) syncInfoEventsFromLeague(league);
-  // 每月檢查點：定位同步＋核心提前續約（例行賽）＋決策／資訊事件刷新。
+  // 每月檢查點：定位同步＋核心提前續約＋重建賣出到期核心（例行賽）。
   if (date.endsWith('-01')) {
-    syncTeamPhases(league);
-    if (league.season.phase === 'regular') aiExtendCorePlayers(league, date);
-    refreshDecisionEvents(league, date);
-    syncInfoEventsFromLeague(league);
+    syncTeamPhases(league, { date });
+    if (league.season.phase === 'regular') {
+      aiExtendCorePlayers(league, date);
+      if (opts.enableAiTrades) aiSellExpiringCores(league, date);
+    }
   }
+  // 修正回合事件即時化：決策事件每日刷新（合約到期／要求交易／上場
+  // 時間當天入列並由 advanceDay 暫停，不等每月檢查點；冪等且已優化
+  // 重複計算），資訊事件每日同步（交易／簽約／傷病／獎項當天進列表）。
+  // 不受 enableAiTrades 影響——純推進也要即時通知。
+  refreshDecisionEvents(league, date);
+  syncInfoEventsFromLeague(league);
   return { trades, proposal, waiverCleared };
 }
 

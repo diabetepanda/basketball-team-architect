@@ -198,9 +198,16 @@ export function classifyTeamDynamic(
   if (prev && prev !== rawPhase) {
     const bigSwing = score >= C.bigSwingContenderScore || score <= C.bigSwingRebuildingScore;
     if (!bigSwing) {
-      if (prev === 'contender' && score >= C.contenderThreshold - C.hysteresisMargin) phase = 'contender';
-      else if (prev === 'rebuilding' && score <= C.rebuildingThreshold + C.hysteresisMargin) phase = 'rebuilding';
-      // 競爭隊進入爭冠／重建直接用原始門檻（遲滯只擋離開，不擋進入競爭區外的一級移動）
+      // 修正回合：遲滯加大＋進入門檻加嚴＋一次只移一級（跨兩級須 bigSwing）。
+      if (prev === 'contender') {
+        phase = score >= C.contenderThreshold - C.hysteresisMargin ? 'contender' : 'competitive';
+      } else if (prev === 'rebuilding') {
+        phase = score <= C.rebuildingThreshold + C.hysteresisMargin ? 'rebuilding' : 'competitive';
+      } else if (rawPhase === 'contender' && score < C.contenderThreshold + C.entryMargin) {
+        phase = 'competitive';
+      } else if (rawPhase === 'rebuilding' && score > C.rebuildingThreshold - C.entryMargin) {
+        phase = 'competitive';
+      }
     }
   }
 
@@ -245,25 +252,77 @@ export interface PhaseChange {
   reason: string;
 }
 
+function daysBetweenIso(a: string, b: string): number {
+  const pa = a.split('-').map(Number);
+  const pb = b.split('-').map(Number);
+  return Math.round((Date.UTC(pb[0]!, pb[1]! - 1, pb[2]!) - Date.UTC(pa[0]!, pa[1]! - 1, pa[2]!)) / 86400000);
+}
+
+/**
+ * 目前是否在定位切換窗口（修正回合）：休賽期／季前等階段隨時可切；
+ * 例行賽中只在交易截止日前 switchWindowDaysBeforeDeadline 天內可切。
+ * date 未傳時用 league.season.currentDate。
+ */
+export function isPhaseSwitchWindow(league: League, date?: string): boolean {
+  const phase = league.season?.phase;
+  if (phase === 'offseason' || phase === 'preseason' || phase === 'draft'
+    || phase === 'freeAgency' || phase === 'summerLeague' || phase === 'awards') return true;
+  const today = date ?? league.season?.currentDate;
+  if (!today) return true;
+  const md = BALANCE.schedule.tradeDeadline.slice(5); // 例 '02-08'
+  const deadline = `${league.currentSeason + 1}-${md}`;
+  const daysToDeadline = daysBetweenIso(today, deadline);
+  return daysToDeadline >= 0
+    && daysToDeadline <= A.classification.switchWindowDaysBeforeDeadline;
+}
+
 /**
  * 把全聯盟定位同步寫回 Team（phase／phaseReason／phaseScore／
  * phaseUpdatedSeason／phaseSinceSeason），回傳本次切換清單（校準量測用）。
- * 遲滯以 team.phase 為前一定位；force 時忽略遲滯（開局／遷移首次評估）。
+ * 遲滯以 team.phase 為前一定位；force 時忽略遲滯／窗口／最短維持
+ * （開局／遷移首次評估）。
+ * 修正回合：非 force 時，切換須同時滿足 (1) 在切換窗口內
+ * （opts.window 明確傳入時以該值為準，否則依日期／階段判定）、
+ * (2) 目前定位已維持至少 minPhaseSeasons 季
+ * （phaseSinceSeason < currentSeason；bigSwing 且在窗口內可提前）。
+ * 不滿足時只更新分數與原因（原因註明維持），定位不變。
  */
-export function syncTeamPhases(league: League, opts: { force?: boolean } = {}): PhaseChange[] {
+export function syncTeamPhases(
+  league: League,
+  opts: { force?: boolean; date?: string; window?: boolean } = {},
+): PhaseChange[] {
   const changes: PhaseChange[] = [];
+  const inWindow = opts.force ? true : (opts.window ?? isPhaseSwitchWindow(league, opts.date));
   for (const team of league.teams) {
     const prev = team.phase;
     const c = classifyTeamDynamic(league, team, {
       previousPhase: opts.force ? null : prev,
     });
-    team.phase = c.phase;
-    team.phaseReason = c.reason;
+    let next = c.phase;
+    let holdNote = '';
+    if (!opts.force && next !== prev) {
+      const bigSwing = c.score >= A.classification.bigSwingContenderScore
+        || c.score <= A.classification.bigSwingRebuildingScore;
+      const heldSeasons = team.phaseSinceSeason == null
+        ? Number.POSITIVE_INFINITY
+        : league.currentSeason - team.phaseSinceSeason;
+      if (!inWindow) {
+        next = prev;
+        holdNote = '（不在切換窗口，定位維持至交易截止日前或休賽期）';
+      } else if (heldSeasons < A.classification.minPhaseSeasons && !bigSwing) {
+        next = prev;
+        holdNote = '（定位未滿最短維持一季，先維持）';
+      }
+    }
+    team.phase = next;
+    team.phaseReason = holdNote
+      ? `${PHASE_ZH[next]}：${c.reason.replace(/^[^：]+：/, '')}${holdNote}`
+      : c.reason;
     team.phaseScore = Math.round(c.score * 10) / 10;
     team.phaseUpdatedSeason = league.currentSeason;
-    if (c.phase !== prev || team.phaseSinceSeason == null) {
-      if (c.phase !== prev) {
-        changes.push({ teamId: team.id, from: prev, to: c.phase, score: c.score, reason: c.reason });
+    if (next !== prev || team.phaseSinceSeason == null) {
+      if (next !== prev) {
+        changes.push({ teamId: team.id, from: prev, to: next, score: c.score, reason: team.phaseReason });
       }
       team.phaseSinceSeason = league.currentSeason;
     }
@@ -345,11 +404,17 @@ export function maxOfferVsExpected(team: Team): number {
   return base + (B.personalityOfferCapAdj[team.aiPersonality] ?? 0);
 }
 
-/** 依定位／年齡調整自由球員合約年限：重建隊不簽長約老將。 */
+/** 依定位／年齡調整自由球員合約年限（修正回合收緊）：
+ * 重建隊 ≥29 歲只簽 1 年、≥27 歲至多 2 年（清長期大合約）；
+ * 競爭隊 ≥30 歲至多 2 年；爭冠隊 ≥32 歲至多 3 年。 */
 export function offerYearsFor(team: Team, player: Player, askingYears: number): number {
-  if (player.age >= B.rebuildingVeteranAge) {
-    if (team.phase === 'rebuilding') return Math.min(askingYears, B.rebuildingVeteranMaxYears);
-    if (team.phase === 'competitive') return Math.min(askingYears, B.competitiveVeteranMaxYears);
+  if (team.phase === 'rebuilding') {
+    if (player.age >= B.rebuildingVeteranAge) return Math.min(askingYears, B.rebuildingVeteranMaxYears);
+    if (player.age >= B.rebuildingMidAge) return Math.min(askingYears, B.rebuildingMidMaxYears);
+  } else if (team.phase === 'competitive') {
+    if (player.age >= B.competitiveMidAge) return Math.min(askingYears, B.competitiveVeteranMaxYears);
+  } else if (team.phase === 'contender') {
+    if (player.age >= B.contenderVeteranAge) return Math.min(askingYears, B.contenderVeteranMaxYears);
   }
   return askingYears;
 }
@@ -469,7 +534,8 @@ export function rosterStructureViolations(league: League): RosterStructureViolat
 /** 核心提前續約候選判定（執行在 offseason.aiExtendCorePlayers）：
  * 合約最後一季、Overall 達門檻且為隊內前 N 人；重建隊只續年輕核心。 */
 export function isCoreExtensionCandidate(league: League, team: Team, player: Player): boolean {
-  if (player.overall < B.coreExtensionMinOverall) return false;
+  const minOverall = B.coreExtensionMinOverallByPhase[team.phase] ?? B.coreExtensionMinOverall;
+  if (player.overall < minOverall) return false;
   const contract = findContract(league, player.id);
   if (!contract || contract.yearsRemaining !== 1) return false;
   const top = teamPlayers(league, team.id).slice().sort((a, b) => b.overall - a.overall)
@@ -477,4 +543,41 @@ export function isCoreExtensionCandidate(league: League, team: Team, player: Pla
   if (!top.some((p) => p.id === player.id)) return false;
   if (team.phase === 'rebuilding' && player.age >= B.rebuildingCoreExtensionMaxAge) return false;
   return true;
+}
+
+/**
+ * 重建隊到期核心賣出候選（修正回合）：合約最後一季、Overall 達門檻、
+ * 隊內前 N 人，且（年齡達賣出線或已不符提前續約候選）——不續約就賣，
+ * 不能白白到期離開。執行在 tradeFlow.aiSellExpiringCores。
+ */
+export function isSellCoreCandidate(league: League, team: Team, player: Player): boolean {
+  if (team.phase !== 'rebuilding') return false;
+  if (player.overall < B.sellCoreMinOverall) return false;
+  const contract = findContract(league, player.id);
+  if (!contract || contract.yearsRemaining !== 1) return false;
+  const top = teamPlayers(league, team.id).slice().sort((a, b) => b.overall - a.overall)
+    .slice(0, B.coreExtensionTopN);
+  if (!top.some((p) => p.id === player.id)) return false;
+  return player.age >= B.sellCoreMinAge || !isCoreExtensionCandidate(league, team, player);
+}
+
+export type CoreRetentionSkip = 'skippedAge' | 'skippedAsking' | 'skippedMorale' | null;
+
+/**
+ * 核心續約例外判定（修正回合）：年齡衰退風險高／要價遠超市場價值／
+ * 球員士氣過低不願留時跳過提前續約（回傳原因代碼），其餘一律優先續約。
+ * askingVsExpected＝extensionDemand.askingAvg／期望薪資（呼叫端計算）。
+ */
+export function coreRetentionSkip(
+  team: Team,
+  player: Player,
+  askingVsExpected: number,
+): CoreRetentionSkip {
+  if (team.phase !== 'rebuilding'
+    && player.age >= B.coreDeclineAge && player.overall < B.coreDeclineMinOverall) {
+    return 'skippedAge';
+  }
+  if (askingVsExpected > B.coreMaxAskingVsExpected) return 'skippedAsking';
+  if (typeof player.morale === 'number' && player.morale < B.coreMinMorale) return 'skippedMorale';
+  return null;
 }

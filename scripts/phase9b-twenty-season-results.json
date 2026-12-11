@@ -1,0 +1,3743 @@
+{
+  "generatedAt": "2026-12-11T10:41:45.685Z",
+  "latest": true,
+  "methodology": "單鏈連跑（同 phase8 口徑）：同一聯盟連跑 N 季、種子 1–N；玩家一律拒絕 AI 提案、其餘決策事件季末標 dismissed",
+  "seasons": 20,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "openingPhaseCounts": {
+    "contender": 5,
+    "competitive": 23,
+    "rebuilding": 2
+  },
+  "personalityCounts": {
+    "conservative": 7,
+    "veteranFirst": 4,
+    "youthFirst": 8,
+    "balanced": 6,
+    "aggressive": 5
+  },
+  "openingMean2026": 77.9,
+  "finalDistribution": {
+    "season": 2046,
+    "n": 451,
+    "mean": 77.1,
+    "n85Plus": 58,
+    "n90Plus": 12
+  },
+  "finalSaveMB": 8.2,
+  "rows": [
+    {
+      "season": 2026,
+      "seed": 1,
+      "champion": "PHI",
+      "seconds": 39.7,
+      "opening": {
+        "n": 453,
+        "mean": 77.9,
+        "n85Plus": 58,
+        "n90Plus": 25
+      },
+      "overTaxTeams": 14,
+      "belowFloorTeams": 1,
+      "shortfallUsd": 0,
+      "population": 510,
+      "saveMB": 2.27,
+      "phaseCounts": {
+        "contender": 5,
+        "competitive": 23,
+        "rebuilding": 2
+      },
+      "phaseSwitches": 0,
+      "phaseSwitchDetail": [],
+      "phaseStats": {
+        "contender": {
+          "teams": 5,
+          "avgAge": 26.5,
+          "avgPayrollM": 210.4,
+          "avgPayrollPctCap": 127.6,
+          "overTaxTeams": 4
+        },
+        "competitive": {
+          "teams": 23,
+          "avgAge": 26.2,
+          "avgPayrollM": 196,
+          "avgPayrollPctCap": 118.8,
+          "overTaxTeams": 10
+        },
+        "rebuilding": {
+          "teams": 2,
+          "avgAge": 24.5,
+          "avgPayrollM": 161.4,
+          "avgPayrollPctCap": 97.9,
+          "overTaxTeams": 0
+        }
+      },
+      "aiTrades": 27,
+      "aiProposalsToPlayer": 4,
+      "salaryCapM": 165,
+      "taxLineM": 200.4,
+      "coreWatchCount": 2,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 2,
+      "coreDetail": [
+        {
+          "playerId": "MIL-tyler-herro",
+          "teamId": "MIL",
+          "overall": 85,
+          "age": 26,
+          "phase": "rebuilding",
+          "rank": 1,
+          "morale": 80,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "MIL",
+          "logs": [
+            "extended:提前續約 3 年、均薪約 $31,250,377"
+          ]
+        },
+        {
+          "playerId": "GSW-jimmy-butler",
+          "teamId": "GSW",
+          "overall": 85,
+          "age": 37,
+          "phase": "competitive",
+          "rank": 2,
+          "morale": 80,
+          "outcome": "retained",
+          "reason": "休賽期續約／留隊",
+          "returned": "",
+          "nowTeamId": "GSW",
+          "logs": [
+            "skippedAge:37 歲衰退風險高，不提前續約"
+          ]
+        }
+      ],
+      "coreLetGo": [],
+      "coreExtensionAttempted": 1,
+      "coreExtensionSigned": 1,
+      "structureViolationsOpening": 0,
+      "structureViolationsAfterOffseason": 0,
+      "structureViolationDetail": [],
+      "demandsThisSeason": 0,
+      "infoEvents": 175,
+      "decisionEventsTotal": 5,
+      "validationsFailed": 0,
+      "violations": []
+    },
+    {
+      "season": 2027,
+      "seed": 2,
+      "champion": "DET",
+      "seconds": 44.9,
+      "opening": {
+        "n": 450,
+        "mean": 77.9,
+        "n85Plus": 63,
+        "n90Plus": 29
+      },
+      "overTaxTeams": 15,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 531,
+      "saveMB": 2.94,
+      "phaseCounts": {
+        "contender": 7,
+        "competitive": 14,
+        "rebuilding": 9
+      },
+      "phaseSwitches": 11,
+      "phaseSwitchDetail": [
+        "CHI:competitive→rebuilding",
+        "DET:competitive→contender",
+        "IND:competitive→rebuilding",
+        "NYK:contender→competitive",
+        "DAL:competitive→rebuilding",
+        "DEN:competitive→contender",
+        "LAC:competitive→rebuilding",
+        "LAL:competitive→contender",
+        "MEM:competitive→rebuilding",
+        "NOP:competitive→rebuilding",
+        "SAC:competitive→rebuilding"
+      ],
+      "phaseStats": {
+        "contender": {
+          "teams": 7,
+          "avgAge": 27.2,
+          "avgPayrollM": 246.5,
+          "avgPayrollPctCap": 139.7,
+          "overTaxTeams": 6
+        },
+        "competitive": {
+          "teams": 14,
+          "avgAge": 27.7,
+          "avgPayrollM": 221.3,
+          "avgPayrollPctCap": 125.4,
+          "overTaxTeams": 9
+        },
+        "rebuilding": {
+          "teams": 9,
+          "avgAge": 24.4,
+          "avgPayrollM": 184.9,
+          "avgPayrollPctCap": 104.8,
+          "overTaxTeams": 0
+        }
+      },
+      "aiTrades": 14,
+      "aiProposalsToPlayer": 4,
+      "salaryCapM": 176.5,
+      "taxLineM": 214.5,
+      "coreWatchCount": 2,
+      "coreLetGoCount": 2,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 0,
+      "coreDetail": [
+        {
+          "playerId": "ATL-nickeil-alexander-walker",
+          "teamId": "DAL",
+          "overall": 85,
+          "age": 29,
+          "phase": "rebuilding",
+          "rank": 2,
+          "morale": 80,
+          "outcome": "freeDeparture",
+          "reason": "重建賣出未成交後自由離隊（到期前賣出未成交（評估 30 組包裹，皆未過既有交易門檻））",
+          "returned": "無（白白離開）",
+          "nowTeamId": "SAC",
+          "logs": [
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $34,854,981，球隊薪資空間僅 $-30,038,956（薪資帽 $176,508,000，已計入 cap hold 與死錢））",
+            "sellFailed:到期前賣出未成交（評估 30 組包裹，皆未過既有交易門檻）",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $34,854,981，球隊薪資空間僅 $-30,038,956（薪資帽 $176,508,000，已計入 cap hold 與死錢））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $34,854,981，球隊薪資空間僅 $-30,038,956（薪資帽 $176,508,000，已計入 cap hold 與死錢））",
+            "sellFailed:到期前賣出未成交（評估 30 組包裹，皆未過既有交易門檻）"
+          ]
+        },
+        {
+          "playerId": "SAC-domantas-sabonis",
+          "teamId": "LAC",
+          "overall": 85,
+          "age": 31,
+          "phase": "rebuilding",
+          "rank": 1,
+          "morale": 80,
+          "outcome": "freeDeparture",
+          "reason": "重建賣出未成交後自由離隊（到期前賣出未成交（評估 30 組包裹，皆未過既有交易門檻））",
+          "returned": "無（白白離開）",
+          "nowTeamId": "MIA",
+          "logs": [
+            "sellFailed:到期前賣出未成交（評估 30 組包裹，皆未過既有交易門檻）",
+            "sellFailed:到期前賣出未成交（評估 30 組包裹，皆未過既有交易門檻）"
+          ]
+        }
+      ],
+      "coreLetGo": [
+        "ATL-nickeil-alexander-walker(DAL,85,29歲,rebuilding,隊內第2)",
+        "SAC-domantas-sabonis(LAC,85,31歲,rebuilding,隊內第1)"
+      ],
+      "coreExtensionAttempted": 3,
+      "coreExtensionSigned": 0,
+      "structureViolationsOpening": 0,
+      "structureViolationsAfterOffseason": 0,
+      "structureViolationDetail": [],
+      "demandsThisSeason": 0,
+      "infoEvents": 300,
+      "decisionEventsTotal": 10,
+      "validationsFailed": 0,
+      "violations": []
+    },
+    {
+      "season": 2028,
+      "seed": 3,
+      "champion": "MIL",
+      "seconds": 48.7,
+      "opening": {
+        "n": 450,
+        "mean": 78,
+        "n85Plus": 66,
+        "n90Plus": 27
+      },
+      "overTaxTeams": 13,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 528,
+      "saveMB": 3.62,
+      "phaseCounts": {
+        "contender": 10,
+        "competitive": 8,
+        "rebuilding": 12
+      },
+      "phaseSwitches": 8,
+      "phaseSwitchDetail": [
+        "CHA:competitive→contender",
+        "CLE:competitive→contender",
+        "ORL:competitive→rebuilding",
+        "TOR:competitive→rebuilding",
+        "WAS:competitive→rebuilding",
+        "HOU:contender→competitive",
+        "MIN:competitive→contender",
+        "UTA:competitive→contender"
+      ],
+      "phaseStats": {
+        "contender": {
+          "teams": 10,
+          "avgAge": 27.3,
+          "avgPayrollM": 259.5,
+          "avgPayrollPctCap": 137.4,
+          "overTaxTeams": 7
+        },
+        "competitive": {
+          "teams": 8,
+          "avgAge": 29.2,
+          "avgPayrollM": 238.1,
+          "avgPayrollPctCap": 126.1,
+          "overTaxTeams": 5
+        },
+        "rebuilding": {
+          "teams": 12,
+          "avgAge": 24.3,
+          "avgPayrollM": 207.3,
+          "avgPayrollPctCap": 109.8,
+          "overTaxTeams": 1
+        }
+      },
+      "aiTrades": 12,
+      "aiProposalsToPlayer": 4,
+      "salaryCapM": 188.9,
+      "taxLineM": 229.5,
+      "coreWatchCount": 3,
+      "coreLetGoCount": 1,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 2,
+      "coreDetail": [
+        {
+          "playerId": "ATL-nickeil-alexander-walker",
+          "teamId": "SAC",
+          "overall": 85,
+          "age": 30,
+          "phase": "rebuilding",
+          "rank": 3,
+          "morale": 80,
+          "outcome": "retained",
+          "reason": "休賽期續約／留隊",
+          "returned": "",
+          "nowTeamId": "SAC",
+          "logs": [
+            "sellFailed:到期前賣出未成交（評估 30 組包裹，皆未過既有交易門檻）",
+            "sellFailed:到期前賣出未成交（評估 30 組包裹，皆未過既有交易門檻）"
+          ]
+        },
+        {
+          "playerId": "TOR-kawhi-leonard",
+          "teamId": "SAC",
+          "overall": 87,
+          "age": 37,
+          "phase": "rebuilding",
+          "rank": 2,
+          "morale": 80,
+          "outcome": "retained",
+          "reason": "休賽期續約／留隊",
+          "returned": "",
+          "nowTeamId": "SAC",
+          "logs": [
+            "sellFailed:到期前賣出未成交（評估 0 組包裹，皆未過既有交易門檻）",
+            "sellFailed:到期前賣出未成交（評估 0 組包裹，皆未過既有交易門檻）"
+          ]
+        },
+        {
+          "playerId": "WAS-anthony-davis",
+          "teamId": "GSW",
+          "overall": 87,
+          "age": 35,
+          "phase": "competitive",
+          "rank": 1,
+          "morale": 80,
+          "outcome": "freeDeparture",
+          "reason": "35 歲衰退風險高，不提前續約",
+          "returned": "無（白白離開）",
+          "nowTeamId": "BOS",
+          "logs": [
+            "skippedAge:35 歲衰退風險高，不提前續約"
+          ]
+        }
+      ],
+      "coreLetGo": [
+        "WAS-anthony-davis(GSW,87,35歲,competitive,隊內第1)"
+      ],
+      "coreExtensionAttempted": 3,
+      "coreExtensionSigned": 0,
+      "structureViolationsOpening": 0,
+      "structureViolationsAfterOffseason": 0,
+      "structureViolationDetail": [],
+      "demandsThisSeason": 3,
+      "infoEvents": 300,
+      "decisionEventsTotal": 16,
+      "validationsFailed": 0,
+      "violations": []
+    },
+    {
+      "season": 2029,
+      "seed": 4,
+      "champion": "ATL",
+      "seconds": 56.1,
+      "opening": {
+        "n": 450,
+        "mean": 78.1,
+        "n85Plus": 69,
+        "n90Plus": 28
+      },
+      "overTaxTeams": 14,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 530,
+      "saveMB": 4.18,
+      "phaseCounts": {
+        "contender": 10,
+        "competitive": 9,
+        "rebuilding": 11
+      },
+      "phaseSwitches": 5,
+      "phaseSwitchDetail": [
+        "MIL:rebuilding→competitive",
+        "NYK:competitive→rebuilding",
+        "ORL:rebuilding→competitive",
+        "GSW:competitive→rebuilding",
+        "SAC:rebuilding→competitive"
+      ],
+      "phaseStats": {
+        "contender": {
+          "teams": 10,
+          "avgAge": 28,
+          "avgPayrollM": 261,
+          "avgPayrollPctCap": 129.2,
+          "overTaxTeams": 6
+        },
+        "competitive": {
+          "teams": 9,
+          "avgAge": 28.3,
+          "avgPayrollM": 250.3,
+          "avgPayrollPctCap": 123.9,
+          "overTaxTeams": 5
+        },
+        "rebuilding": {
+          "teams": 11,
+          "avgAge": 24.9,
+          "avgPayrollM": 236.7,
+          "avgPayrollPctCap": 117.1,
+          "overTaxTeams": 3
+        }
+      },
+      "aiTrades": 11,
+      "aiProposalsToPlayer": 4,
+      "salaryCapM": 202.1,
+      "taxLineM": 245.5,
+      "coreWatchCount": 3,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 3,
+      "coreDetail": [
+        {
+          "playerId": "IND-tyrese-haliburton",
+          "teamId": "IND",
+          "overall": 93,
+          "age": 29,
+          "phase": "rebuilding",
+          "rank": 1,
+          "morale": 80,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "IND",
+          "logs": [
+            "extended:提前續約 3 年、均薪約 $44,630,519"
+          ]
+        },
+        {
+          "playerId": "GSW-yaxel-lendeborg",
+          "teamId": "LAC",
+          "overall": 85,
+          "age": 27,
+          "phase": "rebuilding",
+          "rank": 1,
+          "morale": 80,
+          "outcome": "retained",
+          "reason": "休賽期續約／留隊",
+          "returned": "",
+          "nowTeamId": "LAC",
+          "logs": [
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $41,898,633，球隊薪資空間僅 $-18,680,506（薪資帽 $202,084,000，已計入 cap hold 與死錢））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $41,898,633，球隊薪資空間僅 $-18,680,506（薪資帽 $202,084,000，已計入 cap hold 與死錢））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $41,898,633，球隊薪資空間僅 $-18,680,506（薪資帽 $202,084,000，已計入 cap hold 與死錢））"
+          ]
+        },
+        {
+          "playerId": "NOP-zion-williamson",
+          "teamId": "NOP",
+          "overall": 88,
+          "age": 29,
+          "phase": "rebuilding",
+          "rank": 1,
+          "morale": 80,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "NOP",
+          "logs": [
+            "extended:提前續約 3 年、均薪約 $46,679,170"
+          ]
+        }
+      ],
+      "coreLetGo": [],
+      "coreExtensionAttempted": 6,
+      "coreExtensionSigned": 3,
+      "structureViolationsOpening": 0,
+      "structureViolationsAfterOffseason": 0,
+      "structureViolationDetail": [],
+      "demandsThisSeason": 6,
+      "infoEvents": 300,
+      "decisionEventsTotal": 23,
+      "validationsFailed": 0,
+      "violations": []
+    },
+    {
+      "season": 2030,
+      "seed": 5,
+      "champion": "DEN",
+      "seconds": 58.6,
+      "opening": {
+        "n": 450,
+        "mean": 78.3,
+        "n85Plus": 69,
+        "n90Plus": 31
+      },
+      "overTaxTeams": 12,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 522,
+      "saveMB": 4.5,
+      "phaseCounts": {
+        "contender": 15,
+        "competitive": 6,
+        "rebuilding": 9
+      },
+      "phaseSwitches": 9,
+      "phaseSwitchDetail": [
+        "ATL:competitive→contender",
+        "MIL:competitive→contender",
+        "HOU:competitive→contender",
+        "MEM:rebuilding→competitive",
+        "NOP:rebuilding→competitive",
+        "PHX:competitive→contender",
+        "POR:competitive→contender",
+        "SAC:competitive→contender",
+        "SAS:contender→competitive"
+      ],
+      "phaseStats": {
+        "contender": {
+          "teams": 15,
+          "avgAge": 27.8,
+          "avgPayrollM": 259.2,
+          "avgPayrollPctCap": 119.9,
+          "overTaxTeams": 5
+        },
+        "competitive": {
+          "teams": 6,
+          "avgAge": 28.2,
+          "avgPayrollM": 281.5,
+          "avgPayrollPctCap": 130.2,
+          "overTaxTeams": 4
+        },
+        "rebuilding": {
+          "teams": 9,
+          "avgAge": 24.7,
+          "avgPayrollM": 253.9,
+          "avgPayrollPctCap": 117.4,
+          "overTaxTeams": 3
+        }
+      },
+      "aiTrades": 18,
+      "aiProposalsToPlayer": 4,
+      "salaryCapM": 216.2,
+      "taxLineM": 262.7,
+      "coreWatchCount": 4,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 4,
+      "coreDetail": [
+        {
+          "playerId": "NYK-karl-anthony-towns",
+          "teamId": "NYK",
+          "overall": 89,
+          "age": 34,
+          "phase": "rebuilding",
+          "rank": 1,
+          "morale": 80,
+          "outcome": "retained",
+          "reason": "休賽期續約／留隊",
+          "returned": "",
+          "nowTeamId": "NYK",
+          "logs": [
+            "sellFailed:到期前賣出未成交（評估 7 組包裹，皆未過既有交易門檻）",
+            "sellFailed:到期前賣出未成交（評估 6 組包裹，皆未過既有交易門檻）"
+          ]
+        },
+        {
+          "playerId": "NYK-jalen-brunson",
+          "teamId": "NYK",
+          "overall": 89,
+          "age": 34,
+          "phase": "rebuilding",
+          "rank": 2,
+          "morale": 80,
+          "outcome": "retained",
+          "reason": "休賽期續約／留隊",
+          "returned": "",
+          "nowTeamId": "NYK",
+          "logs": [
+            "sellFailed:到期前賣出未成交（評估 30 組包裹，皆未過既有交易門檻）",
+            "sellFailed:到期前賣出未成交（評估 30 組包裹，皆未過既有交易門檻）"
+          ]
+        },
+        {
+          "playerId": "TOR-scottie-barnes",
+          "teamId": "TOR",
+          "overall": 94,
+          "age": 29,
+          "phase": "rebuilding",
+          "rank": 1,
+          "morale": 80,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "TOR",
+          "logs": [
+            "extended:提前續約 3 年、均薪約 $64,312,838"
+          ]
+        },
+        {
+          "playerId": "p-draft-2027-caleb-holt",
+          "teamId": "CHA",
+          "overall": 86,
+          "age": 22,
+          "phase": "contender",
+          "rank": 3,
+          "morale": 70,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "CHA",
+          "logs": [
+            "extended:提前續約 4 年、均薪約 $39,897,229"
+          ]
+        }
+      ],
+      "coreLetGo": [],
+      "coreExtensionAttempted": 2,
+      "coreExtensionSigned": 2,
+      "structureViolationsOpening": 0,
+      "structureViolationsAfterOffseason": 0,
+      "structureViolationDetail": [],
+      "demandsThisSeason": 3,
+      "infoEvents": 300,
+      "decisionEventsTotal": 28,
+      "validationsFailed": 0,
+      "violations": []
+    },
+    {
+      "season": 2031,
+      "seed": 6,
+      "champion": "DET",
+      "seconds": 66.9,
+      "opening": {
+        "n": 450,
+        "mean": 78.1,
+        "n85Plus": 69,
+        "n90Plus": 31
+      },
+      "overTaxTeams": 14,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 522,
+      "saveMB": 4.77,
+      "phaseCounts": {
+        "contender": 12,
+        "competitive": 10,
+        "rebuilding": 8
+      },
+      "phaseSwitches": 8,
+      "phaseSwitchDetail": [
+        "BOS:competitive→rebuilding",
+        "CHI:rebuilding→competitive",
+        "PHI:contender→competitive",
+        "GSW:rebuilding→competitive",
+        "LAL:contender→competitive",
+        "SAC:contender→competitive",
+        "SAS:competitive→contender",
+        "UTA:contender→competitive"
+      ],
+      "phaseStats": {
+        "contender": {
+          "teams": 12,
+          "avgAge": 28.1,
+          "avgPayrollM": 294.5,
+          "avgPayrollPctCap": 127.3,
+          "overTaxTeams": 5
+        },
+        "competitive": {
+          "teams": 10,
+          "avgAge": 28.5,
+          "avgPayrollM": 284,
+          "avgPayrollPctCap": 122.7,
+          "overTaxTeams": 7
+        },
+        "rebuilding": {
+          "teams": 8,
+          "avgAge": 25.2,
+          "avgPayrollM": 269.8,
+          "avgPayrollPctCap": 116.6,
+          "overTaxTeams": 2
+        }
+      },
+      "aiTrades": 12,
+      "aiProposalsToPlayer": 2,
+      "salaryCapM": 231.4,
+      "taxLineM": 281.1,
+      "coreWatchCount": 6,
+      "coreLetGoCount": 1,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 5,
+      "coreDetail": [
+        {
+          "playerId": "BOS-jayson-tatum",
+          "teamId": "DEN",
+          "overall": 90,
+          "age": 33,
+          "phase": "contender",
+          "rank": 1,
+          "morale": 80,
+          "outcome": "retained",
+          "reason": "休賽期續約／留隊",
+          "returned": "",
+          "nowTeamId": "DEN",
+          "logs": [
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $54,314,933，球隊薪資空間僅 $-46,994,898（薪資帽 $231,366,000，已計入 cap hold 與死錢））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $54,314,933，球隊薪資空間僅 $-46,994,898（薪資帽 $231,366,000，已計入 cap hold 與死錢））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $54,314,933，球隊薪資空間僅 $-46,994,898（薪資帽 $231,366,000，已計入 cap hold 與死錢））"
+          ]
+        },
+        {
+          "playerId": "NYK-karl-anthony-towns",
+          "teamId": "NYK",
+          "overall": 88,
+          "age": 35,
+          "phase": "rebuilding",
+          "rank": 1,
+          "morale": 80,
+          "outcome": "freeDeparture",
+          "reason": "重建賣出未成交後自由離隊（到期前賣出未成交（評估 4 組包裹，皆未過既有交易門檻））",
+          "returned": "無（白白離開）",
+          "nowTeamId": "PHX",
+          "logs": [
+            "sellFailed:到期前賣出未成交（評估 4 組包裹，皆未過既有交易門檻）",
+            "sellFailed:到期前賣出未成交（評估 7 組包裹，皆未過既有交易門檻）"
+          ]
+        },
+        {
+          "playerId": "NYK-jalen-brunson",
+          "teamId": "NYK",
+          "overall": 87,
+          "age": 35,
+          "phase": "rebuilding",
+          "rank": 2,
+          "morale": 80,
+          "outcome": "retained",
+          "reason": "休賽期續約／留隊",
+          "returned": "",
+          "nowTeamId": "NYK",
+          "logs": [
+            "sellFailed:到期前賣出未成交（評估 13 組包裹，皆未過既有交易門檻）",
+            "sellFailed:到期前賣出未成交（評估 9 組包裹，皆未過既有交易門檻）"
+          ]
+        },
+        {
+          "playerId": "GSW-yaxel-lendeborg",
+          "teamId": "LAC",
+          "overall": 86,
+          "age": 29,
+          "phase": "rebuilding",
+          "rank": 2,
+          "morale": 80,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "LAC",
+          "logs": [
+            "extended:提前續約 3 年、均薪約 $39,472,252"
+          ]
+        },
+        {
+          "playerId": "p-draft-2028-gen-9",
+          "teamId": "BOS",
+          "overall": 86,
+          "age": 21,
+          "phase": "rebuilding",
+          "rank": 1,
+          "morale": 70,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "BOS",
+          "logs": [
+            "extended:提前續約 3 年、均薪約 $37,678,743"
+          ]
+        },
+        {
+          "playerId": "p-draft-2028-gen-3",
+          "teamId": "IND",
+          "overall": 87,
+          "age": 23,
+          "phase": "rebuilding",
+          "rank": 4,
+          "morale": 70,
+          "outcome": "retained",
+          "reason": "休賽期續約／留隊",
+          "returned": "",
+          "nowTeamId": "IND",
+          "logs": []
+        }
+      ],
+      "coreLetGo": [
+        "NYK-karl-anthony-towns(NYK,88,35歲,rebuilding,隊內第1)"
+      ],
+      "coreExtensionAttempted": 8,
+      "coreExtensionSigned": 2,
+      "structureViolationsOpening": 0,
+      "structureViolationsAfterOffseason": 0,
+      "structureViolationDetail": [],
+      "demandsThisSeason": 6,
+      "infoEvents": 300,
+      "decisionEventsTotal": 31,
+      "validationsFailed": 0,
+      "violations": []
+    },
+    {
+      "season": 2032,
+      "seed": 7,
+      "champion": "OKC",
+      "seconds": 63.4,
+      "opening": {
+        "n": 450,
+        "mean": 78.2,
+        "n85Plus": 70,
+        "n90Plus": 29
+      },
+      "overTaxTeams": 15,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 523,
+      "saveMB": 4.99,
+      "phaseCounts": {
+        "contender": 11,
+        "competitive": 11,
+        "rebuilding": 8
+      },
+      "phaseSwitches": 3,
+      "phaseSwitchDetail": [
+        "CLE:contender→competitive",
+        "PHX:contender→competitive",
+        "UTA:competitive→contender"
+      ],
+      "phaseStats": {
+        "contender": {
+          "teams": 11,
+          "avgAge": 28.4,
+          "avgPayrollM": 324.7,
+          "avgPayrollPctCap": 131.2,
+          "overTaxTeams": 9
+        },
+        "competitive": {
+          "teams": 11,
+          "avgAge": 28.4,
+          "avgPayrollM": 297.3,
+          "avgPayrollPctCap": 120.1,
+          "overTaxTeams": 4
+        },
+        "rebuilding": {
+          "teams": 8,
+          "avgAge": 25.3,
+          "avgPayrollM": 291.3,
+          "avgPayrollPctCap": 117.7,
+          "overTaxTeams": 2
+        }
+      },
+      "aiTrades": 8,
+      "aiProposalsToPlayer": 3,
+      "salaryCapM": 247.6,
+      "taxLineM": 300.8,
+      "coreWatchCount": 3,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 3,
+      "coreDetail": [
+        {
+          "playerId": "IND-tyrese-haliburton",
+          "teamId": "PHX",
+          "overall": 92,
+          "age": 32,
+          "phase": "competitive",
+          "rank": 1,
+          "morale": 80,
+          "outcome": "retained",
+          "reason": "休賽期續約／留隊",
+          "returned": "",
+          "nowTeamId": "PHX",
+          "logs": [
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（球隊已超過奢侈稅線（總薪資 $320,426,691，稅線 $300,788,000），只能使用縮水中產、底薪或 Bird 續約，不得使用薪資空間）",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（球隊已超過奢侈稅線（總薪資 $320,426,691，稅線 $300,788,000），只能使用縮水中產、底薪或 Bird 續約，不得使用薪資空間）",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（球隊已超過奢侈稅線（總薪資 $320,426,691，稅線 $300,788,000），只能使用縮水中產、底薪或 Bird 續約，不得使用薪資空間）"
+          ]
+        },
+        {
+          "playerId": "NYK-karl-anthony-towns",
+          "teamId": "PHX",
+          "overall": 86,
+          "age": 36,
+          "phase": "competitive",
+          "rank": 2,
+          "morale": 80,
+          "outcome": "retained",
+          "reason": "休賽期續約／留隊",
+          "returned": "",
+          "nowTeamId": "PHX",
+          "logs": [
+            "skippedAge:36 歲衰退風險高，不提前續約"
+          ]
+        },
+        {
+          "playerId": "DAL-dereck-lively-ii",
+          "teamId": "NYK",
+          "overall": 85,
+          "age": 28,
+          "phase": "rebuilding",
+          "rank": 1,
+          "morale": 80,
+          "outcome": "retained",
+          "reason": "休賽期續約／留隊",
+          "returned": "",
+          "nowTeamId": "NYK",
+          "logs": [
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $40,273,635，球隊薪資空間僅 $-31,450,758（薪資帽 $247,562,000，已計入 cap hold 與死錢））",
+            "sellFailed:到期前賣出未成交（評估 19 組包裹，皆未過既有交易門檻）",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $40,273,635，球隊薪資空間僅 $-31,450,758（薪資帽 $247,562,000，已計入 cap hold 與死錢））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $36,246,272，球隊薪資空間僅 $-31,450,758（薪資帽 $247,562,000，已計入 cap hold 與死錢））",
+            "sellFailed:到期前賣出未成交（評估 0 組包裹，皆未過既有交易門檻）"
+          ]
+        }
+      ],
+      "coreLetGo": [],
+      "coreExtensionAttempted": 9,
+      "coreExtensionSigned": 0,
+      "structureViolationsOpening": 0,
+      "structureViolationsAfterOffseason": 0,
+      "structureViolationDetail": [],
+      "demandsThisSeason": 5,
+      "infoEvents": 300,
+      "decisionEventsTotal": 35,
+      "validationsFailed": 0,
+      "violations": []
+    },
+    {
+      "season": 2033,
+      "seed": 8,
+      "champion": "SAS",
+      "seconds": 43.4,
+      "opening": {
+        "n": 451,
+        "mean": 78.1,
+        "n85Plus": 74,
+        "n90Plus": 30
+      },
+      "overTaxTeams": 16,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 517,
+      "saveMB": 5.23,
+      "phaseCounts": {
+        "contender": 9,
+        "competitive": 13,
+        "rebuilding": 8
+      },
+      "phaseSwitches": 4,
+      "phaseSwitchDetail": [
+        "DAL:rebuilding→competitive",
+        "DEN:contender→competitive",
+        "MEM:competitive→rebuilding",
+        "UTA:contender→competitive"
+      ],
+      "phaseStats": {
+        "contender": {
+          "teams": 9,
+          "avgAge": 28.4,
+          "avgPayrollM": 333.7,
+          "avgPayrollPctCap": 126,
+          "overTaxTeams": 5
+        },
+        "competitive": {
+          "teams": 13,
+          "avgAge": 28.9,
+          "avgPayrollM": 303.8,
+          "avgPayrollPctCap": 114.7,
+          "overTaxTeams": 7
+        },
+        "rebuilding": {
+          "teams": 8,
+          "avgAge": 25.4,
+          "avgPayrollM": 310.1,
+          "avgPayrollPctCap": 117.1,
+          "overTaxTeams": 4
+        }
+      },
+      "aiTrades": 4,
+      "aiProposalsToPlayer": 4,
+      "salaryCapM": 264.9,
+      "taxLineM": 321.8,
+      "coreWatchCount": 6,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 6,
+      "coreDetail": [
+        {
+          "playerId": "TOR-scottie-barnes",
+          "teamId": "MIA",
+          "overall": 90,
+          "age": 32,
+          "phase": "competitive",
+          "rank": 1,
+          "morale": 80,
+          "outcome": "retained",
+          "reason": "休賽期續約／留隊",
+          "returned": "",
+          "nowTeamId": "MIA",
+          "logs": [
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $59,739,480，球隊薪資空間僅 $-24,555,883（薪資帽 $264,891,000，已計入 cap hold 與死錢））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $59,739,480，球隊薪資空間僅 $-24,555,883（薪資帽 $264,891,000，已計入 cap hold 與死錢））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $59,739,480，球隊薪資空間僅 $-24,555,883（薪資帽 $264,891,000，已計入 cap hold 與死錢））"
+          ]
+        },
+        {
+          "playerId": "DAL-dereck-lively-ii",
+          "teamId": "NYK",
+          "overall": 85,
+          "age": 29,
+          "phase": "rebuilding",
+          "rank": 2,
+          "morale": 80,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "NYK",
+          "logs": [
+            "extended:提前續約 3 年、均薪約 $39,714,264"
+          ]
+        },
+        {
+          "playerId": "p-draft-2030-gen-2",
+          "teamId": "CHI",
+          "overall": 88,
+          "age": 21,
+          "phase": "competitive",
+          "rank": 2,
+          "morale": 70,
+          "outcome": "retained",
+          "reason": "休賽期續約／留隊",
+          "returned": "",
+          "nowTeamId": "CHI",
+          "logs": [
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（首年年薪超過頂薪上限：報價 $66,884,978，年資 3 年的頂薪為薪資帽 25%（$66,222,750））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（首年年薪超過頂薪上限：報價 $66,884,978，年資 3 年的頂薪為薪資帽 25%（$66,222,750））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（首年年薪超過頂薪上限：報價 $66,884,978，年資 3 年的頂薪為薪資帽 25%（$66,222,750））"
+          ]
+        },
+        {
+          "playerId": "p-draft-2030-gen-13",
+          "teamId": "WAS",
+          "overall": 87,
+          "age": 22,
+          "phase": "rebuilding",
+          "rank": 4,
+          "morale": 70,
+          "outcome": "retained",
+          "reason": "休賽期續約／留隊",
+          "returned": "",
+          "nowTeamId": "WAS",
+          "logs": []
+        },
+        {
+          "playerId": "p-draft-2030-gen-12",
+          "teamId": "DAL",
+          "overall": 87,
+          "age": 21,
+          "phase": "competitive",
+          "rank": 2,
+          "morale": 70,
+          "outcome": "retained",
+          "reason": "休賽期續約／留隊",
+          "returned": "",
+          "nowTeamId": "DAL",
+          "logs": [
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（首年年薪超過頂薪上限：報價 $66,884,978，年資 3 年的頂薪為薪資帽 25%（$66,222,750））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（首年年薪超過頂薪上限：報價 $66,884,978，年資 3 年的頂薪為薪資帽 25%（$66,222,750））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（首年年薪超過頂薪上限：報價 $66,884,978，年資 3 年的頂薪為薪資帽 25%（$66,222,750））"
+          ]
+        },
+        {
+          "playerId": "p-draft-2030-gen-5",
+          "teamId": "SAS",
+          "overall": 89,
+          "age": 23,
+          "phase": "contender",
+          "rank": 4,
+          "morale": 70,
+          "outcome": "retained",
+          "reason": "休賽期續約／留隊",
+          "returned": "",
+          "nowTeamId": "SAS",
+          "logs": []
+        }
+      ],
+      "coreLetGo": [],
+      "coreExtensionAttempted": 10,
+      "coreExtensionSigned": 1,
+      "structureViolationsOpening": 0,
+      "structureViolationsAfterOffseason": 0,
+      "structureViolationDetail": [],
+      "demandsThisSeason": 5,
+      "infoEvents": 300,
+      "decisionEventsTotal": 42,
+      "validationsFailed": 0,
+      "violations": []
+    },
+    {
+      "season": 2034,
+      "seed": 9,
+      "champion": "MIL",
+      "seconds": 52,
+      "opening": {
+        "n": 451,
+        "mean": 77.7,
+        "n85Plus": 76,
+        "n90Plus": 29
+      },
+      "overTaxTeams": 11,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 512,
+      "saveMB": 5.47,
+      "phaseCounts": {
+        "contender": 7,
+        "competitive": 14,
+        "rebuilding": 9
+      },
+      "phaseSwitches": 7,
+      "phaseSwitchDetail": [
+        "DET:contender→competitive",
+        "MIA:competitive→rebuilding",
+        "DEN:competitive→contender",
+        "GSW:competitive→contender",
+        "HOU:contender→competitive",
+        "MIN:contender→competitive",
+        "POR:contender→competitive"
+      ],
+      "phaseStats": {
+        "contender": {
+          "teams": 7,
+          "avgAge": 29.1,
+          "avgPayrollM": 339.3,
+          "avgPayrollPctCap": 119.7,
+          "overTaxTeams": 3
+        },
+        "competitive": {
+          "teams": 14,
+          "avgAge": 28.9,
+          "avgPayrollM": 337.2,
+          "avgPayrollPctCap": 119,
+          "overTaxTeams": 6
+        },
+        "rebuilding": {
+          "teams": 9,
+          "avgAge": 26.1,
+          "avgPayrollM": 331.9,
+          "avgPayrollPctCap": 117.1,
+          "overTaxTeams": 2
+        }
+      },
+      "aiTrades": 1,
+      "aiProposalsToPlayer": 1,
+      "salaryCapM": 283.4,
+      "taxLineM": 344.4,
+      "coreWatchCount": 4,
+      "coreLetGoCount": 2,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 2,
+      "coreDetail": [
+        {
+          "playerId": "MIL-brayden-burries",
+          "teamId": "WAS",
+          "overall": 88,
+          "age": 29,
+          "phase": "rebuilding",
+          "rank": 2,
+          "morale": 80,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "WAS",
+          "logs": [
+            "extended:提前續約 3 年、均薪約 $52,500,491"
+          ]
+        },
+        {
+          "playerId": "TOR-scottie-barnes",
+          "teamId": "MIA",
+          "overall": 88,
+          "age": 33,
+          "phase": "rebuilding",
+          "rank": 2,
+          "morale": 80,
+          "outcome": "freeDeparture",
+          "reason": "重建賣出未成交後自由離隊（到期前賣出未成交（評估 0 組包裹，皆未過既有交易門檻））",
+          "returned": "無（白白離開）",
+          "nowTeamId": "MIL",
+          "logs": [
+            "sellFailed:到期前賣出未成交（評估 0 組包裹，皆未過既有交易門檻）",
+            "sellFailed:到期前賣出未成交（評估 1 組包裹，皆未過既有交易門檻）"
+          ]
+        },
+        {
+          "playerId": "TOR-collin-murray-boyles",
+          "teamId": "IND",
+          "overall": 86,
+          "age": 29,
+          "phase": "rebuilding",
+          "rank": 3,
+          "morale": 80,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "IND",
+          "logs": [
+            "extended:提前續約 3 年、均薪約 $41,707,983"
+          ]
+        },
+        {
+          "playerId": "MEM-cedric-coward",
+          "teamId": "TOR",
+          "overall": 88,
+          "age": 31,
+          "phase": "rebuilding",
+          "rank": 1,
+          "morale": 80,
+          "outcome": "freeDeparture",
+          "reason": "重建賣出未成交後自由離隊（到期前賣出未成交（評估 4 組包裹，皆未過既有交易門檻））",
+          "returned": "無（白白離開）",
+          "nowTeamId": "NOP",
+          "logs": [
+            "sellFailed:到期前賣出未成交（評估 4 組包裹，皆未過既有交易門檻）",
+            "sellFailed:到期前賣出未成交（評估 5 組包裹，皆未過既有交易門檻）"
+          ]
+        }
+      ],
+      "coreLetGo": [
+        "TOR-scottie-barnes(MIA,88,33歲,rebuilding,隊內第2)",
+        "MEM-cedric-coward(TOR,88,31歲,rebuilding,隊內第1)"
+      ],
+      "coreExtensionAttempted": 5,
+      "coreExtensionSigned": 2,
+      "structureViolationsOpening": 0,
+      "structureViolationsAfterOffseason": 0,
+      "structureViolationDetail": [],
+      "demandsThisSeason": 6,
+      "infoEvents": 300,
+      "decisionEventsTotal": 45,
+      "validationsFailed": 0,
+      "violations": []
+    },
+    {
+      "season": 2035,
+      "seed": 10,
+      "champion": "WAS",
+      "seconds": 53.1,
+      "opening": {
+        "n": 451,
+        "mean": 77.4,
+        "n85Plus": 72,
+        "n90Plus": 29
+      },
+      "overTaxTeams": 5,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 503,
+      "saveMB": 5.69,
+      "phaseCounts": {
+        "contender": 11,
+        "competitive": 9,
+        "rebuilding": 10
+      },
+      "phaseSwitches": 7,
+      "phaseSwitchDetail": [
+        "CHI:competitive→rebuilding",
+        "DET:competitive→contender",
+        "PHI:competitive→contender",
+        "WAS:rebuilding→competitive",
+        "DAL:competitive→contender",
+        "NOP:competitive→contender",
+        "SAC:competitive→rebuilding"
+      ],
+      "phaseStats": {
+        "contender": {
+          "teams": 11,
+          "avgAge": 28.9,
+          "avgPayrollM": 338.8,
+          "avgPayrollPctCap": 111.7,
+          "overTaxTeams": 2
+        },
+        "competitive": {
+          "teams": 9,
+          "avgAge": 28.7,
+          "avgPayrollM": 349.7,
+          "avgPayrollPctCap": 115.3,
+          "overTaxTeams": 2
+        },
+        "rebuilding": {
+          "teams": 10,
+          "avgAge": 25.7,
+          "avgPayrollM": 337.9,
+          "avgPayrollPctCap": 111.4,
+          "overTaxTeams": 1
+        }
+      },
+      "aiTrades": 4,
+      "aiProposalsToPlayer": 1,
+      "salaryCapM": 303.3,
+      "taxLineM": 368.5,
+      "coreWatchCount": 6,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 5,
+      "coreDetail": [
+        {
+          "playerId": "BOS-hugo-gonzalez",
+          "teamId": "NYK",
+          "overall": 85,
+          "age": 29,
+          "phase": "rebuilding",
+          "rank": 1,
+          "morale": 80,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "NYK",
+          "logs": [
+            "extended:提前續約 3 年、均薪約 $54,399,504"
+          ]
+        },
+        {
+          "playerId": "BKN-mikel-brown-jr",
+          "teamId": "BKN",
+          "overall": 90,
+          "age": 29,
+          "phase": "rebuilding",
+          "rank": 2,
+          "morale": 80,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "BKN",
+          "logs": [
+            "extended:提前續約 3 年、均薪約 $51,438,150"
+          ]
+        },
+        {
+          "playerId": "CHI-josh-giddey",
+          "teamId": "MIL",
+          "overall": 87,
+          "age": 32,
+          "phase": "contender",
+          "rank": 1,
+          "morale": 80,
+          "outcome": "retained",
+          "reason": "休賽期續約／留隊",
+          "returned": "",
+          "nowTeamId": "MIL",
+          "logs": [
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $41,385,161，球隊薪資空間僅 $-10,919,788（薪資帽 $303,274,000，已計入 cap hold 與死錢））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $41,385,161，球隊薪資空間僅 $-10,919,788（薪資帽 $303,274,000，已計入 cap hold 與死錢））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $41,385,161，球隊薪資空間僅 $-10,919,788（薪資帽 $303,274,000，已計入 cap hold 與死錢））"
+          ]
+        },
+        {
+          "playerId": "CHI-caleb-wilson",
+          "teamId": "CHI",
+          "overall": 91,
+          "age": 29,
+          "phase": "rebuilding",
+          "rank": 2,
+          "morale": 80,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "CHI",
+          "logs": [
+            "extended:提前續約 3 年、均薪約 $48,539,004"
+          ]
+        },
+        {
+          "playerId": "p-draft-2027-hugo-yimga-moukouri",
+          "teamId": "MIA",
+          "overall": 85,
+          "age": 27,
+          "phase": "rebuilding",
+          "rank": 2,
+          "morale": 70,
+          "outcome": "retired",
+          "reason": "退休",
+          "returned": "",
+          "nowTeamId": null,
+          "logs": [
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $47,234,591，球隊薪資空間僅 $-27,027,461（薪資帽 $303,274,000，已計入 cap hold 與死錢））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $47,234,591，球隊薪資空間僅 $-27,027,461（薪資帽 $303,274,000，已計入 cap hold 與死錢））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $47,234,591，球隊薪資空間僅 $-27,027,461（薪資帽 $303,274,000，已計入 cap hold 與死錢））"
+          ]
+        },
+        {
+          "playerId": "p-draft-2032-gen-10",
+          "teamId": "WAS",
+          "overall": 89,
+          "age": 21,
+          "phase": "competitive",
+          "rank": 2,
+          "morale": 70,
+          "outcome": "retained",
+          "reason": "休賽期續約／留隊",
+          "returned": "",
+          "nowTeamId": "WAS",
+          "logs": [
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（首年年薪超過頂薪上限：報價 $76,576,685，年資 3 年的頂薪為薪資帽 25%（$75,818,500））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（首年年薪超過頂薪上限：報價 $76,576,685，年資 3 年的頂薪為薪資帽 25%（$75,818,500））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（首年年薪超過頂薪上限：報價 $76,576,685，年資 3 年的頂薪為薪資帽 25%（$75,818,500））"
+          ]
+        }
+      ],
+      "coreLetGo": [],
+      "coreExtensionAttempted": 18,
+      "coreExtensionSigned": 3,
+      "structureViolationsOpening": 0,
+      "structureViolationsAfterOffseason": 0,
+      "structureViolationDetail": [],
+      "demandsThisSeason": 4,
+      "infoEvents": 300,
+      "decisionEventsTotal": 48,
+      "validationsFailed": 0,
+      "violations": []
+    },
+    {
+      "season": 2036,
+      "seed": 11,
+      "champion": "MIL",
+      "seconds": 50.3,
+      "opening": {
+        "n": 451,
+        "mean": 77,
+        "n85Plus": 68,
+        "n90Plus": 24
+      },
+      "overTaxTeams": 4,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 500,
+      "saveMB": 5.93,
+      "phaseCounts": {
+        "contender": 10,
+        "competitive": 11,
+        "rebuilding": 9
+      },
+      "phaseSwitches": 10,
+      "phaseSwitchDetail": [
+        "ATL:contender→competitive",
+        "BOS:rebuilding→competitive",
+        "BKN:rebuilding→competitive",
+        "CLE:competitive→contender",
+        "PHI:contender→competitive",
+        "WAS:competitive→contender",
+        "DEN:contender→competitive",
+        "GSW:contender→competitive",
+        "LAL:competitive→contender",
+        "MIN:competitive→rebuilding"
+      ],
+      "phaseStats": {
+        "contender": {
+          "teams": 10,
+          "avgAge": 28.8,
+          "avgPayrollM": 365.9,
+          "avgPayrollPctCap": 112.7,
+          "overTaxTeams": 2
+        },
+        "competitive": {
+          "teams": 11,
+          "avgAge": 28.4,
+          "avgPayrollM": 368.3,
+          "avgPayrollPctCap": 113.5,
+          "overTaxTeams": 2
+        },
+        "rebuilding": {
+          "teams": 9,
+          "avgAge": 25.5,
+          "avgPayrollM": 340.2,
+          "avgPayrollPctCap": 104.8,
+          "overTaxTeams": 0
+        }
+      },
+      "aiTrades": 4,
+      "aiProposalsToPlayer": 3,
+      "salaryCapM": 324.5,
+      "taxLineM": 394.3,
+      "coreWatchCount": 6,
+      "coreLetGoCount": 1,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 5,
+      "coreDetail": [
+        {
+          "playerId": "BKN-nolan-traore",
+          "teamId": "MIN",
+          "overall": 88,
+          "age": 30,
+          "phase": "rebuilding",
+          "rank": 1,
+          "morale": 80,
+          "outcome": "freeDeparture",
+          "reason": "重建賣出未成交後自由離隊（到期前賣出未成交（評估 3 組包裹，皆未過既有交易門檻））",
+          "returned": "無（白白離開）",
+          "nowTeamId": "OKC",
+          "logs": [
+            "sellFailed:到期前賣出未成交（評估 3 組包裹，皆未過既有交易門檻）",
+            "sellFailed:到期前賣出未成交（評估 3 組包裹，皆未過既有交易門檻）"
+          ]
+        },
+        {
+          "playerId": "LAC-keaton-wagler",
+          "teamId": "LAC",
+          "overall": 88,
+          "age": 29,
+          "phase": "rebuilding",
+          "rank": 2,
+          "morale": 80,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "LAC",
+          "logs": [
+            "extended:提前續約 3 年、均薪約 $45,986,751"
+          ]
+        },
+        {
+          "playerId": "MEM-cameron-boozer",
+          "teamId": "MEM",
+          "overall": 95,
+          "age": 29,
+          "phase": "rebuilding",
+          "rank": 1,
+          "morale": 80,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "MEM",
+          "logs": [
+            "extended:提前續約 3 年、均薪約 $91,790,606"
+          ]
+        },
+        {
+          "playerId": "MIN-anthony-edwards",
+          "teamId": "MIL",
+          "overall": 90,
+          "age": 35,
+          "phase": "contender",
+          "rank": 1,
+          "morale": 80,
+          "outcome": "retained",
+          "reason": "休賽期續約／留隊",
+          "returned": "",
+          "nowTeamId": "MIL",
+          "logs": [
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $53,244,687，球隊薪資空間僅 $-4,726,888（薪資帽 $324,503,000，已計入 cap hold 與死錢））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $53,244,687，球隊薪資空間僅 $-4,726,888（薪資帽 $324,503,000，已計入 cap hold 與死錢））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $53,244,687，球隊薪資空間僅 $-4,726,888（薪資帽 $324,503,000，已計入 cap hold 與死錢））"
+          ]
+        },
+        {
+          "playerId": "SAC-darius-acuff-jr",
+          "teamId": "SAC",
+          "overall": 97,
+          "age": 29,
+          "phase": "rebuilding",
+          "rank": 1,
+          "morale": 80,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "SAC",
+          "logs": [
+            "extended:提前續約 3 年、均薪約 $57,684,386"
+          ]
+        },
+        {
+          "playerId": "UTA-darryn-peterson",
+          "teamId": "IND",
+          "overall": 92,
+          "age": 29,
+          "phase": "rebuilding",
+          "rank": 1,
+          "morale": 80,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "IND",
+          "logs": [
+            "extended:提前續約 3 年、均薪約 $62,170,682"
+          ]
+        }
+      ],
+      "coreLetGo": [
+        "BKN-nolan-traore(MIN,88,30歲,rebuilding,隊內第1)"
+      ],
+      "coreExtensionAttempted": 10,
+      "coreExtensionSigned": 4,
+      "structureViolationsOpening": 0,
+      "structureViolationsAfterOffseason": 0,
+      "structureViolationDetail": [],
+      "demandsThisSeason": 0,
+      "infoEvents": 300,
+      "decisionEventsTotal": 52,
+      "validationsFailed": 0,
+      "violations": []
+    },
+    {
+      "season": 2037,
+      "seed": 12,
+      "champion": "MIL",
+      "seconds": 63.8,
+      "opening": {
+        "n": 451,
+        "mean": 77,
+        "n85Plus": 58,
+        "n90Plus": 20
+      },
+      "overTaxTeams": 6,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 497,
+      "saveMB": 6.15,
+      "phaseCounts": {
+        "contender": 9,
+        "competitive": 13,
+        "rebuilding": 8
+      },
+      "phaseSwitches": 6,
+      "phaseSwitchDetail": [
+        "IND:rebuilding→competitive",
+        "PHI:competitive→rebuilding",
+        "TOR:rebuilding→competitive",
+        "DEN:competitive→contender",
+        "LAL:contender→competitive",
+        "OKC:contender→competitive"
+      ],
+      "phaseStats": {
+        "contender": {
+          "teams": 9,
+          "avgAge": 28.3,
+          "avgPayrollM": 388.1,
+          "avgPayrollPctCap": 111.8,
+          "overTaxTeams": 2
+        },
+        "competitive": {
+          "teams": 13,
+          "avgAge": 28.3,
+          "avgPayrollM": 377.3,
+          "avgPayrollPctCap": 108.7,
+          "overTaxTeams": 3
+        },
+        "rebuilding": {
+          "teams": 8,
+          "avgAge": 25.5,
+          "avgPayrollM": 380.1,
+          "avgPayrollPctCap": 109.5,
+          "overTaxTeams": 1
+        }
+      },
+      "aiTrades": 8,
+      "aiProposalsToPlayer": 2,
+      "salaryCapM": 347.2,
+      "taxLineM": 421.9,
+      "coreWatchCount": 3,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 3,
+      "coreDetail": [
+        {
+          "playerId": "BKN-nolan-traore",
+          "teamId": "OKC",
+          "overall": 88,
+          "age": 31,
+          "phase": "competitive",
+          "rank": 1,
+          "morale": 80,
+          "outcome": "retained",
+          "reason": "休賽期續約／留隊",
+          "returned": "",
+          "nowTeamId": "OKC",
+          "logs": [
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $65,824,466，球隊薪資空間僅 $22,081,813（薪資帽 $347,218,000，已計入 cap hold 與死錢））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $65,166,222，球隊薪資空間僅 $22,081,813（薪資帽 $347,218,000，已計入 cap hold 與死錢））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $65,166,222，球隊薪資空間僅 $22,081,813（薪資帽 $347,218,000，已計入 cap hold 與死錢））"
+          ]
+        },
+        {
+          "playerId": "p-draft-2034-gen-3",
+          "teamId": "SAC",
+          "overall": 85,
+          "age": 21,
+          "phase": "rebuilding",
+          "rank": 3,
+          "morale": 70,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "SAC",
+          "logs": [
+            "extended:提前續約 3 年、均薪約 $68,423,660"
+          ]
+        },
+        {
+          "playerId": "p-draft-2034-gen-2",
+          "teamId": "IND",
+          "overall": 85,
+          "age": 21,
+          "phase": "competitive",
+          "rank": 3,
+          "morale": 70,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "IND",
+          "logs": [
+            "extended:提前續約 4 年、均薪約 $61,575,136"
+          ]
+        }
+      ],
+      "coreLetGo": [],
+      "coreExtensionAttempted": 12,
+      "coreExtensionSigned": 3,
+      "structureViolationsOpening": 0,
+      "structureViolationsAfterOffseason": 0,
+      "structureViolationDetail": [],
+      "demandsThisSeason": 6,
+      "infoEvents": 300,
+      "decisionEventsTotal": 56,
+      "validationsFailed": 0,
+      "violations": []
+    },
+    {
+      "season": 2038,
+      "seed": 13,
+      "champion": "MIL",
+      "seconds": 62.4,
+      "opening": {
+        "n": 451,
+        "mean": 77,
+        "n85Plus": 60,
+        "n90Plus": 18
+      },
+      "overTaxTeams": 7,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 500,
+      "saveMB": 6.38,
+      "phaseCounts": {
+        "contender": 7,
+        "competitive": 15,
+        "rebuilding": 8
+      },
+      "phaseSwitches": 8,
+      "phaseSwitchDetail": [
+        "BOS:competitive→contender",
+        "CHI:rebuilding→competitive",
+        "CLE:contender→competitive",
+        "DET:contender→competitive",
+        "LAC:rebuilding→competitive",
+        "NOP:contender→competitive",
+        "OKC:competitive→rebuilding",
+        "PHX:competitive→rebuilding"
+      ],
+      "phaseStats": {
+        "contender": {
+          "teams": 7,
+          "avgAge": 27.6,
+          "avgPayrollM": 397.5,
+          "avgPayrollPctCap": 107,
+          "overTaxTeams": 2
+        },
+        "competitive": {
+          "teams": 15,
+          "avgAge": 27.4,
+          "avgPayrollM": 408.3,
+          "avgPayrollPctCap": 109.9,
+          "overTaxTeams": 4
+        },
+        "rebuilding": {
+          "teams": 8,
+          "avgAge": 25.7,
+          "avgPayrollM": 382.3,
+          "avgPayrollPctCap": 102.9,
+          "overTaxTeams": 1
+        }
+      },
+      "aiTrades": 6,
+      "aiProposalsToPlayer": 3,
+      "salaryCapM": 371.5,
+      "taxLineM": 451.4,
+      "coreWatchCount": 2,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 2,
+      "coreDetail": [
+        {
+          "playerId": "p-draft-2028-gen-8",
+          "teamId": "OKC",
+          "overall": 85,
+          "age": 28,
+          "phase": "rebuilding",
+          "rank": 2,
+          "morale": 70,
+          "outcome": "retained",
+          "reason": "休賽期續約／留隊",
+          "returned": "",
+          "nowTeamId": "OKC",
+          "logs": [
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $51,992,122，球隊薪資空間僅 $2,602,254（薪資帽 $371,524,000，已計入 cap hold 與死錢））",
+            "sellFailed:到期前賣出未成交（評估 0 組包裹，皆未過既有交易門檻）",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $51,992,122，球隊薪資空間僅 $2,602,254（薪資帽 $371,524,000，已計入 cap hold 與死錢））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $51,992,122，球隊薪資空間僅 $2,602,254（薪資帽 $371,524,000，已計入 cap hold 與死錢））",
+            "sellFailed:到期前賣出未成交（評估 0 組包裹，皆未過既有交易門檻）"
+          ]
+        },
+        {
+          "playerId": "p-draft-2035-gen-1",
+          "teamId": "IND",
+          "overall": 85,
+          "age": 25,
+          "phase": "competitive",
+          "rank": 4,
+          "morale": 70,
+          "outcome": "retained",
+          "reason": "休賽期續約／留隊",
+          "returned": "",
+          "nowTeamId": "IND",
+          "logs": []
+        }
+      ],
+      "coreLetGo": [],
+      "coreExtensionAttempted": 3,
+      "coreExtensionSigned": 0,
+      "structureViolationsOpening": 0,
+      "structureViolationsAfterOffseason": 0,
+      "structureViolationDetail": [],
+      "demandsThisSeason": 2,
+      "infoEvents": 300,
+      "decisionEventsTotal": 62,
+      "validationsFailed": 0,
+      "violations": []
+    },
+    {
+      "season": 2039,
+      "seed": 14,
+      "champion": "SAS",
+      "seconds": 68.9,
+      "opening": {
+        "n": 451,
+        "mean": 76.8,
+        "n85Plus": 58,
+        "n90Plus": 16
+      },
+      "overTaxTeams": 5,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 501,
+      "saveMB": 6.63,
+      "phaseCounts": {
+        "contender": 5,
+        "competitive": 16,
+        "rebuilding": 9
+      },
+      "phaseSwitches": 4,
+      "phaseSwitchDetail": [
+        "CHA:contender→competitive",
+        "WAS:contender→competitive",
+        "DEN:contender→rebuilding",
+        "UTA:competitive→contender"
+      ],
+      "phaseStats": {
+        "contender": {
+          "teams": 5,
+          "avgAge": 30.2,
+          "avgPayrollM": 456.4,
+          "avgPayrollPctCap": 114.8,
+          "overTaxTeams": 1
+        },
+        "competitive": {
+          "teams": 16,
+          "avgAge": 27.3,
+          "avgPayrollM": 432.1,
+          "avgPayrollPctCap": 108.7,
+          "overTaxTeams": 4
+        },
+        "rebuilding": {
+          "teams": 9,
+          "avgAge": 25.1,
+          "avgPayrollM": 398.1,
+          "avgPayrollPctCap": 100.2,
+          "overTaxTeams": 0
+        }
+      },
+      "aiTrades": 3,
+      "aiProposalsToPlayer": 1,
+      "salaryCapM": 397.5,
+      "taxLineM": 483,
+      "coreWatchCount": 4,
+      "coreLetGoCount": 1,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 3,
+      "coreDetail": [
+        {
+          "playerId": "MEM-cameron-boozer",
+          "teamId": "OKC",
+          "overall": 93,
+          "age": 32,
+          "phase": "rebuilding",
+          "rank": 1,
+          "morale": 80,
+          "outcome": "freeDeparture",
+          "reason": "重建賣出未成交後自由離隊（到期前賣出未成交（評估 30 組包裹，皆未過既有交易門檻））",
+          "returned": "無（白白離開）",
+          "nowTeamId": "DET",
+          "logs": [
+            "sellFailed:到期前賣出未成交（評估 30 組包裹，皆未過既有交易門檻）",
+            "sellFailed:到期前賣出未成交（評估 13 組包裹，皆未過既有交易門檻）"
+          ]
+        },
+        {
+          "playerId": "SAC-darius-acuff-jr",
+          "teamId": "MIL",
+          "overall": 94,
+          "age": 32,
+          "phase": "contender",
+          "rank": 1,
+          "morale": 80,
+          "outcome": "retained",
+          "reason": "休賽期續約／留隊",
+          "returned": "",
+          "nowTeamId": "MIL",
+          "logs": [
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $61,009,838，球隊薪資空間僅 $-5,270,867（薪資帽 $397,530,000，已計入 cap hold 與死錢））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $61,009,838，球隊薪資空間僅 $-5,270,867（薪資帽 $397,530,000，已計入 cap hold 與死錢））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $61,009,838，球隊薪資空間僅 $-5,270,867（薪資帽 $397,530,000，已計入 cap hold 與死錢））"
+          ]
+        },
+        {
+          "playerId": "p-draft-2027-jordan-smith-jr",
+          "teamId": "ATL",
+          "overall": 90,
+          "age": 31,
+          "phase": "competitive",
+          "rank": 1,
+          "morale": 70,
+          "outcome": "retained",
+          "reason": "休賽期續約／留隊",
+          "returned": "",
+          "nowTeamId": "ATL",
+          "logs": [
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $86,904,537，球隊薪資空間僅 $-33,527,725（薪資帽 $397,530,000，已計入 cap hold 與死錢））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $86,904,537，球隊薪資空間僅 $-33,527,725（薪資帽 $397,530,000，已計入 cap hold 與死錢））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $86,904,537，球隊薪資空間僅 $-33,527,725（薪資帽 $397,530,000，已計入 cap hold 與死錢））"
+          ]
+        },
+        {
+          "playerId": "p-draft-2028-gen-8",
+          "teamId": "OKC",
+          "overall": 85,
+          "age": 29,
+          "phase": "rebuilding",
+          "rank": 2,
+          "morale": 70,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "OKC",
+          "logs": [
+            "extended:提前續約 3 年、均薪約 $55,631,475"
+          ]
+        }
+      ],
+      "coreLetGo": [
+        "MEM-cameron-boozer(OKC,93,32歲,rebuilding,隊內第1)"
+      ],
+      "coreExtensionAttempted": 7,
+      "coreExtensionSigned": 1,
+      "structureViolationsOpening": 0,
+      "structureViolationsAfterOffseason": 0,
+      "structureViolationDetail": [],
+      "demandsThisSeason": 7,
+      "infoEvents": 300,
+      "decisionEventsTotal": 64,
+      "validationsFailed": 0,
+      "violations": []
+    },
+    {
+      "season": 2040,
+      "seed": 15,
+      "champion": "MIL",
+      "seconds": 85.8,
+      "opening": {
+        "n": 451,
+        "mean": 76.9,
+        "n85Plus": 63,
+        "n90Plus": 17
+      },
+      "overTaxTeams": 8,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 508,
+      "saveMB": 6.88,
+      "phaseCounts": {
+        "contender": 7,
+        "competitive": 12,
+        "rebuilding": 11
+      },
+      "phaseSwitches": 5,
+      "phaseSwitchDetail": [
+        "BOS:contender→rebuilding",
+        "CHI:competitive→contender",
+        "CLE:competitive→rebuilding",
+        "LAC:competitive→contender",
+        "NOP:competitive→contender"
+      ],
+      "phaseStats": {
+        "contender": {
+          "teams": 7,
+          "avgAge": 27.7,
+          "avgPayrollM": 484.8,
+          "avgPayrollPctCap": 114,
+          "overTaxTeams": 3
+        },
+        "competitive": {
+          "teams": 12,
+          "avgAge": 28.3,
+          "avgPayrollM": 470.2,
+          "avgPayrollPctCap": 110.5,
+          "overTaxTeams": 4
+        },
+        "rebuilding": {
+          "teams": 11,
+          "avgAge": 24.7,
+          "avgPayrollM": 445.1,
+          "avgPayrollPctCap": 104.6,
+          "overTaxTeams": 1
+        }
+      },
+      "aiTrades": 4,
+      "aiProposalsToPlayer": 1,
+      "salaryCapM": 425.4,
+      "taxLineM": 516.8,
+      "coreWatchCount": 8,
+      "coreLetGoCount": 2,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 6,
+      "coreDetail": [
+        {
+          "playerId": "MEM-cameron-boozer",
+          "teamId": "DET",
+          "overall": 92,
+          "age": 33,
+          "phase": "competitive",
+          "rank": 1,
+          "morale": 80,
+          "outcome": "retained",
+          "reason": "休賽期續約／留隊",
+          "returned": "",
+          "nowTeamId": "DET",
+          "logs": [
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $66,437,892，球隊薪資空間僅 $25,970,062（薪資帽 $425,358,000，已計入 cap hold 與死錢））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $66,437,892，球隊薪資空間僅 $25,970,062（薪資帽 $425,358,000，已計入 cap hold 與死錢））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $66,437,892，球隊薪資空間僅 $25,970,062（薪資帽 $425,358,000，已計入 cap hold 與死錢））"
+          ]
+        },
+        {
+          "playerId": "p-draft-2028-gen-9",
+          "teamId": "BOS",
+          "overall": 87,
+          "age": 30,
+          "phase": "rebuilding",
+          "rank": 1,
+          "morale": 70,
+          "outcome": "freeDeparture",
+          "reason": "重建賣出未成交後自由離隊（到期前賣出未成交（評估 0 組包裹，皆未過既有交易門檻））",
+          "returned": "無（白白離開）",
+          "nowTeamId": "MIL",
+          "logs": [
+            "sellFailed:到期前賣出未成交（評估 0 組包裹，皆未過既有交易門檻）",
+            "sellFailed:到期前賣出未成交（評估 0 組包裹，皆未過既有交易門檻）"
+          ]
+        },
+        {
+          "playerId": "p-draft-2030-gen-3",
+          "teamId": "MIA",
+          "overall": 93,
+          "age": 29,
+          "phase": "rebuilding",
+          "rank": 1,
+          "morale": 70,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "MIA",
+          "logs": [
+            "extended:提前續約 3 年、均薪約 $90,906,362"
+          ]
+        },
+        {
+          "playerId": "p-draft-2030-gen-10",
+          "teamId": "OKC",
+          "overall": 89,
+          "age": 30,
+          "phase": "rebuilding",
+          "rank": 1,
+          "morale": 70,
+          "outcome": "freeDeparture",
+          "reason": "重建賣出未成交後自由離隊（到期前賣出未成交（評估 0 組包裹，皆未過既有交易門檻））",
+          "returned": "無（白白離開）",
+          "nowTeamId": "HOU",
+          "logs": [
+            "sellFailed:到期前賣出未成交（評估 0 組包裹，皆未過既有交易門檻）",
+            "sellFailed:到期前賣出未成交（評估 0 組包裹，皆未過既有交易門檻）"
+          ]
+        },
+        {
+          "playerId": "p-draft-2037-gen-5",
+          "teamId": "MIN",
+          "overall": 86,
+          "age": 22,
+          "phase": "rebuilding",
+          "rank": 1,
+          "morale": 70,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "MIN",
+          "logs": [
+            "extended:提前續約 3 年、均薪約 $95,731,072"
+          ]
+        },
+        {
+          "playerId": "p-draft-2037-gen-1",
+          "teamId": "NYK",
+          "overall": 87,
+          "age": 22,
+          "phase": "rebuilding",
+          "rank": 1,
+          "morale": 70,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "NYK",
+          "logs": [
+            "extended:提前續約 3 年、均薪約 $106,339,500"
+          ]
+        },
+        {
+          "playerId": "p-draft-2037-gen-2",
+          "teamId": "LAC",
+          "overall": 87,
+          "age": 21,
+          "phase": "contender",
+          "rank": 4,
+          "morale": 70,
+          "outcome": "retained",
+          "reason": "休賽期續約／留隊",
+          "returned": "",
+          "nowTeamId": "LAC",
+          "logs": []
+        },
+        {
+          "playerId": "p-draft-2037-gen-10",
+          "teamId": "POR",
+          "overall": 86,
+          "age": 21,
+          "phase": "competitive",
+          "rank": 2,
+          "morale": 70,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "POR",
+          "logs": [
+            "extended:提前續約 4 年、均薪約 $87,454,642"
+          ]
+        }
+      ],
+      "coreLetGo": [
+        "p-draft-2028-gen-9(BOS,87,30歲,rebuilding,隊內第1)",
+        "p-draft-2030-gen-10(OKC,89,30歲,rebuilding,隊內第1)"
+      ],
+      "coreExtensionAttempted": 13,
+      "coreExtensionSigned": 4,
+      "structureViolationsOpening": 0,
+      "structureViolationsAfterOffseason": 0,
+      "structureViolationDetail": [],
+      "demandsThisSeason": 3,
+      "infoEvents": 300,
+      "decisionEventsTotal": 69,
+      "validationsFailed": 0,
+      "violations": []
+    },
+    {
+      "season": 2041,
+      "seed": 16,
+      "champion": "ORL",
+      "seconds": 77.2,
+      "opening": {
+        "n": 451,
+        "mean": 76.7,
+        "n85Plus": 62,
+        "n90Plus": 14
+      },
+      "overTaxTeams": 7,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 504,
+      "saveMB": 7.16,
+      "phaseCounts": {
+        "contender": 7,
+        "competitive": 13,
+        "rebuilding": 10
+      },
+      "phaseSwitches": 3,
+      "phaseSwitchDetail": [
+        "TOR:competitive→contender",
+        "NOP:contender→competitive",
+        "SAC:rebuilding→competitive"
+      ],
+      "phaseStats": {
+        "contender": {
+          "teams": 7,
+          "avgAge": 28.6,
+          "avgPayrollM": 535.3,
+          "avgPayrollPctCap": 117.6,
+          "overTaxTeams": 4
+        },
+        "competitive": {
+          "teams": 13,
+          "avgAge": 27.3,
+          "avgPayrollM": 491.5,
+          "avgPayrollPctCap": 108,
+          "overTaxTeams": 3
+        },
+        "rebuilding": {
+          "teams": 10,
+          "avgAge": 24.7,
+          "avgPayrollM": 460.7,
+          "avgPayrollPctCap": 101.2,
+          "overTaxTeams": 0
+        }
+      },
+      "aiTrades": 9,
+      "aiProposalsToPlayer": 3,
+      "salaryCapM": 455.1,
+      "taxLineM": 553,
+      "coreWatchCount": 5,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 5,
+      "coreDetail": [
+        {
+          "playerId": "p-draft-2028-gen-9",
+          "teamId": "MIL",
+          "overall": 86,
+          "age": 31,
+          "phase": "contender",
+          "rank": 3,
+          "morale": 70,
+          "outcome": "retained",
+          "reason": "休賽期續約／留隊",
+          "returned": "",
+          "nowTeamId": "MIL",
+          "logs": [
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $56,466,699，球隊薪資空間僅 $22,668,704（薪資帽 $455,133,000，已計入 cap hold 與死錢））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $55,902,032，球隊薪資空間僅 $22,668,704（薪資帽 $455,133,000，已計入 cap hold 與死錢））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $55,902,032，球隊薪資空間僅 $22,668,704（薪資帽 $455,133,000，已計入 cap hold 與死錢））"
+          ]
+        },
+        {
+          "playerId": "p-draft-2030-gen-10",
+          "teamId": "HOU",
+          "overall": 88,
+          "age": 31,
+          "phase": "competitive",
+          "rank": 1,
+          "morale": 70,
+          "outcome": "retained",
+          "reason": "休賽期續約／留隊",
+          "returned": "",
+          "nowTeamId": "HOU",
+          "logs": [
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $60,314,650，球隊薪資空間僅 $-41,466,451（薪資帽 $455,133,000，已計入 cap hold 與死錢））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $60,314,650，球隊薪資空間僅 $-41,466,451（薪資帽 $455,133,000，已計入 cap hold 與死錢））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $60,314,650，球隊薪資空間僅 $-41,466,451（薪資帽 $455,133,000，已計入 cap hold 與死錢））"
+          ]
+        },
+        {
+          "playerId": "p-draft-2030-gen-22",
+          "teamId": "NYK",
+          "overall": 85,
+          "age": 29,
+          "phase": "rebuilding",
+          "rank": 2,
+          "morale": 70,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "NYK",
+          "logs": [
+            "extended:提前續約 3 年、均薪約 $85,014,139"
+          ]
+        },
+        {
+          "playerId": "p-draft-2038-gen-1",
+          "teamId": "MEM",
+          "overall": 93,
+          "age": 22,
+          "phase": "rebuilding",
+          "rank": 1,
+          "morale": 70,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "MEM",
+          "logs": [
+            "extended:提前續約 3 年、均薪約 $107,943,219"
+          ]
+        },
+        {
+          "playerId": "p-draft-2038-gen-13",
+          "teamId": "HOU",
+          "overall": 86,
+          "age": 21,
+          "phase": "competitive",
+          "rank": 2,
+          "morale": 70,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "HOU",
+          "logs": [
+            "extended:提前續約 4 年、均薪約 $72,469,248"
+          ]
+        }
+      ],
+      "coreLetGo": [],
+      "coreExtensionAttempted": 9,
+      "coreExtensionSigned": 3,
+      "structureViolationsOpening": 0,
+      "structureViolationsAfterOffseason": 0,
+      "structureViolationDetail": [],
+      "demandsThisSeason": 5,
+      "infoEvents": 300,
+      "decisionEventsTotal": 76,
+      "validationsFailed": 0,
+      "violations": []
+    },
+    {
+      "season": 2042,
+      "seed": 17,
+      "champion": "SAC",
+      "seconds": 70.6,
+      "opening": {
+        "n": 451,
+        "mean": 76.8,
+        "n85Plus": 57,
+        "n90Plus": 10
+      },
+      "overTaxTeams": 5,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 502,
+      "saveMB": 7.42,
+      "phaseCounts": {
+        "contender": 5,
+        "competitive": 15,
+        "rebuilding": 10
+      },
+      "phaseSwitches": 9,
+      "phaseSwitchDetail": [
+        "ATL:competitive→rebuilding",
+        "BKN:competitive→contender",
+        "CHI:contender→competitive",
+        "CLE:rebuilding→competitive",
+        "MIL:contender→competitive",
+        "MIN:rebuilding→competitive",
+        "SAC:competitive→contender",
+        "SAS:contender→rebuilding",
+        "UTA:contender→competitive"
+      ],
+      "phaseStats": {
+        "contender": {
+          "teams": 5,
+          "avgAge": 27.9,
+          "avgPayrollM": 613,
+          "avgPayrollPctCap": 125.9,
+          "overTaxTeams": 3
+        },
+        "competitive": {
+          "teams": 15,
+          "avgAge": 27.2,
+          "avgPayrollM": 501.2,
+          "avgPayrollPctCap": 102.9,
+          "overTaxTeams": 2
+        },
+        "rebuilding": {
+          "teams": 10,
+          "avgAge": 25.2,
+          "avgPayrollM": 518.8,
+          "avgPayrollPctCap": 106.5,
+          "overTaxTeams": 0
+        }
+      },
+      "aiTrades": 4,
+      "aiProposalsToPlayer": 4,
+      "salaryCapM": 487,
+      "taxLineM": 591.7,
+      "coreWatchCount": 7,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 5,
+      "coreDetail": [
+        {
+          "playerId": "SAS-victor-wembanyama",
+          "teamId": "SAS",
+          "overall": 85,
+          "age": 38,
+          "phase": "rebuilding",
+          "rank": 1,
+          "morale": 80,
+          "outcome": "retired",
+          "reason": "退休",
+          "returned": "",
+          "nowTeamId": null,
+          "logs": [
+            "sellFailed:到期前賣出未成交（評估 0 組包裹，皆未過既有交易門檻）",
+            "sellFailed:到期前賣出未成交（評估 0 組包裹，皆未過既有交易門檻）"
+          ]
+        },
+        {
+          "playerId": "p-draft-2027-jordan-smith-jr",
+          "teamId": "NOP",
+          "overall": 85,
+          "age": 34,
+          "phase": "competitive",
+          "rank": 1,
+          "morale": 70,
+          "outcome": "retained",
+          "reason": "休賽期續約／留隊",
+          "returned": "",
+          "nowTeamId": "NOP",
+          "logs": [
+            "skippedAge:34 歲衰退風險高，不提前續約"
+          ]
+        },
+        {
+          "playerId": "p-draft-2028-gen-5",
+          "teamId": "CHA",
+          "overall": 89,
+          "age": 32,
+          "phase": "competitive",
+          "rank": 1,
+          "morale": 70,
+          "outcome": "retained",
+          "reason": "休賽期續約／留隊",
+          "returned": "",
+          "nowTeamId": "CHA",
+          "logs": [
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $101,187,268，球隊薪資空間僅 $-79,282,351（薪資帽 $486,992,000，已計入 cap hold 與死錢））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $101,187,268，球隊薪資空間僅 $-79,282,351（薪資帽 $486,992,000，已計入 cap hold 與死錢））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $100,175,396，球隊薪資空間僅 $-79,282,351（薪資帽 $486,992,000，已計入 cap hold 與死錢））"
+          ]
+        },
+        {
+          "playerId": "p-draft-2032-gen-13",
+          "teamId": "PHX",
+          "overall": 86,
+          "age": 29,
+          "phase": "rebuilding",
+          "rank": 3,
+          "morale": 70,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "PHX",
+          "logs": [
+            "extended:提前續約 3 年、均薪約 $94,276,768"
+          ]
+        },
+        {
+          "playerId": "p-draft-2033-gen-11",
+          "teamId": "MEM",
+          "overall": 85,
+          "age": 29,
+          "phase": "rebuilding",
+          "rank": 3,
+          "morale": 70,
+          "outcome": "retired",
+          "reason": "退休",
+          "returned": "",
+          "nowTeamId": null,
+          "logs": [
+            "extended:提前續約 3 年、均薪約 $92,347,970"
+          ]
+        },
+        {
+          "playerId": "p-draft-2033-gen-50",
+          "teamId": "BOS",
+          "overall": 86,
+          "age": 29,
+          "phase": "rebuilding",
+          "rank": 1,
+          "morale": 70,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "BOS",
+          "logs": [
+            "extended:提前續約 3 年、均薪約 $87,708,647"
+          ]
+        },
+        {
+          "playerId": "p-draft-2039-gen-7",
+          "teamId": "PHI",
+          "overall": 86,
+          "age": 21,
+          "phase": "rebuilding",
+          "rank": 1,
+          "morale": 70,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "PHI",
+          "logs": [
+            "extended:提前續約 3 年、均薪約 $91,666,203"
+          ]
+        }
+      ],
+      "coreLetGo": [],
+      "coreExtensionAttempted": 7,
+      "coreExtensionSigned": 4,
+      "structureViolationsOpening": 0,
+      "structureViolationsAfterOffseason": 0,
+      "structureViolationDetail": [],
+      "demandsThisSeason": 2,
+      "infoEvents": 300,
+      "decisionEventsTotal": 82,
+      "validationsFailed": 0,
+      "violations": []
+    },
+    {
+      "season": 2043,
+      "seed": 18,
+      "champion": "TOR",
+      "seconds": 90.1,
+      "opening": {
+        "n": 451,
+        "mean": 77.1,
+        "n85Plus": 55,
+        "n90Plus": 9
+      },
+      "overTaxTeams": 4,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 512,
+      "saveMB": 7.67,
+      "phaseCounts": {
+        "contender": 4,
+        "competitive": 15,
+        "rebuilding": 11
+      },
+      "phaseSwitches": 4,
+      "phaseSwitchDetail": [
+        "DAL:contender→competitive",
+        "LAC:contender→competitive",
+        "POR:competitive→contender",
+        "UTA:competitive→rebuilding"
+      ],
+      "phaseStats": {
+        "contender": {
+          "teams": 4,
+          "avgAge": 27.9,
+          "avgPayrollM": 574.8,
+          "avgPayrollPctCap": 110.3,
+          "overTaxTeams": 1
+        },
+        "competitive": {
+          "teams": 15,
+          "avgAge": 27.3,
+          "avgPayrollM": 560.7,
+          "avgPayrollPctCap": 107.6,
+          "overTaxTeams": 3
+        },
+        "rebuilding": {
+          "teams": 11,
+          "avgAge": 25,
+          "avgPayrollM": 547.8,
+          "avgPayrollPctCap": 105.1,
+          "overTaxTeams": 0
+        }
+      },
+      "aiTrades": 4,
+      "aiProposalsToPlayer": 4,
+      "salaryCapM": 521.1,
+      "taxLineM": 633.1,
+      "coreWatchCount": 3,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 3,
+      "coreDetail": [
+        {
+          "playerId": "p-draft-2030-gen-3",
+          "teamId": "NOP",
+          "overall": 88,
+          "age": 32,
+          "phase": "competitive",
+          "rank": 1,
+          "morale": 70,
+          "outcome": "retained",
+          "reason": "休賽期續約／留隊",
+          "returned": "",
+          "nowTeamId": "NOP",
+          "logs": [
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $65,917,924，球隊薪資空間僅 $41,431,652（薪資帽 $521,081,000，已計入 cap hold 與死錢））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $65,917,924，球隊薪資空間僅 $41,431,652（薪資帽 $521,081,000，已計入 cap hold 與死錢））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $65,917,924，球隊薪資空間僅 $41,431,652（薪資帽 $521,081,000，已計入 cap hold 與死錢））"
+          ]
+        },
+        {
+          "playerId": "p-draft-2033-gen-9",
+          "teamId": "MIA",
+          "overall": 90,
+          "age": 29,
+          "phase": "rebuilding",
+          "rank": 1,
+          "morale": 70,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "MIA",
+          "logs": [
+            "extended:提前續約 3 年、均薪約 $149,413,676"
+          ]
+        },
+        {
+          "playerId": "p-draft-2040-gen-5",
+          "teamId": "MIN",
+          "overall": 89,
+          "age": 22,
+          "phase": "competitive",
+          "rank": 1,
+          "morale": 70,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "MIN",
+          "logs": [
+            "extended:提前續約 4 年、均薪約 $127,872,068"
+          ]
+        }
+      ],
+      "coreLetGo": [],
+      "coreExtensionAttempted": 5,
+      "coreExtensionSigned": 2,
+      "structureViolationsOpening": 0,
+      "structureViolationsAfterOffseason": 0,
+      "structureViolationDetail": [],
+      "demandsThisSeason": 5,
+      "infoEvents": 300,
+      "decisionEventsTotal": 89,
+      "validationsFailed": 0,
+      "violations": []
+    },
+    {
+      "season": 2044,
+      "seed": 19,
+      "champion": "DAL",
+      "seconds": 95.6,
+      "opening": {
+        "n": 451,
+        "mean": 77.1,
+        "n85Plus": 60,
+        "n90Plus": 9
+      },
+      "overTaxTeams": 4,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 521,
+      "saveMB": 7.94,
+      "phaseCounts": {
+        "contender": 5,
+        "competitive": 12,
+        "rebuilding": 13
+      },
+      "phaseSwitches": 7,
+      "phaseSwitchDetail": [
+        "BKN:contender→competitive",
+        "ORL:competitive→contender",
+        "TOR:contender→competitive",
+        "WAS:competitive→rebuilding",
+        "DAL:competitive→contender",
+        "GSW:competitive→rebuilding",
+        "LAC:competitive→contender"
+      ],
+      "phaseStats": {
+        "contender": {
+          "teams": 5,
+          "avgAge": 28.4,
+          "avgPayrollM": 683.2,
+          "avgPayrollPctCap": 122.5,
+          "overTaxTeams": 3
+        },
+        "competitive": {
+          "teams": 12,
+          "avgAge": 27.1,
+          "avgPayrollM": 595.4,
+          "avgPayrollPctCap": 106.8,
+          "overTaxTeams": 1
+        },
+        "rebuilding": {
+          "teams": 13,
+          "avgAge": 25.3,
+          "avgPayrollM": 549.2,
+          "avgPayrollPctCap": 98.5,
+          "overTaxTeams": 0
+        }
+      },
+      "aiTrades": 5,
+      "aiProposalsToPlayer": 4,
+      "salaryCapM": 557.6,
+      "taxLineM": 677.4,
+      "coreWatchCount": 6,
+      "coreLetGoCount": 1,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 5,
+      "coreDetail": [
+        {
+          "playerId": "p-draft-2030-gen-13",
+          "teamId": "NOP",
+          "overall": 86,
+          "age": 33,
+          "phase": "competitive",
+          "rank": 1,
+          "morale": 70,
+          "outcome": "retained",
+          "reason": "休賽期續約／留隊",
+          "returned": "",
+          "nowTeamId": "NOP",
+          "logs": [
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $59,131,169，球隊薪資空間僅 $-52,234,781（薪資帽 $557,557,000，已計入 cap hold 與死錢））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $59,131,169，球隊薪資空間僅 $-52,234,781（薪資帽 $557,557,000，已計入 cap hold 與死錢））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $69,380,571，球隊薪資空間僅 $-52,234,781（薪資帽 $557,557,000，已計入 cap hold 與死錢））"
+          ]
+        },
+        {
+          "playerId": "p-draft-2032-gen-16",
+          "teamId": "UTA",
+          "overall": 86,
+          "age": 30,
+          "phase": "rebuilding",
+          "rank": 1,
+          "morale": 70,
+          "outcome": "freeDeparture",
+          "reason": "重建賣出未成交後自由離隊（到期前賣出未成交（評估 3 組包裹，皆未過既有交易門檻））",
+          "returned": "無（白白離開）",
+          "nowTeamId": "TOR",
+          "logs": [
+            "sellFailed:到期前賣出未成交（評估 3 組包裹，皆未過既有交易門檻）",
+            "sellFailed:到期前賣出未成交（評估 3 組包裹，皆未過既有交易門檻）"
+          ]
+        },
+        {
+          "playerId": "p-draft-2034-gen-5",
+          "teamId": "MEM",
+          "overall": 88,
+          "age": 29,
+          "phase": "rebuilding",
+          "rank": 2,
+          "morale": 70,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "MEM",
+          "logs": [
+            "extended:提前續約 3 年、均薪約 $78,993,146"
+          ]
+        },
+        {
+          "playerId": "p-draft-2041-gen-2",
+          "teamId": "MIA",
+          "overall": 86,
+          "age": 22,
+          "phase": "rebuilding",
+          "rank": 2,
+          "morale": 70,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "MIA",
+          "logs": [
+            "extended:提前續約 3 年、均薪約 $99,885,088"
+          ]
+        },
+        {
+          "playerId": "p-draft-2041-gen-5",
+          "teamId": "NOP",
+          "overall": 85,
+          "age": 22,
+          "phase": "competitive",
+          "rank": 3,
+          "morale": 70,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "NOP",
+          "logs": [
+            "extended:提前續約 4 年、均薪約 $115,216,924"
+          ]
+        },
+        {
+          "playerId": "p-draft-2041-gen-13",
+          "teamId": "ATL",
+          "overall": 85,
+          "age": 22,
+          "phase": "rebuilding",
+          "rank": 2,
+          "morale": 70,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "ATL",
+          "logs": [
+            "extended:提前續約 3 年、均薪約 $112,365,020"
+          ]
+        }
+      ],
+      "coreLetGo": [
+        "p-draft-2032-gen-16(UTA,86,30歲,rebuilding,隊內第1)"
+      ],
+      "coreExtensionAttempted": 7,
+      "coreExtensionSigned": 4,
+      "structureViolationsOpening": 0,
+      "structureViolationsAfterOffseason": 0,
+      "structureViolationDetail": [],
+      "demandsThisSeason": 2,
+      "infoEvents": 300,
+      "decisionEventsTotal": 95,
+      "validationsFailed": 0,
+      "violations": []
+    },
+    {
+      "season": 2045,
+      "seed": 20,
+      "champion": "MIN",
+      "seconds": 98,
+      "opening": {
+        "n": 451,
+        "mean": 77,
+        "n85Plus": 60,
+        "n90Plus": 8
+      },
+      "overTaxTeams": 8,
+      "belowFloorTeams": 0,
+      "shortfallUsd": 0,
+      "population": 521,
+      "saveMB": 8.2,
+      "phaseCounts": {
+        "contender": 6,
+        "competitive": 13,
+        "rebuilding": 11
+      },
+      "phaseSwitches": 5,
+      "phaseSwitchDetail": [
+        "ATL:rebuilding→competitive",
+        "MIL:competitive→contender",
+        "PHI:rebuilding→competitive",
+        "DAL:contender→competitive",
+        "NOP:competitive→contender"
+      ],
+      "phaseStats": {
+        "contender": {
+          "teams": 6,
+          "avgAge": 28,
+          "avgPayrollM": 629.7,
+          "avgPayrollPctCap": 105.5,
+          "overTaxTeams": 2
+        },
+        "competitive": {
+          "teams": 13,
+          "avgAge": 27.8,
+          "avgPayrollM": 675.1,
+          "avgPayrollPctCap": 113.2,
+          "overTaxTeams": 5
+        },
+        "rebuilding": {
+          "teams": 11,
+          "avgAge": 24.4,
+          "avgPayrollM": 611.4,
+          "avgPayrollPctCap": 102.5,
+          "overTaxTeams": 1
+        }
+      },
+      "aiTrades": 5,
+      "aiProposalsToPlayer": 4,
+      "salaryCapM": 596.6,
+      "taxLineM": 724.9,
+      "coreWatchCount": 3,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 3,
+      "coreDetail": [
+        {
+          "playerId": "p-draft-2032-gen-16",
+          "teamId": "TOR",
+          "overall": 85,
+          "age": 31,
+          "phase": "competitive",
+          "rank": 1,
+          "morale": 70,
+          "outcome": "retained",
+          "reason": "休賽期續約／留隊",
+          "returned": "",
+          "nowTeamId": "TOR",
+          "logs": [
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $62,520,756，球隊薪資空間僅 $-76,624,910（薪資帽 $596,586,000，已計入 cap hold 與死錢））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $62,520,756，球隊薪資空間僅 $-76,624,910（薪資帽 $596,586,000，已計入 cap hold 與死錢））",
+            "rejected:續約被拒：報價不符合薪資規則，無法成交（薪資空間不足：首年年薪 $62,520,756，球隊薪資空間僅 $-76,624,910（薪資帽 $596,586,000，已計入 cap hold 與死錢））"
+          ]
+        },
+        {
+          "playerId": "p-draft-2034-gen-4",
+          "teamId": "PHX",
+          "overall": 88,
+          "age": 29,
+          "phase": "rebuilding",
+          "rank": 2,
+          "morale": 70,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "PHX",
+          "logs": [
+            "extended:提前續約 3 年、均薪約 $116,963,009"
+          ]
+        },
+        {
+          "playerId": "p-draft-2042-gen-13",
+          "teamId": "OKC",
+          "overall": 88,
+          "age": 21,
+          "phase": "rebuilding",
+          "rank": 2,
+          "morale": 70,
+          "outcome": "extended",
+          "reason": "提前續約留隊",
+          "returned": "",
+          "nowTeamId": "OKC",
+          "logs": [
+            "extended:提前續約 3 年、均薪約 $149,146,500"
+          ]
+        }
+      ],
+      "coreLetGo": [],
+      "coreExtensionAttempted": 5,
+      "coreExtensionSigned": 2,
+      "structureViolationsOpening": 0,
+      "structureViolationsAfterOffseason": 0,
+      "structureViolationDetail": [],
+      "demandsThisSeason": 9,
+      "infoEvents": 300,
+      "decisionEventsTotal": 100,
+      "validationsFailed": 0,
+      "violations": []
+    }
+  ],
+  "aggregate": {
+    "meanOvrPerSeason": [
+      77.9,
+      77.9,
+      78,
+      78.1,
+      78.3,
+      78.1,
+      78.2,
+      78.1,
+      77.7,
+      77.4,
+      77,
+      77,
+      77,
+      76.8,
+      76.9,
+      76.7,
+      76.8,
+      77.1,
+      77.1,
+      77
+    ],
+    "n85PlusPerSeason": [
+      58,
+      63,
+      66,
+      69,
+      69,
+      69,
+      70,
+      74,
+      76,
+      72,
+      68,
+      58,
+      60,
+      58,
+      63,
+      62,
+      57,
+      55,
+      60,
+      60
+    ],
+    "n90PlusPerSeason": [
+      25,
+      29,
+      27,
+      28,
+      31,
+      31,
+      29,
+      30,
+      29,
+      29,
+      24,
+      20,
+      18,
+      16,
+      17,
+      14,
+      10,
+      9,
+      9,
+      8
+    ],
+    "overTaxPerSeason": [
+      14,
+      15,
+      13,
+      14,
+      12,
+      14,
+      15,
+      16,
+      11,
+      5,
+      4,
+      6,
+      7,
+      5,
+      8,
+      7,
+      5,
+      4,
+      4,
+      8
+    ],
+    "avgOverTaxTeams": 9.4,
+    "shortfallTotalUsd": 0,
+    "saveMBPerSeason": [
+      {
+        "season": 2026,
+        "saveMB": 2.27
+      },
+      {
+        "season": 2027,
+        "saveMB": 2.94
+      },
+      {
+        "season": 2028,
+        "saveMB": 3.62
+      },
+      {
+        "season": 2029,
+        "saveMB": 4.18
+      },
+      {
+        "season": 2030,
+        "saveMB": 4.5
+      },
+      {
+        "season": 2031,
+        "saveMB": 4.77
+      },
+      {
+        "season": 2032,
+        "saveMB": 4.99
+      },
+      {
+        "season": 2033,
+        "saveMB": 5.23
+      },
+      {
+        "season": 2034,
+        "saveMB": 5.47
+      },
+      {
+        "season": 2035,
+        "saveMB": 5.69
+      },
+      {
+        "season": 2036,
+        "saveMB": 5.93
+      },
+      {
+        "season": 2037,
+        "saveMB": 6.15
+      },
+      {
+        "season": 2038,
+        "saveMB": 6.38
+      },
+      {
+        "season": 2039,
+        "saveMB": 6.63
+      },
+      {
+        "season": 2040,
+        "saveMB": 6.88
+      },
+      {
+        "season": 2041,
+        "saveMB": 7.16
+      },
+      {
+        "season": 2042,
+        "saveMB": 7.42
+      },
+      {
+        "season": 2043,
+        "saveMB": 7.67
+      },
+      {
+        "season": 2044,
+        "saveMB": 7.94
+      },
+      {
+        "season": 2045,
+        "saveMB": 8.2
+      }
+    ],
+    "phaseCountsPerSeason": [
+      {
+        "season": 2026,
+        "contender": 5,
+        "competitive": 23,
+        "rebuilding": 2,
+        "switches": 0
+      },
+      {
+        "season": 2027,
+        "contender": 7,
+        "competitive": 14,
+        "rebuilding": 9,
+        "switches": 11
+      },
+      {
+        "season": 2028,
+        "contender": 10,
+        "competitive": 8,
+        "rebuilding": 12,
+        "switches": 8
+      },
+      {
+        "season": 2029,
+        "contender": 10,
+        "competitive": 9,
+        "rebuilding": 11,
+        "switches": 5
+      },
+      {
+        "season": 2030,
+        "contender": 15,
+        "competitive": 6,
+        "rebuilding": 9,
+        "switches": 9
+      },
+      {
+        "season": 2031,
+        "contender": 12,
+        "competitive": 10,
+        "rebuilding": 8,
+        "switches": 8
+      },
+      {
+        "season": 2032,
+        "contender": 11,
+        "competitive": 11,
+        "rebuilding": 8,
+        "switches": 3
+      },
+      {
+        "season": 2033,
+        "contender": 9,
+        "competitive": 13,
+        "rebuilding": 8,
+        "switches": 4
+      },
+      {
+        "season": 2034,
+        "contender": 7,
+        "competitive": 14,
+        "rebuilding": 9,
+        "switches": 7
+      },
+      {
+        "season": 2035,
+        "contender": 11,
+        "competitive": 9,
+        "rebuilding": 10,
+        "switches": 7
+      },
+      {
+        "season": 2036,
+        "contender": 10,
+        "competitive": 11,
+        "rebuilding": 9,
+        "switches": 10
+      },
+      {
+        "season": 2037,
+        "contender": 9,
+        "competitive": 13,
+        "rebuilding": 8,
+        "switches": 6
+      },
+      {
+        "season": 2038,
+        "contender": 7,
+        "competitive": 15,
+        "rebuilding": 8,
+        "switches": 8
+      },
+      {
+        "season": 2039,
+        "contender": 5,
+        "competitive": 16,
+        "rebuilding": 9,
+        "switches": 4
+      },
+      {
+        "season": 2040,
+        "contender": 7,
+        "competitive": 12,
+        "rebuilding": 11,
+        "switches": 5
+      },
+      {
+        "season": 2041,
+        "contender": 7,
+        "competitive": 13,
+        "rebuilding": 10,
+        "switches": 3
+      },
+      {
+        "season": 2042,
+        "contender": 5,
+        "competitive": 15,
+        "rebuilding": 10,
+        "switches": 9
+      },
+      {
+        "season": 2043,
+        "contender": 4,
+        "competitive": 15,
+        "rebuilding": 11,
+        "switches": 4
+      },
+      {
+        "season": 2044,
+        "contender": 5,
+        "competitive": 12,
+        "rebuilding": 13,
+        "switches": 7
+      },
+      {
+        "season": 2045,
+        "contender": 6,
+        "competitive": 13,
+        "rebuilding": 11,
+        "switches": 5
+      }
+    ],
+    "totalPhaseSwitches": 123,
+    "aiTradesPerSeason": [
+      27,
+      14,
+      12,
+      11,
+      18,
+      12,
+      8,
+      4,
+      1,
+      4,
+      4,
+      8,
+      6,
+      3,
+      4,
+      9,
+      4,
+      4,
+      5,
+      5
+    ],
+    "totalAiTrades": 163,
+    "aiProposalsPerSeason": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      2,
+      3,
+      4,
+      1,
+      1,
+      3,
+      2,
+      3,
+      1,
+      1,
+      3,
+      4,
+      4,
+      4,
+      4
+    ],
+    "totalAiProposals": 60,
+    "coreLetGoPerSeason": [
+      {
+        "season": 2026,
+        "letGo": 0,
+        "watch": 2
+      },
+      {
+        "season": 2027,
+        "letGo": 2,
+        "watch": 2
+      },
+      {
+        "season": 2028,
+        "letGo": 1,
+        "watch": 3
+      },
+      {
+        "season": 2029,
+        "letGo": 0,
+        "watch": 3
+      },
+      {
+        "season": 2030,
+        "letGo": 0,
+        "watch": 4
+      },
+      {
+        "season": 2031,
+        "letGo": 1,
+        "watch": 6
+      },
+      {
+        "season": 2032,
+        "letGo": 0,
+        "watch": 3
+      },
+      {
+        "season": 2033,
+        "letGo": 0,
+        "watch": 6
+      },
+      {
+        "season": 2034,
+        "letGo": 2,
+        "watch": 4
+      },
+      {
+        "season": 2035,
+        "letGo": 0,
+        "watch": 6
+      },
+      {
+        "season": 2036,
+        "letGo": 1,
+        "watch": 6
+      },
+      {
+        "season": 2037,
+        "letGo": 0,
+        "watch": 3
+      },
+      {
+        "season": 2038,
+        "letGo": 0,
+        "watch": 2
+      },
+      {
+        "season": 2039,
+        "letGo": 1,
+        "watch": 4
+      },
+      {
+        "season": 2040,
+        "letGo": 2,
+        "watch": 8
+      },
+      {
+        "season": 2041,
+        "letGo": 0,
+        "watch": 5
+      },
+      {
+        "season": 2042,
+        "letGo": 0,
+        "watch": 7
+      },
+      {
+        "season": 2043,
+        "letGo": 0,
+        "watch": 3
+      },
+      {
+        "season": 2044,
+        "letGo": 1,
+        "watch": 6
+      },
+      {
+        "season": 2045,
+        "letGo": 0,
+        "watch": 3
+      }
+    ],
+    "totalCoreLetGo": 11,
+    "totalCoreSold": 0,
+    "totalCoreRetained": 72,
+    "coreFreeDepartureRate": 12.8,
+    "phasePayrollPctCapLongRun": {
+      "contender": 121.3,
+      "competitive": 114.4,
+      "rebuilding": 108.2
+    },
+    "switchesPerSeason": [
+      0,
+      11,
+      8,
+      5,
+      9,
+      8,
+      3,
+      4,
+      7,
+      7,
+      10,
+      6,
+      8,
+      4,
+      5,
+      3,
+      9,
+      4,
+      7,
+      5
+    ],
+    "totalCoreWatch": 86,
+    "coreExtensionPerSeason": [
+      {
+        "season": 2026,
+        "attempted": 1,
+        "signed": 1
+      },
+      {
+        "season": 2027,
+        "attempted": 3,
+        "signed": 0
+      },
+      {
+        "season": 2028,
+        "attempted": 3,
+        "signed": 0
+      },
+      {
+        "season": 2029,
+        "attempted": 6,
+        "signed": 3
+      },
+      {
+        "season": 2030,
+        "attempted": 2,
+        "signed": 2
+      },
+      {
+        "season": 2031,
+        "attempted": 8,
+        "signed": 2
+      },
+      {
+        "season": 2032,
+        "attempted": 9,
+        "signed": 0
+      },
+      {
+        "season": 2033,
+        "attempted": 10,
+        "signed": 1
+      },
+      {
+        "season": 2034,
+        "attempted": 5,
+        "signed": 2
+      },
+      {
+        "season": 2035,
+        "attempted": 18,
+        "signed": 3
+      },
+      {
+        "season": 2036,
+        "attempted": 10,
+        "signed": 4
+      },
+      {
+        "season": 2037,
+        "attempted": 12,
+        "signed": 3
+      },
+      {
+        "season": 2038,
+        "attempted": 3,
+        "signed": 0
+      },
+      {
+        "season": 2039,
+        "attempted": 7,
+        "signed": 1
+      },
+      {
+        "season": 2040,
+        "attempted": 13,
+        "signed": 4
+      },
+      {
+        "season": 2041,
+        "attempted": 9,
+        "signed": 3
+      },
+      {
+        "season": 2042,
+        "attempted": 7,
+        "signed": 4
+      },
+      {
+        "season": 2043,
+        "attempted": 5,
+        "signed": 2
+      },
+      {
+        "season": 2044,
+        "attempted": 7,
+        "signed": 4
+      },
+      {
+        "season": 2045,
+        "attempted": 5,
+        "signed": 2
+      }
+    ],
+    "totalCoreExtensionSigned": 41,
+    "structureViolationsPerSeason": [
+      {
+        "season": 2026,
+        "opening": 0,
+        "afterOffseason": 0
+      },
+      {
+        "season": 2027,
+        "opening": 0,
+        "afterOffseason": 0
+      },
+      {
+        "season": 2028,
+        "opening": 0,
+        "afterOffseason": 0
+      },
+      {
+        "season": 2029,
+        "opening": 0,
+        "afterOffseason": 0
+      },
+      {
+        "season": 2030,
+        "opening": 0,
+        "afterOffseason": 0
+      },
+      {
+        "season": 2031,
+        "opening": 0,
+        "afterOffseason": 0
+      },
+      {
+        "season": 2032,
+        "opening": 0,
+        "afterOffseason": 0
+      },
+      {
+        "season": 2033,
+        "opening": 0,
+        "afterOffseason": 0
+      },
+      {
+        "season": 2034,
+        "opening": 0,
+        "afterOffseason": 0
+      },
+      {
+        "season": 2035,
+        "opening": 0,
+        "afterOffseason": 0
+      },
+      {
+        "season": 2036,
+        "opening": 0,
+        "afterOffseason": 0
+      },
+      {
+        "season": 2037,
+        "opening": 0,
+        "afterOffseason": 0
+      },
+      {
+        "season": 2038,
+        "opening": 0,
+        "afterOffseason": 0
+      },
+      {
+        "season": 2039,
+        "opening": 0,
+        "afterOffseason": 0
+      },
+      {
+        "season": 2040,
+        "opening": 0,
+        "afterOffseason": 0
+      },
+      {
+        "season": 2041,
+        "opening": 0,
+        "afterOffseason": 0
+      },
+      {
+        "season": 2042,
+        "opening": 0,
+        "afterOffseason": 0
+      },
+      {
+        "season": 2043,
+        "opening": 0,
+        "afterOffseason": 0
+      },
+      {
+        "season": 2044,
+        "opening": 0,
+        "afterOffseason": 0
+      },
+      {
+        "season": 2045,
+        "opening": 0,
+        "afterOffseason": 0
+      }
+    ],
+    "totalStructureViolations": 0,
+    "demandsPerSeason": [
+      0,
+      0,
+      3,
+      6,
+      3,
+      6,
+      5,
+      5,
+      6,
+      4,
+      0,
+      6,
+      2,
+      7,
+      3,
+      5,
+      2,
+      5,
+      2,
+      9
+    ],
+    "totalDemands": 79,
+    "totalViolations": 0
+  },
+  "targets": {
+    "meanOvrMin": 76.7,
+    "meanOvrMax": 78.3,
+    "n85PlusMin": 55,
+    "n85PlusMax": 76,
+    "n90PlusMin": 8,
+    "overTaxAvg": 9.4,
+    "shortfallTotalUsd": 0,
+    "structureViolationsTotal": 0,
+    "finalSaveMB": 8.2
+  }
+}

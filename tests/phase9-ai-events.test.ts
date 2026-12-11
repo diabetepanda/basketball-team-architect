@@ -189,7 +189,7 @@ test('行為差異：出價積極度／上限／老將年限／稅線門檻依�
   assert.ok(maxOfferVsExpected(mk('contender')) > maxOfferVsExpected(mk('rebuilding')));
   const veteran = mkPlayer('vet', null, { overall: 78, age: 34 });
   assert.equal(offerYearsFor(mk('rebuilding'), veteran, 4), 1, '重建隊不簽長約老將');
-  assert.equal(offerYearsFor(mk('contender'), veteran, 4), 4);
+  assert.equal(offerYearsFor(mk('contender'), veteran, 4), 3, '修正回合：爭冠隊老將至多 3 年');
   assert.ok(taxRenewalMinOverall(mk('contender')) < taxRenewalMinOverall(mk('competitive')),
     '爭冠隊願意進稅，續約門檻較低');
 });

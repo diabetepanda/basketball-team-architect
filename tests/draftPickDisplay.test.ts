@@ -153,15 +153,15 @@ test('normalizeDraftPickSource／draftPickSourceOf：舊存檔缺欄位預設 es
 
 // ------------------------------------------------------------------ 版本設定
 
-test('VERSION／PHASE：階段文字唯一來源為「階段 9」', () => {
+test('VERSION／PHASE：階段文字唯一來源為「階段 9 修正回合」', () => {
   assert.equal(VERSION.phase, '階段 9');
   assert.equal(VERSION.phaseNumber, 9);
-  // 階段 9：round 為空字串、label 為「階段 9」顯示一致；
+  // 階段 9 修正回合：round 為「修正回合」、label 為「階段 9 修正回合」；
   // 舊斷言（階段 8 修正回合）為階段 8 的寫法。
-  assert.equal(VERSION.round, '');
-  assert.equal(VERSION.label, '階段 9');
+  assert.equal(VERSION.round, '修正回合');
+  assert.equal(VERSION.label, '階段 9 修正回合');
   assert.equal(PHASE, '階段 9');
-  assert.equal(phaseLabel(), '階段 9');
+  assert.equal(phaseLabel(), '階段 9 修正回合');
   assert.equal(phaseLabel(), VERSION.label);
   // 不得再是舊的階段 6 文字
   assert.ok(!VERSION.label.includes('階段 6'), VERSION.label);

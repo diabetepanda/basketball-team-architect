@@ -693,6 +693,9 @@ export interface InfoEvent {
   date: string; /** YYYY-MM-DD */
   season: number;
   teamId: string | null;
+  /** 涉入的全部球隊（交易雙方等；階段 9 修正回合新增，舊存檔缺失時
+   * 由 teamId 補齊，篩選以 teamId 或 teamIds 任一命中為準）。 */
+  teamIds?: string[];
   playerId: string | null;
   title: string;
   detail: string;
@@ -724,6 +727,11 @@ export interface CoreExtensionRecord {
   season: number;
   date: string;
   ok: boolean;
+  /** 修正回合：extended／rejected／skippedAge／skippedAsking／skippedMorale／
+   * sold（重建賣出換資產）／sellFailed；舊存檔缺失視為 extended/rejected。 */
+  action?: string;
+  /** 賣出換回內容或跳過原因（繁體中文，校準明細用）。 */
+  detail?: string;
 }
 
 // ------------------------------------------------------------------ 比賽 / 賽季

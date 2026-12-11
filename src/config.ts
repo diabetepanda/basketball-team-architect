@@ -15,10 +15,10 @@
 export const VERSION = {
   phase: '階段 9',
   phaseNumber: 9,
-  round: '',
+  round: '修正回合',
   /** 介面顯示用的完整階段文字，例：「階段 5 修正回合」。 */
-  label: '階段 9',
-  baseCommit: 'd3b53c1',
+  label: '階段 9 修正回合',
+  baseCommit: '68ad77e',
   updated: '2026-12-11',
 } as const;
 
@@ -1812,9 +1812,22 @@ export const BALANCE = {
     classification: {
       contenderThreshold: 10,
       rebuildingThreshold: -4,
-      hysteresisMargin: 2.5,
-      bigSwingContenderScore: 13,
-      bigSwingRebuildingScore: -10,
+      /** 遲滯（修正回合加大 2.5→5.0）：離開爭冠須跌破 5、離開重建須升破 1；
+       * 競爭隊進入兩端另加 entryMargin（進爭冠須 ≥14、進重建須 ≤−8），
+       * 避免門檻邊緣來回跳（階段 9 首版 10 季切換 99 次）。 */
+      hysteresisMargin: 5.0,
+      entryMargin: 4.0,
+      /** 大幅變化直接跨兩級的門檻（修正回合拉遠 13/−10→16/−13）。 */
+      bigSwingContenderScore: 16,
+      bigSwingRebuildingScore: -13,
+      /** 最短維持時間：定位自 phaseSinceSeason 起至少維持 minPhaseSeasons 季
+       * 才可再切換（phaseSinceSeason < currentSeason 才放行；bigSwing 且在
+       * 切換窗口內可提前）。開局 force 不受限。 */
+      minPhaseSeasons: 1,
+      /** 切換窗口：休賽期／季前（offseason 等階段）隨時可切；例行賽中只在
+       * 交易截止日前 switchWindowDaysBeforeDeadline 天內可切，其餘時間
+       * 只更新分數／原因、定位維持。 */
+      switchWindowDaysBeforeDeadline: 45,
       /** 有戰績（≥20 場）時：(勝率−0.5)×recordWeight。50 勝約 +9.9、35 勝約 −6.6。 */
       recordWeight: 90,
       recordMinGames: 20,
@@ -1890,29 +1903,34 @@ export const BALANCE = {
       /** 自由球員出價積極度：首年出價目標＝要價×offerAskingMult（有空間時；
        * 仍受下方期望薪資上限與頂薪、可用空間夾取）。爭冠願意小幅溢價搶人，
        * 重建不溢價（清空間優先）；底線溢價路徑（守最低薪資線）不受此乘數影響。 */
-      offerAskingMultByPhase: { contender: 1.05, competitive: 1.0, rebuilding: 0.98 } as Record<string, number>,
+      offerAskingMultByPhase: { contender: 1.07, competitive: 1.02, rebuilding: 0.93 } as Record<string, number>,
       offerAskingMultByPersonality: {
         conservative: 0.98, aggressive: 1.03, youthFirst: 1.0, veteranFirst: 1.0, balanced: 1.0,
       } as Record<string, number>,
       /** 出價上限（防爛合約）：首年不得超過期望薪資×maxOfferVsExpected
        * （底線溢價 1 年約除外，見 offseason 說明；Bird 續約按要價、要價本身
        * 已由 extensionDemand 夾在頂薪內）。個性再微調 ±personalityOfferCapAdj。 */
-      maxOfferVsExpectedByPhase: { contender: 1.12, competitive: 1.08, rebuilding: 1.05 } as Record<string, number>,
+      maxOfferVsExpectedByPhase: { contender: 1.15, competitive: 1.10, rebuilding: 0.99 } as Record<string, number>,
       personalityOfferCapAdj: {
         conservative: -0.02, aggressive: 0.02, youthFirst: 0, veteranFirst: 0, balanced: 0,
       } as Record<string, number>,
-      /** 重建隊不簽長約老將：年齡 ≥ rebuildingVeteranAge 者合約年限上限。 */
-      rebuildingVeteranAge: 32,
+      /** 合約年限上限依定位／年齡（修正回合收緊，見 offerYearsFor）。 */
+      rebuildingVeteranAge: 29,
       rebuildingVeteranMaxYears: 1,
-      competitiveVeteranMaxYears: 3,
-      /** 超稅隊續約門檻（Overall）：爭冠隊願意進稅留中段核心（82+），
-       * 競爭／重建維持階段 7 的 85（BALANCE.salary.taxAwareRenewalMinOverall）。
-       * 2026-12-11 校準調參：首跑爭冠門檻 7 使半個聯盟成爭冠隊、超稅
-       * 13–17 隊（phase8b 平均 10.1）；改門檻 10／稅線 83 後超稅均 11.1 隊、
-       * 均值 76.4–78.0、90+ 最低 22、補發 $0.05M。曾再試重建門檻 −5.5＋
-       * 爭冠溢價 1.03＋重建 90+ 核心續約不設年齡上限，實測超稅均 12.4 隊、
-       * 90+ 最低 17 更差，故退回本組參數（單鏈 10 季變異大，見設計文件）。 */
-      taxRenewalMinOverallByPhase: { contender: 83, competitive: 85, rebuilding: 85 } as Record<string, number>,
+      competitiveVeteranMaxYears: 2,
+      /** 修正回合：重建隊中生代（≥27 歲）長約上限 2 年、爭冠隊老將（≥32 歲）
+       * 上限 3 年、競爭隊 30 歲以上上限 2 年——重建清長期大合約、累積彈性。 */
+      rebuildingMidAge: 27,
+      rebuildingMidMaxYears: 2,
+      contenderVeteranAge: 32,
+      contenderVeteranMaxYears: 3,
+      competitiveMidAge: 30,
+      /** 超稅隊續約門檻（Overall）：爭冠隊願意進稅留中段核心，
+       * 重建隊門檻最高（清薪資）。修正回合調參：83/85/85→81/83/87，
+       * 且爭冠／競爭 85+ 核心不受此門檻擋下（核心保留優先，見設計文件 §10）。
+       * 階段 9 首版紀錄：定位門檻 10／稅線 83 時超稅均 11.1 隊但後期掉到
+       * 2 隊（薪資佔帽比下滑，見 §10.1 診斷）。 */
+      taxRenewalMinOverallByPhase: { contender: 81, competitive: 83, rebuilding: 87 } as Record<string, number>,
       /** 休賽期出價目標排序的位置缺口加權（Overall 點數）：該位置前二平均
        * Overall 查表（與 valuation.needByTop2Avg 同區間精神，幅度較小）。
        * 只改「先對誰出價」的順序，不改出價金額。 */
@@ -1936,6 +1954,26 @@ export const BALANCE = {
       coreExtensionMinOverall: 85,
       coreExtensionTopN: 3,
       rebuildingCoreExtensionMaxAge: 30,
+      /** 核心保留（修正回合，見 offseason.aiExtendCorePlayers／tradeFlow 賣出）：
+       * 爭冠／競爭隊到期核心優先提前續約（門檻依定位放寬至隊內前 3 人），
+       * 例外：年齡衰退風險高（≥coreDeclineAge 且 Overall < coreDeclineMinOverall）、
+       * 要價遠超市場價值（askingAvg > 期望薪資×coreMaxAskingVsExpected）、
+       * 球員士氣過低不願留（morale < coreMinMorale）。重建隊老核心不續約，
+       * 改在到期前主動交易換年輕球員／選秀權（走既有 AI 交易門檻）。
+       * 續約失敗可重試（間隔 coreExtensionRetryDays 天、每季最多次數上限）。 */
+      coreExtensionMinOverallByPhase: { contender: 83, competitive: 84, rebuilding: 85 } as Record<string, number>,
+      coreDeclineAge: 34,
+      coreDeclineMinOverall: 88,
+      coreMaxAskingVsExpected: 1.18,
+      coreMinMorale: 30,
+      coreExtensionMaxAttemptsPerSeason: 3,
+      coreExtensionRetryDays: 28,
+      /** 重建賣出到期核心：Overall ≥ sellCoreMinOverall、合約最後一季、
+       * 年齡 ≥ sellCoreMinAge（或續約被拒／跳過者）列入賣出清單；
+       * 每位核心每季最多評估 sellCoreMaxEvaluations 組包裹。 */
+      sellCoreMinOverall: 83,
+      sellCoreMinAge: 28,
+      sellCoreMaxEvaluations: 30,
     },
     /** AI 主動向玩家提案頻率（階段 9 收斂至此；tradeAi 既有鍵保留相容）：
      * 全聯盟每季最多 maxPerSeason 次、兩次間隔至少 minIntervalDays 天、
@@ -1971,6 +2009,9 @@ export const BALANCE = {
     minutesDemandMinOverall: 78,
     minutesDemandGap: 10,
     minutesDemandConsecutiveChecks: 2,
+    /** 上場時間檢查間隔：決策事件改為每日刷新後，連續檢查以至少間隔
+     * 本天數計一次（維持原「連續兩個每月檢查點」的時間尺度）。 */
+    minutesDemandCheckIntervalDays: 28,
     /** 首頁儀表板最近重要事件筆數。 */
     dashboardRecentCount: 8,
   },

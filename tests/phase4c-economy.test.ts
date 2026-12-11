@@ -156,7 +156,10 @@ describe('階段 4c：底線溢價——低於底線的球隊能以真實薪資�
     const offer = (state.offers[fa.id] ?? []).find((o) => o.teamId === 'T3');
     assert.ok(offer, 'T3 應對自由球員出價');
     assert.equal(offer.exception, 'capSpace', '應以空間報價');
-    assert.equal(offer.annualSalaries[0], asking, `已達底線者首年應恰為要價 $${asking}（不溢價），實際 $${offer.annualSalaries[0]}`);
+    // 階段 9 修正回合：競爭隊出價積極度 ×1.02（定位行為差別），
+    // 已達底線者不走底線溢價、首年＝要價×競爭隊積極度。
+    const expected = Math.round(asking * BALANCE.ai.behavior.offerAskingMultByPhase.competitive!);
+    assert.equal(offer.annualSalaries[0], expected, `已達底線者首年應為要價×1.02＝$${expected}（不走底線溢價），實際 $${offer.annualSalaries[0]}`);
   });
 
   it('溢價能讓重建隊在競價中贏過爭冠隊（薪水項拉開爭冠權重差距）', () => {

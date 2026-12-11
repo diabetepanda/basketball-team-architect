@@ -86,7 +86,10 @@ describe('階段 6b：底線溢價加碼——缺口分攤', () => {
     aiTeamsMakeOffers(state, league, createRng(2));
     const offer = (state.offers[fa.id] ?? []).find((o) => o.teamId === 'T3');
     assert.ok(offer, 'T3 應對自由球員出價');
-    assert.equal(offer.annualSalaries[0], asking, `已達底線應按要價開價 $${asking}，實際 $${offer.annualSalaries[0]}`);
+    // 階段 9 修正回合：競爭隊出價積極度 ×1.02，已達底線者不加碼、
+    // 首年＝要價×競爭隊積極度。
+    const expected = Math.round(asking * BALANCE.ai.behavior.offerAskingMultByPhase.competitive!);
+    assert.equal(offer.annualSalaries[0], expected, `已達底線應按要價×1.02 開價 $${expected}，實際 $${offer.annualSalaries[0]}`);
   });
 });
 

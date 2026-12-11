@@ -92,7 +92,7 @@ import { rookieOptionDue, aiDecideRookieOption, applyRookieOptionPickup, process
 import { runOffseasonStaff } from './staff.ts';
 import { fireCoachIfNeeded, updateChemistryMonthly, updateMoraleMonthly } from './morale.ts';
 import {
-  classifyTeamDynamic, freeAgentTargetScore, isCoreExtensionCandidate,
+  classifyTeamDynamic, coreRetentionSkip, freeAgentTargetScore, isCoreExtensionCandidate,
   maxOfferVsExpected, missingStructurePositions, offerAskingMult,
   offerYearsFor, syncTeamPhases, taxRenewalMinOverall,
 } from './aiBehavior.ts';
@@ -398,14 +398,20 @@ export function processExpiringContracts(
     // 階段 9：爭冠隊願意進稅留中段核心（超稅續約門檻 82，見 BALANCE.ai.behavior）；
     // 競爭／重建維持 85。重建隊球星年齡線仍以 isStar（85）認定，不放寬。
     const taxStar = seasonEndOverall >= taxRenewalMinOverall(teamObj);
+    // 修正回合：爭冠／競爭隊核心（季末 Overall ≥85）優先續約、不受稅線
+    // 門檻擋下（願意進稅留核心）；稅線門檻只擋中段球員。重建隊維持
+    // 年齡線（老核心應已在到期前賣出換資產，見 tradeFlow 賣出流程）。
+    const isCoreStar = isStar && position !== 'rebuilding';
     const tryRenew =
       player.overall >= 78 &&
       (position !== 'rebuilding' ||
         player.age < (isStar ? BALANCE.salary.rebuildingStarRenewalMaxAge : 28)) &&
-      !(teamOverTax && !taxStar);
+      !(teamOverTax && !taxStar && !isCoreStar);
     if (tryRenew) {
-      const rights = contractBirdRights(contract, player);
-      const exception: ExceptionKind = rights !== 'none' ? (rights === 'full' ? 'bird' : rights === 'early' ? 'earlyBird' : 'nonBird') : 'capSpace';
+      // 例外以 yearsInTeam 等級為準（同 aiExtendCorePlayers 說明）。
+      const exception: ExceptionKind = player.yearsInTeam >= 3 ? 'bird'
+        : player.yearsInTeam === 2 ? 'earlyBird'
+          : player.yearsInTeam === 1 ? 'nonBird' : 'capSpace';
       const ask = extensionDemand(league, player).askingAvg;
       const yearsWant = offerYearsFor(teamObj, player, expectedYears(player));
       // 階段 4c：年薪曲線用固定加薪 Math.floor(首年 × 5%)——舊版
@@ -415,7 +421,12 @@ export function processExpiringContracts(
       // 漏網）。舊要價 $31.2M 恰為整數未觸發，新校準要價 $48,003,651 才暴露。
       const step = Math.floor(ask * BALANCE.salary.maxRaiseNonBird);
       const salaries = Array.from({ length: yearsWant }, (_, i) => ask + step * i);
-      const ext = negotiateExtension(league, player.id, { years: yearsWant, annualSalaries: salaries, exception });
+      let ext = negotiateExtension(league, player.id, { years: yearsWant, annualSalaries: salaries, exception });
+      // 修正回合：例外不合用（Early/Non-Bird 上限不足等）時改走 capSpace
+      // 再試一次，避免核心因例外選擇錯誤白白流失。
+      if (!ext.accepted && exception !== 'capSpace' && exception !== 'bird') {
+        ext = negotiateExtension(league, player.id, { years: yearsWant, annualSalaries: salaries, exception: 'capSpace' });
+      }
       if (ext.accepted) {
         result.decisions.push({ playerId: player.id, teamId, action: 'reSign', detail: `續約 ${yearsWant} 年、均薪 $${ask.toLocaleString('en-US')}` });
         continue;
@@ -676,8 +687,10 @@ export function aiTeamsMakeOffers(
       // 走下面的空間／中產階梯（超稅隊實質只剩縮水中產，球員多半不接受、
       // 轉由有空間的球隊按要價簽走），與 processExpiringContracts 的續約
       // 門檻同一條線。玩家隊不受限（本函式本就不替玩家隊出價）。
+      // 修正回合：爭冠／競爭隊 85+ 核心不受稅線 Bird 門檻擋下。
       const overTaxNoBirdRenewal =
-        overTax && player.overall < taxRenewalMinOverall(team);
+        overTax && player.overall < taxRenewalMinOverall(team)
+        && !(team.phase !== 'rebuilding' && player.overall >= 85);
       if (entry.prevTeamId === team.id && !overTaxNoBirdRenewal) {
         const rights = contractBirdRights(findContract(league, player.id) ?? null, player);
         if (rights !== 'none') {
@@ -920,6 +933,8 @@ export function runFreeAgency(
   // runFreeAgency 會因 phase 已 closed 而立即跳出（daysRun=0、remaining>0），
   // 舊版公式會把已完成的狀態覆寫回 false，步驟顯示倒退回「進行中」。
   state.freeAgencyDone = state.freeAgencyDone || remaining === 0 || daysRun >= maxDays;
+  // 修正回合：市場簽約／續約當天同步進資訊事件列表（不等每月檢查點）。
+  syncInfoEventsFromLeague(league);
   return { daysRun, signed: Object.values(fa.players).filter((e) => e.decided).length, remaining, stoppedForUserDecision };
 }
 
@@ -940,31 +955,81 @@ export interface CoreExtensionResult {
  * 同一球員同一季只嘗試一次（coreExtensionLog 冪等，避免談判破裂冷卻
  * 被每月重複觸發）。玩家隊不自動續約（玩家自己決定，決策事件會提醒）。
  */
+/** 續約例外選擇（修正回合）：以 yearsInTeam 推斷的 Bird 等級為準
+ * （與 salary.validateOffer 的判定一致）；合約上攜帶的 birdRights
+ * 可能高於在隊年數（交易帶入），照合約選例外會被驗證擋下、
+ * 核心白白流失。 */
+function extensionExceptionFor(player: Player): ExceptionKind {
+  if (player.yearsInTeam >= 3) return 'bird';
+  if (player.yearsInTeam === 2) return 'earlyBird';
+  if (player.yearsInTeam === 1) return 'nonBird';
+  return 'capSpace';
+}
+
 export function aiExtendCorePlayers(league: League, date: string): CoreExtensionResult {
   ensureEventState(league);
-  syncTeamPhases(league);
+  syncTeamPhases(league, { date });
   const result: CoreExtensionResult = { attempted: 0, signed: [] };
   const log = league.coreExtensionLog!;
+  const B = BALANCE.ai.behavior;
   for (const team of league.teams) {
     if (team.id === league.userTeamId) continue;
     for (const player of teamPlayers(league, team.id)) {
       if (!isCoreExtensionCandidate(league, team, player)) continue;
-      if (log.some((e) => e.playerId === player.id && e.season === league.currentSeason)) continue;
-      const contract = findContract(league, player.id)!;
+      const seasonLog = log.filter(
+        (e) => e.playerId === player.id && e.season === league.currentSeason,
+      );
+      if (seasonLog.some((e) => e.ok)) continue;
       const demand = extensionDemand(league, player);
-      const years = offerYearsFor(team, player, demand.askingYears);
-      const ask = Math.round(demand.askingAvg);
+      const expected = expectedSalary(player, league.currentSeason + 1);
+      const skip = coreRetentionSkip(team, player, expected > 0 ? demand.askingAvg / expected : 1);
+      if (skip) {
+        // 例外原因只記一次（校準明細用），不反覆嘗試。
+        if (!seasonLog.some((e) => e.action === skip)) {
+          log.push({
+            playerId: player.id, teamId: team.id, season: league.currentSeason,
+            date, ok: false, action: skip,
+            detail: skip === 'skippedAge'
+              ? `${player.age} 歲衰退風險高，不提前續約`
+              : skip === 'skippedAsking'
+                ? `要價遠超市場價值（要價／期望薪資 ${(demand.askingAvg / Math.max(1, expected)).toFixed(2)}），不提前續約`
+                : `士氣 ${Math.round(player.morale ?? 0)} 過低，球員不願留隊`,
+          });
+        }
+        continue;
+      }
+      // 失敗可重試：每季最多次數、兩次間隔至少 coreExtensionRetryDays 天
+      // （例外不合用／空間不足可能因交易而改變；談判冷卻 7 天亦在此間隔內）。
+      const attempts = seasonLog.filter((e) => e.action === 'extended' || e.action === 'rejected'
+        || e.action == null);
+      if (attempts.length >= B.coreExtensionMaxAttemptsPerSeason) continue;
+      const lastAttempt = attempts[attempts.length - 1];
+      if (lastAttempt && date < addDays(lastAttempt.date, B.coreExtensionRetryDays)) continue;
+      const contract = findContract(league, player.id)!;
+      void contract;
+      // 提前續約年限下限：重建年輕核心簽 3 年（基石）、其餘至少 2 年；
+      // 1 年延長在換季後又變到期合約，等於沒續（修正回合實測教訓）。
+      const years = team.phase === 'rebuilding'
+        ? Math.min(demand.askingYears, 3)
+        : Math.max(2, offerYearsFor(team, player, demand.askingYears));
+      // 爭冠／競爭隊小幅溢價均薪，確保達到要價（要價隨士氣／戰績浮動）。
+      const premium = team.phase === 'contender' ? 1.03 : team.phase === 'competitive' ? 1.01 : 1.0;
+      const ask = Math.round(demand.askingAvg * premium);
       const step = Math.floor(ask * BALANCE.salary.maxRaiseNonBird);
       const salaries = Array.from({ length: years }, (_, i) => ask + step * i);
-      const rights = contractBirdRights(contract, player);
-      const exception: ExceptionKind = rights !== 'none'
-        ? (rights === 'full' ? 'bird' : rights === 'early' ? 'earlyBird' : 'nonBird')
-        : 'capSpace';
+      const exception = extensionExceptionFor(player);
       result.attempted += 1;
-      const ext = negotiateExtension(league, player.id, { years, annualSalaries: salaries, exception });
+      let ext = negotiateExtension(league, player.id, { years, annualSalaries: salaries, exception });
+      if (!ext.accepted && exception !== 'capSpace' && exception !== 'bird') {
+        ext = negotiateExtension(league, player.id, { years, annualSalaries: salaries, exception: 'capSpace' });
+      }
       log.push({
         playerId: player.id, teamId: team.id, season: league.currentSeason,
         date, ok: ext.accepted,
+        action: ext.accepted ? 'extended' : 'rejected',
+        detail: ext.accepted
+          ? `提前續約 ${years} 年、均薪約 $${ask.toLocaleString('en-US')}`
+          : `續約被拒：${ext.decisionReason.text}（${ext.violations[0] ?? ''}）`,
       });
       if (ext.accepted) {
         result.signed.push({ teamId: team.id, playerId: player.id, years, askingAvg: ask });
