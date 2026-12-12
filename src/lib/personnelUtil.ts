@@ -541,8 +541,37 @@ export function satisfactionOf(player: Player): number {
   return 70;
 }
 
+// 階段 9B 修正回合效能：球員／合約索引快取（WeakMap，依陣列參照＋長度失效）。
+// league.players 隨季數累積退休球員（20 季後約 2000 人），findPlayer／
+// teamPlayers／findContract 的線性掃描在自由市場逐日競價與 AI 交易估價中
+// 被呼叫數百萬次，是休賽期逐年變慢的主因之一。索引只加速查找、不改結果：
+// 回傳同一物件參照，teamPlayers 維持 league.players 原順序（以序號排序）。
+// 失效條件：陣列參照改變或長度改變即重建；球員物件本身原地修改不影響索引
+// （id 不變）。合約可能原地替換（negotiation 以同索引換新合約），故合約
+// 快取另驗證該索引處仍是同一物件，否則重建。
+interface PlayerIndex {
+  ref: Player[];
+  len: number;
+  byId: Map<string, { player: Player; ordinal: number }>;
+}
+const playerIndexes = new WeakMap<League, PlayerIndex>();
+
+function playerIndexOf(league: League): PlayerIndex {
+  const cached = playerIndexes.get(league);
+  if (cached && cached.ref === league.players && cached.len === league.players.length) {
+    return cached;
+  }
+  const byId = new Map<string, { player: Player; ordinal: number }>();
+  league.players.forEach((player, ordinal) => {
+    if (!byId.has(player.id)) byId.set(player.id, { player, ordinal });
+  });
+  const index: PlayerIndex = { ref: league.players, len: league.players.length, byId };
+  playerIndexes.set(league, index);
+  return index;
+}
+
 export function findPlayer(league: League, playerId: string): Player | undefined {
-  return league.players.find((p) => p.id === playerId);
+  return playerIndexOf(league).byId.get(playerId)?.player;
 }
 
 export function findTeam(league: League, teamId: string): Team | undefined {
@@ -567,15 +596,51 @@ export function lastSeasonWinPct(league: League, teamId: string): number {
   return 0.5;
 }
 
+interface ContractIndex {
+  ref: Contract[];
+  len: number;
+  byPlayerId: Map<string, { contract: Contract; index: number }>;
+}
+const contractIndexes = new WeakMap<League, ContractIndex>();
+
 export function findContract(league: League, playerId: string): Contract | undefined {
-  return (league.contracts ?? []).find((c) => c.playerId === playerId);
+  const contracts = league.contracts ?? [];
+  let cached = contractIndexes.get(league);
+  if (!cached || cached.ref !== contracts || cached.len !== contracts.length) {
+    const byPlayerId = new Map<string, { contract: Contract; index: number }>();
+    contracts.forEach((contract, index) => {
+      if (!byPlayerId.has(contract.playerId)) byPlayerId.set(contract.playerId, { contract, index });
+    });
+    cached = { ref: contracts, len: contracts.length, byPlayerId };
+    contractIndexes.set(league, cached);
+  }
+  const hit = cached.byPlayerId.get(playerId);
+  // 查無即無合約：合約新增走 push（長度變）或 filter 重assign（參照變），
+  // 原地替換只發生在同一球員的既有索引（negotiation），不會讓無合約者
+  // 在參照與長度不變下憑空多出一張合約。
+  if (!hit) return undefined;
+  if (contracts[hit.index] !== hit.contract) {
+    // 原地替換合約物件：重建後再查。
+    contractIndexes.delete(league);
+    return findContract(league, playerId);
+  }
+  return hit.contract;
 }
 
 export function teamPlayers(league: League, teamId: string): Player[] {
   const team = findTeam(league, teamId);
   if (!team) return [];
-  const ids = new Set(team.rosterIds);
-  return league.players.filter((p) => ids.has(p.id));
+  const index = playerIndexOf(league);
+  const seen = new Set<string>();
+  const entries: Array<{ player: Player; ordinal: number }> = [];
+  for (const id of team.rosterIds) {
+    if (seen.has(id)) continue;
+    seen.add(id);
+    const hit = index.byId.get(id);
+    if (hit) entries.push(hit);
+  }
+  entries.sort((a, b) => a.ordinal - b.ordinal);
+  return entries.map((e) => e.player);
 }
 
 /**

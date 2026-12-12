@@ -425,9 +425,9 @@ export interface TrimTeamResult {
 
 /**
  * 單隊裁員到例行賽上限（階段 5 修正回合）：
- * 標準名單 >15 人時，依「死錢最少、價值最低」順序裁員
- * （剩餘保障薪資少者先、同死錢 Overall 低者先、同 Overall 年薪高者先，
- * 與 offseason.trimRostersToRegularLimit 原有順序一致），走讓渡名單。
+ * 標準名單 >15 人時，依「非核心先裁、不跌破最低薪資線先裁、死錢最少、
+ * 價值最低」順序裁員（核心 Overall ≥78 最後裁；其餘剩餘保障薪資少者先、
+ * 同死錢 Overall 低者先、同 Overall 年薪高者先），走讓渡名單。
  * 供 trade.applyTrade（交易後自動裁員）、offseason.trimRostersToRegularLimit、
  * offseason.enforceOpeningDayRosters（開季強制裁員）共用。
  * 注意：本函式只裁員、不結算讓渡；呼叫端須在適當時機以
@@ -440,17 +440,38 @@ export function trimTeamToRegularLimits(
   date: string,
 ): TrimTeamResult {
   const waived: TrimTeamResult['waived'] = [];
-  const pickCut = (candidates: Player[]): { player: Player; guaranteed: number; salary: number } | undefined =>
-    candidates
+  // 階段 9B 修正回合第二輪：裁員順序加兩道保護——
+  // (1) 核心球員（Overall ≥78，同 AI 續約門檻）最後才裁：舊版只看剩餘保障，
+  //     未執行選項年的大約保障＝$0，87 分球星（年薪 $51.1M）反而排在
+  //     訓練營替補前面被裁，球隊薪資瞬間崩跌、低於最低薪資線 $44.5M
+  //     只能補發（2029 開季 LAL 實測：21 人裁到 15 人，裁掉里夫斯／
+  //     凱斯勒／葛萊姆斯等 5 張 $0 保障大約）。
+  // (2) 最低薪資線保護：裁掉某人會使總薪資跌破底線、且有其他不跌破的
+  //     人選時，先裁不跌破者（裁員後薪資變化＝年薪 − 當年死錢認列）。
+  // 其餘順序維持舊版：剩餘保障少者先、同保障 Overall 低者先。
+  const pickCut = (candidates: Player[]): { player: Player; guaranteed: number; salary: number } | undefined => {
+    const floorInfo = payrollBelowFloor(league, team.id);
+    return candidates
       .map((p) => {
         const contract = findContract(league, p.id);
+        const guaranteed = contract ? remainingGuaranteedSalary(contract, date, league.currentSeason) : 0;
+        const salary = contract ? contractCurrentSalary(contract) : 0;
+        const deadPerYear = contract && guaranteed > 0
+          ? Math.floor(guaranteed / Math.max(1, guaranteedYearsRemaining(contract, date, league.currentSeason)))
+          : 0;
+        const payrollDrop = salary - deadPerYear;
         return {
           player: p,
-          guaranteed: contract ? remainingGuaranteedSalary(contract, date, league.currentSeason) : 0,
-          salary: contract ? contractCurrentSalary(contract) : 0,
+          guaranteed,
+          salary,
+          core: p.overall >= 78 ? 1 : 0,
+          breachesFloor: !floorInfo.below && floorInfo.payroll - payrollDrop < floorInfo.floor ? 1 : 0,
         };
       })
-      .sort((a, b) => a.guaranteed - b.guaranteed || a.player.overall - b.player.overall || b.salary - a.salary)[0];
+      .sort((a, b) => a.core - b.core || a.breachesFloor - b.breachesFloor
+        || a.guaranteed - b.guaranteed || a.player.overall - b.player.overall
+        || b.salary - a.salary)[0];
+  };
   while (standardCountOf(team) > BALANCE.salary.rosterMaxRegular) {
     const cut = pickCut(
       teamPlayers(league, team.id),

@@ -30,7 +30,7 @@ import type { DraftPick, DraftPickProtection, League, Player, Position, Team } f
 import { expectedSalary } from './freeAgency.ts';
 import { injuryHistoryDiscount } from './injuries.ts';
 import { playerCurrentSalary, playerYearsRemaining } from './salary.ts';
-import { contractCurrentSalary, findContract } from './personnelUtil.ts';
+import { contractCurrentSalary, findContract, teamPlayers } from './personnelUtil.ts';
 import { pickPreferenceMult, tradePreferenceExtra } from './aiBehavior.ts';
 
 // ------------------------------------------------------------------ 型別
@@ -218,8 +218,10 @@ export function positionNeedMultiplier(
   team: Team,
   league: League,
 ): number {
-  const roster = league.players.filter(
-    (p) => p.teamId === team.id && p.id !== player.id
+  // 效能（階段 9B 修正回合）：走 teamPlayers 索引而非掃全聯盟球員
+  // （含累積退休者）；名單內球員與 teamId 指向本隊者一致，結果不變。
+  const roster = teamPlayers(league, team.id).filter(
+    (p) => p.id !== player.id
       && (p.position === player.position || p.secondaryPositions?.includes(player.position)),
   );
   const positions = [player.position, ...(player.secondaryPositions ?? [])];
@@ -306,8 +308,7 @@ export function valuePlayer(player: Player, league: League, ctx: TradeContext = 
 /** 隊內前 8 人平均 Overall（選秀順位推算的戰力 proxy；與 sim.teamStrength 的
  * 投籃＋防守複合不同，此處只須排戰力順序，用 Overall 平均已足夠且不依賴模擬模組）。 */
 function rosterStrength(league: League, teamId: string): number {
-  const roster = league.players
-    .filter((p) => p.teamId === teamId)
+  const roster = teamPlayers(league, teamId)
     .map((p) => p.overall)
     .sort((a, b) => b - a)
     .slice(0, 8);
@@ -324,18 +325,23 @@ function rosterStrength(league: League, teamId: string): number {
 export function expectedPickSlot(league: League, teamId: string): number {
   const teams = league.teams;
   const played = teams.some((t) => (t.wins + t.losses) > 0);
+  // 效能（階段 9B 修正回合）：戰力／勝率各隊只算一次再排序——舊版在排序
+  // 比較器內重算 rosterStrength（每次掃全聯盟球員），是 AI 交易估價最熱
+  // 的路徑且隨退休球員累積逐年變慢。預計算值與舊版逐項相同，排序結果不變。
+  const strength = new Map(teams.map((t) => [t.id, rosterStrength(league, t.id)]));
+  const pct = new Map(teams.map((t) => [t.id, t.wins / Math.max(1, t.wins + t.losses)]));
   const ranked = [...teams].sort((a, b) => {
     if (played) {
-      const pctA = a.wins / Math.max(1, a.wins + a.losses);
-      const pctB = b.wins / Math.max(1, b.wins + b.losses);
+      const pctA = pct.get(a.id)!;
+      const pctB = pct.get(b.id)!;
       if (pctA !== pctB) return pctA - pctB;
     } else {
-      const sA = rosterStrength(league, a.id);
-      const sB = rosterStrength(league, b.id);
+      const sA = strength.get(a.id)!;
+      const sB = strength.get(b.id)!;
       if (sA !== sB) return sA - sB;
     }
-    const sA = rosterStrength(league, a.id);
-    const sB = rosterStrength(league, b.id);
+    const sA = strength.get(a.id)!;
+    const sB = strength.get(b.id)!;
     if (sA !== sB) return sA - sB;
     return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
   });

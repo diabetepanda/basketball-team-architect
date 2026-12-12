@@ -44,14 +44,15 @@ import {
   recordPersonnelMove, standardCountOf, syncPlayerContractSnapshot, teamPlayers,
   yearsOfService,
 } from './personnelUtil.ts';
-import { applyOffseasonGrowth, applyPlayerGrowth } from './growth.ts';
+import { applyOffseasonGrowth, applyPlayerGrowth, syncTargetMinutesFromRotation } from './growth.ts';
 import { processRetirements } from './retirement.ts';
 import {
   autoSetTraining, autoTrainingFocusFor, autoTrainingIntensityFor,
 } from './training.ts';
 import {
   STAFF_ROLES, STAFF_ROLE_ZH, STAFF_SKILL_KEYS, ageStaff, aiStaffDecisions, fireStaff,
-  gradeScore, hireStaff, lockScoutSnapshot, refreshStaffMarket,
+  expiredStaffOfTeam, gradeScore, hireStaff, lockScoutSnapshot, refreshStaffMarket,
+  releaseExpiredStaff,
   staffByRole, staffCapRemaining, staffOfTeam, teamStaffPayroll,
   teamStaffView,
 } from './staff.ts';
@@ -93,8 +94,9 @@ import { extensionDemand } from './negotiation.ts';
 import { defaultRotation, validateTargetMinutes, type RotationPlan } from './rotation.ts';
 import {
   applyAutoTacticsToAiTeams, autoTacticsForTeam, setTeamTactics,
-  tacticsFit, tacticsStyleOf,
+  tacticsFit, tacticsStyleOf, tacticsStyleZh,
 } from './tactics.ts';
+import { playoffResultZh } from './history.ts';
 import { canSimulate, simulateGame } from './sim.ts';
 import { applyGameInjuries } from './injuries.ts';
 import { syncTeamPhases } from './aiBehavior.ts';
@@ -413,6 +415,11 @@ function buildReview(league: League, completedSeason: number): NonNullable<Guide
     type: b.type,
     playerId: b.winnerPlayerId ?? b.candidates[0]?.playerId ?? null,
     teamId: b.winnerTeamId ?? null,
+    coachId: b.winnerCoachId ?? b.candidates[0]?.coachId ?? null,
+    // 舊存檔票選單無 coachName：由 staff 以 coachId 回查名字。
+    coachName: b.winnerCoachName ?? b.candidates[0]?.coachName
+      ?? (league.staff ?? []).find((s) => s.id === (b.winnerCoachId ?? b.candidates[0]?.coachId))?.name
+      ?? null,
   }));
   const lines: string[] = [];
   if (champion) {
@@ -429,8 +436,12 @@ function buildReview(league: League, completedSeason: number): NonNullable<Guide
     const p = findPlayer(league, mvp.playerId);
     lines.push(`年度 MVP：${p ? displayName(p) : mvp.playerId}`);
   }
+  const coy = awards.find((a) => a.type === 'CoachOfYear');
+  if (coy?.coachName) {
+    lines.push(`年度最佳教練：${coy.coachName}${coy.teamId ? `（${coy.teamId}）` : ''}`);
+  }
   if (userRec) {
-    lines.push(`你的球隊 ${league.userTeamId}：${userRec.wins} 勝 ${userRec.losses} 敗，季後賽結果 ${userRec.playoffResult}`);
+    lines.push(`你的球隊 ${league.userTeamId}：${userRec.wins} 勝 ${userRec.losses} 敗，季後賽結果：${playoffResultZh(userRec.playoffResult)}`);
   }
   return {
     championTeamId: champion,
@@ -686,6 +697,18 @@ function settleStaff(league: League): void {
     const aging = ageStaff(league, rng);
     promoted = aging.promoted;
     demoted = aging.demoted;
+    // 到期職員（合約剩 0 年）不得繼續留任：AI 球隊自動續約 2 年
+    // （年薪不變、職員薪資上限不因此改變）；玩家隊留待本關逐一決定
+    // 續約或放走（pendingRequirements 擋關，見 guidedResolveExpiredStaff）。
+    let aiRenewedExpired = 0;
+    for (const team of league.teams) {
+      if (team.id === league.userTeamId) continue;
+      for (const member of expiredStaffOfTeam(league, team.id)) {
+        member.contractYearsRemaining = 2;
+        aiRenewedExpired += 1;
+      }
+    }
+    rec.aiRenewedExpiredStaff = aiRenewedExpired;
     const firedCoaches = fireCoachIfNeeded(league, rng);
     for (const fc of firedCoaches) {
       if (fc.teamId === league.userTeamId) {
@@ -704,6 +727,7 @@ function settleStaff(league: League): void {
   }
   g.staff = {
     marketCount: market, aiFired, aiHired, promoted, demoted,
+    aiRenewedExpired: typeof rec.aiRenewedExpiredStaff === 'number' ? rec.aiRenewedExpiredStaff : 0,
     poachOffers: [], userActions: [],
   };
   generateStaffPoachOffer(league);
@@ -717,6 +741,11 @@ export interface GuidedStaffView {
   userStaff: ReturnType<typeof teamStaffView>;
   market: Array<{ id: string; name: string; role: StaffRole; roleZh: string; salary: number; grade: string; age: number }>;
   poachOffers: NonNullable<GuidedOffseasonState['staff']>['poachOffers'];
+  /** 合約到期（剩 0 年）待玩家決定續約或放走的自家職員。 */
+  expiringStaff: Array<{
+    id: string; name: string; role: StaffRole; roleZh: string;
+    salary: number; contractYearsRemaining: number; expired: true;
+  }>;
 }
 
 export function guidedStaffView(league: League): GuidedStaffView {
@@ -730,7 +759,33 @@ export function guidedStaffView(league: League): GuidedStaffView {
       age: s.age,
     })),
     poachOffers: structuredClone(g.staff?.poachOffers ?? []),
+    expiringStaff: expiredStaffOfTeam(league, league.userTeamId).map((s) => ({
+      id: s.id, name: s.name, role: s.role, roleZh: STAFF_ROLE_ZH[s.role],
+      salary: s.salary, contractYearsRemaining: s.contractYearsRemaining, expired: true as const,
+    })),
   };
+}
+
+/**
+ * 玩家決定合約到期職員：續約（延長年限，年薪不變或依 guidedExtendStaff
+ * 規則調整）或放走（合約自然結束、不付買斷、回市場）。
+ */
+export function guidedResolveExpiredStaff(
+  league: League, staffId: string, renew: boolean, years = 2,
+): { ok: boolean; violations: string[]; detail: string } {
+  const g = requireGuidedState(league);
+  const staff = expiredStaffOfTeam(league, league.userTeamId).find((s) => s.id === staffId);
+  if (!staff) {
+    return { ok: false, violations: [`${staffId} 不是合約到期的自家職員`], detail: '' };
+  }
+  if (renew) return guidedExtendStaff(league, staffId, { years });
+  const r = releaseExpiredStaff(league, league.userTeamId, staffId);
+  if (!r.ok) return { ok: false, violations: r.violations, detail: '' };
+  const detail = `合約到期放走${STAFF_ROLE_ZH[staff.role]} ${staff.name}（不付買斷）`;
+  g.staff?.userActions.push(detail);
+  recordGuidedHistory(league, 'staff', 'expiredRelease', detail);
+  syncGuidedWeakMaps(league);
+  return { ok: true, violations: [], detail };
 }
 
 /** 職員續約：延長年限／調整年薪（遵守職員薪資上限與加薪上限）。 */
@@ -921,49 +976,114 @@ function generateDraftTradeOffers(league: League): void {
   if (!state) return;
   const rng = nextGuidedRng(league, 'draft-trade-offers');
   if (!rng.chance(BALANCE.guided.draftTradeOfferChance)) return;
-  const userSlots = state.slots.filter((s) => s.holderTeamId === league.userTeamId && !s.forfeited && s.pickId);
-  if (userSlots.length === 0) return;
-  const userFirst = userSlots.find((s) => s.round === 1) ?? userSlots[0]!;
-  // AI 以較前順位換玩家較後順位＋未來次輪（玩家往上換）；逐一驗證合法性。
-  const aiSlots = state.slots
-    .filter((s) => s.holderTeamId !== league.userTeamId && !s.forfeited && s.pickId
-      && s.pick < userFirst.pick && s.round === 1)
-    .sort((a, b) => b.pick - a.pick);
-  const userFutureSecond = (league.draftPicks ?? [])
-    .filter((p) => p.currentTeamId === league.userTeamId && p.status === 'held'
-      && p.round === 2 && p.season > g.seasonYear)
-    .sort((a, b) => a.season - b.season)[0];
-  let made = 0;
-  for (const aiSlot of aiSlots) {
-    if (made >= BALANCE.guided.draftTradeOfferMax) break;
-    const proposal: TradeProposal = {
-      fromTeamId: aiSlot.holderTeamId,
-      toTeamId: league.userTeamId,
-      fromPlayers: [], toPlayers: [],
-      fromPicks: [aiSlot.pickId!],
-      toPicks: userFutureSecond ? [userFirst.pickId!, userFutureSecond.id] : [userFirst.pickId!],
-    };
+  // 階段 9B 修正回合：舊版只試「AI 較前首輪換玩家首輪＋玩家未來次輪」
+  // 一種形狀，且未先篩可交易選秀權（有條件持有者 tradeable=false，
+  // validateTrade 必擋）——20 季提案恆為 0。新版多形狀逐一嘗試，
+  // 只用 held 且 tradeable 的選秀權，每屆至多 draftTradeOfferMax 筆。
+  const pickById = new Map((league.draftPicks ?? []).map((p) => [p.id, p]));
+  const slotTradeable = (s: (typeof state.slots)[number]): boolean => {
+    if (!s.pickId || s.forfeited) return false;
+    const pick = pickById.get(s.pickId);
+    return !!pick && pick.status === 'held' && pick.tradeable !== false
+      && pick.currentTeamId === s.holderTeamId;
+  };
+  const userSlots = state.slots.filter(
+    (s) => s.holderTeamId === league.userTeamId && slotTradeable(s));
+  const futureSecondOf = (teamId: string) => (league.draftPicks ?? [])
+    .filter((p) => p.currentTeamId === teamId && p.status === 'held'
+      && p.tradeable !== false && p.round === 2 && p.season > g.seasonYear)
+    .sort((a, b) => a.season - b.season || (a.id < b.id ? -1 : 1))[0];
+  const userFutureSecond = futureSecondOf(league.userTeamId);
+  const candidates: Array<{ proposal: TradeProposal; explanation: string }> = [];
+  // 形狀 D：玩家當屆無順位時，AI 以當屆次輪後段順位換玩家未來次輪籤。
+  if (userSlots.length === 0 && userFutureSecond) {
+    for (const aiSlot of state.slots.filter(
+      (s) => s.holderTeamId !== league.userTeamId && s.round === 2
+        && s.pick >= 40 && slotTradeable(s))) {
+      candidates.push({
+        proposal: {
+          fromTeamId: aiSlot.holderTeamId, toTeamId: league.userTeamId,
+          fromPlayers: [], toPlayers: [],
+          fromPicks: [aiSlot.pickId!],
+          toPicks: [userFutureSecond.id],
+        },
+        explanation: `${aiSlot.holderTeamId} 提議以第 ${aiSlot.pick} 順位交換你的`
+          + `${userFutureSecond.season} 年次輪籤`,
+      });
+    }
+  }
+  for (const userSlot of userSlots) {
+    const aiSlots = state.slots.filter(
+      (s) => s.holderTeamId !== league.userTeamId && s.round === userSlot.round
+        && slotTradeable(s));
+    // 形狀 A：AI 較前順位換玩家較後順位＋玩家未來次輪（玩家往上換）。
+    for (const aiSlot of aiSlots.filter((s) => s.pick < userSlot.pick)
+      .sort((a, b) => b.pick - a.pick)) {
+      candidates.push({
+        proposal: {
+          fromTeamId: aiSlot.holderTeamId, toTeamId: league.userTeamId,
+          fromPlayers: [], toPlayers: [],
+          fromPicks: [aiSlot.pickId!],
+          toPicks: userFutureSecond
+            ? [userSlot.pickId!, userFutureSecond.id] : [userSlot.pickId!],
+        },
+        explanation: `${aiSlot.holderTeamId} 提議以第 ${aiSlot.pick} 順位交換你的第 ${userSlot.pick} 順位`
+          + (userFutureSecond ? `＋${userFutureSecond.season} 年次輪籤` : ''),
+      });
+    }
+    // 形狀 B：AI 較後順位＋AI 未來次輪換玩家較前順位（玩家往下換補籤）。
+    for (const aiSlot of aiSlots.filter((s) => s.pick > userSlot.pick)
+      .sort((a, b) => a.pick - b.pick)) {
+      const aiFutureSecond = futureSecondOf(aiSlot.holderTeamId);
+      if (!aiFutureSecond && aiSlot.pick - userSlot.pick > 3) continue;
+      candidates.push({
+        proposal: {
+          fromTeamId: aiSlot.holderTeamId, toTeamId: league.userTeamId,
+          fromPlayers: [], toPlayers: [],
+          fromPicks: aiFutureSecond
+            ? [aiSlot.pickId!, aiFutureSecond.id] : [aiSlot.pickId!],
+          toPicks: [userSlot.pickId!],
+        },
+        explanation: `${aiSlot.holderTeamId} 提議以第 ${aiSlot.pick} 順位`
+          + (aiFutureSecond ? `＋${aiFutureSecond.season} 年次輪籤` : '')
+          + `交換你的第 ${userSlot.pick} 順位`,
+      });
+    }
+  }
+  // 確定性洗牌後逐一驗證，取前 draftTradeOfferMax 筆合法提案
+  // （同隊至多一筆、同一玩家順位至多被一筆提案涉及）。
+  const shuffled = candidates
+    .map((c) => ({ c, key: rng.next() }))
+    .sort((a, b) => a.key - b.key)
+    .map((x) => x.c);
+  const usedTeams = new Set<string>();
+  const usedUserPicks = new Set<string>();
+  for (const { proposal, explanation } of shuffled) {
+    if (g.draft.tradeOffers.length >= BALANCE.guided.draftTradeOfferMax) break;
+    if (usedTeams.has(proposal.fromTeamId)) continue;
+    if ((proposal.toPicks ?? []).some((id) => usedUserPicks.has(id))) continue;
+    // 第二筆提案機率減半，避免每屆都洗版（參考頻率每屆 0–3 次）。
+    if (g.draft.tradeOffers.length >= 1 && !rng.chance(0.5)) continue;
     const check = validateTrade(league, proposal, league.season.currentDate);
     if (!check.ok) continue;
     const offer = {
-      id: `draft-trade:${g.seasonYear}:${aiSlot.holderTeamId}:${aiSlot.pick}-for-${userFirst.pick}`,
-      fromTeamId: aiSlot.holderTeamId,
+      id: `draft-trade:${g.seasonYear}:${proposal.fromTeamId}:${(proposal.fromPicks ?? []).join('+')}-for-${(proposal.toPicks ?? []).join('+')}`,
+      fromTeamId: proposal.fromTeamId,
       proposal: structuredClone(proposal),
-      explanation: `${aiSlot.holderTeamId} 提議以第 ${aiSlot.pick} 順位交換你的第 ${userFirst.pick} 順位`
-        + (userFutureSecond ? `＋${userFutureSecond.season} 年次輪籤` : ''),
+      explanation,
       status: 'pending' as const,
     };
     g.draft.tradeOffers.push(offer);
+    usedTeams.add(proposal.fromTeamId);
+    for (const id of proposal.toPicks ?? []) usedUserPicks.add(id);
     addGuidedNotification(league, {
       id: `notif:${offer.id}`,
       kind: 'draftTradeOffer',
       date: league.season.currentDate,
-      title: `${aiSlot.holderTeamId} 提出選秀順位交易`,
-      detail: offer.explanation,
-      playerId: null, teamId: aiSlot.holderTeamId,
+      title: `${proposal.fromTeamId} 提出選秀順位交易`,
+      detail: explanation,
+      playerId: null, teamId: proposal.fromTeamId,
     });
-    made += 1;
-    break; // 每屆至多一筆主動提案，避免洗版（上限參數為硬上限）
   }
 }
 
@@ -1229,7 +1349,13 @@ function maybeFinalizeDraft(league: League, autoUserSecondRound = false): void {
   // 一年成長、聯盟均值逐年下滑（階段 9B 校準後段崩落根因）。此處對當屆新秀
   // 補跑同一次成長（冪等旗標 settled.rookieGrowth，讀檔不重抽），
   // 訓練設定比照 autoSetTraining（AI 隊自動、玩家隊保留手動）。
+  // 階段 9B 修正回合：補結算前先同步上場時間——原路徑 applyOffseasonGrowth
+  // 在成長前 syncTargetMinutesFromRotation，新秀拿到輪替分鐘；guided 補結算
+  // 若直接 applyPlayerGrowth，prospectToPlayer 寫的 targetMinutes=0 使新秀
+  // 成長係數恆 ×0.5，每屆永久少約 1–2 點，20 季聯盟均值掉到 75.2–75.6
+  // （診斷：年輕球員均值 76.8→73.0，階段 9 路徑同期約 75.5）。
   if (!g.settled.rookieGrowth) {
+    syncTargetMinutesFromRotation(league);
     const growthRng = nextGuidedRng(league, 'rookie-growth');
     const report = (league.growthReports ?? []).find((r) => r.season === g.seasonYear);
     for (const player of league.players) {
@@ -1795,6 +1921,8 @@ export interface GuidedTrainingCampView {
   targetMinutes: Record<string, number>;
   roles: Record<string, string>;
   tacticsStyle: string;
+  /** 戰術風格中文（介面顯示用，勿顯示 tacticsStyle 代碼）。 */
+  tacticsStyleZh: string;
   fitScore: number;
   chemistry: number;
   roster: Array<{ playerId: string; name: string; position: string; overall: number; age: number }>;
@@ -1817,6 +1945,7 @@ function campView(league: League): GuidedTrainingCampView {
     targetMinutes: { ...rotation.targetMinutes },
     roles: { ...(team.tactics.roles ?? {}) },
     tacticsStyle: tacticsStyleOf(team.tactics),
+    tacticsStyleZh: tacticsStyleZh(tacticsStyleOf(team.tactics)),
     fitScore: Math.round(fit.fit * 1000) / 10,
     chemistry: Math.round(chemistryOf(league, team.id).score * 10) / 10,
     roster: players.slice().sort((a, b) => b.overall - a.overall).map((p) => ({
@@ -1975,13 +2104,27 @@ export function guidedRunPreseason(
   const games: NonNullable<GuidedOffseasonState['preseason']>['games'] = [];
   const statsMap = new Map<string, { playerId: string; teamId: string; games: number; minutes: number; points: number; rebounds: number; assists: number }>();
   const injuries: NonNullable<GuidedOffseasonState['preseason']>['injuries'] = [];
-  // 5 輪配對；最後一輪只打 10 場（20 隊第 5 場、10 隊停在 4 場）。
+  // 5 輪配對（圓桌法 round-robin：固定首隊、其餘旋轉，每隊 5 輪對手皆不同；
+  // 階段 9B 修正回合——舊版整列平移配對，對手只在相鄰兩隊間打轉）。
+  // 起始輪次依年份平移，避免每年同一組對手；最後一輪只打 10 場
+  // （20 隊第 5 場、10 隊停在 4 場），入選配對亦依年份旋轉。
+  const circleRounds: Array<Array<[string, string]>> = [];
+  {
+    const ring = [...teamIds];
+    for (let r = 0; r < teamIds.length - 1; r++) {
+      const pairs: Array<[string, string]> = [];
+      for (let i = 0; i < ring.length / 2; i++) {
+        pairs.push([ring[i]!, ring[ring.length - 1 - i]!]);
+      }
+      circleRounds.push(pairs);
+      ring.splice(1, 0, ring.pop()!);
+    }
+  }
   for (let round = 0; round < 5; round++) {
-    const order = [...teamIds];
-    for (let r = 0; r < round; r++) order.push(order.shift()!);
-    const pairs: Array<[string, string]> = [];
-    for (let i = 0; i + 1 < order.length; i += 2) pairs.push([order[i]!, order[i + 1]!]);
-    const playPairs = round < 4 ? pairs : pairs.slice(0, 10);
+    const pairs = circleRounds[(g.seasonYear + round) % circleRounds.length]!;
+    const playPairs = round < 4
+      ? pairs
+      : Array.from({ length: 10 }, (_, i) => pairs[(g.seasonYear + i) % pairs.length]!);
     const date = addDays(guidedDate(g.seasonYear, '10-05'), round * 2);
     league.season.currentDate = date;
     for (const [homeId, awayId] of playPairs) {
@@ -2265,6 +2408,16 @@ function settleOpening(
   const settleDate = addDays(league.season.currentDate, 3);
   aiClaimWaivers(league, { date: claimDate, autoUserTeam });
   resolveWaivers(league, { date: settleDate, autoUserTeam });
+  // 階段 9B 修正回合第二輪：裁員／讓渡結算後再補一輪守底線（與
+  // completeMarketTail 同口徑）——裁員造成的底線缺口先簽人補、補不上才補發。
+  const fill2 = aiFillRosters(league, rng, { autoUserTeam });
+  fill.signed.push(...fill2.signed);
+  fill.waived.push(...fill2.waived);
+  if (autoUserTeam) guidedFillUserRosterMinimum(league);
+  if (fill2.waived.length > 0) {
+    aiClaimWaivers(league, { date: claimDate, autoUserTeam });
+    resolveWaivers(league, { date: settleDate, autoUserTeam });
+  }
   const shortfall = distributeShortfall(league);
   syncTeamPhases(league);
   syncInfoEventsFromLeague(league);
@@ -2306,6 +2459,9 @@ function pendingRequirementsOf(league: League): string[] {
         if (offer.status === 'pending') {
           out.push(`職員挖角待決定：${offer.staffName}（${offer.fromTeamId} 出價）`);
         }
+      }
+      for (const member of expiredStaffOfTeam(league, league.userTeamId)) {
+        out.push(`職員合約到期待決定：${STAFF_ROLE_ZH[member.role]} ${member.name}（續約或放走）`);
       }
       for (const role of STAFF_ROLES) {
         if (!staffByRole(league, league.userTeamId, role)) {
@@ -2490,13 +2646,19 @@ function summarizeStep(league: League, step: GuidedStepId): { lines: string[]; d
       const released = exportOffseasonState(league)?.released ?? [];
       return {
         lines: [
-          `自動續約／決定 ${decisions.length} 項`,
+          `到期處理 ${decisions.length} 項（AI 續約 ${decisions.filter((d) => d.action === 'reSign').length} 筆、`
+            + `資格報價 ${decisions.filter((d) => d.action === 'qualifyingOffer').length} 筆、`
+            + `放棄 ${decisions.filter((d) => d.action === 'renounce').length} 筆）`,
           `進入自由市場（含 RFA）${released.length} 人`,
         ],
         data: {
           decisions: decisions.length,
           released: released.length,
           rfa: released.filter((r) => r.isRfa).length,
+          // 階段 9B 修正回合校準：AI 到期續約筆數（reSign）與放棄筆數。
+          reSign: decisions.filter((d) => d.action === 'reSign').length,
+          renounce: decisions.filter((d) => d.action === 'renounce').length,
+          qualifyingOffer: decisions.filter((d) => d.action === 'qualifyingOffer').length,
         },
       };
     }
@@ -2510,11 +2672,19 @@ function summarizeStep(league: League, step: GuidedStepId): { lines: string[]; d
         lines: [
           `自由市場簽約 ${signed.length} 人，你簽進 ${userSigned.length} 人`,
           `談判續約成交 ${extensions.length} 筆`,
+          `受限制自由球員報價單 ${fa ? Object.values(fa.rfa).filter((r) => r.offerSheet).length : 0} 筆，`
+            + `原球隊配對 ${fa ? Object.values(fa.rfa).filter((r) => r.matched === true).length : 0} 筆`,
         ],
         data: {
           signed: signed.length,
           userSigned: userSigned.length,
           extensionsAccepted: extensions.length,
+          rfaCount: fa ? Object.keys(fa.rfa).length : 0,
+          rfaOfferSheets: fa ? Object.values(fa.rfa).filter((r) => r.offerSheet).length : 0,
+          rfaMatched: fa ? Object.values(fa.rfa).filter((r) => r.matched === true).length : 0,
+          userRfaOfferSheets: fa
+            ? Object.values(fa.rfa).filter((r) => r.offerSheet && r.originalTeamId === league.userTeamId).length
+            : 0,
         },
       };
     }
@@ -2528,7 +2698,7 @@ function summarizeStep(league: League, step: GuidedStepId): { lines: string[]; d
     case 'trainingCamp': {
       const c = g.trainingCamp;
       return {
-        lines: c ? [`戰術 ${c.tacticsStyle}，配合 ${c.fitScore}，化學反應 ${c.chemistry}`] : [],
+        lines: c ? [`戰術：${tacticsStyleZh(c.tacticsStyle)}，配合 ${c.fitScore}，化學反應 ${c.chemistry}`] : [],
         data: { fitScore: c?.fitScore ?? null, chemistry: c?.chemistry ?? null },
       };
     }
@@ -2737,12 +2907,22 @@ export function autoGuidedStep(
     case 'summerLeague':
       break; // 進入時已結算
     case 'staff': {
+      // 到期職員：先續約 2 年（年薪不變）；續約被擋（上限等）才放走，
+      // 空缺由下方聘用邏輯補上。
+      for (const member of expiredStaffOfTeam(league, league.userTeamId)) {
+        const renewed = guidedResolveExpiredStaff(league, member.id, true, 2);
+        if (!renewed.ok) guidedResolveExpiredStaff(league, member.id, false);
+      }
       for (const role of STAFF_ROLES) {
         if (!staffByRole(league, league.userTeamId, role)) {
           const candidates = (league.staffMarket ?? [])
             .filter((s) => s.role === role && s.teamId === null)
             .sort((a, b) => gradeScore((b.skills as Record<string, Parameters<typeof gradeScore>[0]>)[STAFF_SKILL_KEYS[role][0]!]) - gradeScore((a.skills as Record<string, Parameters<typeof gradeScore>[0]>)[STAFF_SKILL_KEYS[role][0]!]));
-          if (candidates[0]) guidedHireStaff(league, candidates[0].id);
+          // 依等級由高至低逐一嘗試（最高等級者可能使職員薪資超上限，
+          // 舊版只試第一名，聘不到就空缺卡關）。
+          for (const c of candidates) {
+            if (guidedHireStaff(league, c.id).ok) break;
+          }
         }
       }
       for (const offer of g.staff?.poachOffers ?? []) {

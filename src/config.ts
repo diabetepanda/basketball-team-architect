@@ -17,8 +17,8 @@ export const VERSION = {
   phaseNumber: 9,
   round: 'B',
   /** 介面顯示用的完整階段文字，例：「階段 5 修正回合」。 */
-  label: '階段 9B：引導式開局與休賽期流程',
-  baseCommit: 'a64620d',
+  label: '階段 9B 修正回合：引導式開局與休賽期流程',
+  baseCommit: '66bbd0e',
   updated: '2026-12-11',
 } as const;
 
@@ -196,7 +196,9 @@ export const BALANCE = {
     // ——底線缺口除以待補名額（15 人 − 現有人數），加在 1.3 倍之上。
     // 缺口越大、待補名額越少，加碼越多；簽下人後缺口與名額同步縮小，
     // 加碼自然遞減。仍以可用空間與頂薪為上限。
-    floorPremiumPct: 1.3,
+    // 階段 9B 修正回合：1.3→1.5（guided 後段多隊低於底線、補發單季
+    // 尖峰 $65.3M；底線溢價 1 年約加碼使低薪隊在市場內把錢花出去）。
+    floorPremiumPct: 1.5,
     // 補滿溢價單張上限倍數（階段 7 收尾，2026-12-09，見 offseason.aiFillRosters）：
     // 補滿階段空間例外簽約的首年＝min(缺口均攤額，max(期望薪資 × 本倍數，全額中產））。
     // 舊版無上限，缺口大、名額少時底薪球員可拿到 $42.5M／張（2035 年 14 張共 $594.8M）；
@@ -229,7 +231,11 @@ export const BALANCE = {
     // 且留人後仍可交易（非鎖死）。診斷探針（scripts/phase7-star-retention-
     // probe-results.json）：10 季離隊明星 46 人中 38 人是重建隊 28 歲以上
     // 球星，其中 9 人為 28–29 歲當打球星；30 歲以上仍放走。
-    rebuildingStarRenewalMaxAge: 30,
+    // 階段 9B 修正回合：guided 全交 AI 20 季核心自由離隊 26.1%（10 季
+    // 36.4%），離隊核心多為重建隊 32–35 歲球星被年齡線擋下後白白流失；
+    // 現行邏輯季末 85+ 核心一律嘗試續約（見 offseason.ts），本值保留
+    // 供舊存檔／文件對照，不再作為續約門檻。
+    rebuildingStarRenewalMaxAge: 32,
     // 綜合滿意度（freeAgency.scoreOffer）薪水項上限：報價高於要價時薪水項
     // 可超過 100（舊版封頂 100，溢價報價與要價報價同分、搶人無效），
     // 上限 500（要價 5 倍封頂）。階段 6b：150 的上限在低要價球員身上仍會
@@ -2020,8 +2026,10 @@ export const BALANCE = {
     /** 自由市場日期：7/1 開市談判，7/6 起才能正式簽約（moratorium 天數，
      * dayIndex 0＝7/1，dayIndex >= 本值＝7/6 起可簽）。 */
     faMoratoriumDays: 5,
-    /** 自由市場總天數（與既有 runFreeAgency 預設一致，不改平衡）。 */
-    faMarketDays: 30,
+    /** 自由市場總天數（含 moratorium 5 天；階段 9B 修正回合由 30 改 35，
+     * 使可簽約天數＝30 天，與原 runFreeAgency 路徑一致。舊值使簽約期只剩
+     * 24 天，後段市場未成交球員與未花空間累積，薪資總額逐年下滑）。 */
+    faMarketDays: 35,
     /** 職員挖角：每休賽期別隊挖角玩家職員的機率（確定性種子抽，結果進存檔）。 */
     staffPoachChance: 0.55,
     /** 挖角出價年薪＝現年薪 ×（1＋本值）；玩家加薪留人須至少匹配此年薪。 */
@@ -2031,8 +2039,10 @@ export const BALANCE = {
     /** 職員續約年限上限（年）與單次加薪上限比例。 */
     staffExtensionMaxYears: 4,
     staffExtensionMaxRaisePct: 0.5,
-    /** 選秀日 AI 主動向玩家提出順位交易的機率與每屆上限（防洗版）。 */
-    draftTradeOfferChance: 0.6,
+    /** 選秀日 AI 主動向玩家提出順位交易的機率與每屆上限（防洗版）。
+     * 階段 9B 修正回合：0.6→0.9（舊形狀恆被 validateTrade 擋下為 0 次；
+     * 新形狀合法後仍多數屆無提案，玩家當屆無順位時另有未來籤形狀）。 */
+    draftTradeOfferChance: 0.9,
     draftTradeOfferMax: 2,
     /** 季前賽：每隊 4–5 場；傷病率乘數（相對例行賽，不改例行賽平衡）、
      * 化學反應小幅上升（點）、主力預設分鐘上限。 */

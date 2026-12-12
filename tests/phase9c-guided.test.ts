@@ -29,6 +29,7 @@ import {
   createFreeAgencyState, closeFreeAgencyMarket,
 } from '../src/lib/freeAgency.ts';
 import { createRng } from '../src/lib/rng.ts';
+import { validateTrade } from '../src/lib/trade.ts';
 import { mkLeague, mkPlayer, mkTeam, mkContract, fillRoster } from './phase4-helpers.ts';
 import type { League, Player, Position, Team } from '../src/types.ts';
 
@@ -178,6 +179,9 @@ test('9B 整合：背景季→12 關手動／auto 推進→開季，序列化不
   // 選秀：交易提案若存在先拒絕；快轉到玩家順位並選人（或 auto 完成）
   const draftView0 = guidedDraftView(league);
   for (const offer of draftView0.tradeOffers.filter((o) => o.status === 'pending')) {
+    // 階段 9B 修正回合：選秀當晚 AI 提案須符合交易規則（舊版恆被擋為 0 次）
+    const check = validateTrade(league, offer.proposal, league.season.currentDate);
+    assert.equal(check.ok, true, check.violations.join(';'));
     assert.equal(guidedResolveDraftTradeOffer(league, offer.id, false).ok, true);
   }
   const ff = guidedFastForwardDraft(league);

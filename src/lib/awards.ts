@@ -115,13 +115,17 @@ function allocateVotes(scores: number[]): number[] {
 /** 由已排序的候選（score 由高到低）建票選單 */
 function buildBallot(
   type: AwardType,
-  ranked: Array<{ playerId: string | null; coachId?: string | null; teamId?: string | null; score: number }>,
+  ranked: Array<{
+    playerId: string | null; coachId?: string | null; coachName?: string | null;
+    teamId?: string | null; score: number;
+  }>,
 ): AwardBallot {
   const top = ranked.slice(0, 5);
   const votes = allocateVotes(top.map((c) => c.score));
   const candidates: AwardCandidate[] = top.map((c, i) => ({
     playerId: c.playerId,
     coachId: c.coachId ?? null,
+    coachName: c.coachName ?? null,
     teamId: c.teamId ?? null,
     score: c.score,
     votes: votes[i],
@@ -131,6 +135,7 @@ function buildBallot(
     type,
     winnerPlayerId: winner?.playerId ?? null,
     winnerCoachId: winner?.coachId ?? null,
+    winnerCoachName: winner?.coachName ?? null,
     winnerTeamId: winner?.teamId ?? null,
     candidates,
   };
@@ -273,6 +278,7 @@ export function selectAwards(input: AwardsInput): AwardBallot[] {
       return {
         playerId: null,
         coachId: coach?.id ?? null,
+        coachName: coach?.name ?? null,
         teamId: t.id,
         score: wins - expectedWins,
       };
@@ -415,6 +421,7 @@ export function ballotsToAwards(ballots: AwardBallot[], season: number): Award[]
         playerId: b.winnerPlayerId,
         teamId: b.winnerTeamId ?? null,
         coachId: b.winnerCoachId ?? null,
+        coachName: b.winnerCoachName ?? null,
       });
     }
   }

@@ -791,6 +791,8 @@ export interface Award {
   id: string; season: number;
   type: AwardType;
   playerId: string | null; teamId: string | null; coachId: string | null;
+  /** 年度最佳教練得主名字（階段 9B 修正回合：介面直接顯示，不必再查 staff）。 */
+  coachName?: string | null;
 }
 
 /**
@@ -807,6 +809,8 @@ export interface Award {
 export interface AwardCandidate {
   playerId: string | null;
   coachId?: string | null;
+  /** 教練候選名字（CoachOfYear；階段 9B 修正回合）。 */
+  coachName?: string | null;
   teamId?: string | null;
   score: number;
   votes: number;
@@ -816,6 +820,8 @@ export interface AwardBallot {
   type: AwardType;
   winnerPlayerId: string | null;
   winnerCoachId?: string | null;
+  /** 年度最佳教練得主名字（階段 9B 修正回合）。 */
+  winnerCoachName?: string | null;
   winnerTeamId?: string | null;
   candidates: AwardCandidate[];
   /**
@@ -1139,7 +1145,10 @@ export interface GuidedOffseasonState {
     fmvpPlayerId: string | null;
     userRecord: { wins: number; losses: number } | null;
     userPlayoffResult: string | null;
-    awards: Array<{ type: string; playerId: string | null; teamId: string | null }>;
+    awards: Array<{
+      type: string; playerId: string | null; teamId: string | null;
+      coachId?: string | null; coachName?: string | null;
+    }>;
     lines: string[];
   };
   retirement?: {
@@ -1152,6 +1161,8 @@ export interface GuidedOffseasonState {
     aiHired: number;
     promoted: number;
     demoted: number;
+    /** AI 球隊到期職員自動續約人數（階段 9B 修正回合）。 */
+    aiRenewedExpired?: number;
     poachOffers: StaffPoachOffer[];
     userActions: string[];
   };

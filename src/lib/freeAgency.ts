@@ -379,7 +379,10 @@ export function createFreeAgencyState(
     // 跨季重建：同一條聯盟連跑多季時，舊季的市場狀態（舊 seasonYear、舊球員池、
     // 已關閉的 dayIndex）必須丟棄，否則下一季的自由球員市場會沿用舊季狀態
     // （階段 4 整合修正；同一季內重複呼叫仍回傳既有狀態，resume 流程不受影響）。
-    if (existing.seasonYear === league.currentSeason) return existing;
+    if (existing.seasonYear === league.currentSeason) {
+      purgeRetiredFromMarket(existing, league);
+      return existing;
+    }
     states.delete(league);
   }
   const seasonYear = league.currentSeason;
@@ -400,7 +403,7 @@ export function createFreeAgencyState(
     // 階段 6 第二波：保留簽約權者（draftRights 在手）不是真正的自由球員，
     // 不進市場（否則別隊可繞過簽約權持有者直接簽走）；由 offseason.ts
     // startOffseason 的 processHeldDraftRights 每年重新評估（簽下或到期失效）。
-    (p) => p.teamId === null && p.pool === 'freeAgent' && !p.draftRights,
+    (p) => p.teamId === null && p.pool === 'freeAgent' && !p.draftRights && !p.retired,
   );
   for (const p of poolPlayers) {
     // 池內球員也可能帶有 extra 資訊（前東家／前年薪／RFA），須一併帶入登記，
@@ -409,7 +412,8 @@ export function createFreeAgencyState(
   }
   for (const info of opts.extraFreeAgents ?? []) {
     const p = findPlayer(league, info.playerId);
-    if (!p || state.players[p.id]) continue;
+    // 退休球員不得進市場（階段 9B 修正回合：退休公告後仍出現在自由市場）。
+    if (!p || p.retired || state.players[p.id]) continue;
     state.players[p.id] = entryFor(league, p, opts.rng, seasonYear, difficulty, info);
     if (info.isRfa && info.qualifyingOffer != null) {
       state.rfa[p.id] = {
@@ -450,6 +454,25 @@ export function closeFreeAgencyMarket(state: FreeAgencyState): void {
   state.dayIndex = state.maxDays;
 }
 
+/**
+ * 清除市場內已退休球員的登記／報價／RFA（階段 9B 修正回合）：
+ * 退休判定在市場建立前已跑，但舊存檔／跨流程殘留的登記可能仍含退休者
+ * （退休公告後 7/1 仍在自由市場開價）。建市場與 guided 開市時呼叫，
+ * 保證退休球員不出現在任何可簽約清單。回傳清除人數。
+ */
+export function purgeRetiredFromMarket(state: FreeAgencyState, league: League): number {
+  let purged = 0;
+  for (const playerId of Object.keys(state.players)) {
+    const player = findPlayer(league, playerId);
+    if (player && !player.retired) continue;
+    delete state.players[playerId];
+    delete state.offers[playerId];
+    delete state.rfa[playerId];
+    purged += 1;
+  }
+  return purged;
+}
+
 /** 未簽約的自由球員（依要價高到低）。 */
 export function listUnsignedFreeAgents(
   state: FreeAgencyState,
@@ -458,7 +481,7 @@ export function listUnsignedFreeAgents(
   return Object.values(state.players)
     .filter((e) => !e.decided)
     .map((e) => ({ player: findPlayer(league, e.playerId)!, entry: e }))
-    .filter((r) => r.player)
+    .filter((r) => r.player && !r.player.retired && r.player.teamId === null)
     // 階段 4b 第三輪：按 Overall（再按要價）排序，而非只按要價——要價會隨市場
     // 下降，只按要價排序會讓降價求售的優質球員（例：OVR 79 要價降到 $8M）
     // 沉到隊尾、永遠輪不到出價；按 Overall 排序，降價的優質球員反而更搶手。
@@ -627,6 +650,9 @@ export function submitOffer(
   if (!entry || entry.decided) {
     return { ok: false, violations: [`${displayName(player)}不在自由球員市場內（已簽約或不在市場中）`] };
   }
+  if (player.retired) {
+    return { ok: false, violations: [`${displayName(player)}已退休，不能簽約`] };
+  }
   if (player.teamId !== null) {
     return { ok: false, violations: [`${displayName(player)}目前仍有球隊，不能以自由球員身分簽約`] };
   }
@@ -768,6 +794,9 @@ export function signPlayerFromOffer(
   const entry = state.players[playerId];
   if (!player || !entry || entry.decided) {
     return { ok: false, violations: ['球員不在市場內或已簽約'] };
+  }
+  if (player.retired) {
+    return { ok: false, violations: [`${displayName(player)}已退休，不能簽約`] };
   }
   const team = findTeam(league, offer.teamId);
   if (!team) return { ok: false, violations: [`找不到球隊 ${offer.teamId}`] };
@@ -1020,6 +1049,23 @@ export function advanceFreeAgencyDay(
       askingDrops,
       rfaAutoDeclined: [],
     };
+  }
+  // AI 原球隊配對決定（階段 9B 修正回合）：舊版 AI 球隊從不決定配對，
+  // 報價單一律逾期視為放棄——配對在 20 季內恆為 0 次。新版 AI 依合理價
+  // 規則決定（均薪 ≤ 期望薪資 ×110% 配對留人，否則放走；與自動流程
+  // 代玩家配對同一條線），配對成交失敗（名單／空間）改放走。
+  // 玩家球隊的報價單不在此處理，等玩家決定（逾期規則見下）。
+  for (const rfa of Object.values(state.rfa)) {
+    if (!rfa.offerSheet || rfa.matched !== null) continue;
+    if (rfa.originalTeamId === league.userTeamId) continue;
+    const player = findPlayer(league, rfa.playerId);
+    if (!player || player.retired) continue;
+    const wantMatch = rfa.offerSheet.avgAnnual
+      <= Math.round(expectedSalary(player, state.seasonYear) * 1.1);
+    const decided = resolveRfaMatch(state, league, rfa.playerId, wantMatch);
+    if (!decided.ok && wantMatch) {
+      resolveRfaMatch(state, league, rfa.playerId, false);
+    }
   }
   // RFA 逾期未決 → 視為放棄配對
   for (const rfa of Object.values(state.rfa)) {
@@ -1450,6 +1496,8 @@ export function addFreeAgentToMarket(
   if (!player) return;
   // 階段 6 第二波：保留簽約權者不進市場（見 createFreeAgencyState 的排除）。
   if (player.draftRights) return;
+  // 退休球員不進市場（階段 9B 修正回合）。
+  if (player.retired) return;
   const existing = state.players[playerId];
   if (existing) {
     // 市場建立時 pool 掃入的登記可能缺前東家／前年薪

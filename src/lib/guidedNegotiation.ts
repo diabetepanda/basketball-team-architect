@@ -119,6 +119,7 @@ export function startGuidedNegotiation(
   const g = requireGuidedState(league);
   const player = findPlayer(league, input.playerId);
   if (!player) return { ok: false, violations: [`找不到球員 ${input.playerId}`] };
+  if (player.retired) return { ok: false, violations: [`${displayName(player)}已退休，不能談判簽約`] };
   const teamId = input.teamId ?? league.userTeamId;
   const id = `neg:${g.seasonYear}:${input.kind}:${input.playerId}:${teamId}`;
   const existing = g.negotiationSessions[id];

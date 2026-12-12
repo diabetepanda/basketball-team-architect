@@ -33,9 +33,27 @@ import type {
   HistoryRecord,
   League,
   PlayoffBracketResult,
+  PlayoffResult,
   PlayerCareerSeason,
   SeasonHistory,
 } from '../types.ts';
+
+/** 季後賽結果中文對照（階段 9B 修正回合：回顧／介面不得露出英文代碼）。 */
+export const PLAYOFF_RESULT_ZH: Record<PlayoffResult, string> = {
+  champion: '總冠軍',
+  runnerUp: '亞軍',
+  conferenceFinals: '分區決賽',
+  semifinals: '分區準決賽',
+  firstRound: '季後賽首輪',
+  playIn: '附加賽',
+  missedPlayoffs: '未進季後賽',
+  notPlayed: '未進行',
+};
+
+export function playoffResultZh(result: string | null | undefined): string {
+  if (!result) return '未進行';
+  return PLAYOFF_RESULT_ZH[result as PlayoffResult] ?? result;
+}
 import type { PlayerSeasonLine } from './seasonStats.ts';
 import { BALANCE } from '../config.ts';
 import { seasonIdForYear } from './schedule.ts';

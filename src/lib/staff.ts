@@ -480,6 +480,39 @@ export function fireStaff(
   return { ok: true, violations: [], buyoutPaid: buyout };
 }
 
+/**
+ * 合約到期職員（階段 9B 修正回合）：contractYearsRemaining ≤ 0 者。
+ * ageStaff 每季遞減年限，到期者不得以「剩 0 年」繼續留任——
+ * AI 球隊由流程自動續約／放走，玩家隊在職員關逐一決定續約或放走。
+ */
+export function expiredStaffOfTeam(league: League, teamId: string): Staff[] {
+  return staffOfTeam(league, teamId).filter((s) => s.contractYearsRemaining <= 0);
+}
+
+/**
+ * 放走合約到期職員（不付買斷、不計死錢、無再聘冷卻——合約自然結束）：
+ * 職員回市場可被聘用。未到期者不得走此路徑（請用 fireStaff）。
+ */
+export function releaseExpiredStaff(
+  league: League,
+  teamId: string,
+  staffId: string,
+): FireResult {
+  const team = findTeam(league, teamId);
+  if (!team) return { ok: false, violations: [`找不到球隊 ${teamId}`] };
+  const staff = staffOfTeam(league, teamId).find((s) => s.id === staffId);
+  if (!staff) return { ok: false, violations: [`${teamId} 沒有職員 ${staffId}`] };
+  if (staff.contractYearsRemaining > 0) {
+    return { ok: false, violations: [`${staff.name} 合約還剩 ${staff.contractYearsRemaining} 年，未到期不能直接放走（解雇須付買斷）`] };
+  }
+  staff.teamId = null;
+  staff.contractYearsRemaining = 0;
+  team.staffIds = (team.staffIds ?? []).filter((id) => id !== staffId);
+  if (!league.staffMarket) league.staffMarket = [];
+  if (!league.staffMarket.some((s) => s.id === staffId)) league.staffMarket.push(staff);
+  return { ok: true, violations: [], buyoutPaid: 0 };
+}
+
 /** 再聘冷卻紀錄（League 內部欄位，序列化進存檔）。 */
 export interface StaffRehireBlock { staffId: string; teamId: string; until: string }
 export function staffRehireBlocks(league: League): StaffRehireBlock[] {

@@ -305,10 +305,21 @@ export function playoffRotation(team: Team, players: Player[], boost?: number): 
     : defaultRotation(players);
 
   const starters = [...base.starters];
-  // 替補：原 benchOrder 中在名單內者，依 Overall 由高到低取前 rotationSize−5 人
+  // 替補：原 benchOrder 中在名單內者，依 Overall 由高到低取前 rotationSize−5 人。
+  // 階段 9B 修正回合第二輪：benchOrder 可能因季中交易／裁員而過時（名單內
+  // 只剩 2 名替補，剩餘分鐘湊不出來直接拋錯）；不足時以名單內其餘球員
+  // 依 Overall 補齊輪替（新簽／換入者本就該進輪替候選）。
   const benchPool = base.benchOrder
     .filter((id) => byId.has(id) && !starters.includes(id))
     .sort((a, b) => (byId.get(b)?.overall ?? 0) - (byId.get(a)?.overall ?? 0) || (a < b ? -1 : 1));
+  if (benchPool.length < Math.max(0, cfg.rotationSize - starters.length)) {
+    const inPool = new Set([...starters, ...benchPool]);
+    const extras = players
+      .filter((p) => !inPool.has(p.id))
+      .sort((a, b) => b.overall - a.overall || (a.id < b.id ? -1 : 1))
+      .map((p) => p.id);
+    benchPool.push(...extras);
+  }
   const benchOrder = benchPool.slice(0, Math.max(0, cfg.rotationSize - starters.length));
 
   // 先發分鐘：原目標＋boost，上限 starterMaxMinutes（下限取原目標，避免低估）

@@ -1238,6 +1238,10 @@ export function validateTrade(
         violations.push(`球員不存在：${id}（${side}）`);
         continue;
       }
+      if (p.retired) {
+        violations.push(`已退休球員不能交易：${displayName(p)}（${id}）已退休`);
+        continue;
+      }
       if (p.teamId !== team.id) {
         violations.push(
           `球員歸屬不符：${displayName(p)}（${id}）目前屬於 ${p.teamId ?? '自由球員'}，不在 ${team.id} 隊上，不能由 ${team.id} 交易出去`,

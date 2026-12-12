@@ -27,6 +27,19 @@ const T = BALANCE.tactics;
 
 export type DefenseScheme = 'man' | 'zone' | 'press';
 
+/** 戰術風格中文對照（階段 9B 修正回合：介面不得露出 fastThree 等代碼）。 */
+export const TACTICS_STYLE_ZH: Record<TacticsStyle, string> = {
+  fastThree: '快節奏三分',
+  post: '低位進攻',
+  defense: '防守優先',
+  balanced: '均衡',
+};
+
+export function tacticsStyleZh(style: string | null | undefined): string {
+  if (!style) return TACTICS_STYLE_ZH.balanced;
+  return TACTICS_STYLE_ZH[style as TacticsStyle] ?? style;
+}
+
 /** 戰術風格判定（由設定推導，供教練風格比對用）。 */
 export function tacticsStyleOf(tactics: Tactics): TacticsStyle {
   if (tactics.threePointTendency >= 65 && tactics.pace >= 60) return 'fastThree';
