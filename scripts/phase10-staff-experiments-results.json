@@ -1,0 +1,521 @@
+{
+  "generatedAt": "2026-12-12T04:57:26.342Z",
+  "latest": true,
+  "coefficients": {
+    "simEffectCap": 0.007,
+    "moraleNeutral": 60,
+    "chemistryNeutral": 65,
+    "coachExecutionPerScore": 0.0026,
+    "coachExecutionMax": 0.009,
+    "assistantExecutionPerScore": 0.002,
+    "assistantExecutionMax": 0.007,
+    "gmSlackPerScore": 0.015,
+    "gmSlackMax": 0.03,
+    "gmProtectPerScore": 0.0075,
+    "gmProtectMax": 0.015,
+    "gmThresholdFloorPct": 0.05,
+    "trainerInjuryPerScore": 0.055,
+    "trainerRecoveryPerScore": 0.04,
+    "styleMismatchPenalty": 0.005,
+    "fitPenaltyPerGap": 0.0025,
+    "fitPenaltyMax": 0.01,
+    "threeShareTendencyScale": 0.08,
+    "totalFgDeltaMax": 0.02,
+    "staffTeamSalaryCap": 17000000,
+    "demand": {
+      "threshold": 90,
+      "months": 4,
+      "minOverall": 80,
+      "maxMorale": 45
+    }
+  },
+  "beforePhase8b": {
+    "staffExperiment": {
+      "team": "MIL",
+      "seeds": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "winsByConfig": {
+        "allF": [
+          36,
+          32,
+          35,
+          33,
+          28,
+          29,
+          32,
+          30
+        ],
+        "allAplus": [
+          33,
+          34,
+          41,
+          48,
+          36,
+          43,
+          41,
+          37
+        ],
+        "headCoach_Aplus_restF": [
+          42,
+          36,
+          41,
+          41,
+          41,
+          36,
+          39,
+          39
+        ],
+        "assistantCoach_Aplus_restF": [
+          36,
+          32,
+          35,
+          33,
+          28,
+          29,
+          32,
+          30
+        ],
+        "scout_Aplus_restF": [
+          36,
+          32,
+          35,
+          33,
+          28,
+          29,
+          32,
+          30
+        ],
+        "cfo_Aplus_restF": [
+          36,
+          32,
+          35,
+          33,
+          28,
+          29,
+          32,
+          30
+        ],
+        "generalManager_Aplus_restF": [
+          36,
+          32,
+          35,
+          33,
+          28,
+          29,
+          32,
+          30
+        ],
+        "trainer_Aplus_restF": [
+          34,
+          32,
+          35,
+          40,
+          30,
+          32,
+          30,
+          30
+        ]
+      },
+      "meanWins": {
+        "allF": 31.88,
+        "allAplus": 39.13,
+        "headCoach_Aplus_restF": 39.38,
+        "assistantCoach_Aplus_restF": 31.88,
+        "scout_Aplus_restF": 31.88,
+        "cfo_Aplus_restF": 31.88,
+        "generalManager_Aplus_restF": 31.88,
+        "trainer_Aplus_restF": 32.88
+      },
+      "gapWinsAllAplusVsAllF": 7.25,
+      "perRoleWinDeltaVsAllF": {
+        "headCoach": 7.5,
+        "assistantCoach": 0,
+        "scout": 0,
+        "cfo": 0,
+        "generalManager": 0,
+        "trainer": 1
+      },
+      "note": "8 種子平均；其餘 29 隊保持開局職員；同一名單，差異只來自 MIL 職員等級。"
+    },
+    "generalManager": {
+      "method": "MIL 與其他 29 隊單換單提案（薪資比 0.75–1.33、每隊至多 20 筆），evaluateCore record:false 評估 MIL 接受率；經理只微調盈餘門檻（A+ 10%／F 14%），合法性與硬性檢查不放寬。",
+      "aplus": {
+        "proposals": 580,
+        "accepts": 167,
+        "counters": 5,
+        "acceptRatePct": 28.79
+      },
+      "f": {
+        "proposals": 580,
+        "accepts": 165,
+        "counters": 5,
+        "acceptRatePct": 28.45
+      },
+      "acceptRateGapPp": 0.34,
+      "marginalSubset": {
+        "aplus": {
+          "proposals": 13,
+          "accepts": 4,
+          "acceptRatePct": 30.77
+        },
+        "f": {
+          "proposals": 13,
+          "accepts": 2,
+          "acceptRatePct": 15.38
+        },
+        "acceptRateGapPp": 15.39
+      }
+    },
+    "coefficients": {
+      "simEffectCap": 0.007,
+      "moraleNeutral": 60,
+      "chemistryNeutral": 65,
+      "coachExecutionPerScore": 0.0038,
+      "coachExecutionMax": 0.012,
+      "styleMismatchPenalty": 0.005,
+      "fitPenaltyPerGap": 0.0025,
+      "fitPenaltyMax": 0.01,
+      "threeShareTendencyScale": 0.08,
+      "totalFgDeltaMax": 0.02,
+      "staffTeamSalaryCap": 17000000,
+      "demand": {
+        "threshold": 90,
+        "months": 4,
+        "minOverall": 80,
+        "maxMorale": 45
+      }
+    }
+  },
+  "staffExperiment": {
+    "team": "MIL",
+    "seeds": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "winsByConfig": {
+      "allF": [
+        30,
+        36,
+        26,
+        31,
+        35,
+        33,
+        35,
+        39
+      ],
+      "allAplus": [
+        35,
+        38,
+        43,
+        39,
+        35,
+        35,
+        36,
+        47
+      ],
+      "headCoach_Aplus_restF": [
+        33,
+        43,
+        34,
+        33,
+        35,
+        39,
+        42,
+        36
+      ],
+      "assistantCoach_Aplus_restF": [
+        38,
+        43,
+        39,
+        32,
+        39,
+        34,
+        39,
+        39
+      ],
+      "scout_Aplus_restF": [
+        30,
+        36,
+        26,
+        31,
+        35,
+        33,
+        35,
+        39
+      ],
+      "cfo_Aplus_restF": [
+        30,
+        36,
+        26,
+        31,
+        35,
+        33,
+        35,
+        39
+      ],
+      "generalManager_Aplus_restF": [
+        30,
+        36,
+        26,
+        31,
+        35,
+        33,
+        35,
+        39
+      ],
+      "trainer_Aplus_restF": [
+        33,
+        34,
+        24,
+        32,
+        28,
+        35,
+        37,
+        41
+      ]
+    },
+    "meanWins": {
+      "allF": 33.13,
+      "allAplus": 38.5,
+      "headCoach_Aplus_restF": 36.88,
+      "assistantCoach_Aplus_restF": 37.88,
+      "scout_Aplus_restF": 33.13,
+      "cfo_Aplus_restF": 33.13,
+      "generalManager_Aplus_restF": 33.13,
+      "trainer_Aplus_restF": 33
+    },
+    "gapWinsAllAplusVsAllF": 5.38,
+    "perRoleWinDeltaVsAllF": {
+      "headCoach": 3.75,
+      "assistantCoach": 4.75,
+      "scout": 0,
+      "cfo": 0,
+      "generalManager": 0,
+      "trainer": -0.12
+    },
+    "note": "8 種子平均；其餘 29 隊保持開局職員；同一名單，差異只來自 MIL 職員等級。",
+    "targets": {
+      "gapTargetWins": "4–8",
+      "gapPass": true,
+      "headCoachDelta": 3.75,
+      "otherFiveDeltaSum": 4.63,
+      "headCoachLeOthersPass": true
+    }
+  },
+  "simExperiments": {
+    "games": 600,
+    "tacticsMatchedVsMismatched": {
+      "matched": {
+        "homeWins": 405,
+        "winPct": 67.5,
+        "homePpg": 107.68,
+        "awayPpg": 100.48,
+        "marginPpg": 7.19
+      },
+      "mismatched": {
+        "homeWins": 365,
+        "winPct": 60.83,
+        "homePpg": 104.86,
+        "awayPpg": 100.68,
+        "marginPpg": 4.18
+      },
+      "winGap": 40,
+      "winPctGapPp": 6.67,
+      "ppgGap": 2.82
+    },
+    "noAlwaysBestExtreme": {
+      "badThree": {
+        "homeWins": 259,
+        "winPct": 43.17,
+        "homePpg": 95.15,
+        "awayPpg": 96.49,
+        "marginPpg": -1.34
+      },
+      "balanced": {
+        "homeWins": 302,
+        "winPct": 50.33,
+        "homePpg": 97.13,
+        "awayPpg": 96.11,
+        "marginPpg": 1.02
+      },
+      "winGap": -43,
+      "winPctGapPp": 7.16,
+      "ppgGap": 1.98
+    },
+    "moraleChemBestVsWorst": {
+      "cap": 0.007,
+      "best": {
+        "homeWins": 341,
+        "winPct": 56.83,
+        "homePpg": 102.1,
+        "awayPpg": 99.01,
+        "marginPpg": 3.08
+      },
+      "worst": {
+        "homeWins": 319,
+        "winPct": 53.17,
+        "homePpg": 100.13,
+        "awayPpg": 98.78,
+        "marginPpg": 1.36
+      },
+      "winGap": 22,
+      "winPctGapPp": 3.66,
+      "ppgGap": 1.97,
+      "marginGapPpg": 1.72
+    }
+  },
+  "longTerm": {
+    "assistantCoachGrowth": {
+      "method": "全聯盟助理教練同等級、同一批球員連做 5 次休賽期成長結算（年齡逐年+1、同種子 777），比較初始 ≤24 歲 cohort Overall 變化。受潛力上限封頂，屬受控口徑。",
+      "cohortAgeMax": 24,
+      "settlements": 5,
+      "aplus": {
+        "n": 180,
+        "totalDelta": 1175,
+        "meanDelta": 6.53
+      },
+      "f": {
+        "n": 180,
+        "totalDelta": 1045,
+        "meanDelta": 5.81
+      },
+      "meanDeltaGap": 0.72,
+      "totalDeltaGap": 130
+    },
+    "cfo": {
+      "method": "全聯盟財務長同等級，對全體在隊球員算 expectedSalaryForTeam 總和；5 季名目合計為同 cohort 不變口徑（實際簽約只涵蓋當年自由球員，屬上限口徑）。",
+      "leagueExpectedSalaryTotalAplusUsd": 5469022103,
+      "leagueExpectedSalaryTotalFUsd": 5582149630,
+      "perSeasonSavingUsd": 113127527,
+      "perTeamPerSeasonSavingUsd": 3770918,
+      "fiveSeasonNominalSavingUsd": 565637635,
+      "savingPctOfF": 2.03
+    },
+    "generalManager": {
+      "method": "固定提案集（單換單、薪資比 0.75–1.33、每隊至多 20 筆，種子 21 開局名單），evaluateCore record:false。談判力：MIL GM 等級改變對方接受門檻（A+ −3pp／F +3pp）；守門：MIL GM 等級改變自家門檻（A+ +1.5pp／F −1.5pp）。合法性、硬性檢查、中立價值護欄、核心保護不放寬；玩家面門檻硬底 5%。",
+      "negotiator": {
+        "aplus": {
+          "proposals": 580,
+          "accepts": 173,
+          "counters": 21,
+          "acceptRatePct": 29.83
+        },
+        "f": {
+          "proposals": 580,
+          "accepts": 165,
+          "counters": 29,
+          "acceptRatePct": 28.45
+        },
+        "acceptRateGapPp": 1.38,
+        "marginalSubset": {
+          "aplus": {
+            "proposals": 45,
+            "accepts": 16,
+            "counters": 21,
+            "acceptRatePct": 35.56
+          },
+          "f": {
+            "proposals": 45,
+            "accepts": 8,
+            "counters": 29,
+            "acceptRatePct": 17.78
+          },
+          "acceptRateGapPp": 17.78
+        }
+      },
+      "gatekeeper": {
+        "aplus": {
+          "proposals": 580,
+          "accepts": 175,
+          "counters": 3,
+          "acceptRatePct": 30.17
+        },
+        "f": {
+          "proposals": 580,
+          "accepts": 176,
+          "counters": 3,
+          "acceptRatePct": 30.34
+        },
+        "acceptRateGapPp": -0.17,
+        "marginalSubset": {
+          "aplus": {
+            "proposals": 25,
+            "accepts": 8,
+            "counters": 3,
+            "acceptRatePct": 32
+          },
+          "f": {
+            "proposals": 25,
+            "accepts": 9,
+            "counters": 3,
+            "acceptRatePct": 36
+          },
+          "acceptRateGapPp": -4
+        }
+      }
+    },
+    "scout": {
+      "method": "10 屆生成新秀（2028–2037，非真實名單、每屆 70 人），bias=0、選秀日、未重點觀察；MAE 為估計 vs 真實值平均絕對誤差；top14 為以估計潛力選前 14 名的真實潛力均值。",
+      "classes": 10,
+      "prospectsPerClass": 70,
+      "byGrade": {
+        "F": {
+          "potentialMae": 2.17,
+          "overallMae": 1.74,
+          "top14ByEstimateMeanTruePotential": 91.14
+        },
+        "D": {
+          "potentialMae": 1.75,
+          "overallMae": 1.44,
+          "top14ByEstimateMeanTruePotential": 91.32
+        },
+        "C": {
+          "potentialMae": 1.35,
+          "overallMae": 1.1,
+          "top14ByEstimateMeanTruePotential": 91.44
+        },
+        "B": {
+          "potentialMae": 0.93,
+          "overallMae": 0.71,
+          "top14ByEstimateMeanTruePotential": 91.61
+        },
+        "A": {
+          "potentialMae": 0.66,
+          "overallMae": 0.47,
+          "top14ByEstimateMeanTruePotential": 91.66
+        },
+        "A+": {
+          "potentialMae": 0.48,
+          "overallMae": 0.37,
+          "top14ByEstimateMeanTruePotential": 91.68
+        }
+      },
+      "oracleTop14MeanTruePotential": 91.74
+    }
+  },
+  "staffCapAnalysis": {
+    "capUsd": 17000000,
+    "allAplusUsd": 25800000,
+    "fiveAplusCoachCUsd": 17800000,
+    "coachAplusRestBUsd": 18440000,
+    "openingPayrollMeanUsd": 10130000,
+    "openingPayrollMaxUsd": 13060000,
+    "openingPayrollMinUsd": 6240000,
+    "openingOverCapTeams": 0
+  },
+  "seconds": 324
+}

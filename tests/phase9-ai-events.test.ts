@@ -184,7 +184,7 @@ test('行為差異：出價積極度／上限／老將年限／稅線門檻依�
     t.phase = phase;
     return t;
   };
-  assert.ok(offerAskingMult(mk('contender')) > offerAskingMult(mk('competitive')));
+  assert.ok(offerAskingMult(mk('contender')) >= offerAskingMult(mk('competitive')), '階段10 競爭 1.02→1.04 與爭冠齊平');
   assert.ok(offerAskingMult(mk('competitive')) > offerAskingMult(mk('rebuilding')));
   assert.ok(maxOfferVsExpected(mk('contender')) > maxOfferVsExpected(mk('rebuilding')));
   const veteran = mkPlayer('vet', null, { overall: 78, age: 34 });
@@ -621,6 +621,8 @@ test('舊存檔遷移：缺個性／定位原因／事件欄位補齊且冪等',
     delete t.phaseScore;
     delete t.phaseSinceSeason;
   }
+  delete raw.saveVersion;
+  delete raw.saveChecksum;
   const migrated = deserializeLeague(JSON.stringify(raw));
   assert.ok(migrated.teams.every((t) => typeof t.aiPersonality === 'string'));
   assert.ok(migrated.teams.every((t) => t.phaseReason && t.phaseReason.length > 0));

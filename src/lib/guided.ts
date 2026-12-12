@@ -71,7 +71,7 @@ import {
 } from './draft.ts';
 import { generateDraftClass, prospectToPlayer } from './draftProspects.ts';
 import { defaultScoutState } from './scouting.ts';
-import { rebuildExpiredDraftPicks, settleDraftPicksForSeason, validateTrade } from './trade.ts';
+import { ensureDraftPicks, rebuildExpiredDraftPicks, settleDraftPicksForSeason, validateTrade } from './trade.ts';
 import {
   holdDraftRights, processHeldDraftRights, runSummerLeague,
   signRookieScale, signSecondRound,
@@ -481,6 +481,8 @@ export function startGuidedOffseason(league: League): GuidedStepView {
       + '請先打完一季，或以 createGuidedDynasty 開新王朝',
     );
   }
+  // 階段 10：選秀權滾動補齊（含本屆，修舊存檔未來籤枯竭，見 trade.ts）。
+  ensureDraftPicks(league, undefined, { includeCurrentSeason: true });
   if (!league.dynasty) {
     league.dynasty = createDynastyMeta({
       id: league.id, name: league.name, userTeamId: league.userTeamId,
@@ -969,6 +971,42 @@ export function guidedRevealLotteryNext(
 
 // ------------------------------------------------------------------ 選秀
 
+/**
+ * 選秀交易提案過期清理（階段 10）：提案在選秀開始時生成，但玩家
+ * 快轉選秀後，提案涉及的順位可能已被使用（已選人）或持有者已變。
+ * 舊版提案仍以 pending 顯示（BKN 用已選人的第 36 順位來換）。
+ * 本函式把涉及已用／沒收順位、或選秀權已非 held／tradeable／
+ * 持有者不符的 pending 提案標為 expired；選人、快轉、檢視與
+ * 接受提案前皆呼叫。回傳本次過期筆數。
+ */
+export function expireStaleDraftTradeOffers(league: League): number {
+  const g = league.guidedOffseason;
+  const state = league.draftState;
+  if (!g?.draft || !state) return 0;
+  const usedPickIds = new Set<string>();
+  for (let i = 0; i < Math.min(state.nextPickIndex, state.slots.length); i++) {
+    const slot = state.slots[i]!;
+    if (slot.pickId) usedPickIds.add(slot.pickId);
+  }
+  const pickById = new Map((league.draftPicks ?? []).map((p) => [p.id, p]));
+  let expired = 0;
+  for (const offer of g.draft.tradeOffers) {
+    if (offer.status !== 'pending') continue;
+    const ids = [...(offer.proposal.fromPicks ?? []), ...(offer.proposal.toPicks ?? [])];
+    const stale = ids.some((id) => {
+      if (usedPickIds.has(id)) return true;
+      const pick = pickById.get(id);
+      if (!pick) return true;
+      if (pick.status !== 'held' || pick.tradeable === false) return true;
+      const owner = (offer.proposal.fromPicks ?? []).includes(id)
+        ? offer.proposal.fromTeamId : offer.proposal.toTeamId;
+      return pick.currentTeamId !== owner;
+    });
+    if (stale) { offer.status = 'expired'; expired += 1; }
+  }
+  return expired;
+}
+
 function generateDraftTradeOffers(league: League): void {
   const g = requireGuidedState(league);
   if (!g.draft || g.draft.tradeOffers.length > 0) return;
@@ -981,8 +1019,13 @@ function generateDraftTradeOffers(league: League): void {
   // validateTrade 必擋）——20 季提案恆為 0。新版多形狀逐一嘗試，
   // 只用 held 且 tradeable 的選秀權，每屆至多 draftTradeOfferMax 筆。
   const pickById = new Map((league.draftPicks ?? []).map((p) => [p.id, p]));
+  // 階段 10：已選人的順位（nextPickIndex 之前）一律不可交易，
+  // 即使舊存檔 tradeable 未關閉亦然。
+  const usedSlotIndexes = new Set(
+    state.slots.slice(0, state.nextPickIndex).map((s) => s.pick),
+  );
   const slotTradeable = (s: (typeof state.slots)[number]): boolean => {
-    if (!s.pickId || s.forfeited) return false;
+    if (!s.pickId || s.forfeited || usedSlotIndexes.has(s.pick)) return false;
     const pick = pickById.get(s.pickId);
     return !!pick && pick.status === 'held' && pick.tradeable !== false
       && pick.currentTeamId === s.holderTeamId;
@@ -1147,6 +1190,7 @@ function pendingSecondRoundDecisions(league: League): GuidedDraftView['pendingSe
 }
 
 export function guidedDraftView(league: League): GuidedDraftView {
+  expireStaleDraftTradeOffers(league);
   const g = requireGuidedState(league);
   const state = league.draftState;
   const slot = state ? currentPick(state) : null;
@@ -1191,6 +1235,7 @@ export function guidedMakeDraftPick(
   const result = makePick(league, state, prospectId, { date: league.season.currentDate });
   if (!result) return { ok: false, violations: ['該新秀已被選走或不存在'], detail: '' };
   g.draft?.userPicks.push({ pick: result.pick, prospectId, name: result.name });
+  expireStaleDraftTradeOffers(league);
   const detail = `第 ${result.pick} 順位選中 ${result.name}（球探評估 ${result.estimatedOverall}，潛力 ${result.estimatedPotential}）`;
   recordGuidedHistory(league, 'draft', 'userPick', detail);
   maybeFinalizeDraft(league);
@@ -1207,6 +1252,7 @@ export function guidedFastForwardDraft(
   if (!state) return { ok: false, violations: ['選秀尚未開始'], picksMade: 0, stoppedAtUserPick: false };
   const rng = nextGuidedRng(league, 'draft-fastforward');
   const r = fastForwardToNextUserPick(league, state, rng, league.userTeamId);
+  expireStaleDraftTradeOffers(league);
   maybeFinalizeDraft(league);
   syncGuidedWeakMaps(league);
   return { ok: true, violations: [], picksMade: r.picks.length, stoppedAtUserPick: r.stoppedAtUserPick };
@@ -1221,6 +1267,7 @@ export function guidedAutoPickDraft(
   if (!state || isDraftDone(state)) return { ok: false, violations: ['選秀已結束'], detail: '' };
   const rng = nextGuidedRng(league, 'draft-autopick');
   const r = autoPickCurrent(league, state, rng);
+  expireStaleDraftTradeOffers(league);
   maybeFinalizeDraft(league);
   syncGuidedWeakMaps(league);
   return {
@@ -1235,6 +1282,10 @@ export function guidedResolveDraftTradeOffer(
   const g = requireGuidedState(league);
   const offer = g.draft?.tradeOffers.find((o) => o.id === offerId);
   if (!offer) return { ok: false, violations: [`找不到選秀交易提案 ${offerId}`], detail: '' };
+  expireStaleDraftTradeOffers(league);
+  if (offer.status === 'expired') {
+    return { ok: false, violations: ['此提案涉及的順位已被使用或持有者已變，提案已過期'], detail: '' };
+  }
   if (offer.status !== 'pending') {
     return { ok: false, violations: ['此提案已處理過（不可重抽）'], detail: '' };
   }
@@ -1614,17 +1665,136 @@ function signingAllowedNow(league: League): boolean {
   return !!g.freeAgency && league.season.currentDate >= g.freeAgency.signingOpensDate;
 }
 
+export type GuidedUserOfferStatusCode =
+  | 'none' | 'considering' | 'offerSheetPendingMatch' | 'matched'
+  | 'declined' | 'signedUser' | 'signedElsewhere' | 'withdrawnCooldown';
+
+/** 玩家對某自由球員的出價狀態（階段 10：出價成功／失敗皆有明確狀態可查）。 */
+export interface GuidedUserOfferStatus {
+  playerId: string;
+  playerName: string;
+  /** 出價是否已登記進市場（fa.offers 含玩家隊報價）。 */
+  registered: boolean;
+  statusCode: GuidedUserOfferStatusCode;
+  statusText: string;
+  years: number | null;
+  avgAnnual: number | null;
+  annualSalaries: number[];
+  exception: ExceptionKind | null;
+  isRfa: boolean;
+  isOfferSheet: boolean;
+  originalTeamId: string | null;
+  submittedDayIndex: number | null;
+  /** 球員考慮期：預定決定日（市場 dayIndex）與距今市場天數。 */
+  decisionDay: number | null;
+  considerationDaysLeft: number | null;
+  /** RFA 原球隊配對期限（市場 dayIndex 與日期；非 RFA 為 null）。 */
+  matchDeadlineDay: number | null;
+  matchDeadlineDate: string | null;
+  signingOpensDate: string;
+  offerCount: number;
+}
+
+/**
+ * 查詢玩家對某球員的出價目前狀態（階段 10 修 RFA 出價無回饋）：
+ * 已登記金額／年限／例外、考慮期、RFA 配對期限一律可查；無出價
+ * 時 registered=false 並說明原因（未出價／撤回冷卻中）。
+ */
+export function guidedUserOfferStatus(
+  league: League, playerId: string,
+): GuidedUserOfferStatus {
+  const g = requireGuidedState(league);
+  const fa = faStateOrThrow(league);
+  const player = findPlayer(league, playerId);
+  const entry = fa.players[playerId];
+  const rfa = fa.rfa[playerId];
+  const offers = fa.offers[playerId] ?? [];
+  const mine = offers.find((o) => o.teamId === league.userTeamId);
+  const signingOpensDate = g.freeAgency?.signingOpensDate ?? '';
+  const base: GuidedUserOfferStatus = {
+    playerId,
+    playerName: player ? displayName(player) : playerId,
+    registered: !!mine,
+    statusCode: 'none',
+    statusText: '尚未出價',
+    years: mine?.years ?? null,
+    avgAnnual: mine?.avgAnnual ?? null,
+    annualSalaries: mine ? [...mine.annualSalaries] : [],
+    exception: mine?.exception ?? null,
+    isRfa: !!entry?.isRfa || !!rfa,
+    isOfferSheet: !!rfa && rfa.offerSheet?.teamId === league.userTeamId,
+    originalTeamId: rfa?.originalTeamId ?? entry?.prevTeamId ?? null,
+    submittedDayIndex: mine?.dayIndex ?? null,
+    decisionDay: entry?.decisionDay ?? null,
+    considerationDaysLeft: entry
+      ? Math.max(0, entry.decisionDay - fa.dayIndex) : null,
+    matchDeadlineDay: rfa?.offerSheet ? rfa.matchDeadlineDay : null,
+    matchDeadlineDate: rfa?.offerSheet && g.freeAgency
+      ? addDays(g.freeAgency.startDate, rfa.matchDeadlineDay) : null,
+    signingOpensDate,
+    offerCount: offers.length,
+  };
+  if (!mine) {
+    const withdrawn = fa.withdrawnOffers?.[playerId];
+    if (withdrawn && withdrawn.teamId === league.userTeamId
+      && fa.dayIndex - withdrawn.dayIndex < BALANCE.guided.faWithdrawCooldownDays) {
+      const left = BALANCE.guided.faWithdrawCooldownDays - (fa.dayIndex - withdrawn.dayIndex);
+      return {
+        ...base, statusCode: 'withdrawnCooldown',
+        statusText: `已撤回出價，冷卻中（${left} 天後可再出價）`,
+      };
+    }
+    return base;
+  }
+  if (entry?.decided) {
+    return entry.signedTeamId === league.userTeamId
+      ? { ...base, statusCode: 'signedUser', statusText: '已與你簽約' }
+      : {
+        ...base, statusCode: 'signedElsewhere',
+        statusText: rfa?.matched === true
+          ? `原球隊 ${rfa.originalTeamId} 已配對報價單，球員留隊`
+          : `已簽 ${entry.signedTeamId}`,
+      };
+  }
+  if (base.isOfferSheet && rfa?.matched === null) {
+    return {
+      ...base, statusCode: 'offerSheetPendingMatch',
+      statusText: `報價單已登記，待原球隊 ${rfa.originalTeamId} 決定配對`
+        + `（期限 ${base.matchDeadlineDate ?? `市場第 ${rfa.matchDeadlineDay} 天`}）`,
+    };
+  }
+  if (base.isOfferSheet && rfa?.matched === true) {
+    return { ...base, statusCode: 'matched', statusText: `原球隊 ${rfa.originalTeamId} 已配對` };
+  }
+  if (base.isOfferSheet && rfa?.matched === false) {
+    return { ...base, statusCode: 'declined', statusText: `原球隊 ${rfa.originalTeamId} 未配對，球員將與你簽約` };
+  }
+  return {
+    ...base, statusCode: 'considering',
+    statusText: signingAllowedNow(league)
+      ? `出價已登記，球員考慮中（預定市場第 ${entry?.decisionDay ?? '?'} 天決定）`
+      : `出價已登記（moratorium 談判期，${signingOpensDate} 起才能正式簽約）`,
+  };
+}
+
 export interface GuidedFreeAgencyView {
   date: string;
   dayIndex: number;
   phase: 'moratorium' | 'signing' | 'closed';
   signingOpensDate: string;
-  userOffers: Array<{ playerId: string; playerName: string; years: number; avgAnnual: number; status: string }>;
-  pendingRfaMatches: Array<{ playerId: string; playerName: string; offerTeamId: string; avgAnnual: number; matchDeadlineDay: number }>;
+  userOffers: Array<{
+    playerId: string; playerName: string; years: number; avgAnnual: number;
+    status: string; statusCode: GuidedUserOfferStatusCode;
+    exception: ExceptionKind | null; isOfferSheet: boolean;
+    decisionDay: number | null; matchDeadlineDate: string | null;
+    originalTeamId: string | null;
+  }>;
+  pendingRfaMatches: Array<{ playerId: string; playerName: string; offerTeamId: string; avgAnnual: number; matchDeadlineDay: number; matchDeadlineDate: string }>;
   topFreeAgents: Array<{
     playerId: string; name: string; overall: number; age: number; position: string;
     askingSalary: number; askingYears: number; prevTeamId: string | null; isRfa: boolean;
     offerCount: number; userHasOffer: boolean;
+    userOfferStatusCode: GuidedUserOfferStatusCode;
   }>;
   signedCount: number;
   remainingCount: number;
@@ -1637,16 +1807,19 @@ export function guidedFreeAgencyView(league: League): GuidedFreeAgencyView {
   for (const [playerId, offers] of Object.entries(fa.offers)) {
     for (const o of offers) {
       if (o.teamId !== league.userTeamId) continue;
-      const entry = fa.players[playerId];
-      const player = findPlayer(league, playerId);
+      const st = guidedUserOfferStatus(league, playerId);
       userOffers.push({
         playerId,
-        playerName: player ? displayName(player) : playerId,
+        playerName: st.playerName,
         years: o.years,
         avgAnnual: o.avgAnnual,
-        status: entry?.decided
-          ? (entry.signedTeamId === league.userTeamId ? '已簽約' : `已簽 ${entry.signedTeamId}`)
-          : '考慮中',
+        status: st.statusText,
+        statusCode: st.statusCode,
+        exception: st.exception,
+        isOfferSheet: st.isOfferSheet,
+        decisionDay: st.decisionDay,
+        matchDeadlineDate: st.matchDeadlineDate,
+        originalTeamId: st.originalTeamId,
       });
     }
   }
@@ -1662,6 +1835,7 @@ export function guidedFreeAgencyView(league: League): GuidedFreeAgencyView {
     isRfa: entry.isRfa,
     offerCount: (fa.offers[player.id] ?? []).length,
     userHasOffer: (fa.offers[player.id] ?? []).some((o) => o.teamId === league.userTeamId),
+    userOfferStatusCode: guidedUserOfferStatus(league, player.id).statusCode,
   }));
   return {
     date: league.season.currentDate,
@@ -1679,6 +1853,8 @@ export function guidedFreeAgencyView(league: League): GuidedFreeAgencyView {
           offerTeamId: r.offerSheet?.teamId ?? '',
           avgAnnual: r.offerSheet?.avgAnnual ?? 0,
           matchDeadlineDay: r.matchDeadlineDay,
+          matchDeadlineDate: g.freeAgency
+            ? addDays(g.freeAgency.startDate, r.matchDeadlineDay) : '',
         };
       }),
     topFreeAgents,
@@ -1687,70 +1863,140 @@ export function guidedFreeAgencyView(league: League): GuidedFreeAgencyView {
   };
 }
 
-/** 玩家出價（moratorium 期間可出價談判，7/6 前不成交；提高出價＝取代舊出價）。 */
+/**
+ * 玩家出價（moratorium 期間可出價談判，7/6 前不成交；提高出價＝取代舊出價）。
+ * 階段 10：未指定例外時依序試 Bird（自家）→ 薪資空間 → 全額中產 →
+ * 縮水中產 → 空間中產 → 底薪，取第一個合法者（舊版預設 capSpace，
+ * 超帽球隊出價必失敗且介面無回饋，看似出價沒送出）；全部失敗時
+ * 回傳各例外失敗原因。成功／失敗皆附 guidedUserOfferStatus 狀態。
+ */
 export function guidedSubmitFreeAgentOffer(
   league: League,
   input: {
     playerId: string; years: number; avgAnnual?: number; annualSalaries?: number[];
     exception?: ExceptionKind; playerOption?: boolean; teamOption?: boolean;
   },
-): { ok: boolean; violations: string[]; detail: string; isOfferSheet?: boolean } {
+): {
+  ok: boolean; violations: string[]; detail: string; isOfferSheet?: boolean;
+  status: GuidedUserOfferStatus | null;
+} {
   const g = requireGuidedState(league);
   const fa = faStateOrThrow(league);
-  if (fa.closed) return { ok: false, violations: ['自由市場已關閉'], detail: '' };
+  const statusOf = (): GuidedUserOfferStatus | null => {
+    try { return guidedUserOfferStatus(league, input.playerId); } catch { return null; }
+  };
+  if (fa.closed) return { ok: false, violations: ['自由市場已關閉'], detail: '', status: statusOf() };
   const player = findPlayer(league, input.playerId);
-  if (!player) return { ok: false, violations: [`找不到球員 ${input.playerId}`], detail: '' };
+  if (!player) return { ok: false, violations: [`找不到球員 ${input.playerId}`], detail: '', status: null };
   const entry = fa.players[input.playerId];
-  const exception = input.exception
-    ?? (entry?.prevTeamId === league.userTeamId && player.yearsInTeam >= 3 ? 'bird' : 'capSpace');
-  const avg = input.avgAnnual ?? entry?.askingSalary ?? expectedSalary(player, g.seasonYear);
+  if (!entry) {
+    return {
+      ok: false,
+      violations: [`${displayName(player)}不在自由球員市場內（已簽約或不在市場中）`],
+      detail: '', status: statusOf(),
+    };
+  }
+  // 撤回冷卻（反作弊）：撤回後冷卻天數內不得重新出價刷好感。
+  const withdrawn = fa.withdrawnOffers?.[input.playerId];
+  const hasExistingOffer = (fa.offers[input.playerId] ?? [])
+    .some((o) => o.teamId === league.userTeamId);
+  if (!hasExistingOffer && withdrawn && withdrawn.teamId === league.userTeamId
+    && fa.dayIndex - withdrawn.dayIndex < BALANCE.guided.faWithdrawCooldownDays) {
+    const left = BALANCE.guided.faWithdrawCooldownDays - (fa.dayIndex - withdrawn.dayIndex);
+    return {
+      ok: false,
+      violations: [`你剛撤回對 ${displayName(player)} 的出價，冷卻中（${left} 天後可再出價）`],
+      detail: '', status: statusOf(),
+    };
+  }
+  const avg = input.avgAnnual ?? entry.askingSalary ?? expectedSalary(player, g.seasonYear);
   const step = Math.floor(avg * BALANCE.salary.maxRaiseNonBird * 0.5);
   const annualSalaries = input.annualSalaries
     ?? Array.from({ length: input.years }, (_, i) => avg - Math.floor((step * (input.years - 1)) / 2) + step * i);
+  const candidates: ExceptionKind[] = input.exception
+    ? [input.exception]
+    : [
+      ...(entry.prevTeamId === league.userTeamId && player.yearsInTeam >= 3
+        ? ['bird' as ExceptionKind] : []),
+      'capSpace', 'fullMLE', 'taxpayerMLE', 'room', 'minimum',
+    ];
   // 提高／修改出價：先撤舊出價（RFA 報價單未決時 submitOffer 會擋下覆蓋）。
   const existing = fa.offers[input.playerId] ?? [];
-  fa.offers[input.playerId] = existing.filter((o) => o.teamId !== league.userTeamId);
-  const offer: Offer = {
-    playerId: input.playerId, teamId: league.userTeamId, years: input.years,
-    annualSalaries, exception,
-    playerOption: input.playerOption ?? false,
-    teamOption: input.teamOption ?? false,
-  };
-  const r = submitOffer(fa, league, offer);
-  if (!r.ok) {
-    fa.offers[input.playerId] = existing;
+  const failures: string[] = [];
+  for (const exception of candidates) {
+    fa.offers[input.playerId] = existing.filter((o) => o.teamId !== league.userTeamId);
+    const offer: Offer = {
+      playerId: input.playerId, teamId: league.userTeamId, years: input.years,
+      annualSalaries, exception,
+      playerOption: input.playerOption ?? false,
+      teamOption: input.teamOption ?? false,
+    };
+    const r = submitOffer(fa, league, offer);
+    if (!r.ok) {
+      failures.push(...r.violations);
+      continue;
+    }
+    // moratorium 期間登記的 RFA 報價單：配對時鐘自開簽日起算
+    // （7/6＋2 天），不因談判期提前登記而逾期。
+    if (r.isOfferSheet && !signingAllowedNow(league)) {
+      const rfa = fa.rfa[input.playerId];
+      if (rfa) {
+        rfa.matchDeadlineDay = Math.max(
+          rfa.matchDeadlineDay, BALANCE.guided.faMoratoriumDays + 2,
+        );
+      }
+    }
+    if (fa.withdrawnOffers) delete fa.withdrawnOffers[input.playerId];
+    if (g.freeAgency && !g.freeAgency.userTargetPlayerIds.includes(input.playerId)) {
+      g.freeAgency.userTargetPlayerIds.push(input.playerId);
+    }
+    const status = statusOf();
+    const detail = `向 ${displayName(player)} 出價 ${input.years} 年、均薪 $${Math.round(annualSalaries.reduce((s, v) => s + v, 0) / annualSalaries.length).toLocaleString('en-US')}`
+      + `（例外：${exception}；${status?.statusText ?? '出價已登記'}）`;
+    recordGuidedHistory(league, 'freeAgency', 'userOffer', detail);
     syncGuidedWeakMaps(league);
-    return { ok: false, violations: r.violations, detail: '' };
+    return { ok: true, violations: [], detail, isOfferSheet: r.isOfferSheet, status };
   }
-  if (g.freeAgency && !g.freeAgency.userTargetPlayerIds.includes(input.playerId)) {
-    g.freeAgency.userTargetPlayerIds.push(input.playerId);
-  }
-  const detail = `向 ${displayName(player)} 出價 ${input.years} 年、均薪 $${Math.round(annualSalaries.reduce((s, v) => s + v, 0) / annualSalaries.length).toLocaleString('en-US')}`
-    + (signingAllowedNow(league) ? '（球員考慮中）' : '（moratorium 談判期，7/6 起才能正式簽約）');
-  recordGuidedHistory(league, 'freeAgency', 'userOffer', detail);
+  fa.offers[input.playerId] = existing;
   syncGuidedWeakMaps(league);
-  return { ok: true, violations: [], detail, isOfferSheet: r.isOfferSheet };
+  return {
+    ok: false,
+    violations: [...new Set(failures)],
+    detail: '', status: statusOf(),
+  };
 }
 
-/** 撤回玩家出價。 */
+/** 撤回玩家出價（記錄撤回冷卻，見 guidedSubmitFreeAgentOffer）。 */
 export function guidedWithdrawFreeAgentOffer(
   league: League, playerId: string,
-): { ok: boolean; violations: string[]; detail: string } {
+): { ok: boolean; violations: string[]; detail: string; status: GuidedUserOfferStatus | null } {
   requireGuidedState(league);
   const fa = faStateOrThrow(league);
-  const before = (fa.offers[playerId] ?? []).length;
+  const mine = (fa.offers[playerId] ?? []).find((o) => o.teamId === league.userTeamId);
+  if (!mine) {
+    return {
+      ok: false, violations: ['你沒有對該球員的出價可撤回'], detail: '',
+      status: guidedUserOfferStatus(league, playerId),
+    };
+  }
   fa.offers[playerId] = (fa.offers[playerId] ?? [])
     .filter((o) => o.teamId !== league.userTeamId);
   const rfa = fa.rfa[playerId];
   if (rfa?.offerSheet?.teamId === league.userTeamId && rfa.matched === null) {
     rfa.offerSheet = null;
   }
+  fa.withdrawnOffers = fa.withdrawnOffers ?? {};
+  fa.withdrawnOffers[playerId] = {
+    teamId: league.userTeamId, dayIndex: fa.dayIndex, avgAnnual: mine.avgAnnual,
+  };
   syncGuidedWeakMaps(league);
-  if ((fa.offers[playerId] ?? []).length === before) {
-    return { ok: false, violations: ['你沒有對該球員的出價可撤回'], detail: '' };
-  }
   const player = findPlayer(league, playerId);
-  return { ok: true, violations: [], detail: `撤回對 ${player ? displayName(player) : playerId} 的出價` };
+  return {
+    ok: true, violations: [],
+    detail: `撤回對 ${player ? displayName(player) : playerId} 的出價`
+      + `（${BALANCE.guided.faWithdrawCooldownDays} 天冷卻後可再出價）`,
+    status: guidedUserOfferStatus(league, playerId),
+  };
 }
 
 /** 玩家決定 RFA 配對（7/6 前不能正式簽約，配對決定亦須等開簽）。 */
@@ -1780,6 +2026,17 @@ export function guidedResolveRfaMatch(
 function afterFreeAgencyDay(league: League): void {
   const g = requireGuidedState(league);
   const fa = faStateOrThrow(league);
+  // moratorium 期間登記的 RFA 報價單（AI 或玩家）：配對期限自開簽日
+  // 起算 2 天，不因談判期提前登記而在開簽前逾期（階段 10）。
+  if (!signingAllowedNow(league)) {
+    for (const rfa of Object.values(fa.rfa)) {
+      if (rfa.offerSheet && rfa.matched === null) {
+        rfa.matchDeadlineDay = Math.max(
+          rfa.matchDeadlineDay, BALANCE.guided.faMoratoriumDays + 2,
+        );
+      }
+    }
+  }
   if (g.freeAgency) {
     g.freeAgency.dayIndex = fa.dayIndex;
     g.freeAgency.signedCount = Object.values(fa.players).filter((e) => e.decided).length;

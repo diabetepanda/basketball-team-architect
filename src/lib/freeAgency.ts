@@ -115,6 +115,9 @@ export interface FreeAgencyState {
   players: Record<string, FAPlayerEntry>;
   offers: Record<string, OfferRecord[]>;
   rfa: Record<string, RfaEntry>;
+  /** 玩家撤回出價紀錄（階段 10 反作弊：撤回冷卻，見 guided.ts）。
+   * key＝playerId；舊存檔缺失時視為無紀錄。 */
+  withdrawnOffers?: Record<string, { teamId: string; dayIndex: number; avgAnnual: number }>;
 }
 
 export interface PreferenceWeights {
@@ -408,7 +411,21 @@ export function createFreeAgencyState(
   for (const p of poolPlayers) {
     // 池內球員也可能帶有 extra 資訊（前東家／前年薪／RFA），須一併帶入登記，
     // 否則 cap hold 與 QO 讀不到 prevSalary 而退回底薪估算。
-    state.players[p.id] = entryFor(league, p, opts.rng, seasonYear, difficulty, extraByPlayer.get(p.id));
+    const extra = extraByPlayer.get(p.id);
+    state.players[p.id] = entryFor(league, p, opts.rng, seasonYear, difficulty, extra);
+    // 階段 10 bug1 根因：池內 RFA 只在下方 extra 迴圈登記 rfa 紀錄，
+    // 但池內球員已在 state.players，下方迴圈直接跳過——RFA 身份遺失，
+    // 出價被當一般自由球員、原球隊配對流程永遠不觸發。此處同步登記。
+    if (extra?.isRfa && extra.qualifyingOffer != null) {
+      state.rfa[p.id] = {
+        playerId: p.id,
+        originalTeamId: extra.prevTeamId ?? '',
+        qualifyingOffer: extra.qualifyingOffer,
+        offerSheet: null,
+        matched: null,
+        matchDeadlineDay: 0,
+      };
+    }
   }
   for (const info of opts.extraFreeAgents ?? []) {
     const p = findPlayer(league, info.playerId);
@@ -696,12 +713,29 @@ export function submitOffer(
       };
     }
     const record: OfferRecord = { ...offer, dayIndex: state.dayIndex, date: league.season.currentDate, avgAnnual: avgAnnualOf(offer) };
+    // 階段 10：RFA 報價單與一般報價同一套檢查——capSpace 須扣自家
+    // cap hold、名單上限須合規。舊版 RFA 分支只做 validateOffer，
+    // 可繞過 cap hold 佔位（反作弊漏洞）。
+    if (offer.exception === 'capSpace') {
+      const payrollInfo = teamPayroll(team, teamPlayers(league, team.id), state.seasonYear);
+      const holds = teamCapHoldsTotal(state, league, team.id, offer.playerId);
+      const effectiveSpace = payrollInfo.capSpace - holds;
+      if (offer.annualSalaries[0] > effectiveSpace) {
+        return {
+          ok: false,
+          violations: [
+            `薪資空間不足（含 cap hold）：剩餘空間 $${effectiveSpace.toLocaleString('en-US')}（薪資帽空間 $${payrollInfo.capSpace.toLocaleString('en-US')}，自家未簽自由球員保留額 $${holds.toLocaleString('en-US')}），報價首年 $${offer.annualSalaries[0].toLocaleString('en-US')} 塞不進去；請先處理自家自由球員（簽回或放棄權利）再簽外人`,
+          ],
+        };
+      }
+    }
     const validation = validateOffer(
       { team, players: teamPlayers(league, team.id), seasonYear: state.seasonYear, birdRights: birdRightsOnFreeAgent(state, league, offer.teamId, player), phase: rosterPhaseForSeasonPhase(league.season.phase) },
       offer,
     );
-    if (!validation.ok) {
-      return { ok: false, violations: validation.violations };
+    const rfaViolations = [...validation.violations, ...standardRosterIssues(team, league.season.phase)];
+    if (rfaViolations.length > 0) {
+      return { ok: false, violations: rfaViolations };
     }
     rfa.offerSheet = record;
     rfa.matchDeadlineDay = state.dayIndex + 2;
@@ -873,7 +907,9 @@ export function signPlayerFromOffer(
     : 0;
   team.rosterIds.push(playerId);
   syncPlayerContractSnapshot(player, contract);
-  if (offer.exception === 'fullMLE' || offer.exception === 'taxpayerMLE' || offer.exception === 'room') {
+  if (offer.exception === 'fullMLE' || offer.exception === 'taxpayerMLE'
+    || offer.exception === 'room' || offer.exception === 'capSpace') {
+    // capSpace 一併標記（階段 10 例外順序：用過空間後不得再用中產）。
     markExceptionUsed(team, offer.exception);
   }
   // 階段 7：DPE 成交即標記用掉（每筆特例只能用一次；用掉後 validateOffer

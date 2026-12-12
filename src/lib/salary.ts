@@ -533,6 +533,20 @@ export function validateOffer(
     if (exceptionUsed(team, kind)) {
       violations.push(`${label}本季已使用過（每季限用一次）`);
     }
+    // 例外使用順序（階段 10 反作弊）：本季已用薪資空間簽約者，不得再用
+    // 全額／縮水中產（先用空間衝到帽上、再用中產是雙重佔便宜；真實 CBA
+    // 用掉空間後只剩空間中產）。空間中產與全額／縮水中產互斥。
+    if ((kind === 'fullMLE' || kind === 'taxpayerMLE')
+      && (team.exceptionsUsed as Record<string, unknown> | undefined)?.capSpace === true) {
+      violations.push(
+        `例外使用順序不符：${team.id} 本季已用薪資空間簽約，不得再使用${label}（請改用空間中產或底薪）`,
+      );
+    }
+    if (kind === 'room' && (exceptionUsed(team, 'fullMLE') || exceptionUsed(team, 'taxpayerMLE'))) {
+      violations.push(
+        `例外使用順序不符：${team.id} 本季已使用全額／縮水中產，不得再使用空間中產`,
+      );
+    }
     const amount = midLevelAmount(kind, seasonYear);
     if (firstYear > amount) {
       violations.push(

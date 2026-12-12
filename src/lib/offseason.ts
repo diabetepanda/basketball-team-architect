@@ -433,7 +433,53 @@ export function processExpiringContracts(
     // （含 90 分級）被年齡線擋下後白白流失；留人後仍可交易換資產。
     // 中段球員（78–84）維持原門檻。
     const isCoreStar = isStar;
-    const tryRenew =
+    // 階段 10 核心自由離隊：85+ 核心不再無條件續約。依理由擲骰
+    // （BALANCE.ai.behavior.coreLetGo）：重建時間線不合／高齡衰退／
+    // 超稅薪資壓力／球員想離開（士氣低、要求交易）。放走者進自由
+    // 市場，逐人原因寫入 coreExtensionLog（action='letGo'）供校準表。
+    let letGoCore = false;
+    if (isCoreStar) {
+      const LG = BALANCE.ai.behavior.coreLetGo;
+      const reasons: string[] = [];
+      let prob = LG.base;
+      if (position === 'rebuilding' && player.age >= 31) {
+        prob += LG.rebuildingAge31;
+        reasons.push(`重建隊時間線不合（${player.age} 歲核心與重建期錯位）`);
+      }
+      if (position === 'rebuilding' && player.age >= 34) {
+        prob += LG.rebuildingAge34;
+        reasons.push('重建隊不留高齡核心大約');
+      }
+      if (player.age >= 35) {
+        prob += LG.age35;
+        reasons.push(`老化衰退風險（${player.age} 歲）`);
+      }
+      if (teamOverTax && player.age >= 32) {
+        prob += LG.overTaxAge32;
+        reasons.push('超稅隊薪資壓力，不再以大約留老核心');
+      }
+      const moraleNow = league.playerMorale?.[player.id]?.morale ?? player.morale;
+      if (typeof moraleNow === 'number' && moraleNow < LG.lowMoraleThreshold) {
+        prob += LG.lowMorale;
+        reasons.push(`球員士氣低（${Math.round(moraleNow)}），留隊意願低`);
+      }
+      if ((league.tradeDemands ?? []).some(
+        (d) => d.playerId === player.id && !d.resolved)) {
+        prob += LG.tradeDemand;
+        reasons.push('球員曾要求交易，想離開');
+      }
+      prob = Math.min(LG.max, prob);
+      if (rng.chance(prob)) {
+        letGoCore = true;
+        if (!Array.isArray(league.coreExtensionLog)) league.coreExtensionLog = [];
+        league.coreExtensionLog.push({
+          playerId: player.id, teamId, season: league.currentSeason,
+          date: league.season.currentDate, ok: false, action: 'letGo',
+          detail: reasons.length > 0 ? reasons.join('；') : '球隊選擇不續約核心，改走年輕化／薪資彈性',
+        });
+      }
+    }
+    const tryRenew = !letGoCore &&
       player.overall >= 78 &&
       (isCoreStar || position !== 'rebuilding' || player.age < 28) &&
       !(teamOverTax && !taxStar && !isCoreStar);
@@ -762,8 +808,10 @@ export function aiTeamsMakeOffers(
         // 取代，其佔用即釋放；不排除會讓新報價永遠算不出比舊報價高的價錢）。
         const spaceAvail = effectiveSpace + (ownOld?.exception === 'capSpace' ? (ownOld.annualSalaries[0] ?? 0) : 0);
         const reservedByOthers = (k: ExceptionKind) => reservedException.get(team.id)?.has(k) === true && ownOld?.exception !== k;
-        const fullMleFree = !exceptionUsed(team, 'fullMLE') && !reservedByOthers('fullMLE');
-        const taxMleFree = !exceptionUsed(team, 'taxpayerMLE') && !reservedByOthers('taxpayerMLE');
+        // 階段 10 例外順序：本季用過薪資空間簽約者不得再用全額／縮水中產。
+        const capSpaceUsed = (team.exceptionsUsed as Record<string, unknown> | undefined)?.capSpace === true;
+        const fullMleFree = !capSpaceUsed && !exceptionUsed(team, 'fullMLE') && !reservedByOthers('fullMLE');
+        const taxMleFree = !capSpaceUsed && !exceptionUsed(team, 'taxpayerMLE') && !reservedByOthers('taxpayerMLE');
         const roomFree = payrollInfo.exceptionsAvailable.includes('room') && !reservedByOthers('room');
         if (spaceAvail >= entry.askingSalary) {
           exception = 'capSpace';
@@ -1214,13 +1262,15 @@ export function aiFillRosters(league: League, rng: Rng, opts: { autoUserTeam?: b
               midLevelAmount('fullMLE', league.currentSeason),
             );
             firstYear = Math.min(Math.max(entry.askingSalary, gapShare), fillCap, gap, space);
-          } else if (!overTax && !exceptionUsed(team, 'fullMLE')) {
+          } else if (!overTax && !exceptionUsed(team, 'fullMLE')
+            && (team.exceptionsUsed as Record<string, unknown> | undefined)?.capSpace !== true) {
             exception = 'fullMLE';
             firstYear = Math.min(entry.askingSalary, gap, midLevelAmount('fullMLE', league.currentSeason));
           } else if (space > 0) {
             exception = 'capSpace';
             firstYear = Math.min(space, gap);
-          } else if (overTax && !exceptionUsed(team, 'taxpayerMLE')) {
+          } else if (overTax && !exceptionUsed(team, 'taxpayerMLE')
+            && (team.exceptionsUsed as Record<string, unknown> | undefined)?.capSpace !== true) {
             exception = 'taxpayerMLE';
             firstYear = Math.min(entry.askingSalary, gap, midLevelAmount('taxpayerMLE', league.currentSeason));
           } else if (payrollInfo.exceptionsAvailable.includes('room')) {

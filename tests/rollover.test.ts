@@ -273,6 +273,9 @@ test('serializeLeague／deserializeLeague：JSON round-trip 內容一致，壞�
   assert.equal(back.games.length, 1230);
   assert.equal(back.archivedGames?.length, 3);
   assert.equal(back.seasonHistory?.length, 1);
+  // 階段 10：讀檔補 saveVersion=2，其餘內容與原聯盟一致。
+  assert.equal(back.saveVersion, 2);
+  league.saveVersion = 2;
   assert.deepEqual(back, league);
   assert.throws(() => deserializeLeague('not json'), /不是有效的 JSON/);
   assert.throws(() => deserializeLeague('{"id": 1}'), /缺少 id／teams／players/);

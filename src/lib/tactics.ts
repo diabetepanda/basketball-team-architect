@@ -153,7 +153,7 @@ export interface TacticsGameModifier {
    * fgDelta = clamp(coachExecution + styleMismatch + fitPenalty, ±totalFgDeltaMax)；
    * fitPenalty = −min(fitPenaltyMax, (threeGap+insideGap+paceGap)/10 × fitPenaltyPerGap)。 */
   detail: {
-    coachExecution: number; styleMismatch: number; fitPenalty: number;
+    coachExecution: number; assistantExecution: number; styleMismatch: number; fitPenalty: number;
     /** 配合度 0–1（tacticsFit.fit）。 */
     fit: number;
     threeGap: number; insideGap: number; paceGap: number;
@@ -185,10 +185,15 @@ export function tacticsGameModifier(
   const totalGap = threeGap + insideGap + paceGap;
   const fitPenalty = -Math.min(T.fitPenaltyMax, (totalGap / 10) * T.fitPenaltyPerGap);
   let coachExecution = 0;
+  let assistantExecution = 0;
   let styleMismatch = 0;
   if (coach) {
     if (league) {
-      coachExecution = staffBonusBreakdown(league, coach.teamId ?? '', date).coachExecutionFgDelta;
+      const bonuses = staffBonusBreakdown(league, coach.teamId ?? '', date);
+      coachExecution = bonuses.coachExecutionFgDelta;
+      // 階段 10：助理教練執行與總教練同列戰術執行，合計仍受
+      // totalFgDeltaMax 總上限約束（戰術總影響不變大）。
+      assistantExecution = bonuses.assistantExecutionFgDelta;
     } else {
       // 無聯盟上下文時以等級直算（測試用）：(平均分 − 2) × 0.01，夾 ±0.03。
       const scores = ['offense', 'defense'].map((k) => {
@@ -203,7 +208,7 @@ export function tacticsGameModifier(
       styleMismatch = -T.styleMismatchPenalty;
     }
   }
-  const fgDelta = Math.max(-T.totalFgDeltaMax, Math.min(T.totalFgDeltaMax, coachExecution + styleMismatch + fitPenalty));
+  const fgDelta = Math.max(-T.totalFgDeltaMax, Math.min(T.totalFgDeltaMax, coachExecution + assistantExecution + styleMismatch + fitPenalty));
   // 三分佔比跟隨傾向設定（50 為中性）：傾向高多投三分、傾向低少投；
   // 射手不足時效率由 fitPenalty 打折，不另行壓低出手數。
   const threeShareDelta = Math.max(-T.threeShareMax, Math.min(T.threeShareMax,
@@ -214,7 +219,7 @@ export function tacticsGameModifier(
   return {
     fgDelta, threeShareDelta, possessionDelta, oppTurnoverDelta, ownFoulDelta,
     detail: {
-      coachExecution, styleMismatch, fitPenalty,
+      coachExecution, assistantExecution, styleMismatch, fitPenalty,
       fit: fit.fit, threeGap, insideGap, paceGap,
       rosterThreeAbility: fit.rosterThreeAbility,
       rosterInsideAbility: fit.rosterInsideAbility,

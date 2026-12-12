@@ -1,0 +1,7676 @@
+{
+  "generatedAt": "2026-12-12T06:28:31.650Z",
+  "methodology": "guided 連跑同 phase9d 口徑擴至 30 季：背景模擬 2026-27（種子 1）→ 每季 12 關全部交給 AI → 開季快照 → runFullSeason（種子＝季序 2..30、AI 提案一律拒絕）→ startGuidedOffseason；核心觀察＝開季 AI 隊 Overall ≥85 且合約剩 1 年；低順位翻身＝draftYear 屆 31 順位後或落選者，5 年後開季 Overall ≥75/≥78 比例（分母＝該屆開季量測到的人數）；1v8＝首輪第 1 種子系列賽勝率（背景季未量測）",
+  "seasons": 30,
+  "rows": [
+    {
+      "season": 2026,
+      "openingSeason": 2027,
+      "seed": 1,
+      "champion": "TOR",
+      "opening": {
+        "n": 450,
+        "mean": 78,
+        "n85Plus": 63,
+        "n90Plus": 24,
+        "overTaxTeams": 16,
+        "payrollMedianPctCap": 122.7,
+        "payrollMeanPctCap": 121,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 44,
+          "mean": 71.2,
+          "n85": 0,
+          "n90": 0
+        },
+        "real": {
+          "n": 406,
+          "mean": 78.8,
+          "n85": 63,
+          "n90": 24
+        },
+        "ageBands": {
+          "u24": {
+            "n": 164,
+            "mean": 76.6,
+            "n85": 17
+          },
+          "a25_29": {
+            "n": 176,
+            "mean": 79.1,
+            "n85": 27
+          },
+          "a30_34": {
+            "n": 86,
+            "mean": 78.4,
+            "n85": 15
+          },
+          "a35p": {
+            "n": 24,
+            "mean": 78.6,
+            "n85": 4
+          }
+        },
+        "freeAgentPool": 66,
+        "totalPlayers": 516
+      },
+      "overTaxTeams": 16,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 4.7,
+      "seasonSeconds": null,
+      "demandsThisSeason": null,
+      "coreWatchCount": 2,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 2,
+      "coreDetail": [
+        {
+          "playerId": "MIL-tyler-herro",
+          "name": "泰勒·赫洛",
+          "teamId": "MIL",
+          "overall": 85,
+          "age": 26,
+          "phase": null,
+          "morale": null,
+          "outcome": "retained",
+          "nowTeamId": "MIL",
+          "reason": null
+        },
+        {
+          "playerId": "GSW-jimmy-butler",
+          "name": "吉米·巴特勒",
+          "teamId": "GSW",
+          "overall": 85,
+          "age": 37,
+          "phase": null,
+          "morale": null,
+          "outcome": "retained",
+          "nowTeamId": "GSW",
+          "reason": null
+        }
+      ],
+      "sellCoreThisSeason": [],
+      "firstRound1v8": [],
+      "saveMB": 2.38,
+      "saveComponents": null,
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 12,
+        "fullMLE": 7,
+        "taxpayerMLE": 11,
+        "room": 3
+      },
+      "heldFuturePicks": 416,
+      "userFuturePicks": 9,
+      "faSigned": 194,
+      "qoReSign": 71,
+      "draftTradeOffers": 1,
+      "retired": 7
+    },
+    {
+      "season": 2027,
+      "openingSeason": 2028,
+      "seed": 2,
+      "champion": "LAL",
+      "opening": {
+        "n": 450,
+        "mean": 78.3,
+        "n85Plus": 73,
+        "n90Plus": 26,
+        "overTaxTeams": 17,
+        "payrollMedianPctCap": 125.6,
+        "payrollMeanPctCap": 123.3,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 67,
+          "mean": 72.4,
+          "n85": 0,
+          "n90": 0
+        },
+        "real": {
+          "n": 383,
+          "mean": 79.4,
+          "n85": 73,
+          "n90": 26
+        },
+        "ageBands": {
+          "u24": {
+            "n": 158,
+            "mean": 77.1,
+            "n85": 20
+          },
+          "a25_29": {
+            "n": 166,
+            "mean": 79.6,
+            "n85": 31
+          },
+          "a30_34": {
+            "n": 101,
+            "mean": 78.8,
+            "n85": 19
+          },
+          "a35p": {
+            "n": 25,
+            "mean": 75.8,
+            "n85": 3
+          }
+        },
+        "freeAgentPool": 97,
+        "totalPlayers": 547
+      },
+      "overTaxTeams": 17,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 4.6,
+      "seasonSeconds": 18.4,
+      "demandsThisSeason": 0,
+      "coreWatchCount": 3,
+      "coreLetGoCount": 1,
+      "coreSoldCount": 1,
+      "coreRetainedCount": 1,
+      "coreDetail": [
+        {
+          "playerId": "BKN-michael-porter-jr",
+          "name": "小麥可·波特",
+          "teamId": "BKN",
+          "overall": 85,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 65,
+          "outcome": "retained",
+          "nowTeamId": "BKN",
+          "reason": null
+        },
+        {
+          "playerId": "IND-pascal-siakam",
+          "name": "帕斯卡·席亞康",
+          "teamId": "IND",
+          "overall": 87,
+          "age": 33,
+          "phase": "rebuilding",
+          "morale": 54,
+          "outcome": "freeDeparture",
+          "nowTeamId": "GSW",
+          "reason": "重建隊時間線不合（34 歲核心與重建期錯位）；重建隊不留高齡核心大約；球員士氣低（42），留隊意願低"
+        },
+        {
+          "playerId": "MEM-ty-jerome",
+          "name": "泰·傑洛姆",
+          "teamId": "MEM",
+          "overall": 86,
+          "age": 30,
+          "phase": "rebuilding",
+          "morale": 35,
+          "outcome": "sold",
+          "nowTeamId": "TOR",
+          "reason": null
+        }
+      ],
+      "sellCoreThisSeason": [
+        {
+          "playerId": "MEM-ty-jerome",
+          "teamId": "MEM",
+          "date": "2028-01-01",
+          "detail": "賣至 TOR，換回 Allen Graves、Jakob Poeltl＋選秀權 PICK-TOR-2028-R1"
+        }
+      ],
+      "firstRound1v8": [
+        {
+          "homeTeamId": "DET",
+          "awayTeamId": "CLE",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "winnerTeamId": "DET",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "ATL",
+          "awayTeamId": "MIA",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "ATL",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "PHI",
+          "awayTeamId": "CHA",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "PHI",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "BOS",
+          "awayTeamId": "MIL",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "BOS",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "UTA",
+          "awayTeamId": "SAC",
+          "homeSeed": 1,
+          "awaySeed": 10,
+          "winnerTeamId": "UTA",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "LAL",
+          "awayTeamId": "PHX",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "LAL",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "SAS",
+          "awayTeamId": "OKC",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "SAS",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "HOU",
+          "awayTeamId": "MIN",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "MIN",
+          "homeWins": 3,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        }
+      ],
+      "saveMB": 3.13,
+      "saveComponents": null,
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 10,
+        "fullMLE": 15,
+        "taxpayerMLE": 12,
+        "room": 2
+      },
+      "heldFuturePicks": 417,
+      "userFuturePicks": 9,
+      "faSigned": 229,
+      "qoReSign": 76,
+      "draftTradeOffers": 1,
+      "retired": 39
+    },
+    {
+      "season": 2028,
+      "openingSeason": 2029,
+      "seed": 3,
+      "champion": "LAL",
+      "opening": {
+        "n": 450,
+        "mean": 78.4,
+        "n85Plus": 69,
+        "n90Plus": 30,
+        "overTaxTeams": 22,
+        "payrollMedianPctCap": 128.1,
+        "payrollMeanPctCap": 127.3,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 94,
+          "mean": 73.3,
+          "n85": 0,
+          "n90": 0
+        },
+        "real": {
+          "n": 356,
+          "mean": 79.7,
+          "n85": 69,
+          "n90": 30
+        },
+        "ageBands": {
+          "u24": {
+            "n": 150,
+            "mean": 76.7,
+            "n85": 14
+          },
+          "a25_29": {
+            "n": 164,
+            "mean": 80.5,
+            "n85": 35
+          },
+          "a30_34": {
+            "n": 111,
+            "mean": 78.3,
+            "n85": 16
+          },
+          "a35p": {
+            "n": 25,
+            "mean": 74.3,
+            "n85": 4
+          }
+        },
+        "freeAgentPool": 97,
+        "totalPlayers": 547
+      },
+      "overTaxTeams": 22,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 4.8,
+      "seasonSeconds": 18.1,
+      "demandsThisSeason": 7,
+      "coreWatchCount": 3,
+      "coreLetGoCount": 1,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 2,
+      "coreDetail": [
+        {
+          "playerId": "BKN-michael-porter-jr",
+          "name": "小麥可·波特",
+          "teamId": "BKN",
+          "overall": 85,
+          "age": 30,
+          "phase": "rebuilding",
+          "morale": 57,
+          "outcome": "retained",
+          "nowTeamId": "BKN",
+          "reason": null
+        },
+        {
+          "playerId": "IND-pascal-siakam",
+          "name": "帕斯卡·席亞康",
+          "teamId": "GSW",
+          "overall": 86,
+          "age": 34,
+          "phase": "competitive",
+          "morale": 42,
+          "outcome": "retained",
+          "nowTeamId": "GSW",
+          "reason": null
+        },
+        {
+          "playerId": "WAS-anthony-davis",
+          "name": "安東尼·戴維斯",
+          "teamId": "SAC",
+          "overall": 89,
+          "age": 35,
+          "phase": "rebuilding",
+          "morale": 57,
+          "outcome": "freeDeparture",
+          "nowTeamId": "DEN",
+          "reason": "重建隊時間線不合（36 歲核心與重建期錯位）；重建隊不留高齡核心大約；老化衰退風險（36 歲）；球員士氣低（47），留隊意願低"
+        }
+      ],
+      "sellCoreThisSeason": [],
+      "firstRound1v8": [
+        {
+          "homeTeamId": "DET",
+          "awayTeamId": "TOR",
+          "homeSeed": 1,
+          "awaySeed": 9,
+          "winnerTeamId": "DET",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "PHI",
+          "awayTeamId": "CLE",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "PHI",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "ATL",
+          "awayTeamId": "ORL",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "ATL",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "BOS",
+          "awayTeamId": "CHA",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "BOS",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "LAL",
+          "awayTeamId": "LAC",
+          "homeSeed": 1,
+          "awaySeed": 10,
+          "winnerTeamId": "LAL",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "NOP",
+          "awayTeamId": "DAL",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "DAL",
+          "homeWins": 2,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "MIN",
+          "awayTeamId": "DEN",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "DEN",
+          "homeWins": 0,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "HOU",
+          "awayTeamId": "SAS",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "HOU",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": false,
+          "seed1Won": null
+        }
+      ],
+      "saveMB": 3.82,
+      "saveComponents": null,
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 9,
+        "fullMLE": 16,
+        "taxpayerMLE": 12,
+        "room": 10
+      },
+      "heldFuturePicks": 417,
+      "userFuturePicks": 11,
+      "faSigned": 246,
+      "qoReSign": 107,
+      "draftTradeOffers": 1,
+      "retired": 70
+    },
+    {
+      "season": 2029,
+      "openingSeason": 2030,
+      "seed": 4,
+      "champion": "CHA",
+      "opening": {
+        "n": 450,
+        "mean": 78.6,
+        "n85Plus": 72,
+        "n90Plus": 30,
+        "overTaxTeams": 21,
+        "payrollMedianPctCap": 131.8,
+        "payrollMeanPctCap": 129,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 120,
+          "mean": 74.6,
+          "n85": 2,
+          "n90": 0
+        },
+        "real": {
+          "n": 330,
+          "mean": 80.1,
+          "n85": 70,
+          "n90": 30
+        },
+        "ageBands": {
+          "u24": {
+            "n": 156,
+            "mean": 76.8,
+            "n85": 14
+          },
+          "a25_29": {
+            "n": 151,
+            "mean": 81.3,
+            "n85": 38
+          },
+          "a30_34": {
+            "n": 117,
+            "mean": 78.6,
+            "n85": 18
+          },
+          "a35p": {
+            "n": 26,
+            "mean": 73.8,
+            "n85": 2
+          }
+        },
+        "freeAgentPool": 115,
+        "totalPlayers": 565
+      },
+      "overTaxTeams": 21,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 4.9,
+      "seasonSeconds": 20,
+      "demandsThisSeason": 3,
+      "coreWatchCount": 5,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 1,
+      "coreRetainedCount": 4,
+      "coreDetail": [
+        {
+          "playerId": "IND-tyrese-haliburton",
+          "name": "泰瑞斯·哈利伯頓",
+          "teamId": "MIA",
+          "overall": 91,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 27,
+          "outcome": "retained",
+          "nowTeamId": "MIA",
+          "reason": null
+        },
+        {
+          "playerId": "MIA-bam-adebayo",
+          "name": "巴姆·阿德巴約",
+          "teamId": "MIA",
+          "overall": 86,
+          "age": 32,
+          "phase": "rebuilding",
+          "morale": 51,
+          "outcome": "sold",
+          "nowTeamId": "ATL",
+          "reason": null
+        },
+        {
+          "playerId": "MIL-tyler-herro",
+          "name": "泰勒·赫洛",
+          "teamId": "SAC",
+          "overall": 85,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 61,
+          "outcome": "retained",
+          "nowTeamId": "SAC",
+          "reason": null
+        },
+        {
+          "playerId": "LAC-darius-garland",
+          "name": "達瑞斯·賈蘭德",
+          "teamId": "LAC",
+          "overall": 87,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 52,
+          "outcome": "retained",
+          "nowTeamId": "LAC",
+          "reason": null
+        },
+        {
+          "playerId": "UTA-jaren-jackson-jr",
+          "name": "小賈倫·傑克森",
+          "teamId": "MIA",
+          "overall": 87,
+          "age": 30,
+          "phase": "rebuilding",
+          "morale": 69,
+          "outcome": "retained",
+          "nowTeamId": "MIA",
+          "reason": null
+        }
+      ],
+      "sellCoreThisSeason": [
+        {
+          "playerId": "BKN-michael-porter-jr",
+          "teamId": "BKN",
+          "date": "2029-11-01",
+          "detail": "賣至 OKC，換回 Isaiah Hartenstein＋選秀權 PICK-OKC-2030-R1"
+        },
+        {
+          "playerId": "MIA-bam-adebayo",
+          "teamId": "MIA",
+          "date": "2030-01-01",
+          "detail": "賣至 ATL，換回 Kingston Flemings、Aaron Wiggins＋選秀權 PICK-ATL-2030-R2"
+        }
+      ],
+      "firstRound1v8": [
+        {
+          "homeTeamId": "DET",
+          "awayTeamId": "PHI",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "winnerTeamId": "DET",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "ORL",
+          "awayTeamId": "CHA",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "CHA",
+          "homeWins": 0,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "BOS",
+          "awayTeamId": "TOR",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "BOS",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "ATL",
+          "awayTeamId": "MIL",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "ATL",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "LAL",
+          "awayTeamId": "NOP",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "winnerTeamId": "LAL",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "DEN",
+          "awayTeamId": "DAL",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "DEN",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "UTA",
+          "awayTeamId": "HOU",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "UTA",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "OKC",
+          "awayTeamId": "SAS",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "OKC",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        }
+      ],
+      "saveMB": 4.48,
+      "saveComponents": null,
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 10,
+        "fullMLE": 14,
+        "taxpayerMLE": 12,
+        "room": 9
+      },
+      "heldFuturePicks": 418,
+      "userFuturePicks": 12,
+      "faSigned": 250,
+      "qoReSign": 89,
+      "draftTradeOffers": 1,
+      "retired": 52
+    },
+    {
+      "season": 2030,
+      "openingSeason": 2031,
+      "seed": 5,
+      "champion": "OKC",
+      "opening": {
+        "n": 450,
+        "mean": 78.5,
+        "n85Plus": 80,
+        "n90Plus": 28,
+        "overTaxTeams": 18,
+        "payrollMedianPctCap": 130.9,
+        "payrollMeanPctCap": 130,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 151,
+          "mean": 75,
+          "n85": 6,
+          "n90": 0
+        },
+        "real": {
+          "n": 299,
+          "mean": 80.2,
+          "n85": 74,
+          "n90": 28
+        },
+        "ageBands": {
+          "u24": {
+            "n": 153,
+            "mean": 75.9,
+            "n85": 15
+          },
+          "a25_29": {
+            "n": 145,
+            "mean": 81.6,
+            "n85": 39
+          },
+          "a30_34": {
+            "n": 124,
+            "mean": 79.1,
+            "n85": 21
+          },
+          "a35p": {
+            "n": 28,
+            "mean": 72.9,
+            "n85": 5
+          }
+        },
+        "freeAgentPool": 101,
+        "totalPlayers": 551
+      },
+      "overTaxTeams": 18,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 5.6,
+      "seasonSeconds": 20.5,
+      "demandsThisSeason": 4,
+      "coreWatchCount": 7,
+      "coreLetGoCount": 3,
+      "coreSoldCount": 2,
+      "coreRetainedCount": 2,
+      "coreDetail": [
+        {
+          "playerId": "IND-tyrese-haliburton",
+          "name": "泰瑞斯·哈利伯頓",
+          "teamId": "MIA",
+          "overall": 91,
+          "age": 30,
+          "phase": "rebuilding",
+          "morale": 36,
+          "outcome": "sold",
+          "nowTeamId": "CHA",
+          "reason": null
+        },
+        {
+          "playerId": "NYK-karl-anthony-towns",
+          "name": "卡爾-安東尼·唐斯",
+          "teamId": "NYK",
+          "overall": 89,
+          "age": 34,
+          "phase": "rebuilding",
+          "morale": 47,
+          "outcome": "sold",
+          "nowTeamId": "ATL",
+          "reason": null
+        },
+        {
+          "playerId": "NYK-og-anunoby",
+          "name": "O·G·阿努諾比",
+          "teamId": "SAC",
+          "overall": 85,
+          "age": 33,
+          "phase": "rebuilding",
+          "morale": 48,
+          "outcome": "freeDeparture",
+          "nowTeamId": "DEN",
+          "reason": "重建隊時間線不合（34 歲核心與重建期錯位）；重建隊不留高齡核心大約；球員士氣低（48），留隊意願低"
+        },
+        {
+          "playerId": "NYK-jalen-brunson",
+          "name": "傑倫·布朗森",
+          "teamId": "NYK",
+          "overall": 91,
+          "age": 34,
+          "phase": "rebuilding",
+          "morale": 41,
+          "outcome": "freeDeparture",
+          "nowTeamId": "SAC",
+          "reason": "重建隊時間線不合（35 歲核心與重建期錯位）；重建隊不留高齡核心大約；老化衰退風險（35 歲）；球員士氣低（46），留隊意願低"
+        },
+        {
+          "playerId": "POR-ja-morant",
+          "name": "賈·莫蘭特",
+          "teamId": "POR",
+          "overall": 86,
+          "age": 31,
+          "phase": "rebuilding",
+          "morale": 46,
+          "outcome": "freeDeparture",
+          "nowTeamId": "MIL",
+          "reason": "重建隊時間線不合（32 歲核心與重建期錯位）；球員士氣低（36），留隊意願低"
+        },
+        {
+          "playerId": "POR-deni-avdija",
+          "name": "丹尼·阿夫迪亞",
+          "teamId": "POR",
+          "overall": 92,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 43,
+          "outcome": "retained",
+          "nowTeamId": "POR",
+          "reason": null
+        },
+        {
+          "playerId": "UTA-jaren-jackson-jr",
+          "name": "小賈倫·傑克森",
+          "teamId": "MIA",
+          "overall": 87,
+          "age": 31,
+          "phase": "rebuilding",
+          "morale": 49,
+          "outcome": "retained",
+          "nowTeamId": "MIA",
+          "reason": null
+        }
+      ],
+      "sellCoreThisSeason": [
+        {
+          "playerId": "IND-tyrese-haliburton",
+          "teamId": "MIA",
+          "date": "2031-01-01",
+          "detail": "賣至 CHA，換回 Obinna Ekezie Jr.、Hannes Steinbach＋選秀權 PICK-CHA-2031-R1"
+        },
+        {
+          "playerId": "NYK-karl-anthony-towns",
+          "teamId": "NYK",
+          "date": "2031-01-01",
+          "detail": "賣至 ATL，換回 Jason Crowe Jr.、Logan Brooks＋選秀權 PICK-ATL-2033-R2"
+        },
+        {
+          "playerId": "MEM-cam-spencer",
+          "teamId": "NYK",
+          "date": "2031-01-01",
+          "detail": "賣至 BOS，換回 Devin Carter＋選秀權 PICK-PHI-2031-R1"
+        }
+      ],
+      "firstRound1v8": [
+        {
+          "homeTeamId": "BOS",
+          "awayTeamId": "MIL",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "winnerTeamId": "BOS",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "ORL",
+          "awayTeamId": "DET",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "DET",
+          "homeWins": 0,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "ATL",
+          "awayTeamId": "TOR",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "ATL",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "CHA",
+          "awayTeamId": "PHI",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "PHI",
+          "homeWins": 3,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "OKC",
+          "awayTeamId": "DAL",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "winnerTeamId": "OKC",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "MIN",
+          "awayTeamId": "UTA",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "MIN",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "DEN",
+          "awayTeamId": "SAS",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "DEN",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "LAL",
+          "awayTeamId": "NOP",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "LAL",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": false,
+          "seed1Won": null
+        }
+      ],
+      "saveMB": 4.88,
+      "saveComponents": null,
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 9,
+        "fullMLE": 15,
+        "taxpayerMLE": 15,
+        "room": 6
+      },
+      "heldFuturePicks": 420,
+      "userFuturePicks": 13,
+      "faSigned": 248,
+      "qoReSign": 93,
+      "draftTradeOffers": 1,
+      "retired": 84
+    },
+    {
+      "season": 2031,
+      "openingSeason": 2032,
+      "seed": 6,
+      "champion": "LAL",
+      "opening": {
+        "n": 450,
+        "mean": 78.6,
+        "n85Plus": 82,
+        "n90Plus": 29,
+        "overTaxTeams": 19,
+        "payrollMedianPctCap": 128.3,
+        "payrollMeanPctCap": 127.5,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 168,
+          "mean": 75.9,
+          "n85": 11,
+          "n90": 0
+        },
+        "real": {
+          "n": 282,
+          "mean": 80.1,
+          "n85": 71,
+          "n90": 29
+        },
+        "ageBands": {
+          "u24": {
+            "n": 148,
+            "mean": 75.9,
+            "n85": 10
+          },
+          "a25_29": {
+            "n": 140,
+            "mean": 82.1,
+            "n85": 47
+          },
+          "a30_34": {
+            "n": 132,
+            "mean": 78.7,
+            "n85": 21
+          },
+          "a35p": {
+            "n": 30,
+            "mean": 74.4,
+            "n85": 4
+          }
+        },
+        "freeAgentPool": 102,
+        "totalPlayers": 552
+      },
+      "overTaxTeams": 19,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 5.3,
+      "seasonSeconds": 21.2,
+      "demandsThisSeason": 9,
+      "coreWatchCount": 5,
+      "coreLetGoCount": 1,
+      "coreSoldCount": 1,
+      "coreRetainedCount": 2,
+      "coreDetail": [
+        {
+          "playerId": "MIL-ryan-rollins",
+          "name": "萊恩·羅林斯",
+          "teamId": "POR",
+          "overall": 85,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 44,
+          "outcome": "retired",
+          "nowTeamId": null,
+          "reason": null
+        },
+        {
+          "playerId": "NYK-jalen-brunson",
+          "name": "傑倫·布朗森",
+          "teamId": "SAC",
+          "overall": 89,
+          "age": 35,
+          "phase": "rebuilding",
+          "morale": 46,
+          "outcome": "retained",
+          "nowTeamId": "SAC",
+          "reason": null
+        },
+        {
+          "playerId": "DEN-nikola-jokic",
+          "name": "尼古拉·約基奇",
+          "teamId": "PHX",
+          "overall": 87,
+          "age": 36,
+          "phase": "rebuilding",
+          "morale": 68,
+          "outcome": "freeDeparture",
+          "nowTeamId": "POR",
+          "reason": "重建隊時間線不合（37 歲核心與重建期錯位）；重建隊不留高齡核心大約；老化衰退風險（37 歲）"
+        },
+        {
+          "playerId": "PHX-devin-booker",
+          "name": "德文·布克",
+          "teamId": "PHX",
+          "overall": 87,
+          "age": 34,
+          "phase": "rebuilding",
+          "morale": 41,
+          "outcome": "retained",
+          "nowTeamId": "PHX",
+          "reason": null
+        },
+        {
+          "playerId": "UTA-jaren-jackson-jr",
+          "name": "小賈倫·傑克森",
+          "teamId": "MIA",
+          "overall": 87,
+          "age": 32,
+          "phase": "rebuilding",
+          "morale": 37,
+          "outcome": "sold",
+          "nowTeamId": "MEM",
+          "reason": null
+        }
+      ],
+      "sellCoreThisSeason": [
+        {
+          "playerId": "UTA-jaren-jackson-jr",
+          "teamId": "MIA",
+          "date": "2032-01-01",
+          "detail": "賣至 MEM，換回 Allen Graves、Aleksej Okafor＋選秀權 PICK-MEM-2032-R1"
+        }
+      ],
+      "firstRound1v8": [
+        {
+          "homeTeamId": "DET",
+          "awayTeamId": "CHA",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "winnerTeamId": "DET",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "MIL",
+          "awayTeamId": "PHI",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "MIL",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "BOS",
+          "awayTeamId": "ORL",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "ORL",
+          "homeWins": 3,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "ATL",
+          "awayTeamId": "BKN",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "ATL",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "SAS",
+          "awayTeamId": "HOU",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "winnerTeamId": "SAS",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "DEN",
+          "awayTeamId": "NOP",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "NOP",
+          "homeWins": 3,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "OKC",
+          "awayTeamId": "MIN",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "MIN",
+          "homeWins": 3,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "LAL",
+          "awayTeamId": "MEM",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "LAL",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": false,
+          "seed1Won": null
+        }
+      ],
+      "saveMB": 5.18,
+      "saveComponents": null,
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 10,
+        "fullMLE": 13,
+        "taxpayerMLE": 13,
+        "room": 5
+      },
+      "heldFuturePicks": 420,
+      "userFuturePicks": 13,
+      "faSigned": 251,
+      "qoReSign": 85,
+      "draftTradeOffers": 1,
+      "retired": 69
+    },
+    {
+      "season": 2032,
+      "openingSeason": 2033,
+      "seed": 7,
+      "champion": "ATL",
+      "opening": {
+        "n": 450,
+        "mean": 78.4,
+        "n85Plus": 83,
+        "n90Plus": 26,
+        "overTaxTeams": 18,
+        "payrollMedianPctCap": 124.5,
+        "payrollMeanPctCap": 126.9,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 184,
+          "mean": 77,
+          "n85": 21,
+          "n90": 2
+        },
+        "real": {
+          "n": 266,
+          "mean": 79.4,
+          "n85": 62,
+          "n90": 24
+        },
+        "ageBands": {
+          "u24": {
+            "n": 142,
+            "mean": 76.1,
+            "n85": 12
+          },
+          "a25_29": {
+            "n": 132,
+            "mean": 82.6,
+            "n85": 46
+          },
+          "a30_34": {
+            "n": 133,
+            "mean": 78.4,
+            "n85": 22
+          },
+          "a35p": {
+            "n": 43,
+            "mean": 73.1,
+            "n85": 3
+          }
+        },
+        "freeAgentPool": 105,
+        "totalPlayers": 555
+      },
+      "overTaxTeams": 18,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 5.4,
+      "seasonSeconds": 19.7,
+      "demandsThisSeason": 7,
+      "coreWatchCount": 4,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 2,
+      "coreRetainedCount": 2,
+      "coreDetail": [
+        {
+          "playerId": "NYK-jalen-brunson",
+          "name": "傑倫·布朗森",
+          "teamId": "SAC",
+          "overall": 86,
+          "age": 36,
+          "phase": "rebuilding",
+          "morale": 52,
+          "outcome": "sold",
+          "nowTeamId": "SAS",
+          "reason": null
+        },
+        {
+          "playerId": "DAL-dereck-lively-ii",
+          "name": "德瑞克·里夫利二世",
+          "teamId": "NYK",
+          "overall": 86,
+          "age": 28,
+          "phase": "rebuilding",
+          "morale": 42,
+          "outcome": "retained",
+          "nowTeamId": "NYK",
+          "reason": null
+        },
+        {
+          "playerId": "GSW-yaxel-lendeborg",
+          "name": "亞克塞爾·倫德博格",
+          "teamId": "GSW",
+          "overall": 87,
+          "age": 30,
+          "phase": "rebuilding",
+          "morale": 44,
+          "outcome": "retained",
+          "nowTeamId": "GSW",
+          "reason": null
+        },
+        {
+          "playerId": "PHX-devin-booker",
+          "name": "德文·布克",
+          "teamId": "PHX",
+          "overall": 85,
+          "age": 35,
+          "phase": "rebuilding",
+          "morale": 46,
+          "outcome": "sold",
+          "nowTeamId": "MIL",
+          "reason": null
+        }
+      ],
+      "sellCoreThisSeason": [
+        {
+          "playerId": "PHX-devin-booker",
+          "teamId": "PHX",
+          "date": "2032-11-01",
+          "detail": "賣至 MIL，換回 Andrej Rossi＋選秀權 PICK-MIL-2033-R2"
+        },
+        {
+          "playerId": "NYK-jalen-brunson",
+          "teamId": "SAC",
+          "date": "2032-11-01",
+          "detail": "賣至 SAS，換回 Kasparas Jakucionis＋選秀權 PICK-SAS-2033-R2"
+        }
+      ],
+      "firstRound1v8": [
+        {
+          "homeTeamId": "ATL",
+          "awayTeamId": "DET",
+          "homeSeed": 1,
+          "awaySeed": 7,
+          "winnerTeamId": "ATL",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "MIL",
+          "awayTeamId": "CLE",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "CLE",
+          "homeWins": 0,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "ORL",
+          "awayTeamId": "PHI",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "ORL",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "CHA",
+          "awayTeamId": "TOR",
+          "homeSeed": 2,
+          "awaySeed": 8,
+          "winnerTeamId": "CHA",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "OKC",
+          "awayTeamId": "MEM",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "winnerTeamId": "OKC",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "HOU",
+          "awayTeamId": "SAS",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "SAS",
+          "homeWins": 3,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "UTA",
+          "awayTeamId": "DEN",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "UTA",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "LAL",
+          "awayTeamId": "NOP",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "LAL",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        }
+      ],
+      "saveMB": 5.45,
+      "saveComponents": null,
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 10,
+        "fullMLE": 15,
+        "taxpayerMLE": 9,
+        "room": 2
+      },
+      "heldFuturePicks": 420,
+      "userFuturePicks": 14,
+      "faSigned": 238,
+      "qoReSign": 97,
+      "draftTradeOffers": 1,
+      "retired": 67
+    },
+    {
+      "season": 2033,
+      "openingSeason": 2034,
+      "seed": 8,
+      "champion": "ATL",
+      "opening": {
+        "n": 450,
+        "mean": 78.2,
+        "n85Plus": 82,
+        "n90Plus": 26,
+        "overTaxTeams": 16,
+        "payrollMedianPctCap": 122.5,
+        "payrollMeanPctCap": 124.7,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 213,
+          "mean": 77.1,
+          "n85": 27,
+          "n90": 5
+        },
+        "real": {
+          "n": 237,
+          "mean": 79.3,
+          "n85": 55,
+          "n90": 21
+        },
+        "ageBands": {
+          "u24": {
+            "n": 152,
+            "mean": 75.7,
+            "n85": 12
+          },
+          "a25_29": {
+            "n": 124,
+            "mean": 82.5,
+            "n85": 44
+          },
+          "a30_34": {
+            "n": 130,
+            "mean": 79,
+            "n85": 24
+          },
+          "a35p": {
+            "n": 44,
+            "mean": 72.6,
+            "n85": 2
+          }
+        },
+        "freeAgentPool": 92,
+        "totalPlayers": 542
+      },
+      "overTaxTeams": 16,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 5,
+      "seasonSeconds": 20,
+      "demandsThisSeason": 3,
+      "coreWatchCount": 3,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 1,
+      "coreRetainedCount": 2,
+      "coreDetail": [
+        {
+          "playerId": "DAL-dereck-lively-ii",
+          "name": "德瑞克·里夫利二世",
+          "teamId": "NYK",
+          "overall": 86,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 50,
+          "outcome": "retained",
+          "nowTeamId": "NYK",
+          "reason": null
+        },
+        {
+          "playerId": "GSW-yaxel-lendeborg",
+          "name": "亞克塞爾·倫德博格",
+          "teamId": "GSW",
+          "overall": 86,
+          "age": 31,
+          "phase": "rebuilding",
+          "morale": 26,
+          "outcome": "sold",
+          "nowTeamId": "UTA",
+          "reason": null
+        },
+        {
+          "playerId": "POR-donovan-clingan",
+          "name": "多諾萬·克林根",
+          "teamId": "POR",
+          "overall": 87,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 40,
+          "outcome": "retained",
+          "nowTeamId": "POR",
+          "reason": null
+        }
+      ],
+      "sellCoreThisSeason": [
+        {
+          "playerId": "GSW-yaxel-lendeborg",
+          "teamId": "GSW",
+          "date": "2034-01-01",
+          "detail": "賣至 UTA，換回 Cody Williams＋選秀權 PICK-UTA-2034-R1"
+        }
+      ],
+      "firstRound1v8": [
+        {
+          "homeTeamId": "ATL",
+          "awayTeamId": "BOS",
+          "homeSeed": 1,
+          "awaySeed": 10,
+          "winnerTeamId": "ATL",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "PHI",
+          "awayTeamId": "BKN",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "BKN",
+          "homeWins": 2,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "DET",
+          "awayTeamId": "CHA",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "CHA",
+          "homeWins": 3,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "MIL",
+          "awayTeamId": "ORL",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "MIL",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "SAS",
+          "awayTeamId": "DAL",
+          "homeSeed": 1,
+          "awaySeed": 7,
+          "winnerTeamId": "SAS",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "HOU",
+          "awayTeamId": "UTA",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "UTA",
+          "homeWins": 3,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "OKC",
+          "awayTeamId": "DEN",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "OKC",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "LAL",
+          "awayTeamId": "MIN",
+          "homeSeed": 2,
+          "awaySeed": 8,
+          "winnerTeamId": "LAL",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        }
+      ],
+      "saveMB": 5.7,
+      "saveComponents": null,
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 9,
+        "fullMLE": 19,
+        "taxpayerMLE": 8,
+        "room": 3
+      },
+      "heldFuturePicks": 420,
+      "userFuturePicks": 14,
+      "faSigned": 222,
+      "qoReSign": 97,
+      "draftTradeOffers": 2,
+      "retired": 83
+    },
+    {
+      "season": 2034,
+      "openingSeason": 2035,
+      "seed": 9,
+      "champion": "NOP",
+      "opening": {
+        "n": 450,
+        "mean": 77.9,
+        "n85Plus": 81,
+        "n90Plus": 20,
+        "overTaxTeams": 14,
+        "payrollMedianPctCap": 117.7,
+        "payrollMeanPctCap": 122.4,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 244,
+          "mean": 77.3,
+          "n85": 30,
+          "n90": 4
+        },
+        "real": {
+          "n": 206,
+          "mean": 78.6,
+          "n85": 51,
+          "n90": 16
+        },
+        "ageBands": {
+          "u24": {
+            "n": 153,
+            "mean": 75.4,
+            "n85": 9
+          },
+          "a25_29": {
+            "n": 126,
+            "mean": 82,
+            "n85": 42
+          },
+          "a30_34": {
+            "n": 130,
+            "mean": 79,
+            "n85": 27
+          },
+          "a35p": {
+            "n": 41,
+            "mean": 71.1,
+            "n85": 3
+          }
+        },
+        "freeAgentPool": 81,
+        "totalPlayers": 531
+      },
+      "overTaxTeams": 14,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 5.3,
+      "seasonSeconds": 21.9,
+      "demandsThisSeason": 4,
+      "coreWatchCount": 4,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 4,
+      "coreDetail": [
+        {
+          "playerId": "CHI-matas-buzelis",
+          "name": "馬塔斯·布澤利斯",
+          "teamId": "CHI",
+          "overall": 89,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 41,
+          "outcome": "retained",
+          "nowTeamId": "CHI",
+          "reason": null
+        },
+        {
+          "playerId": "MIL-brayden-burries",
+          "name": "布雷登·伯里斯",
+          "teamId": "GSW",
+          "overall": 89,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 25,
+          "outcome": "retained",
+          "nowTeamId": "GSW",
+          "reason": null
+        },
+        {
+          "playerId": "MIL-kasparas-jakucionis",
+          "name": "卡斯帕拉斯·亞庫喬尼斯",
+          "teamId": "NYK",
+          "overall": 85,
+          "age": 28,
+          "phase": "rebuilding",
+          "morale": 57,
+          "outcome": "retained",
+          "nowTeamId": "NYK",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2028-gen-1",
+          "name": "奧斯汀·庫克",
+          "teamId": "TOR",
+          "overall": 88,
+          "age": 25,
+          "phase": "competitive",
+          "morale": 40,
+          "outcome": "retained",
+          "nowTeamId": "TOR",
+          "reason": null
+        }
+      ],
+      "sellCoreThisSeason": [],
+      "firstRound1v8": [
+        {
+          "homeTeamId": "DET",
+          "awayTeamId": "CLE",
+          "homeSeed": 1,
+          "awaySeed": 9,
+          "winnerTeamId": "DET",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "MIL",
+          "awayTeamId": "CHA",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "MIL",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "ATL",
+          "awayTeamId": "ORL",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "ATL",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "BKN",
+          "awayTeamId": "PHI",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "BKN",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "NOP",
+          "awayTeamId": "DAL",
+          "homeSeed": 1,
+          "awaySeed": 10,
+          "winnerTeamId": "NOP",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "HOU",
+          "awayTeamId": "DEN",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "DEN",
+          "homeWins": 1,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "SAS",
+          "awayTeamId": "UTA",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "UTA",
+          "homeWins": 3,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "OKC",
+          "awayTeamId": "LAC",
+          "homeSeed": 2,
+          "awaySeed": 8,
+          "winnerTeamId": "OKC",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        }
+      ],
+      "saveMB": 5.89,
+      "saveComponents": null,
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 13,
+        "fullMLE": 12,
+        "taxpayerMLE": 9,
+        "room": 2
+      },
+      "heldFuturePicks": 420,
+      "userFuturePicks": 14,
+      "faSigned": 221,
+      "qoReSign": 96,
+      "draftTradeOffers": 2,
+      "retired": 81
+    },
+    {
+      "season": 2035,
+      "openingSeason": 2036,
+      "seed": 10,
+      "champion": "OKC",
+      "opening": {
+        "n": 450,
+        "mean": 77.8,
+        "n85Plus": 75,
+        "n90Plus": 20,
+        "overTaxTeams": 10,
+        "payrollMedianPctCap": 115,
+        "payrollMeanPctCap": 120,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 266,
+          "mean": 77.7,
+          "n85": 37,
+          "n90": 7
+        },
+        "real": {
+          "n": 184,
+          "mean": 77.8,
+          "n85": 38,
+          "n90": 13
+        },
+        "ageBands": {
+          "u24": {
+            "n": 151,
+            "mean": 75.2,
+            "n85": 7
+          },
+          "a25_29": {
+            "n": 122,
+            "mean": 81.8,
+            "n85": 38
+          },
+          "a30_34": {
+            "n": 126,
+            "mean": 79.3,
+            "n85": 27
+          },
+          "a35p": {
+            "n": 51,
+            "mean": 71.7,
+            "n85": 3
+          }
+        },
+        "freeAgentPool": 72,
+        "totalPlayers": 522
+      },
+      "overTaxTeams": 10,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 4.3,
+      "seasonSeconds": 20.5,
+      "demandsThisSeason": 5,
+      "coreWatchCount": 4,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 4,
+      "coreDetail": [
+        {
+          "playerId": "CLE-meleek-thomas",
+          "name": "米利克·湯瑪斯",
+          "teamId": "POR",
+          "overall": 88,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 42,
+          "outcome": "retained",
+          "nowTeamId": "POR",
+          "reason": null
+        },
+        {
+          "playerId": "MIL-kasparas-jakucionis",
+          "name": "卡斯帕拉斯·亞庫喬尼斯",
+          "teamId": "NYK",
+          "overall": 85,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 57,
+          "outcome": "retained",
+          "nowTeamId": "NYK",
+          "reason": null
+        },
+        {
+          "playerId": "WAS-aj-dybantsa",
+          "name": "A·J·迪班薩",
+          "teamId": "DEN",
+          "overall": 93,
+          "age": 28,
+          "phase": "contender",
+          "morale": 26,
+          "outcome": "retained",
+          "nowTeamId": "DEN",
+          "reason": null
+        },
+        {
+          "playerId": "PHX-khaman-maluach",
+          "name": "卡曼·馬魯阿奇",
+          "teamId": "PHX",
+          "overall": 87,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 45,
+          "outcome": "retained",
+          "nowTeamId": "PHX",
+          "reason": null
+        }
+      ],
+      "sellCoreThisSeason": [],
+      "firstRound1v8": [
+        {
+          "homeTeamId": "ATL",
+          "awayTeamId": "BOS",
+          "homeSeed": 1,
+          "awaySeed": 9,
+          "winnerTeamId": "ATL",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "BKN",
+          "awayTeamId": "ORL",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "BKN",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "CHA",
+          "awayTeamId": "DET",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "CHA",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "MIL",
+          "awayTeamId": "PHI",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "MIL",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "NOP",
+          "awayTeamId": "MEM",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "winnerTeamId": "NOP",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "OKC",
+          "awayTeamId": "UTA",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "OKC",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "HOU",
+          "awayTeamId": "DEN",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "HOU",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "SAS",
+          "awayTeamId": "LAL",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "LAL",
+          "homeWins": 2,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        }
+      ],
+      "saveMB": 6.11,
+      "saveComponents": null,
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 11,
+        "fullMLE": 14,
+        "taxpayerMLE": 6,
+        "room": 6
+      },
+      "heldFuturePicks": 420,
+      "userFuturePicks": 14,
+      "faSigned": 213,
+      "qoReSign": 86,
+      "draftTradeOffers": 2,
+      "retired": 79
+    },
+    {
+      "season": 2036,
+      "openingSeason": 2037,
+      "seed": 11,
+      "champion": "SAS",
+      "opening": {
+        "n": 450,
+        "mean": 77.5,
+        "n85Plus": 69,
+        "n90Plus": 15,
+        "overTaxTeams": 9,
+        "payrollMedianPctCap": 113.4,
+        "payrollMeanPctCap": 117.1,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 293,
+          "mean": 77.7,
+          "n85": 40,
+          "n90": 8
+        },
+        "real": {
+          "n": 157,
+          "mean": 77.1,
+          "n85": 29,
+          "n90": 7
+        },
+        "ageBands": {
+          "u24": {
+            "n": 150,
+            "mean": 74.7,
+            "n85": 10
+          },
+          "a25_29": {
+            "n": 124,
+            "mean": 81.3,
+            "n85": 29
+          },
+          "a30_34": {
+            "n": 121,
+            "mean": 80.1,
+            "n85": 26
+          },
+          "a35p": {
+            "n": 55,
+            "mean": 71,
+            "n85": 4
+          }
+        },
+        "freeAgentPool": 73,
+        "totalPlayers": 523
+      },
+      "overTaxTeams": 9,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 5.2,
+      "seasonSeconds": 20.5,
+      "demandsThisSeason": 8,
+      "coreWatchCount": 1,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 0,
+      "coreDetail": [
+        {
+          "playerId": "SAC-darius-acuff-jr",
+          "name": "小達瑞斯·艾卡夫",
+          "teamId": "WAS",
+          "overall": 95,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 36,
+          "outcome": "retired",
+          "nowTeamId": null,
+          "reason": null
+        }
+      ],
+      "sellCoreThisSeason": [],
+      "firstRound1v8": [
+        {
+          "homeTeamId": "BOS",
+          "awayTeamId": "CHA",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "winnerTeamId": "BOS",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "TOR",
+          "awayTeamId": "DET",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "TOR",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "MIL",
+          "awayTeamId": "ORL",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "MIL",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "PHI",
+          "awayTeamId": "CLE",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "CLE",
+          "homeWins": 1,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "SAS",
+          "awayTeamId": "PHX",
+          "homeSeed": 1,
+          "awaySeed": 7,
+          "winnerTeamId": "SAS",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "OKC",
+          "awayTeamId": "DEN",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "DEN",
+          "homeWins": 0,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "NOP",
+          "awayTeamId": "HOU",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "NOP",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "UTA",
+          "awayTeamId": "LAC",
+          "homeSeed": 2,
+          "awaySeed": 8,
+          "winnerTeamId": "UTA",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        }
+      ],
+      "saveMB": 6.34,
+      "saveComponents": null,
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 12,
+        "fullMLE": 12,
+        "taxpayerMLE": 3,
+        "room": 2
+      },
+      "heldFuturePicks": 420,
+      "userFuturePicks": 14,
+      "faSigned": 210,
+      "qoReSign": 106,
+      "draftTradeOffers": 2,
+      "retired": 69
+    },
+    {
+      "season": 2037,
+      "openingSeason": 2038,
+      "seed": 12,
+      "champion": "NOP",
+      "opening": {
+        "n": 450,
+        "mean": 77.3,
+        "n85Plus": 61,
+        "n90Plus": 12,
+        "overTaxTeams": 9,
+        "payrollMedianPctCap": 114.8,
+        "payrollMeanPctCap": 116.7,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 319,
+          "mean": 77.9,
+          "n85": 43,
+          "n90": 7
+        },
+        "real": {
+          "n": 131,
+          "mean": 76.1,
+          "n85": 18,
+          "n90": 5
+        },
+        "ageBands": {
+          "u24": {
+            "n": 156,
+            "mean": 74.8,
+            "n85": 9
+          },
+          "a25_29": {
+            "n": 121,
+            "mean": 81,
+            "n85": 26
+          },
+          "a30_34": {
+            "n": 115,
+            "mean": 80.2,
+            "n85": 24
+          },
+          "a35p": {
+            "n": 58,
+            "mean": 70.9,
+            "n85": 2
+          }
+        },
+        "freeAgentPool": 63,
+        "totalPlayers": 513
+      },
+      "overTaxTeams": 9,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 4.9,
+      "seasonSeconds": 23,
+      "demandsThisSeason": 3,
+      "coreWatchCount": 6,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 3,
+      "coreRetainedCount": 3,
+      "coreDetail": [
+        {
+          "playerId": "CHI-matas-buzelis",
+          "name": "馬塔斯·布澤利斯",
+          "teamId": "CHI",
+          "overall": 85,
+          "age": 32,
+          "phase": "rebuilding",
+          "morale": 52,
+          "outcome": "sold",
+          "nowTeamId": "BOS",
+          "reason": null
+        },
+        {
+          "playerId": "MIL-brayden-burries",
+          "name": "布雷登·伯里斯",
+          "teamId": "GSW",
+          "overall": 86,
+          "age": 32,
+          "phase": "rebuilding",
+          "morale": 36,
+          "outcome": "sold",
+          "nowTeamId": "OKC",
+          "reason": null
+        },
+        {
+          "playerId": "MIN-joan-beringer",
+          "name": "瓊恩·貝林格",
+          "teamId": "MIN",
+          "overall": 86,
+          "age": 30,
+          "phase": "rebuilding",
+          "morale": 49,
+          "outcome": "sold",
+          "nowTeamId": "CHA",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2027-obinna-ekezie-jr",
+          "name": "歐賓納·艾克齊二世",
+          "teamId": "MIA",
+          "overall": 89,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 28,
+          "outcome": "retained",
+          "nowTeamId": "MIA",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2027-gen-65",
+          "name": "馬拉基·格林",
+          "teamId": "SAC",
+          "overall": 87,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 41,
+          "outcome": "retained",
+          "nowTeamId": "SAC",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2028-gen-5",
+          "name": "傑倫·貝利",
+          "teamId": "WAS",
+          "overall": 87,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 35,
+          "outcome": "retained",
+          "nowTeamId": "WAS",
+          "reason": null
+        }
+      ],
+      "sellCoreThisSeason": [
+        {
+          "playerId": "CHI-matas-buzelis",
+          "teamId": "CHI",
+          "date": "2037-11-01",
+          "detail": "賣至 BOS，換回 Elijah Bailey＋選秀權 PICK-BOS-2038-R1"
+        },
+        {
+          "playerId": "MIL-brayden-burries",
+          "teamId": "GSW",
+          "date": "2037-11-01",
+          "detail": "賣至 OKC，換回 Malik Garcia＋選秀權 PICK-OKC-2038-R2"
+        },
+        {
+          "playerId": "MIN-joan-beringer",
+          "teamId": "MIN",
+          "date": "2038-01-01",
+          "detail": "賣至 CHA，換回 Derek Wilson、Tyrese Haliburton＋選秀權 PICK-CHA-2038-R1"
+        }
+      ],
+      "firstRound1v8": [
+        {
+          "homeTeamId": "BOS",
+          "awayTeamId": "PHI",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "winnerTeamId": "PHI",
+          "homeWins": 2,
+          "awayWins": 4,
+          "is1v8": true,
+          "seed1Won": false
+        },
+        {
+          "homeTeamId": "DET",
+          "awayTeamId": "CLE",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "CLE",
+          "homeWins": 2,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "MIL",
+          "awayTeamId": "BKN",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "BKN",
+          "homeWins": 2,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "ORL",
+          "awayTeamId": "CHA",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "ORL",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "NOP",
+          "awayTeamId": "LAC",
+          "homeSeed": 1,
+          "awaySeed": 7,
+          "winnerTeamId": "NOP",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "DEN",
+          "awayTeamId": "DAL",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "DEN",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "UTA",
+          "awayTeamId": "MEM",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "UTA",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "SAS",
+          "awayTeamId": "PHX",
+          "homeSeed": 2,
+          "awaySeed": 8,
+          "winnerTeamId": "SAS",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        }
+      ],
+      "saveMB": 6.56,
+      "saveComponents": null,
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 15,
+        "fullMLE": 15,
+        "taxpayerMLE": 2,
+        "room": 7
+      },
+      "heldFuturePicks": 420,
+      "userFuturePicks": 14,
+      "faSigned": 210,
+      "qoReSign": 92,
+      "draftTradeOffers": 2,
+      "retired": 80
+    },
+    {
+      "season": 2038,
+      "openingSeason": 2039,
+      "seed": 13,
+      "champion": "NOP",
+      "opening": {
+        "n": 450,
+        "mean": 77.2,
+        "n85Plus": 55,
+        "n90Plus": 12,
+        "overTaxTeams": 7,
+        "payrollMedianPctCap": 114.3,
+        "payrollMeanPctCap": 112.9,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 345,
+          "mean": 77.7,
+          "n85": 44,
+          "n90": 8
+        },
+        "real": {
+          "n": 105,
+          "mean": 75.5,
+          "n85": 11,
+          "n90": 4
+        },
+        "ageBands": {
+          "u24": {
+            "n": 160,
+            "mean": 74.7,
+            "n85": 7
+          },
+          "a25_29": {
+            "n": 127,
+            "mean": 80.5,
+            "n85": 28
+          },
+          "a30_34": {
+            "n": 109,
+            "mean": 79.8,
+            "n85": 20
+          },
+          "a35p": {
+            "n": 54,
+            "mean": 71.1,
+            "n85": 0
+          }
+        },
+        "freeAgentPool": 54,
+        "totalPlayers": 504
+      },
+      "overTaxTeams": 7,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 5.8,
+      "seasonSeconds": 22.5,
+      "demandsThisSeason": 2,
+      "coreWatchCount": 3,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 3,
+      "coreDetail": [
+        {
+          "playerId": "p-draft-2027-quentin-coleman",
+          "name": "昆汀·柯爾曼",
+          "teamId": "OKC",
+          "overall": 89,
+          "age": 30,
+          "phase": "competitive",
+          "morale": 41,
+          "outcome": "retained",
+          "nowTeamId": "OKC",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2028-gen-3",
+          "name": "德斯蒙德·尼爾森",
+          "teamId": "IND",
+          "overall": 88,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 52,
+          "outcome": "retained",
+          "nowTeamId": "IND",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2028-gen-8",
+          "name": "傑登·布朗",
+          "teamId": "NYK",
+          "overall": 85,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 43,
+          "outcome": "retained",
+          "nowTeamId": "NYK",
+          "reason": null
+        }
+      ],
+      "sellCoreThisSeason": [
+        {
+          "playerId": "WAS-will-riley",
+          "teamId": "HOU",
+          "date": "2038-11-01",
+          "detail": "賣至 DEN，換回 Isaiah Brooks"
+        },
+        {
+          "playerId": "p-draft-2027-stefan-joksimovic",
+          "teamId": "IND",
+          "date": "2039-01-01",
+          "detail": "賣至 CHA，換回 Cameron Murphy、Bub Carrington＋選秀權 PICK-CHA-2039-R1"
+        },
+        {
+          "playerId": "MIL-kasparas-jakucionis",
+          "teamId": "NYK",
+          "date": "2039-01-01",
+          "detail": "賣至 DET，換回 Mason Thompson、Cade Cunningham＋選秀權 PICK-DET-2039-R1"
+        }
+      ],
+      "firstRound1v8": [
+        {
+          "homeTeamId": "BOS",
+          "awayTeamId": "BKN",
+          "homeSeed": 1,
+          "awaySeed": 10,
+          "winnerTeamId": "BOS",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "MIL",
+          "awayTeamId": "ORL",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "ORL",
+          "homeWins": 2,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "PHI",
+          "awayTeamId": "TOR",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "TOR",
+          "homeWins": 1,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "CHA",
+          "awayTeamId": "DET",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "DET",
+          "homeWins": 3,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "NOP",
+          "awayTeamId": "PHX",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "winnerTeamId": "NOP",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "LAC",
+          "awayTeamId": "DEN",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "DEN",
+          "homeWins": 2,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "UTA",
+          "awayTeamId": "DAL",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "DAL",
+          "homeWins": 2,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "SAS",
+          "awayTeamId": "LAL",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "SAS",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        }
+      ],
+      "saveMB": 6.8,
+      "saveComponents": null,
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 15,
+        "fullMLE": 7,
+        "taxpayerMLE": 1,
+        "room": 0
+      },
+      "heldFuturePicks": 420,
+      "userFuturePicks": 14,
+      "faSigned": 199,
+      "qoReSign": 96,
+      "draftTradeOffers": 2,
+      "retired": 79
+    },
+    {
+      "season": 2039,
+      "openingSeason": 2040,
+      "seed": 14,
+      "champion": "SAS",
+      "opening": {
+        "n": 450,
+        "mean": 77,
+        "n85Plus": 57,
+        "n90Plus": 13,
+        "overTaxTeams": 6,
+        "payrollMedianPctCap": 106.8,
+        "payrollMeanPctCap": 110,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 372,
+          "mean": 77.5,
+          "n85": 50,
+          "n90": 10
+        },
+        "real": {
+          "n": 78,
+          "mean": 74.8,
+          "n85": 7,
+          "n90": 3
+        },
+        "ageBands": {
+          "u24": {
+            "n": 167,
+            "mean": 74.6,
+            "n85": 9
+          },
+          "a25_29": {
+            "n": 124,
+            "mean": 80.2,
+            "n85": 25
+          },
+          "a30_34": {
+            "n": 107,
+            "mean": 79.8,
+            "n85": 22
+          },
+          "a35p": {
+            "n": 52,
+            "mean": 71.3,
+            "n85": 1
+          }
+        },
+        "freeAgentPool": 58,
+        "totalPlayers": 508
+      },
+      "overTaxTeams": 6,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 4.6,
+      "seasonSeconds": 22.7,
+      "demandsThisSeason": 3,
+      "coreWatchCount": 2,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 2,
+      "coreDetail": [
+        {
+          "playerId": "p-draft-2027-quentin-coleman",
+          "name": "昆汀·柯爾曼",
+          "teamId": "OKC",
+          "overall": 89,
+          "age": 31,
+          "phase": "rebuilding",
+          "morale": 52,
+          "outcome": "retained",
+          "nowTeamId": "OKC",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2029-gen-9",
+          "name": "昆汀·霍爾",
+          "teamId": "SAC",
+          "overall": 86,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 21,
+          "outcome": "retained",
+          "nowTeamId": "SAC",
+          "reason": null
+        }
+      ],
+      "sellCoreThisSeason": [],
+      "firstRound1v8": [
+        {
+          "homeTeamId": "TOR",
+          "awayTeamId": "NYK",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "winnerTeamId": "TOR",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "BOS",
+          "awayTeamId": "CHI",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "CHI",
+          "homeWins": 0,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "MIA",
+          "awayTeamId": "CHA",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "MIA",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "MIL",
+          "awayTeamId": "ORL",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "MIL",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "SAS",
+          "awayTeamId": "LAL",
+          "homeSeed": 1,
+          "awaySeed": 7,
+          "winnerTeamId": "SAS",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "UTA",
+          "awayTeamId": "DAL",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "UTA",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "NOP",
+          "awayTeamId": "PHX",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "PHX",
+          "homeWins": 2,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "LAC",
+          "awayTeamId": "GSW",
+          "homeSeed": 2,
+          "awaySeed": 8,
+          "winnerTeamId": "LAC",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        }
+      ],
+      "saveMB": 7.03,
+      "saveComponents": null,
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 16,
+        "fullMLE": 11,
+        "taxpayerMLE": 0,
+        "room": 2
+      },
+      "heldFuturePicks": 420,
+      "userFuturePicks": 14,
+      "faSigned": 202,
+      "qoReSign": 94,
+      "draftTradeOffers": 2,
+      "retired": 66
+    },
+    {
+      "season": 2040,
+      "openingSeason": 2041,
+      "seed": 15,
+      "champion": "BKN",
+      "opening": {
+        "n": 450,
+        "mean": 77,
+        "n85Plus": 54,
+        "n90Plus": 9,
+        "overTaxTeams": 7,
+        "payrollMedianPctCap": 107.1,
+        "payrollMeanPctCap": 109.7,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 398,
+          "mean": 77.4,
+          "n85": 50,
+          "n90": 8
+        },
+        "real": {
+          "n": 52,
+          "mean": 73.8,
+          "n85": 4,
+          "n90": 1
+        },
+        "ageBands": {
+          "u24": {
+            "n": 176,
+            "mean": 75.2,
+            "n85": 8
+          },
+          "a25_29": {
+            "n": 121,
+            "mean": 79.9,
+            "n85": 24
+          },
+          "a30_34": {
+            "n": 106,
+            "mean": 79.3,
+            "n85": 20
+          },
+          "a35p": {
+            "n": 47,
+            "mean": 71.2,
+            "n85": 2
+          }
+        },
+        "freeAgentPool": 59,
+        "totalPlayers": 509
+      },
+      "overTaxTeams": 7,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 5.2,
+      "seasonSeconds": 22.7,
+      "demandsThisSeason": 1,
+      "coreWatchCount": 4,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 2,
+      "coreRetainedCount": 2,
+      "coreDetail": [
+        {
+          "playerId": "MEM-cameron-boozer",
+          "name": "卡麥隆·布瑟",
+          "teamId": "MEM",
+          "overall": 85,
+          "age": 33,
+          "phase": "rebuilding",
+          "morale": 33,
+          "outcome": "sold",
+          "nowTeamId": "CHA",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2027-quentin-coleman",
+          "name": "昆汀·柯爾曼",
+          "teamId": "OKC",
+          "overall": 88,
+          "age": 32,
+          "phase": "rebuilding",
+          "morale": 47,
+          "outcome": "sold",
+          "nowTeamId": "BOS",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2030-gen-13",
+          "name": "崔斯坦·里維拉",
+          "teamId": "GSW",
+          "overall": 87,
+          "age": 29,
+          "phase": "competitive",
+          "morale": 47,
+          "outcome": "retained",
+          "nowTeamId": "GSW",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2031-gen-5",
+          "name": "拉沙德·布朗",
+          "teamId": "HOU",
+          "overall": 87,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 42,
+          "outcome": "retained",
+          "nowTeamId": "HOU",
+          "reason": null
+        }
+      ],
+      "sellCoreThisSeason": [
+        {
+          "playerId": "MEM-cameron-boozer",
+          "teamId": "MEM",
+          "date": "2041-01-01",
+          "detail": "賣至 MIL，換回 Elijah Brown、Elias Costa＋選秀權 PICK-MIL-2041-R1"
+        },
+        {
+          "playerId": "p-draft-2027-quentin-coleman",
+          "teamId": "OKC",
+          "date": "2041-01-01",
+          "detail": "賣至 BOS，換回 Leo Diallo、Tyrese Reed＋選秀權 PICK-BOS-2041-R2"
+        }
+      ],
+      "firstRound1v8": [
+        {
+          "homeTeamId": "BKN",
+          "awayTeamId": "NYK",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "winnerTeamId": "BKN",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "MIL",
+          "awayTeamId": "CLE",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "CLE",
+          "homeWins": 0,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "CHI",
+          "awayTeamId": "PHI",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "CHI",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "BOS",
+          "awayTeamId": "TOR",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "TOR",
+          "homeWins": 0,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "SAS",
+          "awayTeamId": "LAL",
+          "homeSeed": 1,
+          "awaySeed": 7,
+          "winnerTeamId": "SAS",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "UTA",
+          "awayTeamId": "SAC",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "UTA",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "DAL",
+          "awayTeamId": "LAC",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "DAL",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "NOP",
+          "awayTeamId": "POR",
+          "homeSeed": 2,
+          "awaySeed": 8,
+          "winnerTeamId": "NOP",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        }
+      ],
+      "saveMB": 7.27,
+      "saveComponents": null,
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 17,
+        "fullMLE": 12,
+        "taxpayerMLE": 2,
+        "room": 0
+      },
+      "heldFuturePicks": 420,
+      "userFuturePicks": 14,
+      "faSigned": 212,
+      "qoReSign": 96,
+      "draftTradeOffers": 2,
+      "retired": 69
+    },
+    {
+      "season": 2041,
+      "openingSeason": 2042,
+      "seed": 16,
+      "champion": "ORL",
+      "opening": {
+        "n": 450,
+        "mean": 77,
+        "n85Plus": 58,
+        "n90Plus": 10,
+        "overTaxTeams": 6,
+        "payrollMedianPctCap": 110.6,
+        "payrollMeanPctCap": 110.7,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 422,
+          "mean": 77.2,
+          "n85": 55,
+          "n90": 9
+        },
+        "real": {
+          "n": 28,
+          "mean": 74.3,
+          "n85": 3,
+          "n90": 1
+        },
+        "ageBands": {
+          "u24": {
+            "n": 193,
+            "mean": 75.1,
+            "n85": 12
+          },
+          "a25_29": {
+            "n": 114,
+            "mean": 79.9,
+            "n85": 28
+          },
+          "a30_34": {
+            "n": 104,
+            "mean": 79,
+            "n85": 15
+          },
+          "a35p": {
+            "n": 39,
+            "mean": 72.6,
+            "n85": 3
+          }
+        },
+        "freeAgentPool": 56,
+        "totalPlayers": 506
+      },
+      "overTaxTeams": 6,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 5.2,
+      "seasonSeconds": 23.5,
+      "demandsThisSeason": 4,
+      "coreWatchCount": 2,
+      "coreLetGoCount": 1,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 1,
+      "coreDetail": [
+        {
+          "playerId": "WAS-aj-dybantsa",
+          "name": "A·J·迪班薩",
+          "teamId": "CLE",
+          "overall": 89,
+          "age": 34,
+          "phase": "competitive",
+          "morale": 45,
+          "outcome": "retained",
+          "nowTeamId": "CLE",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2029-gen-5",
+          "name": "崔斯坦·貝克",
+          "teamId": "MEM",
+          "overall": 88,
+          "age": 31,
+          "phase": "rebuilding",
+          "morale": 46,
+          "outcome": "freeDeparture",
+          "nowTeamId": "SAS",
+          "reason": "重建隊時間線不合（32 歲核心與重建期錯位）；球員士氣低（48），留隊意願低；球員曾要求交易，想離開"
+        }
+      ],
+      "sellCoreThisSeason": [],
+      "firstRound1v8": [
+        {
+          "homeTeamId": "CHI",
+          "awayTeamId": "MIA",
+          "homeSeed": 1,
+          "awaySeed": 7,
+          "winnerTeamId": "CHI",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "ORL",
+          "awayTeamId": "MIL",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "ORL",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "NYK",
+          "awayTeamId": "CLE",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "NYK",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "BKN",
+          "awayTeamId": "ATL",
+          "homeSeed": 2,
+          "awaySeed": 8,
+          "winnerTeamId": "BKN",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "SAS",
+          "awayTeamId": "SAC",
+          "homeSeed": 1,
+          "awaySeed": 7,
+          "winnerTeamId": "SAC",
+          "homeWins": 3,
+          "awayWins": 4,
+          "is1v8": true,
+          "seed1Won": false
+        },
+        {
+          "homeTeamId": "NOP",
+          "awayTeamId": "OKC",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "NOP",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "DAL",
+          "awayTeamId": "LAL",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "DAL",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "UTA",
+          "awayTeamId": "MIN",
+          "homeSeed": 2,
+          "awaySeed": 8,
+          "winnerTeamId": "MIN",
+          "homeWins": 0,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        }
+      ],
+      "saveMB": 7.5,
+      "saveComponents": null,
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 17,
+        "fullMLE": 9,
+        "taxpayerMLE": 1,
+        "room": 3
+      },
+      "heldFuturePicks": 420,
+      "userFuturePicks": 14,
+      "faSigned": 225,
+      "qoReSign": 79,
+      "draftTradeOffers": 2,
+      "retired": 73
+    },
+    {
+      "season": 2042,
+      "openingSeason": 2043,
+      "seed": 17,
+      "champion": "BOS",
+      "opening": {
+        "n": 450,
+        "mean": 76.8,
+        "n85Plus": 50,
+        "n90Plus": 10,
+        "overTaxTeams": 7,
+        "payrollMedianPctCap": 108.5,
+        "payrollMeanPctCap": 109.9,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 430,
+          "mean": 77,
+          "n85": 49,
+          "n90": 10
+        },
+        "real": {
+          "n": 20,
+          "mean": 72.7,
+          "n85": 1,
+          "n90": 0
+        },
+        "ageBands": {
+          "u24": {
+            "n": 188,
+            "mean": 74.9,
+            "n85": 15
+          },
+          "a25_29": {
+            "n": 130,
+            "mean": 79.5,
+            "n85": 25
+          },
+          "a30_34": {
+            "n": 96,
+            "mean": 78.8,
+            "n85": 8
+          },
+          "a35p": {
+            "n": 36,
+            "mean": 72.4,
+            "n85": 2
+          }
+        },
+        "freeAgentPool": 57,
+        "totalPlayers": 507
+      },
+      "overTaxTeams": 7,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 5.2,
+      "seasonSeconds": 22.7,
+      "demandsThisSeason": 4,
+      "coreWatchCount": 7,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 3,
+      "coreRetainedCount": 4,
+      "coreDetail": [
+        {
+          "playerId": "p-draft-2028-gen-4",
+          "name": "凱勒布·卡特",
+          "teamId": "CHA",
+          "overall": 86,
+          "age": 33,
+          "phase": "rebuilding",
+          "morale": 55,
+          "outcome": "sold",
+          "nowTeamId": "NOP",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2029-gen-2",
+          "name": "迪安德瑞·強森",
+          "teamId": "PHI",
+          "overall": 85,
+          "age": 32,
+          "phase": "rebuilding",
+          "morale": 44,
+          "outcome": "sold",
+          "nowTeamId": "LAC",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2030-gen-3",
+          "name": "Emil·Jankovic",
+          "teamId": "NOP",
+          "overall": 91,
+          "age": 30,
+          "phase": "contender",
+          "morale": 57,
+          "outcome": "retained",
+          "nowTeamId": "NOP",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2030-gen-9",
+          "name": "凱勒布·賈西亞",
+          "teamId": "PHI",
+          "overall": 85,
+          "age": 31,
+          "phase": "rebuilding",
+          "morale": 54,
+          "outcome": "sold",
+          "nowTeamId": "MIL",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2031-gen-3",
+          "name": "達瑞斯·墨菲",
+          "teamId": "DEN",
+          "overall": 87,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 52,
+          "outcome": "retained",
+          "nowTeamId": "DEN",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2031-gen-4",
+          "name": "德斯蒙德·貝利",
+          "teamId": "MEM",
+          "overall": 85,
+          "age": 30,
+          "phase": "rebuilding",
+          "morale": 65,
+          "outcome": "retained",
+          "nowTeamId": "MEM",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2032-gen-5",
+          "name": "Pavel·Nagy",
+          "teamId": "IND",
+          "overall": 95,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 55,
+          "outcome": "retained",
+          "nowTeamId": "IND",
+          "reason": null
+        }
+      ],
+      "sellCoreThisSeason": [
+        {
+          "playerId": "p-draft-2028-gen-4",
+          "teamId": "CHA",
+          "date": "2042-11-01",
+          "detail": "賣至 NOP，換回 Tyrese Young＋選秀權 PICK-NOP-2043-R2"
+        },
+        {
+          "playerId": "p-draft-2029-gen-2",
+          "teamId": "PHI",
+          "date": "2042-11-01",
+          "detail": "賣至 OKC，換回 Desmond Lewis"
+        },
+        {
+          "playerId": "p-draft-2030-gen-4",
+          "teamId": "PHI",
+          "date": "2043-01-01",
+          "detail": "賣至 BOS，換回 DeAndre Garcia、Malachi Jackson"
+        },
+        {
+          "playerId": "p-draft-2030-gen-9",
+          "teamId": "PHI",
+          "date": "2043-01-01",
+          "detail": "賣至 MIL，換回 Marcus Bell、Devon Cook"
+        },
+        {
+          "playerId": "p-draft-2031-gen-30",
+          "teamId": "DEN",
+          "date": "2043-01-01",
+          "detail": "賣至 MIL，換回 DeAndre Williams、Derek Harris＋選秀權 PICK-MIL-2043-R2"
+        }
+      ],
+      "firstRound1v8": [
+        {
+          "homeTeamId": "NYK",
+          "awayTeamId": "TOR",
+          "homeSeed": 1,
+          "awaySeed": 10,
+          "winnerTeamId": "TOR",
+          "homeWins": 0,
+          "awayWins": 4,
+          "is1v8": true,
+          "seed1Won": false
+        },
+        {
+          "homeTeamId": "ORL",
+          "awayTeamId": "BKN",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "ORL",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "BOS",
+          "awayTeamId": "MIA",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "BOS",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "CHI",
+          "awayTeamId": "MIL",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "MIL",
+          "homeWins": 2,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "MIN",
+          "awayTeamId": "DAL",
+          "homeSeed": 1,
+          "awaySeed": 10,
+          "winnerTeamId": "MIN",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "NOP",
+          "awayTeamId": "POR",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "POR",
+          "homeWins": 2,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "UTA",
+          "awayTeamId": "GSW",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "GSW",
+          "homeWins": 0,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "LAL",
+          "awayTeamId": "SAS",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "LAL",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        }
+      ],
+      "saveMB": 7.76,
+      "saveComponents": null,
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 18,
+        "fullMLE": 7,
+        "taxpayerMLE": 1,
+        "room": 4
+      },
+      "heldFuturePicks": 420,
+      "userFuturePicks": 14,
+      "faSigned": 202,
+      "qoReSign": 106,
+      "draftTradeOffers": 2,
+      "retired": 69
+    },
+    {
+      "season": 2043,
+      "openingSeason": 2044,
+      "seed": 18,
+      "champion": "CHI",
+      "opening": {
+        "n": 450,
+        "mean": 76.6,
+        "n85Plus": 50,
+        "n90Plus": 13,
+        "overTaxTeams": 7,
+        "payrollMedianPctCap": 108.9,
+        "payrollMeanPctCap": 109.8,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 437,
+          "mean": 76.8,
+          "n85": 49,
+          "n90": 13
+        },
+        "real": {
+          "n": 13,
+          "mean": 69.6,
+          "n85": 1,
+          "n90": 0
+        },
+        "ageBands": {
+          "u24": {
+            "n": 178,
+            "mean": 74.6,
+            "n85": 11
+          },
+          "a25_29": {
+            "n": 137,
+            "mean": 79.7,
+            "n85": 30
+          },
+          "a30_34": {
+            "n": 100,
+            "mean": 77.9,
+            "n85": 8
+          },
+          "a35p": {
+            "n": 35,
+            "mean": 71.4,
+            "n85": 1
+          }
+        },
+        "freeAgentPool": 62,
+        "totalPlayers": 512
+      },
+      "overTaxTeams": 7,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 5.2,
+      "seasonSeconds": 23.3,
+      "demandsThisSeason": 3,
+      "coreWatchCount": 5,
+      "coreLetGoCount": 1,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 4,
+      "coreDetail": [
+        {
+          "playerId": "p-draft-2032-gen-10",
+          "name": "克里斯·傑克森",
+          "teamId": "DEN",
+          "overall": 85,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 34,
+          "outcome": "retained",
+          "nowTeamId": "DEN",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2032-gen-2",
+          "name": "泰瑞斯·摩爾",
+          "teamId": "SAS",
+          "overall": 88,
+          "age": 29,
+          "phase": "contender",
+          "morale": 42,
+          "outcome": "retained",
+          "nowTeamId": "SAS",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2034-gen-31",
+          "name": "諾亞·里德",
+          "teamId": "PHX",
+          "overall": 85,
+          "age": 27,
+          "phase": "rebuilding",
+          "morale": 42,
+          "outcome": "freeDeparture",
+          "nowTeamId": "TOR",
+          "reason": "未記錄原因（續約失敗或市場流失）"
+        },
+        {
+          "playerId": "p-draft-2034-gen-6",
+          "name": "Dario·Ndiaye",
+          "teamId": "MEM",
+          "overall": 85,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 31,
+          "outcome": "retained",
+          "nowTeamId": "MEM",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2035-gen-19",
+          "name": "昆汀·羅賓森",
+          "teamId": "MEM",
+          "overall": 85,
+          "age": 28,
+          "phase": "rebuilding",
+          "morale": 57,
+          "outcome": "retained",
+          "nowTeamId": "MEM",
+          "reason": null
+        }
+      ],
+      "sellCoreThisSeason": [],
+      "firstRound1v8": [
+        {
+          "homeTeamId": "ORL",
+          "awayTeamId": "ATL",
+          "homeSeed": 1,
+          "awaySeed": 7,
+          "winnerTeamId": "ATL",
+          "homeWins": 0,
+          "awayWins": 4,
+          "is1v8": true,
+          "seed1Won": false
+        },
+        {
+          "homeTeamId": "MIL",
+          "awayTeamId": "MIA",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "MIA",
+          "homeWins": 2,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "NYK",
+          "awayTeamId": "BOS",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "NYK",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "CHI",
+          "awayTeamId": "IND",
+          "homeSeed": 2,
+          "awaySeed": 8,
+          "winnerTeamId": "CHI",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "MIN",
+          "awayTeamId": "MEM",
+          "homeSeed": 1,
+          "awaySeed": 10,
+          "winnerTeamId": "MEM",
+          "homeWins": 2,
+          "awayWins": 4,
+          "is1v8": true,
+          "seed1Won": false
+        },
+        {
+          "homeTeamId": "OKC",
+          "awayTeamId": "SAC",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "OKC",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "UTA",
+          "awayTeamId": "NOP",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "UTA",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "SAS",
+          "awayTeamId": "DAL",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "SAS",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        }
+      ],
+      "saveMB": 8.02,
+      "saveComponents": null,
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 18,
+        "fullMLE": 7,
+        "taxpayerMLE": 3,
+        "room": 2
+      },
+      "heldFuturePicks": 420,
+      "userFuturePicks": 14,
+      "faSigned": 208,
+      "qoReSign": 89,
+      "draftTradeOffers": 2,
+      "retired": 65
+    },
+    {
+      "season": 2044,
+      "openingSeason": 2045,
+      "seed": 19,
+      "champion": "NYK",
+      "opening": {
+        "n": 450,
+        "mean": 76.7,
+        "n85Plus": 48,
+        "n90Plus": 13,
+        "overTaxTeams": 7,
+        "payrollMedianPctCap": 109.5,
+        "payrollMeanPctCap": 110,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 447,
+          "mean": 76.7,
+          "n85": 48,
+          "n90": 13
+        },
+        "real": {
+          "n": 3,
+          "mean": 71.7,
+          "n85": 0,
+          "n90": 0
+        },
+        "ageBands": {
+          "u24": {
+            "n": 175,
+            "mean": 75,
+            "n85": 11
+          },
+          "a25_29": {
+            "n": 143,
+            "mean": 79.4,
+            "n85": 24
+          },
+          "a30_34": {
+            "n": 96,
+            "mean": 77.6,
+            "n85": 13
+          },
+          "a35p": {
+            "n": 36,
+            "mean": 71.8,
+            "n85": 0
+          }
+        },
+        "freeAgentPool": 64,
+        "totalPlayers": 514
+      },
+      "overTaxTeams": 7,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 5.2,
+      "seasonSeconds": 22.9,
+      "demandsThisSeason": 2,
+      "coreWatchCount": 4,
+      "coreLetGoCount": 1,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 2,
+      "coreDetail": [
+        {
+          "playerId": "p-draft-2033-gen-15",
+          "name": "安德烈·萊特",
+          "teamId": "HOU",
+          "overall": 88,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 46,
+          "outcome": "retained",
+          "nowTeamId": "HOU",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2033-gen-8",
+          "name": "拉沙德·里維拉",
+          "teamId": "TOR",
+          "overall": 85,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 52,
+          "outcome": "retired",
+          "nowTeamId": null,
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2034-gen-6",
+          "name": "Dario·Ndiaye",
+          "teamId": "MEM",
+          "overall": 85,
+          "age": 30,
+          "phase": "rebuilding",
+          "morale": 53,
+          "outcome": "freeDeparture",
+          "nowTeamId": "CLE",
+          "reason": "重建隊時間線不合（31 歲核心與重建期錯位）；球員士氣低（49），留隊意願低"
+        },
+        {
+          "playerId": "p-draft-2035-gen-19",
+          "name": "昆汀·羅賓森",
+          "teamId": "MEM",
+          "overall": 86,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 59,
+          "outcome": "retained",
+          "nowTeamId": "MEM",
+          "reason": null
+        }
+      ],
+      "sellCoreThisSeason": [],
+      "firstRound1v8": [
+        {
+          "homeTeamId": "CHI",
+          "awayTeamId": "BKN",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "winnerTeamId": "CHI",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "MIA",
+          "awayTeamId": "ORL",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "ORL",
+          "homeWins": 0,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "ATL",
+          "awayTeamId": "MIL",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "ATL",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "NYK",
+          "awayTeamId": "TOR",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "NYK",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "MIN",
+          "awayTeamId": "NOP",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "winnerTeamId": "MIN",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "OKC",
+          "awayTeamId": "POR",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "POR",
+          "homeWins": 0,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "UTA",
+          "awayTeamId": "SAS",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "UTA",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "SAC",
+          "awayTeamId": "DEN",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "DEN",
+          "homeWins": 2,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        }
+      ],
+      "saveMB": 8.28,
+      "saveComponents": null,
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 22,
+        "fullMLE": 10,
+        "taxpayerMLE": 3,
+        "room": 2
+      },
+      "heldFuturePicks": 420,
+      "userFuturePicks": 14,
+      "faSigned": 227,
+      "qoReSign": 87,
+      "draftTradeOffers": 2,
+      "retired": 68
+    },
+    {
+      "season": 2045,
+      "openingSeason": 2046,
+      "seed": 20,
+      "champion": "MIN",
+      "opening": {
+        "n": 450,
+        "mean": 76.9,
+        "n85Plus": 50,
+        "n90Plus": 14,
+        "overTaxTeams": 7,
+        "payrollMedianPctCap": 110.1,
+        "payrollMeanPctCap": 113.5,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 449,
+          "mean": 76.9,
+          "n85": 50,
+          "n90": 14
+        },
+        "real": {
+          "n": 1,
+          "mean": 67,
+          "n85": 0,
+          "n90": 0
+        },
+        "ageBands": {
+          "u24": {
+            "n": 176,
+            "mean": 75.7,
+            "n85": 12
+          },
+          "a25_29": {
+            "n": 137,
+            "mean": 79.9,
+            "n85": 24
+          },
+          "a30_34": {
+            "n": 96,
+            "mean": 77.6,
+            "n85": 14
+          },
+          "a35p": {
+            "n": 41,
+            "mean": 70.6,
+            "n85": 0
+          }
+        },
+        "freeAgentPool": 68,
+        "totalPlayers": 518
+      },
+      "overTaxTeams": 7,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 4.8,
+      "seasonSeconds": 20.7,
+      "demandsThisSeason": 2,
+      "coreWatchCount": 1,
+      "coreLetGoCount": 1,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 0,
+      "coreDetail": [
+        {
+          "playerId": "p-draft-2034-gen-6",
+          "name": "Dario·Ndiaye",
+          "teamId": "CLE",
+          "overall": 85,
+          "age": 31,
+          "phase": "rebuilding",
+          "morale": 49,
+          "outcome": "freeDeparture",
+          "nowTeamId": "UTA",
+          "reason": "重建隊時間線不合（32 歲核心與重建期錯位）"
+        }
+      ],
+      "sellCoreThisSeason": [],
+      "firstRound1v8": [
+        {
+          "homeTeamId": "ATL",
+          "awayTeamId": "MIA",
+          "homeSeed": 1,
+          "awaySeed": 7,
+          "winnerTeamId": "ATL",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "ORL",
+          "awayTeamId": "IND",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "ORL",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "NYK",
+          "awayTeamId": "MIL",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "NYK",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "CHI",
+          "awayTeamId": "BKN",
+          "homeSeed": 2,
+          "awaySeed": 8,
+          "winnerTeamId": "CHI",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "MIN",
+          "awayTeamId": "HOU",
+          "homeSeed": 1,
+          "awaySeed": 9,
+          "winnerTeamId": "MIN",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "NOP",
+          "awayTeamId": "SAC",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "SAC",
+          "homeWins": 0,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "POR",
+          "awayTeamId": "UTA",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "POR",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "OKC",
+          "awayTeamId": "LAL",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "OKC",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": false,
+          "seed1Won": null
+        }
+      ],
+      "saveMB": 8.54,
+      "saveComponents": {
+        "players": 2954,
+        "seasonHistory": 1141,
+        "transactions": 832,
+        "history": 716,
+        "games": 369,
+        "draftHistory": 366,
+        "archivedGamesSummary": 359,
+        "picks": 354,
+        "guidedHistory": 299,
+        "contracts": 269,
+        "playerMorale": 210,
+        "archivedGames": 192,
+        "growthReports": 149,
+        "teams": 122,
+        "infoEvents": 77,
+        "guidedOffseason": 64,
+        "coreExtensionLog": 59,
+        "staff": 55,
+        "decisionEvents": 46,
+        "tradeFatigue": 26,
+        "draftState": 22,
+        "tradeDemands": 18,
+        "expiredContracts": 9,
+        "injuryNotices": 9,
+        "phase8PrevRosters": 9,
+        "aiTradeProposalLog": 6,
+        "staffRehireBlocks": 6,
+        "teamChemistry": 3,
+        "staffMarket": 3,
+        "draftLottery": 2,
+        "minutesDemandWatch": 1,
+        "id": 0,
+        "name": 0,
+        "currentSeason": 0,
+        "season": 0,
+        "prospects": 0,
+        "userTeamId": 0,
+        "seed": 0,
+        "createdAt": 0,
+        "updatedAt": 0,
+        "version": 0,
+        "eventSettings": 0,
+        "leagueRecords": 0,
+        "dynasty": 0,
+        "disabledPlayerExceptions": 0,
+        "retirementSettledSeason": 0,
+        "phase8StaffSeason": 0,
+        "aiRenewedExpiredStaff": 0,
+        "draftClassMeta": 0,
+        "draftScoutState": 0,
+        "lotteryReveal": 0,
+        "scoutSnapshot": 0,
+        "saveVersion": 0,
+        "saveChecksum": 0
+      },
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 20,
+        "fullMLE": 9,
+        "taxpayerMLE": 3,
+        "room": 1
+      },
+      "heldFuturePicks": 420,
+      "userFuturePicks": 14,
+      "faSigned": 231,
+      "qoReSign": 89,
+      "draftTradeOffers": 2,
+      "retired": 66
+    },
+    {
+      "season": 2046,
+      "openingSeason": 2047,
+      "seed": 21,
+      "champion": "IND",
+      "opening": {
+        "n": 450,
+        "mean": 76.8,
+        "n85Plus": 53,
+        "n90Plus": 14,
+        "overTaxTeams": 5,
+        "payrollMedianPctCap": 109.6,
+        "payrollMeanPctCap": 111.2,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 450,
+          "mean": 76.8,
+          "n85": 53,
+          "n90": 14
+        },
+        "real": {
+          "n": 0,
+          "mean": 0,
+          "n85": 0,
+          "n90": 0
+        },
+        "ageBands": {
+          "u24": {
+            "n": 170,
+            "mean": 75.3,
+            "n85": 15
+          },
+          "a25_29": {
+            "n": 154,
+            "mean": 79.7,
+            "n85": 24
+          },
+          "a30_34": {
+            "n": 89,
+            "mean": 77.7,
+            "n85": 13
+          },
+          "a35p": {
+            "n": 37,
+            "mean": 69.6,
+            "n85": 1
+          }
+        },
+        "freeAgentPool": 72,
+        "totalPlayers": 522
+      },
+      "overTaxTeams": 5,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 5.1,
+      "seasonSeconds": 24.1,
+      "demandsThisSeason": 0,
+      "coreWatchCount": 3,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 1,
+      "coreRetainedCount": 2,
+      "coreDetail": [
+        {
+          "playerId": "p-draft-2033-gen-9",
+          "name": "德瑞克·貝克",
+          "teamId": "BOS",
+          "overall": 89,
+          "age": 31,
+          "phase": "rebuilding",
+          "morale": 43,
+          "outcome": "retained",
+          "nowTeamId": "BOS",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2035-gen-8",
+          "name": "柯爾·布朗",
+          "teamId": "GSW",
+          "overall": 87,
+          "age": 30,
+          "phase": "rebuilding",
+          "morale": 54,
+          "outcome": "sold",
+          "nowTeamId": "SAS",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2038-gen-9",
+          "name": "安東尼·克拉克",
+          "teamId": "BOS",
+          "overall": 85,
+          "age": 28,
+          "phase": "rebuilding",
+          "morale": 63,
+          "outcome": "retained",
+          "nowTeamId": "BOS",
+          "reason": null
+        }
+      ],
+      "sellCoreThisSeason": [
+        {
+          "playerId": "p-draft-2035-gen-8",
+          "teamId": "GSW",
+          "date": "2047-01-01",
+          "detail": "賣至 SAS，換回 Tomas Szabo、Mateo Rossi＋選秀權 PICK-SAS-2047-R1"
+        }
+      ],
+      "firstRound1v8": [
+        {
+          "homeTeamId": "ATL",
+          "awayTeamId": "PHI",
+          "homeSeed": 1,
+          "awaySeed": 10,
+          "winnerTeamId": "ATL",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "ORL",
+          "awayTeamId": "MIL",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "MIL",
+          "homeWins": 2,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "NYK",
+          "awayTeamId": "MIA",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "NYK",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "IND",
+          "awayTeamId": "TOR",
+          "homeSeed": 2,
+          "awaySeed": 8,
+          "winnerTeamId": "IND",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "POR",
+          "awayTeamId": "DAL",
+          "homeSeed": 1,
+          "awaySeed": 7,
+          "winnerTeamId": "POR",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "NOP",
+          "awayTeamId": "HOU",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "HOU",
+          "homeWins": 2,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "SAC",
+          "awayTeamId": "UTA",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "SAC",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "MIN",
+          "awayTeamId": "OKC",
+          "homeSeed": 2,
+          "awaySeed": 8,
+          "winnerTeamId": "MIN",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        }
+      ],
+      "saveMB": 8.79,
+      "saveComponents": null,
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 19,
+        "fullMLE": 6,
+        "taxpayerMLE": 1,
+        "room": 2
+      },
+      "heldFuturePicks": 420,
+      "userFuturePicks": 14,
+      "faSigned": 234,
+      "qoReSign": 85,
+      "draftTradeOffers": 2,
+      "retired": 66
+    },
+    {
+      "season": 2047,
+      "openingSeason": 2048,
+      "seed": 22,
+      "champion": "POR",
+      "opening": {
+        "n": 450,
+        "mean": 76.8,
+        "n85Plus": 60,
+        "n90Plus": 13,
+        "overTaxTeams": 10,
+        "payrollMedianPctCap": 108.4,
+        "payrollMeanPctCap": 112,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 450,
+          "mean": 76.8,
+          "n85": 60,
+          "n90": 13
+        },
+        "real": {
+          "n": 0,
+          "mean": 0,
+          "n85": 0,
+          "n90": 0
+        },
+        "ageBands": {
+          "u24": {
+            "n": 175,
+            "mean": 74.9,
+            "n85": 15
+          },
+          "a25_29": {
+            "n": 140,
+            "mean": 80.3,
+            "n85": 28
+          },
+          "a30_34": {
+            "n": 98,
+            "mean": 77.7,
+            "n85": 15
+          },
+          "a35p": {
+            "n": 37,
+            "mean": 70.4,
+            "n85": 2
+          }
+        },
+        "freeAgentPool": 75,
+        "totalPlayers": 525
+      },
+      "overTaxTeams": 10,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 5.5,
+      "seasonSeconds": 22.9,
+      "demandsThisSeason": 2,
+      "coreWatchCount": 6,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 1,
+      "coreRetainedCount": 5,
+      "coreDetail": [
+        {
+          "playerId": "p-draft-2030-gen-3",
+          "name": "Emil·Jankovic",
+          "teamId": "UTA",
+          "overall": 85,
+          "age": 35,
+          "phase": "competitive",
+          "morale": 65,
+          "outcome": "retained",
+          "nowTeamId": "UTA",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2033-gen-9",
+          "name": "德瑞克·貝克",
+          "teamId": "BOS",
+          "overall": 88,
+          "age": 32,
+          "phase": "rebuilding",
+          "morale": 29,
+          "outcome": "retained",
+          "nowTeamId": "BOS",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2035-gen-8",
+          "name": "柯爾·布朗",
+          "teamId": "SAS",
+          "overall": 86,
+          "age": 31,
+          "phase": "rebuilding",
+          "morale": 40,
+          "outcome": "sold",
+          "nowTeamId": "ATL",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2035-gen-4",
+          "name": "布蘭登·貝克",
+          "teamId": "SAS",
+          "overall": 90,
+          "age": 30,
+          "phase": "rebuilding",
+          "morale": 63,
+          "outcome": "retained",
+          "nowTeamId": "SAS",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2038-gen-9",
+          "name": "安東尼·克拉克",
+          "teamId": "BOS",
+          "overall": 85,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 61,
+          "outcome": "retained",
+          "nowTeamId": "BOS",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2038-gen-3",
+          "name": "喬丹·卡特",
+          "teamId": "GSW",
+          "overall": 87,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 50,
+          "outcome": "retained",
+          "nowTeamId": "GSW",
+          "reason": null
+        }
+      ],
+      "sellCoreThisSeason": [
+        {
+          "playerId": "p-draft-2035-gen-8",
+          "teamId": "SAS",
+          "date": "2048-01-01",
+          "detail": "賣至 ATL，換回 DeAndre Lewis＋選秀權 PICK-ATL-2048-R1"
+        }
+      ],
+      "firstRound1v8": [
+        {
+          "homeTeamId": "ATL",
+          "awayTeamId": "CHI",
+          "homeSeed": 1,
+          "awaySeed": 10,
+          "winnerTeamId": "ATL",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "MIA",
+          "awayTeamId": "PHI",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "PHI",
+          "homeWins": 1,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "IND",
+          "awayTeamId": "NYK",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "NYK",
+          "homeWins": 2,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "ORL",
+          "awayTeamId": "DET",
+          "homeSeed": 2,
+          "awaySeed": 8,
+          "winnerTeamId": "ORL",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "MIN",
+          "awayTeamId": "NOP",
+          "homeSeed": 1,
+          "awaySeed": 9,
+          "winnerTeamId": "MIN",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "POR",
+          "awayTeamId": "UTA",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "POR",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "LAL",
+          "awayTeamId": "SAC",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "LAL",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "HOU",
+          "awayTeamId": "GSW",
+          "homeSeed": 2,
+          "awaySeed": 8,
+          "winnerTeamId": "HOU",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": false,
+          "seed1Won": null
+        }
+      ],
+      "saveMB": 9.05,
+      "saveComponents": null,
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 22,
+        "fullMLE": 9,
+        "taxpayerMLE": 3,
+        "room": 4
+      },
+      "heldFuturePicks": 420,
+      "userFuturePicks": 14,
+      "faSigned": 248,
+      "qoReSign": 92,
+      "draftTradeOffers": 2,
+      "retired": 67
+    },
+    {
+      "season": 2048,
+      "openingSeason": 2049,
+      "seed": 23,
+      "champion": "POR",
+      "opening": {
+        "n": 450,
+        "mean": 77,
+        "n85Plus": 55,
+        "n90Plus": 13,
+        "overTaxTeams": 8,
+        "payrollMedianPctCap": 113.4,
+        "payrollMeanPctCap": 111.5,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 450,
+          "mean": 77,
+          "n85": 55,
+          "n90": 13
+        },
+        "real": {
+          "n": 0,
+          "mean": 0,
+          "n85": 0,
+          "n90": 0
+        },
+        "ageBands": {
+          "u24": {
+            "n": 177,
+            "mean": 75.1,
+            "n85": 11
+          },
+          "a25_29": {
+            "n": 131,
+            "mean": 80.3,
+            "n85": 27
+          },
+          "a30_34": {
+            "n": 108,
+            "mean": 78.2,
+            "n85": 16
+          },
+          "a35p": {
+            "n": 34,
+            "mean": 70,
+            "n85": 1
+          }
+        },
+        "freeAgentPool": 72,
+        "totalPlayers": 522
+      },
+      "overTaxTeams": 8,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 4.9,
+      "seasonSeconds": 21.6,
+      "demandsThisSeason": 2,
+      "coreWatchCount": 3,
+      "coreLetGoCount": 1,
+      "coreSoldCount": 1,
+      "coreRetainedCount": 1,
+      "coreDetail": [
+        {
+          "playerId": "p-draft-2033-gen-9",
+          "name": "德瑞克·貝克",
+          "teamId": "BOS",
+          "overall": 88,
+          "age": 33,
+          "phase": "rebuilding",
+          "morale": 40,
+          "outcome": "sold",
+          "nowTeamId": "POR",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2035-gen-4",
+          "name": "布蘭登·貝克",
+          "teamId": "SAS",
+          "overall": 90,
+          "age": 31,
+          "phase": "rebuilding",
+          "morale": 51,
+          "outcome": "freeDeparture",
+          "nowTeamId": "NOP",
+          "reason": "重建隊時間線不合（32 歲核心與重建期錯位）；球員士氣低（42），留隊意願低"
+        },
+        {
+          "playerId": "p-draft-2039-gen-10",
+          "name": "喬丹·強森",
+          "teamId": "MIL",
+          "overall": 89,
+          "age": 28,
+          "phase": "rebuilding",
+          "morale": 42,
+          "outcome": "retained",
+          "nowTeamId": "MIL",
+          "reason": null
+        }
+      ],
+      "sellCoreThisSeason": [
+        {
+          "playerId": "p-draft-2033-gen-9",
+          "teamId": "BOS",
+          "date": "2049-01-01",
+          "detail": "賣至 POR，換回 Santi Kovac、Xavier Reed＋選秀權 PICK-POR-2049-R1"
+        }
+      ],
+      "firstRound1v8": [
+        {
+          "homeTeamId": "NYK",
+          "awayTeamId": "BOS",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "winnerTeamId": "NYK",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "ORL",
+          "awayTeamId": "DET",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "DET",
+          "homeWins": 3,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "ATL",
+          "awayTeamId": "PHI",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "ATL",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "IND",
+          "awayTeamId": "MIL",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "MIL",
+          "homeWins": 3,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "HOU",
+          "awayTeamId": "LAC",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "winnerTeamId": "LAC",
+          "homeWins": 2,
+          "awayWins": 4,
+          "is1v8": true,
+          "seed1Won": false
+        },
+        {
+          "homeTeamId": "MIN",
+          "awayTeamId": "LAL",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "MIN",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "OKC",
+          "awayTeamId": "UTA",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "UTA",
+          "homeWins": 2,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "POR",
+          "awayTeamId": "NOP",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "POR",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": false,
+          "seed1Won": null
+        }
+      ],
+      "saveMB": 9.28,
+      "saveComponents": null,
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 16,
+        "fullMLE": 11,
+        "taxpayerMLE": 1,
+        "room": 3
+      },
+      "heldFuturePicks": 420,
+      "userFuturePicks": 14,
+      "faSigned": 233,
+      "qoReSign": 85,
+      "draftTradeOffers": 0,
+      "retired": 73
+    },
+    {
+      "season": 2049,
+      "openingSeason": 2050,
+      "seed": 24,
+      "champion": "TOR",
+      "opening": {
+        "n": 450,
+        "mean": 77,
+        "n85Plus": 51,
+        "n90Plus": 11,
+        "overTaxTeams": 7,
+        "payrollMedianPctCap": 109.2,
+        "payrollMeanPctCap": 111.3,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 450,
+          "mean": 77,
+          "n85": 51,
+          "n90": 11
+        },
+        "real": {
+          "n": 0,
+          "mean": 0,
+          "n85": 0,
+          "n90": 0
+        },
+        "ageBands": {
+          "u24": {
+            "n": 165,
+            "mean": 75.1,
+            "n85": 7
+          },
+          "a25_29": {
+            "n": 135,
+            "mean": 80.7,
+            "n85": 28
+          },
+          "a30_34": {
+            "n": 112,
+            "mean": 77.9,
+            "n85": 15
+          },
+          "a35p": {
+            "n": 38,
+            "mean": 69.4,
+            "n85": 1
+          }
+        },
+        "freeAgentPool": 68,
+        "totalPlayers": 518
+      },
+      "overTaxTeams": 7,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 5.1,
+      "seasonSeconds": 23.8,
+      "demandsThisSeason": 3,
+      "coreWatchCount": 2,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 2,
+      "coreDetail": [
+        {
+          "playerId": "p-draft-2038-gen-4",
+          "name": "馬拉基·戴維斯",
+          "teamId": "NOP",
+          "overall": 90,
+          "age": 29,
+          "phase": "competitive",
+          "morale": 74,
+          "outcome": "retained",
+          "nowTeamId": "NOP",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2039-gen-10",
+          "name": "喬丹·強森",
+          "teamId": "MIL",
+          "overall": 87,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 62,
+          "outcome": "retained",
+          "nowTeamId": "MIL",
+          "reason": null
+        }
+      ],
+      "sellCoreThisSeason": [],
+      "firstRound1v8": [
+        {
+          "homeTeamId": "ATL",
+          "awayTeamId": "CHI",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "winnerTeamId": "ATL",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "ORL",
+          "awayTeamId": "IND",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "ORL",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "DET",
+          "awayTeamId": "TOR",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "TOR",
+          "homeWins": 0,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "MIA",
+          "awayTeamId": "NYK",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "MIA",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "HOU",
+          "awayTeamId": "GSW",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "winnerTeamId": "HOU",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "PHX",
+          "awayTeamId": "UTA",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "PHX",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "POR",
+          "awayTeamId": "OKC",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "POR",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "NOP",
+          "awayTeamId": "SAC",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "NOP",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        }
+      ],
+      "saveMB": 9.53,
+      "saveComponents": null,
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 18,
+        "fullMLE": 10,
+        "taxpayerMLE": 2,
+        "room": 6
+      },
+      "heldFuturePicks": 420,
+      "userFuturePicks": 14,
+      "faSigned": 228,
+      "qoReSign": 103,
+      "draftTradeOffers": 2,
+      "retired": 74
+    },
+    {
+      "season": 2050,
+      "openingSeason": 2051,
+      "seed": 25,
+      "champion": "NOP",
+      "opening": {
+        "n": 450,
+        "mean": 77,
+        "n85Plus": 51,
+        "n90Plus": 13,
+        "overTaxTeams": 6,
+        "payrollMedianPctCap": 109.5,
+        "payrollMeanPctCap": 110.6,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 450,
+          "mean": 77,
+          "n85": 51,
+          "n90": 13
+        },
+        "real": {
+          "n": 0,
+          "mean": 0,
+          "n85": 0,
+          "n90": 0
+        },
+        "ageBands": {
+          "u24": {
+            "n": 159,
+            "mean": 74.9,
+            "n85": 7
+          },
+          "a25_29": {
+            "n": 142,
+            "mean": 80.9,
+            "n85": 29
+          },
+          "a30_34": {
+            "n": 113,
+            "mean": 77.9,
+            "n85": 14
+          },
+          "a35p": {
+            "n": 36,
+            "mean": 69,
+            "n85": 1
+          }
+        },
+        "freeAgentPool": 68,
+        "totalPlayers": 518
+      },
+      "overTaxTeams": 6,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 5,
+      "seasonSeconds": 23,
+      "demandsThisSeason": 3,
+      "coreWatchCount": 4,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 1,
+      "coreRetainedCount": 3,
+      "coreDetail": [
+        {
+          "playerId": "p-draft-2037-gen-3",
+          "name": "拉沙德·賈西亞",
+          "teamId": "BKN",
+          "overall": 86,
+          "age": 32,
+          "phase": "rebuilding",
+          "morale": 51,
+          "outcome": "sold",
+          "nowTeamId": "ATL",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2039-gen-4",
+          "name": "歐文·沃克",
+          "teamId": "WAS",
+          "overall": 88,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 32,
+          "outcome": "retained",
+          "nowTeamId": "WAS",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2040-gen-6",
+          "name": "德斯蒙德·路易斯",
+          "teamId": "DEN",
+          "overall": 88,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 36,
+          "outcome": "retained",
+          "nowTeamId": "DEN",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2041-gen-2",
+          "name": "奧斯汀·布魯克斯",
+          "teamId": "SAC",
+          "overall": 86,
+          "age": 27,
+          "phase": "competitive",
+          "morale": 36,
+          "outcome": "retained",
+          "nowTeamId": "SAC",
+          "reason": null
+        }
+      ],
+      "sellCoreThisSeason": [
+        {
+          "playerId": "p-draft-2037-gen-3",
+          "teamId": "BKN",
+          "date": "2051-01-01",
+          "detail": "賣至 ATL，換回 Dante Allen＋選秀權 PICK-ATL-2051-R1"
+        }
+      ],
+      "firstRound1v8": [
+        {
+          "homeTeamId": "DET",
+          "awayTeamId": "MIA",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "winnerTeamId": "DET",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "TOR",
+          "awayTeamId": "IND",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "IND",
+          "homeWins": 3,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "ATL",
+          "awayTeamId": "ORL",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "ATL",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "NYK",
+          "awayTeamId": "CHI",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "NYK",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "HOU",
+          "awayTeamId": "MIN",
+          "homeSeed": 1,
+          "awaySeed": 7,
+          "winnerTeamId": "HOU",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "PHX",
+          "awayTeamId": "NOP",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "NOP",
+          "homeWins": 0,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "OKC",
+          "awayTeamId": "LAC",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "OKC",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "POR",
+          "awayTeamId": "DAL",
+          "homeSeed": 2,
+          "awaySeed": 8,
+          "winnerTeamId": "POR",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        }
+      ],
+      "saveMB": 9.77,
+      "saveComponents": null,
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 19,
+        "fullMLE": 11,
+        "taxpayerMLE": 3,
+        "room": 6
+      },
+      "heldFuturePicks": 420,
+      "userFuturePicks": 14,
+      "faSigned": 234,
+      "qoReSign": 79,
+      "draftTradeOffers": 2,
+      "retired": 70
+    },
+    {
+      "season": 2051,
+      "openingSeason": 2052,
+      "seed": 26,
+      "champion": "HOU",
+      "opening": {
+        "n": 450,
+        "mean": 77.1,
+        "n85Plus": 55,
+        "n90Plus": 10,
+        "overTaxTeams": 6,
+        "payrollMedianPctCap": 110.8,
+        "payrollMeanPctCap": 112.6,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 450,
+          "mean": 77.1,
+          "n85": 55,
+          "n90": 10
+        },
+        "real": {
+          "n": 0,
+          "mean": 0,
+          "n85": 0,
+          "n90": 0
+        },
+        "ageBands": {
+          "u24": {
+            "n": 145,
+            "mean": 75.1,
+            "n85": 7
+          },
+          "a25_29": {
+            "n": 140,
+            "mean": 80.8,
+            "n85": 30
+          },
+          "a30_34": {
+            "n": 130,
+            "mean": 77.8,
+            "n85": 17
+          },
+          "a35p": {
+            "n": 35,
+            "mean": 68.5,
+            "n85": 1
+          }
+        },
+        "freeAgentPool": 72,
+        "totalPlayers": 522
+      },
+      "overTaxTeams": 6,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 5.6,
+      "seasonSeconds": 22.1,
+      "demandsThisSeason": 1,
+      "coreWatchCount": 3,
+      "coreLetGoCount": 1,
+      "coreSoldCount": 1,
+      "coreRetainedCount": 1,
+      "coreDetail": [
+        {
+          "playerId": "p-draft-2037-gen-4",
+          "name": "馬可仕·貝爾",
+          "teamId": "PHI",
+          "overall": 89,
+          "age": 32,
+          "phase": "rebuilding",
+          "morale": 64,
+          "outcome": "sold",
+          "nowTeamId": "PHX",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2041-gen-12",
+          "name": "Noa·Novak",
+          "teamId": "POR",
+          "overall": 85,
+          "age": 28,
+          "phase": "contender",
+          "morale": 26,
+          "outcome": "freeDeparture",
+          "nowTeamId": "NYK",
+          "reason": "球員曾要求交易，想離開"
+        },
+        {
+          "playerId": "p-draft-2041-gen-11",
+          "name": "諾亞·尼爾森",
+          "teamId": "CHA",
+          "overall": 85,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 42,
+          "outcome": "retained",
+          "nowTeamId": "CHA",
+          "reason": null
+        }
+      ],
+      "sellCoreThisSeason": [
+        {
+          "playerId": "p-draft-2037-gen-4",
+          "teamId": "PHI",
+          "date": "2052-01-01",
+          "detail": "賣至 PHX，換回 Elijah Mitchell＋選秀權 PICK-PHX-2052-R1"
+        }
+      ],
+      "firstRound1v8": [
+        {
+          "homeTeamId": "NYK",
+          "awayTeamId": "IND",
+          "homeSeed": 1,
+          "awaySeed": 10,
+          "winnerTeamId": "NYK",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "CHI",
+          "awayTeamId": "CHA",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "CHI",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "MIA",
+          "awayTeamId": "WAS",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "WAS",
+          "homeWins": 0,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "ATL",
+          "awayTeamId": "BOS",
+          "homeSeed": 2,
+          "awaySeed": 8,
+          "winnerTeamId": "BOS",
+          "homeWins": 3,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "HOU",
+          "awayTeamId": "NOP",
+          "homeSeed": 1,
+          "awaySeed": 9,
+          "winnerTeamId": "HOU",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "PHX",
+          "awayTeamId": "GSW",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "PHX",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "OKC",
+          "awayTeamId": "POR",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "OKC",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "LAL",
+          "awayTeamId": "LAC",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "LAL",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        }
+      ],
+      "saveMB": 10,
+      "saveComponents": null,
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 20,
+        "fullMLE": 8,
+        "taxpayerMLE": 2,
+        "room": 0
+      },
+      "heldFuturePicks": 420,
+      "userFuturePicks": 14,
+      "faSigned": 237,
+      "qoReSign": 98,
+      "draftTradeOffers": 0,
+      "retired": 66
+    },
+    {
+      "season": 2052,
+      "openingSeason": 2053,
+      "seed": 27,
+      "champion": "HOU",
+      "opening": {
+        "n": 450,
+        "mean": 76.8,
+        "n85Plus": 54,
+        "n90Plus": 13,
+        "overTaxTeams": 6,
+        "payrollMedianPctCap": 104.4,
+        "payrollMeanPctCap": 109.6,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 450,
+          "mean": 76.8,
+          "n85": 54,
+          "n90": 13
+        },
+        "real": {
+          "n": 0,
+          "mean": 0,
+          "n85": 0,
+          "n90": 0
+        },
+        "ageBands": {
+          "u24": {
+            "n": 166,
+            "mean": 74.8,
+            "n85": 9
+          },
+          "a25_29": {
+            "n": 122,
+            "mean": 80.8,
+            "n85": 29
+          },
+          "a30_34": {
+            "n": 116,
+            "mean": 78.1,
+            "n85": 16
+          },
+          "a35p": {
+            "n": 46,
+            "mean": 69.8,
+            "n85": 0
+          }
+        },
+        "freeAgentPool": 69,
+        "totalPlayers": 519
+      },
+      "overTaxTeams": 6,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 5.7,
+      "seasonSeconds": 23.7,
+      "demandsThisSeason": 5,
+      "coreWatchCount": 4,
+      "coreLetGoCount": 1,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 3,
+      "coreDetail": [
+        {
+          "playerId": "p-draft-2037-gen-8",
+          "name": "凱文·賈西亞",
+          "teamId": "NYK",
+          "overall": 87,
+          "age": 33,
+          "phase": "contender",
+          "morale": 73,
+          "outcome": "retained",
+          "nowTeamId": "NYK",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2041-gen-6",
+          "name": "Mateo·Jankovic",
+          "teamId": "MIL",
+          "overall": 86,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 34,
+          "outcome": "retained",
+          "nowTeamId": "MIL",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2041-gen-18",
+          "name": "拉沙德·金恩",
+          "teamId": "CLE",
+          "overall": 85,
+          "age": 30,
+          "phase": "rebuilding",
+          "morale": 47,
+          "outcome": "freeDeparture",
+          "nowTeamId": "MIA",
+          "reason": "未記錄原因（續約失敗或市場流失）"
+        },
+        {
+          "playerId": "p-draft-2043-gen-4",
+          "name": "澤維爾·湯瑪斯",
+          "teamId": "DEN",
+          "overall": 89,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 49,
+          "outcome": "retained",
+          "nowTeamId": "DEN",
+          "reason": null
+        }
+      ],
+      "sellCoreThisSeason": [],
+      "firstRound1v8": [
+        {
+          "homeTeamId": "NYK",
+          "awayTeamId": "MIL",
+          "homeSeed": 1,
+          "awaySeed": 10,
+          "winnerTeamId": "MIL",
+          "homeWins": 2,
+          "awayWins": 4,
+          "is1v8": true,
+          "seed1Won": false
+        },
+        {
+          "homeTeamId": "CHA",
+          "awayTeamId": "ATL",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "CHA",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "WAS",
+          "awayTeamId": "CHI",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "CHI",
+          "homeWins": 3,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "DET",
+          "awayTeamId": "ORL",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "DET",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "HOU",
+          "awayTeamId": "NOP",
+          "homeSeed": 1,
+          "awaySeed": 7,
+          "winnerTeamId": "HOU",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "SAC",
+          "awayTeamId": "OKC",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "SAC",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "PHX",
+          "awayTeamId": "LAL",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "PHX",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "MIN",
+          "awayTeamId": "LAC",
+          "homeSeed": 2,
+          "awaySeed": 8,
+          "winnerTeamId": "MIN",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": false,
+          "seed1Won": null
+        }
+      ],
+      "saveMB": 10.24,
+      "saveComponents": null,
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 22,
+        "fullMLE": 9,
+        "taxpayerMLE": 3,
+        "room": 2
+      },
+      "heldFuturePicks": 420,
+      "userFuturePicks": 14,
+      "faSigned": 235,
+      "qoReSign": 80,
+      "draftTradeOffers": 0,
+      "retired": 73
+    },
+    {
+      "season": 2053,
+      "openingSeason": 2054,
+      "seed": 28,
+      "champion": "HOU",
+      "opening": {
+        "n": 450,
+        "mean": 76.8,
+        "n85Plus": 49,
+        "n90Plus": 13,
+        "overTaxTeams": 7,
+        "payrollMedianPctCap": 102.6,
+        "payrollMeanPctCap": 108.7,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 450,
+          "mean": 76.8,
+          "n85": 49,
+          "n90": 13
+        },
+        "real": {
+          "n": 0,
+          "mean": 0,
+          "n85": 0,
+          "n90": 0
+        },
+        "ageBands": {
+          "u24": {
+            "n": 173,
+            "mean": 74.6,
+            "n85": 10
+          },
+          "a25_29": {
+            "n": 130,
+            "mean": 80.8,
+            "n85": 27
+          },
+          "a30_34": {
+            "n": 103,
+            "mean": 78.7,
+            "n85": 12
+          },
+          "a35p": {
+            "n": 44,
+            "mean": 69,
+            "n85": 0
+          }
+        },
+        "freeAgentPool": 77,
+        "totalPlayers": 527
+      },
+      "overTaxTeams": 7,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 6.1,
+      "seasonSeconds": 23.9,
+      "demandsThisSeason": 3,
+      "coreWatchCount": 2,
+      "coreLetGoCount": 1,
+      "coreSoldCount": 1,
+      "coreRetainedCount": 0,
+      "coreDetail": [
+        {
+          "playerId": "p-draft-2040-gen-6",
+          "name": "德斯蒙德·路易斯",
+          "teamId": "DEN",
+          "overall": 86,
+          "age": 32,
+          "phase": "rebuilding",
+          "morale": 57,
+          "outcome": "sold",
+          "nowTeamId": "CHA",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2044-gen-3",
+          "name": "Emil·Markovic",
+          "teamId": "IND",
+          "overall": 85,
+          "age": 29,
+          "phase": "competitive",
+          "morale": 47,
+          "outcome": "freeDeparture",
+          "nowTeamId": "MIA",
+          "reason": "球員曾要求交易，想離開"
+        }
+      ],
+      "sellCoreThisSeason": [
+        {
+          "playerId": "p-draft-2041-gen-14",
+          "teamId": "MIA",
+          "date": "2054-01-01",
+          "detail": "賣至 NOP，換回 Max Nagy、Brandon Johnson＋選秀權 PICK-NOP-2054-R1"
+        },
+        {
+          "playerId": "p-draft-2040-gen-6",
+          "teamId": "DEN",
+          "date": "2054-01-01",
+          "detail": "賣至 CHA，換回 Moussa Diallo、Elijah Allen＋選秀權 PICK-CHA-2054-R2"
+        }
+      ],
+      "firstRound1v8": [
+        {
+          "homeTeamId": "DET",
+          "awayTeamId": "BOS",
+          "homeSeed": 1,
+          "awaySeed": 7,
+          "winnerTeamId": "DET",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "NYK",
+          "awayTeamId": "CHI",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "CHI",
+          "homeWins": 2,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "TOR",
+          "awayTeamId": "ATL",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "TOR",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "BKN",
+          "awayTeamId": "WAS",
+          "homeSeed": 2,
+          "awaySeed": 8,
+          "winnerTeamId": "BKN",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "HOU",
+          "awayTeamId": "MIN",
+          "homeSeed": 1,
+          "awaySeed": 7,
+          "winnerTeamId": "HOU",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "NOP",
+          "awayTeamId": "SAC",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "SAC",
+          "homeWins": 2,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "PHX",
+          "awayTeamId": "LAL",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "PHX",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "LAC",
+          "awayTeamId": "GSW",
+          "homeSeed": 2,
+          "awaySeed": 8,
+          "winnerTeamId": "LAC",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": false,
+          "seed1Won": null
+        }
+      ],
+      "saveMB": 10.5,
+      "saveComponents": null,
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 20,
+        "fullMLE": 6,
+        "taxpayerMLE": 2,
+        "room": 1
+      },
+      "heldFuturePicks": 420,
+      "userFuturePicks": 14,
+      "faSigned": 233,
+      "qoReSign": 99,
+      "draftTradeOffers": 2,
+      "retired": 62
+    },
+    {
+      "season": 2054,
+      "openingSeason": 2055,
+      "seed": 29,
+      "champion": "HOU",
+      "opening": {
+        "n": 450,
+        "mean": 77,
+        "n85Plus": 50,
+        "n90Plus": 12,
+        "overTaxTeams": 6,
+        "payrollMedianPctCap": 103.9,
+        "payrollMeanPctCap": 110.6,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 450,
+          "mean": 77,
+          "n85": 50,
+          "n90": 12
+        },
+        "real": {
+          "n": 0,
+          "mean": 0,
+          "n85": 0,
+          "n90": 0
+        },
+        "ageBands": {
+          "u24": {
+            "n": 174,
+            "mean": 75,
+            "n85": 8
+          },
+          "a25_29": {
+            "n": 121,
+            "mean": 80.7,
+            "n85": 26
+          },
+          "a30_34": {
+            "n": 115,
+            "mean": 78.8,
+            "n85": 16
+          },
+          "a35p": {
+            "n": 40,
+            "mean": 69,
+            "n85": 0
+          }
+        },
+        "freeAgentPool": 66,
+        "totalPlayers": 516
+      },
+      "overTaxTeams": 6,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 5.6,
+      "seasonSeconds": 23.7,
+      "demandsThisSeason": 4,
+      "coreWatchCount": 4,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 4,
+      "coreDetail": [
+        {
+          "playerId": "p-draft-2043-gen-5",
+          "name": "以利亞·里維拉",
+          "teamId": "MIL",
+          "overall": 87,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 47,
+          "outcome": "retained",
+          "nowTeamId": "MIL",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2043-gen-23",
+          "name": "伊森·庫克",
+          "teamId": "PHI",
+          "overall": 85,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 48,
+          "outcome": "retained",
+          "nowTeamId": "PHI",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2044-gen-3",
+          "name": "Emil·Markovic",
+          "teamId": "MIA",
+          "overall": 85,
+          "age": 30,
+          "phase": "rebuilding",
+          "morale": 56,
+          "outcome": "retained",
+          "nowTeamId": "MIA",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2044-gen-14",
+          "name": "馬奎斯·霍爾",
+          "teamId": "DAL",
+          "overall": 89,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 47,
+          "outcome": "retained",
+          "nowTeamId": "DAL",
+          "reason": null
+        }
+      ],
+      "sellCoreThisSeason": [],
+      "firstRound1v8": [
+        {
+          "homeTeamId": "WAS",
+          "awayTeamId": "ATL",
+          "homeSeed": 1,
+          "awaySeed": 9,
+          "winnerTeamId": "ATL",
+          "homeWins": 0,
+          "awayWins": 4,
+          "is1v8": true,
+          "seed1Won": false
+        },
+        {
+          "homeTeamId": "BOS",
+          "awayTeamId": "ORL",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "ORL",
+          "homeWins": 3,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "CHI",
+          "awayTeamId": "CHA",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "CHI",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "TOR",
+          "awayTeamId": "NYK",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "NYK",
+          "homeWins": 2,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "HOU",
+          "awayTeamId": "LAL",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "winnerTeamId": "HOU",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "PHX",
+          "awayTeamId": "POR",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "PHX",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "DEN",
+          "awayTeamId": "MIN",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "MIN",
+          "homeWins": 0,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "LAC",
+          "awayTeamId": "NOP",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "LAC",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        }
+      ],
+      "saveMB": 10.73,
+      "saveComponents": null,
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 19,
+        "fullMLE": 7,
+        "taxpayerMLE": 0,
+        "room": 5
+      },
+      "heldFuturePicks": 420,
+      "userFuturePicks": 14,
+      "faSigned": 210,
+      "qoReSign": 103,
+      "draftTradeOffers": 2,
+      "retired": 81
+    },
+    {
+      "season": 2055,
+      "openingSeason": 2056,
+      "seed": 30,
+      "champion": "WAS",
+      "opening": {
+        "n": 450,
+        "mean": 77,
+        "n85Plus": 55,
+        "n90Plus": 10,
+        "overTaxTeams": 6,
+        "payrollMedianPctCap": 109,
+        "payrollMeanPctCap": 111.3,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 450,
+          "mean": 77,
+          "n85": 55,
+          "n90": 10
+        },
+        "real": {
+          "n": 0,
+          "mean": 0,
+          "n85": 0,
+          "n90": 0
+        },
+        "ageBands": {
+          "u24": {
+            "n": 186,
+            "mean": 75,
+            "n85": 13
+          },
+          "a25_29": {
+            "n": 111,
+            "mean": 80.9,
+            "n85": 25
+          },
+          "a30_34": {
+            "n": 122,
+            "mean": 78.6,
+            "n85": 16
+          },
+          "a35p": {
+            "n": 31,
+            "mean": 69.3,
+            "n85": 1
+          }
+        },
+        "freeAgentPool": 70,
+        "totalPlayers": 520
+      },
+      "overTaxTeams": 6,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 5.8,
+      "seasonSeconds": 23.1,
+      "demandsThisSeason": 4,
+      "coreWatchCount": 3,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 1,
+      "coreRetainedCount": 2,
+      "coreDetail": [
+        {
+          "playerId": "p-draft-2043-gen-4",
+          "name": "澤維爾·湯瑪斯",
+          "teamId": "ATL",
+          "overall": 85,
+          "age": 32,
+          "phase": "competitive",
+          "morale": 59,
+          "outcome": "retained",
+          "nowTeamId": "ATL",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2044-gen-3",
+          "name": "Emil·Markovic",
+          "teamId": "MIA",
+          "overall": 85,
+          "age": 31,
+          "phase": "rebuilding",
+          "morale": 52,
+          "outcome": "sold",
+          "nowTeamId": "NYK",
+          "reason": null
+        },
+        {
+          "playerId": "p-draft-2045-gen-5",
+          "name": "安東尼·金恩",
+          "teamId": "CLE",
+          "overall": 88,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 38,
+          "outcome": "retained",
+          "nowTeamId": "CLE",
+          "reason": null
+        }
+      ],
+      "sellCoreThisSeason": [
+        {
+          "playerId": "p-draft-2044-gen-3",
+          "teamId": "MIA",
+          "date": "2056-01-01",
+          "detail": "賣至 OKC，換回 Dante Hall、Malik Martin＋選秀權 PICK-OKC-2056-R1"
+        }
+      ],
+      "firstRound1v8": [
+        {
+          "homeTeamId": "TOR",
+          "awayTeamId": "CLE",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "winnerTeamId": "TOR",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "CHA",
+          "awayTeamId": "NYK",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "CHA",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "BKN",
+          "awayTeamId": "IND",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "IND",
+          "homeWins": 2,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "WAS",
+          "awayTeamId": "ORL",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "WAS",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "LAC",
+          "awayTeamId": "OKC",
+          "homeSeed": 1,
+          "awaySeed": 9,
+          "winnerTeamId": "OKC",
+          "homeWins": 0,
+          "awayWins": 4,
+          "is1v8": true,
+          "seed1Won": false
+        },
+        {
+          "homeTeamId": "NOP",
+          "awayTeamId": "UTA",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "UTA",
+          "homeWins": 1,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "LAL",
+          "awayTeamId": "SAS",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "LAL",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "HOU",
+          "awayTeamId": "SAC",
+          "homeSeed": 2,
+          "awaySeed": 8,
+          "winnerTeamId": "HOU",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        }
+      ],
+      "saveMB": 10.95,
+      "saveComponents": {
+        "players": 4121,
+        "seasonHistory": 1719,
+        "transactions": 864,
+        "history": 737,
+        "archivedGamesSummary": 556,
+        "draftHistory": 540,
+        "picks": 485,
+        "games": 369,
+        "guidedHistory": 328,
+        "playerMorale": 281,
+        "contracts": 270,
+        "archivedGames": 192,
+        "growthReports": 153,
+        "teams": 134,
+        "coreExtensionLog": 84,
+        "infoEvents": 74,
+        "guidedOffseason": 64,
+        "staff": 59,
+        "decisionEvents": 47,
+        "tradeFatigue": 32,
+        "tradeDemands": 24,
+        "draftState": 22,
+        "expiredContracts": 11,
+        "injuryNotices": 9,
+        "phase8PrevRosters": 9,
+        "aiTradeProposalLog": 8,
+        "staffRehireBlocks": 8,
+        "teamChemistry": 3,
+        "staffMarket": 3,
+        "draftLottery": 2,
+        "minutesDemandWatch": 1,
+        "id": 0,
+        "name": 0,
+        "currentSeason": 0,
+        "season": 0,
+        "prospects": 0,
+        "userTeamId": 0,
+        "seed": 0,
+        "createdAt": 0,
+        "updatedAt": 0,
+        "version": 0,
+        "eventSettings": 0,
+        "leagueRecords": 0,
+        "dynasty": 0,
+        "disabledPlayerExceptions": 0,
+        "retirementSettledSeason": 0,
+        "phase8StaffSeason": 0,
+        "aiRenewedExpiredStaff": 0,
+        "draftClassMeta": 0,
+        "draftScoutState": 0,
+        "lotteryReveal": 0,
+        "scoutSnapshot": 0,
+        "saveVersion": 0,
+        "saveChecksum": 0
+      },
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 21,
+        "fullMLE": 5,
+        "taxpayerMLE": 2,
+        "room": 2
+      },
+      "heldFuturePicks": 420,
+      "userFuturePicks": 14,
+      "faSigned": 226,
+      "qoReSign": 94,
+      "draftTradeOffers": 2,
+      "retired": 66
+    }
+  ],
+  "aggregate": {
+    "meanOvrPerSeason": [
+      78,
+      78.3,
+      78.4,
+      78.6,
+      78.5,
+      78.6,
+      78.4,
+      78.2,
+      77.9,
+      77.8,
+      77.5,
+      77.3,
+      77.2,
+      77,
+      77,
+      77,
+      76.8,
+      76.6,
+      76.7,
+      76.9,
+      76.8,
+      76.8,
+      77,
+      77,
+      77,
+      77.1,
+      76.8,
+      76.8,
+      77,
+      77
+    ],
+    "n85PlusPerSeason": [
+      63,
+      73,
+      69,
+      72,
+      80,
+      82,
+      83,
+      82,
+      81,
+      75,
+      69,
+      61,
+      55,
+      57,
+      54,
+      58,
+      50,
+      50,
+      48,
+      50,
+      53,
+      60,
+      55,
+      51,
+      51,
+      55,
+      54,
+      49,
+      50,
+      55
+    ],
+    "n90PlusPerSeason": [
+      24,
+      26,
+      30,
+      30,
+      28,
+      29,
+      26,
+      26,
+      20,
+      20,
+      15,
+      12,
+      12,
+      13,
+      9,
+      10,
+      10,
+      13,
+      13,
+      14,
+      14,
+      13,
+      13,
+      11,
+      13,
+      10,
+      13,
+      13,
+      12,
+      10
+    ],
+    "overTaxPerSeason": [
+      16,
+      17,
+      22,
+      21,
+      18,
+      19,
+      18,
+      16,
+      14,
+      10,
+      9,
+      9,
+      7,
+      6,
+      7,
+      6,
+      7,
+      7,
+      7,
+      7,
+      5,
+      10,
+      8,
+      7,
+      6,
+      6,
+      6,
+      7,
+      6,
+      6
+    ],
+    "avgOverTaxTeams": 10.3,
+    "overTaxFirst10Avg": 17.1,
+    "overTaxLast10Avg": 6.7,
+    "shortfallTotalUsd": 0,
+    "shortfallMaxUsd": 0,
+    "demandsPerSeason": [
+      null,
+      0,
+      7,
+      3,
+      4,
+      9,
+      7,
+      3,
+      4,
+      5,
+      8,
+      3,
+      2,
+      3,
+      1,
+      4,
+      4,
+      3,
+      2,
+      2,
+      0,
+      2,
+      2,
+      3,
+      3,
+      1,
+      5,
+      3,
+      4,
+      4
+    ],
+    "totalDemands": 101,
+    "coreWatchTotal": 109,
+    "coreLetGoTotal": 14,
+    "coreFreeDepartureRatePct": 12.8,
+    "coreSoldTotal": 23,
+    "sellCorePerSeason": [
+      0,
+      1,
+      0,
+      2,
+      3,
+      1,
+      2,
+      1,
+      0,
+      0,
+      0,
+      3,
+      3,
+      0,
+      2,
+      0,
+      5,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      2,
+      0,
+      1
+    ],
+    "sellCoreTotal": 31,
+    "draftTradeOffersPerSeason": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      0,
+      2,
+      2,
+      0,
+      0,
+      2,
+      2,
+      2
+    ],
+    "draftTradeOffersTotal": 47,
+    "offseasonSecondsPerSeason": [
+      4.7,
+      4.6,
+      4.8,
+      4.9,
+      5.6,
+      5.3,
+      5.4,
+      5,
+      5.3,
+      4.3,
+      5.2,
+      4.9,
+      5.8,
+      4.6,
+      5.2,
+      5.2,
+      5.2,
+      5.2,
+      5.2,
+      4.8,
+      5.1,
+      5.5,
+      4.9,
+      5.1,
+      5,
+      5.6,
+      5.7,
+      6.1,
+      5.6,
+      5.8
+    ],
+    "avgOffseasonSeconds": 5.2,
+    "maxOffseasonSeconds": 6.1,
+    "seasonSecondsPerSeason": [
+      null,
+      18.4,
+      18.1,
+      20,
+      20.5,
+      21.2,
+      19.7,
+      20,
+      21.9,
+      20.5,
+      20.5,
+      23,
+      22.5,
+      22.7,
+      22.7,
+      23.5,
+      22.7,
+      23.3,
+      22.9,
+      20.7,
+      24.1,
+      22.9,
+      21.6,
+      23.8,
+      23,
+      22.1,
+      23.7,
+      23.9,
+      23.7,
+      23.1
+    ],
+    "saveMBPerSeason": [
+      {
+        "season": 2026,
+        "saveMB": 2.38
+      },
+      {
+        "season": 2027,
+        "saveMB": 3.13
+      },
+      {
+        "season": 2028,
+        "saveMB": 3.82
+      },
+      {
+        "season": 2029,
+        "saveMB": 4.48
+      },
+      {
+        "season": 2030,
+        "saveMB": 4.88
+      },
+      {
+        "season": 2031,
+        "saveMB": 5.18
+      },
+      {
+        "season": 2032,
+        "saveMB": 5.45
+      },
+      {
+        "season": 2033,
+        "saveMB": 5.7
+      },
+      {
+        "season": 2034,
+        "saveMB": 5.89
+      },
+      {
+        "season": 2035,
+        "saveMB": 6.11
+      },
+      {
+        "season": 2036,
+        "saveMB": 6.34
+      },
+      {
+        "season": 2037,
+        "saveMB": 6.56
+      },
+      {
+        "season": 2038,
+        "saveMB": 6.8
+      },
+      {
+        "season": 2039,
+        "saveMB": 7.03
+      },
+      {
+        "season": 2040,
+        "saveMB": 7.27
+      },
+      {
+        "season": 2041,
+        "saveMB": 7.5
+      },
+      {
+        "season": 2042,
+        "saveMB": 7.76
+      },
+      {
+        "season": 2043,
+        "saveMB": 8.02
+      },
+      {
+        "season": 2044,
+        "saveMB": 8.28
+      },
+      {
+        "season": 2045,
+        "saveMB": 8.54
+      },
+      {
+        "season": 2046,
+        "saveMB": 8.79
+      },
+      {
+        "season": 2047,
+        "saveMB": 9.05
+      },
+      {
+        "season": 2048,
+        "saveMB": 9.28
+      },
+      {
+        "season": 2049,
+        "saveMB": 9.53
+      },
+      {
+        "season": 2050,
+        "saveMB": 9.77
+      },
+      {
+        "season": 2051,
+        "saveMB": 10
+      },
+      {
+        "season": 2052,
+        "saveMB": 10.24
+      },
+      {
+        "season": 2053,
+        "saveMB": 10.5
+      },
+      {
+        "season": 2054,
+        "saveMB": 10.73
+      },
+      {
+        "season": 2055,
+        "saveMB": 10.95
+      }
+    ],
+    "saveMBSeason20": 8.54,
+    "saveMBFinal": 10.95,
+    "totalViolations": 0,
+    "firstRound1v8": {
+      "series": 58,
+      "seed1Wins": 49,
+      "seed1WinPct": 84.5,
+      "note": "背景季 2026-27 未量測（createGuidedDynasty 內部），量測季數＝連跑季數−1"
+    },
+    "lowPickSteal": {
+      "denom": 1005,
+      "ge75": 127,
+      "ge75Pct": 12.6,
+      "ge78": 65,
+      "ge78Pct": 6.5,
+      "ge85": 3,
+      "ge85Pct": 0.3,
+      "perCohort": [
+        {
+          "draftYear": 2027,
+          "denom": 40,
+          "ge75": 12,
+          "ge78": 7,
+          "ge85": 1
+        },
+        {
+          "draftYear": 2028,
+          "denom": 40,
+          "ge75": 5,
+          "ge78": 3,
+          "ge85": 1
+        },
+        {
+          "draftYear": 2029,
+          "denom": 41,
+          "ge75": 2,
+          "ge78": 0,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2030,
+          "denom": 41,
+          "ge75": 6,
+          "ge78": 5,
+          "ge85": 1
+        },
+        {
+          "draftYear": 2031,
+          "denom": 41,
+          "ge75": 9,
+          "ge78": 4,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2032,
+          "denom": 41,
+          "ge75": 7,
+          "ge78": 5,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2033,
+          "denom": 41,
+          "ge75": 3,
+          "ge78": 3,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2034,
+          "denom": 40,
+          "ge75": 4,
+          "ge78": 1,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2035,
+          "denom": 40,
+          "ge75": 3,
+          "ge78": 0,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2036,
+          "denom": 40,
+          "ge75": 3,
+          "ge78": 3,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2037,
+          "denom": 40,
+          "ge75": 5,
+          "ge78": 1,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2038,
+          "denom": 40,
+          "ge75": 6,
+          "ge78": 4,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2039,
+          "denom": 40,
+          "ge75": 5,
+          "ge78": 3,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2040,
+          "denom": 40,
+          "ge75": 8,
+          "ge78": 5,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2041,
+          "denom": 40,
+          "ge75": 4,
+          "ge78": 2,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2042,
+          "denom": 40,
+          "ge75": 2,
+          "ge78": 0,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2043,
+          "denom": 40,
+          "ge75": 1,
+          "ge78": 1,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2044,
+          "denom": 40,
+          "ge75": 3,
+          "ge78": 2,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2045,
+          "denom": 40,
+          "ge75": 4,
+          "ge78": 2,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2046,
+          "denom": 40,
+          "ge75": 8,
+          "ge78": 2,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2047,
+          "denom": 40,
+          "ge75": 3,
+          "ge78": 1,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2048,
+          "denom": 40,
+          "ge75": 7,
+          "ge78": 5,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2049,
+          "denom": 40,
+          "ge75": 5,
+          "ge78": 0,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2050,
+          "denom": 40,
+          "ge75": 4,
+          "ge78": 1,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2051,
+          "denom": 40,
+          "ge75": 8,
+          "ge78": 5,
+          "ge85": 0
+        }
+      ]
+    },
+    "undraftedSteal": {
+      "denom": 255,
+      "ge75": 4,
+      "ge75Pct": 1.6,
+      "ge78": 1,
+      "ge78Pct": 0.4,
+      "ge85": 0,
+      "ge85Pct": 0,
+      "perCohort": [
+        {
+          "draftYear": 2027,
+          "denom": 10,
+          "ge75": 2,
+          "ge78": 1,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2028,
+          "denom": 10,
+          "ge75": 0,
+          "ge78": 0,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2029,
+          "denom": 11,
+          "ge75": 0,
+          "ge78": 0,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2030,
+          "denom": 11,
+          "ge75": 0,
+          "ge78": 0,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2031,
+          "denom": 11,
+          "ge75": 0,
+          "ge78": 0,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2032,
+          "denom": 11,
+          "ge75": 0,
+          "ge78": 0,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2033,
+          "denom": 11,
+          "ge75": 0,
+          "ge78": 0,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2034,
+          "denom": 10,
+          "ge75": 0,
+          "ge78": 0,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2035,
+          "denom": 10,
+          "ge75": 0,
+          "ge78": 0,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2036,
+          "denom": 10,
+          "ge75": 0,
+          "ge78": 0,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2037,
+          "denom": 10,
+          "ge75": 0,
+          "ge78": 0,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2038,
+          "denom": 10,
+          "ge75": 0,
+          "ge78": 0,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2039,
+          "denom": 10,
+          "ge75": 0,
+          "ge78": 0,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2040,
+          "denom": 10,
+          "ge75": 0,
+          "ge78": 0,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2041,
+          "denom": 10,
+          "ge75": 0,
+          "ge78": 0,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2042,
+          "denom": 10,
+          "ge75": 0,
+          "ge78": 0,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2043,
+          "denom": 10,
+          "ge75": 0,
+          "ge78": 0,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2044,
+          "denom": 10,
+          "ge75": 0,
+          "ge78": 0,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2045,
+          "denom": 10,
+          "ge75": 0,
+          "ge78": 0,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2046,
+          "denom": 10,
+          "ge75": 1,
+          "ge78": 0,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2047,
+          "denom": 10,
+          "ge75": 0,
+          "ge78": 0,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2048,
+          "denom": 10,
+          "ge75": 1,
+          "ge78": 0,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2049,
+          "denom": 10,
+          "ge75": 0,
+          "ge78": 0,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2050,
+          "denom": 10,
+          "ge75": 0,
+          "ge78": 0,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2051,
+          "denom": 10,
+          "ge75": 0,
+          "ge78": 0,
+          "ge85": 0
+        }
+      ]
+    },
+    "secondRoundSteal": {
+      "denom": 750,
+      "ge75": 123,
+      "ge75Pct": 16.4,
+      "ge78": 64,
+      "ge78Pct": 8.5,
+      "ge85": 3,
+      "ge85Pct": 0.4,
+      "perCohort": [
+        {
+          "draftYear": 2027,
+          "denom": 30,
+          "ge75": 10,
+          "ge78": 6,
+          "ge85": 1
+        },
+        {
+          "draftYear": 2028,
+          "denom": 30,
+          "ge75": 5,
+          "ge78": 3,
+          "ge85": 1
+        },
+        {
+          "draftYear": 2029,
+          "denom": 30,
+          "ge75": 2,
+          "ge78": 0,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2030,
+          "denom": 30,
+          "ge75": 6,
+          "ge78": 5,
+          "ge85": 1
+        },
+        {
+          "draftYear": 2031,
+          "denom": 30,
+          "ge75": 9,
+          "ge78": 4,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2032,
+          "denom": 30,
+          "ge75": 7,
+          "ge78": 5,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2033,
+          "denom": 30,
+          "ge75": 3,
+          "ge78": 3,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2034,
+          "denom": 30,
+          "ge75": 4,
+          "ge78": 1,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2035,
+          "denom": 30,
+          "ge75": 3,
+          "ge78": 0,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2036,
+          "denom": 30,
+          "ge75": 3,
+          "ge78": 3,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2037,
+          "denom": 30,
+          "ge75": 5,
+          "ge78": 1,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2038,
+          "denom": 30,
+          "ge75": 6,
+          "ge78": 4,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2039,
+          "denom": 30,
+          "ge75": 5,
+          "ge78": 3,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2040,
+          "denom": 30,
+          "ge75": 8,
+          "ge78": 5,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2041,
+          "denom": 30,
+          "ge75": 4,
+          "ge78": 2,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2042,
+          "denom": 30,
+          "ge75": 2,
+          "ge78": 0,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2043,
+          "denom": 30,
+          "ge75": 1,
+          "ge78": 1,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2044,
+          "denom": 30,
+          "ge75": 3,
+          "ge78": 2,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2045,
+          "denom": 30,
+          "ge75": 4,
+          "ge78": 2,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2046,
+          "denom": 30,
+          "ge75": 7,
+          "ge78": 2,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2047,
+          "denom": 30,
+          "ge75": 3,
+          "ge78": 1,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2048,
+          "denom": 30,
+          "ge75": 6,
+          "ge78": 5,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2049,
+          "denom": 30,
+          "ge75": 5,
+          "ge78": 0,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2050,
+          "denom": 30,
+          "ge75": 4,
+          "ge78": 1,
+          "ge85": 0
+        },
+        {
+          "draftYear": 2051,
+          "denom": 30,
+          "ge75": 8,
+          "ge78": 5,
+          "ge85": 0
+        }
+      ]
+    },
+    "chainHash": "ff9201b5cb37821fee31e424903756239daecfbb8cfcabbdf9b9a6b72db520e6"
+  },
+  "targets": [
+    {
+      "item": "平均 OVR 逐季 76.5–78",
+      "actual": "76.6–78.6",
+      "pass": false
+    },
+    {
+      "item": "85+ 逐季 50–75",
+      "actual": "48–83",
+      "pass": false
+    },
+    {
+      "item": "90+ 逐季 ≥10",
+      "actual": "9–30",
+      "pass": false
+    },
+    {
+      "item": "補發單季 ≤$5M",
+      "actual": "最高 $0.0M、合計 $0.0M",
+      "pass": true
+    },
+    {
+      "item": "超稅逐季大致 5–12 隊",
+      "actual": "5–22（均 10.3、前10均 17.1、後10均 6.7）",
+      "pass": false
+    },
+    {
+      "item": "核心自由離隊 10–20%",
+      "actual": "14/109（12.8%）",
+      "pass": true
+    },
+    {
+      "item": "重建賣到期核心每季數次",
+      "actual": "共 31 次、逐季 0/1/0/2/3/1/2/1/0/0/0/3/3/0/2/0/5/0/0/0/1/1/1/0/1/1/0/2/0/1",
+      "pass": true
+    },
+    {
+      "item": "要求交易每季 1–9 次",
+      "actual": "逐季 /0/7/3/4/9/7/3/4/5/8/3/2/3/1/4/4/3/2/2/0/2/2/3/3/1/5/3/4/4（首季背景未量測）",
+      "pass": false
+    },
+    {
+      "item": "選秀提案每季 0–3 且持續出現",
+      "actual": "逐季 1/1/1/1/1/1/1/2/2/2/2/2/2/2/2/2/2/2/2/2/2/2/0/2/2/0/0/2/2/2",
+      "pass": true
+    },
+    {
+      "item": "低順位（31+／落選）5 年後 ≥78 比例 5–15%",
+      "actual": "65/1005（6.5%）；≥75 12.6%；落選 ≥75 4/255（1.6%）",
+      "pass": true
+    },
+    {
+      "item": "首輪 1v8 勝率 85–90%",
+      "actual": "49/58（84.5%）",
+      "pass": false
+    },
+    {
+      "item": "每休賽期 ≤10 秒",
+      "actual": "均 5.2、最高 6.1",
+      "pass": true
+    },
+    {
+      "item": "存檔第 20 季 ≤10MB、第 30 季 ≤15MB",
+      "actual": "第20季 8.54 MB、末季 10.95 MB",
+      "pass": true
+    },
+    {
+      "item": "名單／薪資違規 0",
+      "actual": "0 項",
+      "pass": true
+    }
+  ],
+  "totalSeconds": 825.3
+}

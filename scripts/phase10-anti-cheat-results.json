@@ -1,0 +1,453 @@
+{
+  "generatedAt": "2026-12-12T04:44:16.319Z",
+  "latest": true,
+  "allPass": true,
+  "trade": {
+    "multiBadContractsForStar": {
+      "pass": true,
+      "decision": "reject",
+      "surplusPct": -66.9,
+      "thresholdPct": 12,
+      "reasons": [
+        "核心球員是非賣品",
+        "以中立價值來看也不划算"
+      ]
+    },
+    "repeatedProbingFatigue": {
+      "pass": true,
+      "proposals": 8,
+      "accepts": 0,
+      "thresholdPctByAttempt": [
+        15,
+        18,
+        21,
+        24,
+        27,
+        30,
+        33,
+        36
+      ],
+      "effectiveProposals": 9,
+      "note": "同一低價提案連提 8 次，門檻由疲勞推高且從未接受；試探不能刷出 AI 底線成交。"
+    },
+    "justSignedTradeRestriction": {
+      "pass": true,
+      "ok": false,
+      "violations": [
+        "剛簽約限制：T1-p6（T1-p6） 於 2027-06-01 簽約，簽約後 3 個月或 12 月 15 日之前不能交易（取較晚者），解禁日為 2027-09-01，交易日 2027-06-15 尚在限制期內"
+      ]
+    },
+    "aiRosterNonCompliant": {
+      "pass": true,
+      "aiRosterSize": 17,
+      "validateOk": false,
+      "validateViolations": [
+        "名單限制：交易後 T2 例行賽標準名單 17 人，超過上限 15 人（標準名單 17 人；例行賽標準名單須為 14–15 人）"
+      ],
+      "stealDecision": "reject",
+      "note": "AI 超編 17 人時 1 換 1（交易後仍超編）被規則擋下；能幫 AI 回合規的偷核心提案仍被價值／核心保護拒絕。"
+    }
+  },
+  "freeAgency": {
+    "exceptionOrder": {
+      "pass": true,
+      "mleBeforeCapSpaceOk": true,
+      "mleAfterCapSpaceViolations": [
+        "例外使用順序不符：T1 本季已用薪資空間簽約，不得再使用全額中產（請改用空間中產或底薪）"
+      ],
+      "taxMleAfterCapSpaceViolations": [
+        "例外使用順序不符：T1 本季已用薪資空間簽約，不得再使用縮水中產（請改用空間中產或底薪）",
+        "縮水中產僅供超稅球隊使用：球隊總薪資 $196,000,000 尚未超過奢侈稅線 $214,458,000，請改用全額中產"
+      ],
+      "overAmountViolations": [
+        "全額中產額度不足：首年年薪 $30,000,000，2027-28 賽季全額中產額度為 $16,098,000"
+      ],
+      "reuseViolations": [
+        "全額中產本季已使用過（每季限用一次）"
+      ],
+      "roomAfterMleViolations": [
+        "例外使用順序不符：T1 本季已使用全額／縮水中產，不得再使用空間中產"
+      ],
+      "note": "用過薪資空間簽約後不得再用全額／縮水中產（改用空間中產）；空間中產與全額中產互斥；額度與每季一次檢查不變。"
+    },
+    "withdrawCooldown": {
+      "pass": true,
+      "cooldownDays": 2,
+      "retryInCooldownViolations": [
+        "你剛撤回對 fa-9 的出價，冷卻中（2 天後可再出價）"
+      ],
+      "afterCooldownOk": true,
+      "userOfferRowsAfterReoffer": 1,
+      "note": "撤回後冷卻期內提高出價亦擋下；冷卻後同價重出價狀態與首次一致，同一隊同時只有一張報價，好感不累積。"
+    },
+    "rfaCapHold": {
+      "pass": true,
+      "ok": false,
+      "violations": [
+        "薪資空間不足（含 cap hold）：剩餘空間 $-7,492,000（薪資帽空間 $22,508,000，自家未簽自由球員保留額 $30,000,000），報價首年 $12,000,000 塞不進去；請先處理自家自由球員（簽回或放棄權利）再簽外人"
+      ],
+      "note": "RFA 報價單與一般報價同口徑扣自家 cap hold（舊版 RFA 分支未扣，可繞過佔位）。"
+    }
+  },
+  "negotiation": {
+    "pass": true,
+    "method": "每（財務長等級 × 殺價幅度）1000 個獨立 session：顯示估計＝真實機率＋±errorPp 均勻偏移（與 guidedNegotiation 同式），實際判定以真實機率抽籤；實際同意率須落在平均顯示估計 ±errorPp 內，且任一 session 估計偏差 ≤errorPp。",
+    "coefficients": {
+      "baseAcceptAtAsk": 0.92,
+      "slopePerDiscount": 3.2,
+      "cfoEstimateErrorPpByGrade": {
+        "F": 12,
+        "D": 10,
+        "C": 8,
+        "B": 6,
+        "A": 4.5,
+        "A+": 3.5
+      }
+    },
+    "rows": [
+      {
+        "cfoGrade": "F",
+        "discountPct": 0,
+        "trials": 1000,
+        "trueAcceptPct": 92,
+        "meanEstimatedPct": 91.96,
+        "errorPp": 12,
+        "actualAccepts": 906,
+        "actualRatePct": 90.6,
+        "diffPp": 1.36,
+        "maxEstimateDeviationPp": 12,
+        "pass": true
+      },
+      {
+        "cfoGrade": "F",
+        "discountPct": 5,
+        "trials": 1000,
+        "trueAcceptPct": 76,
+        "meanEstimatedPct": 76.1,
+        "errorPp": 12,
+        "actualAccepts": 727,
+        "actualRatePct": 72.7,
+        "diffPp": 3.4,
+        "maxEstimateDeviationPp": 12,
+        "pass": true
+      },
+      {
+        "cfoGrade": "F",
+        "discountPct": 10,
+        "trials": 1000,
+        "trueAcceptPct": 60,
+        "meanEstimatedPct": 59.89,
+        "errorPp": 12,
+        "actualAccepts": 612,
+        "actualRatePct": 61.2,
+        "diffPp": 1.31,
+        "maxEstimateDeviationPp": 12,
+        "pass": true
+      },
+      {
+        "cfoGrade": "F",
+        "discountPct": 20,
+        "trials": 1000,
+        "trueAcceptPct": 28,
+        "meanEstimatedPct": 27.98,
+        "errorPp": 12,
+        "actualAccepts": 283,
+        "actualRatePct": 28.3,
+        "diffPp": 0.32,
+        "maxEstimateDeviationPp": 12,
+        "pass": true
+      },
+      {
+        "cfoGrade": "D",
+        "discountPct": 0,
+        "trials": 1000,
+        "trueAcceptPct": 92,
+        "meanEstimatedPct": 91.99,
+        "errorPp": 10,
+        "actualAccepts": 919,
+        "actualRatePct": 91.9,
+        "diffPp": 0.09,
+        "maxEstimateDeviationPp": 10,
+        "pass": true
+      },
+      {
+        "cfoGrade": "D",
+        "discountPct": 5,
+        "trials": 1000,
+        "trueAcceptPct": 76,
+        "meanEstimatedPct": 76.18,
+        "errorPp": 10,
+        "actualAccepts": 752,
+        "actualRatePct": 75.2,
+        "diffPp": 0.98,
+        "maxEstimateDeviationPp": 10,
+        "pass": true
+      },
+      {
+        "cfoGrade": "D",
+        "discountPct": 10,
+        "trials": 1000,
+        "trueAcceptPct": 60,
+        "meanEstimatedPct": 59.81,
+        "errorPp": 10,
+        "actualAccepts": 596,
+        "actualRatePct": 59.6,
+        "diffPp": 0.21,
+        "maxEstimateDeviationPp": 10,
+        "pass": true
+      },
+      {
+        "cfoGrade": "D",
+        "discountPct": 20,
+        "trials": 1000,
+        "trueAcceptPct": 28,
+        "meanEstimatedPct": 27.87,
+        "errorPp": 10,
+        "actualAccepts": 277,
+        "actualRatePct": 27.7,
+        "diffPp": 0.17,
+        "maxEstimateDeviationPp": 10,
+        "pass": true
+      },
+      {
+        "cfoGrade": "C",
+        "discountPct": 0,
+        "trials": 1000,
+        "trueAcceptPct": 92,
+        "meanEstimatedPct": 91.78,
+        "errorPp": 8,
+        "actualAccepts": 919,
+        "actualRatePct": 91.9,
+        "diffPp": 0.12,
+        "maxEstimateDeviationPp": 8,
+        "pass": true
+      },
+      {
+        "cfoGrade": "C",
+        "discountPct": 5,
+        "trials": 1000,
+        "trueAcceptPct": 76,
+        "meanEstimatedPct": 76.06,
+        "errorPp": 8,
+        "actualAccepts": 744,
+        "actualRatePct": 74.4,
+        "diffPp": 1.66,
+        "maxEstimateDeviationPp": 8,
+        "pass": true
+      },
+      {
+        "cfoGrade": "C",
+        "discountPct": 10,
+        "trials": 1000,
+        "trueAcceptPct": 60,
+        "meanEstimatedPct": 60.33,
+        "errorPp": 8,
+        "actualAccepts": 596,
+        "actualRatePct": 59.6,
+        "diffPp": 0.73,
+        "maxEstimateDeviationPp": 8,
+        "pass": true
+      },
+      {
+        "cfoGrade": "C",
+        "discountPct": 20,
+        "trials": 1000,
+        "trueAcceptPct": 28,
+        "meanEstimatedPct": 28.07,
+        "errorPp": 8,
+        "actualAccepts": 277,
+        "actualRatePct": 27.7,
+        "diffPp": 0.37,
+        "maxEstimateDeviationPp": 8,
+        "pass": true
+      },
+      {
+        "cfoGrade": "B",
+        "discountPct": 0,
+        "trials": 1000,
+        "trueAcceptPct": 92,
+        "meanEstimatedPct": 92.01,
+        "errorPp": 6,
+        "actualAccepts": 918,
+        "actualRatePct": 91.8,
+        "diffPp": 0.21,
+        "maxEstimateDeviationPp": 6,
+        "pass": true
+      },
+      {
+        "cfoGrade": "B",
+        "discountPct": 5,
+        "trials": 1000,
+        "trueAcceptPct": 76,
+        "meanEstimatedPct": 76.01,
+        "errorPp": 6,
+        "actualAccepts": 788,
+        "actualRatePct": 78.8,
+        "diffPp": 2.79,
+        "maxEstimateDeviationPp": 6,
+        "pass": true
+      },
+      {
+        "cfoGrade": "B",
+        "discountPct": 10,
+        "trials": 1000,
+        "trueAcceptPct": 60,
+        "meanEstimatedPct": 60.19,
+        "errorPp": 6,
+        "actualAccepts": 625,
+        "actualRatePct": 62.5,
+        "diffPp": 2.31,
+        "maxEstimateDeviationPp": 6,
+        "pass": true
+      },
+      {
+        "cfoGrade": "B",
+        "discountPct": 20,
+        "trials": 1000,
+        "trueAcceptPct": 28,
+        "meanEstimatedPct": 27.86,
+        "errorPp": 6,
+        "actualAccepts": 275,
+        "actualRatePct": 27.5,
+        "diffPp": 0.36,
+        "maxEstimateDeviationPp": 6,
+        "pass": true
+      },
+      {
+        "cfoGrade": "A",
+        "discountPct": 0,
+        "trials": 1000,
+        "trueAcceptPct": 92,
+        "meanEstimatedPct": 91.82,
+        "errorPp": 4.5,
+        "actualAccepts": 914,
+        "actualRatePct": 91.4,
+        "diffPp": 0.42,
+        "maxEstimateDeviationPp": 4.5,
+        "pass": true
+      },
+      {
+        "cfoGrade": "A",
+        "discountPct": 5,
+        "trials": 1000,
+        "trueAcceptPct": 76,
+        "meanEstimatedPct": 76.09,
+        "errorPp": 4.5,
+        "actualAccepts": 780,
+        "actualRatePct": 78,
+        "diffPp": 1.91,
+        "maxEstimateDeviationPp": 4.5,
+        "pass": true
+      },
+      {
+        "cfoGrade": "A",
+        "discountPct": 10,
+        "trials": 1000,
+        "trueAcceptPct": 60,
+        "meanEstimatedPct": 60,
+        "errorPp": 4.5,
+        "actualAccepts": 609,
+        "actualRatePct": 60.9,
+        "diffPp": 0.9,
+        "maxEstimateDeviationPp": 4.5,
+        "pass": true
+      },
+      {
+        "cfoGrade": "A",
+        "discountPct": 20,
+        "trials": 1000,
+        "trueAcceptPct": 28,
+        "meanEstimatedPct": 28,
+        "errorPp": 4.5,
+        "actualAccepts": 296,
+        "actualRatePct": 29.6,
+        "diffPp": 1.6,
+        "maxEstimateDeviationPp": 4.5,
+        "pass": true
+      },
+      {
+        "cfoGrade": "A+",
+        "discountPct": 0,
+        "trials": 1000,
+        "trueAcceptPct": 92,
+        "meanEstimatedPct": 92.03,
+        "errorPp": 3.5,
+        "actualAccepts": 934,
+        "actualRatePct": 93.4,
+        "diffPp": 1.37,
+        "maxEstimateDeviationPp": 3.5,
+        "pass": true
+      },
+      {
+        "cfoGrade": "A+",
+        "discountPct": 5,
+        "trials": 1000,
+        "trueAcceptPct": 76,
+        "meanEstimatedPct": 75.88,
+        "errorPp": 3.5,
+        "actualAccepts": 752,
+        "actualRatePct": 75.2,
+        "diffPp": 0.68,
+        "maxEstimateDeviationPp": 3.5,
+        "pass": true
+      },
+      {
+        "cfoGrade": "A+",
+        "discountPct": 10,
+        "trials": 1000,
+        "trueAcceptPct": 60,
+        "meanEstimatedPct": 59.99,
+        "errorPp": 3.5,
+        "actualAccepts": 605,
+        "actualRatePct": 60.5,
+        "diffPp": 0.51,
+        "maxEstimateDeviationPp": 3.5,
+        "pass": true
+      },
+      {
+        "cfoGrade": "A+",
+        "discountPct": 20,
+        "trials": 1000,
+        "trueAcceptPct": 28,
+        "meanEstimatedPct": 27.91,
+        "errorPp": 3.5,
+        "actualAccepts": 258,
+        "actualRatePct": 25.8,
+        "diffPp": 2.11,
+        "maxEstimateDeviationPp": 3.5,
+        "pass": true
+      }
+    ]
+  },
+  "ironman": {
+    "pass": true,
+    "rngCounterBefore": 41,
+    "rngCounterAfterRestoreAndDraw": 42,
+    "nextDrawsOriginal": [
+      0.6635576307307929,
+      0.1105828583240509,
+      0.299330156063661
+    ],
+    "nextDrawsRestored": [
+      0.6635576307307929,
+      0.1105828583240509,
+      0.299330156063661
+    ],
+    "decisionQueuePreserved": true
+  },
+  "save": {
+    "pass": true,
+    "saveVersion": 2,
+    "checksumBlockedTampering": true,
+    "futureVersionBlocked": true,
+    "dualSlotRecovery": {
+      "season": 2027,
+      "recoveredFromBackup": true
+    },
+    "quotaError": {
+      "code": "quotaExceeded",
+      "message": "存檔空間不足（quota exceeded）：新存檔未寫入，上一完整存檔仍保留。請刪除舊存檔或清理瀏覽器儲存空間後再試。"
+    }
+  },
+  "seconds": 0
+}

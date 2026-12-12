@@ -119,7 +119,7 @@ test('解雇付剩餘合約：死錢＝年薪 × 剩餘年數、職位空缺', (
   assert.equal(coach.teamId, null);
 });
 
-test('職員加成明細：A+ 助理教練成長 1.06、A+ 訓練員受傷 0.88、A+ 財務長便宜 1.5%、A+ 經理門檻 −2pp', () => {
+test('職員加成明細（階段 10 係數）：A+ 助理教練成長 1.06／執行 +0.30pp、A+ 訓練員受傷 0.835、A+ 財務長便宜 1.5%、A+ 經理談判力 3pp／守門 1.5pp、A+ 總教練執行 +0.42pp', () => {
   const p = mkPlayer('p1', 'T1', { overall: 80 });
   const t1 = mkTeam('T1', [p]);
   const league = mkLeague([t1], [p]);
@@ -133,14 +133,16 @@ test('職員加成明細：A+ 助理教練成長 1.06、A+ 訓練員受傷 0.88�
   }
   const b = staffBonusBreakdown(league, 'T1');
   assert.equal(b.assistantGrowthMultiplier, 1.06);
-  assert.equal(b.trainerInjuryFactor, 0.88);
-  assert.equal(b.trainerRecoveryFactor, 0.91);
+  assert.equal(b.trainerInjuryFactor, 0.835);
+  assert.equal(b.trainerRecoveryFactor, 0.88);
   assert.equal(b.trainerDeclineFactor, 0.85);
   assert.equal(b.cfoSalaryDiscount, -0.015);
-  assert.ok(Math.abs(b.gmThresholdSlack - 0.02) < 1e-9, `GM 寬鬆應為 0.02，實際 ${b.gmThresholdSlack}`);
-  assert.ok(Math.abs(b.coachExecutionFgDelta - 0.0114) < 1e-9, `A+ 教練執行應為 +1.14pp（修正回合），實際 ${b.coachExecutionFgDelta}`);
+  assert.ok(Math.abs(b.gmThresholdSlack - 0.03) < 1e-9, `GM 談判力應為 0.03，實際 ${b.gmThresholdSlack}`);
+  assert.ok(Math.abs(b.gmProtectiveness - 0.015) < 1e-9, `GM 守門應為 0.015，實際 ${b.gmProtectiveness}`);
+  assert.ok(Math.abs(b.assistantExecutionFgDelta - 0.006) < 1e-9, `A+ 助理執行應為 +0.60pp，實際 ${b.assistantExecutionFgDelta}`);
+  assert.ok(Math.abs(b.coachExecutionFgDelta - 0.0078) < 1e-9, `A+ 教練執行應為 +0.78pp（階段 10），實際 ${b.coachExecutionFgDelta}`);
   assert.equal(b.scoutGrade, 'A+');
-  // F 級對照：成長 0.96（1 − 2×0.02）、受傷 1.08、財務長貴 1%。
+  // F 級對照：成長 0.96（1 − 2×0.02）、受傷 1.11（階段 10）、財務長貴 1%。
   const league2 = mkLeague([mkTeam('T1', [p])], [p]);
   for (const [role, grade] of [['assistantCoach', 'F'], ['trainer', 'F'], ['cfo', 'F']] as const) {
     const s = mkStaff(role, grade);
@@ -149,7 +151,7 @@ test('職員加成明細：A+ 助理教練成長 1.06、A+ 訓練員受傷 0.88�
   }
   const b2 = staffBonusBreakdown(league2, 'T1');
   assert.equal(b2.assistantGrowthMultiplier, 0.96);
-  assert.equal(b2.trainerInjuryFactor, 1.08);
+  assert.equal(b2.trainerInjuryFactor, 1.11);
   assert.equal(b2.cfoSalaryDiscount, 0.01);
 });
 

@@ -157,6 +157,27 @@ export function draftPickList(league: League): DraftPick[] {
   return [];
 }
 
+/**
+ * 某隊目前可交易的選秀權清單（交易頁／提案生成共用，階段 10）：
+ * 只含 held 且 tradeable 者，並排除當屆選秀已使用（已選人）或已
+ * 沒收的順位——即使舊存檔的已用順位 tradeable 仍為 true（階段 10
+ * 前 makePick 只改 status），也以 draftState 結果為準擋下。
+ */
+export function tradeableDraftPicks(league: League, teamId: string): DraftPick[] {
+  const usedPickIds = new Set<string>();
+  const state = league.draftState;
+  if (state) {
+    for (let i = 0; i < Math.min(state.nextPickIndex, state.slots.length); i++) {
+      const slot = state.slots[i]!;
+      if (slot.pickId) usedPickIds.add(slot.pickId);
+    }
+  }
+  return draftPickList(league).filter(
+    (p) => p.currentTeamId === teamId && p.status === 'held'
+      && p.tradeable !== false && !usedPickIds.has(p.id),
+  );
+}
+
 /** 保護條款單一子句解析（階段 6 修正回合）：
  * - 前 N 順位保護：'1-N'、可帶球隊前綴 'MIN 1-5'、可帶年份
  *   '1-5 in 2027/2028/2029'、可帶「次年不保護」'1-14 in 2027, unprotected 2028'
@@ -512,16 +533,59 @@ export function createInitialDraftPicks(
 }
 
 /** 聯盟尚無任何選秀權時補建開局 420 張（賽季為 currentSeason＋1 起 7 年），
- * 並同步 league.picks／draftPicks 與各隊 draftPickIds；已有選秀權時不動。
+ * 並同步 league.picks／draftPicks 與各隊 draftPickIds。
+ * 階段 10：已有選秀權時改為滾動補齊未來視野——確保每隊在
+ * currentSeason＋1 .. currentSeason＋draftPickFutureYears 每年首輪＋次輪
+ * 各有一張原屬選秀權（缺者以原屬持有補建，source='estimated'）。
+ * 舊版只建開局 7 年、從不補新年份，2034 年後全聯盟無未來籤：
+ * 選秀提案恆 0、重建賣核心換不到籤、AI 交易資產枯竭（30 季校準診斷）。
+ * 保護順延移入該年的籤（originalTeamId＋season＋round 已存在）不重複補建。
  * 傳入 ownership 時一併套用真實歸屬（見 createInitialDraftPicks）。 */
-export function ensureDraftPicks(league: League, ownership?: DraftPickOwnershipData): DraftPick[] {
+export function ensureDraftPicks(
+  league: League,
+  ownership?: DraftPickOwnershipData,
+  opts: { includeCurrentSeason?: boolean } = {},
+): DraftPick[] {
   normalizeLeagueTradeFields(league);
-  if (league.picks.length > 0) return league.picks;
-  const picks = createInitialDraftPicks(league.teams, league.currentSeason + 1, ownership);
-  league.picks = picks;
-  league.draftPicks = picks;
-  syncDraftPickIds(league);
-  return picks;
+  if (league.picks.length === 0) {
+    const picks = createInitialDraftPicks(league.teams, league.currentSeason + 1, ownership);
+    league.picks = picks;
+    league.draftPicks = picks;
+    syncDraftPickIds(league);
+    return picks;
+  }
+  const years = BALANCE.trade.draftPickFutureYears;
+  const existing = new Set(league.picks.map(
+    (p) => `${p.originalTeamId}|${p.season}|${p.round}`));
+  let added = 0;
+  for (const t of league.teams) {
+    const firstYear = league.currentSeason + (opts.includeCurrentSeason ? 0 : 1);
+    for (let y = firstYear; y <= league.currentSeason + years; y++) {
+      for (const round of [1, 2] as const) {
+        if (existing.has(`${t.id}|${y}|${round}`)) continue;
+        league.picks.push({
+          id: `PICK-${t.id}-${y}-R${round}`,
+          currentTeamId: t.id,
+          originalTeamId: t.id,
+          season: y,
+          round,
+          protection: null,
+          status: 'held',
+          owedTeamId: null,
+          rolloversUsed: 0,
+          ownerTeamId: t.id,
+          tradeable: true,
+          source: 'estimated',
+        });
+        added += 1;
+      }
+    }
+  }
+  if (added > 0) {
+    league.draftPicks = league.picks;
+    syncDraftPickIds(league);
+  }
+  return league.picks;
 }
 
 /** 依 league.picks 重建各隊 draftPickIds（只列 status 為 held 的選秀權）。 */

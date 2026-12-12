@@ -227,6 +227,8 @@ test('整合：舊存檔相容——舊形狀讀入補齊、新形狀 round-trip
   }
   // 階段 5：draftPicks 拔掉後應由 picks 回填同步
   delete oldShape.draftPicks;
+  delete oldShape.saveVersion;
+  delete oldShape.saveChecksum;
   const oldBack = deserializeLeague(JSON.stringify(oldShape));
   assert.equal(oldBack.contracts.length, league.contracts.length);
   assert.ok(oldBack.contracts.every((c) => Array.isArray(c.salaryByYear) && c.salaryByYear.length >= 0));

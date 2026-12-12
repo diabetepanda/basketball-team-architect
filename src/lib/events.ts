@@ -272,10 +272,28 @@ export function refreshDecisionEvents(league: League, date: string): DecisionEve
       ? manual.targetMinutes
       : defaultRotation(roster).targetMinutes;
   const watch = league.minutesDemandWatch!;
+  // 階段 10：舊存檔的 pending minutesDemand 事件可能缺 actualMinutes
+  // （介面顯示「約 ? 分鐘」），刷新時以目前輪替回填數字與 detail。
+  for (const ev of league.decisionEvents!) {
+    if (ev.kind !== 'minutesDemand' || ev.status !== 'pending' || !ev.playerId) continue;
+    if (typeof ev.actualMinutes === 'number' && Number.isFinite(ev.actualMinutes)
+      && typeof ev.targetMinutes === 'number' && Number.isFinite(ev.targetMinutes)) continue;
+    const player = roster.find((p) => p.id === ev.playerId);
+    if (!player) continue;
+    const rawActual = actualMinutes[player.id];
+    const actual = typeof rawActual === 'number' && Number.isFinite(rawActual)
+      ? Math.round(rawActual) : 0;
+    ev.targetMinutes = Math.round(targetMinutesOf(player));
+    ev.actualMinutes = actual;
+    ev.detail = `預期約 ${ev.targetMinutes} 分鐘，實際輪替約 ${actual} 分鐘`
+      + (actual === 0 ? '（未排進輪替）' : '') + '。';
+  }
   for (const player of roster) {
     if (player.overall < E.minutesDemandMinOverall) continue;
-    const target = targetMinutesOf(player);
-    const actual = actualMinutes[player.id] ?? 0;
+    const target = Math.round(targetMinutesOf(player));
+    const rawActual = actualMinutes[player.id];
+    const actual = typeof rawActual === 'number' && Number.isFinite(rawActual)
+      ? rawActual : 0;
     const gap = target - actual;
     const prev = watch[player.id];
     if (gap < E.minutesDemandGap) {
@@ -302,7 +320,9 @@ export function refreshDecisionEvents(league: League, date: string): DecisionEve
       teamId: userTeam.id,
       playerId: player.id,
       title: `${displayName(player)} 要求更多上場時間`,
-      detail: `預期約 ${target} 分鐘，實際輪替約 ${Math.round(actual)} 分鐘，差距已持續 ${count} 個檢查點。`,
+      detail: `預期約 ${target} 分鐘，實際輪替約 ${Math.round(actual)} 分鐘`
+        + (Math.round(actual) === 0 ? '（未排進輪替）' : '')
+        + `，差距已持續 ${count} 個檢查點。`,
       targetMinutes: target,
       actualMinutes: Math.round(actual),
     });

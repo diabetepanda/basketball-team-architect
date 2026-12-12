@@ -293,10 +293,16 @@ export interface StaffBonusBreakdown {
   trainerDeclineFactor: number;
   /** 財務長期望薪資折扣（負值＝便宜，正值＝變貴；如 −0.03＝便宜 3%）。 */
   cfoSalaryDiscount: number;
-  /** 球隊經理交易門檻寬鬆（盈餘百分點；正值＝門檻降低、較易接受）。 */
+  /** 球隊經理談判力（階段 10）：本隊作為提案方時，對方接受門檻降低量
+   * （盈餘百分點；正值＝門檻降低、較易成交；A+ +0.03、F −0.03）。 */
   gmThresholdSlack: number;
+  /** 球隊經理守門（階段 10）：本隊作為被提案方時，自家接受門檻提高量
+   * （正值＝較難被佔便宜；A+ +0.015、F −0.015）。 */
+  gmProtectiveness: number;
   /** 總教練戰術執行命中率加減（百分點，如 0.02＝＋2pp）。 */
   coachExecutionFgDelta: number;
+  /** 助理教練戰術執行命中率加減（階段 10 新增，百分點）。 */
+  assistantExecutionFgDelta: number;
   /** 球探等級（決定新秀評估誤差半寬；無球探時為 C）。 */
   scoutGrade: StaffGrade;
   /** 各項加成是否已生效（在職滿 30 天）；未生效者以中性值呈現。 */
@@ -350,8 +356,12 @@ export function staffBonusBreakdown(league: League, teamId: string, date?: strin
       ? Math.max(-S.cfoDiscountMax, Math.min(S.cfoDiscountMax, -(cfoScore - 2) * S.cfoDiscountPerScore)) : 0,
     gmThresholdSlack: vested.generalManager
       ? Math.max(-S.gmSlackMax, Math.min(S.gmSlackMax, (gmScore - 2) * S.gmSlackPerScore)) : 0,
+    gmProtectiveness: vested.generalManager
+      ? Math.max(-S.gmProtectMax, Math.min(S.gmProtectMax, (gmScore - 2) * S.gmProtectPerScore)) : 0,
     coachExecutionFgDelta: vested.headCoach
       ? Math.max(-T.coachExecutionMax, Math.min(T.coachExecutionMax, (coachScore - 2) * T.coachExecutionPerScore)) : 0,
+    assistantExecutionFgDelta: vested.assistantCoach
+      ? Math.max(-T.assistantExecutionMax, Math.min(T.assistantExecutionMax, (asstScore - 2) * T.assistantExecutionPerScore)) : 0,
     scoutGrade: scout ? (Object.values(scout.skills)[0] ?? scout.potential) : 'C',
     vested,
   };

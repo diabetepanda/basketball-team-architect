@@ -258,7 +258,10 @@ export function makePick(
   prospect.draftedPick = slot.pick;
   if (slot.pickId) {
     const pickObj = (league.draftPicks ?? []).find((p) => p.id === slot.pickId);
-    if (pickObj) pickObj.status = 'used';
+    // 階段 10：已用順位同時關閉 tradeable——舊版只改 status，交易頁
+    // 若只篩 tradeable 會把已選人的順位列入可交易清單（BKN 第 36
+    // 順位已選人仍出現在提案的 bug）。
+    if (pickObj) { pickObj.status = 'used'; pickObj.tradeable = false; }
   }
   const player: Player = prospectToPlayer(prospect, {
     teamId: holder,

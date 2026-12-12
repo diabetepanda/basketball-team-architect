@@ -171,7 +171,7 @@ test('職員加成（階段 8）：無職員為 1.0；助理教練／訓練員�
     skills: { medical: 'A+', conditioning: 'A+' }, potential: 'A+',
   };
   league.staff.push(assistant, trainer);
-  assert.deepEqual(staffBonusOf(league, 'T1'), { coachGrowthBonus: 1.06, trainerInjuryBonus: 0.88 });
+  assert.deepEqual(staffBonusOf(league, 'T1'), { coachGrowthBonus: 1.06, trainerInjuryBonus: 0.835 });
   assert.deepEqual(staffBonusOf(league, null), { coachGrowthBonus: 1.0, trainerInjuryBonus: 1.0 });
   // 剛聘用（在職未滿 30 天）：加成不生效，回中性 1.0。
   assistant.hiredOn = '2027-06-01';

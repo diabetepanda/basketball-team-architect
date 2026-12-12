@@ -896,6 +896,9 @@ test('舊存檔相容：deserializeLeague 讀入舊形狀選秀權與合約，�
     delete t.tradeExceptions;
   }
   delete oldShape.draftPicks;
+  // 階段 10：舊存檔無 saveVersion／saveChecksum（v1 遷移路徑）
+  delete oldShape.saveVersion;
+  delete oldShape.saveChecksum;
   const back = deserializeLeague(JSON.stringify(oldShape));
   assert.ok(back.contracts!.every((c) => c.signedDate === null && c.acquiredViaTradeDate === null));
   assert.ok(back.teams.every((t) => Array.isArray(t.tradeExceptions)));

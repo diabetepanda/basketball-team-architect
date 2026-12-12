@@ -56,6 +56,8 @@ test('完整賽季決定性：同種子跑整季（含季後賽）兩次結果�
     const obj = JSON.parse(json) as Record<string, unknown>;
     obj.createdAt = '';
     obj.updatedAt = '';
+    // 階段 10：checksum 覆蓋時間戳，逐字比較前一併歸零。
+    obj.saveChecksum = '';
     return JSON.stringify(obj);
   };
   assert.equal(stripTime(serializeLeague(leagueA)), stripTime(serializeLeague(leagueB)), '同種子兩次換季後存檔（除時間戳外）應逐字相同');

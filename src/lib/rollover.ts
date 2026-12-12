@@ -44,7 +44,7 @@ import { contractStartsNextSeason, generateSchedule, scheduleDatesForYear, seaso
 import { addDays } from './season.ts';
 import { normalizeContract, normalizeTeam, taxLineForSeason, teamPayrollForSeason } from './salary.ts';
 import { syncPlayerContractSnapshot } from './personnelUtil.ts';
-import { normalizeLeagueTradeFields } from './trade.ts';
+import { ensureDraftPicks, normalizeLeagueTradeFields } from './trade.ts';
 import { recoverInjury, removeExpiredDpes } from './injuries.ts';
 import { normalizeLeaguePhase8 } from './staff.ts';
 import { settleChemistryForRollover } from './morale.ts';
@@ -352,8 +352,56 @@ function decodeArchivedGamesSummary(summary: unknown): ArchivedGame[] {
   return games;
 }
 
+/**
+ * 存檔版本（階段 10）：
+ * - v1：階段 9B 修正回合以前的格式（無 saveVersion 欄位）。
+ * - v2：帶 saveVersion＋saveChecksum（完整性檢查）；內容欄位與 v1
+ *   相同，遷移只補版本號，舊存檔資料不遺失。
+ * 未來版本（> CURRENT_SAVE_VERSION）或版本欄位形狀錯誤時，
+ * deserializeLeague 拋清楚錯誤，不默默讀入或遺失資料。
+ */
+export const CURRENT_SAVE_VERSION = 2;
+
+/** 存檔完整性 checksum（cyrb53，純 JS、瀏覽器與 Node 同結果）。 */
+export function saveChecksum(text: string): string {
+  let h1 = 0xdeadbeef;
+  let h2 = 0x41c6ce57;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
+}
+
+/**
+ * 存檔版本遷移（階段 10）：v1（無 saveVersion）→ v2 只補版本號；
+ * v2 原樣；未來版本／形狀錯誤拋清楚錯誤。回傳遷移前版本。
+ */
+export function migrateSaveData(rec: Record<string, unknown>): number {
+  const raw = rec.saveVersion;
+  if (raw === undefined) {
+    rec.saveVersion = CURRENT_SAVE_VERSION;
+    return 1;
+  }
+  if (typeof raw !== 'number' || !Number.isInteger(raw) || raw < 1) {
+    throw new Error(`讀檔失敗：saveVersion 形狀錯誤（${JSON.stringify(raw)}），無法升級此存檔`);
+  }
+  if (raw > CURRENT_SAVE_VERSION) {
+    throw new Error(
+      `讀檔失敗：存檔版本 v${raw} 比目前支援的 v${CURRENT_SAVE_VERSION} 新，`
+      + '請更新遊戲版本後再讀取（未修改原存檔）',
+    );
+  }
+  rec.saveVersion = CURRENT_SAVE_VERSION;
+  return raw;
+}
+
 /** 聯盟序列化為 JSON 字串（League 全是純資料，可直接 JSON 化；box score 歸檔後體積已縮小，見本檔開頭）；
- * 階段 6b：序列化時壓縮（見上），不修改原物件。 */
+ * 階段 6b：序列化時壓縮（見上），不修改原物件。
+ * 階段 10：輸出帶 saveVersion 與 saveChecksum（checksum 覆蓋其餘全部欄位）。 */
 export function serializeLeague(league: League): string {
   const currentSeason = league.currentSeason;
   const out: Record<string, unknown> = { ...league };
@@ -385,13 +433,50 @@ export function serializeLeague(league: League): string {
   if (Array.isArray(league.draftHistory)) {
     out.draftHistory = league.draftHistory.map((d) => {
       if (d.year >= currentSeason - 1) return d;
-      const drafted = new Set(d.results.map((r) => `p-${r.prospectId}`));
-      return { ...d, summerLeague: d.summerLeague.filter((l) => drafted.has(l.playerId)) };
+      // 階段 10：舊屆夏季聯賽逐人行全刪（選秀結果與樂透永久保留）。
+      return { ...d, summerLeague: [] };
     });
+  }
+  // 階段 10 存檔壓縮（顯示用歷史瘦身，不改模擬結果）：
+  // - guidedHistory 舊季只留每關摘要文字（完整狀態含逐人決定明細，
+  //   20 季佔 1.28MB，為存檔第二大項）；
+  // - 已完成 guidedOffseason 不寫 WeakMap 快照／季前賽逐人／夏聯逐人
+  //   （與 finishOffseason 歸檔瘦身同口徑，下一休賽期會重建）；
+  // - growthReports 只留最近數季（舊報告僅供翻閱）；
+  // - 舊交易紀錄刪 aiEvaluation 說明（交易本身永久保留）。
+  if (Array.isArray(league.guidedHistory)) {
+    const fullFrom = currentSeason - BALANCE.save.guidedHistoryFullSeasons;
+    out.guidedHistory = league.guidedHistory.map((h) => {
+      const rec = h as unknown as Record<string, unknown>;
+      const year = typeof rec.seasonYear === 'number' ? rec.seasonYear : currentSeason;
+      if (year >= fullFrom) return h;
+      const summaries = (rec.stepSummaries ?? rec.summaries ?? {}) as Record<string, { lines?: string[] }>;
+      const linesOnly: Record<string, { lines: string[]; data: Record<string, unknown> }> = {};
+      for (const [step, s] of Object.entries(summaries)) {
+        linesOnly[step] = { lines: s?.lines ?? [], data: {} };
+      }
+      return { seasonYear: year, summaries: linesOnly, stepSummaries: linesOnly };
+    });
+  }
+  if (league.guidedOffseason && league.guidedOffseason.currentStep === 'done') {
+    const g = { ...league.guidedOffseason } as Record<string, unknown>;
+    g.offseasonState = null;
+    g.freeAgencyState = null;
+    g.negotiationState = null;
+    if (g.preseason) g.preseason = { ...(g.preseason as object), stats: [] };
+    if (g.summerLeague) g.summerLeague = { ...(g.summerLeague as object), lines: [] };
+    out.guidedOffseason = g;
+  }
+  if (Array.isArray(league.transactions)) {
+    out.transactions = (out.transactions as typeof league.transactions).map((t) => (
+      t.season < currentSeason - SAVE_TRANSACTION_KEEP_SEASONS && t.aiEvaluation
+        ? { ...t, aiEvaluation: null } : t));
   }
   // 階段 7：成長報告與球員成長紀錄以元組編碼（見本檔開頭第 7 項）。
   if (Array.isArray(league.growthReports)) {
-    out.growthReports = league.growthReports.map((r) => encodeGrowthReport(r));
+    out.growthReports = league.growthReports
+      .filter((r) => r.season >= currentSeason - BALANCE.save.growthReportsKeepSeasons)
+      .map((r) => encodeGrowthReport(r));
   }
   if (Array.isArray(league.players)) {
     out.players = league.players.map((p) => {
@@ -416,6 +501,10 @@ export function serializeLeague(league: League): string {
     out.decisionEvents = [...pending, ...done];
   }
   out.draftPicks = undefined;
+  delete out.saveVersion;
+  delete out.saveChecksum;
+  out.saveVersion = CURRENT_SAVE_VERSION;
+  out.saveChecksum = saveChecksum(JSON.stringify(out));
   return JSON.stringify(out);
 }
 
@@ -473,6 +562,22 @@ export function deserializeLeague(json: string): League {
   if (typeof rec.season !== 'object' || rec.season === null || typeof rec.version !== 'number') {
     throw new Error('讀檔失敗：存檔缺少 season／version');
   }
+  // 階段 10：完整性檢查（v2 存檔帶 checksum；寫到一半損壞／被竄改
+  // 時在此擋下並給清楚錯誤，雙槽協議據此回退上一完整存檔）。
+  if (rec.saveChecksum !== undefined) {
+    if (typeof rec.saveChecksum !== 'string') {
+      throw new Error('讀檔失敗：saveChecksum 形狀錯誤，存檔可能已損壞');
+    }
+    const expected = rec.saveChecksum;
+    const rest = { ...rec };
+    delete rest.saveChecksum;
+    if (saveChecksum(JSON.stringify(rest)) !== expected) {
+      throw new Error('讀檔失敗：存檔 checksum 不符，存檔可能已損壞（寫入中斷或資料被修改）');
+    }
+    delete rec.saveChecksum;
+  }
+  // 版本遷移：v1（9B 以前，無 saveVersion）→ v2；未來版本清楚報錯。
+  migrateSaveData(rec);
   // 階段 6b 壓縮還原（舊形狀物件陣列直接沿用；陣列形狀還原為物件）。
   // 7d：舊季比賽摘要先展開（季由小到大），再接最近季的元組——歸檔依季順
   // 序追加，故摘要季恆在元組季之前，陣列順序與原物件一致，重序列化冪等。
@@ -691,6 +796,9 @@ export function rolloverSeason(league: League, rng: Rng): RolloverResult {
   // 與資訊事件（獎項／冠軍／紀錄打破結算入列）。
   syncTeamPhases(league);
   syncInfoEventsFromLeague(league);
+  // 階段 10：選秀權滾動補齊未來 7 年視野（舊版只建開局 7 年，
+  // 2034 年後無未來籤，見 trade.ts ensureDraftPicks）。
+  ensureDraftPicks(league);
   league.updatedAt = new Date().toISOString();
 
   return {

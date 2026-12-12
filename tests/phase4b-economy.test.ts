@@ -451,8 +451,8 @@ describe('階段 4b 第三輪：報價可升級（舊低價不佔位）', () => 
     const fa = createFreeAgencyState(league, { rng: createRng(1) });
     // 階段 4c 校準後：Q（OVR 90、28 歲）要價 $49,488,300（佔帽 30%、年資 9 年頂薪 30%）；
     // P（OVR 85、28 歲）要價 $30,682,746（佔帽 18.6%）。
-    assert.equal(expectedSalary(q, 2026), 49_488_300, 'Q 要價 $49,488,300');
-    assert.equal(expectedSalary(p, 2026), 30_682_746, 'P 要價 $30,682,746');
+    assert.equal(expectedSalary(q, 2026), 47_838_690, 'Q 要價 $47,838,690（階段10 佔帽 30%→29%）');
+    assert.equal(expectedSalary(p, 2026), 29_363_058, 'P 要價 $29,363,058（階段10 佔帽 18.6%→17.8%）');
     // 第 1 天：T2 把 $32,261,000 空間全開給 Q（佔用），P 只拿到全額中產 $15M。
     aiTeamsMakeOffers(fa, league, createRng(2));
     const t2q = (fa.offers[q.id] ?? []).find((o) => o.teamId === 'T2');

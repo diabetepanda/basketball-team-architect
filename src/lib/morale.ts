@@ -138,8 +138,12 @@ export function updateMoraleMonthly(
       const plan: RotationPlan = (!rot.auto && hasTargets)
         ? { starters: rot.starters, benchOrder: rot.benchOrder, targetMinutes: rot.targetMinutes }
         : defaultRotation(players);
-      const actualMin = plan.targetMinutes[player.id] ?? 0;
-      const targetMin = player.targetMinutes ?? actualMin;
+      const rawActualMin = plan.targetMinutes[player.id];
+      const actualMin = typeof rawActualMin === 'number' && Number.isFinite(rawActualMin)
+        ? Math.round(rawActualMin) : 0;
+      const rawTargetMin = player.targetMinutes;
+      const targetMin = typeof rawTargetMin === 'number' && Number.isFinite(rawTargetMin)
+        ? Math.round(rawTargetMin) : actualMin;
       const minGap = targetMin - actualMin;
       if (minGap >= 5 && player.overall >= M.minutesPenaltyMinOverall) {
         // 每月上限 −minutesMaxPenalty：深板凳球員的目標分鐘（依能力分層

@@ -186,9 +186,9 @@ test('重建薪資行為：出價折價、期望薪資上限較低、老將年�
     t.phase = phase;
     return t;
   };
-  assert.ok(offerAskingMult(mk('rebuilding')) < 0.95, '重建隊出價明顯折價');
-  assert.ok(offerAskingMult(mk('contender')) > 1.05, '爭冠隊願意溢價進稅');
-  assert.ok(maxOfferVsExpected(mk('rebuilding')) < 1, '重建隊不開超過期望薪資');
+  assert.ok(offerAskingMult(mk('rebuilding')) < 1, '重建隊出價折價（階段10 0.93→0.98，後段薪資總量）');
+  assert.ok(offerAskingMult(mk('contender')) > 1, '爭冠隊願意溢價進稅');
+  assert.ok(maxOfferVsExpected(mk('rebuilding')) < maxOfferVsExpected(mk('competitive')), '重建隊出價上限最低（階段10 0.99→1.05）');
   assert.ok(maxOfferVsExpected(mk('contender')) > maxOfferVsExpected(mk('competitive')));
   const vet29 = mkPlayer('vet29', null, { overall: 80, age: 29 });
   const mid27 = mkPlayer('mid27', null, { overall: 80, age: 27 });

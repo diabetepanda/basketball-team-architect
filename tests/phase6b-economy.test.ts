@@ -55,7 +55,7 @@ describe('階段 6b：底線溢價加碼——缺口分攤', () => {
     const { league, fa } = leagueWithFloorTeam();
     const state = createFreeAgencyState(league, { rng: createRng(1) });
     const asking = expectedSalary(fa, 2026);
-    assert.equal(asking, Math.round(0.033 * CAP_2026), 'OVR 76 要價應為佔帽 3.3%');
+    assert.equal(asking, Math.round(0.041 * CAP_2026), 'OVR 76 要價應為佔帽 4.1%（階段10 3.3%→4.1%）');
     aiTeamsMakeOffers(state, league, createRng(2));
     const offer = (state.offers[fa.id] ?? []).find((o) => o.teamId === 'T2');
     assert.ok(offer, 'T2 應對自由球員出價');

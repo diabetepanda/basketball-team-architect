@@ -54,6 +54,8 @@ test('舊存檔遷移：缺職員欄位的 7d 舊存檔讀檔不壞、補齊預�
   delete obj.staffMarket;
   delete obj.tradeDemands;
   delete obj.scoutSnapshot;
+  delete obj.saveVersion;
+  delete obj.saveChecksum;
   const loaded = deserializeLeague(JSON.stringify(obj));
   assert.equal(loaded.staff.length, 180, '遷移後應補齊 180 名職員');
   assert.deepEqual(loaded.playerMorale, {}, '遷移後士氣為空物件（預設 70 由讀取時補）');
@@ -71,6 +73,8 @@ test('舊存檔遷移：舊 Staff 缺 age／hiredOn 時補預設值、遷移具�
   delete obj.staff;
   delete obj.playerMorale;
   delete obj.teamChemistry;
+  delete obj.saveVersion;
+  delete obj.saveChecksum;
   const json = JSON.stringify(obj);
   const first = deserializeLeague(json);
   const second = deserializeLeague(json);

@@ -549,11 +549,17 @@ function hardChecks(
   }
 
   // 核心保護：除非重建隊且盈餘 ≥ coreReleaseSurplusPct，否則核心不交易。
+  // 階段 10：送出的核心全為到期約（剩 ≤1 年）時改用
+  // expiringCoreReleaseSurplusPct——不賣就白白離開，40% 門檻使
+  // 重建賣到期核心 20 季 0 次；玩家面盈餘門檻與中立護欄不放寬。
   const cores = corePlayerIds(aiTeam, league);
   const givingCore = outAssets.players.filter((p) => cores.includes(p.id));
   if (givingCore.length > 0) {
     const rebuilding = aiTeam.phase === 'rebuilding';
-    if (!(rebuilding && surplus.surplusPct >= TAI.coreReleaseSurplusPct)) {
+    const allExpiring = givingCore.every((p) => yearsRemainingOf(league, p) <= 1);
+    const releaseThreshold = allExpiring
+      ? TAI.expiringCoreReleaseSurplusPct : TAI.coreReleaseSurplusPct;
+    if (!(rebuilding && surplus.surplusPct >= releaseThreshold)) {
       reasons.push('核心球員是非賣品');
     }
   }
@@ -615,14 +621,24 @@ export function evaluateCore(
   const aiTeam = findTeam(league, aiTeamId);
   const otherTeamId = aiTeamId === proposal.toTeamId ? proposal.fromTeamId : proposal.toTeamId;
   const fatigue = fatigueFor(league, proposal.fromTeamId, proposal.toTeamId, date);
-  // 階段 8：球隊經理加成——門檻微調（A+ −2pp、F ＋2pp），只在合法性檢查
-  // （validateTrade，見下）與硬性檢查（hardChecks）全部通過後才生效：
-  // threshold 在此處先算、但只在步驟 4（硬性檢查之後）使用，故加成絕不
-  // 放寬規則本身，只微調盈餘門檻。
-  const gmSlack = staffBonusBreakdown(league, aiTeamId, date).gmThresholdSlack;
+  // 階段 10：球隊經理雙向作用（舊版只看被提案方經理且方向相反——
+  // A+ 經理讓自家門檻降低、玩家自家經理無作用，實測接受率差 0.34pp）。
+  // 新版：提案方經理談判力降低對方門檻（A+ −3pp／F ＋3pp），被提案方
+  // 經理守門提高自家門檻（A+ ＋1.5pp／F −1.5pp）；合計不低於
+  // gmThresholdFloorPct 硬底。threshold 只在步驟 4（合法性檢查
+  // validateTrade 與硬性檢查 hardChecks 之後）使用，經理加成絕不
+  // 放寬規則、中立價值護欄或核心保護，不能變成交易漏洞。
+  const aiGm = staffBonusBreakdown(league, aiTeamId, date);
+  const proposerGm = staffBonusBreakdown(league, otherTeamId, date);
   // 階段 9：保守個性要求較高盈餘（只加不減，反作弊門檻不得因定位／個性放寬）。
   const personalityBonus = aiTeam ? tradeThresholdBonus(aiTeam) : 0;
-  const threshold = (opts.acceptSurplusPct ?? TAI.acceptSurplusPct) + fatigue.thresholdBonusPct - gmSlack + personalityBonus;
+  const baseThreshold = opts.acceptSurplusPct ?? TAI.acceptSurplusPct;
+  const threshold = Math.max(
+    // 硬底只約束經理造成的下調，不抬高 AI 對 AI 的低門檻（2%）。
+    Math.min(baseThreshold, BALANCE.staff.gmThresholdFloorPct),
+    baseThreshold + fatigue.thresholdBonusPct
+      - proposerGm.gmThresholdSlack + aiGm.gmProtectiveness + personalityBonus,
+  );
   const finish = (ev: AiTradeEvaluation): AiTradeEvaluation => {
     if (opts.record) {
       const outcome = ev.decision === 'accept' ? 'accepted' : ev.decision === 'counter' ? 'countered' : 'rejected';

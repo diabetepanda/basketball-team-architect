@@ -792,7 +792,9 @@ export function simulateGame(
         - (defSkill - 75) * BALANCE.sim.defenseSlope
         + (cons - 75) * 0.001
         - fatiguePenalty(off.minutes.get(currentShooter.id)!, off.input.isBackToBack) * 0.002
+        // 階段 10：季後賽強度差放大（playoffs.strengthSlopeMult，例行賽不變）。
         + (off.strength - def.strength) * BALANCE.sim.strengthSlope
+          * (postseason ? BALANCE.playoffs.strengthSlopeMult : 1)
         // 階段 8：戰術執行／配合＋士氣／化學反應（合計小幅加減，見 tactics.ts／morale.ts）。
         + off.tacticsMod.fgDelta
         + off.moraleChemPct;
@@ -1080,7 +1082,7 @@ function makeTeamState(input: SimTeamInput, isHome: boolean): TeamState {
   const tacticsMod: TacticsGameModifier = input.tacticsMod
     ?? (input.tactics
       ? tacticsGameModifier(input.players, input.rotation.targetMinutes, input.tactics, input.coach)
-      : { fgDelta: 0, threeShareDelta: 0, possessionDelta: 0, oppTurnoverDelta: 0, ownFoulDelta: 0, detail: { coachExecution: 0, styleMismatch: 0, fitPenalty: 0 } });
+      : { fgDelta: 0, threeShareDelta: 0, possessionDelta: 0, oppTurnoverDelta: 0, ownFoulDelta: 0, detail: { coachExecution: 0, assistantExecution: 0, styleMismatch: 0, fitPenalty: 0 } });
   if (tacticsMod.threeShareDelta !== 0) {
     for (const [id, t] of tendencies) {
       const three = clamp(t.three + tacticsMod.threeShareDelta, 0.02, 0.9);

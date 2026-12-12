@@ -34,9 +34,9 @@ describe('階段 4c：期望薪資以佔薪資帽比例校準到真實中位', (
     // draftYear 須配合年資：93+ 須年資 ≥10 才不受 25%／30% 頂薪夾取；
     // 72–74 帶須年資 ≤6，否則老將底薪（$3.88M）高於帶值、會被底薪夾取。
     assert.equal(expectedSalary(mkPlayer('a', null, { overall: 93, age: 30, draftYear: 2016 }), 2026), Math.round(0.304 * CAP_2026));
-    assert.equal(expectedSalary(mkPlayer('b', null, { overall: 88, age: 30, draftYear: 2018 }), 2026), Math.round(0.251 * CAP_2026));
-    assert.equal(expectedSalary(mkPlayer('c', null, { overall: 77, age: 30, draftYear: 2020 }), 2026), Math.round(0.033 * CAP_2026));
-    assert.equal(expectedSalary(mkPlayer('d', null, { overall: 73, age: 30, draftYear: 2024 }), 2026), Math.round(0.019 * CAP_2026));
+    assert.equal(expectedSalary(mkPlayer('b', null, { overall: 88, age: 30, draftYear: 2018 }), 2026), Math.round(0.24 * CAP_2026) /* 階段10 0.251→0.24 */);
+    assert.equal(expectedSalary(mkPlayer('c', null, { overall: 77, age: 30, draftYear: 2020 }), 2026), Math.round(0.041 * CAP_2026) /* 階段10 0.033→0.041 */);
+    assert.equal(expectedSalary(mkPlayer('d', null, { overall: 73, age: 30, draftYear: 2024 }), 2026), Math.round(0.025 * CAP_2026) /* 階段10 0.019→0.025 */);
     // 任務目標帶：76–79 真實中位 $6.82M、72–75 真實中位 $3.69M——
     // 75–77 帶 $5.44M、78–80 帶 $9.57M、72–74 帶 $3.13M，帶內中位應落在真實附近
     const mid79 = expectedSalary(mkPlayer('e', null, { overall: 79, age: 30, draftYear: 2020 }), 2026);

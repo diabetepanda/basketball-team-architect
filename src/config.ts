@@ -13,13 +13,13 @@
  * 更新為該次提交的 commit。
  */
 export const VERSION = {
-  phase: '階段 9',
-  phaseNumber: 9,
-  round: 'B',
+  phase: '階段 10',
+  phaseNumber: 10,
+  round: '',
   /** 介面顯示用的完整階段文字，例：「階段 5 修正回合」。 */
-  label: '階段 9B 修正回合：引導式開局與休賽期流程',
-  baseCommit: '66bbd0e',
-  updated: '2026-12-11',
+  label: '階段 10：存檔、平衡與測試',
+  baseCommit: '16eede6',
+  updated: '2026-12-12',
 } as const;
 
 /** 階段名稱（VERSION.phase 的別名，供介面端簡寫引用）。 */
@@ -159,13 +159,13 @@ export const BALANCE = {
     // 再夾在 [賽季底薪，頂薪] 之間；年輕球星的頂薪夾取由 maxSalary 處理。
     expectedSalaryCapPctByOverall: [
       { minOverall: 93, pct: 0.304 },
-      { minOverall: 90, pct: 0.3 },
-      { minOverall: 87, pct: 0.251 },
-      { minOverall: 84, pct: 0.186 },
+      { minOverall: 90, pct: 0.29 }, // 階段 10：0.30→0.29（早期超稅 16–20 隊）
+      { minOverall: 87, pct: 0.24 }, // 階段 10：0.251→0.24
+      { minOverall: 84, pct: 0.178 }, // 階段 10：0.186→0.178
       { minOverall: 81, pct: 0.122 },
-      { minOverall: 78, pct: 0.058 },
-      { minOverall: 75, pct: 0.033 },
-      { minOverall: 72, pct: 0.019 },
+      { minOverall: 78, pct: 0.068 }, // 階段 10：0.058→0.064（後段薪資中位僅約 100% 帽、超稅 3–7 隊）
+      { minOverall: 75, pct: 0.041 }, // 階段 10：0.033→0.038
+      { minOverall: 72, pct: 0.025 }, // 階段 10：0.019→0.023
       { minOverall: 69, pct: 0.017 },
       { minOverall: 66, pct: 0.013 },
       { minOverall: 63, pct: 0.012 },
@@ -579,6 +579,12 @@ export const BALANCE = {
     //  季後賽主場優勢不同，在此加 playoffHomeFgBoost 並於 playPostseasonGame 覆寫。）
     pace: 0.98,
     defense: 0.02,
+    // 季後賽強度差放大（階段 10）：30 季基線首輪 1v8 勝率 44/58＝75.9%
+    // （現實約 85–90%），2v7 40/58＝69.0%。例行賽 strengthSlope 不動
+    // （不扭曲例行賽 parity／分差分布），季後賽因輪替縮短至 8 人、
+    // 對位針對性提高，強度差效應放大此倍數（有效斜率 0.004×1.75
+    // ＝0.0084，僅季後賽／附加賽）。
+    strengthSlopeMult: 2.1, // 第二輪 1.75 實測 1v8 82.8%，再放大
     series: {
       gamesToWin: 4, // 七戰四勝：先拿 4 勝者晉級
       maxGames: 7,
@@ -712,6 +718,12 @@ export const BALANCE = {
     aiTradeCandidatesPerTeam: 10,
     // 核心球員放人門檻：只有重建隊、且報價盈餘 ≥ 此比例時才考慮交易核心球員。
     coreReleaseSurplusPct: 0.40,
+    // 到期核心放人門檻（階段 10）：重建隊核心合約只剩 1 年時，不賣就
+    // 到期白白離開，保留價值本就打折，40% 門檻使 20 季賣出 0 次
+    // （中立價值比被護欄夾在 0.9–1.11，視角差撐不到 40%）。到期核心
+    // 改以此門檻放人；玩家面 12% 盈餘門檻與中立價值護欄（−10%）不變，
+    // 玩家仍不能低價偷核心，AI 對 AI 門檻 2% 亦不變。
+    expiringCoreReleaseSurplusPct: 0.08,
     // 核心球員判定：Overall 前 2 名且年齡 < 此值（Team.cores 指定時以指定為準）。
     coreMaxAge: 33,
     // 交易限制折價（估價用）：剛簽約者價值 ×0.8（簽約後此天數內）、
@@ -926,10 +938,14 @@ export const BALANCE = {
       { maxAge: 22, delta: 2.2 },
       { maxAge: 23, delta: 1.7 },
       { maxAge: 24, delta: 1.2 },
-      { maxAge: 25, delta: 1.4 },
-      { maxAge: 26, delta: 1.0 },
-      { maxAge: 27, delta: 0.7 },
-      { maxAge: 28, delta: 0.5 },
+      // 階段 10 微調：19–24 歲各 −0.05～−0.15、25–29 歲 1.4/1.0/0.7/0.5/0.3→1.2/0.9/0.6/0.45/0.3
+      // （接手查核：更深下修 3.3/2.9/2.4/2.0/1.6/1.1＋1.0/0.8/0.5/0.4 使後段均值跌至 75.5–76.1、超稅 0–2 隊，回復一半）
+      // （基線早期均值衝到 78.4、85+ 75 人，真實 cohort 巔峰加碼過頭；
+      // 生成球員改由天花板加碼補，穩態均值不靠巔峰成長硬拉）。
+      { maxAge: 25, delta: 1.3 },
+      { maxAge: 26, delta: 0.95 },
+      { maxAge: 27, delta: 0.6 },
+      { maxAge: 28, delta: 0.45 },
       { maxAge: 29, delta: 0.3 },
       { maxAge: 30, delta: -0.4 },
       { maxAge: 31, delta: -0.8 },
@@ -1029,14 +1045,14 @@ export const BALANCE = {
     // 成長加倍（成長 ×breakoutMultiplier，當季主因記為 breakout）。
     // 階段 7 修正回合 7b：0.06 → 0.10、×1.8 → ×2.0——舊值下 15 順位以後
     // steal 率僅 1.7%、落選 0/53，遠低於現實約 9–13%／2–4%（見 §11）。
-    breakoutChance: 0.10,
+    breakoutChance: 0.12, // 階段 10：0.10→0.12（低順位 ≥78 基線 3.9%，目標 5–15%）
     breakoutMultiplier: 2.0,
     // 落選翻身 breakout（7d，見 growth.ts computeGrowthDelta）：落選者
     // （draftPick null）＋年輕＋高工作態度者，另有獨立一輪
     // undraftedBreakoutChance 機率成長 ×undraftedBreakoutMultiplier（與
     // 一般 breakout 獨立擲骰；兩者皆中時只乘一次落選倍率，不疊乘）。
     // 7c 實測落選 5 年後 ≥75 為 0/155——落選者須有很小但真實的翻身管道。
-    undraftedBreakoutChance: 0.10,
+    undraftedBreakoutChance: 0.15, // 階段 10：0.10→0.15
     undraftedBreakoutMultiplier: 2.0,
     // 單一能力單季變化上限（階段 7 修正回合 7b，見 growth.ts applyPlayerGrowth）：
     // 細項能力一季最多 ±N 點。無上限時二分搜尋放大倍率（最高 ×4）會讓單一
@@ -1432,7 +1448,7 @@ export const BALANCE = {
     // 以 OVR 點數體現：trueOvr ＋round((strength−1)×10)、潛力上限 ＋round((strength−1)×8)，
     // 弱年約 −2～−3 分、強年約 ＋2～＋3 分；長期平均維持 1.0。
     classStrengthMean: 1.0,
-    classStrengthSd: 0.1,
+    classStrengthSd: 0.08, // 階段 10：0.10→0.08（弱年屆造成 85+ 單季下陷）
     classStrengthMin: 0.75,
     classStrengthMax: 1.3,
     classStrengthOvrPerUnit: 10,
@@ -1450,9 +1466,9 @@ export const BALANCE = {
       { maxPick: 14, mean: 68.5, sd: 2.5 },
       { maxPick: 20, mean: 67, sd: 2.5 },
       { maxPick: 30, mean: 65.5, sd: 2.5 },
-      { maxPick: 45, mean: 64, sd: 2.5 },
-      { maxPick: 60, mean: 62.5, sd: 2.5 },
-      { maxPick: 70, mean: 61, sd: 2.5 },
+      { maxPick: 45, mean: 65, sd: 2.5 },
+      { maxPick: 60, mean: 63.5, sd: 2.5 },
+      { maxPick: 70, mean: 62, sd: 2.5 },
     ],
     // 潛力上限目標（同 band；狀元平均 87、約 8% 機率 ≥92）。
     // 階段 7 經濟調校 v2（2026-12-09）：均值＋1（73→74），新秀進聯盟即強 1 分。
@@ -1473,16 +1489,21 @@ export const BALANCE = {
     // 落選帶再 +2，15 順位以後標準差 4.5→5.0（加肥中後段上尾，靠量取勝）；
     // 入選即戰力 overallByPickBand 全帶 +1（均值下漂須從進聯盟即補）。
     // 天花板只影響生成新秀（真實球員上限為資料固定值），故不動開局分布。
+    // 階段 10（30 季基線診斷）：穩態生成球員均值 76.7、85+ 約 53 人、
+    // 90+ 約 11 人，轉換期（2037–2045）85+ 跌至 46–56、90+ 7–15；
+    // 低順位（31+／落選）5 年後 ≥78 僅 3.9%、落選 ≥75 僅 1.6%。
+    // 中後段天花板再加碼（6–14 順位 +1、15–30 +1、31–60 +2、落選 +3），
+    // 只影響生成新秀、不動開局真實分布；前 5 順位不動（早期 90+ 已 25+）。
     ceilingByPickBand: [
       { maxPick: 1, mean: 94, sd: 4.5 },
-      { maxPick: 5, mean: 92, sd: 4.5 },
-      { maxPick: 10, mean: 90, sd: 4.5 },
-      { maxPick: 14, mean: 88, sd: 4.5 },
-      { maxPick: 20, mean: 86, sd: 5.0 },
-      { maxPick: 30, mean: 84, sd: 5.0 },
-      { maxPick: 45, mean: 80, sd: 5.0 },
-      { maxPick: 60, mean: 78, sd: 5.0 },
-      { maxPick: 70, mean: 75, sd: 5.0 },
+      { maxPick: 5, mean: 93, sd: 4.5 },
+      { maxPick: 10, mean: 92, sd: 4.5 },
+      { maxPick: 14, mean: 89, sd: 4.5 },
+      { maxPick: 20, mean: 87, sd: 5.0 },
+      { maxPick: 30, mean: 85, sd: 5.0 },
+      { maxPick: 45, mean: 82, sd: 5.0 },
+      { maxPick: 60, mean: 80, sd: 5.0 },
+      { maxPick: 70, mean: 78, sd: 5.0 },
     ],
     // 7c 後段下滑修正（2026-12-10）：20 季連跑 85+ 由 58 掉到 13 人、
     // 90+ 由 27 掉到 1 人、超稅後段歸 0——開局真實名單的球星老去後，
@@ -1505,8 +1526,8 @@ export const BALANCE = {
     // v2（2026-12-11）：8% → 12%、＋8 → ＋10——v1 20 季連跑落選 5 年後
     // ≥75 仍 0/155：落選者多在第一個休賽期就海外離開（75%），gem 須更多、
     // 更強才有人活到長出來。
-    undraftedGemChance: 0.12,
-    undraftedGemCeilingBonus: 10,
+    undraftedGemChance: 0.20, // 階段 10：0.12→0.20（落選 5 年後 ≥75 基線僅 1.6%）
+    undraftedGemCeilingBonus: 12, // 階段 10：+10→+12
     // 對手強度係數（學院／海外統計的解讀折扣：高中與弱聯盟數據打折）。
     opponentStrength: { college: 1.0, overseasEuroLeague: 0.95, overseasNbl: 0.9, overseasOther: 0.8, highSchool: 0.55, gLeague: 0.9 },
     // 年齡範圍（依來源；開季日年齡）
@@ -1591,7 +1612,14 @@ export const BALANCE = {
     // 超過 N 季以前的逐場比賽只留摘要（見 rollover.ts 第 9 項）：該季比賽
     // pack 成每季一條摘要字串（隊伍＋比分，不留 id／日期／各節比分），
     // 以 archivedGamesSummary 寫出；最近 N 季維持現有元組格式。
-    archivedGamesSummaryAfterSeasons: 3,
+    archivedGamesSummaryAfterSeasons: 2,
+    // 階段 10 存檔壓縮（見 rollover.serializeLeague）：舊季逐場摘要
+    // 門檻 3→2 季；guidedHistory 只留最近 N 季完整狀態、更舊者只留
+    // 每關摘要文字；growthReports 只留最近 N 季；已完成（done）的
+    // guidedOffseason 不寫 WeakMap 快照與逐人數據。生涯／獎項／
+    // 選秀結果／交易紀錄永久保留，壓縮不改模擬結果。
+    guidedHistoryFullSeasons: 3,
+    growthReportsKeepSeasons: 5,
   },
   // ---- 職員（階段 8，見 src/lib/staff.ts）----
   // 薪資行情來源：公開報導的估算區間（見 phase8-design.md §2.5）——
@@ -1632,11 +1660,13 @@ export const BALANCE = {
     // 戰術執行（見 tactics），不另加成長；此鍵保留供日後微調，現值 0。
     headCoachGrowthPerScore: 0,
     // 訓練員受傷機率乘數：injuryFactor = 1 − (score − 2) × trainerInjuryPerScore；
-    // F 1.08、A+ 0.88。
-    trainerInjuryPerScore: 0.04,
+    // 階段 10：0.04→0.055（F 1.11、A+ 0.835），讓訓練員單季勝場影響
+    // 看得出來（階段 8b 實測 F→A+ 僅 +1.0 勝），配合總教練下調重新平衡
+    // 六職影響占比（見 phase10-design.md）。
+    trainerInjuryPerScore: 0.055,
     // 訓練員復原天數乘數：recoveryFactor = 1 − (score − 2) × trainerRecoveryPerScore；
-    // F 1.06、A+ 0.91。
-    trainerRecoveryPerScore: 0.03,
+    // 階段 10：0.03→0.04（F 1.08、A+ 0.88）。
+    trainerRecoveryPerScore: 0.04,
     // 訓練員重傷永久下降機率乘數：declineFactor = 1 − (score − 2) × trainerDeclinePerScore；
     // F 1.10、A+ 0.85。
     trainerDeclinePerScore: 0.05,
@@ -1647,11 +1677,22 @@ export const BALANCE = {
     // 改為 ±1.5% 後重跑（見 §7）。
     cfoDiscountPerScore: 0.005,
     cfoDiscountMax: 0.015,
-    // 球隊經理交易門檻寬鬆：thresholdSlack = (score − 2) × gmSlackPerScore
-    // （以盈餘百分點計）；A+ −2pp、F ＋2pp，夾在 ±gmSlackMax。只在合法性
-    // 檢查與硬性檢查全部通過後才微調門檻，絕不放寬規則本身。
-    gmSlackPerScore: 0.01,
-    gmSlackMax: 0.02,
+    // 球隊經理（階段 10 重做語意，見 tradeAi.evaluateCore）：
+    // 舊版只看「被提案方（AI）經理」，且 A+ 經理反而讓自家門檻降低
+    // （較易被佔便宜）、玩家自家經理完全無作用，固定提案集接受率差
+    // 僅 0.34pp（phase8b 實測），幾乎是 0。新版雙向：
+    // (1) 提案方經理談判力：門檻 −(score−2)×gmSlackPerScore，夾 ±gmSlackMax
+    //     （A+ 提案方 −3pp、F 提案方 ＋3pp）；
+    // (2) 被提案方經理守門：門檻 ＋(score−2)×gmProtectPerScore，夾
+    //     ±gmProtectMax（A+ 守門 ＋1.5pp、F 守門 −1.5pp）。
+    // 兩者合計門檻下限 gmThresholdFloorPct（玩家面 12% 門檻最低降到
+    // 7.5%，floor 5% 為硬底）；合法性檢查、硬性檢查與中立價值護欄
+    // （neutralFloorPct −10%）一律不放寬，不能變成交易漏洞。
+    gmSlackPerScore: 0.015,
+    gmSlackMax: 0.03,
+    gmProtectPerScore: 0.0075,
+    gmProtectMax: 0.015,
+    gmThresholdFloorPct: 0.05,
     // 職員能力成長／衰退（每季休賽期一次，見 staff.ts ageStaff）：
     // 潛力高且年輕者有機率升一級、年長者有機率降一級。
     // 2026-12-11 校準：初版 55 歲起每年 25%／技能降級，10 季後 F 級
@@ -1676,11 +1717,25 @@ export const BALANCE = {
   // ---- 戰術（階段 8，見 src/lib/tactics.ts）----
   tactics: {
     // 戰術執行（總教練戰術能力）：executionFgDelta = (avgOffDefScore − 2) × coachExecutionPerScore
-    // （命中率百分點）；F −0.76pp、A+ ＋1.14pp，夾在 ±coachExecutionMax。
-    // 階段 8 修正回合：舊值 0.01／0.03（F −2pp／A+ +3pp）使總教練單獨
-    // F→A+ 單季 +16 勝，過大；新值目標單季約 +4～+7 勝（多種子實測）。
-    coachExecutionPerScore: 0.0038,
-    coachExecutionMax: 0.012,
+    // （命中率百分點），夾在 ±coachExecutionMax。
+    // 階段 8 修正回合：0.01／0.03→0.0038／0.012（F −0.76pp、A+ ＋1.14pp），
+    // 實測總教練單獨 F→A+ +7.5 勝、比其他五職合計（+1.0）還重要，不合理。
+    // 階段 10 第一輪：0.0038→0.0014（差 0.70pp）＋助理 0.50pp，實測
+    // 全 A+ vs 全 F 僅 +2.25 勝（8 種子，低於 4–8 目標）。
+    // 階段 10 定版：0.0026／max 0.009（F −0.52pp、A+ ＋0.78pp，差 1.30pp），
+    // 助理差 1.00pp（下），教練團合計差 2.30pp 分散於兩職，
+    // 目標六職差距 4–8 勝且總教練 ≤ 其他五職合計
+    // （scripts/phase10-staff-experiments.ts 實測，見 phase10-design.md）。
+    coachExecutionPerScore: 0.0026,
+    coachExecutionMax: 0.009,
+    // 助理教練執行（階段 10 新增）：assistantExecutionFgDelta =
+    // (score − 2) × assistantExecutionPerScore，夾 ±assistantExecutionMax
+    // （F −0.40pp、A+ ＋0.60pp，F→A+ 差 1.00pp；第一輪 0.50pp 實測
+    // 差距不足後放大）。助理教練除成長加成外
+    // 亦參與戰術執行（輪替／對位調整），使六職影響不再集中於總教練。
+    // 與總教練執行同受 totalFgDeltaMax 總上限約束，戰術總影響不變大。
+    assistantExecutionPerScore: 0.002,
+    assistantExecutionMax: 0.007,
     // 總教練偏好風格與玩家設定戰術不符時的執行打折（命中率百分點）。
     // 修正回合由 0.015 降至 0.005。
     styleMismatchPenalty: 0.005,
@@ -1745,14 +1800,14 @@ export const BALANCE = {
     // 教練不合（coachConflict 0–100）：每月因角色／時間不符或風格衝突累積；
     // conflictMonthlyGain 為每月基礎累積（有不符因素時），無不符時每月衰減
     // conflictMonthlyDecay。
-    conflictMonthlyGain: 5,
+    conflictMonthlyGain: 5, // 階段 10 第二輪 5→6 使單季衝到 11 次，回復 5（demandMonths 3 保留）
     conflictMonthlyDecay: 5,
     // 要求交易門檻：不合 ≥demandThreshold 且連續 demandMonths 個月，
     // 且球員 Overall ≥demandMinOverall、士氣 <demandMaxMorale 時才要求交易。
     // 修正回合全面提高門檻（舊 70／2 月／75／55 → 每季 15–34 人）：
     // 目標全聯盟每季約 2–8 人、以長期不滿主力為主。
     demandThreshold: 90,
-    demandMonths: 4,
+    demandMonths: 3, // 階段 10：4→3
     demandMinOverall: 80,
     demandMaxMorale: 45,
     // 撤回要求交易：無角色／時間不符、不合降至此值以下且士氣回升至
@@ -1909,14 +1964,14 @@ export const BALANCE = {
       /** 自由球員出價積極度：首年出價目標＝要價×offerAskingMult（有空間時；
        * 仍受下方期望薪資上限與頂薪、可用空間夾取）。爭冠願意小幅溢價搶人，
        * 重建不溢價（清空間優先）；底線溢價路徑（守最低薪資線）不受此乘數影響。 */
-      offerAskingMultByPhase: { contender: 1.07, competitive: 1.02, rebuilding: 0.93 } as Record<string, number>,
+      offerAskingMultByPhase: { contender: 1.04, competitive: 1.04, rebuilding: 0.98 } as Record<string, number>, // 階段 10：競爭 1.02→1.04、重建 0.93→0.98（後段出價太保守、薪資總量追不上稅線）
       offerAskingMultByPersonality: {
         conservative: 0.98, aggressive: 1.03, youthFirst: 1.0, veteranFirst: 1.0, balanced: 1.0,
       } as Record<string, number>,
       /** 出價上限（防爛合約）：首年不得超過期望薪資×maxOfferVsExpected
        * （底線溢價 1 年約除外，見 offseason 說明；Bird 續約按要價、要價本身
        * 已由 extensionDemand 夾在頂薪內）。個性再微調 ±personalityOfferCapAdj。 */
-      maxOfferVsExpectedByPhase: { contender: 1.15, competitive: 1.10, rebuilding: 0.99 } as Record<string, number>,
+      maxOfferVsExpectedByPhase: { contender: 1.15, competitive: 1.12, rebuilding: 1.05 } as Record<string, number>, // 階段 10：競爭 1.10→1.12、重建 0.99→1.05
       personalityOfferCapAdj: {
         conservative: -0.02, aggressive: 0.02, youthFirst: 0, veteranFirst: 0, balanced: 0,
       } as Record<string, number>,
@@ -1936,7 +1991,7 @@ export const BALANCE = {
        * 且爭冠／競爭 85+ 核心不受此門檻擋下（核心保留優先，見設計文件 §10）。
        * 階段 9 首版紀錄：定位門檻 10／稅線 83 時超稅均 11.1 隊但後期掉到
        * 2 隊（薪資佔帽比下滑，見 §10.1 診斷）。 */
-      taxRenewalMinOverallByPhase: { contender: 81, competitive: 83, rebuilding: 87 } as Record<string, number>,
+      taxRenewalMinOverallByPhase: { contender: 80, competitive: 81, rebuilding: 85 } as Record<string, number>, // 階段 10：81/83/87→80/81/85（後段超稅僅 3–7 隊，中段核心留隊拉高薪資）
       /** 休賽期出價目標排序的位置缺口加權（Overall 點數）：該位置前二平均
        * Overall 查表（與 valuation.needByTop2Avg 同區間精神，幅度較小）。
        * 只改「先對誰出價」的順序，不改出價金額。 */
@@ -1977,9 +2032,27 @@ export const BALANCE = {
       /** 重建賣出到期核心：Overall ≥ sellCoreMinOverall、合約最後一季、
        * 年齡 ≥ sellCoreMinAge（或續約被拒／跳過者）列入賣出清單；
        * 每位核心每季最多評估 sellCoreMaxEvaluations 組包裹。 */
-      sellCoreMinOverall: 83,
-      sellCoreMinAge: 28,
-      sellCoreMaxEvaluations: 30,
+      sellCoreMinOverall: 81, // 階段 10：83→81（後段賣出歸零，候選太窄）
+      sellCoreMinAge: 27, // 階段 10：28→27
+      sellCoreMaxEvaluations: 60, // 階段 10：30→60
+      /** 核心自由離隊（階段 10，見 offseason.processExpiringContracts）：
+       * 季末 85+ 核心舊版一律嘗試續約且按要價必成，校準口徑離隊 0%
+       * 太保險。改為依理由擲骰放走：基礎機率＋重建隊老核心（時間線
+       * 不合）＋高齡衰退＋超稅隊老核心（薪資）＋士氣低／要求交易
+       * （球員想離開），合計夾上限；放走逐人寫入 coreExtensionLog
+       * （action='letGo'）與到期處理明細，校準表逐人列原因。
+       * 目標核心自由離隊 10–20%，不回到階段 9 前約 50%。 */
+      coreLetGo: {
+        base: 0.04, // 接手查核：0.02 使離隊僅 5.9%，上調
+        rebuildingAge31: 0.18, // 接手查核：0.14→0.18
+        rebuildingAge34: 0.15,
+        age35: 0.12,
+        overTaxAge32: 0.10,
+        lowMorale: 0.08, // 士氣 < lowMoraleThreshold
+        lowMoraleThreshold: 50,
+        tradeDemand: 0.20,
+        max: 0.55,
+      },
     },
     /** AI 主動向玩家提案頻率（階段 9 收斂至此；tradeAi 既有鍵保留相容）：
      * 全聯盟每季最多 maxPerSeason 次、兩次間隔至少 minIntervalDays 天、
@@ -2030,6 +2103,10 @@ export const BALANCE = {
      * 使可簽約天數＝30 天，與原 runFreeAgency 路徑一致。舊值使簽約期只剩
      * 24 天，後段市場未成交球員與未花空間累積，薪資總額逐年下滑）。 */
     faMarketDays: 35,
+    /** 玩家撤回自由球員出價後的冷卻天數（階段 10 反作弊）：冷卻內不得
+     * 對同一球員重新出價，防反覆撤回／提高刷球員好感；球員好感本就不
+     * 累積（scoreOffer 只看當下報價），冷卻使試探成本明確。 */
+    faWithdrawCooldownDays: 2,
     /** 職員挖角：每休賽期別隊挖角玩家職員的機率（確定性種子抽，結果進存檔）。 */
     staffPoachChance: 0.55,
     /** 挖角出價年薪＝現年薪 ×（1＋本值）；玩家加薪留人須至少匹配此年薪。 */
@@ -2070,8 +2147,12 @@ export const BALANCE = {
       noTradeDiscount: 0.02,
       /** 年限每比期望多 1 年，有效要價下降比例（安全感）；少 1 年則上升。 */
       yearsPreferencePerYear: 0.01,
-      /** 財務長等級 → 同意機率估計誤差（百分點 ±pp）。 */
-      cfoEstimateErrorPpByGrade: { F: 12, D: 10, C: 8, B: 5, A: 3, 'A+': 2 } as Record<string, number>,
+      /** 財務長等級 → 同意機率估計誤差（百分點 ±pp）。
+       * 階段 10 校準修正：舊值 B5／A3／A+2 小於 1000 次抽樣的統計噪聲
+       * （p≈0.6 時標準差約 1.55pp），A+ 實測實際率偏離估計 3.0pp 超出
+       * 顯示 ±2pp——誤差標示不誠實。調為 B6／A4.5／A+3.5（約 2.3 個
+       * 標準差），等級排序不變；探針見 scripts/phase10-anti-cheat.ts。 */
+      cfoEstimateErrorPpByGrade: { F: 12, D: 10, C: 8, B: 6, A: 4.5, 'A+': 3.5 } as Record<string, number>,
       /** 談崩冷卻天數（與 BALANCE.salary.negotiationCooldownDays 同口徑）。 */
       cooldownDays: 7,
     },

@@ -120,7 +120,7 @@ describe('階段 6b：存檔壓縮 round-trip', () => {
     assert.deepEqual(back.history!.map((h) => h.id), ['h2', 'h3'], '舊 signing 應刪、舊冠軍與近季應留');
     assert.deepEqual(back.transactions!.map((t) => t.id), ['t2', 't4'], '舊 signing／draft 應刪、舊交易與近季應留');
     const d2026 = back.draftHistory!.find((d) => d.year === 2026)!;
-    assert.deepEqual(d2026.summerLeague.map((l) => l.playerId), ['p-draft-2026-aaa'], '舊屆夏季聯賽只留被選中球員');
+    assert.deepEqual(d2026.summerLeague.map((l) => l.playerId), [], '階段10 壓縮門檻 3→2 季，舊屆夏季聯賽全精簡（選秀結果仍保留）');
     assert.equal(d2026.results.length, 1, '舊屆選秀結果應完整保留');
     const d2029 = back.draftHistory!.find((d) => d.year === 2029)!;
     assert.equal(d2029.summerLeague.length, 2, '近屆夏季聯賽應完整保留');
@@ -235,12 +235,12 @@ describe('階段 7 第三輪修正（7d）：舊季比賽摘要化', () => {
     const raw = JSON.parse(json) as Record<string, unknown>;
     assert.deepEqual(
       raw.archivedGamesSummary,
-      { '2026': 'T1:T2:110-105;T1:T2:110-105;T2:T1:98-101' },
+      { '2026': 'T1:T2:110-105;T1:T2:110-105;T2:T1:98-101', '2027': 'T1:T2:120-115' }, // 階段10 門檻 3→2 季
       '2026 三場應 pack 成一條摘要字串（隊伍＋比分，不留 id／日期／各節）',
     );
     const tuples = raw.archivedGames as unknown[][];
-    assert.equal(tuples.length, 2, '2027 與 2029 兩場應維持元組');
-    assert.deepEqual(tuples.map((t) => t[0]), ['g-27', 'g-29'], '元組應保留原 id');
+    assert.equal(tuples.length, 1, '階段10 門檻 2 季：僅 2029 一場維持元組');
+    assert.deepEqual(tuples.map((t) => t[0]), ['g-29'], '元組應保留原 id');
     assert.ok(!json.includes('g-26a') && !json.includes('2026-11-01'), '舊季 id 與日期不應寫出');
   });
 

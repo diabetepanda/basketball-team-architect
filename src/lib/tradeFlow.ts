@@ -515,9 +515,9 @@ export function aiSellExpiringCores(league: League, date: string): SellCoreResul
               const ratio = inValue / Math.max(1, outValue);
               // 中立護欄快篩：賣家不低於 -10%、買家不低於 -10%（ratio ≤ 1/0.9）
               if (ratio < 0.9 || ratio > 1.11) continue;
-              // 雙方視角盈餘快篩排序：核心保護要求重建賣家盈餘 ≥40%
-              // （既有門檻不放寬），須靠位置需求／年輕偏好／選秀權偏好
-              // 的視角差才可能達成；以雙方盈餘距門檻的較小者排序，
+              // 雙方視角盈餘快篩排序：到期核心放人門檻為
+              // expiringCoreReleaseSurplusPct（階段 10，舊 40% 使賣出
+              // 20 季 0 次）；以雙方盈餘距門檻的較小者排序，
               // 先評估最有機會成交的包裹。
               const sellerIn = ret.reduce((sum, q) => sum + valueToTeam(q, team), 0)
                 + pickIds.reduce(
@@ -536,7 +536,10 @@ export function aiSellExpiringCores(league: League, date: string): SellCoreResul
               const youngBonus = ret.reduce(
                 (sum, q) => sum + (q.age <= 25 ? 0.02 : q.age <= 27 ? 0.01 : 0), 0,
               ) + pickIds.length * 0.02;
-              const score = Math.min(sellerSurplus - 0.4, buyerSurplus - 0.02) + youngBonus;
+              const score = Math.min(
+                sellerSurplus - BALANCE.tradeAi.expiringCoreReleaseSurplusPct,
+                buyerSurplus - 0.02,
+              ) + youngBonus;
               packages.push({
                 proposal: {
                   fromTeamId: team.id, toTeamId: buyer.id,

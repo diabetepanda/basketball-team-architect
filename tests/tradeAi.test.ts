@@ -74,10 +74,14 @@ test('盈餘門檻：低於門檻拒絕、高於門檻接受、只差一點還�
     assert.equal(ev.decision, 'accept');
     assert.ok(ev.surplusPct >= BALANCE.tradeAi.acceptSurplusPct);
   }
-  // 只差一點：81 換 78＋76，盈餘約 0.6%，AI 還價而非直接拒絕
+  // 只差一點：81 換 76＋75，盈餘約 +2.2%（中立 −4.9%），AI 還價而非直接拒絕。
+  // 階段 10 重校：期望薪資中段上調（78+ 0.058→0.068、75+ 0.033→0.041 佔帽）
+  // 後，原包裹 81 換 78＋76 盈餘移至 −18.4%（中立 −14.6%，低於 −10% 護欄，
+  // 直接拒絕屬反作弊正確行為），已移出還價區間（−5%～12%）；改換 76＋75
+  // 回到區間內，門檻本身（12%／−5%）未變。
   {
     const { league } = buildTwoTeamLeague();
-    const p = proposal({ fromPlayers: ['T1-p2'], toPlayers: ['T2-p4', 'T2-p5'] });
+    const p = proposal({ fromPlayers: ['T1-p2'], toPlayers: ['T2-p5', 'T2-p6'] });
     const before = surplusForProposal(league, p, 'T2', TRADE_AI_DATE);
     assert.ok(before.surplusPct > BALANCE.tradeAi.counterCloseThresholdPct);
     assert.ok(before.surplusPct < BALANCE.tradeAi.acceptSurplusPct);
@@ -204,7 +208,7 @@ test('薪資垃圾須補償：無補償拒絕、有選秀權補償接受', () =>
 // ------------------------------------------------------------------ 交易疲勞
 
 test('交易疲勞：連續提議門檻上升、5 次被拒後暫停 7 天、隨時間衰減', () => {
-  // 門檻上升：盈餘 21.8% 的提案（T1-p4 換 T2-p5），新鮮時接受
+  // 門檻上升：盈餘 22.5% 的提案（T1-p4 換 T2-p5，階段 10 係數下實測），新鮮時接受
   const marginal = proposal({ fromPlayers: ['T1-p4'], toPlayers: ['T2-p5'] });
   {
     const { league } = buildTwoTeamLeague();
@@ -235,7 +239,14 @@ test('交易疲勞：連續提議門檻上升、5 次被拒後暫停 7 天、隨
     const f = fatigueFor(league, 'T1', 'T2', TRADE_AI_DATE);
     assert.equal(f.blocked, true);
     assert.ok(f.blockedUntil !== null);
-    const great = proposal({ fromPlayers: ['T1-p1'], toPlayers: ['T2-p3', 'T2-p4', 'T2-p5'] });
+    // 階段 10 重校：原包裹 88 換 80＋78＋76 盈餘由 >27% 移至 +19.0%，
+    // 暫停期過後疲勞加成仍在（門檻 27%），只會還價而非接受——疲勞口徑
+    // 本身正確（衰減 30 天／次），是包裹移出「大賺」區間。加一張 2029
+    // 次輪籤後盈餘 +34.0%，恢復「暫停擋下、期滿接受」的設計對照。
+    const great = proposal({
+      fromPlayers: ['T1-p1'], toPlayers: ['T2-p3', 'T2-p4', 'T2-p5'],
+      fromPicks: [pickId(league, 'T1', 2029, 2)],
+    });
     const blockedEv = evaluateOffer(league, great, TRADE_AI_DATE);
     assert.equal(blockedEv.decision, 'reject');
     assert.ok(blockedEv.reasons.some((r) => r.includes('休息')), `原因應提到休息：${blockedEv.reasons}`);
@@ -267,7 +278,9 @@ test('交易疲勞：連續提議門檻上升、5 次被拒後暫停 7 天、隨
 
 test('還價合理性：還價差距比原報價小（至少縮小一半）、且還價合法', () => {
   const { league } = buildTwoTeamLeague();
-  const p = proposal({ fromPlayers: ['T1-p2'], toPlayers: ['T2-p4', 'T2-p5'] });
+  // 階段 10 重校包裹（同盈餘門檻測試）：81 換 76＋75，盈餘 +2.2%、中立 −4.9%，
+  // 落在還價區間；原 78＋76 包裹盈餘 −18.4% 已被中立護欄直接拒絕、無還價可測。
+  const p = proposal({ fromPlayers: ['T1-p2'], toPlayers: ['T2-p5', 'T2-p6'] });
   const before = surplusForProposal(league, p, 'T2', TRADE_AI_DATE);
   const ev = evaluateOffer(league, p, TRADE_AI_DATE);
   assert.equal(ev.decision, 'counter');
@@ -297,7 +310,7 @@ test('拒絕原因為文字且不含數字：多種拒絕情境皆然', () => {
   const cases: TP[] = [
     proposal({ fromPlayers: ['T1-p2', 'T1-p3', 'T1-p4'], toPlayers: ['T2-p0'] }), // 核心＋價值差
     proposal({ fromPlayers: ['T1-p14'], toPlayers: ['T2-p2'] }), // 價值差太大
-    proposal({ fromPlayers: ['T1-p2'], toPlayers: ['T2-p4', 'T2-p5'] }), // 還價
+    proposal({ fromPlayers: ['T1-p2'], toPlayers: ['T2-p5', 'T2-p6'] }), // 還價（階段 10 重校包裹，盈餘 +2.2%）
     proposal({ fromPlayers: ['T1-p0'], toPlayers: ['T2-p0'] }), // 雙方核心互換（不合法薪資也可能）
     proposal({ fromPlayers: ['T1-p99'], toPlayers: ['T2-p2'] }), // 不存在的球員
   ];

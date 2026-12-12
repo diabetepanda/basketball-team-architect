@@ -328,7 +328,7 @@ export interface Team {
    * amount = 當季認列金額（USD），seasonsRemaining = 含當季的剩餘認列年數。 */
   deadMoney?: Array<{ playerId: string; amount: number; seasonsRemaining: number }>;
   /** 本季已使用的中產類例外（每季換季時重置）；capSpace／minimum／Bird 不列入（不限次數） */
-  exceptionsUsed?: Partial<Record<'fullMLE' | 'taxpayerMLE' | 'room', boolean>>;
+  exceptionsUsed?: Partial<Record<'fullMLE' | 'taxpayerMLE' | 'room' | 'capSpace', boolean>>;
   /** 連續超過奢侈稅線的季數；≥3 季即為重複納稅隊（見 salary.ts isRepeaterTeam） */
   repeaterTaxYears?: number;
   /** 最低薪資線差額補發（階段 4b，見 offseason.distributeShortfall）：
@@ -1250,6 +1250,9 @@ export interface League {
   seed: number; /** 可設種子的亂數（階段 2 以後用） */
   createdAt: string; updatedAt: string;
   version: number; /** 存檔格式版本，升級時用 */
+  /** 階段 10 存檔版本號（serializeLeague 寫入；無此欄位＝階段 9B 以前
+   * 的 v1 格式，deserializeLeague 遷移至 CURRENT_SAVE_VERSION）。 */
+  saveVersion?: number;
   /** 階段 5 交易疲勞（見 src/lib/tradeAi.ts）：每對球隊的提議歷史，純資料、可序列化進存檔 */
   tradeFatigue?: TradeFatigueRecord[];
   /** 階段 5 AI 主動向玩家提案的紀錄（見 src/lib/tradeAi.ts）：控管每隊每季／全聯盟每月頻率 */
