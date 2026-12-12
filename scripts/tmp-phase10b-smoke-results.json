@@ -1,0 +1,765 @@
+{
+  "generatedAt": "2026-12-12T07:25:25.861Z",
+  "methodology": "guided 連跑同 phase9d 口徑擴至 30 季：背景模擬 2026-27（種子 1）→ 每季 12 關全部交給 AI → 開季快照 → runFullSeason（種子＝季序 2..30、AI 提案一律拒絕）→ startGuidedOffseason；核心觀察＝開季 AI 隊 Overall ≥85 且合約剩 1 年；低順位翻身＝draftYear 屆 31 順位後或落選者，5 年後開季 Overall ≥75/≥78 比例（分母＝該屆開季量測到的人數）；1v8＝首輪第 1 種子系列賽勝率（背景季未量測）",
+  "seasons": 2,
+  "rows": [
+    {
+      "season": 2026,
+      "openingSeason": 2027,
+      "seed": 1,
+      "champion": "TOR",
+      "opening": {
+        "diagnostics": {
+          "payrollDistPctCap": {
+            "min": 97.5,
+            "p25": 104.5,
+            "median": 122.7,
+            "p75": 134.3,
+            "max": 152.2,
+            "mean": 121,
+            "teamsOverCap": 26,
+            "teamsBelowFloor": 0
+          },
+          "byPhase": {
+            "contender": {
+              "teams": 7,
+              "overTaxTeams": 7,
+              "payrollMedianPctCap": 131.6,
+              "payrollMeanPctCap": 135.4
+            },
+            "competitive": {
+              "teams": 15,
+              "overTaxTeams": 9,
+              "payrollMedianPctCap": 122.7,
+              "payrollMeanPctCap": 124.2
+            },
+            "rebuilding": {
+              "teams": 8,
+              "overTaxTeams": 0,
+              "payrollMedianPctCap": 103,
+              "payrollMeanPctCap": 102.5
+            }
+          },
+          "salaryByBand": {
+            "90+": {
+              "n": 24,
+              "actualPerTeamPctCap": 22.7,
+              "expectedPerTeamPctCap": 22,
+              "actualVsExpected": 1.033
+            },
+            "85-89": {
+              "n": 39,
+              "actualPerTeamPctCap": 25.3,
+              "expectedPerTeamPctCap": 27.3,
+              "actualVsExpected": 0.927
+            },
+            "81-84": {
+              "n": 63,
+              "actualPerTeamPctCap": 24.9,
+              "expectedPerTeamPctCap": 28.1,
+              "actualVsExpected": 0.888
+            },
+            "78-80": {
+              "n": 81,
+              "actualPerTeamPctCap": 20.3,
+              "expectedPerTeamPctCap": 18,
+              "actualVsExpected": 1.127
+            },
+            "75-77": {
+              "n": 117,
+              "actualPerTeamPctCap": 14.1,
+              "expectedPerTeamPctCap": 16,
+              "actualVsExpected": 0.884
+            },
+            "72-74": {
+              "n": 72,
+              "actualPerTeamPctCap": 5.6,
+              "expectedPerTeamPctCap": 6.2,
+              "actualVsExpected": 0.898
+            },
+            "<72": {
+              "n": 54,
+              "actualPerTeamPctCap": 3.5,
+              "expectedPerTeamPctCap": 3.4,
+              "actualVsExpected": 1.022
+            }
+          },
+          "expiry": {
+            "1": {
+              "n": 25,
+              "n85Plus": 3,
+              "salarySharePct": 7.5
+            },
+            "2": {
+              "n": 244,
+              "n85Plus": 25,
+              "salarySharePct": 41
+            },
+            "3": {
+              "n": 127,
+              "n85Plus": 18,
+              "salarySharePct": 35.4
+            },
+            "4": {
+              "n": 47,
+              "n85Plus": 12,
+              "salarySharePct": 12.6
+            },
+            "5+": {
+              "n": 7,
+              "n85Plus": 5,
+              "salarySharePct": 3.5
+            }
+          },
+          "actualSalaryPerTeamPctCap": 116.5,
+          "expectedSalaryPerTeamPctCap": 121,
+          "actualVsExpected": 0.963
+        },
+        "n": 450,
+        "mean": 78,
+        "n85Plus": 63,
+        "n90Plus": 24,
+        "overTaxTeams": 16,
+        "payrollMedianPctCap": 122.7,
+        "payrollMeanPctCap": 121,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 44,
+          "mean": 71.2,
+          "n85": 0,
+          "n90": 0
+        },
+        "real": {
+          "n": 406,
+          "mean": 78.8,
+          "n85": 63,
+          "n90": 24
+        },
+        "ageBands": {
+          "u24": {
+            "n": 164,
+            "mean": 76.6,
+            "n85": 17
+          },
+          "a25_29": {
+            "n": 176,
+            "mean": 79.1,
+            "n85": 27
+          },
+          "a30_34": {
+            "n": 86,
+            "mean": 78.4,
+            "n85": 15
+          },
+          "a35p": {
+            "n": 24,
+            "mean": 78.6,
+            "n85": 4
+          }
+        },
+        "freeAgentPool": 66,
+        "totalPlayers": 516
+      },
+      "overTaxTeams": 16,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 6.1,
+      "seasonSeconds": null,
+      "demandsThisSeason": null,
+      "coreWatchCount": 2,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 2,
+      "coreDetail": [
+        {
+          "playerId": "MIL-tyler-herro",
+          "name": "泰勒·赫洛",
+          "teamId": "MIL",
+          "overall": 85,
+          "age": 26,
+          "phase": null,
+          "morale": null,
+          "outcome": "retained",
+          "nowTeamId": "MIL",
+          "reason": null
+        },
+        {
+          "playerId": "GSW-jimmy-butler",
+          "name": "吉米·巴特勒",
+          "teamId": "GSW",
+          "overall": 85,
+          "age": 37,
+          "phase": null,
+          "morale": null,
+          "outcome": "retained",
+          "nowTeamId": "GSW",
+          "reason": null
+        }
+      ],
+      "sellCoreThisSeason": [],
+      "firstRound1v8": [],
+      "saveMB": 2.39,
+      "saveComponents": null,
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 12,
+        "fullMLE": 7,
+        "taxpayerMLE": 11,
+        "room": 3
+      },
+      "heldFuturePicks": 416,
+      "userFuturePicks": 9,
+      "faSigned": 194,
+      "qoReSign": 71,
+      "draftTradeOffers": 1,
+      "retired": 7
+    },
+    {
+      "season": 2027,
+      "openingSeason": 2028,
+      "seed": 2,
+      "champion": "LAL",
+      "opening": {
+        "diagnostics": {
+          "payrollDistPctCap": {
+            "min": 95,
+            "p25": 111.6,
+            "median": 125.6,
+            "p75": 133.2,
+            "max": 166.3,
+            "mean": 123.3,
+            "teamsOverCap": 26,
+            "teamsBelowFloor": 0
+          },
+          "byPhase": {
+            "contender": {
+              "teams": 7,
+              "overTaxTeams": 5,
+              "payrollMedianPctCap": 130.4,
+              "payrollMeanPctCap": 131.9
+            },
+            "competitive": {
+              "teams": 14,
+              "overTaxTeams": 9,
+              "payrollMedianPctCap": 126.2,
+              "payrollMeanPctCap": 127
+            },
+            "rebuilding": {
+              "teams": 9,
+              "overTaxTeams": 3,
+              "payrollMedianPctCap": 102.1,
+              "payrollMeanPctCap": 110.9
+            }
+          },
+          "salaryByBand": {
+            "90+": {
+              "n": 26,
+              "actualPerTeamPctCap": 22.8,
+              "expectedPerTeamPctCap": 23.7,
+              "actualVsExpected": 0.962
+            },
+            "85-89": {
+              "n": 47,
+              "actualPerTeamPctCap": 28.3,
+              "expectedPerTeamPctCap": 32.2,
+              "actualVsExpected": 0.878
+            },
+            "81-84": {
+              "n": 65,
+              "actualPerTeamPctCap": 23.2,
+              "expectedPerTeamPctCap": 27.2,
+              "actualVsExpected": 0.852
+            },
+            "78-80": {
+              "n": 91,
+              "actualPerTeamPctCap": 19,
+              "expectedPerTeamPctCap": 19.9,
+              "actualVsExpected": 0.957
+            },
+            "75-77": {
+              "n": 104,
+              "actualPerTeamPctCap": 11.6,
+              "expectedPerTeamPctCap": 14.3,
+              "actualVsExpected": 0.811
+            },
+            "72-74": {
+              "n": 63,
+              "actualPerTeamPctCap": 5.2,
+              "expectedPerTeamPctCap": 5.3,
+              "actualVsExpected": 0.972
+            },
+            "<72": {
+              "n": 54,
+              "actualPerTeamPctCap": 4,
+              "expectedPerTeamPctCap": 3.4,
+              "actualVsExpected": 1.169
+            }
+          },
+          "expiry": {
+            "1": {
+              "n": 21,
+              "n85Plus": 4,
+              "salarySharePct": 6.1
+            },
+            "2": {
+              "n": 297,
+              "n85Plus": 36,
+              "salarySharePct": 53.7
+            },
+            "3": {
+              "n": 83,
+              "n85Plus": 13,
+              "salarySharePct": 24.4
+            },
+            "4": {
+              "n": 49,
+              "n85Plus": 20,
+              "salarySharePct": 15.8
+            },
+            "5+": {
+              "n": 0,
+              "n85Plus": 0,
+              "salarySharePct": 0
+            }
+          },
+          "actualSalaryPerTeamPctCap": 114.1,
+          "expectedSalaryPerTeamPctCap": 126.1,
+          "actualVsExpected": 0.905
+        },
+        "n": 450,
+        "mean": 78.3,
+        "n85Plus": 73,
+        "n90Plus": 26,
+        "overTaxTeams": 17,
+        "payrollMedianPctCap": 125.6,
+        "payrollMeanPctCap": 123.3,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 67,
+          "mean": 72.4,
+          "n85": 0,
+          "n90": 0
+        },
+        "real": {
+          "n": 383,
+          "mean": 79.4,
+          "n85": 73,
+          "n90": 26
+        },
+        "ageBands": {
+          "u24": {
+            "n": 158,
+            "mean": 77.1,
+            "n85": 20
+          },
+          "a25_29": {
+            "n": 166,
+            "mean": 79.6,
+            "n85": 31
+          },
+          "a30_34": {
+            "n": 101,
+            "mean": 78.8,
+            "n85": 19
+          },
+          "a35p": {
+            "n": 25,
+            "mean": 75.8,
+            "n85": 3
+          }
+        },
+        "freeAgentPool": 97,
+        "totalPlayers": 547
+      },
+      "overTaxTeams": 17,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 10.9,
+      "seasonSeconds": 29.9,
+      "demandsThisSeason": 0,
+      "coreWatchCount": 3,
+      "coreLetGoCount": 1,
+      "coreSoldCount": 1,
+      "coreRetainedCount": 1,
+      "coreDetail": [
+        {
+          "playerId": "BKN-michael-porter-jr",
+          "name": "小麥可·波特",
+          "teamId": "BKN",
+          "overall": 85,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 65,
+          "outcome": "retained",
+          "nowTeamId": "BKN",
+          "reason": null
+        },
+        {
+          "playerId": "IND-pascal-siakam",
+          "name": "帕斯卡·席亞康",
+          "teamId": "IND",
+          "overall": 87,
+          "age": 33,
+          "phase": "rebuilding",
+          "morale": 54,
+          "outcome": "freeDeparture",
+          "nowTeamId": "GSW",
+          "reason": "重建隊時間線不合（34 歲核心與重建期錯位）；重建隊不留高齡核心大約；球員士氣低（42），留隊意願低"
+        },
+        {
+          "playerId": "MEM-ty-jerome",
+          "name": "泰·傑洛姆",
+          "teamId": "MEM",
+          "overall": 86,
+          "age": 30,
+          "phase": "rebuilding",
+          "morale": 35,
+          "outcome": "sold",
+          "nowTeamId": "TOR",
+          "reason": null
+        }
+      ],
+      "sellCoreThisSeason": [
+        {
+          "playerId": "MEM-ty-jerome",
+          "teamId": "MEM",
+          "date": "2028-01-01",
+          "detail": "賣至 TOR，換回 Allen Graves、Jakob Poeltl＋選秀權 PICK-TOR-2028-R1"
+        }
+      ],
+      "firstRound1v8": [
+        {
+          "homeTeamId": "DET",
+          "awayTeamId": "CLE",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "winnerTeamId": "DET",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "ATL",
+          "awayTeamId": "MIA",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "ATL",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "PHI",
+          "awayTeamId": "CHA",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "PHI",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "BOS",
+          "awayTeamId": "MIL",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "BOS",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "UTA",
+          "awayTeamId": "SAC",
+          "homeSeed": 1,
+          "awaySeed": 10,
+          "winnerTeamId": "UTA",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "LAL",
+          "awayTeamId": "PHX",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "LAL",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "SAS",
+          "awayTeamId": "OKC",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "SAS",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "HOU",
+          "awayTeamId": "MIN",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "MIN",
+          "homeWins": 3,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        }
+      ],
+      "saveMB": 3.13,
+      "saveComponents": {
+        "players": 879,
+        "games": 369,
+        "transactions": 323,
+        "history": 310,
+        "contracts": 265,
+        "archivedGames": 194,
+        "picks": 121,
+        "guidedHistory": 114,
+        "seasonHistory": 111,
+        "playerMorale": 88,
+        "teams": 81,
+        "infoEvents": 77,
+        "guidedOffseason": 59,
+        "draftHistory": 56,
+        "growthReports": 49,
+        "staff": 46,
+        "draftState": 22,
+        "injuryNotices": 9,
+        "phase8PrevRosters": 9,
+        "decisionEvents": 5,
+        "coreExtensionLog": 4,
+        "teamChemistry": 3,
+        "staffMarket": 3,
+        "tradeFatigue": 3,
+        "expiredContracts": 2,
+        "draftLottery": 2,
+        "aiTradeProposalLog": 1,
+        "id": 0,
+        "name": 0,
+        "currentSeason": 0,
+        "season": 0,
+        "prospects": 0,
+        "userTeamId": 0,
+        "seed": 0,
+        "createdAt": 0,
+        "updatedAt": 0,
+        "version": 0,
+        "eventSettings": 0,
+        "leagueRecords": 0,
+        "minutesDemandWatch": 0,
+        "tradeDemands": 0,
+        "dynasty": 0,
+        "disabledPlayerExceptions": 0,
+        "retirementSettledSeason": 0,
+        "phase8StaffSeason": 0,
+        "staffRehireBlocks": 0,
+        "aiRenewedExpiredStaff": 0,
+        "draftClassMeta": 0,
+        "draftScoutState": 0,
+        "lotteryReveal": 0,
+        "scoutSnapshot": 0,
+        "archivedGamesSummary": 0,
+        "saveVersion": 0,
+        "saveChecksum": 0
+      },
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 10,
+        "fullMLE": 15,
+        "taxpayerMLE": 12,
+        "room": 2
+      },
+      "heldFuturePicks": 417,
+      "userFuturePicks": 9,
+      "faSigned": 229,
+      "qoReSign": 76,
+      "draftTradeOffers": 1,
+      "retired": 39
+    }
+  ],
+  "aggregate": {
+    "meanOvrPerSeason": [
+      78,
+      78.3
+    ],
+    "n85PlusPerSeason": [
+      63,
+      73
+    ],
+    "n90PlusPerSeason": [
+      24,
+      26
+    ],
+    "overTaxPerSeason": [
+      16,
+      17
+    ],
+    "avgOverTaxTeams": 16.5,
+    "overTaxFirst10Avg": 3.3,
+    "overTaxLast10Avg": 16.5,
+    "shortfallTotalUsd": 0,
+    "shortfallMaxUsd": 0,
+    "demandsPerSeason": [
+      null,
+      0
+    ],
+    "totalDemands": 0,
+    "coreWatchTotal": 5,
+    "coreLetGoTotal": 1,
+    "coreFreeDepartureRatePct": 20,
+    "coreSoldTotal": 1,
+    "sellCorePerSeason": [
+      0,
+      1
+    ],
+    "sellCoreTotal": 1,
+    "draftTradeOffersPerSeason": [
+      1,
+      1
+    ],
+    "draftTradeOffersTotal": 2,
+    "offseasonSecondsPerSeason": [
+      6.1,
+      10.9
+    ],
+    "avgOffseasonSeconds": 8.5,
+    "maxOffseasonSeconds": 10.9,
+    "seasonSecondsPerSeason": [
+      null,
+      29.9
+    ],
+    "saveMBPerSeason": [
+      {
+        "season": 2026,
+        "saveMB": 2.39
+      },
+      {
+        "season": 2027,
+        "saveMB": 3.13
+      }
+    ],
+    "saveMBSeason20": null,
+    "saveMBFinal": 3.13,
+    "totalViolations": 0,
+    "firstRound1v8": {
+      "series": 2,
+      "seed1Wins": 2,
+      "seed1WinPct": 100,
+      "note": "背景季 2026-27 未量測（createGuidedDynasty 內部），量測季數＝連跑季數−1"
+    },
+    "lowPickSteal": {
+      "denom": 0,
+      "ge75": 0,
+      "ge75Pct": 0,
+      "ge78": 0,
+      "ge78Pct": 0,
+      "ge85": 0,
+      "ge85Pct": 0,
+      "perCohort": []
+    },
+    "undraftedSteal": {
+      "denom": 0,
+      "ge75": 0,
+      "ge75Pct": 0,
+      "ge78": 0,
+      "ge78Pct": 0,
+      "ge85": 0,
+      "ge85Pct": 0,
+      "perCohort": []
+    },
+    "secondRoundSteal": {
+      "denom": 0,
+      "ge75": 0,
+      "ge75Pct": 0,
+      "ge78": 0,
+      "ge78Pct": 0,
+      "ge85": 0,
+      "ge85Pct": 0,
+      "perCohort": []
+    },
+    "chainHash": "7d268bb47ef537888fec1426ee56131a27bb46e2c0693dfbfa044ad6389fd21a"
+  },
+  "targets": [
+    {
+      "item": "平均 OVR 逐季 76.5–78",
+      "actual": "78–78.3",
+      "pass": false
+    },
+    {
+      "item": "85+ 逐季 50–75",
+      "actual": "63–73",
+      "pass": true
+    },
+    {
+      "item": "90+ 逐季 ≥10",
+      "actual": "24–26",
+      "pass": true
+    },
+    {
+      "item": "補發單季 ≤$5M",
+      "actual": "最高 $0.0M、合計 $0.0M",
+      "pass": true
+    },
+    {
+      "item": "超稅逐季大致 5–12 隊",
+      "actual": "16–17（均 16.5、前10均 3.3、後10均 16.5）",
+      "pass": false
+    },
+    {
+      "item": "核心自由離隊 10–20%",
+      "actual": "1/5（20%）",
+      "pass": true
+    },
+    {
+      "item": "重建賣到期核心每季數次",
+      "actual": "共 1 次、逐季 0/1",
+      "pass": false
+    },
+    {
+      "item": "要求交易每季 1–9 次",
+      "actual": "逐季 /0（首季背景未量測）",
+      "pass": false
+    },
+    {
+      "item": "選秀提案每季 0–3 且持續出現",
+      "actual": "逐季 1/1",
+      "pass": true
+    },
+    {
+      "item": "低順位（31+／落選）5 年後 ≥78 比例 5–15%",
+      "actual": "0/0（0%）；≥75 0%；落選 ≥75 0/0（0%）",
+      "pass": false
+    },
+    {
+      "item": "首輪 1v8 勝率 85–90%",
+      "actual": "2/2（100%）",
+      "pass": false
+    },
+    {
+      "item": "每休賽期 ≤10 秒",
+      "actual": "均 8.5、最高 10.9",
+      "pass": false
+    },
+    {
+      "item": "存檔第 20 季 ≤10MB、第 30 季 ≤15MB",
+      "actual": "第20季 null MB、末季 3.13 MB",
+      "pass": true
+    },
+    {
+      "item": "名單／薪資違規 0",
+      "actual": "0 項",
+      "pass": true
+    }
+  ],
+  "totalSeconds": 60
+}

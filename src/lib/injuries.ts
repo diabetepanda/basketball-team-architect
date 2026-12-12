@@ -20,6 +20,7 @@
  *   派生獨立亂數流，不動主模擬亂數流，見該檔說明）。
  */
 import { BALANCE } from '../config.ts';
+import { teamNameZh } from './displayText.ts';
 import type {
   DisabledPlayerException,
   Game,
@@ -531,14 +532,14 @@ export function applyGameInjuries(
       userTeamInjuries.push(gi);
     } else if (gi.injury.severity !== 'minor') {
       const expected = gi.injury.expectedReturnOn ?? '整季報銷';
-      const title = `${player.name} ${gi.injury.injuryName}（${severityZh(gi.injury.severity)}）`;
+      const title = `${player.nameZh ?? player.name} ${gi.injury.injuryName}（${severityZh(gi.injury.severity)}）`;
       league.history.push({
         id: `hist-${league.currentSeason}-inj-${league.history.length + 1}`,
         season: league.currentSeason,
         date,
         kind: 'injury',
         title,
-        detail: `${player.name}（${player.teamId ?? ''}）${gi.injury.injuryName}，預計 ${expected} 復出`,
+        detail: `${player.nameZh ?? player.name}（${teamNameZh(league, player.teamId)}）${gi.injury.injuryName}，預計 ${expected} 復出`,
         teamId: player.teamId,
         playerId: player.id,
       } as HistoryRecord);
@@ -686,7 +687,7 @@ export function applyDisabledPlayerException(
   const player = findPlayer(league, playerId);
   if (!player) return { ok: false, violations: [`找不到球員 ${playerId}`] };
   if (player.teamId !== teamId) {
-    return { ok: false, violations: [`${player.name} 不在 ${teamId} 隊上，不能由 ${teamId} 申請傷病特例`] };
+    return { ok: false, violations: [`${player.nameZh ?? player.name} 不在${teamNameZh(league, teamId)}隊上，不能由該隊申請傷病特例`] };
   }
   const injury = player.injury;
   if (!injury) {

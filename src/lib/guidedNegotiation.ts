@@ -382,7 +382,7 @@ function signNegotiated(
     type: 'extension',
     teamIds: [team.id],
     playerIds: [player.id],
-    description: `${team.id} 與 ${displayName(player)}${session.kind === 'earlyExtension' ? '提前續約' : '續約'} ${terms.years} 年、均薪 $${avg.toLocaleString('en-US')}`,
+    description: `${team.nameZh}與 ${displayName(player)}${session.kind === 'earlyExtension' ? '提前續約' : '續約'} ${terms.years} 年、均薪 $${avg.toLocaleString('en-US')}`,
     date,
   });
   session.status = 'signed';
@@ -408,9 +408,9 @@ export function submitGuidedNegotiationOffer(
 ): SubmitNegotiationResult {
   const g = requireGuidedState(league);
   const session = g.negotiationSessions[sessionId];
-  if (!session) return { ok: false, violations: [`找不到談判 session ${sessionId}`], detail: '' };
+  if (!session) return { ok: false, violations: ['找不到這次談判'], detail: '' };
   if (session.status !== 'open' && session.status !== 'countered') {
-    return { ok: false, violations: [`談判已結束（狀態 ${session.status}）`], detail: '' };
+    return { ok: false, violations: ['談判已結束'], detail: '' };
   }
   if (session.roundsLeft <= 0) {
     return { ok: false, violations: ['出價次數已用完，請接受還價或結束談判'], detail: '' };
@@ -562,7 +562,7 @@ export function endGuidedNegotiation(
 ): SubmitNegotiationResult {
   const g = requireGuidedState(league);
   const session = g.negotiationSessions[sessionId];
-  if (!session) return { ok: false, violations: [`找不到談判 session ${sessionId}`], detail: '' };
+  if (!session) return { ok: false, violations: ['找不到這次談判'], detail: '' };
   if (session.status === 'signed' || session.status === 'accepted') {
     return { ok: false, violations: ['談判已達成協議，不能結束'], detail: '' };
   }

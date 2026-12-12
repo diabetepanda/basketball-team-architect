@@ -57,7 +57,7 @@ export const BALANCE = {
     // \$1,345M（63→64 隊次，幾乎不變），且薪資中位數 10 年只 ＋6%（原 ＋37%）；
     // 探針證實短缺是人才通縮（期望薪資總量佔帽比由 33 倍跌至 18 倍），不是錨錯，
     // 故錨改回 +7%，改修人才管線（選秀上限＋2／新秀均值＋1／年輕成長加速）。
-    capGrowth: 0.07,
+    capGrowth: 0.075, // 階段 10b：0.07→0.075（第二輪 0.08 實測中段超稅跌至 1–5 隊、過度稀釋後段薪資，回收一半）（估算；CBA 平滑上限 10%。既有合約名目固定、加薪上限 5%，帽速提高使前期真實合約佔帽比逐年稀釋；新約以佔帽比定價不受名目影響）
     capGrowthMax: 0.10,
     // 最低薪資線 = 薪資帽 × 90%
     minTeamSalaryPct: 0.90,
@@ -158,13 +158,13 @@ export const BALANCE = {
     // 是 4b 殘留的兩個紅旗（見 phase4-design.md §12.4）。基礎 × 年齡係數後
     // 再夾在 [賽季底薪，頂薪] 之間；年輕球星的頂薪夾取由 maxSalary 處理。
     expectedSalaryCapPctByOverall: [
-      { minOverall: 93, pct: 0.304 },
-      { minOverall: 90, pct: 0.29 }, // 階段 10：0.30→0.29（早期超稅 16–20 隊）
-      { minOverall: 87, pct: 0.24 }, // 階段 10：0.251→0.24
-      { minOverall: 84, pct: 0.178 }, // 階段 10：0.186→0.178
-      { minOverall: 81, pct: 0.122 },
-      { minOverall: 78, pct: 0.068 }, // 階段 10：0.058→0.064（後段薪資中位僅約 100% 帽、超稅 3–7 隊）
-      { minOverall: 75, pct: 0.041 }, // 階段 10：0.033→0.038
+      { minOverall: 93, pct: 0.29 }, // 階段 10b：0.304→0.29（前期 90+ 人數約後段兩倍，頂帶定價前期加權）
+      { minOverall: 90, pct: 0.275 }, // 階段 10：0.30→0.29；階段 10b：0.29→0.275
+      { minOverall: 87, pct: 0.218 }, // 階段 10：0.251→0.24；階段 10b：0.24→0.218（前期超稅小修，見 phase10-design.md §六）
+      { minOverall: 84, pct: 0.161 }, // 階段 10：0.186→0.178；階段 10b：0.178→0.161
+      { minOverall: 81, pct: 0.11 }, // 階段 10b：0.122→0.11
+      { minOverall: 78, pct: 0.0655 }, // 階段 10：0.058→0.068（後段薪資中位僅約 100% 帽）；階段 10b：0.068→0.0655（半回退；全回退 0.063 使中段超稅過低、全回復使前期過高，實測見設計文件）
+      { minOverall: 75, pct: 0.0395 }, // 階段 10：0.033→0.041；階段 10b：0.041→0.0395（半回退）
       { minOverall: 72, pct: 0.025 }, // 階段 10：0.019→0.023
       { minOverall: 69, pct: 0.017 },
       { minOverall: 66, pct: 0.013 },
@@ -178,9 +178,9 @@ export const BALANCE = {
     // 角色球員才明顯縮水（75–77 帶 33 歲以上中位僅為 28–32 歲的 0.39）。
     ageFactorYoung: [1.1, 1.05, 1.0], // ≤24／25–27／28–30
     ageFactorOld: {
-      star90: [0.98, 0.97, 0.95], // OVR ≥90
-      star85: [0.95, 0.9, 0.85], // OVR 85–89
-      mid80: [0.92, 0.85, 0.75], // OVR 80–84
+      star90: [0.96, 0.94, 0.9], // OVR ≥90（階段 10b：老將球星幾乎不降薪使真實 cohort 巔峰期續約價居高，[0.98,0.97,0.95]→此）
+      star85: [0.92, 0.86, 0.8], // OVR 85–89（階段 10b：[0.95,0.9,0.85]→此）
+      mid80: [0.89, 0.81, 0.7], // OVR 80–84（階段 10b：[0.92,0.85,0.75]→此）
       role: [0.9, 0.78, 0.65], // OVR <80（沿用舊版）
     },
     // 自由球員市場「底線溢價」（見 offseason.aiTeamsMakeOffers，階段 4c，階段 6b
@@ -1964,14 +1964,14 @@ export const BALANCE = {
       /** 自由球員出價積極度：首年出價目標＝要價×offerAskingMult（有空間時；
        * 仍受下方期望薪資上限與頂薪、可用空間夾取）。爭冠願意小幅溢價搶人，
        * 重建不溢價（清空間優先）；底線溢價路徑（守最低薪資線）不受此乘數影響。 */
-      offerAskingMultByPhase: { contender: 1.04, competitive: 1.04, rebuilding: 0.98 } as Record<string, number>, // 階段 10：競爭 1.02→1.04、重建 0.93→0.98（後段出價太保守、薪資總量追不上稅線）
+      offerAskingMultByPhase: { contender: 1.01, competitive: 1.02, rebuilding: 0.96 } as Record<string, number>, // 階段 10：競爭 1.02→1.04、重建 0.93→0.98；階段 10b：爭冠 1.04→1.01、競爭 1.04→1.02、重建 0.98→0.96（前期競爭隊 14–15 隊、約 9 隊超稅，出價溢價推高薪資中位）
       offerAskingMultByPersonality: {
         conservative: 0.98, aggressive: 1.03, youthFirst: 1.0, veteranFirst: 1.0, balanced: 1.0,
       } as Record<string, number>,
       /** 出價上限（防爛合約）：首年不得超過期望薪資×maxOfferVsExpected
        * （底線溢價 1 年約除外，見 offseason 說明；Bird 續約按要價、要價本身
        * 已由 extensionDemand 夾在頂薪內）。個性再微調 ±personalityOfferCapAdj。 */
-      maxOfferVsExpectedByPhase: { contender: 1.15, competitive: 1.12, rebuilding: 1.05 } as Record<string, number>, // 階段 10：競爭 1.10→1.12、重建 0.99→1.05
+      maxOfferVsExpectedByPhase: { contender: 1.11, competitive: 1.07, rebuilding: 1.02 } as Record<string, number>, // 階段 10：競爭 1.10→1.12、重建 0.99→1.05；階段 10b：爭冠 1.15→1.11、競爭 1.12→1.07、重建 1.05→1.02
       personalityOfferCapAdj: {
         conservative: -0.02, aggressive: 0.02, youthFirst: 0, veteranFirst: 0, balanced: 0,
       } as Record<string, number>,
@@ -1991,7 +1991,7 @@ export const BALANCE = {
        * 且爭冠／競爭 85+ 核心不受此門檻擋下（核心保留優先，見設計文件 §10）。
        * 階段 9 首版紀錄：定位門檻 10／稅線 83 時超稅均 11.1 隊但後期掉到
        * 2 隊（薪資佔帽比下滑，見 §10.1 診斷）。 */
-      taxRenewalMinOverallByPhase: { contender: 80, competitive: 81, rebuilding: 85 } as Record<string, number>, // 階段 10：81/83/87→80/81/85（後段超稅僅 3–7 隊，中段核心留隊拉高薪資）
+      taxRenewalMinOverallByPhase: { contender: 84, competitive: 85, rebuilding: 87 } as Record<string, number>, // 階段 10：81/83/87→80/81/85；階段 10b：80/81/85→84/85/87（第一輪 83/84/86 實測不足，再上調）（超稅隊前期 16–22 隊、後段 5–7 隊，此門檻天然前期加權：超稅隊不再以 Bird 留 80–83 中段，薪資轉移至有空間隊／中產上限）
       /** 休賽期出價目標排序的位置缺口加權（Overall 點數）：該位置前二平均
        * Overall 查表（與 valuation.needByTop2Avg 同區間精神，幅度較小）。
        * 只改「先對誰出價」的順序，不改出價金額。 */
@@ -2047,7 +2047,7 @@ export const BALANCE = {
         rebuildingAge31: 0.18, // 接手查核：0.14→0.18
         rebuildingAge34: 0.15,
         age35: 0.12,
-        overTaxAge32: 0.10,
+        overTaxAge32: 0.16, // 階段 10b：0.10→0.16（超稅老核心放走機率，前期超稅隊多）
         lowMorale: 0.08, // 士氣 < lowMoraleThreshold
         lowMoraleThreshold: 50,
         tradeDemand: 0.20,

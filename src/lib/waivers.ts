@@ -18,6 +18,7 @@
  * - 讓渡狀態存在模組層 WeakMap，不進 league 存檔。
  */
 import { BALANCE } from '../config.ts';
+import { teamNameZh } from './displayText.ts';
 import type { Contract, League, Player, Team } from '../types.ts';
 import { createRng, hashSeed } from './rng.ts';
 import type { Rng } from './rng.ts';
@@ -328,7 +329,7 @@ export function waivePlayer(
   opts: { stretch?: boolean; viaWaivers?: boolean; date?: string; rng?: Rng } = {},
 ): WaiveResult {
   const player = findPlayer(league, playerId);
-  if (!player) return { ok: false, violations: [`找不到球員 ${playerId}`], deadMoneyTotal: 0, deadMoneyPerYear: 0, deadMoneySeasons: 0, viaWaivers: false };
+  if (!player) return { ok: false, violations: ['找不到這位球員'], deadMoneyTotal: 0, deadMoneyPerYear: 0, deadMoneySeasons: 0, viaWaivers: false };
   if (!player.teamId) {
     return { ok: false, violations: [`${displayName(player)}目前沒有球隊，不能裁員`], deadMoneyTotal: 0, deadMoneyPerYear: 0, deadMoneySeasons: 0, viaWaivers: false };
   }
@@ -406,7 +407,7 @@ export function waivePlayer(
     // totalDeadMoney。舊版只寫總額（Grimes 案 $60M），與薪資表當年 $15M
     // 口徑不同、看似打架；現 Grimes 案為「死錢 $14,651,163／年，共 3 年，
     // 剩餘總額 $43,953,489」。
-    description: `${teamId} 裁掉 ${displayName(player)}（死錢 $${deadMoneyPerYear.toLocaleString('en-US')}／年，共 ${deadMoneySeasons} 年，剩餘總額 $${deadMoneyTotal.toLocaleString('en-US')}${opts.stretch ? '，Stretch 攤提' : ''}${viaWaivers ? '，進入讓渡名單' : ''}）`,
+    description: `${teamNameZh(league, teamId)}裁掉 ${displayName(player)}（死錢 $${deadMoneyPerYear.toLocaleString('en-US')}／年，共 ${deadMoneySeasons} 年，剩餘總額 $${deadMoneyTotal.toLocaleString('en-US')}${opts.stretch ? '，Stretch 攤提' : ''}${viaWaivers ? '，進入讓渡名單' : ''}）`,
     date,
     annualDeadMoney: deadMoneyPerYear,
     totalDeadMoney: deadMoneyTotal,
@@ -547,7 +548,7 @@ export function buyoutPlayer(
 ): BuyoutResult {
   const player = findPlayer(league, playerId);
   if (!player) {
-    return { ok: false, violations: [`找不到球員 ${playerId}`], accepted: false, buyoutAmount: 0, savedAmount: 0, reason: '' };
+    return { ok: false, violations: ['找不到這位球員'], accepted: false, buyoutAmount: 0, savedAmount: 0, reason: '' };
   }
   if (!player.teamId) {
     return { ok: false, violations: [`${displayName(player)}目前沒有球隊，不能買斷`], accepted: false, buyoutAmount: 0, savedAmount: 0, reason: '' };
@@ -588,7 +589,7 @@ export function buyoutPlayer(
     type: 'buyout',
     teamIds: [teamId],
     playerIds: [playerId],
-    description: `${teamId} 以 $${buyoutAmount.toLocaleString('en-US')} 買斷 ${displayName(player)}（原剩餘保障薪資 $${remaining.toLocaleString('en-US')}，省下 $${savedAmount.toLocaleString('en-US')}；死錢 $${deadMoneyPerYear.toLocaleString('en-US')}／年，共 ${yearsRemaining} 年）`,
+    description: `${teamNameZh(league, teamId)}以 $${buyoutAmount.toLocaleString('en-US')} 買斷 ${displayName(player)}（原剩餘保障薪資 $${remaining.toLocaleString('en-US')}，省下 $${savedAmount.toLocaleString('en-US')}；死錢 $${deadMoneyPerYear.toLocaleString('en-US')}／年，共 ${yearsRemaining} 年）`,
     date,
     annualDeadMoney: deadMoneyPerYear,
     totalDeadMoney: buyoutAmount,
@@ -717,7 +718,7 @@ export function claimOffWaivers(
     type: 'signing',
     teamIds: [claimingTeamId],
     playerIds: [playerId],
-    description: `${claimingTeamId} 從讓渡名單認領 ${displayName(player)}（承接合約，首年 $${entry.contractSnapshot.annualSalaries[0].toLocaleString('en-US')}，以${exception === 'minimum' ? '底薪例外' : '薪資空間'}吸收）`,
+    description: `${teamNameZh(league, claimingTeamId)}從讓渡名單認領 ${displayName(player)}（承接合約，首年 $${entry.contractSnapshot.annualSalaries[0].toLocaleString('en-US')}，以${exception === 'minimum' ? '底薪例外' : '薪資空間'}吸收）`,
     date,
   });
   return { ok: true, violations: [], contract };
@@ -832,7 +833,7 @@ export function resolveWaivers(
       date,
       kind: 'milestone',
       title: `${displayName(player)}讓渡期滿，無人認領，成為自由球員`,
-      detail: `原球隊 ${entry.waivedByTeamId} 於 ${entry.waivedOn} 裁掉，${WAIVER_PERIOD_DAYS} 天讓渡期滿無人認領`,
+      detail: `原球隊${teamNameZh(league, entry.waivedByTeamId)}於 ${entry.waivedOn} 裁掉，${WAIVER_PERIOD_DAYS} 天讓渡期滿無人認領`,
       teamId: entry.waivedByTeamId,
       playerId,
     });

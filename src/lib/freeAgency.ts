@@ -27,6 +27,7 @@
  *   與 seasonFlow.ts 的季後賽進行中狀態同樣的已知限制。
  */
 import { BALANCE } from '../config.ts';
+import { teamNameZh } from './displayText.ts';
 import type { Contract, League, Player, SerializedFreeAgencyState, Team } from '../types.ts';
 import type { Rng } from './rng.ts';
 import {
@@ -679,7 +680,7 @@ export function submitOffer(
     return {
       ok: false,
       violations: [
-        `${displayName(player)}在 ${block.waivedOn} 被 ${offer.teamId} 裁掉，30 天內（至 ${block.blockedUntil}）不得與原球隊簽約`,
+        `${displayName(player)}在 ${block.waivedOn} 被${teamNameZh(league, offer.teamId)}裁掉，30 天內（至 ${block.blockedUntil}）不得與原球隊簽約`,
       ],
     };
   }
@@ -697,7 +698,7 @@ export function submitOffer(
     return {
       ok: false,
       violations: [
-        `${displayName(player)}已有 ${rfa.offerSheet.teamId} 的報價單待決定，請先以配對流程決定是否配對（配對即以相同條件簽回），不得直接報價`,
+        `${displayName(player)}已有${teamNameZh(league, rfa.offerSheet.teamId)}的報價單待決定，請先以配對流程決定是否配對（配對即以相同條件簽回），不得直接報價`,
       ],
     };
   }
@@ -708,7 +709,7 @@ export function submitOffer(
       return {
         ok: false,
         violations: [
-          `${displayName(player)}已有 ${rfa.offerSheet.teamId} 的報價單待原球隊 ${rfa.originalTeamId} 決定（截止第 ${rfa.matchDeadlineDay} 天），請等該報價單有結果後再報價`,
+          `${displayName(player)}已有${teamNameZh(league, rfa.offerSheet.teamId)}的報價單待原球隊${teamNameZh(league, rfa.originalTeamId)}決定（截止第 ${rfa.matchDeadlineDay} 天），請等該報價單有結果後再報價`,
         ],
       };
     }
@@ -763,14 +764,14 @@ export function submitOffer(
   let dpeCtx: { id: string; amount: number } | undefined;
   if (offer.exception === 'dpe') {
     if (!offer.dpeId) {
-      return { ok: false, violations: ['用傷病特例（DPE）簽約須指定特例 id（offer.dpeId），未指定無法驗證'] };
+      return { ok: false, violations: ['用傷病特例簽約須先指定要使用哪一張特例，未指定無法驗證'] };
     }
     const dpe = findDpe(league, offer.dpeId);
     if (!dpe) {
       return { ok: false, violations: [`找不到傷病特例 ${offer.dpeId}`] };
     }
     if (dpe.teamId !== offer.teamId) {
-      return { ok: false, violations: [`傷病特例 ${offer.dpeId} 屬於 ${dpe.teamId}，${offer.teamId} 不能使用`] };
+      return { ok: false, violations: [`這張傷病特例屬於${teamNameZh(league, dpe.teamId)}，${teamNameZh(league, offer.teamId)}不能使用`] };
     }
     if (dpe.used) {
       return { ok: false, violations: [`傷病特例 ${offer.dpeId} 已經使用過了，每筆特例只能用一次`] };
@@ -840,7 +841,7 @@ export function signPlayerFromOffer(
   // 故此處只擋 matched === null 的情形）。
   const rfa = state.rfa[playerId];
   if (rfa?.offerSheet && rfa.matched === null && offer.teamId === rfa.originalTeamId) {
-    return { ok: false, violations: [`${displayName(player)}已有 ${rfa.offerSheet.teamId} 的報價單待決定，請先以配對流程決定是否配對，不得直接成交`] };
+    return { ok: false, violations: [`${displayName(player)}已有${teamNameZh(league, rfa.offerSheet.teamId)}的報價單待決定，請先以配對流程決定是否配對，不得直接成交`] };
   }
 
   // 成交時重驗：cap hold（capSpace 例外；成交對象本人的 hold 除外）＋validateOffer＋名單上限
@@ -856,14 +857,14 @@ export function signPlayerFromOffer(
   let dpeCtx: { id: string; amount: number } | undefined;
   if (offer.exception === 'dpe') {
     if (!offer.dpeId) {
-      return { ok: false, violations: ['用傷病特例（DPE）簽約須指定特例 id（offer.dpeId），未指定無法驗證'] };
+      return { ok: false, violations: ['用傷病特例簽約須先指定要使用哪一張特例，未指定無法驗證'] };
     }
     const dpe = findDpe(league, offer.dpeId);
     if (!dpe) {
       return { ok: false, violations: [`找不到傷病特例 ${offer.dpeId}`] };
     }
     if (dpe.teamId !== offer.teamId) {
-      return { ok: false, violations: [`傷病特例 ${offer.dpeId} 屬於 ${dpe.teamId}，${offer.teamId} 不能使用`] };
+      return { ok: false, violations: [`這張傷病特例屬於${teamNameZh(league, dpe.teamId)}，${teamNameZh(league, offer.teamId)}不能使用`] };
     }
     if (dpe.used) {
       return { ok: false, violations: [`傷病特例 ${offer.dpeId} 已經使用過了，每筆特例只能用一次`] };
@@ -1006,7 +1007,7 @@ export function describeDecisionReason(
   if (accepted) {
     return {
       code: 'acceptedBestOffer',
-      text: `接受 ${teamId} 的報價（${DECISION_FACTOR_TEXT[topKey].accept}）`,
+      text: `接受${teamNameZh(league, teamId)}的報價（${DECISION_FACTOR_TEXT[topKey].accept}）`,
     };
   }
   return { code: 'belowThreshold', text: DECISION_FACTOR_TEXT[topKey].reject };

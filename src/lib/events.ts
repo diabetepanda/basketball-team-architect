@@ -33,6 +33,7 @@ import { salaryCapForSeason, taxLineForSeason, teamPayroll } from './salary.ts';
 import { chemistryOf, moraleOf } from './morale.ts';
 import { defaultRotation } from './rotation.ts';
 import { isAiPersonality, personalityForTeam, syncTeamPhases } from './aiBehavior.ts';
+import { sanitizePlayerText, teamNameZh } from './displayText.ts';
 
 const E = BALANCE.events;
 
@@ -166,8 +167,8 @@ export function queueAiTradeProposalDecision(
     season: input.season,
     teamId: input.toTeamId,
     playerId: input.proposal.toPlayers[0] ?? null,
-    title: `${from?.name ?? input.fromTeamId} 向你提出交易`,
-    detail: input.explanation,
+    title: `${from?.nameZh ?? teamNameZh(league, input.fromTeamId)}向你提出交易`,
+    detail: sanitizePlayerText(league, input.explanation),
     proposal: structuredClone(input.proposal),
     explanation: input.explanation,
     reasonDirection: input.reasonDirection,
@@ -195,7 +196,7 @@ export function queueInjuryDecision(league: League, input: InjuryDecisionInput):
     season: input.season,
     teamId: input.teamId,
     playerId: input.playerId,
-    title: `${player ? displayName(player) : input.playerId} 受傷（${severityZh}）`,
+    title: `${player ? displayName(player) : '未知球員'} 受傷（${severityZh}）`,
     detail: `${input.injuryName}，預估回歸日：${input.expectedReturnOn ?? '未定'}。`,
     injuryName: input.injuryName,
     severity: input.severity,
@@ -259,8 +260,8 @@ export function refreshDecisionEvents(league: League, date: string): DecisionEve
       season: demand.season,
       teamId: demand.teamId,
       playerId: demand.playerId,
-      title: `${player ? displayName(player) : demand.playerId} 要求交易`,
-      detail: demand.reason,
+      title: `${player ? displayName(player) : '未知球員'} 要求交易`,
+      detail: sanitizePlayerText(league, demand.reason),
     });
     if (league.decisionEvents!.length > before) created.push(ev);
   }
@@ -359,6 +360,24 @@ function isImportantMove(
  */
 export function syncInfoEventsFromLeague(league: League): number {
   ensureEventState(league);
+  // 最後小修：舊存檔已寫死的事件／歷史文字可能含獎項代碼、球員 id、球隊代碼，
+  // 同步前就地清洗成中文顯示名（冪等；新產生的文字在來源端已是中文）。
+  for (const ev of league.infoEvents ?? []) {
+    ev.title = sanitizePlayerText(league, ev.title);
+    ev.detail = sanitizePlayerText(league, ev.detail);
+  }
+  for (const ev of league.decisionEvents ?? []) {
+    ev.title = sanitizePlayerText(league, ev.title);
+    ev.detail = sanitizePlayerText(league, ev.detail);
+  }
+  for (const h of league.history ?? []) {
+    h.title = sanitizePlayerText(league, h.title);
+    h.detail = sanitizePlayerText(league, h.detail);
+  }
+  for (const txn of league.transactions ?? []) {
+    txn.description = sanitizePlayerText(league, txn.description);
+    if (txn.aiEvaluation) txn.aiEvaluation = sanitizePlayerText(league, txn.aiEvaluation);
+  }
   let created = 0;
   // 修正回合每日同步效能：sourceId 集合與球員／合約索引只建一次，
   // 避免每日掃描時逐筆線性查找（addInfoEvent 仍做最終去重）。
@@ -437,7 +456,7 @@ export function syncInfoEventsFromLeague(league: League): number {
       season: league.currentSeason,
       teamId: notice.teamId,
       playerId: notice.playerId,
-      title: `${player ? displayName(player) : notice.playerId} 重傷（${notice.injuryName}）`,
+      title: `${player ? displayName(player) : '未知球員'} 重傷（${notice.injuryName}）`,
       detail: `預估回歸日：${notice.expectedReturnOn ?? '未定'}。`,
       sourceId: notice.id,
     });
@@ -454,8 +473,8 @@ export function syncInfoEventsFromLeague(league: League): number {
       season: demand.season,
       teamId: demand.teamId,
       playerId: demand.playerId,
-      title: `${player ? displayName(player) : demand.playerId} 要求交易`,
-      detail: demand.reason,
+      title: `${player ? displayName(player) : '未知球員'} 要求交易`,
+      detail: sanitizePlayerText(league, demand.reason),
       sourceId: `demand:${demand.id}`,
     });
   }

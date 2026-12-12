@@ -39,6 +39,7 @@
  *   acquiredViaTradeDate 由 acquiredOn 回填）。
  */
 import { BALANCE } from '../config.ts';
+import { teamNameZh } from './displayText.ts';
 import type {
   Contract,
   DraftPick,
@@ -1946,7 +1947,7 @@ export function settleDraftPicksForSeason(
         pick.currentTeamId = hit.teamId;
         pick.ownerTeamId = hit.teamId;
         pick.owedTeamId = null;
-        const note = `選秀權分段移交：${pick.originalTeamId} ${formatDraftPick(pick)}落在第 ${slot} 順位，依條件移交給 ${hit.teamId}（${hit.low}-${hit.high} 順位段）`;
+        const note = `選秀權分段移交：${teamNameZh(league, pick.originalTeamId)}的 ${formatDraftPick(pick)}落在第 ${slot} 順位，依條件移交給${teamNameZh(league, hit.teamId)}（${hit.low}-${hit.high} 順位段）`;
         recordPickSettle(league, pick, note, 'trade');
         actions.push({ pickId: pick.id, action: 'convey', note });
         continue;
@@ -1964,7 +1965,7 @@ export function settleDraftPicksForSeason(
         pick.owedTeamId = null;
         pick.protection = null;
         pick.tradeable = true;
-        const note = `選秀權保護觸發、義務消滅：${pick.originalTeamId} ${label}落在第 ${slot} 順位（${protectionShortText(protection)}），無受讓球隊，本年順位由原屬球隊使用`;
+        const note = `選秀權保護觸發、義務消滅：${teamNameZh(league, pick.originalTeamId)}的 ${label}落在第 ${slot} 順位（${protectionShortText(protection)}），無受讓球隊，本年順位由原屬球隊使用`;
         actions.push({ pickId: pick.id, action: 'keep', note });
         continue;
       }
@@ -1987,7 +1988,7 @@ export function settleDraftPicksForSeason(
             // 必須恢復可交易——舊版只清債權與保護、未恢復 tradeable，
             // 該籤會永久停在 tradeable=false、選秀日交易被 validateTrade 擋下。
             pick.tradeable = true;
-            const note = `選秀權保護觸發：${pick.originalTeamId} ${formatDraftPick(pick)}落在第 ${slot} 順位（${protectionShortText(protection)}），債權合併至 ${draftYear + 1} 年同輪選秀權（已順延 ${used + 1}/${maxRollover} 年），本年順位由原屬球隊使用`;
+            const note = `選秀權保護觸發：${teamNameZh(league, pick.originalTeamId)}的 ${formatDraftPick(pick)}落在第 ${slot} 順位（${protectionShortText(protection)}），債權合併至 ${draftYear + 1} 年同輪選秀權（已順延 ${used + 1}/${maxRollover} 年），本年順位由原屬球隊使用`;
             recordPickSettle(league, pick, note, 'milestone');
             actions.push({ pickId: pick.id, action: 'rollover', note });
             continue;
@@ -2000,7 +2001,7 @@ export function settleDraftPicksForSeason(
         pick.rolloversUsed = used + 1;
         pick.currentTeamId = pick.originalTeamId;
         pick.ownerTeamId = pick.originalTeamId;
-        const note = `選秀權保護觸發：${pick.originalTeamId} ${label}落在第 ${slot} 順位（${protectionShortText(protection)}），順延至 ${draftYear + 1} 年（已順延 ${used + 1}/${maxRollover} 年）`;
+        const note = `選秀權保護觸發：${teamNameZh(league, pick.originalTeamId)}的 ${label}落在第 ${slot} 順位（${protectionShortText(protection)}），順延至 ${draftYear + 1} 年（已順延 ${used + 1}/${maxRollover} 年）`;
         recordPickSettle(league, pick, note, 'milestone');
         actions.push({ pickId: pick.id, action: 'rollover', note });
         continue;
@@ -2021,7 +2022,7 @@ export function settleDraftPicksForSeason(
             // 階段 7 第二輪修正（7c）：同順延合併——本年首輪已是乾淨自家籤，
             // 恢復可交易（見上，舊版遺漏 tradeable 恢復）。
             pick.tradeable = true;
-            const note = `選秀權保護順延用完：${pick.originalTeamId} ${formatDraftPick({ season: draftYear, round: 1 })}轉為 ${draftYear + 1} 年第二輪、債權合併至下一年第二輪選秀權，移交給 ${to}，本年首輪順位由原屬球隊使用`;
+            const note = `選秀權保護順延用完：${teamNameZh(league, pick.originalTeamId)}的 ${formatDraftPick({ season: draftYear, round: 1 })}轉為 ${draftYear + 1} 年第二輪、債權合併至下一年第二輪選秀權，移交給${teamNameZh(league, to)}，本年首輪順位由原屬球隊使用`;
             recordPickSettle(league, pick, note, 'trade');
             actions.push({ pickId: pick.id, action: 'convert', note });
             continue;
@@ -2037,7 +2038,7 @@ export function settleDraftPicksForSeason(
         // 階段 7 第二輪修正（7c）：轉輪後已是受讓球隊的乾淨次輪籤（無保護、
         // 無債權），恢復可交易；舊版未恢復，該籤下一年選秀前無法交易。
         pick.tradeable = true;
-        const note = `選秀權保護順延用完：${pick.originalTeamId} ${formatDraftPick({ season: draftYear, round: 1 })}轉為 ${draftYear + 1} 年第二輪，移交給 ${to}`;
+        const note = `選秀權保護順延用完：${teamNameZh(league, pick.originalTeamId)}的 ${formatDraftPick({ season: draftYear, round: 1 })}轉為 ${draftYear + 1} 年第二輪，移交給${teamNameZh(league, to)}`;
         recordPickSettle(league, pick, note, 'trade');
         actions.push({ pickId: pick.id, action: 'convert', note });
         continue;
@@ -2046,7 +2047,7 @@ export function settleDraftPicksForSeason(
       pick.status = 'conveyed';
       pick.currentTeamId = to;
       pick.ownerTeamId = to;
-      const note = `選秀權保護到期：${pick.originalTeamId} ${formatDraftPick(pick)}保護順延已用完，直接移交給 ${to}`;
+      const note = `選秀權保護到期：${teamNameZh(league, pick.originalTeamId)}的 ${formatDraftPick(pick)}保護順延已用完，直接移交給${teamNameZh(league, to)}`;
       recordPickSettle(league, pick, note, 'trade');
       actions.push({ pickId: pick.id, action: 'convey', note });
       continue;
@@ -2059,7 +2060,7 @@ export function settleDraftPicksForSeason(
       pick.status = 'conveyed';
       pick.currentTeamId = to;
       pick.ownerTeamId = to;
-      const note = `選秀權移交：${pick.originalTeamId} ${formatDraftPick(pick)}移交給 ${to}（原屬球隊第 ${slot} 順位，未觸發保護）`;
+      const note = `選秀權移交：${teamNameZh(league, pick.originalTeamId)}的 ${formatDraftPick(pick)}移交給${teamNameZh(league, to)}（原屬球隊第 ${slot} 順位，未觸發保護）`;
       recordPickSettle(league, pick, note, 'trade');
       actions.push({ pickId: pick.id, action: 'convey', note });
       continue;
@@ -2073,11 +2074,11 @@ export function settleDraftPicksForSeason(
       const hadCondition = pick.protection !== null || pick.tradeable === false;
       pick.protection = null;
       pick.tradeable = true;
-      actions.push({ pickId: pick.id, action: 'keep', note: `選秀權保留：${pick.originalTeamId} ${label}留待本年選秀使用${hadCondition ? '（有條件狀態已清除，可交易）' : ''}` });
+      actions.push({ pickId: pick.id, action: 'keep', note: `選秀權保留：${teamNameZh(league, pick.originalTeamId)}的 ${label}留待本年選秀使用${hadCondition ? '（有條件狀態已清除，可交易）' : ''}` });
       continue;
     }
     pick.status = 'expired';
-    const note = `選秀權到期作廢：${pick.originalTeamId} ${formatDraftPick(pick)}年份已到，但選秀尚未開放（階段 6），先作廢`;
+    const note = `選秀權到期作廢：${teamNameZh(league, pick.originalTeamId)}的 ${formatDraftPick(pick)}年份已到，先作廢`;
     recordPickSettle(league, pick, note, 'milestone');
     actions.push({ pickId: pick.id, action: 'expire', note });
   }
@@ -2129,7 +2130,7 @@ export function rebuildExpiredDraftPicks(
     pick.ownerTeamId = pick.originalTeamId;
     pick.owedTeamId = null;
     pick.tradeable = true;
-    const note = `舊存檔選秀權重建：${pick.originalTeamId} ${formatDraftPick(pick)}在階段 5 選秀未開放時作廢，階段 6 開放選秀後恢復為原屬球隊持有（本屆選秀可正常使用）`;
+    const note = `舊存檔選秀權重建：${teamNameZh(league, pick.originalTeamId)}的 ${formatDraftPick(pick)}在階段 5 選秀未開放時作廢，階段 6 開放選秀後恢復為原屬球隊持有（本屆選秀可正常使用）`;
     recordPickSettle(league, pick, note, 'milestone');
   }
   if (notice.restorable.length > 0) {

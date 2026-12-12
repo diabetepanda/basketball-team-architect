@@ -27,6 +27,7 @@
  * 狀態存在模組層 WeakMap，不進 league 存檔。
  */
 import { BALANCE } from '../config.ts';
+import { teamNameZh } from './displayText.ts';
 import type { Contract, League, Player, SerializedOffseasonState, Team } from '../types.ts';
 import type { Rng } from './rng.ts';
 import { createRng, hashSeed } from './rng.ts';
@@ -182,7 +183,7 @@ export function getOffseasonPendingDecisions(league: League): PendingDecision[] 
           kind: 'rfaMatch',
           playerId: rfa.playerId,
           teamId: rfa.originalTeamId,
-          description: `${player ? displayName(player) : rfa.playerId}收到別隊報價單（${rfa.offerSheet?.teamId ?? '?'}），請決定是否配對（${rfa.matchDeadlineDay} 天內）`,
+          description: `${player ? displayName(player) : '未知球員'}收到別隊報價單（${teamNameZh(league, rfa.offerSheet?.teamId)}），請決定是否配對（${rfa.matchDeadlineDay} 天內）`,
         });
       }
     }

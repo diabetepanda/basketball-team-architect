@@ -59,7 +59,7 @@ export function guidedStateOf(league: League): GuidedOffseasonState | null {
 export function requireGuidedState(league: League): GuidedOffseasonState {
   const g = league.guidedOffseason;
   if (!g) {
-    throw new Error('尚未開始引導式休賽期：請先呼叫 startGuidedOffseason（或 createGuidedDynasty）');
+    throw new Error('尚未開始引導式休賽期：請先開新王朝或進入休賽期');
   }
   return g;
 }

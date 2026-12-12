@@ -51,6 +51,7 @@
  */
 
 import { BALANCE } from '../config.ts';
+import { playerNameZh, teamNameZh } from './displayText.ts';
 import type { Game, League, Player, Team } from '../types.ts';
 import { simulateGame, type RotationPlan } from './sim.ts';
 import { applyMinutesCap, defaultRotation, rotationWithoutInjured, validateTargetMinutes } from './rotation.ts';
@@ -1045,7 +1046,7 @@ export function flattenBracketGames(bracket: PlayoffBracket | PlayoffBracketStat
  * 對戰表摘要：每輪對戰、系列賽比數、每場比分（由 PlayoffSeries.games 得出），
  * 另附易讀文字行（lines）。bracket 為 simulatePlayoffs 的回傳值。
  */
-export function bracketSummary(bracket: PlayoffBracket): BracketSummary {
+export function bracketSummary(bracket: PlayoffBracket, league?: League): BracketSummary {
   const series: BracketSeriesSummary[] = [];
   const lines: string[] = [];
   const pushSeries = (s: PlayoffSeries, conference: Conference | 'Finals'): void => {
@@ -1067,14 +1068,14 @@ export function bracketSummary(bracket: PlayoffBracket): BracketSummary {
     });
     const prefix = conference === 'Finals' ? '總冠軍賽' : `${CONF_ZH[conference]}${ROUND_ZH[s.round]}`;
     lines.push(
-      `${prefix}：${s.homeTeamId} ${s.homeWins}-${s.awayWins} ${s.awayTeamId}（勝者 ${s.winnerTeamId}）`,
+      `${prefix}：${league ? teamNameZh(league, s.homeTeamId) : s.homeTeamId} ${s.homeWins}-${s.awayWins} ${league ? teamNameZh(league, s.awayTeamId) : s.awayTeamId}（勝者 ${league ? teamNameZh(league, s.winnerTeamId) : s.winnerTeamId}）`,
     );
   };
   for (const s of bracket.east) pushSeries(s, 'East');
   for (const s of bracket.west) pushSeries(s, 'West');
   if (bracket.finals) pushSeries(bracket.finals, 'Finals');
-  lines.push(`總冠軍：${bracket.championTeamId}（亞軍 ${bracket.runnerUpTeamId}）`);
-  lines.push(`FMVP：${bracket.fmvpPlayerId}`);
+  lines.push(`總冠軍：${league ? teamNameZh(league, bracket.championTeamId) : bracket.championTeamId}（亞軍 ${league ? teamNameZh(league, bracket.runnerUpTeamId) : bracket.runnerUpTeamId}）`);
+  lines.push(`總決賽 MVP：${league ? playerNameZh(league, bracket.fmvpPlayerId) : '已選出'}`);
   return {
     season: bracket.season,
     championTeamId: bracket.championTeamId,

@@ -23,6 +23,7 @@
  * 結果、選秀順位交易提案）進 notifications。
  */
 import { BALANCE, VERSION } from '../config.ts';
+import { teamNameZh } from './displayText.ts';
 import type {
   DynastySaveMeta, GuidedNotification, GuidedOffseasonState, GuidedStepId,
   GuidedStepSummary, League, Player, StaffRole, Team, TradeProposal,
@@ -211,10 +212,10 @@ export function validateDynastyCompatibility(data: unknown): DynastyCompatibilit
   }
   const guided = rec.guidedOffseason as Record<string, unknown> | null | undefined;
   if (guided != null) {
-    if (typeof guided !== 'object') errors.push('引導式休賽期狀態（guidedOffseason）形狀錯誤');
+    if (typeof guided !== 'object') errors.push('引導式休賽期狀態形狀錯誤');
     else {
       if (guided.version !== 1) errors.push(`引導式休賽期狀態版本 ${String(guided.version)} 不支援（目前支援 1）`);
-      if (typeof guided.seasonYear !== 'number') errors.push('引導式休賽期狀態缺少 seasonYear');
+      if (typeof guided.seasonYear !== 'number') errors.push('引導式休賽期狀態缺少賽季年份');
       if (typeof guided.currentStep !== 'string'
         || !(GUIDED_STEPS as readonly string[]).includes(guided.currentStep as string)
         && guided.currentStep !== 'done') {
@@ -424,24 +425,24 @@ function buildReview(league: League, completedSeason: number): NonNullable<Guide
   const lines: string[] = [];
   if (champion) {
     const champTeam = findTeam(league, champion);
-    lines.push(`${seasonIdForYear(completedSeason)} 總冠軍：${champTeam ? `${champTeam.nameZh}（${champion}）` : champion}`
-      + (history?.runnerUpTeamId ? `，亞軍 ${history.runnerUpTeamId}` : ''));
+    lines.push(`${seasonIdForYear(completedSeason)} 總冠軍：${champTeam ? champTeam.nameZh : teamNameZh(league, champion)}`
+      + (history?.runnerUpTeamId ? `，亞軍 ${teamNameZh(league, history.runnerUpTeamId)}` : ''));
   }
   if (history?.fmvpPlayerId) {
     const fmvp = findPlayer(league, history.fmvpPlayerId);
-    lines.push(`總決賽 MVP：${fmvp ? displayName(fmvp) : history.fmvpPlayerId}`);
+    lines.push(`總決賽 MVP：${fmvp ? displayName(fmvp) : '未知球員'}`);
   }
   const mvp = awards.find((a) => a.type === 'MVP');
   if (mvp?.playerId) {
     const p = findPlayer(league, mvp.playerId);
-    lines.push(`年度 MVP：${p ? displayName(p) : mvp.playerId}`);
+    lines.push(`年度 MVP：${p ? displayName(p) : '未知球員'}`);
   }
   const coy = awards.find((a) => a.type === 'CoachOfYear');
   if (coy?.coachName) {
-    lines.push(`年度最佳教練：${coy.coachName}${coy.teamId ? `（${coy.teamId}）` : ''}`);
+    lines.push(`年度最佳教練：${coy.coachName}${coy.teamId ? `（${teamNameZh(league, coy.teamId)}）` : ''}`);
   }
   if (userRec) {
-    lines.push(`你的球隊 ${league.userTeamId}：${userRec.wins} 勝 ${userRec.losses} 敗，季後賽結果：${playoffResultZh(userRec.playoffResult)}`);
+    lines.push(`你的球隊${teamNameZh(league, league.userTeamId)}：${userRec.wins} 勝 ${userRec.losses} 敗，季後賽結果：${playoffResultZh(userRec.playoffResult)}`);
   }
   return {
     championTeamId: champion,
@@ -478,7 +479,7 @@ export function startGuidedOffseason(league: League): GuidedStepView {
     throw new Error(
       `無法開始引導式休賽期：找不到 ${seasonIdForYear(completedSeason)} 的完整賽季紀錄`
       + `（目前賽季 ${seasonIdForYear(league.currentSeason)}、階段 ${league.season.phase}）；`
-      + '請先打完一季，或以 createGuidedDynasty 開新王朝',
+      + '請先打完一季，或開新王朝再進行',
     );
   }
   // 階段 10：選秀權滾動補齊（含本屆，修舊存檔未來籤枯竭，見 trade.ts）。
@@ -665,8 +666,8 @@ function generateStaffPoachOffer(league: League): void {
       id: `notif:${offer.id}`,
       kind: 'staffPoach',
       date: league.season.currentDate,
-      title: `${pick.team.id} 挖角你的${STAFF_ROLE_ZH[staff.role]}`,
-      detail: `${pick.team.id} 出價年薪 $${offeredSalary.toLocaleString('en-US')} × 3 年挖角 ${staff.name}`
+      title: `${pick.team.nameZh}挖角你的${STAFF_ROLE_ZH[staff.role]}`,
+      detail: `${pick.team.nameZh}出價年薪 $${offeredSalary.toLocaleString('en-US')} × 3 年挖角 ${staff.name}`
         + `（現年薪 $${staff.salary.toLocaleString('en-US')}）；加薪留人或放人拿 $${offer.compensation.toLocaleString('en-US')} 現金補償`,
       playerId: null,
       teamId: pick.team.id,
@@ -778,7 +779,7 @@ export function guidedResolveExpiredStaff(
   const g = requireGuidedState(league);
   const staff = expiredStaffOfTeam(league, league.userTeamId).find((s) => s.id === staffId);
   if (!staff) {
-    return { ok: false, violations: [`${staffId} 不是合約到期的自家職員`], detail: '' };
+    return { ok: false, violations: ['這位職員不是合約到期的自家職員'], detail: '' };
   }
   if (renew) return guidedExtendStaff(league, staffId, { years });
   const r = releaseExpiredStaff(league, league.userTeamId, staffId);
@@ -796,7 +797,7 @@ export function guidedExtendStaff(
 ): { ok: boolean; violations: string[]; detail: string } {
   const g = requireGuidedState(league);
   const staff = staffOfTeam(league, league.userTeamId).find((s) => s.id === staffId);
-  if (!staff) return { ok: false, violations: [`你的球隊沒有職員 ${staffId}`], detail: '' };
+  if (!staff) return { ok: false, violations: ['你的球隊沒有這位職員'], detail: '' };
   if (input.years < 1 || input.years > BALANCE.guided.staffExtensionMaxYears) {
     return { ok: false, violations: [`續約年限須為 1–${BALANCE.guided.staffExtensionMaxYears} 年`], detail: '' };
   }
@@ -862,7 +863,7 @@ export function guidedResolveStaffPoach(
 ): { ok: boolean; violations: string[]; detail: string } {
   const g = requireGuidedState(league);
   const offer = g.staff?.poachOffers.find((o) => o.id === offerId);
-  if (!offer) return { ok: false, violations: [`找不到挖角出價 ${offerId}`], detail: '' };
+  if (!offer) return { ok: false, violations: ['找不到這筆挖角出價'], detail: '' };
   if (offer.status !== 'pending') {
     return { ok: false, violations: ['此挖角出價已處理過（不可重抽）'], detail: '' };
   }
@@ -909,11 +910,11 @@ export function guidedResolveStaffPoach(
     type: 'signing',
     teamIds: [offer.fromTeamId, league.userTeamId],
     playerIds: [],
-    description: `${offer.fromTeamId} 挖角${STAFF_ROLE_ZH[staff.role]} ${staff.name}，支付 ${league.userTeamId} 現金補償 $${offer.compensation.toLocaleString('en-US')}`,
+    description: `${teamNameZh(league, offer.fromTeamId)}挖角${STAFF_ROLE_ZH[staff.role]} ${staff.name}，支付${teamNameZh(league, league.userTeamId)}現金補償 $${offer.compensation.toLocaleString('en-US')}`,
     date: league.season.currentDate,
   });
   txn.cashUsd = offer.compensation;
-  const detail = `放行${STAFF_ROLE_ZH[staff.role]} ${staff.name} 前往 ${offer.fromTeamId}，收到現金補償 $${offer.compensation.toLocaleString('en-US')}`;
+  const detail = `放行${STAFF_ROLE_ZH[staff.role]} ${staff.name} 前往${teamNameZh(league, offer.fromTeamId)}，收到現金補償 $${offer.compensation.toLocaleString('en-US')}`;
   g.staff?.userActions.push(detail);
   recordGuidedHistory(league, 'staff', 'poachReleased', detail);
   syncGuidedWeakMaps(league);
@@ -1050,7 +1051,7 @@ function generateDraftTradeOffers(league: League): void {
           fromPicks: [aiSlot.pickId!],
           toPicks: [userFutureSecond.id],
         },
-        explanation: `${aiSlot.holderTeamId} 提議以第 ${aiSlot.pick} 順位交換你的`
+        explanation: `${teamNameZh(league, aiSlot.holderTeamId)}提議以第 ${aiSlot.pick} 順位交換你的`
           + `${userFutureSecond.season} 年次輪籤`,
       });
     }
@@ -1070,7 +1071,7 @@ function generateDraftTradeOffers(league: League): void {
           toPicks: userFutureSecond
             ? [userSlot.pickId!, userFutureSecond.id] : [userSlot.pickId!],
         },
-        explanation: `${aiSlot.holderTeamId} 提議以第 ${aiSlot.pick} 順位交換你的第 ${userSlot.pick} 順位`
+        explanation: `${teamNameZh(league, aiSlot.holderTeamId)}提議以第 ${aiSlot.pick} 順位交換你的第 ${userSlot.pick} 順位`
           + (userFutureSecond ? `＋${userFutureSecond.season} 年次輪籤` : ''),
       });
     }
@@ -1087,7 +1088,7 @@ function generateDraftTradeOffers(league: League): void {
             ? [aiSlot.pickId!, aiFutureSecond.id] : [aiSlot.pickId!],
           toPicks: [userSlot.pickId!],
         },
-        explanation: `${aiSlot.holderTeamId} 提議以第 ${aiSlot.pick} 順位`
+        explanation: `${teamNameZh(league, aiSlot.holderTeamId)}提議以第 ${aiSlot.pick} 順位`
           + (aiFutureSecond ? `＋${aiFutureSecond.season} 年次輪籤` : '')
           + `交換你的第 ${userSlot.pick} 順位`,
       });
@@ -1123,7 +1124,7 @@ function generateDraftTradeOffers(league: League): void {
       id: `notif:${offer.id}`,
       kind: 'draftTradeOffer',
       date: league.season.currentDate,
-      title: `${proposal.fromTeamId} 提出選秀順位交易`,
+      title: `${teamNameZh(league, proposal.fromTeamId)}提出選秀順位交易`,
       detail: explanation,
       playerId: null, teamId: proposal.fromTeamId,
     });
@@ -1230,7 +1231,7 @@ export function guidedMakeDraftPick(
   const slot = currentPick(state);
   if (!slot) return { ok: false, violations: ['選秀已結束'], detail: '' };
   if (slot.holderTeamId !== league.userTeamId) {
-    return { ok: false, violations: [`目前是第 ${slot.pick} 順位（${slot.holderTeamId}），不是你的順位`], detail: '' };
+    return { ok: false, violations: [`目前是第 ${slot.pick} 順位（${teamNameZh(league, slot.holderTeamId)}），不是你的順位`], detail: '' };
   }
   const result = makePick(league, state, prospectId, { date: league.season.currentDate });
   if (!result) return { ok: false, violations: ['該新秀已被選走或不存在'], detail: '' };
@@ -1272,7 +1273,7 @@ export function guidedAutoPickDraft(
   syncGuidedWeakMaps(league);
   return {
     ok: true, violations: [],
-    detail: r ? `第 ${r.pick} 順位 ${r.teamId} 選中 ${r.name}` : '順位已跳過（沒收）',
+    detail: r ? `第 ${r.pick} 順位${teamNameZh(league, r.teamId)}選中 ${r.name}` : '順位已跳過（沒收）',
   };
 }
 
@@ -1281,7 +1282,7 @@ export function guidedResolveDraftTradeOffer(
 ): { ok: boolean; violations: string[]; detail: string } {
   const g = requireGuidedState(league);
   const offer = g.draft?.tradeOffers.find((o) => o.id === offerId);
-  if (!offer) return { ok: false, violations: [`找不到選秀交易提案 ${offerId}`], detail: '' };
+  if (!offer) return { ok: false, violations: ['找不到這筆選秀交易提案'], detail: '' };
   expireStaleDraftTradeOffers(league);
   if (offer.status === 'expired') {
     return { ok: false, violations: ['此提案涉及的順位已被使用或持有者已變，提案已過期'], detail: '' };
@@ -1292,7 +1293,7 @@ export function guidedResolveDraftTradeOffer(
   if (!accept) {
     offer.status = 'rejected';
     syncGuidedWeakMaps(league);
-    return { ok: true, violations: [], detail: `拒絕 ${offer.fromTeamId} 的順位交易提案` };
+    return { ok: true, violations: [], detail: `拒絕${teamNameZh(league, offer.fromTeamId)}的順位交易提案` };
   }
   const state = league.draftState;
   if (!state) return { ok: false, violations: ['選秀尚未開始'], detail: '' };
@@ -1466,7 +1467,7 @@ function settleOptions(league: League): void {
       id: `notif:playerOption:${g.seasonYear}:${d.playerId}`,
       kind: 'playerOption',
       date: league.season.currentDate,
-      title: `${player ? displayName(player) : d.playerId} 球員選項決定`,
+      title: `${player ? displayName(player) : '未知球員'} 球員選項決定`,
       detail: d.detail,
       playerId: d.playerId, teamId: d.teamId,
     });
@@ -1656,7 +1657,7 @@ function settleFreeAgencySetup(league: League): void {
 
 function faStateOrThrow(league: League): FreeAgencyState {
   const fa = getFreeAgencyState(league);
-  if (!fa) throw new Error('自由球員市場尚未建立（請先進入 freeAgency 關）');
+  if (!fa) throw new Error('自由球員市場尚未建立（請先進入自由市場關）');
   return fa;
 }
 
@@ -1753,7 +1754,7 @@ export function guidedUserOfferStatus(
         ...base, statusCode: 'signedElsewhere',
         statusText: rfa?.matched === true
           ? `原球隊 ${rfa.originalTeamId} 已配對報價單，球員留隊`
-          : `已簽 ${entry.signedTeamId}`,
+          : `已與${teamNameZh(league, entry.signedTeamId)}簽約`,
       };
   }
   if (base.isOfferSheet && rfa?.matched === null) {
@@ -1887,7 +1888,7 @@ export function guidedSubmitFreeAgentOffer(
   };
   if (fa.closed) return { ok: false, violations: ['自由市場已關閉'], detail: '', status: statusOf() };
   const player = findPlayer(league, input.playerId);
-  if (!player) return { ok: false, violations: [`找不到球員 ${input.playerId}`], detail: '', status: null };
+  if (!player) return { ok: false, violations: ['找不到這位球員'], detail: '', status: null };
   const entry = fa.players[input.playerId];
   if (!entry) {
     return {
@@ -1993,7 +1994,7 @@ export function guidedWithdrawFreeAgentOffer(
   const player = findPlayer(league, playerId);
   return {
     ok: true, violations: [],
-    detail: `撤回對 ${player ? displayName(player) : playerId} 的出價`
+    detail: `撤回對 ${player ? displayName(player) : '未知球員'} 的出價`
       + `（${BALANCE.guided.faWithdrawCooldownDays} 天冷卻後可再出價）`,
     status: guidedUserOfferStatus(league, playerId),
   };
@@ -2050,8 +2051,8 @@ function afterFreeAgencyDay(league: League): void {
         id: `notif:fa-elsewhere:${g.seasonYear}:${playerId}`,
         kind: 'freeAgentSignedElsewhere',
         date: league.season.currentDate,
-        title: `${player ? displayName(player) : playerId} 簽了別隊`,
-        detail: `你出價的自由球員 ${player ? displayName(player) : playerId} 已與 ${entry.signedTeamId} 簽約`,
+        title: `${player ? displayName(player) : '未知球員'} 簽了別隊`,
+        detail: `你出價的自由球員 ${player ? displayName(player) : '未知球員'} 已與${teamNameZh(league, entry.signedTeamId)}簽約`,
         playerId, teamId: entry.signedTeamId,
       });
     }
@@ -2064,8 +2065,8 @@ function afterFreeAgencyDay(league: League): void {
       id: `notif:rfa-sheet:${g.seasonYear}:${rfa.playerId}:${rfa.offerSheet?.teamId}`,
       kind: 'rfaOfferSheet',
       date: league.season.currentDate,
-      title: `${player ? displayName(player) : rfa.playerId} 收到報價單`,
-      detail: `${rfa.offerSheet?.teamId} 開出均薪 $${(rfa.offerSheet?.avgAnnual ?? 0).toLocaleString('en-US')} 的報價單，請決定是否配對（截止第 ${rfa.matchDeadlineDay} 天）`,
+      title: `${player ? displayName(player) : '未知球員'} 收到報價單`,
+      detail: `${teamNameZh(league, rfa.offerSheet?.teamId)}開出均薪 $${(rfa.offerSheet?.avgAnnual ?? 0).toLocaleString('en-US')} 的報價單，請決定是否配對（截止第 ${rfa.matchDeadlineDay} 天）`,
       playerId: rfa.playerId, teamId: rfa.offerSheet?.teamId ?? null,
     });
   }
@@ -2519,7 +2520,7 @@ export function guidedOpeningCheck(league: League): GuidedOpeningCheck {
     };
   });
   for (const t of teams) {
-    for (const issue of t.issues) issues.push(`${t.teamId}：${issue}`);
+    for (const issue of t.issues) issues.push(`${teamNameZh(league, t.teamId)}：${issue}`);
   }
   issues.push(...userPendingDecisions(league));
   const userTeam = findTeam(league, league.userTeamId)!;
@@ -2714,7 +2715,7 @@ function pendingRequirementsOf(league: League): string[] {
       if (!g.settled.staff) out.push('職員結算尚未完成');
       for (const offer of g.staff?.poachOffers ?? []) {
         if (offer.status === 'pending') {
-          out.push(`職員挖角待決定：${offer.staffName}（${offer.fromTeamId} 出價）`);
+          out.push(`職員挖角待決定：${offer.staffName}（${teamNameZh(league, offer.fromTeamId)}出價）`);
         }
       }
       for (const member of expiredStaffOfTeam(league, league.userTeamId)) {
@@ -2745,7 +2746,7 @@ function pendingRequirementsOf(league: League): string[] {
           : `選秀進行中（第 ${slot?.pick} 順位）`);
       }
       for (const offer of g.draft?.tradeOffers ?? []) {
-        if (offer.status === 'pending') out.push(`選秀順位交易提案待決定：${offer.fromTeamId}`);
+        if (offer.status === 'pending') out.push(`選秀順位交易提案待決定：${teamNameZh(league, offer.fromTeamId)}`);
       }
       for (const p of pendingSecondRoundDecisions(league)) {
         out.push(`次輪新秀待決定簽約／保留權利：${p.name}（第 ${p.pick} 順位）`);
@@ -2807,7 +2808,7 @@ function pendingRequirementsOf(league: League): string[] {
       out.push(...userPendingDecisions(league));
       const check = guidedOpeningCheck(league);
       const rosterIssues = check.teams.flatMap(
-        (t) => t.issues.map((issue) => `${t.teamId}：${issue}`));
+        (t) => t.issues.map((issue) => `${teamNameZh(league, t.teamId)}：${issue}`));
       if (rosterIssues.length > 0 && !g.opening?.nonCompliantAcknowledged) {
         out.push(...rosterIssues.map((issue) => `開季結算後仍不合規：${issue}`));
         out.push('可再按一次「完成」重試結算（補滿／裁員／讓渡），若仍無法合規將帶著上述狀態開季；或交給 AI 結算');
@@ -2836,7 +2837,7 @@ function summarizeStep(league: League, step: GuidedStepId): { lines: string[]; d
         lines: [
           `全聯盟退休 ${list.length} 人${list.filter((r) => r.isUserTeam).length > 0
             ? `，你的球隊 ${list.filter((r) => r.isUserTeam).length} 人` : ''}`,
-          ...list.slice(0, 10).map((r) => `${r.name}（${r.age} 歲，${r.teamId ?? '自由球員'}）退休`),
+          ...list.slice(0, 10).map((r) => `${r.name}（${r.age} 歲，${r.teamId ? teamNameZh(league, r.teamId) : '自由球員'}）退休`),
         ],
         data: { retiredCount: list.length, userRetired: list.filter((r) => r.isUserTeam).length },
       };
@@ -2847,7 +2848,7 @@ function summarizeStep(league: League, step: GuidedStepId): { lines: string[]; d
         lines: [
           `AI 職員開除 ${s?.aiFired ?? 0}／聘用 ${s?.aiHired ?? 0}`,
           ...((s?.poachOffers.length ?? 0) > 0
-            ? (s?.poachOffers ?? []).map((o) => `挖角：${o.staffName} → ${o.status}`)
+            ? (s?.poachOffers ?? []).map((o) => `挖角：${o.staffName} → ${o.status === 'accepted' ? '已放行' : o.status === 'rejected' ? '已拒絕' : o.status === 'expired' ? '已逾期' : '待決定'}`)
             : ['本季無職員挖角']),
           ...((league.dynasty?.cashCompensationTotal ?? 0) > 0
             ? [`累計職員補償入帳 $${(league.dynasty?.cashCompensationTotal ?? 0).toLocaleString('en-US')}（不計薪資帽）`] : []),
@@ -2866,7 +2867,7 @@ function summarizeStep(league: League, step: GuidedStepId): { lines: string[]; d
         lines: (view?.entries ?? [])
           .filter((e) => e.revealed && e.finalPick !== null)
           .sort((a, b) => (a.finalPick ?? 0) - (b.finalPick ?? 0))
-          .map((e) => `第 ${e.finalPick} 順位：${e.teamId}`),
+          .map((e) => `第 ${e.finalPick} 順位：${teamNameZh(league, e.teamId)}`),
         data: { revealedCount: view?.revealedCount ?? 0 },
       };
     }
@@ -2985,7 +2986,7 @@ function summarizeStep(league: League, step: GuidedStepId): { lines: string[]; d
           `你的名單 ${check.userRosterCount} 人`,
           `補發 $${(g.opening?.shortfallTotal ?? 0).toLocaleString('en-US')}`,
           ...nonCompliant.map((t) =>
-            `結算後仍不合規：${t.teamId} 名單 ${t.rosterCount} 人（${t.issues.join('；')}）`),
+            `結算後仍不合規：${teamNameZh(league, t.teamId)}名單 ${t.rosterCount} 人（${t.issues.join('；')}）`),
         ],
         data: {
           userRosterCount: check.userRosterCount,

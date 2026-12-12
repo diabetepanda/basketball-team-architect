@@ -563,7 +563,7 @@ test('完整季後賽：對戰表結構、首輪對戰、勝者晉級、冠軍�
   assert.equal(summary.lines.length, 17, '摘要文字行：15 場系列賽＋冠軍＋FMVP');
   assert.ok(summary.lines[0].startsWith('東區首輪：E01'), `首行應為東區首輪，實際 ${summary.lines[0]}`);
   assert.ok(summary.lines.some((l) => l.startsWith('總冠軍：')), '摘要應有總冠軍行');
-  assert.ok(summary.lines.some((l) => l.startsWith('FMVP：')), '摘要應有 FMVP 行');
+  assert.ok(summary.lines.some((l) => l.startsWith('總決賽 MVP：')), '摘要應有總決賽 MVP 行');
   const firstSummary = summary.series[0];
   assert.equal(firstSummary.games.length, r1e[0].games.length);
   assert.equal(firstSummary.games[0].homeScore, r1e[0].games[0].homeScore, '摘要每場比分應與系列賽一致');

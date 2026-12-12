@@ -18,6 +18,7 @@
  *   仍佔名單與薪資）；成長效果屬階段 7，此處不實作。
  */
 import { BALANCE } from '../config.ts';
+import { teamNameZh } from './displayText.ts';
 import type { Contract, League, Player, SummerLeagueLine } from '../types.ts';
 import type { Rng } from './rng.ts';
 import {
@@ -128,7 +129,7 @@ export function signRookieScale(
     player,
     contract,
     date,
-    `${player.teamId} 以首輪第 ${pick} 順位新秀級距簽下 ${displayName(player)}（4 年、首年 $${salaries[0]!.toLocaleString('en-US')}，第 3、4 年球隊選項）`,
+    `${teamNameZh(league, player.teamId)}以首輪第 ${pick} 順位新秀級距簽下 ${displayName(player)}（4 年、首年 $${salaries[0]!.toLocaleString('en-US')}，第 3、4 年球隊選項）`,
   );
 }
 
@@ -176,7 +177,7 @@ export function signSecondRound(
     player,
     contract,
     date,
-    `${player.teamId} 以次輪新秀底薪簽下 ${displayName(player)}（${years} 年、首年 $${salaries[0]!.toLocaleString('en-US')}）`,
+    `${teamNameZh(league, player.teamId)}以次輪新秀底薪簽下 ${displayName(player)}（${years} 年、首年 $${salaries[0]!.toLocaleString('en-US')}）`,
   );
 }
 
@@ -210,7 +211,7 @@ export function holdDraftRights(
     type: 'draft',
     teamIds: [holderId],
     playerIds: [player.id],
-    description: `${holderId} 暫不簽下次輪新秀 ${displayName(player)}，保留簽約權至 ${seasonIdForYear(seasonYear + BALANCE.draft.secondRoundRightsExpiryYears)} 賽季（不佔名單與薪資）`,
+    description: `${teamNameZh(league, holderId)}暫不簽下次輪新秀 ${displayName(player)}，保留簽約權至 ${seasonIdForYear(seasonYear + BALANCE.draft.secondRoundRightsExpiryYears)} 賽季（不佔名單與薪資）`,
     date: opts.date ?? league.season.currentDate,
   });
 }
@@ -263,7 +264,7 @@ export function processHeldDraftRights(
         type: 'draft',
         teamIds: [holderId],
         playerIds: [player.id],
-        description: `${holderId} 對 ${displayName(player)} 的簽約權到期失效，球員成為一般自由球員`,
+        description: `${teamNameZh(league, holderId)}對 ${displayName(player)} 的簽約權到期失效，球員成為一般自由球員`,
         date,
       });
       continue;

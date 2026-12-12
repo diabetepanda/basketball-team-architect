@@ -606,7 +606,7 @@ export function validateOffer(
     }
     if (rights === null) {
       violations.push(
-        `${label}的 Bird 權利無法確認：${playerKnown ? player.name : '該球員'}是自由球員，須由呼叫端傳入 birdRights（前東家對照）才能用 Bird 例外簽約`,
+        `${label}的 Bird 權利無法確認：${playerKnown ? player.name : '該球員'}是自由球員，須先確認他的 Bird 權利（前東家對照）才能用 Bird 例外簽約`,
       );
     } else {
       const level = rights === 'full' ? 3 : rights === 'early' ? 2 : rights === 'nonBird' ? 1 : 0;

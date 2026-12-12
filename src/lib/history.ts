@@ -57,6 +57,7 @@ export function playoffResultZh(result: string | null | undefined): string {
 import type { PlayerSeasonLine } from './seasonStats.ts';
 import { BALANCE } from '../config.ts';
 import { seasonIdForYear } from './schedule.ts';
+import { awardLabelZh, playerNameZh, teamNameZh } from './displayText.ts';
 
 /** 個人獎（得主唯一）；陣容獎（入選者全體皆算入選） */
 const TEAM_BALLOT_TYPES: AwardType[] = [
@@ -157,9 +158,9 @@ export function appendSeasonHistory(league: League, seasonHistory: SeasonHistory
       season,
       date,
       kind: 'championship',
-      title: `${seasonHistory.championTeamId} 奪得 ${seasonIdForYear(season)} 賽季總冠軍`,
+      title: `${teamNameZh(league, seasonHistory.championTeamId)}奪得 ${seasonIdForYear(season)} 賽季總冠軍`,
       detail: seasonHistory.runnerUpTeamId
-        ? `總決賽擊敗 ${seasonHistory.runnerUpTeamId}`
+        ? `總決賽擊敗${teamNameZh(league, seasonHistory.runnerUpTeamId)}`
         : '',
       teamId: seasonHistory.championTeamId,
       playerId: seasonHistory.fmvpPlayerId,
@@ -174,8 +175,8 @@ export function appendSeasonHistory(league: League, seasonHistory: SeasonHistory
         season,
         date,
         kind: 'award',
-        title: `${season} 年度${b.type}：${members.join('、')}`,
-        detail: `入選 ${b.type}`,
+        title: `${season} ${awardLabelZh(b.type)}：${members.map((id) => playerNameZh(league, id)).join('、')}`,
+        detail: `入選${awardLabelZh(b.type)}`,
         teamId: null,
         playerId: members[0],
       });
@@ -185,8 +186,8 @@ export function appendSeasonHistory(league: League, seasonHistory: SeasonHistory
         season,
         date,
         kind: 'award',
-        title: `${season} 年度最佳教練：${b.winnerTeamId ?? '未知球隊'}`,
-        detail: b.winnerCoachId ? `教練 ${b.winnerCoachId}` : '',
+        title: `${season} 年度最佳教練：${b.winnerCoachName ?? '未知教練'}（${teamNameZh(league, b.winnerTeamId)}）`,
+        detail: b.winnerCoachName ? `教練 ${b.winnerCoachName}` : '',
         teamId: b.winnerTeamId ?? null,
         playerId: null,
       });
@@ -196,8 +197,8 @@ export function appendSeasonHistory(league: League, seasonHistory: SeasonHistory
         season,
         date,
         kind: 'award',
-        title: `${season} ${b.type}：${b.winnerPlayerId}`,
-        detail: `獲得 ${b.type}`,
+        title: `${season} ${awardLabelZh(b.type)}：${playerNameZh(league, b.winnerPlayerId)}`,
+        detail: `獲得${awardLabelZh(b.type)}`,
         teamId: b.winnerTeamId ?? null,
         playerId: b.winnerPlayerId,
       });

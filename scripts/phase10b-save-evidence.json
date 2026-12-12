@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-12-12T07:26:03.331Z",
+  "method": "scripts/phase10b-save-evidence.ts 實際執行（真實開局名單建聯盟、createMemorySaveStore 雙槽）；同 tests/phase10-fixes.test.ts 存檔三則口徑",
+  "currentSaveVersion": 2,
+  "interruptedWriteFallback": {
+    "firstSaveOk": true,
+    "secondSaveOk": true,
+    "slotsAlternate": true,
+    "loadedSeasonBeforeCorruption": 2028,
+    "recoveredOk": true,
+    "recoveredSeason": 2027,
+    "recoveredFromBackup": true,
+    "emptyStoreError": {
+      "code": "noSave",
+      "message": "找不到存檔（雙槽皆空）"
+    },
+    "pass": true
+  },
+  "quota": {
+    "saveOk": false,
+    "error": {
+      "code": "quotaExceeded",
+      "message": "存檔空間不足（quota exceeded）：新存檔未寫入，上一完整存檔仍保留。請刪除舊存檔或清理瀏覽器儲存空間後再試。"
+    },
+    "oldSaveStillReadable": true,
+    "oldSaveSeason": 2027,
+    "pass": true
+  },
+  "legacyUpgrade": {
+    "legacySaveVersion": null,
+    "migratedSaveVersion": 2,
+    "playersPreserved": true,
+    "teamsPreserved": true,
+    "userTeamPreserved": true,
+    "futureVersionError": "讀檔失敗：存檔版本 v3 比目前支援的 v2 新，請更新遊戲版本後再讀取（未修改原存檔）",
+    "checksumTamperError": "讀檔失敗：存檔 checksum 不符，存檔可能已損壞（寫入中斷或資料被修改）",
+    "pass": true
+  }
+}

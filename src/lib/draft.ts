@@ -22,6 +22,7 @@
  *   夏季聯賽→落選者進自由市場→歸檔），供腳本與休賽期流程呼叫。
  */
 import { BALANCE } from '../config.ts';
+import { teamNameZh } from './displayText.ts';
 import type {
   DraftLotteryResult,
   DraftPickResult,
@@ -298,7 +299,7 @@ export function makePick(
     type: 'draft',
     teamIds: [holder],
     playerIds: [player.id],
-    description: `第 ${slot.pick} 順位：${holder} 選中 ${prospect.name}（${prospect.position}，球探評估 ${view.estimatedOverall}，潛力 ${view.estimatedPotential}）`,
+    description: `第 ${slot.pick} 順位：${teamNameZh(league, holder)}選中 ${prospect.nameZh ?? prospect.name}（${prospect.position}，球探評估 ${view.estimatedOverall}，潛力 ${view.estimatedPotential}）`,
     date,
   });
   return result;

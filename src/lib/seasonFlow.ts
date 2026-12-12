@@ -43,6 +43,7 @@
  * - 下一季：須由整合層建立新 Season，本模組不開新季。
  */
 import type { DecisionEvent, Game, League, Season } from '../types.ts';
+import { teamNameZh } from './displayText.ts';
 import { addDays, applySimulatedGames, simulateDayDetailed } from './season.ts';
 import { scheduleDatesForYear } from './schedule.ts';
 import type { RotationPlan } from './sim.ts';
@@ -83,9 +84,9 @@ export const FLOW_STAGES: FlowStageDef[] = [
   { id: 'playIn', phase: 'playIn', labelZh: '附加賽', description: '例行賽結束後，各聯盟第 7–10 名打附加賽。' },
   { id: 'playoffs', phase: 'playoffs', labelZh: '季後賽', description: '分區季後賽（第一輪、分區準決賽、分區決賽）。' },
   { id: 'finals', phase: 'finals', labelZh: '總冠軍賽', description: '東西區冠軍爭總冠軍。' },
-  { id: 'awards', phase: 'awards', labelZh: '頒獎典禮', description: '總冠軍出爐後頒發獎項；獎項由 awards.ts 依本季數據評選（MVP／ROY／DPOY 等 13 張票選單），等玩家確認後呼叫 enterOffseason 進入休賽期。' },
+  { id: 'awards', phase: 'awards', labelZh: '頒獎典禮', description: '總冠軍出爐後頒發獎項（年度 MVP、最佳新秀、最佳防守球員等 13 個獎項，依本季數據評選），確認後進入休賽期。' },
   { id: 'offseason', phase: 'offseason', labelZh: '休賽期', description: '合約到期與自由球員市場已開放（階段 4）；選秀大會與夏季聯賽已開放（階段 6）；成長老化（階段 7）尚未開放，見休賽期步驟。' },
-  { id: 'nextSeason', phase: 'preseason', labelZh: '下一季', description: '開新一季：休賽期完成、開季檢查通過後換季（completeOffseasonAndRollover），由整合層建立新賽季。' },
+  { id: 'nextSeason', phase: 'preseason', labelZh: '下一季', description: '開新一季：休賽期完成、開季檢查通過後換季，建立新賽季。' },
 ];
 
 const PHASE_TO_STAGE: Record<SeasonPhase, FlowStageId> = {
@@ -442,7 +443,7 @@ export function offseasonSteps(league: League): OffseasonStep[] {
         return { ...s, status: 'current' as const, note: `樂透已抽出（${draft.draftYear} 屆），待選秀大會開始` };
       }
       if (draft.stage === 'draft') {
-        return { ...s, status: 'current' as const, note: `選秀進行中：第 ${draft.currentPick} 順位（${draft.currentTeamId ?? ''}），已選 ${draft.picksDone}/${draft.picksTotal}` };
+        return { ...s, status: 'current' as const, note: `選秀進行中：第 ${draft.currentPick} 順位（${teamNameZh(league, draft.currentTeamId)}），已選 ${draft.picksDone}/${draft.picksTotal}` };
       }
       return { ...s, status: 'done' as const, note: `選秀大會已完成（${draft.draftYear} 屆）` };
     }
@@ -648,7 +649,7 @@ export function advanceDay(league: League, rng: Rng, opts: AdvanceOptions = {}):
   if (phase === 'awards') {
     return finish({
       pauseReason: 'awards',
-      pauseDetail: '頒獎階段：請玩家確認獎項後呼叫 enterOffseason 進入休賽期',
+      pauseDetail: '頒獎階段：確認獎項後進入休賽期',
     });
   }
 
@@ -925,7 +926,7 @@ export function advanceToNextEvent(league: League, rng: Rng, opts: AdvanceOption
     if (phase === 'awards') {
       return packResult(
         league,
-        { played: [], stoppedEarly: false, pauseReason: 'awards', pauseDetail: '頒獎階段：請玩家確認獎項後呼叫 enterOffseason 進入休賽期', reminder: null, aiTradeProposal: null, aiTradesExecuted: 0 },
+        { played: [], stoppedEarly: false, pauseReason: 'awards', pauseDetail: '頒獎階段：確認獎項後進入休賽期', reminder: null, aiTradeProposal: null, aiTradesExecuted: 0 },
         null,
       );
     }
@@ -1292,7 +1293,7 @@ export function runPostseasonStage(
     return {
       ...base,
       executed: true,
-      detail: `季後賽已執行（${games.length} 場），總冠軍：${bracket.championTeamId ?? '未定'}`,
+      detail: `季後賽已執行（${games.length} 場），總冠軍：${bracket.championTeamId ? teamNameZh(league, bracket.championTeamId) : '未定'}`,
       games,
       phase: derivePhase(league),
     };

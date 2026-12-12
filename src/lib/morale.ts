@@ -266,8 +266,8 @@ export function recordTradeDemand(league: League, player: Player, team: Team, re
     season: league.currentSeason,
     date: league.season.currentDate,
     kind: 'trade',
-    title: `${player.name} 公開要求交易`,
-    detail: `${player.name}（${team.abbreviation}）因${reason}公開要求交易。`,
+    title: `${player.nameZh ?? player.name} 公開要求交易`,
+    detail: `${player.nameZh ?? player.name}（${team.nameZh}）因${reason}公開要求交易。`,
     teamId: team.id,
     playerId: player.id,
   };
@@ -422,8 +422,8 @@ export function fireCoachIfNeeded(league: League, rng: Rng): Array<{ teamId: str
       season: league.currentSeason,
       date: league.season.currentDate,
       kind: 'trade',
-      title: `${team.name} 開除總教練 ${coach.name}`,
-      detail: `${team.name} 戰績不佳（勝率 ${Math.round(winPct * 100)}%），且有 ${unhappy} 名球員與教練嚴重不合，球隊決定開除總教練 ${coach.name}。`,
+      title: `${team.nameZh}開除總教練 ${coach.name}`,
+      detail: `${team.nameZh}戰績不佳（勝率 ${Math.round(winPct * 100)}%），且有 ${unhappy} 名球員與教練嚴重不合，球隊決定開除總教練 ${coach.name}。`,
       teamId: team.id,
       playerId: null,
     });
@@ -447,8 +447,8 @@ export function withdrawTradeDemand(league: League, player: Player, team: Team):
     season: league.currentSeason,
     date: league.season.currentDate,
     kind: 'trade',
-    title: `${player.name} 撤回要求交易`,
-    detail: `${player.name}（${team.abbreviation}）因上場時間／角色／戰績改善、與教練不合下降且士氣回升，撤回要求交易。`,
+    title: `${player.nameZh ?? player.name} 撤回要求交易`,
+    detail: `${player.nameZh ?? player.name}（${team.nameZh}）因上場時間／角色／戰績改善、與教練不合下降且士氣回升，撤回要求交易。`,
     teamId: team.id,
     playerId: player.id,
   });

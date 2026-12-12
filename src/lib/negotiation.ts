@@ -13,6 +13,7 @@
  * - 談判狀態（冷卻期、10 天合約次數）存在模組層 WeakMap，不進 league 存檔。
  */
 import { BALANCE } from '../config.ts';
+import { teamNameZh } from './displayText.ts';
 import type { Contract, League, Player, SerializedNegotiationState } from '../types.ts';
 import {
   maxSalary,
@@ -465,7 +466,7 @@ export function signTenDayContract(
   const key = `${teamId}:${playerId}`;
   const used = state.tenDayCounts.get(key) ?? 0;
   if (used >= TEN_DAY_MAX_PER_SEASON) {
-    return { ok: false, violations: [`${displayName(player)}本季已在 ${teamId} 簽過 ${TEN_DAY_MAX_PER_SEASON} 張 10 天合約，不能再簽`] };
+    return { ok: false, violations: [`${displayName(player)}本季已在${teamNameZh(league, teamId)}簽過 ${TEN_DAY_MAX_PER_SEASON} 張 10 天合約，不能再簽`] };
   }
   if (standardCountOf(team) >= BALANCE.season.rosterMax) {
     return { ok: false, violations: [`名單已滿 ${BALANCE.season.rosterMax} 人，無法簽 10 天合約`] };
@@ -494,7 +495,7 @@ export function signTenDayContract(
     type: 'signing',
     teamIds: [teamId],
     playerIds: [playerId],
-    description: `${teamId} 以 10 天合約簽下 ${displayName(player)}（$${amount.toLocaleString('en-US')}，本季第 ${used + 1} 張）`,
+    description: `${teamNameZh(league, teamId)}以 10 天合約簽下 ${displayName(player)}（$${amount.toLocaleString('en-US')}，本季第 ${used + 1} 張）`,
   });
   return { ok: true, violations: [], contract };
 }

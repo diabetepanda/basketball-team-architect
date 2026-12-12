@@ -525,8 +525,9 @@ test('停止推進：advanceToDate 中途停止，停在當天結束、狀態可
 
 test('流程頁第 9 步說明：頒獎階段說明寫獎項已實作（不再寫「尚未實作」）', () => {
   const awards = FLOW_STAGES.find((s) => s.id === 'awards')!;
-  assert.match(awards.description, /awards\.ts/);
-  assert.match(awards.description, /13 張票選單/);
+  // 最後小修：說明是玩家可見文字，不得露出程式檔名／函式名
+  assert.doesNotMatch(awards.description, /awards\.ts|enterOffseason/);
+  assert.match(awards.description, /13 個獎項/);
   assert.doesNotMatch(awards.description, /尚未實作/);
 });
 

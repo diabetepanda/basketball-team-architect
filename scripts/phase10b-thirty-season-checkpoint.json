@@ -1,0 +1,2673 @@
+{
+  "rows": [
+    {
+      "season": 2026,
+      "openingSeason": 2027,
+      "seed": 1,
+      "champion": "LAL",
+      "opening": {
+        "diagnostics": {
+          "payrollDistPctCap": {
+            "min": 95.2,
+            "p25": 99.5,
+            "median": 116.3,
+            "p75": 126.9,
+            "max": 155.6,
+            "mean": 118.6,
+            "teamsOverCap": 22,
+            "teamsBelowFloor": 0
+          },
+          "byPhase": {
+            "contender": {
+              "teams": 7,
+              "overTaxTeams": 5,
+              "payrollMedianPctCap": 126.5,
+              "payrollMeanPctCap": 134.8
+            },
+            "competitive": {
+              "teams": 16,
+              "overTaxTeams": 8,
+              "payrollMedianPctCap": 123.9,
+              "payrollMeanPctCap": 119.1
+            },
+            "rebuilding": {
+              "teams": 7,
+              "overTaxTeams": 0,
+              "payrollMedianPctCap": 99,
+              "payrollMeanPctCap": 101.1
+            }
+          },
+          "salaryByBand": {
+            "90+": {
+              "n": 24,
+              "actualPerTeamPctCap": 22.3,
+              "expectedPerTeamPctCap": 21,
+              "actualVsExpected": 1.06
+            },
+            "85-89": {
+              "n": 43,
+              "actualPerTeamPctCap": 25.7,
+              "expectedPerTeamPctCap": 27,
+              "actualVsExpected": 0.952
+            },
+            "81-84": {
+              "n": 59,
+              "actualPerTeamPctCap": 22.1,
+              "expectedPerTeamPctCap": 23.4,
+              "actualVsExpected": 0.943
+            },
+            "78-80": {
+              "n": 83,
+              "actualPerTeamPctCap": 20.1,
+              "expectedPerTeamPctCap": 17.8,
+              "actualVsExpected": 1.13
+            },
+            "75-77": {
+              "n": 116,
+              "actualPerTeamPctCap": 13.9,
+              "expectedPerTeamPctCap": 15.3,
+              "actualVsExpected": 0.908
+            },
+            "72-74": {
+              "n": 71,
+              "actualPerTeamPctCap": 6.2,
+              "expectedPerTeamPctCap": 6.1,
+              "actualVsExpected": 1.02
+            },
+            "<72": {
+              "n": 54,
+              "actualPerTeamPctCap": 3.6,
+              "expectedPerTeamPctCap": 3.4,
+              "actualVsExpected": 1.06
+            }
+          },
+          "expiry": {
+            "1": {
+              "n": 34,
+              "n85Plus": 4,
+              "salarySharePct": 8
+            },
+            "2": {
+              "n": 236,
+              "n85Plus": 25,
+              "salarySharePct": 40.5
+            },
+            "3": {
+              "n": 128,
+              "n85Plus": 20,
+              "salarySharePct": 34.9
+            },
+            "4": {
+              "n": 45,
+              "n85Plus": 13,
+              "salarySharePct": 13.1
+            },
+            "5+": {
+              "n": 7,
+              "n85Plus": 5,
+              "salarySharePct": 3.5
+            }
+          },
+          "actualSalaryPerTeamPctCap": 113.9,
+          "expectedSalaryPerTeamPctCap": 114,
+          "actualVsExpected": 0.999,
+          "deadMoneyPerTeamPctCap": 4.7
+        },
+        "n": 450,
+        "mean": 78.1,
+        "n85Plus": 67,
+        "n90Plus": 24,
+        "overTaxTeams": 13,
+        "payrollMedianPctCap": 116.3,
+        "payrollMeanPctCap": 118.6,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 41,
+          "mean": 71.2,
+          "n85": 0,
+          "n90": 0
+        },
+        "real": {
+          "n": 409,
+          "mean": 78.7,
+          "n85": 67,
+          "n90": 24
+        },
+        "ageBands": {
+          "u24": {
+            "n": 157,
+            "mean": 76.8,
+            "n85": 20
+          },
+          "a25_29": {
+            "n": 183,
+            "mean": 78.8,
+            "n85": 27
+          },
+          "a30_34": {
+            "n": 86,
+            "mean": 78.4,
+            "n85": 15
+          },
+          "a35p": {
+            "n": 24,
+            "mean": 79.1,
+            "n85": 5
+          }
+        },
+        "freeAgentPool": 67,
+        "totalPlayers": 517
+      },
+      "overTaxTeams": 13,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 4.4,
+      "seasonSeconds": null,
+      "demandsThisSeason": null,
+      "coreWatchCount": 2,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 2,
+      "coreDetail": [
+        {
+          "playerId": "MIL-tyler-herro",
+          "name": "泰勒·赫洛",
+          "teamId": "MIL",
+          "overall": 85,
+          "age": 26,
+          "phase": null,
+          "morale": null,
+          "outcome": "retained",
+          "nowTeamId": "MIL",
+          "reason": null
+        },
+        {
+          "playerId": "GSW-jimmy-butler",
+          "name": "吉米·巴特勒",
+          "teamId": "GSW",
+          "overall": 85,
+          "age": 37,
+          "phase": null,
+          "morale": null,
+          "outcome": "retained",
+          "nowTeamId": "GSW",
+          "reason": null
+        }
+      ],
+      "sellCoreThisSeason": [],
+      "firstRound1v8": [],
+      "saveMB": 2.38,
+      "saveComponents": null,
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 12,
+        "fullMLE": 9,
+        "taxpayerMLE": 7,
+        "room": 2
+      },
+      "heldFuturePicks": 417,
+      "userFuturePicks": 9,
+      "faSigned": 191,
+      "qoReSign": 75,
+      "draftTradeOffers": 1,
+      "retired": 6
+    },
+    {
+      "season": 2027,
+      "openingSeason": 2028,
+      "seed": 2,
+      "champion": "LAL",
+      "opening": {
+        "diagnostics": {
+          "payrollDistPctCap": {
+            "min": 94.2,
+            "p25": 101.3,
+            "median": 120.2,
+            "p75": 132.5,
+            "max": 153,
+            "mean": 119.8,
+            "teamsOverCap": 26,
+            "teamsBelowFloor": 0
+          },
+          "byPhase": {
+            "contender": {
+              "teams": 9,
+              "overTaxTeams": 8,
+              "payrollMedianPctCap": 132.2,
+              "payrollMeanPctCap": 130.7
+            },
+            "competitive": {
+              "teams": 12,
+              "overTaxTeams": 4,
+              "payrollMedianPctCap": 120.2,
+              "payrollMeanPctCap": 118.1
+            },
+            "rebuilding": {
+              "teams": 9,
+              "overTaxTeams": 1,
+              "payrollMedianPctCap": 109.6,
+              "payrollMeanPctCap": 111.2
+            }
+          },
+          "salaryByBand": {
+            "90+": {
+              "n": 24,
+              "actualPerTeamPctCap": 20.7,
+              "expectedPerTeamPctCap": 20.9,
+              "actualVsExpected": 0.99
+            },
+            "85-89": {
+              "n": 48,
+              "actualPerTeamPctCap": 27.6,
+              "expectedPerTeamPctCap": 30.2,
+              "actualVsExpected": 0.913
+            },
+            "81-84": {
+              "n": 56,
+              "actualPerTeamPctCap": 19,
+              "expectedPerTeamPctCap": 22,
+              "actualVsExpected": 0.865
+            },
+            "78-80": {
+              "n": 103,
+              "actualPerTeamPctCap": 21.8,
+              "expectedPerTeamPctCap": 21.5,
+              "actualVsExpected": 1.013
+            },
+            "75-77": {
+              "n": 99,
+              "actualPerTeamPctCap": 11,
+              "expectedPerTeamPctCap": 13,
+              "actualVsExpected": 0.848
+            },
+            "72-74": {
+              "n": 65,
+              "actualPerTeamPctCap": 6,
+              "expectedPerTeamPctCap": 5.6,
+              "actualVsExpected": 1.076
+            },
+            "<72": {
+              "n": 55,
+              "actualPerTeamPctCap": 3.6,
+              "expectedPerTeamPctCap": 3.4,
+              "actualVsExpected": 1.073
+            }
+          },
+          "expiry": {
+            "1": {
+              "n": 47,
+              "n85Plus": 2,
+              "salarySharePct": 9.3
+            },
+            "2": {
+              "n": 279,
+              "n85Plus": 32,
+              "salarySharePct": 51.7
+            },
+            "3": {
+              "n": 74,
+              "n85Plus": 18,
+              "salarySharePct": 23
+            },
+            "4": {
+              "n": 50,
+              "n85Plus": 20,
+              "salarySharePct": 16.1
+            },
+            "5+": {
+              "n": 0,
+              "n85Plus": 0,
+              "salarySharePct": 0
+            }
+          },
+          "actualSalaryPerTeamPctCap": 109.7,
+          "expectedSalaryPerTeamPctCap": 116.5,
+          "actualVsExpected": 0.941,
+          "deadMoneyPerTeamPctCap": 10.1
+        },
+        "n": 450,
+        "mean": 78.1,
+        "n85Plus": 72,
+        "n90Plus": 24,
+        "overTaxTeams": 13,
+        "payrollMedianPctCap": 120.2,
+        "payrollMeanPctCap": 119.8,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 74,
+          "mean": 71.4,
+          "n85": 0,
+          "n90": 0
+        },
+        "real": {
+          "n": 376,
+          "mean": 79.4,
+          "n85": 72,
+          "n90": 24
+        },
+        "ageBands": {
+          "u24": {
+            "n": 166,
+            "mean": 76.4,
+            "n85": 18
+          },
+          "a25_29": {
+            "n": 164,
+            "mean": 79.6,
+            "n85": 32
+          },
+          "a30_34": {
+            "n": 90,
+            "mean": 79.4,
+            "n85": 18
+          },
+          "a35p": {
+            "n": 30,
+            "mean": 75.5,
+            "n85": 4
+          }
+        },
+        "freeAgentPool": 101,
+        "totalPlayers": 551
+      },
+      "overTaxTeams": 13,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 6.9,
+      "seasonSeconds": 19.5,
+      "demandsThisSeason": 0,
+      "coreWatchCount": 4,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 2,
+      "coreRetainedCount": 2,
+      "coreDetail": [
+        {
+          "playerId": "BKN-michael-porter-jr",
+          "name": "小麥可·波特",
+          "teamId": "BKN",
+          "overall": 85,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 62,
+          "outcome": "retained",
+          "nowTeamId": "BKN",
+          "reason": null
+        },
+        {
+          "playerId": "IND-pascal-siakam",
+          "name": "帕斯卡·席亞康",
+          "teamId": "IND",
+          "overall": 87,
+          "age": 33,
+          "phase": "rebuilding",
+          "morale": 59,
+          "outcome": "sold",
+          "nowTeamId": "POR",
+          "reason": null
+        },
+        {
+          "playerId": "MEM-ty-jerome",
+          "name": "泰·傑洛姆",
+          "teamId": "MEM",
+          "overall": 86,
+          "age": 30,
+          "phase": "rebuilding",
+          "morale": 32,
+          "outcome": "retained",
+          "nowTeamId": "MEM",
+          "reason": null
+        },
+        {
+          "playerId": "SAC-domantas-sabonis",
+          "name": "多曼塔斯·沙波尼斯",
+          "teamId": "SAC",
+          "overall": 85,
+          "age": 31,
+          "phase": "rebuilding",
+          "morale": 56,
+          "outcome": "sold",
+          "nowTeamId": "OKC",
+          "reason": null
+        }
+      ],
+      "sellCoreThisSeason": [
+        {
+          "playerId": "IND-pascal-siakam",
+          "teamId": "IND",
+          "date": "2028-01-01",
+          "detail": "賣至 POR，換回 Shaedon Sharpe、Kris Murray＋選秀權 PICK-POR-2028-R2"
+        },
+        {
+          "playerId": "SAC-domantas-sabonis",
+          "teamId": "SAC",
+          "date": "2028-01-01",
+          "detail": "賣至 OKC，換回 Cason Wallace、Bennett Stirtz＋選秀權 PICK-ATL-2030-R2"
+        }
+      ],
+      "firstRound1v8": [
+        {
+          "homeTeamId": "DET",
+          "awayTeamId": "CHI",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "winnerTeamId": "DET",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "PHI",
+          "awayTeamId": "CHA",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "CHA",
+          "homeWins": 2,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "CLE",
+          "awayTeamId": "ORL",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "CLE",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "TOR",
+          "awayTeamId": "MIA",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "TOR",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "OKC",
+          "awayTeamId": "NOP",
+          "homeSeed": 1,
+          "awaySeed": 7,
+          "winnerTeamId": "OKC",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "DEN",
+          "awayTeamId": "SAS",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "SAS",
+          "homeWins": 2,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "POR",
+          "awayTeamId": "UTA",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "UTA",
+          "homeWins": 0,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "LAL",
+          "awayTeamId": "DAL",
+          "homeSeed": 2,
+          "awaySeed": 8,
+          "winnerTeamId": "LAL",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        }
+      ],
+      "saveMB": 3.13,
+      "saveComponents": null,
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 14,
+        "fullMLE": 10,
+        "taxpayerMLE": 7,
+        "room": 2
+      },
+      "heldFuturePicks": 418,
+      "userFuturePicks": 9,
+      "faSigned": 235,
+      "qoReSign": 62,
+      "draftTradeOffers": 1,
+      "retired": 36
+    },
+    {
+      "season": 2028,
+      "openingSeason": 2029,
+      "seed": 3,
+      "champion": "LAL",
+      "opening": {
+        "diagnostics": {
+          "payrollDistPctCap": {
+            "min": 97.5,
+            "p25": 113.9,
+            "median": 118.1,
+            "p75": 128.9,
+            "max": 153.4,
+            "mean": 119.8,
+            "teamsOverCap": 28,
+            "teamsBelowFloor": 0
+          },
+          "byPhase": {
+            "contender": {
+              "teams": 12,
+              "overTaxTeams": 6,
+              "payrollMedianPctCap": 125,
+              "payrollMeanPctCap": 125.1
+            },
+            "competitive": {
+              "teams": 6,
+              "overTaxTeams": 4,
+              "payrollMedianPctCap": 134,
+              "payrollMeanPctCap": 130.4
+            },
+            "rebuilding": {
+              "teams": 12,
+              "overTaxTeams": 0,
+              "payrollMedianPctCap": 112.4,
+              "payrollMeanPctCap": 109.2
+            }
+          },
+          "salaryByBand": {
+            "90+": {
+              "n": 29,
+              "actualPerTeamPctCap": 24.1,
+              "expectedPerTeamPctCap": 24.3,
+              "actualVsExpected": 0.99
+            },
+            "85-89": {
+              "n": 43,
+              "actualPerTeamPctCap": 24.8,
+              "expectedPerTeamPctCap": 24.4,
+              "actualVsExpected": 1.015
+            },
+            "81-84": {
+              "n": 72,
+              "actualPerTeamPctCap": 24,
+              "expectedPerTeamPctCap": 26.8,
+              "actualVsExpected": 0.896
+            },
+            "78-80": {
+              "n": 95,
+              "actualPerTeamPctCap": 18.6,
+              "expectedPerTeamPctCap": 20,
+              "actualVsExpected": 0.933
+            },
+            "75-77": {
+              "n": 99,
+              "actualPerTeamPctCap": 9.5,
+              "expectedPerTeamPctCap": 12.6,
+              "actualVsExpected": 0.756
+            },
+            "72-74": {
+              "n": 53,
+              "actualPerTeamPctCap": 4.8,
+              "expectedPerTeamPctCap": 4.5,
+              "actualVsExpected": 1.074
+            },
+            "<72": {
+              "n": 59,
+              "actualPerTeamPctCap": 4.4,
+              "expectedPerTeamPctCap": 3.6,
+              "actualVsExpected": 1.199
+            }
+          },
+          "expiry": {
+            "1": {
+              "n": 63,
+              "n85Plus": 12,
+              "salarySharePct": 17.4
+            },
+            "2": {
+              "n": 230,
+              "n85Plus": 20,
+              "salarySharePct": 34.9
+            },
+            "3": {
+              "n": 112,
+              "n85Plus": 20,
+              "salarySharePct": 32.5
+            },
+            "4": {
+              "n": 45,
+              "n85Plus": 20,
+              "salarySharePct": 15.1
+            },
+            "5+": {
+              "n": 0,
+              "n85Plus": 0,
+              "salarySharePct": 0
+            }
+          },
+          "actualSalaryPerTeamPctCap": 110.2,
+          "expectedSalaryPerTeamPctCap": 116.2,
+          "actualVsExpected": 0.948,
+          "deadMoneyPerTeamPctCap": 9.6
+        },
+        "n": 450,
+        "mean": 78.3,
+        "n85Plus": 72,
+        "n90Plus": 29,
+        "overTaxTeams": 10,
+        "payrollMedianPctCap": 118.1,
+        "payrollMeanPctCap": 119.8,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 95,
+          "mean": 72.9,
+          "n85": 1,
+          "n90": 0
+        },
+        "real": {
+          "n": 355,
+          "mean": 79.8,
+          "n85": 71,
+          "n90": 29
+        },
+        "ageBands": {
+          "u24": {
+            "n": 158,
+            "mean": 76.4,
+            "n85": 16
+          },
+          "a25_29": {
+            "n": 161,
+            "mean": 80.5,
+            "n85": 35
+          },
+          "a30_34": {
+            "n": 103,
+            "mean": 78.9,
+            "n85": 19
+          },
+          "a35p": {
+            "n": 28,
+            "mean": 74.5,
+            "n85": 2
+          }
+        },
+        "freeAgentPool": 101,
+        "totalPlayers": 551
+      },
+      "overTaxTeams": 10,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 11.6,
+      "seasonSeconds": 32.7,
+      "demandsThisSeason": 5,
+      "coreWatchCount": 1,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 0,
+      "coreRetainedCount": 1,
+      "coreDetail": [
+        {
+          "playerId": "MEM-ty-jerome",
+          "name": "泰·傑洛姆",
+          "teamId": "MEM",
+          "overall": 86,
+          "age": 31,
+          "phase": "rebuilding",
+          "morale": 42,
+          "outcome": "retained",
+          "nowTeamId": "MEM",
+          "reason": null
+        }
+      ],
+      "sellCoreThisSeason": [],
+      "firstRound1v8": [
+        {
+          "homeTeamId": "PHI",
+          "awayTeamId": "MIL",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "winnerTeamId": "MIL",
+          "homeWins": 3,
+          "awayWins": 4,
+          "is1v8": true,
+          "seed1Won": false
+        },
+        {
+          "homeTeamId": "DET",
+          "awayTeamId": "TOR",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "DET",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "CHA",
+          "awayTeamId": "CLE",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "CLE",
+          "homeWins": 1,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "CHI",
+          "awayTeamId": "ORL",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "CHI",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "LAL",
+          "awayTeamId": "GSW",
+          "homeSeed": 1,
+          "awaySeed": 10,
+          "winnerTeamId": "LAL",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "SAS",
+          "awayTeamId": "DEN",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "SAS",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "NOP",
+          "awayTeamId": "UTA",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "NOP",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "OKC",
+          "awayTeamId": "POR",
+          "homeSeed": 2,
+          "awaySeed": 8,
+          "winnerTeamId": "POR",
+          "homeWins": 0,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        }
+      ],
+      "saveMB": 3.85,
+      "saveComponents": null,
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 13,
+        "fullMLE": 15,
+        "taxpayerMLE": 6,
+        "room": 3
+      },
+      "heldFuturePicks": 418,
+      "userFuturePicks": 11,
+      "faSigned": 259,
+      "qoReSign": 100,
+      "draftTradeOffers": 1,
+      "retired": 70
+    },
+    {
+      "season": 2029,
+      "openingSeason": 2030,
+      "seed": 4,
+      "champion": "LAL",
+      "opening": {
+        "diagnostics": {
+          "payrollDistPctCap": {
+            "min": 99.2,
+            "p25": 112.9,
+            "median": 120.9,
+            "p75": 129.5,
+            "max": 145.5,
+            "mean": 120.6,
+            "teamsOverCap": 29,
+            "teamsBelowFloor": 0
+          },
+          "byPhase": {
+            "contender": {
+              "teams": 14,
+              "overTaxTeams": 6,
+              "payrollMedianPctCap": 119.3,
+              "payrollMeanPctCap": 123
+            },
+            "competitive": {
+              "teams": 6,
+              "overTaxTeams": 3,
+              "payrollMedianPctCap": 127.8,
+              "payrollMeanPctCap": 122.5
+            },
+            "rebuilding": {
+              "teams": 10,
+              "overTaxTeams": 4,
+              "payrollMedianPctCap": 121,
+              "payrollMeanPctCap": 116
+            }
+          },
+          "salaryByBand": {
+            "90+": {
+              "n": 25,
+              "actualPerTeamPctCap": 19.3,
+              "expectedPerTeamPctCap": 20.3,
+              "actualVsExpected": 0.952
+            },
+            "85-89": {
+              "n": 51,
+              "actualPerTeamPctCap": 27.5,
+              "expectedPerTeamPctCap": 29.6,
+              "actualVsExpected": 0.928
+            },
+            "81-84": {
+              "n": 79,
+              "actualPerTeamPctCap": 28.9,
+              "expectedPerTeamPctCap": 29.8,
+              "actualVsExpected": 0.97
+            },
+            "78-80": {
+              "n": 90,
+              "actualPerTeamPctCap": 17.3,
+              "expectedPerTeamPctCap": 19.1,
+              "actualVsExpected": 0.908
+            },
+            "75-77": {
+              "n": 90,
+              "actualPerTeamPctCap": 9.1,
+              "expectedPerTeamPctCap": 11.3,
+              "actualVsExpected": 0.805
+            },
+            "72-74": {
+              "n": 58,
+              "actualPerTeamPctCap": 5,
+              "expectedPerTeamPctCap": 4.9,
+              "actualVsExpected": 1.02
+            },
+            "<72": {
+              "n": 57,
+              "actualPerTeamPctCap": 3.8,
+              "expectedPerTeamPctCap": 3.6,
+              "actualVsExpected": 1.044
+            }
+          },
+          "expiry": {
+            "1": {
+              "n": 50,
+              "n85Plus": 5,
+              "salarySharePct": 9.3
+            },
+            "2": {
+              "n": 246,
+              "n85Plus": 24,
+              "salarySharePct": 41.1
+            },
+            "3": {
+              "n": 105,
+              "n85Plus": 25,
+              "salarySharePct": 34.3
+            },
+            "4": {
+              "n": 49,
+              "n85Plus": 22,
+              "salarySharePct": 15.3
+            },
+            "5+": {
+              "n": 0,
+              "n85Plus": 0,
+              "salarySharePct": 0
+            }
+          },
+          "actualSalaryPerTeamPctCap": 110.9,
+          "expectedSalaryPerTeamPctCap": 118.6,
+          "actualVsExpected": 0.935,
+          "deadMoneyPerTeamPctCap": 9.6
+        },
+        "n": 450,
+        "mean": 78.5,
+        "n85Plus": 76,
+        "n90Plus": 25,
+        "overTaxTeams": 13,
+        "payrollMedianPctCap": 120.9,
+        "payrollMeanPctCap": 120.6,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 116,
+          "mean": 73.9,
+          "n85": 5,
+          "n90": 0
+        },
+        "real": {
+          "n": 334,
+          "mean": 80.1,
+          "n85": 71,
+          "n90": 25
+        },
+        "ageBands": {
+          "u24": {
+            "n": 151,
+            "mean": 76.2,
+            "n85": 18
+          },
+          "a25_29": {
+            "n": 158,
+            "mean": 81.2,
+            "n85": 36
+          },
+          "a30_34": {
+            "n": 117,
+            "mean": 78.5,
+            "n85": 20
+          },
+          "a35p": {
+            "n": 24,
+            "mean": 75,
+            "n85": 2
+          }
+        },
+        "freeAgentPool": 104,
+        "totalPlayers": 554
+      },
+      "overTaxTeams": 13,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 15.9,
+      "seasonSeconds": 56.9,
+      "demandsThisSeason": 3,
+      "coreWatchCount": 11,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 3,
+      "coreRetainedCount": 8,
+      "coreDetail": [
+        {
+          "playerId": "BOS-jayson-tatum",
+          "name": "傑森·塔圖姆",
+          "teamId": "BOS",
+          "overall": 92,
+          "age": 31,
+          "phase": "rebuilding",
+          "morale": 53,
+          "outcome": "retained",
+          "nowTeamId": "BOS",
+          "reason": null
+        },
+        {
+          "playerId": "MIA-bam-adebayo",
+          "name": "巴姆·阿德巴約",
+          "teamId": "MIA",
+          "overall": 86,
+          "age": 32,
+          "phase": "rebuilding",
+          "morale": 57,
+          "outcome": "sold",
+          "nowTeamId": "DEN",
+          "reason": null
+        },
+        {
+          "playerId": "MIA-giannis-antetokounmpo",
+          "name": "揚尼斯·安戴托昆波",
+          "teamId": "GSW",
+          "overall": 94,
+          "age": 34,
+          "phase": "competitive",
+          "morale": 38,
+          "outcome": "retained",
+          "nowTeamId": "GSW",
+          "reason": null
+        },
+        {
+          "playerId": "MIL-tyler-herro",
+          "name": "泰勒·赫洛",
+          "teamId": "BOS",
+          "overall": 85,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 56,
+          "outcome": "retained",
+          "nowTeamId": "BOS",
+          "reason": null
+        },
+        {
+          "playerId": "NYK-karl-anthony-towns",
+          "name": "卡爾-安東尼·唐斯",
+          "teamId": "MIA",
+          "overall": 90,
+          "age": 33,
+          "phase": "rebuilding",
+          "morale": 48,
+          "outcome": "retained",
+          "nowTeamId": "MIA",
+          "reason": null
+        },
+        {
+          "playerId": "NYK-og-anunoby",
+          "name": "O·G·阿努諾比",
+          "teamId": "NYK",
+          "overall": 85,
+          "age": 32,
+          "phase": "rebuilding",
+          "morale": 44,
+          "outcome": "sold",
+          "nowTeamId": "BKN",
+          "reason": null
+        },
+        {
+          "playerId": "WAS-trae-young",
+          "name": "崔·楊",
+          "teamId": "NYK",
+          "overall": 85,
+          "age": 31,
+          "phase": "rebuilding",
+          "morale": 65,
+          "outcome": "retained",
+          "nowTeamId": "NYK",
+          "reason": null
+        },
+        {
+          "playerId": "LAC-darius-garland",
+          "name": "達瑞斯·賈蘭德",
+          "teamId": "LAC",
+          "overall": 86,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 41,
+          "outcome": "retained",
+          "nowTeamId": "LAC",
+          "reason": null
+        },
+        {
+          "playerId": "MEM-ty-jerome",
+          "name": "泰·傑洛姆",
+          "teamId": "MEM",
+          "overall": 85,
+          "age": 32,
+          "phase": "rebuilding",
+          "morale": 47,
+          "outcome": "sold",
+          "nowTeamId": "DET",
+          "reason": null
+        },
+        {
+          "playerId": "PHX-devin-booker",
+          "name": "德文·布克",
+          "teamId": "PHX",
+          "overall": 90,
+          "age": 32,
+          "phase": "rebuilding",
+          "morale": 62,
+          "outcome": "retained",
+          "nowTeamId": "PHX",
+          "reason": null
+        },
+        {
+          "playerId": "UTA-jaren-jackson-jr",
+          "name": "小賈倫·傑克森",
+          "teamId": "PHX",
+          "overall": 86,
+          "age": 30,
+          "phase": "rebuilding",
+          "morale": 76,
+          "outcome": "retained",
+          "nowTeamId": "PHX",
+          "reason": null
+        }
+      ],
+      "sellCoreThisSeason": [
+        {
+          "playerId": "MIA-bam-adebayo",
+          "teamId": "MIA",
+          "date": "2030-01-01",
+          "detail": "賣至 DEN，換回 Braylon Mullins、Christian Braun＋選秀權 PICK-CLE-2031-R1"
+        },
+        {
+          "playerId": "NYK-og-anunoby",
+          "teamId": "NYK",
+          "date": "2030-01-01",
+          "detail": "賣至 OKC，換回 Onyeka Okongwu＋選秀權 PICK-OKC-2030-R1"
+        },
+        {
+          "playerId": "MEM-ty-jerome",
+          "teamId": "MEM",
+          "date": "2030-01-01",
+          "detail": "賣至 DET，換回 Brice Sensabaugh、Josh Minott＋選秀權 PICK-DAL-2031-R2"
+        }
+      ],
+      "firstRound1v8": [
+        {
+          "homeTeamId": "MIL",
+          "awayTeamId": "WAS",
+          "homeSeed": 1,
+          "awaySeed": 9,
+          "winnerTeamId": "MIL",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "PHI",
+          "awayTeamId": "CHA",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "PHI",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "TOR",
+          "awayTeamId": "CHI",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "TOR",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "ORL",
+          "awayTeamId": "CLE",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "CLE",
+          "homeWins": 2,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "LAL",
+          "awayTeamId": "NOP",
+          "homeSeed": 1,
+          "awaySeed": 7,
+          "winnerTeamId": "LAL",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "MIN",
+          "awayTeamId": "SAS",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "MIN",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "DEN",
+          "awayTeamId": "POR",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "DEN",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "OKC",
+          "awayTeamId": "GSW",
+          "homeSeed": 2,
+          "awaySeed": 8,
+          "winnerTeamId": "OKC",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": false,
+          "seed1Won": null
+        }
+      ],
+      "saveMB": 4.54,
+      "saveComponents": null,
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 9,
+        "fullMLE": 15,
+        "taxpayerMLE": 4,
+        "room": 9
+      },
+      "heldFuturePicks": 418,
+      "userFuturePicks": 12,
+      "faSigned": 239,
+      "qoReSign": 94,
+      "draftTradeOffers": 1,
+      "retired": 67
+    },
+    {
+      "season": 2030,
+      "openingSeason": 2031,
+      "seed": 5,
+      "champion": "LAL",
+      "opening": {
+        "diagnostics": {
+          "payrollDistPctCap": {
+            "min": 101.9,
+            "p25": 113.1,
+            "median": 122.5,
+            "p75": 126.5,
+            "max": 147.4,
+            "mean": 120.9,
+            "teamsOverCap": 30,
+            "teamsBelowFloor": 0
+          },
+          "byPhase": {
+            "contender": {
+              "teams": 14,
+              "overTaxTeams": 7,
+              "payrollMedianPctCap": 123,
+              "payrollMeanPctCap": 121.3
+            },
+            "competitive": {
+              "teams": 5,
+              "overTaxTeams": 5,
+              "payrollMedianPctCap": 126.5,
+              "payrollMeanPctCap": 130.6
+            },
+            "rebuilding": {
+              "teams": 11,
+              "overTaxTeams": 3,
+              "payrollMedianPctCap": 113.1,
+              "payrollMeanPctCap": 116
+            }
+          },
+          "salaryByBand": {
+            "90+": {
+              "n": 23,
+              "actualPerTeamPctCap": 18.3,
+              "expectedPerTeamPctCap": 18.9,
+              "actualVsExpected": 0.971
+            },
+            "85-89": {
+              "n": 56,
+              "actualPerTeamPctCap": 30.7,
+              "expectedPerTeamPctCap": 32,
+              "actualVsExpected": 0.957
+            },
+            "81-84": {
+              "n": 77,
+              "actualPerTeamPctCap": 27.5,
+              "expectedPerTeamPctCap": 28.7,
+              "actualVsExpected": 0.96
+            },
+            "78-80": {
+              "n": 103,
+              "actualPerTeamPctCap": 19.5,
+              "expectedPerTeamPctCap": 21.1,
+              "actualVsExpected": 0.928
+            },
+            "75-77": {
+              "n": 78,
+              "actualPerTeamPctCap": 7.4,
+              "expectedPerTeamPctCap": 9.8,
+              "actualVsExpected": 0.756
+            },
+            "72-74": {
+              "n": 55,
+              "actualPerTeamPctCap": 4.7,
+              "expectedPerTeamPctCap": 4.7,
+              "actualVsExpected": 1.01
+            },
+            "<72": {
+              "n": 58,
+              "actualPerTeamPctCap": 3.8,
+              "expectedPerTeamPctCap": 3.5,
+              "actualVsExpected": 1.083
+            }
+          },
+          "expiry": {
+            "1": {
+              "n": 45,
+              "n85Plus": 6,
+              "salarySharePct": 7.8
+            },
+            "2": {
+              "n": 246,
+              "n85Plus": 33,
+              "salarySharePct": 45.6
+            },
+            "3": {
+              "n": 114,
+              "n85Plus": 23,
+              "salarySharePct": 32.7
+            },
+            "4": {
+              "n": 45,
+              "n85Plus": 17,
+              "salarySharePct": 14
+            },
+            "5+": {
+              "n": 0,
+              "n85Plus": 0,
+              "salarySharePct": 0
+            }
+          },
+          "actualSalaryPerTeamPctCap": 112,
+          "expectedSalaryPerTeamPctCap": 118.6,
+          "actualVsExpected": 0.944,
+          "deadMoneyPerTeamPctCap": 8.9
+        },
+        "n": 450,
+        "mean": 78.5,
+        "n85Plus": 79,
+        "n90Plus": 23,
+        "overTaxTeams": 15,
+        "payrollMedianPctCap": 122.5,
+        "payrollMeanPctCap": 120.9,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 137,
+          "mean": 74.6,
+          "n85": 7,
+          "n90": 0
+        },
+        "real": {
+          "n": 313,
+          "mean": 80.2,
+          "n85": 72,
+          "n90": 23
+        },
+        "ageBands": {
+          "u24": {
+            "n": 143,
+            "mean": 75.5,
+            "n85": 14
+          },
+          "a25_29": {
+            "n": 154,
+            "mean": 81.5,
+            "n85": 39
+          },
+          "a30_34": {
+            "n": 129,
+            "mean": 79,
+            "n85": 22
+          },
+          "a35p": {
+            "n": 24,
+            "mean": 74.4,
+            "n85": 4
+          }
+        },
+        "freeAgentPool": 96,
+        "totalPlayers": 546
+      },
+      "overTaxTeams": 15,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 23.9,
+      "seasonSeconds": 79.5,
+      "demandsThisSeason": 5,
+      "coreWatchCount": 5,
+      "coreLetGoCount": 1,
+      "coreSoldCount": 2,
+      "coreRetainedCount": 2,
+      "coreDetail": [
+        {
+          "playerId": "BOS-jayson-tatum",
+          "name": "傑森·塔圖姆",
+          "teamId": "BOS",
+          "overall": 90,
+          "age": 32,
+          "phase": "rebuilding",
+          "morale": 47,
+          "outcome": "freeDeparture",
+          "nowTeamId": "NYK",
+          "reason": "重建隊時間線不合（33 歲核心與重建期錯位）；球員士氣低（47），留隊意願低"
+        },
+        {
+          "playerId": "MIL-tyler-herro",
+          "name": "泰勒·赫洛",
+          "teamId": "BOS",
+          "overall": 85,
+          "age": 30,
+          "phase": "rebuilding",
+          "morale": 59,
+          "outcome": "retained",
+          "nowTeamId": "BOS",
+          "reason": null
+        },
+        {
+          "playerId": "NYK-karl-anthony-towns",
+          "name": "卡爾-安東尼·唐斯",
+          "teamId": "MIA",
+          "overall": 89,
+          "age": 34,
+          "phase": "rebuilding",
+          "morale": 47,
+          "outcome": "sold",
+          "nowTeamId": "GSW",
+          "reason": null
+        },
+        {
+          "playerId": "PHX-devin-booker",
+          "name": "德文·布克",
+          "teamId": "PHX",
+          "overall": 89,
+          "age": 33,
+          "phase": "rebuilding",
+          "morale": 52,
+          "outcome": "sold",
+          "nowTeamId": "OKC",
+          "reason": null
+        },
+        {
+          "playerId": "UTA-jaren-jackson-jr",
+          "name": "小賈倫·傑克森",
+          "teamId": "PHX",
+          "overall": 86,
+          "age": 31,
+          "phase": "rebuilding",
+          "morale": 63,
+          "outcome": "retained",
+          "nowTeamId": "PHX",
+          "reason": null
+        }
+      ],
+      "sellCoreThisSeason": [
+        {
+          "playerId": "NYK-karl-anthony-towns",
+          "teamId": "MIA",
+          "date": "2031-01-01",
+          "detail": "賣至 NOP，換回 Trey Murphy III＋選秀權 PICK-NOP-2031-R1"
+        },
+        {
+          "playerId": "PHX-devin-booker",
+          "teamId": "PHX",
+          "date": "2031-01-01",
+          "detail": "賣至 OKC，換回 Aday Mara＋選秀權 PICK-OKC-2031-R1"
+        }
+      ],
+      "firstRound1v8": [
+        {
+          "homeTeamId": "PHI",
+          "awayTeamId": "WAS",
+          "homeSeed": 1,
+          "awaySeed": 9,
+          "winnerTeamId": "PHI",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "MIL",
+          "awayTeamId": "TOR",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "TOR",
+          "homeWins": 1,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "DET",
+          "awayTeamId": "CHI",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "DET",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "ORL",
+          "awayTeamId": "CHA",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "CHA",
+          "homeWins": 3,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "LAL",
+          "awayTeamId": "MIN",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "winnerTeamId": "LAL",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "OKC",
+          "awayTeamId": "SAS",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "SAS",
+          "homeWins": 0,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "DEN",
+          "awayTeamId": "HOU",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "DEN",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "NOP",
+          "awayTeamId": "POR",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "NOP",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        }
+      ],
+      "saveMB": 4.91,
+      "saveComponents": null,
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 13,
+        "fullMLE": 17,
+        "taxpayerMLE": 8,
+        "room": 8
+      },
+      "heldFuturePicks": 420,
+      "userFuturePicks": 13,
+      "faSigned": 241,
+      "qoReSign": 89,
+      "draftTradeOffers": 1,
+      "retired": 78
+    },
+    {
+      "season": 2031,
+      "openingSeason": 2032,
+      "seed": 6,
+      "champion": "PHI",
+      "opening": {
+        "diagnostics": {
+          "payrollDistPctCap": {
+            "min": 99.9,
+            "p25": 113.2,
+            "median": 121.8,
+            "p75": 126.3,
+            "max": 142.2,
+            "mean": 120.8,
+            "teamsOverCap": 29,
+            "teamsBelowFloor": 0
+          },
+          "byPhase": {
+            "contender": {
+              "teams": 13,
+              "overTaxTeams": 9,
+              "payrollMedianPctCap": 123.8,
+              "payrollMeanPctCap": 125.5
+            },
+            "competitive": {
+              "teams": 3,
+              "overTaxTeams": 2,
+              "payrollMedianPctCap": 124.3,
+              "payrollMeanPctCap": 127.5
+            },
+            "rebuilding": {
+              "teams": 14,
+              "overTaxTeams": 4,
+              "payrollMedianPctCap": 116.7,
+              "payrollMeanPctCap": 115
+            }
+          },
+          "salaryByBand": {
+            "90+": {
+              "n": 22,
+              "actualPerTeamPctCap": 16.9,
+              "expectedPerTeamPctCap": 17.9,
+              "actualVsExpected": 0.947
+            },
+            "85-89": {
+              "n": 51,
+              "actualPerTeamPctCap": 28.8,
+              "expectedPerTeamPctCap": 28.1,
+              "actualVsExpected": 1.022
+            },
+            "81-84": {
+              "n": 86,
+              "actualPerTeamPctCap": 30.3,
+              "expectedPerTeamPctCap": 31.3,
+              "actualVsExpected": 0.967
+            },
+            "78-80": {
+              "n": 104,
+              "actualPerTeamPctCap": 19.8,
+              "expectedPerTeamPctCap": 21.1,
+              "actualVsExpected": 0.94
+            },
+            "75-77": {
+              "n": 71,
+              "actualPerTeamPctCap": 7.1,
+              "expectedPerTeamPctCap": 8.7,
+              "actualVsExpected": 0.808
+            },
+            "72-74": {
+              "n": 56,
+              "actualPerTeamPctCap": 4.7,
+              "expectedPerTeamPctCap": 4.7,
+              "actualVsExpected": 0.989
+            },
+            "<72": {
+              "n": 60,
+              "actualPerTeamPctCap": 4.4,
+              "expectedPerTeamPctCap": 3.7,
+              "actualVsExpected": 1.179
+            }
+          },
+          "expiry": {
+            "1": {
+              "n": 66,
+              "n85Plus": 5,
+              "salarySharePct": 10.6
+            },
+            "2": {
+              "n": 228,
+              "n85Plus": 30,
+              "salarySharePct": 44.7
+            },
+            "3": {
+              "n": 111,
+              "n85Plus": 20,
+              "salarySharePct": 31.6
+            },
+            "4": {
+              "n": 45,
+              "n85Plus": 18,
+              "salarySharePct": 13.1
+            },
+            "5+": {
+              "n": 0,
+              "n85Plus": 0,
+              "salarySharePct": 0
+            }
+          },
+          "actualSalaryPerTeamPctCap": 111.9,
+          "expectedSalaryPerTeamPctCap": 115.6,
+          "actualVsExpected": 0.968,
+          "deadMoneyPerTeamPctCap": 8.9
+        },
+        "n": 450,
+        "mean": 78.5,
+        "n85Plus": 73,
+        "n90Plus": 22,
+        "overTaxTeams": 15,
+        "payrollMedianPctCap": 121.8,
+        "payrollMeanPctCap": 120.8,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 166,
+          "mean": 75.7,
+          "n85": 10,
+          "n90": 0
+        },
+        "real": {
+          "n": 284,
+          "mean": 80.2,
+          "n85": 63,
+          "n90": 22
+        },
+        "ageBands": {
+          "u24": {
+            "n": 146,
+            "mean": 75.5,
+            "n85": 8
+          },
+          "a25_29": {
+            "n": 145,
+            "mean": 82,
+            "n85": 45
+          },
+          "a30_34": {
+            "n": 135,
+            "mean": 78.5,
+            "n85": 17
+          },
+          "a35p": {
+            "n": 24,
+            "mean": 75.9,
+            "n85": 3
+          }
+        },
+        "freeAgentPool": 90,
+        "totalPlayers": 540
+      },
+      "overTaxTeams": 15,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 29.6,
+      "seasonSeconds": 113.7,
+      "demandsThisSeason": 10,
+      "coreWatchCount": 6,
+      "coreLetGoCount": 1,
+      "coreSoldCount": 1,
+      "coreRetainedCount": 3,
+      "coreDetail": [
+        {
+          "playerId": "ATL-jalen-johnson",
+          "name": "傑倫·強森",
+          "teamId": "ATL",
+          "overall": 87,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 51,
+          "outcome": "retained",
+          "nowTeamId": "ATL",
+          "reason": null
+        },
+        {
+          "playerId": "BOS-jayson-tatum",
+          "name": "傑森·塔圖姆",
+          "teamId": "NYK",
+          "overall": 89,
+          "age": 33,
+          "phase": "rebuilding",
+          "morale": 47,
+          "outcome": "retained",
+          "nowTeamId": "NYK",
+          "reason": null
+        },
+        {
+          "playerId": "NYK-karl-anthony-towns",
+          "name": "卡爾-安東尼·唐斯",
+          "teamId": "GSW",
+          "overall": 85,
+          "age": 35,
+          "phase": "competitive",
+          "morale": 54,
+          "outcome": "retained",
+          "nowTeamId": "GSW",
+          "reason": null
+        },
+        {
+          "playerId": "GSW-brandin-podziemski",
+          "name": "布蘭丁·波傑姆斯基",
+          "teamId": "MIA",
+          "overall": 85,
+          "age": 28,
+          "phase": "rebuilding",
+          "morale": 54,
+          "outcome": "retired",
+          "nowTeamId": null,
+          "reason": null
+        },
+        {
+          "playerId": "MEM-jaylen-wells",
+          "name": "傑倫·威爾斯",
+          "teamId": "UTA",
+          "overall": 85,
+          "age": 28,
+          "phase": "rebuilding",
+          "morale": 36,
+          "outcome": "freeDeparture",
+          "nowTeamId": "CHI",
+          "reason": "球員曾要求交易，想離開"
+        },
+        {
+          "playerId": "UTA-jaren-jackson-jr",
+          "name": "小賈倫·傑克森",
+          "teamId": "PHX",
+          "overall": 85,
+          "age": 32,
+          "phase": "rebuilding",
+          "morale": 32,
+          "outcome": "sold",
+          "nowTeamId": "OKC",
+          "reason": null
+        }
+      ],
+      "sellCoreThisSeason": [
+        {
+          "playerId": "UTA-jaren-jackson-jr",
+          "teamId": "PHX",
+          "date": "2031-11-01",
+          "detail": "賣至 OKC，換回 Chris Cenac Jr.＋選秀權 PICK-ATL-2032-R2"
+        },
+        {
+          "playerId": "GSW-brandin-podziemski",
+          "teamId": "MIA",
+          "date": "2032-01-01",
+          "detail": "賣至 POR，換回 Jaden Brown、Pascal Siakam＋選秀權 PICK-POR-2032-R1"
+        }
+      ],
+      "firstRound1v8": [
+        {
+          "homeTeamId": "PHI",
+          "awayTeamId": "CLE",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "winnerTeamId": "PHI",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "DET",
+          "awayTeamId": "CHA",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "DET",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "CHI",
+          "awayTeamId": "TOR",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "CHI",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "MIL",
+          "awayTeamId": "ORL",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "MIL",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "DEN",
+          "awayTeamId": "MIN",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "winnerTeamId": "DEN",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "LAL",
+          "awayTeamId": "POR",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "LAL",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "NOP",
+          "awayTeamId": "SAS",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "NOP",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "OKC",
+          "awayTeamId": "GSW",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "OKC",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": false,
+          "seed1Won": null
+        }
+      ],
+      "saveMB": 5.23,
+      "saveComponents": null,
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 10,
+        "fullMLE": 20,
+        "taxpayerMLE": 6,
+        "room": 6
+      },
+      "heldFuturePicks": 420,
+      "userFuturePicks": 13,
+      "faSigned": 222,
+      "qoReSign": 91,
+      "draftTradeOffers": 1,
+      "retired": 76
+    },
+    {
+      "season": 2032,
+      "openingSeason": 2033,
+      "seed": 7,
+      "champion": "MIL",
+      "opening": {
+        "diagnostics": {
+          "payrollDistPctCap": {
+            "min": 105,
+            "p25": 113,
+            "median": 118.4,
+            "p75": 124.5,
+            "max": 133.5,
+            "mean": 118.6,
+            "teamsOverCap": 30,
+            "teamsBelowFloor": 0
+          },
+          "byPhase": {
+            "contender": {
+              "teams": 14,
+              "overTaxTeams": 6,
+              "payrollMedianPctCap": 121.3,
+              "payrollMeanPctCap": 117.8
+            },
+            "competitive": {
+              "teams": 4,
+              "overTaxTeams": 3,
+              "payrollMedianPctCap": 124.5,
+              "payrollMeanPctCap": 124.2
+            },
+            "rebuilding": {
+              "teams": 12,
+              "overTaxTeams": 2,
+              "payrollMedianPctCap": 116.9,
+              "payrollMeanPctCap": 117.8
+            }
+          },
+          "salaryByBand": {
+            "90+": {
+              "n": 20,
+              "actualPerTeamPctCap": 15.6,
+              "expectedPerTeamPctCap": 15.7,
+              "actualVsExpected": 0.992
+            },
+            "85-89": {
+              "n": 51,
+              "actualPerTeamPctCap": 27.3,
+              "expectedPerTeamPctCap": 27.6,
+              "actualVsExpected": 0.992
+            },
+            "81-84": {
+              "n": 96,
+              "actualPerTeamPctCap": 32.5,
+              "expectedPerTeamPctCap": 34.5,
+              "actualVsExpected": 0.941
+            },
+            "78-80": {
+              "n": 93,
+              "actualPerTeamPctCap": 17.4,
+              "expectedPerTeamPctCap": 18.2,
+              "actualVsExpected": 0.953
+            },
+            "75-77": {
+              "n": 74,
+              "actualPerTeamPctCap": 7.5,
+              "expectedPerTeamPctCap": 8.9,
+              "actualVsExpected": 0.838
+            },
+            "72-74": {
+              "n": 54,
+              "actualPerTeamPctCap": 4.5,
+              "expectedPerTeamPctCap": 4.6,
+              "actualVsExpected": 0.97
+            },
+            "<72": {
+              "n": 62,
+              "actualPerTeamPctCap": 5.3,
+              "expectedPerTeamPctCap": 4.2,
+              "actualVsExpected": 1.279
+            }
+          },
+          "expiry": {
+            "1": {
+              "n": 61,
+              "n85Plus": 5,
+              "salarySharePct": 10.7
+            },
+            "2": {
+              "n": 230,
+              "n85Plus": 29,
+              "salarySharePct": 45.7
+            },
+            "3": {
+              "n": 117,
+              "n85Plus": 21,
+              "salarySharePct": 32.6
+            },
+            "4": {
+              "n": 42,
+              "n85Plus": 16,
+              "salarySharePct": 11.1
+            },
+            "5+": {
+              "n": 0,
+              "n85Plus": 0,
+              "salarySharePct": 0
+            }
+          },
+          "actualSalaryPerTeamPctCap": 110,
+          "expectedSalaryPerTeamPctCap": 113.7,
+          "actualVsExpected": 0.968,
+          "deadMoneyPerTeamPctCap": 8.6
+        },
+        "n": 450,
+        "mean": 78.6,
+        "n85Plus": 71,
+        "n90Plus": 20,
+        "overTaxTeams": 11,
+        "payrollMedianPctCap": 118.4,
+        "payrollMeanPctCap": 118.6,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 180,
+          "mean": 76.9,
+          "n85": 14,
+          "n90": 0
+        },
+        "real": {
+          "n": 270,
+          "mean": 79.7,
+          "n85": 57,
+          "n90": 20
+        },
+        "ageBands": {
+          "u24": {
+            "n": 139,
+            "mean": 76.1,
+            "n85": 8
+          },
+          "a25_29": {
+            "n": 139,
+            "mean": 82.2,
+            "n85": 38
+          },
+          "a30_34": {
+            "n": 128,
+            "mean": 79,
+            "n85": 22
+          },
+          "a35p": {
+            "n": 44,
+            "mean": 73.7,
+            "n85": 3
+          }
+        },
+        "freeAgentPool": 100,
+        "totalPlayers": 550
+      },
+      "overTaxTeams": 11,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 36.3,
+      "seasonSeconds": 144.8,
+      "demandsThisSeason": 7,
+      "coreWatchCount": 4,
+      "coreLetGoCount": 1,
+      "coreSoldCount": 2,
+      "coreRetainedCount": 1,
+      "coreDetail": [
+        {
+          "playerId": "ATL-dyson-daniels",
+          "name": "戴森·丹尼爾斯",
+          "teamId": "ATL",
+          "overall": 85,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 60,
+          "outcome": "retained",
+          "nowTeamId": "ATL",
+          "reason": null
+        },
+        {
+          "playerId": "BOS-jayson-tatum",
+          "name": "傑森·塔圖姆",
+          "teamId": "NYK",
+          "overall": 87,
+          "age": 34,
+          "phase": "rebuilding",
+          "morale": 47,
+          "outcome": "sold",
+          "nowTeamId": "OKC",
+          "reason": null
+        },
+        {
+          "playerId": "IND-tyrese-haliburton",
+          "name": "泰瑞斯·哈利伯頓",
+          "teamId": "DAL",
+          "overall": 89,
+          "age": 32,
+          "phase": "rebuilding",
+          "morale": 54,
+          "outcome": "sold",
+          "nowTeamId": "SAS",
+          "reason": null
+        },
+        {
+          "playerId": "MEM-cedric-coward",
+          "name": "塞德里克·考沃德",
+          "teamId": "DEN",
+          "overall": 87,
+          "age": 29,
+          "phase": "contender",
+          "morale": 47,
+          "outcome": "freeDeparture",
+          "nowTeamId": "PHX",
+          "reason": "球隊選擇不續約核心，改走年輕化／薪資彈性"
+        }
+      ],
+      "sellCoreThisSeason": [
+        {
+          "playerId": "BOS-jayson-tatum",
+          "teamId": "NYK",
+          "date": "2033-01-01",
+          "detail": "賣至 OKC，換回 Noah Moore、Pelle Larsson＋選秀權 PICK-OKC-2034-R2"
+        },
+        {
+          "playerId": "IND-tyrese-haliburton",
+          "teamId": "DAL",
+          "date": "2033-01-01",
+          "detail": "賣至 SAS，換回 Dash Daniels、Karim Lopez＋選秀權 PICK-SAS-2033-R1"
+        },
+        {
+          "playerId": "PHI-adem-bona",
+          "teamId": "PHX",
+          "date": "2033-01-01",
+          "detail": "賣至 POR，換回 Jalen Thomas、Jordan Hawkins＋選秀權 PICK-POR-2034-R2"
+        }
+      ],
+      "firstRound1v8": [
+        {
+          "homeTeamId": "ORL",
+          "awayTeamId": "ATL",
+          "homeSeed": 1,
+          "awaySeed": 9,
+          "winnerTeamId": "ORL",
+          "homeWins": 4,
+          "awayWins": 2,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "CHA",
+          "awayTeamId": "PHI",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "CHA",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "CLE",
+          "awayTeamId": "TOR",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "TOR",
+          "homeWins": 3,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "DET",
+          "awayTeamId": "MIL",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "MIL",
+          "homeWins": 1,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "LAL",
+          "awayTeamId": "GSW",
+          "homeSeed": 1,
+          "awaySeed": 9,
+          "winnerTeamId": "LAL",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "POR",
+          "awayTeamId": "DEN",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "DEN",
+          "homeWins": 2,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "OKC",
+          "awayTeamId": "SAS",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "OKC",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "NOP",
+          "awayTeamId": "SAC",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "NOP",
+          "homeWins": 4,
+          "awayWins": 3,
+          "is1v8": false,
+          "seed1Won": null
+        }
+      ],
+      "saveMB": 5.47,
+      "saveComponents": null,
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 11,
+        "fullMLE": 18,
+        "taxpayerMLE": 3,
+        "room": 6
+      },
+      "heldFuturePicks": 420,
+      "userFuturePicks": 14,
+      "faSigned": 223,
+      "qoReSign": 109,
+      "draftTradeOffers": 1,
+      "retired": 60
+    },
+    {
+      "season": 2033,
+      "openingSeason": 2034,
+      "seed": 8,
+      "champion": "PHI",
+      "opening": {
+        "diagnostics": {
+          "payrollDistPctCap": {
+            "min": 97.1,
+            "p25": 103.6,
+            "median": 114.5,
+            "p75": 124.7,
+            "max": 141,
+            "mean": 115.2,
+            "teamsOverCap": 27,
+            "teamsBelowFloor": 0
+          },
+          "byPhase": {
+            "contender": {
+              "teams": 15,
+              "overTaxTeams": 3,
+              "payrollMedianPctCap": 112,
+              "payrollMeanPctCap": 113.7
+            },
+            "competitive": {
+              "teams": 4,
+              "overTaxTeams": 4,
+              "payrollMedianPctCap": 137,
+              "payrollMeanPctCap": 133.4
+            },
+            "rebuilding": {
+              "teams": 11,
+              "overTaxTeams": 1,
+              "payrollMedianPctCap": 113.2,
+              "payrollMeanPctCap": 110.6
+            }
+          },
+          "salaryByBand": {
+            "90+": {
+              "n": 18,
+              "actualPerTeamPctCap": 13.6,
+              "expectedPerTeamPctCap": 13.9,
+              "actualVsExpected": 0.98
+            },
+            "85-89": {
+              "n": 53,
+              "actualPerTeamPctCap": 28.3,
+              "expectedPerTeamPctCap": 28.7,
+              "actualVsExpected": 0.984
+            },
+            "81-84": {
+              "n": 84,
+              "actualPerTeamPctCap": 31,
+              "expectedPerTeamPctCap": 31,
+              "actualVsExpected": 1.001
+            },
+            "78-80": {
+              "n": 93,
+              "actualPerTeamPctCap": 17.7,
+              "expectedPerTeamPctCap": 17.8,
+              "actualVsExpected": 0.994
+            },
+            "75-77": {
+              "n": 77,
+              "actualPerTeamPctCap": 7.5,
+              "expectedPerTeamPctCap": 9.4,
+              "actualVsExpected": 0.792
+            },
+            "72-74": {
+              "n": 45,
+              "actualPerTeamPctCap": 3.9,
+              "expectedPerTeamPctCap": 3.8,
+              "actualVsExpected": 1.023
+            },
+            "<72": {
+              "n": 80,
+              "actualPerTeamPctCap": 6,
+              "expectedPerTeamPctCap": 5.1,
+              "actualVsExpected": 1.195
+            }
+          },
+          "expiry": {
+            "1": {
+              "n": 67,
+              "n85Plus": 8,
+              "salarySharePct": 13
+            },
+            "2": {
+              "n": 232,
+              "n85Plus": 25,
+              "salarySharePct": 43.6
+            },
+            "3": {
+              "n": 107,
+              "n85Plus": 22,
+              "salarySharePct": 31.1
+            },
+            "4": {
+              "n": 44,
+              "n85Plus": 16,
+              "salarySharePct": 12.3
+            },
+            "5+": {
+              "n": 0,
+              "n85Plus": 0,
+              "salarySharePct": 0
+            }
+          },
+          "actualSalaryPerTeamPctCap": 107.9,
+          "expectedSalaryPerTeamPctCap": 109.6,
+          "actualVsExpected": 0.985,
+          "deadMoneyPerTeamPctCap": 7.3
+        },
+        "n": 450,
+        "mean": 77.9,
+        "n85Plus": 71,
+        "n90Plus": 18,
+        "overTaxTeams": 8,
+        "payrollMedianPctCap": 114.5,
+        "payrollMeanPctCap": 115.2,
+        "taxLinePctCap": 121.5,
+        "generated": {
+          "n": 213,
+          "mean": 76.5,
+          "n85": 21,
+          "n90": 1
+        },
+        "real": {
+          "n": 237,
+          "mean": 79.2,
+          "n85": 50,
+          "n90": 17
+        },
+        "ageBands": {
+          "u24": {
+            "n": 152,
+            "mean": 75.2,
+            "n85": 9
+          },
+          "a25_29": {
+            "n": 124,
+            "mean": 81.9,
+            "n85": 37
+          },
+          "a30_34": {
+            "n": 129,
+            "mean": 79.5,
+            "n85": 22
+          },
+          "a35p": {
+            "n": 45,
+            "mean": 72,
+            "n85": 3
+          }
+        },
+        "freeAgentPool": 80,
+        "totalPlayers": 530
+      },
+      "overTaxTeams": 8,
+      "shortfallUsd": 0,
+      "offseasonSeconds": 47.9,
+      "seasonSeconds": 178.8,
+      "demandsThisSeason": 5,
+      "coreWatchCount": 5,
+      "coreLetGoCount": 0,
+      "coreSoldCount": 1,
+      "coreRetainedCount": 4,
+      "coreDetail": [
+        {
+          "playerId": "WAS-kyshawn-george",
+          "name": "凱肖恩·喬治",
+          "teamId": "WAS",
+          "overall": 88,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 42,
+          "outcome": "retained",
+          "nowTeamId": "WAS",
+          "reason": null
+        },
+        {
+          "playerId": "HOU-jabari-smith-jr",
+          "name": "賈巴里·史密斯",
+          "teamId": "HOU",
+          "overall": 86,
+          "age": 30,
+          "phase": "rebuilding",
+          "morale": 48,
+          "outcome": "sold",
+          "nowTeamId": "POR",
+          "reason": null
+        },
+        {
+          "playerId": "MEM-cedric-coward",
+          "name": "塞德里克·考沃德",
+          "teamId": "PHX",
+          "overall": 87,
+          "age": 30,
+          "phase": "rebuilding",
+          "morale": 77,
+          "outcome": "retained",
+          "nowTeamId": "PHX",
+          "reason": null
+        },
+        {
+          "playerId": "MIN-anthony-edwards",
+          "name": "安東尼·愛德華茲",
+          "teamId": "GSW",
+          "overall": 97,
+          "age": 32,
+          "phase": "competitive",
+          "morale": 58,
+          "outcome": "retained",
+          "nowTeamId": "GSW",
+          "reason": null
+        },
+        {
+          "playerId": "UTA-keyonte-george",
+          "name": "基揚特·喬治",
+          "teamId": "UTA",
+          "overall": 88,
+          "age": 29,
+          "phase": "rebuilding",
+          "morale": 47,
+          "outcome": "retained",
+          "nowTeamId": "UTA",
+          "reason": null
+        }
+      ],
+      "sellCoreThisSeason": [
+        {
+          "playerId": "HOU-jabari-smith-jr",
+          "teamId": "HOU",
+          "date": "2034-01-01",
+          "detail": "賣至 POR，換回 Elijah Bailey＋選秀權 PICK-POR-2034-R1"
+        }
+      ],
+      "firstRound1v8": [
+        {
+          "homeTeamId": "DET",
+          "awayTeamId": "ATL",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "winnerTeamId": "ATL",
+          "homeWins": 3,
+          "awayWins": 4,
+          "is1v8": true,
+          "seed1Won": false
+        },
+        {
+          "homeTeamId": "MIL",
+          "awayTeamId": "CLE",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "CLE",
+          "homeWins": 2,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "CHA",
+          "awayTeamId": "CHI",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "CHA",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "PHI",
+          "awayTeamId": "MIA",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "PHI",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "OKC",
+          "awayTeamId": "SAS",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "winnerTeamId": "OKC",
+          "homeWins": 4,
+          "awayWins": 0,
+          "is1v8": true,
+          "seed1Won": true
+        },
+        {
+          "homeTeamId": "POR",
+          "awayTeamId": "DEN",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "winnerTeamId": "POR",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "GSW",
+          "awayTeamId": "LAL",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "winnerTeamId": "LAL",
+          "homeWins": 2,
+          "awayWins": 4,
+          "is1v8": false,
+          "seed1Won": null
+        },
+        {
+          "homeTeamId": "NOP",
+          "awayTeamId": "SAC",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "winnerTeamId": "NOP",
+          "homeWins": 4,
+          "awayWins": 1,
+          "is1v8": false,
+          "seed1Won": null
+        }
+      ],
+      "saveMB": 5.72,
+      "saveComponents": null,
+      "violations": [],
+      "exceptionsUsed": {
+        "capSpace": 14,
+        "fullMLE": 9,
+        "taxpayerMLE": 4,
+        "room": 4
+      },
+      "heldFuturePicks": 420,
+      "userFuturePicks": 14,
+      "faSigned": 204,
+      "qoReSign": 95,
+      "draftTradeOffers": 2,
+      "retired": 90
+    }
+  ],
+  "chainHashParts": [
+    "{\"season\":2026,\"champion\":\"LAL\",\"opening\":{\"diagnostics\":{\"payrollDistPctCap\":{\"min\":95.2,\"p25\":99.5,\"median\":116.3,\"p75\":126.9,\"max\":155.6,\"mean\":118.6,\"teamsOverCap\":22,\"teamsBelowFloor\":0},\"byPhase\":{\"contender\":{\"teams\":7,\"overTaxTeams\":5,\"payrollMedianPctCap\":126.5,\"payrollMeanPctCap\":134.8},\"competitive\":{\"teams\":16,\"overTaxTeams\":8,\"payrollMedianPctCap\":123.9,\"payrollMeanPctCap\":119.1},\"rebuilding\":{\"teams\":7,\"overTaxTeams\":0,\"payrollMedianPctCap\":99,\"payrollMeanPctCap\":101.1}},\"salaryByBand\":{\"90+\":{\"n\":24,\"actualPerTeamPctCap\":22.3,\"expectedPerTeamPctCap\":21,\"actualVsExpected\":1.06},\"85-89\":{\"n\":43,\"actualPerTeamPctCap\":25.7,\"expectedPerTeamPctCap\":27,\"actualVsExpected\":0.952},\"81-84\":{\"n\":59,\"actualPerTeamPctCap\":22.1,\"expectedPerTeamPctCap\":23.4,\"actualVsExpected\":0.943},\"78-80\":{\"n\":83,\"actualPerTeamPctCap\":20.1,\"expectedPerTeamPctCap\":17.8,\"actualVsExpected\":1.13},\"75-77\":{\"n\":116,\"actualPerTeamPctCap\":13.9,\"expectedPerTeamPctCap\":15.3,\"actualVsExpected\":0.908},\"72-74\":{\"n\":71,\"actualPerTeamPctCap\":6.2,\"expectedPerTeamPctCap\":6.1,\"actualVsExpected\":1.02},\"<72\":{\"n\":54,\"actualPerTeamPctCap\":3.6,\"expectedPerTeamPctCap\":3.4,\"actualVsExpected\":1.06}},\"expiry\":{\"1\":{\"n\":34,\"n85Plus\":4,\"salarySharePct\":8},\"2\":{\"n\":236,\"n85Plus\":25,\"salarySharePct\":40.5},\"3\":{\"n\":128,\"n85Plus\":20,\"salarySharePct\":34.9},\"4\":{\"n\":45,\"n85Plus\":13,\"salarySharePct\":13.1},\"5+\":{\"n\":7,\"n85Plus\":5,\"salarySharePct\":3.5}},\"actualSalaryPerTeamPctCap\":113.9,\"expectedSalaryPerTeamPctCap\":114,\"actualVsExpected\":0.999,\"deadMoneyPerTeamPctCap\":4.7},\"n\":450,\"mean\":78.1,\"n85Plus\":67,\"n90Plus\":24,\"overTaxTeams\":13,\"payrollMedianPctCap\":116.3,\"payrollMeanPctCap\":118.6,\"taxLinePctCap\":121.5,\"generated\":{\"n\":41,\"mean\":71.2,\"n85\":0,\"n90\":0},\"real\":{\"n\":409,\"mean\":78.7,\"n85\":67,\"n90\":24},\"ageBands\":{\"u24\":{\"n\":157,\"mean\":76.8,\"n85\":20},\"a25_29\":{\"n\":183,\"mean\":78.8,\"n85\":27},\"a30_34\":{\"n\":86,\"mean\":78.4,\"n85\":15},\"a35p\":{\"n\":24,\"mean\":79.1,\"n85\":5}},\"freeAgentPool\":67,\"totalPlayers\":517},\"rosters\":[[\"ATL-aaron-wiggins\",\"ATL-asa-newell\",\"ATL-cj-mccollum\",\"ATL-dorian-finney-smith\",\"ATL-dyson-daniels\",\"ATL-henri-veesaar\",\"ATL-jalen-johnson\",\"ATL-kingston-flemings\",\"ATL-nickeil-alexander-walker\",\"ATL-onyeka-okongwu\",\"ATL-zuby-ejiofor\",\"BKN-josh-minott\",\"MEM-scotty-pippen-jr\",\"WAS-justin-champagnie\",\"p-draft-2027-hugo-yimga-moukouri\"],[\"BOS-chris-cenac-jr\",\"BOS-derrick-white\",\"BOS-hugo-gonzalez\",\"BOS-jayson-tatum\",\"BOS-jordan-walsh\",\"BOS-mitchell-robinson\",\"BOS-payton-pritchard\",\"BOS-sam-hauser\",\"DEN-zeke-nnaji\",\"IND-tj-mcconnell\",\"MIA-pelle-larsson\",\"MIN-trey-lyles\",\"NOP-trendon-watford\",\"ORL-goga-bitadze\",\"p-draft-2027-braylon-mullins\"],[\"BKN-ben-saraf\",\"BKN-danny-wolf\",\"BKN-dayron-sharpe\",\"BKN-drake-powell\",\"BKN-egor-demin\",\"BKN-joshua-jefferson\",\"BKN-keon-ellis\",\"BKN-michael-porter-jr\",\"BKN-mikel-brown-jr\",\"DAL-dereck-lively-ii\",\"OKC-jared-mccain\",\"PHI-dominick-barlow\",\"p-draft-2027-alijah-arenas\",\"p-draft-2027-colben-landrew\",\"p-draft-2027-dame-sarr\"],[\"BKN-noah-clowney\",\"CHA-brandon-miller\",\"CHA-christian-anderson\",\"CHA-coby-white\",\"CHA-dennis-schroder\",\"CHA-grayson-allen\",\"CHA-hannes-steinbach\",\"CHA-kon-knueppel\",\"CHA-liam-mcneeley\",\"CHA-moussa-diabate\",\"CHA-naz-reid\",\"CHA-ryan-kalkbrenner\",\"DAL-kyrie-irving\",\"UTA-mo-bamba\",\"p-draft-2027-christian-collins\"],[\"BKN-moritz-wagner\",\"BOS-baylor-scheierman\",\"CHI-caleb-wilson\",\"CHI-dailyn-swain\",\"CHI-jalen-smith\",\"CHI-josh-giddey\",\"CHI-matas-buzelis\",\"CHI-nic-claxton\",\"CHI-noa-essengue\",\"CHI-norman-powell\",\"CHI-patrick-williams\",\"CHI-tre-jones\",\"DAL-caleb-martin\",\"p-draft-2027-patrick-ngongba-ii\",\"p-draft-2027-tyran-stokes\"],[\"ATL-corey-kispert\",\"CLE-craig-porter-jr\",\"CLE-donovan-mitchell\",\"CLE-evan-mobley\",\"CLE-james-harden\",\"CLE-jarrett-allen\",\"CLE-meleek-thomas\",\"CLE-peyton-watson\",\"CLE-sam-merrill\",\"GL-caleb-love\",\"HOU-jaesean-tate\",\"MIA-simone-fontecchio\",\"ORL-jonathan-isaac\",\"POR-branden-carlson\",\"p-draft-2027-ivan-kharchenkov\"],[\"DEN-marvin-bagley-iii\",\"DET-ausar-thompson\",\"DET-cade-cunningham\",\"DET-daniss-jenkins\",\"DET-duncan-robinson\",\"DET-ebuka-okorie\",\"DET-isaiah-joe\",\"DET-jalen-duren\",\"DET-john-collins\",\"DET-paul-reed\",\"DET-ron-holland-ii\",\"LAC-derrick-jones-jr\",\"SAS-jordan-mclaughlin\",\"TOR-kevin-mccullar-jr\",\"p-draft-2027-adonis-ratliff\"],[\"CLE-jaylon-tyson\",\"CLE-khalifa-diop\",\"CLE-tyrese-proctor\",\"DAL-tarik-biberovic\",\"DEN-alpha-diallo\",\"IND-aaron-nesmith\",\"IND-andrew-nembhard\",\"IND-johnny-furphy\",\"IND-pascal-siakam\",\"IND-tyrese-haliburton\",\"ORL-jamal-cain\",\"SAS-carter-bryant\",\"WAS-bilal-coulibaly\",\"p-draft-2027-brandon-mccoy-jr\",\"p-draft-2027-stefan-joksimovic\"],[\"BOS-neemias-queta\",\"DEN-demar-derozan\",\"DET-javonte-green\",\"DET-taurean-prince\",\"GSW-gary-payton-ii\",\"HOU-bogdan-bogdanovic\",\"MIA-andrew-wiggins\",\"MIA-bam-adebayo\",\"MIA-davion-mitchell\",\"MIA-giannis-antetokounmpo\",\"MIA-nikola-jovic\",\"MIA-tim-hardaway-jr\",\"NYK-jordan-clarkson\",\"ORL-jevon-carter\",\"SAC-malik-monk\"],[\"CHI-leonard-miller\",\"GL-norchad-omier\",\"LAC-nicolas-batum\",\"MIL-aj-green\",\"MIL-bogoljub-markovic\",\"MIL-brayden-burries\",\"MIL-gary-trent-jr\",\"MIL-jaime-jaquez-jr\",\"MIL-kasparas-jakucionis\",\"MIL-kelel-ware\",\"MIL-myles-turner\",\"MIL-nate-ament\",\"MIL-ryan-rollins\",\"MIL-tyler-herro\",\"p-draft-2027-jordan-smith-jr\"],[\"CLE-naeqwan-tomlin\",\"IND-ben-sheppard\",\"LAC-bradley-beal\",\"MIL-caris-levert\",\"NYK-jalen-brunson\",\"NYK-jose-alvarado\",\"NYK-josh-hart\",\"NYK-karl-anthony-towns\",\"NYK-landry-shamet\",\"NYK-mikal-bridges\",\"NYK-miles-mcbride\",\"NYK-og-anunoby\",\"SAS-harrison-barnes\",\"UTA-josh-green\",\"WAS-jamir-watkins\"],[\"DET-tolu-smith\",\"MEM-gg-jackson\",\"OKC-jaylin-williams\",\"ORL-anthony-black\",\"ORL-desmond-bane\",\"ORL-franz-wagner\",\"ORL-jalen-suggs\",\"ORL-jase-richardson\",\"ORL-kevin-porter-jr\",\"ORL-paolo-banchero\",\"ORL-tristan-da-silva\",\"PHX-jamaree-bouyea\",\"SAC-ben-simmons\",\"UTA-svi-mykhailiuk\",\"p-draft-2027-bruce-branch-iii\"],[\"ATL-luguentz-dort\",\"CLE-thomas-bryant\",\"IND-jay-huff\",\"MIA-klay-thompson\",\"NYK-andre-drummond\",\"PHI-anfernee-simons\",\"PHI-dean-wade\",\"PHI-jaylen-brown\",\"PHI-joel-embiid\",\"PHI-labaron-philon-jr\",\"PHI-lebron-james\",\"PHI-tyrese-maxey\",\"PHI-vj-edgecombe\",\"SAS-luke-kornet\",\"WAS-deandre-ayton\"],[\"HOU-isaiah-crawford\",\"MIA-nick-richards\",\"TOR-alijah-martin\",\"TOR-allen-graves\",\"TOR-collin-murray-boyles\",\"TOR-immanuel-quickley\",\"TOR-jaden-bradley\",\"TOR-jakob-poeltl\",\"TOR-jakobe-walter\",\"TOR-jamal-shead\",\"TOR-kawhi-leonard\",\"TOR-rj-barrett\",\"TOR-scottie-barnes\",\"p-draft-2027-jason-crowe-jr\",\"p-draft-2027-motiejus-krivas\"],[\"HOU-marcus-smart\",\"IND-kobe-brown\",\"IND-obi-toppin\",\"IND-quenton-jackson\",\"LAC-kris-dunn\",\"WAS-aj-dybantsa\",\"WAS-alex-sarr\",\"WAS-anthony-davis\",\"WAS-bub-carrington\",\"WAS-khris-middleton\",\"WAS-kyshawn-george\",\"WAS-trae-young\",\"WAS-will-riley\",\"p-draft-2027-dash-daniels\",\"p-draft-2027-gen-62\"],[\"BOS-paul-george\",\"DAL-cooper-flagg\",\"DAL-daniel-gafford\",\"DAL-marcus-sasser\",\"DAL-morez-johnson-jr\",\"DAL-moussa-cisse\",\"DAL-pj-washington\",\"DAL-santi-aldama\",\"DAL-sergio-de-larrea\",\"DAL-zaccharie-risacher\",\"MEM-isaiah-stewart\",\"PHX-jordan-goodwin\",\"POR-micah-potter\",\"WAS-tristan-vukcevic\",\"p-draft-2027-caleb-holt\"],[\"BOS-luka-garza\",\"CHA-grant-williams\",\"CHA-royce-oneale\",\"CHA-sion-james\",\"CHA-tidjane-salaun\",\"DEN-aaron-gordon\",\"DEN-cameron-johnson\",\"DEN-christian-braun\",\"DEN-daron-holmes-ii\",\"DEN-jamal-murray\",\"DEN-nikola-jokic\",\"DEN-spencer-jones\",\"DEN-trevon-brazile\",\"GSW-draymond-green\",\"NOP-karlo-matkovic\"],[\"CHI-isaac-okoro\",\"DEN-julian-strawther\",\"GSW-brandin-podziemski\",\"GSW-brandon-williams\",\"GSW-jimmy-butler\",\"GSW-kristaps-porzingis\",\"GSW-stephen-curry\",\"GSW-will-richard\",\"GSW-yaxel-lendeborg\",\"HOU-oscar-tshiebwe\",\"MIN-rudy-gobert\",\"ORL-nikola-vucevic\",\"SAC-daeqwon-plowden\",\"p-draft-2027-david-mirkovic\",\"p-draft-2027-tounde-yessoufou\"],[\"BKN-terance-mann\",\"CHI-jordan-hawkins\",\"DAL-max-christie\",\"HOU-alperen-sengun\",\"HOU-amen-thompson\",\"HOU-fred-vanvleet\",\"HOU-jabari-smith-jr\",\"HOU-kevin-durant\",\"HOU-reed-sheppard\",\"HOU-tari-eason\",\"NOP-jordan-poole\",\"PHX-pat-spencer\",\"POR-vit-krejci\",\"p-draft-2027-austin-goosby\",\"p-draft-2027-miikka-muurinen\"],[\"BKN-julius-randle\",\"GSW-gui-santos\",\"LAC-darius-garland\",\"LAC-gradey-dick\",\"LAC-isaiah-jackson\",\"LAC-jordan-miller\",\"LAC-keaton-wagler\",\"LAC-kobe-sanders\",\"LAC-yanic-konan-niederhauser\",\"POR-sidy-cissoko\",\"SAC-precious-achiuwa\",\"WAS-tre-johnson\",\"p-draft-2027-baye-ndongo\",\"p-draft-2027-caleb-gaskins\",\"p-draft-2027-gen-70\"],[\"DET-kevin-huerter\",\"GSW-charles-bassey\",\"GSW-deanthony-melton\",\"IND-kelly-oubre-jr\",\"LAL-austin-reaves\",\"LAL-cameron-carr\",\"LAL-collin-sexton\",\"LAL-jake-laravia\",\"LAL-luka-doncic\",\"LAL-quentin-grimes\",\"LAL-sandro-mamukelashvili\",\"LAL-walker-kessler\",\"LAL-ziaire-williams\",\"MIA-bobby-portis\",\"PHI-jabari-walker\"],[\"DEN-cam-whitmore\",\"IND-ivica-zubac\",\"LAC-rui-hachimura\",\"MEM-cam-spencer\",\"MEM-cameron-boozer\",\"MEM-cedric-coward\",\"MEM-jaylen-wells\",\"MEM-karim-lopez\",\"MEM-ty-jerome\",\"MIA-myron-gardner\",\"ORL-wendell-carter-jr\",\"WAS-tre-mann\",\"p-draft-2027-amari-allen\",\"p-draft-2027-jj-andrews\",\"p-draft-2027-matas-vokietaitis\"],[\"ATL-mouhamed-gueye\",\"LAL-kevon-looney\",\"MIN-anthony-edwards\",\"MIN-ayo-dosunmu\",\"MIN-bones-hyland\",\"MIN-cody-williams\",\"MIN-jaden-mcdaniels\",\"MIN-jaylen-clark\",\"MIN-joan-beringer\",\"MIN-jonathan-kuminga\",\"MIN-lamelo-ball\",\"MIN-terrence-shannon-jr\",\"NYK-james-wiseman\",\"UTA-darryn-peterson\",\"p-draft-2027-quentin-coleman\"],[\"DET-chaz-lanier\",\"GL-pete-nance\",\"GSW-georges-niang\",\"HOU-bruce-thornton\",\"NOP-derik-queen\",\"NOP-herbert-jones\",\"NOP-jalen-green\",\"NOP-jeremiah-fears\",\"NOP-saddiq-bey\",\"NOP-trey-murphy-iii\",\"NOP-yves-missi\",\"NOP-zion-williamson\",\"SAC-zach-lavine\",\"p-draft-2027-gen-63\",\"p-draft-2027-obinna-ekezie-jr\"],[\"ATL-jock-landale\",\"BKN-nolan-traore\",\"LAC-max-strus\",\"OKC-aday-mara\",\"OKC-ajay-mitchell\",\"OKC-alex-caruso\",\"OKC-bennett-stirtz\",\"OKC-cason-wallace\",\"OKC-chet-holmgren\",\"OKC-isaiah-hartenstein\",\"OKC-jalen-williams\",\"OKC-nique-clifford\",\"OKC-shai-gilgeous-alexander\",\"OKC-thomas-sorber\",\"SAS-keldon-johnson\"],[\"DAL-naji-marshall\",\"HOU-clint-capela\",\"HOU-steven-adams\",\"IND-larry-nance-jr\",\"MIL-kyle-kuzma\",\"OKC-kenrich-williams\",\"PHX-collin-gillespie\",\"PHX-dejounte-murray\",\"PHX-devin-booker\",\"PHX-dillon-brooks\",\"PHX-khaman-maluach\",\"PHX-mark-williams\",\"PHX-miles-bridges\",\"PHX-oso-ighodaro\",\"TOR-kyle-anderson\"],[\"CHI-buddy-hield\",\"MEM-kris-murray\",\"PHI-kentavious-caldwell-pope\",\"POR-damian-lillard\",\"POR-deni-avdija\",\"POR-donovan-clingan\",\"POR-ja-morant\",\"POR-jrue-holiday\",\"POR-robert-williams\",\"POR-shaedon-sharpe\",\"POR-toumani-camara\",\"UTA-josh-okogie\",\"p-draft-2027-anthony-thompson\",\"p-draft-2027-cheickh-niang\",\"p-draft-2027-mason-falslev\"],[\"GL-chris-youngblood\",\"GSW-moses-moody\",\"LAC-brandon-ingram\",\"MIA-dru-smith\",\"PHX-luke-kennard\",\"SAC-alex-karaban\",\"SAC-darius-acuff-jr\",\"SAC-domantas-sabonis\",\"SAC-dylan-cardwell\",\"SAC-emanuel-sharp\",\"SAC-keegan-murray\",\"SAC-maxime-raynaud\",\"UTA-cam-thomas\",\"p-draft-2027-gen-68\",\"p-draft-2027-sayon-keita\"],[\"CHI-zach-collins\",\"CLE-mario-hezonja\",\"LAL-matisse-thybulle\",\"MEM-jerami-grant\",\"MEM-olivier-maxence-prosper\",\"MEM-zach-edey\",\"SAS-deaaron-fox\",\"SAS-devin-vassell\",\"SAS-dylan-harper\",\"SAS-jayden-quaintance\",\"SAS-julian-champagnie\",\"SAS-stephon-castle\",\"SAS-tobias-harris\",\"SAS-victor-wembanyama\",\"p-draft-2027-jeremy-fears-jr\"],[\"BOS-devin-carter\",\"IND-jarace-walker\",\"MIN-donte-divincenzo\",\"SAC-deandre-hunter\",\"UTA-ace-bailey\",\"UTA-brice-sensabaugh\",\"UTA-isaiah-collier\",\"UTA-jaren-jackson-jr\",\"UTA-jaxson-hayes\",\"UTA-jusuf-nurkic\",\"UTA-keyonte-george\",\"UTA-lauri-markkanen\",\"p-draft-2027-gen-61\",\"p-draft-2027-na-jai-hines\",\"p-draft-2027-thomas-haugh\"]],\"shortfallUsd\":0,\"demands\":null}",
+    "{\"season\":2027,\"champion\":\"LAL\",\"opening\":{\"diagnostics\":{\"payrollDistPctCap\":{\"min\":94.2,\"p25\":101.3,\"median\":120.2,\"p75\":132.5,\"max\":153,\"mean\":119.8,\"teamsOverCap\":26,\"teamsBelowFloor\":0},\"byPhase\":{\"contender\":{\"teams\":9,\"overTaxTeams\":8,\"payrollMedianPctCap\":132.2,\"payrollMeanPctCap\":130.7},\"competitive\":{\"teams\":12,\"overTaxTeams\":4,\"payrollMedianPctCap\":120.2,\"payrollMeanPctCap\":118.1},\"rebuilding\":{\"teams\":9,\"overTaxTeams\":1,\"payrollMedianPctCap\":109.6,\"payrollMeanPctCap\":111.2}},\"salaryByBand\":{\"90+\":{\"n\":24,\"actualPerTeamPctCap\":20.7,\"expectedPerTeamPctCap\":20.9,\"actualVsExpected\":0.99},\"85-89\":{\"n\":48,\"actualPerTeamPctCap\":27.6,\"expectedPerTeamPctCap\":30.2,\"actualVsExpected\":0.913},\"81-84\":{\"n\":56,\"actualPerTeamPctCap\":19,\"expectedPerTeamPctCap\":22,\"actualVsExpected\":0.865},\"78-80\":{\"n\":103,\"actualPerTeamPctCap\":21.8,\"expectedPerTeamPctCap\":21.5,\"actualVsExpected\":1.013},\"75-77\":{\"n\":99,\"actualPerTeamPctCap\":11,\"expectedPerTeamPctCap\":13,\"actualVsExpected\":0.848},\"72-74\":{\"n\":65,\"actualPerTeamPctCap\":6,\"expectedPerTeamPctCap\":5.6,\"actualVsExpected\":1.076},\"<72\":{\"n\":55,\"actualPerTeamPctCap\":3.6,\"expectedPerTeamPctCap\":3.4,\"actualVsExpected\":1.073}},\"expiry\":{\"1\":{\"n\":47,\"n85Plus\":2,\"salarySharePct\":9.3},\"2\":{\"n\":279,\"n85Plus\":32,\"salarySharePct\":51.7},\"3\":{\"n\":74,\"n85Plus\":18,\"salarySharePct\":23},\"4\":{\"n\":50,\"n85Plus\":20,\"salarySharePct\":16.1},\"5+\":{\"n\":0,\"n85Plus\":0,\"salarySharePct\":0}},\"actualSalaryPerTeamPctCap\":109.7,\"expectedSalaryPerTeamPctCap\":116.5,\"actualVsExpected\":0.941,\"deadMoneyPerTeamPctCap\":10.1},\"n\":450,\"mean\":78.1,\"n85Plus\":72,\"n90Plus\":24,\"overTaxTeams\":13,\"payrollMedianPctCap\":120.2,\"payrollMeanPctCap\":119.8,\"taxLinePctCap\":121.5,\"generated\":{\"n\":74,\"mean\":71.4,\"n85\":0,\"n90\":0},\"real\":{\"n\":376,\"mean\":79.4,\"n85\":72,\"n90\":24},\"ageBands\":{\"u24\":{\"n\":166,\"mean\":76.4,\"n85\":18},\"a25_29\":{\"n\":164,\"mean\":79.6,\"n85\":32},\"a30_34\":{\"n\":90,\"mean\":79.4,\"n85\":18},\"a35p\":{\"n\":30,\"mean\":75.5,\"n85\":4}},\"freeAgentPool\":101,\"totalPlayers\":551},\"rosters\":[[\"ATL-asa-newell\",\"ATL-dyson-daniels\",\"ATL-henri-veesaar\",\"ATL-jalen-johnson\",\"ATL-kingston-flemings\",\"ATL-nickeil-alexander-walker\",\"ATL-onyeka-okongwu\",\"MIA-ryan-conwell\",\"MIL-ousmane-dieng\",\"PHI-dominick-barlow\",\"p-draft-2027-dame-sarr\",\"p-draft-2027-gen-65\",\"p-draft-2027-jason-crowe-jr\",\"p-draft-2027-jordan-smith-jr\",\"p-draft-2028-gen-60\"],[\"ATL-dorian-finney-smith\",\"BOS-devin-carter\",\"BOS-jayson-tatum\",\"BOS-jordan-walsh\",\"BOS-mitchell-robinson\",\"BOS-payton-pritchard\",\"MIA-pelle-larsson\",\"SAC-dylan-cardwell\",\"UTA-josh-okogie\",\"p-draft-2027-braylon-mullins\",\"p-draft-2027-pryce-sandfort\",\"p-draft-2028-gen-36\",\"p-draft-2028-gen-37\",\"p-draft-2028-gen-52\",\"p-draft-2028-gen-6\"],[\"BKN-ben-saraf\",\"BKN-danny-wolf\",\"BKN-dayron-sharpe\",\"BKN-egor-demin\",\"BKN-joshua-jefferson\",\"BKN-michael-porter-jr\",\"BKN-mikel-brown-jr\",\"CHI-patrick-williams\",\"DAL-dereck-lively-ii\",\"IND-jarace-walker\",\"IND-kobe-brown\",\"OKC-jared-mccain\",\"p-draft-2027-colben-landrew\",\"p-draft-2028-gen-23\",\"p-draft-2028-gen-7\"],[\"CHA-brandon-miller\",\"CHA-christian-anderson\",\"CHA-coby-white\",\"CHA-hannes-steinbach\",\"CHA-kon-knueppel\",\"CHA-moussa-diabate\",\"CHA-naz-reid\",\"CHA-ryan-kalkbrenner\",\"DAL-marcus-sasser\",\"MEM-jerami-grant\",\"MIN-bones-hyland\",\"NYK-andre-drummond\",\"PHX-pat-spencer\",\"p-draft-2028-gen-25\",\"p-draft-2028-gen-58\"],[\"CHI-caleb-wilson\",\"CHI-dailyn-swain\",\"CHI-jalen-smith\",\"CHI-josh-giddey\",\"CHI-matas-buzelis\",\"CHI-nic-claxton\",\"CHI-noa-essengue\",\"CHI-norman-powell\",\"CHI-tre-jones\",\"HOU-bogdan-bogdanovic\",\"MEM-kris-murray\",\"OKC-kenrich-williams\",\"SAS-devin-vassell\",\"p-draft-2027-tyran-stokes\",\"p-draft-2028-gen-31\"],[\"ATL-aaron-wiggins\",\"ATL-corey-kispert\",\"CHI-isaac-okoro\",\"CLE-donovan-mitchell\",\"CLE-evan-mobley\",\"CLE-peyton-watson\",\"IND-quenton-jackson\",\"NYK-jalen-brunson\",\"OKC-nikola-topic\",\"PHI-justin-edwards\",\"POR-sidy-cissoko\",\"POR-vit-krejci\",\"TOR-jakobe-walter\",\"p-draft-2027-ivan-kharchenkov\",\"p-draft-2028-gen-30\"],[\"BOS-luka-garza\",\"CHI-zach-collins\",\"DEN-marvin-bagley-iii\",\"DET-ausar-thompson\",\"DET-cade-cunningham\",\"DET-daniss-jenkins\",\"DET-isaiah-joe\",\"DET-jalen-duren\",\"DET-paul-reed\",\"DET-ron-holland-ii\",\"LAC-derrick-jones-jr\",\"LAL-jarred-vanderbilt\",\"MIN-donte-divincenzo\",\"SAC-alex-karaban\",\"WAS-tre-mann\"],[\"CLE-khalifa-diop\",\"CLE-tyrese-proctor\",\"DET-chaz-lanier\",\"IND-tyrese-haliburton\",\"LAC-isaiah-jackson\",\"PHI-ariel-hukporti\",\"PHX-koa-peat\",\"POR-shaedon-sharpe\",\"SAS-carter-bryant\",\"WAS-bilal-coulibaly\",\"p-draft-2027-gen-67\",\"p-draft-2028-gen-10\",\"p-draft-2028-gen-42\",\"p-draft-2028-gen-48\",\"p-draft-2028-gen-67\"],[\"BOS-neemias-queta\",\"CHI-leonard-miller\",\"GSW-gui-santos\",\"MIA-bam-adebayo\",\"MIA-davion-mitchell\",\"MIA-giannis-antetokounmpo\",\"MIA-nikola-jovic\",\"NYK-mohamed-diawara\",\"SAC-malik-monk\",\"p-draft-2027-gen-66\",\"p-draft-2028-gen-26\",\"p-draft-2028-gen-40\",\"p-draft-2028-gen-65\",\"p-draft-2028-gen-68\",\"p-draft-2028-gen-69\"],[\"ATL-zuby-ejiofor\",\"DET-tolu-smith\",\"MIL-aj-green\",\"MIL-bogoljub-markovic\",\"MIL-brayden-burries\",\"MIL-gary-trent-jr\",\"MIL-jaime-jaquez-jr\",\"MIL-kasparas-jakucionis\",\"MIL-kelel-ware\",\"MIL-nate-ament\",\"MIL-ryan-rollins\",\"MIL-tyler-herro\",\"NYK-james-wiseman\",\"ORL-wendell-carter-jr\",\"p-draft-2028-gen-5\"],[\"CHI-jordan-hawkins\",\"GL-chris-youngblood\",\"GSW-gary-payton-ii\",\"IND-ben-sheppard\",\"IND-tj-mcconnell\",\"MIL-caris-levert\",\"NYK-jordan-clarkson\",\"NYK-karl-anthony-towns\",\"NYK-landry-shamet\",\"NYK-mikal-bridges\",\"NYK-miles-mcbride\",\"NYK-og-anunoby\",\"SAS-harrison-barnes\",\"SAS-julian-champagnie\",\"p-draft-2028-gen-21\"],[\"GL-caleb-love\",\"LAC-bradley-beal\",\"LAL-jaden-hardy\",\"MEM-gg-jackson\",\"ORL-anthony-black\",\"ORL-desmond-bane\",\"ORL-franz-wagner\",\"ORL-jalen-suggs\",\"ORL-jase-richardson\",\"ORL-kevin-porter-jr\",\"ORL-paolo-banchero\",\"ORL-tristan-da-silva\",\"PHX-jamaree-bouyea\",\"SAC-daeqwon-plowden\",\"p-draft-2027-bruce-branch-iii\"],[\"ATL-cj-mccollum\",\"BOS-sam-hauser\",\"CHA-grayson-allen\",\"NOP-trendon-watford\",\"PHI-anfernee-simons\",\"PHI-dean-wade\",\"PHI-jaylen-brown\",\"PHI-joel-embiid\",\"PHI-labaron-philon-jr\",\"PHI-lebron-james\",\"PHI-tyrese-maxey\",\"PHI-vj-edgecombe\",\"TOR-trayce-jackson-davis\",\"UTA-jusuf-nurkic\",\"p-draft-2028-gen-41\"],[\"CLE-meleek-thomas\",\"IND-andrew-nembhard\",\"LAC-rui-hachimura\",\"MIL-myles-turner\",\"NYK-jose-alvarado\",\"OKC-alex-caruso\",\"TOR-allen-graves\",\"TOR-collin-murray-boyles\",\"TOR-immanuel-quickley\",\"TOR-jakob-poeltl\",\"TOR-jamal-shead\",\"TOR-kawhi-leonard\",\"TOR-rj-barrett\",\"TOR-scottie-barnes\",\"p-draft-2028-gen-35\"],[\"CLE-craig-porter-jr\",\"IND-obi-toppin\",\"MEM-cam-spencer\",\"WAS-aj-dybantsa\",\"WAS-alex-sarr\",\"WAS-anthony-davis\",\"WAS-kyshawn-george\",\"WAS-trae-young\",\"WAS-will-riley\",\"p-draft-2027-dash-daniels\",\"p-draft-2027-gen-62\",\"p-draft-2028-gen-29\",\"p-draft-2028-gen-43\",\"p-draft-2028-gen-63\",\"p-draft-2028-gen-70\"],[\"BKN-drake-powell\",\"BOS-paul-george\",\"DAL-cooper-flagg\",\"DAL-morez-johnson-jr\",\"DAL-moussa-cisse\",\"DAL-pj-washington\",\"DAL-santi-aldama\",\"DAL-sergio-de-larrea\",\"DAL-zaccharie-risacher\",\"PHX-jordan-goodwin\",\"PHX-mark-williams\",\"UTA-mo-bamba\",\"p-draft-2027-caleb-holt\",\"p-draft-2027-davis-fogle\",\"p-draft-2027-miles-sadler\"],[\"ATL-luguentz-dort\",\"CHA-dennis-schroder\",\"CHA-grant-williams\",\"CHA-liam-mcneeley\",\"CHA-royce-oneale\",\"CHA-sion-james\",\"CHA-tidjane-salaun\",\"DEN-christian-braun\",\"DEN-jamal-murray\",\"DEN-nikola-jokic\",\"DEN-trevon-brazile\",\"LAL-matisse-thybulle\",\"POR-scoot-henderson\",\"p-draft-2028-gen-17\",\"p-draft-2028-gen-20\"],[\"GSW-brandin-podziemski\",\"GSW-brandon-williams\",\"GSW-jimmy-butler\",\"GSW-stephen-curry\",\"GSW-will-richard\",\"GSW-yaxel-lendeborg\",\"HOU-steven-adams\",\"MIL-kyle-kuzma\",\"MIN-rudy-gobert\",\"OKC-ajay-mitchell\",\"PHX-dejounte-murray\",\"TOR-jamison-battle\",\"UTA-lauri-markkanen\",\"p-draft-2027-david-mirkovic\",\"p-draft-2028-gen-4\"],[\"DAL-max-christie\",\"HOU-alperen-sengun\",\"HOU-amen-thompson\",\"HOU-fred-vanvleet\",\"HOU-jabari-smith-jr\",\"HOU-kevin-durant\",\"HOU-reed-sheppard\",\"HOU-tari-eason\",\"IND-jay-huff\",\"NOP-bryce-mcgowens\",\"ORL-jevon-carter\",\"PHI-kentavious-caldwell-pope\",\"POR-branden-carlson\",\"SAC-ben-simmons\",\"p-draft-2028-gen-11\"],[\"BKN-noah-clowney\",\"CLE-naeqwan-tomlin\",\"GSW-georges-niang\",\"LAC-brandon-ingram\",\"LAC-darius-garland\",\"LAC-gradey-dick\",\"LAC-keaton-wagler\",\"LAC-kobe-sanders\",\"LAC-nicolas-batum\",\"LAC-yanic-konan-niederhauser\",\"SAC-maxime-raynaud\",\"WAS-tre-johnson\",\"p-draft-2027-caleb-gaskins\",\"p-draft-2027-stefan-joksimovic\",\"p-draft-2028-gen-14\"],[\"CLE-james-harden\",\"DEN-aaron-gordon\",\"DET-john-collins\",\"IND-aaron-nesmith\",\"LAL-austin-reaves\",\"LAL-cameron-carr\",\"LAL-collin-sexton\",\"LAL-jake-laravia\",\"LAL-luka-doncic\",\"LAL-quentin-grimes\",\"LAL-sandro-mamukelashvili\",\"LAL-walker-kessler\",\"LAL-ziaire-williams\",\"PHI-jabari-walker\",\"p-draft-2028-gen-18\"],[\"CHI-buddy-hield\",\"CLE-jarrett-allen\",\"MEM-cameron-boozer\",\"MEM-cedric-coward\",\"MEM-jaylen-wells\",\"MEM-karim-lopez\",\"MEM-ty-jerome\",\"UTA-kyle-filipowski\",\"WAS-tristan-vukcevic\",\"p-draft-2027-amari-allen\",\"p-draft-2027-jj-andrews\",\"p-draft-2027-joseph-tugler\",\"p-draft-2027-matas-vokietaitis\",\"p-draft-2028-gen-3\",\"p-draft-2028-gen-46\"],[\"MEM-olivier-maxence-prosper\",\"MIN-anthony-edwards\",\"MIN-ayo-dosunmu\",\"MIN-jaden-mcdaniels\",\"MIN-joan-beringer\",\"MIN-jonathan-kuminga\",\"MIN-lamelo-ball\",\"MIN-terrence-shannon-jr\",\"OKC-jaylin-williams\",\"POR-micah-potter\",\"SAS-jordan-mclaughlin\",\"UTA-darryn-peterson\",\"WAS-deandre-ayton\",\"p-draft-2027-quentin-coleman\",\"p-draft-2028-gen-2\"],[\"BOS-baylor-scheierman\",\"LAC-kris-dunn\",\"NOP-derik-queen\",\"NOP-herbert-jones\",\"NOP-jalen-green\",\"NOP-jeremiah-fears\",\"NOP-saddiq-bey\",\"NOP-trey-murphy-iii\",\"NOP-yves-missi\",\"NOP-zion-williamson\",\"OKC-bennett-stirtz\",\"PHI-adem-bona\",\"PHX-luke-kennard\",\"SAC-zach-lavine\",\"p-draft-2028-gen-38\"],[\"BKN-nolan-traore\",\"BOS-chris-cenac-jr\",\"CLE-mario-hezonja\",\"DET-duncan-robinson\",\"MEM-taylor-hendricks\",\"NOP-bennedict-mathurin\",\"NYK-josh-hart\",\"OKC-aday-mara\",\"OKC-chet-holmgren\",\"OKC-isaiah-hartenstein\",\"OKC-jalen-williams\",\"OKC-shai-gilgeous-alexander\",\"SAC-domantas-sabonis\",\"WAS-justin-champagnie\",\"p-draft-2028-gen-22\"],[\"DAL-naji-marshall\",\"DET-taurean-prince\",\"GSW-kristaps-porzingis\",\"HOU-clint-capela\",\"HOU-jaesean-tate\",\"LAL-kevon-looney\",\"MEM-isaiah-stewart\",\"MIN-trey-lyles\",\"PHX-collin-gillespie\",\"PHX-devin-booker\",\"PHX-dillon-brooks\",\"PHX-khaman-maluach\",\"PHX-miles-bridges\",\"PHX-oso-ighodaro\",\"p-draft-2028-gen-13\"],[\"DEN-julian-strawther\",\"GSW-moses-moody\",\"IND-pascal-siakam\",\"MIN-jaylen-clark\",\"NOP-jordan-poole\",\"NYK-pacome-dadiet\",\"PHX-ryan-dunn\",\"POR-damian-lillard\",\"POR-deni-avdija\",\"POR-donovan-clingan\",\"POR-ja-morant\",\"POR-robert-williams\",\"POR-toumani-camara\",\"p-draft-2028-gen-19\",\"p-draft-2028-gen-8\"],[\"ATL-mouhamed-gueye\",\"BKN-julius-randle\",\"BOS-hugo-gonzalez\",\"DET-ebuka-okorie\",\"IND-ivica-zubac\",\"MIA-myron-gardner\",\"NOP-karlo-matkovic\",\"OKC-cason-wallace\",\"SAC-darius-acuff-jr\",\"SAC-emanuel-sharp\",\"SAC-keegan-murray\",\"SAS-david-jones-garcia\",\"p-draft-2027-obinna-ekezie-jr\",\"p-draft-2027-sayon-keita\",\"p-draft-2028-gen-1\"],[\"BKN-josh-minott\",\"CLE-jaylon-tyson\",\"DEN-cameron-johnson\",\"LAC-jordan-miller\",\"MEM-zach-edey\",\"SAC-deandre-hunter\",\"SAC-precious-achiuwa\",\"SAS-deaaron-fox\",\"SAS-dylan-harper\",\"SAS-jayden-quaintance\",\"SAS-stephon-castle\",\"SAS-tobias-harris\",\"SAS-victor-wembanyama\",\"p-draft-2027-jeremy-fears-jr\",\"p-draft-2028-gen-9\"],[\"BKN-moritz-wagner\",\"BOS-derrick-white\",\"CLE-thomas-bryant\",\"DAL-kyrie-irving\",\"LAC-max-strus\",\"MIA-klay-thompson\",\"SAS-keldon-johnson\",\"UTA-ace-bailey\",\"UTA-brice-sensabaugh\",\"UTA-isaiah-collier\",\"UTA-jaren-jackson-jr\",\"UTA-jaxson-hayes\",\"UTA-keyonte-george\",\"p-draft-2027-na-jai-hines\",\"p-draft-2028-gen-12\"]],\"shortfallUsd\":0,\"demands\":0}",
+    "{\"season\":2028,\"champion\":\"LAL\",\"opening\":{\"diagnostics\":{\"payrollDistPctCap\":{\"min\":97.5,\"p25\":113.9,\"median\":118.1,\"p75\":128.9,\"max\":153.4,\"mean\":119.8,\"teamsOverCap\":28,\"teamsBelowFloor\":0},\"byPhase\":{\"contender\":{\"teams\":12,\"overTaxTeams\":6,\"payrollMedianPctCap\":125,\"payrollMeanPctCap\":125.1},\"competitive\":{\"teams\":6,\"overTaxTeams\":4,\"payrollMedianPctCap\":134,\"payrollMeanPctCap\":130.4},\"rebuilding\":{\"teams\":12,\"overTaxTeams\":0,\"payrollMedianPctCap\":112.4,\"payrollMeanPctCap\":109.2}},\"salaryByBand\":{\"90+\":{\"n\":29,\"actualPerTeamPctCap\":24.1,\"expectedPerTeamPctCap\":24.3,\"actualVsExpected\":0.99},\"85-89\":{\"n\":43,\"actualPerTeamPctCap\":24.8,\"expectedPerTeamPctCap\":24.4,\"actualVsExpected\":1.015},\"81-84\":{\"n\":72,\"actualPerTeamPctCap\":24,\"expectedPerTeamPctCap\":26.8,\"actualVsExpected\":0.896},\"78-80\":{\"n\":95,\"actualPerTeamPctCap\":18.6,\"expectedPerTeamPctCap\":20,\"actualVsExpected\":0.933},\"75-77\":{\"n\":99,\"actualPerTeamPctCap\":9.5,\"expectedPerTeamPctCap\":12.6,\"actualVsExpected\":0.756},\"72-74\":{\"n\":53,\"actualPerTeamPctCap\":4.8,\"expectedPerTeamPctCap\":4.5,\"actualVsExpected\":1.074},\"<72\":{\"n\":59,\"actualPerTeamPctCap\":4.4,\"expectedPerTeamPctCap\":3.6,\"actualVsExpected\":1.199}},\"expiry\":{\"1\":{\"n\":63,\"n85Plus\":12,\"salarySharePct\":17.4},\"2\":{\"n\":230,\"n85Plus\":20,\"salarySharePct\":34.9},\"3\":{\"n\":112,\"n85Plus\":20,\"salarySharePct\":32.5},\"4\":{\"n\":45,\"n85Plus\":20,\"salarySharePct\":15.1},\"5+\":{\"n\":0,\"n85Plus\":0,\"salarySharePct\":0}},\"actualSalaryPerTeamPctCap\":110.2,\"expectedSalaryPerTeamPctCap\":116.2,\"actualVsExpected\":0.948,\"deadMoneyPerTeamPctCap\":9.6},\"n\":450,\"mean\":78.3,\"n85Plus\":72,\"n90Plus\":29,\"overTaxTeams\":10,\"payrollMedianPctCap\":118.1,\"payrollMeanPctCap\":119.8,\"taxLinePctCap\":121.5,\"generated\":{\"n\":95,\"mean\":72.9,\"n85\":1,\"n90\":0},\"real\":{\"n\":355,\"mean\":79.8,\"n85\":71,\"n90\":29},\"ageBands\":{\"u24\":{\"n\":158,\"mean\":76.4,\"n85\":16},\"a25_29\":{\"n\":161,\"mean\":80.5,\"n85\":35},\"a30_34\":{\"n\":103,\"mean\":78.9,\"n85\":19},\"a35p\":{\"n\":28,\"mean\":74.5,\"n85\":2}},\"freeAgentPool\":101,\"totalPlayers\":551},\"rosters\":[[\"ATL-dyson-daniels\",\"ATL-henri-veesaar\",\"ATL-jalen-johnson\",\"ATL-kingston-flemings\",\"BOS-payton-pritchard\",\"GL-chris-youngblood\",\"MIA-ryan-conwell\",\"NYK-miles-mcbride\",\"PHI-dominick-barlow\",\"POR-sidy-cissoko\",\"p-draft-2027-jason-crowe-jr\",\"p-draft-2027-jordan-smith-jr\",\"p-draft-2028-gen-60\",\"p-draft-2029-gen-24\",\"p-draft-2029-gen-8\"],[\"BOS-devin-carter\",\"BOS-jayson-tatum\",\"BOS-jordan-walsh\",\"CHA-dennis-schroder\",\"DET-javonte-green\",\"MIA-davion-mitchell\",\"MIL-tyler-herro\",\"MIN-jonathan-kuminga\",\"ORL-jevon-carter\",\"PHI-kentavious-caldwell-pope\",\"SAC-dylan-cardwell\",\"p-draft-2027-miikka-muurinen\",\"p-draft-2027-pryce-sandfort\",\"p-draft-2028-gen-6\",\"p-draft-2029-gen-1\"],[\"BKN-dayron-sharpe\",\"BKN-egor-demin\",\"BKN-joshua-jefferson\",\"BKN-mikel-brown-jr\",\"DAL-dereck-lively-ii\",\"MIN-cody-williams\",\"OKC-jared-mccain\",\"p-draft-2028-gen-23\",\"p-draft-2028-gen-7\",\"p-draft-2028-gen-8\",\"p-draft-2028-gen-9\",\"p-draft-2029-gen-17\",\"p-draft-2029-gen-2\",\"p-draft-2029-gen-36\",\"p-draft-2029-gen-37\"],[\"BKN-julius-randle\",\"CHA-brandon-miller\",\"CHA-christian-anderson\",\"CHA-coby-white\",\"CHA-hannes-steinbach\",\"CHA-kon-knueppel\",\"CHA-moussa-diabate\",\"CHA-naz-reid\",\"CHA-ryan-kalkbrenner\",\"HOU-fred-vanvleet\",\"IND-quenton-jackson\",\"MIL-myles-turner\",\"MIN-bones-hyland\",\"UTA-jusuf-nurkic\",\"p-draft-2029-gen-13\"],[\"CHI-caleb-wilson\",\"CHI-jalen-smith\",\"CHI-josh-giddey\",\"CHI-matas-buzelis\",\"CHI-nic-claxton\",\"CHI-norman-powell\",\"CHI-tre-jones\",\"DET-duncan-robinson\",\"LAC-isaiah-jackson\",\"MEM-kris-murray\",\"PHI-dean-wade\",\"SAS-devin-vassell\",\"TOR-trayce-jackson-davis\",\"WAS-tre-mann\",\"p-draft-2027-tyran-stokes\"],[\"ATL-aaron-wiggins\",\"ATL-asa-newell\",\"ATL-corey-kispert\",\"ATL-zuby-ejiofor\",\"CLE-donovan-mitchell\",\"CLE-evan-mobley\",\"CLE-peyton-watson\",\"NYK-jalen-brunson\",\"PHI-justin-edwards\",\"TOR-jakobe-walter\",\"p-draft-2027-ivan-kharchenkov\",\"p-draft-2027-motiejus-krivas\",\"p-draft-2028-gen-30\",\"p-draft-2029-gen-16\",\"p-draft-2029-gen-50\"],[\"BKN-ben-saraf\",\"BKN-drake-powell\",\"BKN-josh-minott\",\"DET-ausar-thompson\",\"DET-cade-cunningham\",\"DET-daniss-jenkins\",\"DET-jalen-duren\",\"DET-paul-reed\",\"DET-ron-holland-ii\",\"MIN-donte-divincenzo\",\"SAC-alex-karaban\",\"UTA-brice-sensabaugh\",\"p-draft-2029-gen-56\",\"p-draft-2029-gen-63\",\"p-draft-2029-gen-68\"],[\"BKN-nolan-traore\",\"CHI-noa-essengue\",\"CLE-tyrese-proctor\",\"LAL-bronny-james\",\"NOP-derik-queen\",\"PHX-koa-peat\",\"POR-shaedon-sharpe\",\"SAS-carter-bryant\",\"p-draft-2027-gen-67\",\"p-draft-2027-matas-vokietaitis\",\"p-draft-2028-gen-10\",\"p-draft-2028-gen-42\",\"p-draft-2028-gen-48\",\"p-draft-2028-gen-67\",\"p-draft-2029-gen-47\"],[\"BOS-neemias-queta\",\"GSW-gary-payton-ii\",\"IND-ben-sheppard\",\"IND-tj-mcconnell\",\"LAC-bradley-beal\",\"MIA-bam-adebayo\",\"MIA-pelle-larsson\",\"NYK-karl-anthony-towns\",\"ORL-wendell-carter-jr\",\"SAS-david-jones-garcia\",\"p-draft-2027-gen-66\",\"p-draft-2028-gen-26\",\"p-draft-2028-gen-32\",\"p-draft-2028-gen-40\",\"p-draft-2029-gen-3\"],[\"ATL-mouhamed-gueye\",\"BKN-michael-porter-jr\",\"DET-chaz-lanier\",\"IND-johnny-furphy\",\"MIL-bogoljub-markovic\",\"MIL-brayden-burries\",\"MIL-jaime-jaquez-jr\",\"MIL-kasparas-jakucionis\",\"MIL-kelel-ware\",\"MIL-nate-ament\",\"MIL-ryan-rollins\",\"WAS-bilal-coulibaly\",\"p-draft-2027-caleb-gaskins\",\"p-draft-2028-gen-5\",\"p-draft-2029-gen-20\"],[\"CHA-sion-james\",\"CLE-meleek-thomas\",\"GSW-georges-niang\",\"MIL-caris-levert\",\"NYK-og-anunoby\",\"NYK-tyler-kolek\",\"PHX-collin-gillespie\",\"POR-micah-potter\",\"SAS-julian-champagnie\",\"UTA-mo-bamba\",\"WAS-trae-young\",\"p-draft-2027-caleb-holt\",\"p-draft-2028-gen-21\",\"p-draft-2029-gen-15\",\"p-draft-2029-gen-28\"],[\"GL-caleb-love\",\"MEM-gg-jackson\",\"NYK-james-wiseman\",\"ORL-anthony-black\",\"ORL-desmond-bane\",\"ORL-franz-wagner\",\"ORL-jase-richardson\",\"ORL-kevin-porter-jr\",\"ORL-paolo-banchero\",\"ORL-tristan-da-silva\",\"PHX-jamaree-bouyea\",\"SAS-tobias-harris\",\"p-draft-2027-bruce-branch-iii\",\"p-draft-2027-thomas-haugh\",\"p-draft-2029-gen-34\"],[\"ATL-luguentz-dort\",\"CHI-leonard-miller\",\"DAL-pj-washington\",\"IND-jarace-walker\",\"IND-obi-toppin\",\"MIN-rudy-gobert\",\"NOP-trendon-watford\",\"PHI-anfernee-simons\",\"PHI-ariel-hukporti\",\"PHI-jaylen-brown\",\"PHI-joel-embiid\",\"PHI-tyrese-maxey\",\"PHI-vj-edgecombe\",\"WAS-tristan-vukcevic\",\"p-draft-2029-gen-27\"],[\"CHI-jordan-hawkins\",\"IND-andrew-nembhard\",\"LAC-rui-hachimura\",\"NOP-bennedict-mathurin\",\"NYK-landry-shamet\",\"OKC-alex-caruso\",\"OKC-jaylin-williams\",\"TOR-allen-graves\",\"TOR-collin-murray-boyles\",\"TOR-immanuel-quickley\",\"TOR-jamal-shead\",\"TOR-kawhi-leonard\",\"TOR-rj-barrett\",\"TOR-scottie-barnes\",\"p-draft-2029-gen-39\"],[\"CLE-mario-hezonja\",\"CLE-naeqwan-tomlin\",\"MEM-cam-spencer\",\"ORL-jalen-suggs\",\"WAS-aj-dybantsa\",\"WAS-alex-sarr\",\"WAS-anthony-davis\",\"WAS-kyshawn-george\",\"p-draft-2027-colben-landrew\",\"p-draft-2027-gen-62\",\"p-draft-2028-gen-29\",\"p-draft-2028-gen-43\",\"p-draft-2028-gen-63\",\"p-draft-2029-gen-29\",\"p-draft-2029-gen-42\"],[\"BKN-noah-clowney\",\"CHI-zach-collins\",\"DAL-cooper-flagg\",\"DAL-daniel-gafford\",\"DAL-santi-aldama\",\"DAL-zaccharie-risacher\",\"GSW-brandin-podziemski\",\"IND-jay-huff\",\"IND-tyrese-haliburton\",\"PHX-jordan-goodwin\",\"UTA-cam-thomas\",\"WAS-deandre-ayton\",\"p-draft-2027-davis-fogle\",\"p-draft-2027-miles-sadler\",\"p-draft-2029-gen-11\"],[\"ATL-nickeil-alexander-walker\",\"CHA-grayson-allen\",\"CHA-liam-mcneeley\",\"CHA-tidjane-salaun\",\"DEN-christian-braun\",\"DEN-jamal-murray\",\"DEN-nikola-jokic\",\"DEN-trevon-brazile\",\"DET-kevin-huerter\",\"GSW-jimmy-butler\",\"GSW-moses-moody\",\"MIL-gary-trent-jr\",\"SAC-zach-lavine\",\"UTA-josh-okogie\",\"p-draft-2027-braylon-mullins\"],[\"BKN-terance-mann\",\"GSW-brandon-williams\",\"GSW-stephen-curry\",\"GSW-will-richard\",\"GSW-yaxel-lendeborg\",\"MIA-giannis-antetokounmpo\",\"MIA-klay-thompson\",\"MIL-kyle-kuzma\",\"OKC-ajay-mitchell\",\"PHX-luke-kennard\",\"PHX-mark-williams\",\"SAC-ben-simmons\",\"UTA-lauri-markkanen\",\"p-draft-2027-david-mirkovic\",\"p-draft-2029-gen-21\"],[\"DAL-max-christie\",\"HOU-alperen-sengun\",\"HOU-amen-thompson\",\"HOU-jabari-smith-jr\",\"HOU-kevin-durant\",\"HOU-tari-eason\",\"MEM-scotty-pippen-jr\",\"NOP-bryce-mcgowens\",\"NOP-yves-missi\",\"OKC-nikola-topic\",\"OKC-thomas-sorber\",\"POR-vit-krejci\",\"p-draft-2027-tyler-tanner\",\"p-draft-2028-gen-11\",\"p-draft-2029-gen-14\"],[\"DAL-morez-johnson-jr\",\"DAL-sergio-de-larrea\",\"LAC-darius-garland\",\"LAC-gradey-dick\",\"LAC-keaton-wagler\",\"LAC-yanic-konan-niederhauser\",\"ORL-noah-penda\",\"SAS-jordan-mclaughlin\",\"UTA-isaiah-collier\",\"WAS-tre-johnson\",\"WAS-will-riley\",\"p-draft-2027-adonis-ratliff\",\"p-draft-2027-stefan-joksimovic\",\"p-draft-2028-gen-14\",\"p-draft-2029-gen-10\"],[\"DET-john-collins\",\"HOU-reed-sheppard\",\"IND-aaron-nesmith\",\"LAC-brandon-ingram\",\"LAL-austin-reaves\",\"LAL-collin-sexton\",\"LAL-jake-laravia\",\"LAL-luka-doncic\",\"LAL-quentin-grimes\",\"LAL-sandro-mamukelashvili\",\"LAL-walker-kessler\",\"LAL-ziaire-williams\",\"NOP-herbert-jones\",\"PHI-jabari-walker\",\"PHX-miles-bridges\"],[\"CLE-khalifa-diop\",\"DEN-cam-whitmore\",\"MEM-cameron-boozer\",\"MEM-cedric-coward\",\"MEM-jaylen-wells\",\"MEM-karim-lopez\",\"MEM-ty-jerome\",\"POR-branden-carlson\",\"SAS-deaaron-fox\",\"UTA-kyle-filipowski\",\"p-draft-2027-jj-andrews\",\"p-draft-2027-joseph-tugler\",\"p-draft-2028-gen-3\",\"p-draft-2028-gen-46\",\"p-draft-2029-gen-5\"],[\"BOS-mitchell-robinson\",\"DET-tolu-smith\",\"MEM-olivier-maxence-prosper\",\"MIA-dru-smith\",\"MIN-anthony-edwards\",\"MIN-ayo-dosunmu\",\"MIN-jaden-mcdaniels\",\"MIN-joan-beringer\",\"MIN-lamelo-ball\",\"MIN-terrence-shannon-jr\",\"POR-scoot-henderson\",\"UTA-darryn-peterson\",\"p-draft-2027-quentin-coleman\",\"p-draft-2028-gen-2\",\"p-draft-2029-gen-12\"],[\"BKN-moritz-wagner\",\"GSW-charles-bassey\",\"GSW-kristaps-porzingis\",\"NOP-jalen-green\",\"NOP-jeremiah-fears\",\"NOP-jordan-poole\",\"NOP-saddiq-bey\",\"NOP-trey-murphy-iii\",\"NOP-zion-williamson\",\"OKC-bennett-stirtz\",\"PHI-adem-bona\",\"SAC-malik-monk\",\"WAS-bub-carrington\",\"p-draft-2027-obinna-ekezie-jr\",\"p-draft-2028-gen-38\"],[\"ATL-onyeka-okongwu\",\"BOS-chris-cenac-jr\",\"DAL-naji-marshall\",\"GSW-deanthony-melton\",\"MEM-taylor-hendricks\",\"NOP-karlo-matkovic\",\"NYK-jose-alvarado\",\"NYK-josh-hart\",\"OKC-aday-mara\",\"OKC-chet-holmgren\",\"OKC-isaiah-hartenstein\",\"OKC-jalen-williams\",\"OKC-shai-gilgeous-alexander\",\"PHX-dillon-brooks\",\"p-draft-2029-gen-6\"],[\"BOS-baylor-scheierman\",\"BOS-derrick-white\",\"BOS-luka-garza\",\"BOS-sam-hauser\",\"HOU-jaesean-tate\",\"LAC-jordan-miller\",\"NYK-mohamed-diawara\",\"PHX-devin-booker\",\"PHX-khaman-maluach\",\"PHX-oso-ighodaro\",\"SAS-keldon-johnson\",\"UTA-jaren-jackson-jr\",\"p-draft-2027-gen-69\",\"p-draft-2028-gen-13\",\"p-draft-2029-gen-4\"],[\"CHA-royce-oneale\",\"CHI-buddy-hield\",\"IND-pascal-siakam\",\"OKC-nique-clifford\",\"PHX-dejounte-murray\",\"PHX-ryan-dunn\",\"POR-damian-lillard\",\"POR-deni-avdija\",\"POR-donovan-clingan\",\"POR-ja-morant\",\"POR-robert-williams\",\"POR-toumani-camara\",\"p-draft-2027-austin-goosby\",\"p-draft-2028-gen-19\",\"p-draft-2029-gen-7\"],[\"BOS-hugo-gonzalez\",\"CHI-dailyn-swain\",\"CHI-patrick-williams\",\"CLE-craig-porter-jr\",\"CLE-jaylon-tyson\",\"DET-ebuka-okorie\",\"MEM-isaiah-stewart\",\"OKC-cason-wallace\",\"SAC-darius-acuff-jr\",\"SAC-emanuel-sharp\",\"SAC-keegan-murray\",\"p-draft-2027-sayon-keita\",\"p-draft-2028-gen-1\",\"p-draft-2029-gen-44\",\"p-draft-2029-gen-9\"],[\"BKN-danny-wolf\",\"CHI-isaac-okoro\",\"DEN-cameron-johnson\",\"LAC-derrick-jones-jr\",\"LAL-matisse-thybulle\",\"MEM-zach-edey\",\"ORL-goga-bitadze\",\"SAC-precious-achiuwa\",\"SAS-dylan-harper\",\"SAS-jayden-quaintance\",\"SAS-stephon-castle\",\"SAS-victor-wembanyama\",\"TOR-jamison-battle\",\"UTA-josh-green\",\"p-draft-2027-jeremy-fears-jr\"],[\"CHA-grant-williams\",\"CLE-jarrett-allen\",\"DAL-kyrie-irving\",\"DET-isaiah-joe\",\"IND-ivica-zubac\",\"LAC-max-strus\",\"LAL-jarred-vanderbilt\",\"NYK-mikal-bridges\",\"SAC-deandre-hunter\",\"SAC-maxime-raynaud\",\"UTA-ace-bailey\",\"UTA-jaxson-hayes\",\"UTA-keyonte-george\",\"p-draft-2027-na-jai-hines\",\"p-draft-2029-gen-23\"]],\"shortfallUsd\":0,\"demands\":5}",
+    "{\"season\":2029,\"champion\":\"LAL\",\"opening\":{\"diagnostics\":{\"payrollDistPctCap\":{\"min\":99.2,\"p25\":112.9,\"median\":120.9,\"p75\":129.5,\"max\":145.5,\"mean\":120.6,\"teamsOverCap\":29,\"teamsBelowFloor\":0},\"byPhase\":{\"contender\":{\"teams\":14,\"overTaxTeams\":6,\"payrollMedianPctCap\":119.3,\"payrollMeanPctCap\":123},\"competitive\":{\"teams\":6,\"overTaxTeams\":3,\"payrollMedianPctCap\":127.8,\"payrollMeanPctCap\":122.5},\"rebuilding\":{\"teams\":10,\"overTaxTeams\":4,\"payrollMedianPctCap\":121,\"payrollMeanPctCap\":116}},\"salaryByBand\":{\"90+\":{\"n\":25,\"actualPerTeamPctCap\":19.3,\"expectedPerTeamPctCap\":20.3,\"actualVsExpected\":0.952},\"85-89\":{\"n\":51,\"actualPerTeamPctCap\":27.5,\"expectedPerTeamPctCap\":29.6,\"actualVsExpected\":0.928},\"81-84\":{\"n\":79,\"actualPerTeamPctCap\":28.9,\"expectedPerTeamPctCap\":29.8,\"actualVsExpected\":0.97},\"78-80\":{\"n\":90,\"actualPerTeamPctCap\":17.3,\"expectedPerTeamPctCap\":19.1,\"actualVsExpected\":0.908},\"75-77\":{\"n\":90,\"actualPerTeamPctCap\":9.1,\"expectedPerTeamPctCap\":11.3,\"actualVsExpected\":0.805},\"72-74\":{\"n\":58,\"actualPerTeamPctCap\":5,\"expectedPerTeamPctCap\":4.9,\"actualVsExpected\":1.02},\"<72\":{\"n\":57,\"actualPerTeamPctCap\":3.8,\"expectedPerTeamPctCap\":3.6,\"actualVsExpected\":1.044}},\"expiry\":{\"1\":{\"n\":50,\"n85Plus\":5,\"salarySharePct\":9.3},\"2\":{\"n\":246,\"n85Plus\":24,\"salarySharePct\":41.1},\"3\":{\"n\":105,\"n85Plus\":25,\"salarySharePct\":34.3},\"4\":{\"n\":49,\"n85Plus\":22,\"salarySharePct\":15.3},\"5+\":{\"n\":0,\"n85Plus\":0,\"salarySharePct\":0}},\"actualSalaryPerTeamPctCap\":110.9,\"expectedSalaryPerTeamPctCap\":118.6,\"actualVsExpected\":0.935,\"deadMoneyPerTeamPctCap\":9.6},\"n\":450,\"mean\":78.5,\"n85Plus\":76,\"n90Plus\":25,\"overTaxTeams\":13,\"payrollMedianPctCap\":120.9,\"payrollMeanPctCap\":120.6,\"taxLinePctCap\":121.5,\"generated\":{\"n\":116,\"mean\":73.9,\"n85\":5,\"n90\":0},\"real\":{\"n\":334,\"mean\":80.1,\"n85\":71,\"n90\":25},\"ageBands\":{\"u24\":{\"n\":151,\"mean\":76.2,\"n85\":18},\"a25_29\":{\"n\":158,\"mean\":81.2,\"n85\":36},\"a30_34\":{\"n\":117,\"mean\":78.5,\"n85\":20},\"a35p\":{\"n\":24,\"mean\":75,\"n85\":2}},\"freeAgentPool\":104,\"totalPlayers\":554},\"rosters\":[[\"ATL-dyson-daniels\",\"ATL-jalen-johnson\",\"ATL-kingston-flemings\",\"BKN-danny-wolf\",\"CHI-buddy-hield\",\"CHI-dailyn-swain\",\"MIA-ryan-conwell\",\"MIL-ousmane-dieng\",\"PHI-dominick-barlow\",\"UTA-cam-thomas\",\"UTA-jusuf-nurkic\",\"p-draft-2027-jason-crowe-jr\",\"p-draft-2027-jordan-smith-jr\",\"p-draft-2029-gen-24\",\"p-draft-2030-gen-2\"],[\"BOS-jayson-tatum\",\"BOS-jordan-walsh\",\"CHA-hannes-steinbach\",\"GL-chris-youngblood\",\"LAL-cameron-carr\",\"MIL-tyler-herro\",\"MIN-jonathan-kuminga\",\"WAS-tristan-vukcevic\",\"p-draft-2027-pryce-sandfort\",\"p-draft-2028-gen-13\",\"p-draft-2028-gen-35\",\"p-draft-2028-gen-6\",\"p-draft-2029-gen-1\",\"p-draft-2030-gen-13\",\"p-draft-2030-gen-29\"],[\"BKN-egor-demin\",\"BKN-mikel-brown-jr\",\"BKN-moritz-wagner\",\"MIN-cody-williams\",\"NYK-og-anunoby\",\"OKC-jared-mccain\",\"POR-branden-carlson\",\"POR-micah-potter\",\"p-draft-2028-gen-23\",\"p-draft-2028-gen-8\",\"p-draft-2028-gen-9\",\"p-draft-2029-gen-2\",\"p-draft-2029-gen-36\",\"p-draft-2029-gen-37\",\"p-draft-2030-gen-1\"],[\"BOS-mitchell-robinson\",\"BOS-neemias-queta\",\"CHA-brandon-miller\",\"CHA-christian-anderson\",\"CHA-coby-white\",\"CHA-kon-knueppel\",\"CHA-moussa-diabate\",\"CHA-naz-reid\",\"CHA-ryan-kalkbrenner\",\"DAL-kyrie-irving\",\"DET-john-collins\",\"MIN-bones-hyland\",\"NYK-jose-alvarado\",\"PHX-jordan-goodwin\",\"p-draft-2029-gen-13\"],[\"CHI-caleb-wilson\",\"CHI-jalen-smith\",\"CHI-josh-giddey\",\"CHI-matas-buzelis\",\"DET-kevin-huerter\",\"LAC-derrick-jones-jr\",\"LAC-isaiah-jackson\",\"MEM-kris-murray\",\"MEM-scotty-pippen-jr\",\"POR-vit-krejci\",\"SAS-devin-vassell\",\"TOR-trayce-jackson-davis\",\"UTA-josh-okogie\",\"p-draft-2027-austin-goosby\",\"p-draft-2030-gen-6\"],[\"ATL-aaron-wiggins\",\"CLE-donovan-mitchell\",\"CLE-evan-mobley\",\"CLE-peyton-watson\",\"LAL-bronny-james\",\"LAL-jaden-hardy\",\"NOP-jordan-poole\",\"NYK-jalen-brunson\",\"PHI-justin-edwards\",\"TOR-jakobe-walter\",\"WAS-will-riley\",\"p-draft-2027-dame-sarr\",\"p-draft-2027-ivan-kharchenkov\",\"p-draft-2027-motiejus-krivas\",\"p-draft-2030-gen-10\"],[\"ATL-luguentz-dort\",\"BOS-baylor-scheierman\",\"DET-ausar-thompson\",\"DET-cade-cunningham\",\"DET-daniss-jenkins\",\"DET-jalen-duren\",\"DET-paul-reed\",\"DET-ron-holland-ii\",\"MEM-ty-jerome\",\"p-draft-2028-gen-4\",\"p-draft-2029-gen-56\",\"p-draft-2029-gen-63\",\"p-draft-2029-gen-68\",\"p-draft-2030-gen-39\",\"p-draft-2030-gen-51\"],[\"BKN-nolan-traore\",\"CHI-noa-essengue\",\"CLE-tyrese-proctor\",\"DEN-julian-strawther\",\"NOP-derik-queen\",\"POR-shaedon-sharpe\",\"SAS-carter-bryant\",\"p-draft-2027-gen-67\",\"p-draft-2027-matas-vokietaitis\",\"p-draft-2028-gen-42\",\"p-draft-2028-gen-48\",\"p-draft-2028-gen-67\",\"p-draft-2029-gen-23\",\"p-draft-2030-gen-15\",\"p-draft-2030-gen-4\"],[\"BKN-dayron-sharpe\",\"DAL-dereck-lively-ii\",\"MIL-caris-levert\",\"NYK-karl-anthony-towns\",\"SAC-ben-simmons\",\"SAS-jordan-mclaughlin\",\"p-draft-2027-braylon-mullins\",\"p-draft-2027-gen-66\",\"p-draft-2027-miikka-muurinen\",\"p-draft-2027-tyran-stokes\",\"p-draft-2028-gen-26\",\"p-draft-2028-gen-32\",\"p-draft-2028-gen-40\",\"p-draft-2029-gen-3\",\"p-draft-2030-gen-12\"],[\"BKN-joshua-jefferson\",\"BKN-michael-porter-jr\",\"BOS-derrick-white\",\"IND-obi-toppin\",\"MIL-jaime-jaquez-jr\",\"MIL-kasparas-jakucionis\",\"MIL-kelel-ware\",\"MIL-ryan-rollins\",\"NOP-karlo-matkovic\",\"UTA-brice-sensabaugh\",\"WAS-bilal-coulibaly\",\"p-draft-2027-caleb-gaskins\",\"p-draft-2028-gen-5\",\"p-draft-2029-gen-20\",\"p-draft-2030-gen-19\"],[\"ATL-corey-kispert\",\"ATL-onyeka-okongwu\",\"CHA-royce-oneale\",\"CLE-meleek-thomas\",\"DAL-max-christie\",\"WAS-trae-young\",\"p-draft-2027-amari-allen\",\"p-draft-2027-caleb-holt\",\"p-draft-2028-gen-21\",\"p-draft-2028-gen-69\",\"p-draft-2029-gen-15\",\"p-draft-2029-gen-18\",\"p-draft-2029-gen-28\",\"p-draft-2030-gen-35\",\"p-draft-2030-gen-8\"],[\"GSW-charles-bassey\",\"HOU-tari-eason\",\"MEM-gg-jackson\",\"OKC-jaylin-williams\",\"ORL-anthony-black\",\"ORL-desmond-bane\",\"ORL-franz-wagner\",\"ORL-goga-bitadze\",\"ORL-jase-richardson\",\"ORL-kevin-porter-jr\",\"ORL-paolo-banchero\",\"ORL-tristan-da-silva\",\"p-draft-2027-bruce-branch-iii\",\"p-draft-2027-thomas-haugh\",\"p-draft-2028-gen-10\"],[\"BOS-luka-garza\",\"CHI-zach-collins\",\"DEN-marvin-bagley-iii\",\"GSW-kristaps-porzingis\",\"MEM-isaiah-stewart\",\"NYK-landry-shamet\",\"PHI-anfernee-simons\",\"PHI-jaylen-brown\",\"PHI-joel-embiid\",\"PHI-tyrese-maxey\",\"PHI-vj-edgecombe\",\"SAS-deaaron-fox\",\"p-draft-2027-gen-62\",\"p-draft-2030-gen-34\",\"p-draft-2030-gen-56\"],[\"BOS-payton-pritchard\",\"CHA-sion-james\",\"IND-andrew-nembhard\",\"LAC-rui-hachimura\",\"NOP-bennedict-mathurin\",\"OKC-nique-clifford\",\"TOR-alijah-martin\",\"TOR-allen-graves\",\"TOR-collin-murray-boyles\",\"TOR-immanuel-quickley\",\"TOR-jamal-shead\",\"TOR-kawhi-leonard\",\"TOR-rj-barrett\",\"TOR-scottie-barnes\",\"p-draft-2030-gen-55\"],[\"BOS-devin-carter\",\"DEN-cameron-johnson\",\"MEM-cam-spencer\",\"MIL-gary-trent-jr\",\"MIN-donte-divincenzo\",\"ORL-jalen-suggs\",\"PHX-dejounte-murray\",\"PHX-dillon-brooks\",\"WAS-aj-dybantsa\",\"WAS-alex-sarr\",\"WAS-anthony-davis\",\"WAS-deandre-ayton\",\"WAS-kyshawn-george\",\"p-draft-2027-colben-landrew\",\"p-draft-2030-gen-66\"],[\"BKN-noah-clowney\",\"CLE-naeqwan-tomlin\",\"DAL-cooper-flagg\",\"DAL-santi-aldama\",\"DAL-zaccharie-risacher\",\"DEN-trevon-brazile\",\"DET-tolu-smith\",\"GL-caleb-love\",\"GSW-brandin-podziemski\",\"IND-tyrese-haliburton\",\"MEM-olivier-maxence-prosper\",\"NYK-james-wiseman\",\"NYK-pacome-dadiet\",\"p-draft-2027-davis-fogle\",\"p-draft-2030-gen-14\"],[\"ATL-mouhamed-gueye\",\"ATL-nickeil-alexander-walker\",\"BKN-terance-mann\",\"CHA-liam-mcneeley\",\"DAL-pj-washington\",\"DEN-jamal-murray\",\"DEN-nikola-jokic\",\"MIA-bam-adebayo\",\"PHX-koa-peat\",\"SAC-dylan-cardwell\",\"SAC-malik-monk\",\"SAC-zach-lavine\",\"WAS-justin-champagnie\",\"WAS-tre-mann\",\"p-draft-2030-gen-65\"],[\"GSW-brandon-williams\",\"GSW-deanthony-melton\",\"GSW-stephen-curry\",\"GSW-will-richard\",\"GSW-yaxel-lendeborg\",\"LAL-matisse-thybulle\",\"MIA-giannis-antetokounmpo\",\"OKC-ajay-mitchell\",\"OKC-alex-caruso\",\"OKC-nikola-topic\",\"PHX-mark-williams\",\"SAC-deandre-hunter\",\"UTA-lauri-markkanen\",\"UTA-mo-bamba\",\"p-draft-2030-gen-7\"],[\"BKN-drake-powell\",\"BOS-sam-hauser\",\"DEN-aaron-gordon\",\"HOU-alperen-sengun\",\"HOU-amen-thompson\",\"HOU-jabari-smith-jr\",\"HOU-kevin-durant\",\"LAL-jarred-vanderbilt\",\"NOP-bryce-mcgowens\",\"NOP-yves-missi\",\"NYK-josh-hart\",\"PHX-collin-gillespie\",\"PHX-jamaree-bouyea\",\"PHX-khaman-maluach\",\"p-draft-2029-gen-14\"],[\"CHI-patrick-williams\",\"DAL-morez-johnson-jr\",\"DAL-sergio-de-larrea\",\"LAC-darius-garland\",\"LAC-gradey-dick\",\"LAC-keaton-wagler\",\"LAC-yanic-konan-niederhauser\",\"ORL-noah-penda\",\"PHX-luke-kennard\",\"UTA-isaiah-collier\",\"WAS-tre-johnson\",\"p-draft-2027-adonis-ratliff\",\"p-draft-2027-stefan-joksimovic\",\"p-draft-2028-gen-14\",\"p-draft-2029-gen-10\"],[\"HOU-reed-sheppard\",\"IND-aaron-nesmith\",\"LAC-brandon-ingram\",\"LAL-austin-reaves\",\"LAL-jake-laravia\",\"LAL-luka-doncic\",\"LAL-quentin-grimes\",\"LAL-sandro-mamukelashvili\",\"LAL-walker-kessler\",\"LAL-ziaire-williams\",\"MEM-taylor-hendricks\",\"MIA-davion-mitchell\",\"PHI-jabari-walker\",\"PHI-labaron-philon-jr\",\"p-draft-2028-gen-3\"],[\"ATL-henri-veesaar\",\"BKN-ben-saraf\",\"CLE-khalifa-diop\",\"MEM-cameron-boozer\",\"MEM-cedric-coward\",\"MEM-jaylen-wells\",\"MIL-brayden-burries\",\"SAS-jayden-quaintance\",\"UTA-kyle-filipowski\",\"p-draft-2027-jj-andrews\",\"p-draft-2027-joseph-tugler\",\"p-draft-2028-gen-22\",\"p-draft-2029-gen-5\",\"p-draft-2030-gen-20\",\"p-draft-2030-gen-9\"],[\"ATL-asa-newell\",\"CHA-tidjane-salaun\",\"CHI-nic-claxton\",\"IND-johnny-furphy\",\"MIA-nikola-jovic\",\"MIN-anthony-edwards\",\"MIN-ayo-dosunmu\",\"MIN-jaden-mcdaniels\",\"MIN-joan-beringer\",\"MIN-lamelo-ball\",\"MIN-terrence-shannon-jr\",\"POR-scoot-henderson\",\"UTA-darryn-peterson\",\"p-draft-2027-quentin-coleman\",\"p-draft-2030-gen-44\"],[\"BKN-julius-randle\",\"GSW-moses-moody\",\"NOP-jalen-green\",\"NOP-jeremiah-fears\",\"NOP-saddiq-bey\",\"NOP-trey-murphy-iii\",\"NOP-zion-williamson\",\"OKC-bennett-stirtz\",\"PHI-adem-bona\",\"SAC-emanuel-sharp\",\"UTA-josh-green\",\"WAS-bub-carrington\",\"p-draft-2027-obinna-ekezie-jr\",\"p-draft-2028-gen-38\",\"p-draft-2030-gen-31\"],[\"BKN-josh-minott\",\"BOS-chris-cenac-jr\",\"CHA-grayson-allen\",\"CHI-leonard-miller\",\"CHI-norman-powell\",\"MIA-pelle-larsson\",\"OKC-aday-mara\",\"OKC-chet-holmgren\",\"OKC-isaiah-hartenstein\",\"OKC-jalen-williams\",\"OKC-shai-gilgeous-alexander\",\"POR-sidy-cissoko\",\"TOR-jamison-battle\",\"p-draft-2029-gen-6\",\"p-draft-2030-gen-41\"],[\"GSW-gary-payton-ii\",\"HOU-jaesean-tate\",\"OKC-thomas-sorber\",\"PHI-kentavious-caldwell-pope\",\"PHX-devin-booker\",\"SAS-julian-champagnie\",\"UTA-jaren-jackson-jr\",\"p-draft-2027-gen-69\",\"p-draft-2028-gen-31\",\"p-draft-2028-gen-52\",\"p-draft-2028-gen-70\",\"p-draft-2029-gen-4\",\"p-draft-2029-gen-61\",\"p-draft-2030-gen-18\",\"p-draft-2030-gen-3\"],[\"ATL-zuby-ejiofor\",\"CHI-jordan-hawkins\",\"CHI-tre-jones\",\"IND-pascal-siakam\",\"MIN-jaylen-clark\",\"PHX-oso-ighodaro\",\"PHX-ryan-dunn\",\"POR-deni-avdija\",\"POR-donovan-clingan\",\"POR-ja-morant\",\"POR-robert-williams\",\"POR-toumani-camara\",\"p-draft-2028-gen-19\",\"p-draft-2029-gen-7\",\"p-draft-2030-gen-23\"],[\"BOS-hugo-gonzalez\",\"CHA-grant-williams\",\"CLE-jaylon-tyson\",\"DEN-christian-braun\",\"DET-ebuka-okorie\",\"LAC-max-strus\",\"OKC-cason-wallace\",\"PHI-dean-wade\",\"SAC-darius-acuff-jr\",\"p-draft-2027-sayon-keita\",\"p-draft-2028-gen-1\",\"p-draft-2028-gen-25\",\"p-draft-2028-gen-29\",\"p-draft-2029-gen-9\",\"p-draft-2030-gen-11\"],[\"CHI-isaac-okoro\",\"DAL-naji-marshall\",\"DEN-cam-whitmore\",\"MEM-karim-lopez\",\"MEM-zach-edey\",\"MIA-myron-gardner\",\"NYK-miles-mcbride\",\"NYK-mohamed-diawara\",\"SAC-precious-achiuwa\",\"SAS-dylan-harper\",\"SAS-keldon-johnson\",\"SAS-stephon-castle\",\"SAS-victor-wembanyama\",\"p-draft-2027-jeremy-fears-jr\",\"p-draft-2030-gen-37\"],[\"CLE-craig-porter-jr\",\"CLE-jarrett-allen\",\"CLE-mario-hezonja\",\"DAL-daniel-gafford\",\"DET-isaiah-joe\",\"IND-ivica-zubac\",\"ORL-wendell-carter-jr\",\"SAC-maxime-raynaud\",\"UTA-ace-bailey\",\"UTA-jaxson-hayes\",\"UTA-keyonte-george\",\"p-draft-2027-gen-65\",\"p-draft-2027-na-jai-hines\",\"p-draft-2030-gen-30\",\"p-draft-2030-gen-5\"]],\"shortfallUsd\":0,\"demands\":3}",
+    "{\"season\":2030,\"champion\":\"LAL\",\"opening\":{\"diagnostics\":{\"payrollDistPctCap\":{\"min\":101.9,\"p25\":113.1,\"median\":122.5,\"p75\":126.5,\"max\":147.4,\"mean\":120.9,\"teamsOverCap\":30,\"teamsBelowFloor\":0},\"byPhase\":{\"contender\":{\"teams\":14,\"overTaxTeams\":7,\"payrollMedianPctCap\":123,\"payrollMeanPctCap\":121.3},\"competitive\":{\"teams\":5,\"overTaxTeams\":5,\"payrollMedianPctCap\":126.5,\"payrollMeanPctCap\":130.6},\"rebuilding\":{\"teams\":11,\"overTaxTeams\":3,\"payrollMedianPctCap\":113.1,\"payrollMeanPctCap\":116}},\"salaryByBand\":{\"90+\":{\"n\":23,\"actualPerTeamPctCap\":18.3,\"expectedPerTeamPctCap\":18.9,\"actualVsExpected\":0.971},\"85-89\":{\"n\":56,\"actualPerTeamPctCap\":30.7,\"expectedPerTeamPctCap\":32,\"actualVsExpected\":0.957},\"81-84\":{\"n\":77,\"actualPerTeamPctCap\":27.5,\"expectedPerTeamPctCap\":28.7,\"actualVsExpected\":0.96},\"78-80\":{\"n\":103,\"actualPerTeamPctCap\":19.5,\"expectedPerTeamPctCap\":21.1,\"actualVsExpected\":0.928},\"75-77\":{\"n\":78,\"actualPerTeamPctCap\":7.4,\"expectedPerTeamPctCap\":9.8,\"actualVsExpected\":0.756},\"72-74\":{\"n\":55,\"actualPerTeamPctCap\":4.7,\"expectedPerTeamPctCap\":4.7,\"actualVsExpected\":1.01},\"<72\":{\"n\":58,\"actualPerTeamPctCap\":3.8,\"expectedPerTeamPctCap\":3.5,\"actualVsExpected\":1.083}},\"expiry\":{\"1\":{\"n\":45,\"n85Plus\":6,\"salarySharePct\":7.8},\"2\":{\"n\":246,\"n85Plus\":33,\"salarySharePct\":45.6},\"3\":{\"n\":114,\"n85Plus\":23,\"salarySharePct\":32.7},\"4\":{\"n\":45,\"n85Plus\":17,\"salarySharePct\":14},\"5+\":{\"n\":0,\"n85Plus\":0,\"salarySharePct\":0}},\"actualSalaryPerTeamPctCap\":112,\"expectedSalaryPerTeamPctCap\":118.6,\"actualVsExpected\":0.944,\"deadMoneyPerTeamPctCap\":8.9},\"n\":450,\"mean\":78.5,\"n85Plus\":79,\"n90Plus\":23,\"overTaxTeams\":15,\"payrollMedianPctCap\":122.5,\"payrollMeanPctCap\":120.9,\"taxLinePctCap\":121.5,\"generated\":{\"n\":137,\"mean\":74.6,\"n85\":7,\"n90\":0},\"real\":{\"n\":313,\"mean\":80.2,\"n85\":72,\"n90\":23},\"ageBands\":{\"u24\":{\"n\":143,\"mean\":75.5,\"n85\":14},\"a25_29\":{\"n\":154,\"mean\":81.5,\"n85\":39},\"a30_34\":{\"n\":129,\"mean\":79,\"n85\":22},\"a35p\":{\"n\":24,\"mean\":74.4,\"n85\":4}},\"freeAgentPool\":96,\"totalPlayers\":546},\"rosters\":[[\"ATL-dyson-daniels\",\"ATL-jalen-johnson\",\"ATL-kingston-flemings\",\"BKN-danny-wolf\",\"MIA-ryan-conwell\",\"MIL-bogoljub-markovic\",\"NYK-james-wiseman\",\"OKC-alex-caruso\",\"PHX-dejounte-murray\",\"UTA-mo-bamba\",\"p-draft-2027-jason-crowe-jr\",\"p-draft-2027-jordan-smith-jr\",\"p-draft-2028-gen-30\",\"p-draft-2030-gen-2\",\"p-draft-2031-gen-24\"],[\"BKN-dayron-sharpe\",\"BOS-jordan-walsh\",\"CHA-hannes-steinbach\",\"LAL-cameron-carr\",\"MIL-tyler-herro\",\"MIN-cody-williams\",\"PHX-dillon-brooks\",\"p-draft-2027-tyler-tanner\",\"p-draft-2028-gen-13\",\"p-draft-2028-gen-6\",\"p-draft-2029-gen-1\",\"p-draft-2030-gen-13\",\"p-draft-2030-gen-53\",\"p-draft-2031-gen-18\",\"p-draft-2031-gen-5\"],[\"BKN-egor-demin\",\"BKN-mikel-brown-jr\",\"OKC-jared-mccain\",\"SAC-alex-karaban\",\"TOR-allen-graves\",\"p-draft-2027-na-jai-hines\",\"p-draft-2027-pryce-sandfort\",\"p-draft-2028-gen-23\",\"p-draft-2028-gen-9\",\"p-draft-2029-gen-2\",\"p-draft-2029-gen-37\",\"p-draft-2030-gen-1\",\"p-draft-2031-gen-11\",\"p-draft-2031-gen-13\",\"p-draft-2031-gen-2\"],[\"ATL-mouhamed-gueye\",\"BOS-neemias-queta\",\"CHA-brandon-miller\",\"CHA-christian-anderson\",\"CHA-coby-white\",\"CHA-kon-knueppel\",\"CHA-moussa-diabate\",\"CHA-naz-reid\",\"CHA-ryan-kalkbrenner\",\"p-draft-2028-gen-12\",\"p-draft-2028-gen-35\",\"p-draft-2029-gen-13\",\"p-draft-2031-gen-12\",\"p-draft-2031-gen-26\",\"p-draft-2031-gen-52\"],[\"CHI-caleb-wilson\",\"CHI-josh-giddey\",\"CHI-matas-buzelis\",\"CHI-nic-claxton\",\"DET-isaiah-joe\",\"LAC-isaiah-jackson\",\"MEM-zach-edey\",\"OKC-jaylin-williams\",\"PHI-anfernee-simons\",\"SAS-devin-vassell\",\"p-draft-2027-austin-goosby\",\"p-draft-2028-gen-2\",\"p-draft-2030-gen-6\",\"p-draft-2031-gen-21\",\"p-draft-2031-gen-34\"],[\"ATL-aaron-wiggins\",\"ATL-zuby-ejiofor\",\"BKN-joshua-jefferson\",\"CHA-royce-oneale\",\"CLE-evan-mobley\",\"DET-daniss-jenkins\",\"NYK-jalen-brunson\",\"PHI-justin-edwards\",\"TOR-jakobe-walter\",\"WAS-will-riley\",\"p-draft-2027-ivan-kharchenkov\",\"p-draft-2027-miikka-muurinen\",\"p-draft-2027-motiejus-krivas\",\"p-draft-2030-gen-10\",\"p-draft-2031-gen-19\"],[\"CLE-donovan-mitchell\",\"DET-ausar-thompson\",\"DET-cade-cunningham\",\"DET-jalen-duren\",\"DET-john-collins\",\"DET-ron-holland-ii\",\"IND-obi-toppin\",\"LAC-rui-hachimura\",\"MEM-ty-jerome\",\"NOP-herbert-jones\",\"NOP-karlo-matkovic\",\"PHX-miles-bridges\",\"UTA-jaxson-hayes\",\"WAS-anthony-davis\",\"WAS-tre-mann\"],[\"BKN-nolan-traore\",\"CHI-noa-essengue\",\"CLE-tyrese-proctor\",\"NOP-derik-queen\",\"ORL-anthony-black\",\"SAS-carter-bryant\",\"p-draft-2027-gen-62\",\"p-draft-2027-matas-vokietaitis\",\"p-draft-2028-gen-48\",\"p-draft-2028-gen-67\",\"p-draft-2029-gen-20\",\"p-draft-2030-gen-4\",\"p-draft-2031-gen-3\",\"p-draft-2031-gen-37\",\"p-draft-2031-gen-50\"],[\"ATL-asa-newell\",\"BOS-sam-hauser\",\"CHA-grant-williams\",\"DAL-dereck-lively-ii\",\"GSW-brandin-podziemski\",\"p-draft-2027-braylon-mullins\",\"p-draft-2027-tyran-stokes\",\"p-draft-2028-gen-26\",\"p-draft-2028-gen-32\",\"p-draft-2028-gen-40\",\"p-draft-2029-gen-3\",\"p-draft-2030-gen-12\",\"p-draft-2031-gen-14\",\"p-draft-2031-gen-33\",\"p-draft-2031-gen-4\"],[\"BKN-michael-porter-jr\",\"BOS-mitchell-robinson\",\"LAL-collin-sexton\",\"LAL-jaden-hardy\",\"MIL-jaime-jaquez-jr\",\"MIL-kasparas-jakucionis\",\"MIL-kelel-ware\",\"MIL-ryan-rollins\",\"PHX-jordan-goodwin\",\"POR-vit-krejci\",\"UTA-brice-sensabaugh\",\"WAS-bilal-coulibaly\",\"p-draft-2027-quentin-coleman\",\"p-draft-2028-gen-5\",\"p-draft-2031-gen-6\"],[\"ATL-onyeka-okongwu\",\"BOS-jayson-tatum\",\"CHA-grayson-allen\",\"CHA-tidjane-salaun\",\"CLE-mario-hezonja\",\"CLE-meleek-thomas\",\"NYK-tyler-kolek\",\"p-draft-2027-caleb-holt\",\"p-draft-2028-gen-21\",\"p-draft-2028-gen-69\",\"p-draft-2029-gen-15\",\"p-draft-2029-gen-18\",\"p-draft-2029-gen-28\",\"p-draft-2030-gen-35\",\"p-draft-2030-gen-8\"],[\"GSW-charles-bassey\",\"MEM-gg-jackson\",\"MEM-scotty-pippen-jr\",\"MIL-nate-ament\",\"ORL-franz-wagner\",\"ORL-jase-richardson\",\"ORL-paolo-banchero\",\"ORL-tristan-da-silva\",\"UTA-josh-green\",\"p-draft-2027-bruce-branch-iii\",\"p-draft-2027-jeremy-fears-jr\",\"p-draft-2027-thomas-haugh\",\"p-draft-2028-gen-10\",\"p-draft-2030-gen-32\",\"p-draft-2031-gen-49\"],[\"DAL-max-christie\",\"DEN-cameron-johnson\",\"GL-chris-youngblood\",\"HOU-amen-thompson\",\"IND-jarace-walker\",\"MEM-isaiah-stewart\",\"MIN-jonathan-kuminga\",\"NYK-og-anunoby\",\"PHI-jaylen-brown\",\"PHI-joel-embiid\",\"PHI-tyrese-maxey\",\"PHI-vj-edgecombe\",\"WAS-trae-young\",\"p-draft-2030-gen-34\",\"p-draft-2030-gen-56\"],[\"BOS-payton-pritchard\",\"CHA-sion-james\",\"CHI-dailyn-swain\",\"DEN-julian-strawther\",\"HOU-tari-eason\",\"NOP-bennedict-mathurin\",\"OKC-nique-clifford\",\"TOR-alijah-martin\",\"TOR-collin-murray-boyles\",\"TOR-immanuel-quickley\",\"TOR-jamal-shead\",\"TOR-rj-barrett\",\"TOR-scottie-barnes\",\"UTA-kyle-filipowski\",\"p-draft-2027-stefan-joksimovic\"],[\"ATL-luguentz-dort\",\"BKN-julius-randle\",\"BOS-devin-carter\",\"BOS-luka-garza\",\"CHI-jalen-smith\",\"DAL-pj-washington\",\"DEN-marvin-bagley-iii\",\"MEM-cam-spencer\",\"ORL-jalen-suggs\",\"PHX-collin-gillespie\",\"SAC-malik-monk\",\"WAS-aj-dybantsa\",\"WAS-alex-sarr\",\"WAS-kyshawn-george\",\"p-draft-2031-gen-30\"],[\"DAL-cooper-flagg\",\"DAL-kyrie-irving\",\"DAL-santi-aldama\",\"DEN-trevon-brazile\",\"GSW-kristaps-porzingis\",\"IND-tyrese-haliburton\",\"LAL-jarred-vanderbilt\",\"MEM-olivier-maxence-prosper\",\"NYK-pacome-dadiet\",\"OKC-bennett-stirtz\",\"PHX-koa-peat\",\"WAS-deandre-ayton\",\"p-draft-2027-davis-fogle\",\"p-draft-2029-gen-36\",\"p-draft-2031-gen-23\"],[\"ATL-nickeil-alexander-walker\",\"BKN-moritz-wagner\",\"BKN-noah-clowney\",\"BKN-terance-mann\",\"BOS-baylor-scheierman\",\"CHA-liam-mcneeley\",\"CHI-leonard-miller\",\"CLE-peyton-watson\",\"DEN-christian-braun\",\"DEN-jamal-murray\",\"DEN-nikola-jokic\",\"MIA-bam-adebayo\",\"SAC-dylan-cardwell\",\"p-draft-2030-gen-65\",\"p-draft-2031-gen-15\"],[\"DAL-naji-marshall\",\"DET-kevin-huerter\",\"GSW-deanthony-melton\",\"GSW-yaxel-lendeborg\",\"MIA-giannis-antetokounmpo\",\"MIL-brayden-burries\",\"MIN-donte-divincenzo\",\"NOP-jordan-poole\",\"NYK-karl-anthony-towns\",\"NYK-landry-shamet\",\"OKC-ajay-mitchell\",\"PHX-mark-williams\",\"PHX-ryan-dunn\",\"UTA-josh-okogie\",\"p-draft-2031-gen-7\"],[\"ATL-corey-kispert\",\"BKN-drake-powell\",\"CLE-naeqwan-tomlin\",\"HOU-alperen-sengun\",\"HOU-jabari-smith-jr\",\"MIN-bones-hyland\",\"NOP-bryce-mcgowens\",\"NOP-yves-missi\",\"NYK-jose-alvarado\",\"ORL-goga-bitadze\",\"PHX-khaman-maluach\",\"SAC-zach-lavine\",\"SAS-deaaron-fox\",\"p-draft-2028-gen-11\",\"p-draft-2031-gen-46\"],[\"DAL-morez-johnson-jr\",\"DEN-aaron-gordon\",\"DET-tolu-smith\",\"HOU-fred-vanvleet\",\"LAC-darius-garland\",\"LAC-gradey-dick\",\"LAC-keaton-wagler\",\"MIA-nikola-jovic\",\"NOP-trendon-watford\",\"ORL-noah-penda\",\"UTA-isaiah-collier\",\"WAS-tre-johnson\",\"p-draft-2028-gen-14\",\"p-draft-2028-gen-60\",\"p-draft-2030-gen-3\"],[\"HOU-reed-sheppard\",\"IND-aaron-nesmith\",\"LAC-brandon-ingram\",\"LAL-austin-reaves\",\"LAL-jake-laravia\",\"LAL-luka-doncic\",\"LAL-quentin-grimes\",\"LAL-sandro-mamukelashvili\",\"LAL-walker-kessler\",\"LAL-ziaire-williams\",\"MEM-taylor-hendricks\",\"MIA-davion-mitchell\",\"PHI-jabari-walker\",\"POR-scoot-henderson\",\"p-draft-2027-adonis-ratliff\"],[\"BKN-ben-saraf\",\"GL-caleb-love\",\"LAL-bronny-james\",\"MEM-cameron-boozer\",\"MEM-cedric-coward\",\"SAS-jayden-quaintance\",\"TOR-kawhi-leonard\",\"p-draft-2027-dash-daniels\",\"p-draft-2027-jj-andrews\",\"p-draft-2028-gen-22\",\"p-draft-2029-gen-5\",\"p-draft-2030-gen-9\",\"p-draft-2031-gen-1\",\"p-draft-2031-gen-8\",\"p-draft-2031-gen-9\"],[\"ATL-henri-veesaar\",\"CHI-zach-collins\",\"CLE-khalifa-diop\",\"DET-chaz-lanier\",\"GSW-moses-moody\",\"GSW-will-richard\",\"MIN-anthony-edwards\",\"MIN-ayo-dosunmu\",\"MIN-jaden-mcdaniels\",\"MIN-joan-beringer\",\"MIN-lamelo-ball\",\"OKC-nikola-topic\",\"UTA-darryn-peterson\",\"p-draft-2027-amari-allen\",\"p-draft-2027-caleb-gaskins\"],[\"CHI-patrick-williams\",\"CLE-jaylon-tyson\",\"DAL-zaccharie-risacher\",\"DET-paul-reed\",\"MIN-jaylen-clark\",\"NOP-jalen-green\",\"NOP-jeremiah-fears\",\"NOP-saddiq-bey\",\"NOP-zion-williamson\",\"ORL-wendell-carter-jr\",\"PHI-adem-bona\",\"UTA-lauri-markkanen\",\"WAS-bub-carrington\",\"p-draft-2027-obinna-ekezie-jr\",\"p-draft-2030-gen-31\"],[\"BOS-chris-cenac-jr\",\"DAL-daniel-gafford\",\"IND-andrew-nembhard\",\"MIA-pelle-larsson\",\"OKC-chet-holmgren\",\"OKC-isaiah-hartenstein\",\"OKC-jalen-williams\",\"OKC-shai-gilgeous-alexander\",\"PHI-dominick-barlow\",\"PHX-devin-booker\",\"POR-sidy-cissoko\",\"p-draft-2029-gen-6\",\"p-draft-2030-gen-41\",\"p-draft-2031-gen-43\",\"p-draft-2031-gen-48\"],[\"CLE-craig-porter-jr\",\"DAL-sergio-de-larrea\",\"NOP-trey-murphy-iii\",\"OKC-aday-mara\",\"OKC-thomas-sorber\",\"POR-shaedon-sharpe\",\"UTA-jaren-jackson-jr\",\"p-draft-2027-gen-69\",\"p-draft-2028-gen-31\",\"p-draft-2028-gen-52\",\"p-draft-2028-gen-70\",\"p-draft-2029-gen-61\",\"p-draft-2029-gen-62\",\"p-draft-2030-gen-18\",\"p-draft-2031-gen-16\"],[\"CHI-jordan-hawkins\",\"CHI-tre-jones\",\"GSW-brandon-williams\",\"GSW-gui-santos\",\"IND-pascal-siakam\",\"ORL-kevin-porter-jr\",\"POR-deni-avdija\",\"POR-donovan-clingan\",\"POR-ja-morant\",\"POR-robert-williams\",\"POR-toumani-camara\",\"SAC-maxime-raynaud\",\"p-draft-2028-gen-19\",\"p-draft-2028-gen-8\",\"p-draft-2029-gen-7\"],[\"BKN-josh-minott\",\"BOS-hugo-gonzalez\",\"CHI-isaac-okoro\",\"DEN-cam-whitmore\",\"DET-ebuka-okorie\",\"OKC-cason-wallace\",\"SAC-darius-acuff-jr\",\"p-draft-2027-sayon-keita\",\"p-draft-2028-gen-1\",\"p-draft-2028-gen-29\",\"p-draft-2028-gen-38\",\"p-draft-2029-gen-9\",\"p-draft-2030-gen-11\",\"p-draft-2031-gen-20\",\"p-draft-2031-gen-28\"],[\"LAC-yanic-konan-niederhauser\",\"MEM-karim-lopez\",\"MIA-myron-gardner\",\"MIL-ousmane-dieng\",\"NYK-miles-mcbride\",\"NYK-mohamed-diawara\",\"ORL-desmond-bane\",\"SAS-dylan-harper\",\"SAS-julian-champagnie\",\"SAS-stephon-castle\",\"SAS-victor-wembanyama\",\"WAS-justin-champagnie\",\"p-draft-2030-gen-37\",\"p-draft-2031-gen-29\",\"p-draft-2031-gen-45\"],[\"GSW-gary-payton-ii\",\"HOU-jaesean-tate\",\"MEM-jaylen-wells\",\"PHX-oso-ighodaro\",\"UTA-ace-bailey\",\"UTA-keyonte-george\",\"WAS-tristan-vukcevic\",\"p-draft-2027-colben-landrew\",\"p-draft-2027-gen-65\",\"p-draft-2030-gen-30\",\"p-draft-2030-gen-5\",\"p-draft-2031-gen-10\",\"p-draft-2031-gen-58\",\"p-draft-2031-gen-61\",\"p-draft-2031-gen-66\"]],\"shortfallUsd\":0,\"demands\":5}",
+    "{\"season\":2031,\"champion\":\"PHI\",\"opening\":{\"diagnostics\":{\"payrollDistPctCap\":{\"min\":99.9,\"p25\":113.2,\"median\":121.8,\"p75\":126.3,\"max\":142.2,\"mean\":120.8,\"teamsOverCap\":29,\"teamsBelowFloor\":0},\"byPhase\":{\"contender\":{\"teams\":13,\"overTaxTeams\":9,\"payrollMedianPctCap\":123.8,\"payrollMeanPctCap\":125.5},\"competitive\":{\"teams\":3,\"overTaxTeams\":2,\"payrollMedianPctCap\":124.3,\"payrollMeanPctCap\":127.5},\"rebuilding\":{\"teams\":14,\"overTaxTeams\":4,\"payrollMedianPctCap\":116.7,\"payrollMeanPctCap\":115}},\"salaryByBand\":{\"90+\":{\"n\":22,\"actualPerTeamPctCap\":16.9,\"expectedPerTeamPctCap\":17.9,\"actualVsExpected\":0.947},\"85-89\":{\"n\":51,\"actualPerTeamPctCap\":28.8,\"expectedPerTeamPctCap\":28.1,\"actualVsExpected\":1.022},\"81-84\":{\"n\":86,\"actualPerTeamPctCap\":30.3,\"expectedPerTeamPctCap\":31.3,\"actualVsExpected\":0.967},\"78-80\":{\"n\":104,\"actualPerTeamPctCap\":19.8,\"expectedPerTeamPctCap\":21.1,\"actualVsExpected\":0.94},\"75-77\":{\"n\":71,\"actualPerTeamPctCap\":7.1,\"expectedPerTeamPctCap\":8.7,\"actualVsExpected\":0.808},\"72-74\":{\"n\":56,\"actualPerTeamPctCap\":4.7,\"expectedPerTeamPctCap\":4.7,\"actualVsExpected\":0.989},\"<72\":{\"n\":60,\"actualPerTeamPctCap\":4.4,\"expectedPerTeamPctCap\":3.7,\"actualVsExpected\":1.179}},\"expiry\":{\"1\":{\"n\":66,\"n85Plus\":5,\"salarySharePct\":10.6},\"2\":{\"n\":228,\"n85Plus\":30,\"salarySharePct\":44.7},\"3\":{\"n\":111,\"n85Plus\":20,\"salarySharePct\":31.6},\"4\":{\"n\":45,\"n85Plus\":18,\"salarySharePct\":13.1},\"5+\":{\"n\":0,\"n85Plus\":0,\"salarySharePct\":0}},\"actualSalaryPerTeamPctCap\":111.9,\"expectedSalaryPerTeamPctCap\":115.6,\"actualVsExpected\":0.968,\"deadMoneyPerTeamPctCap\":8.9},\"n\":450,\"mean\":78.5,\"n85Plus\":73,\"n90Plus\":22,\"overTaxTeams\":15,\"payrollMedianPctCap\":121.8,\"payrollMeanPctCap\":120.8,\"taxLinePctCap\":121.5,\"generated\":{\"n\":166,\"mean\":75.7,\"n85\":10,\"n90\":0},\"real\":{\"n\":284,\"mean\":80.2,\"n85\":63,\"n90\":22},\"ageBands\":{\"u24\":{\"n\":146,\"mean\":75.5,\"n85\":8},\"a25_29\":{\"n\":145,\"mean\":82,\"n85\":45},\"a30_34\":{\"n\":135,\"mean\":78.5,\"n85\":17},\"a35p\":{\"n\":24,\"mean\":75.9,\"n85\":3}},\"freeAgentPool\":90,\"totalPlayers\":540},\"rosters\":[[\"ATL-dyson-daniels\",\"ATL-jalen-johnson\",\"ATL-kingston-flemings\",\"CHA-grant-williams\",\"DEN-cam-whitmore\",\"MIN-donte-divincenzo\",\"p-draft-2027-jason-crowe-jr\",\"p-draft-2027-miikka-muurinen\",\"p-draft-2028-gen-11\",\"p-draft-2028-gen-3\",\"p-draft-2029-gen-14\",\"p-draft-2030-gen-2\",\"p-draft-2031-gen-24\",\"p-draft-2032-gen-12\",\"p-draft-2032-gen-15\"],[\"BOS-jordan-walsh\",\"CHA-hannes-steinbach\",\"LAC-darius-garland\",\"LAL-cameron-carr\",\"MIL-nate-ament\",\"POR-sidy-cissoko\",\"p-draft-2028-gen-6\",\"p-draft-2030-gen-13\",\"p-draft-2030-gen-39\",\"p-draft-2030-gen-53\",\"p-draft-2030-gen-56\",\"p-draft-2031-gen-18\",\"p-draft-2031-gen-5\",\"p-draft-2032-gen-29\",\"p-draft-2032-gen-6\"],[\"ATL-henri-veesaar\",\"BKN-egor-demin\",\"BKN-mikel-brown-jr\",\"NOP-bennedict-mathurin\",\"TOR-allen-graves\",\"p-draft-2028-gen-13\",\"p-draft-2028-gen-23\",\"p-draft-2028-gen-67\",\"p-draft-2028-gen-9\",\"p-draft-2029-gen-2\",\"p-draft-2029-gen-37\",\"p-draft-2031-gen-11\",\"p-draft-2031-gen-2\",\"p-draft-2032-gen-2\",\"p-draft-2032-gen-21\"],[\"CHA-brandon-miller\",\"CHA-christian-anderson\",\"CHA-coby-white\",\"CHA-kon-knueppel\",\"CHA-moussa-diabate\",\"CHA-ryan-kalkbrenner\",\"IND-johnny-furphy\",\"OKC-bennett-stirtz\",\"p-draft-2027-quentin-coleman\",\"p-draft-2028-gen-35\",\"p-draft-2029-gen-13\",\"p-draft-2030-gen-9\",\"p-draft-2031-gen-12\",\"p-draft-2031-gen-26\",\"p-draft-2032-gen-32\"],[\"ATL-mouhamed-gueye\",\"CHA-tidjane-salaun\",\"CHI-caleb-wilson\",\"CHI-josh-giddey\",\"CHI-matas-buzelis\",\"CHI-patrick-williams\",\"LAC-isaiah-jackson\",\"MEM-jaylen-wells\",\"MEM-kris-murray\",\"MEM-zach-edey\",\"PHI-justin-edwards\",\"POR-robert-williams\",\"SAS-devin-vassell\",\"p-draft-2028-gen-2\",\"p-draft-2032-gen-41\"],[\"ATL-zuby-ejiofor\",\"CLE-evan-mobley\",\"CLE-naeqwan-tomlin\",\"DET-daniss-jenkins\",\"IND-obi-toppin\",\"NYK-jalen-brunson\",\"WAS-tre-mann\",\"WAS-will-riley\",\"p-draft-2027-austin-goosby\",\"p-draft-2027-ivan-kharchenkov\",\"p-draft-2027-motiejus-krivas\",\"p-draft-2028-gen-4\",\"p-draft-2030-gen-10\",\"p-draft-2030-gen-23\",\"p-draft-2032-gen-3\"],[\"ATL-corey-kispert\",\"ATL-luguentz-dort\",\"BKN-joshua-jefferson\",\"BKN-moritz-wagner\",\"CHA-royce-oneale\",\"DEN-julian-strawther\",\"DET-ausar-thompson\",\"DET-cade-cunningham\",\"DET-jalen-duren\",\"DET-ron-holland-ii\",\"MEM-ty-jerome\",\"MIA-myron-gardner\",\"UTA-jaxson-hayes\",\"p-draft-2028-gen-22\",\"p-draft-2030-gen-15\"],[\"BKN-nolan-traore\",\"CHI-noa-essengue\",\"NOP-derik-queen\",\"SAS-carter-bryant\",\"UTA-josh-green\",\"p-draft-2027-colben-landrew\",\"p-draft-2027-matas-vokietaitis\",\"p-draft-2028-gen-42\",\"p-draft-2028-gen-48\",\"p-draft-2028-gen-7\",\"p-draft-2030-gen-68\",\"p-draft-2031-gen-27\",\"p-draft-2031-gen-3\",\"p-draft-2031-gen-35\",\"p-draft-2032-gen-7\"],[\"CHI-dailyn-swain\",\"DAL-dereck-lively-ii\",\"p-draft-2027-amari-allen\",\"p-draft-2027-braylon-mullins\",\"p-draft-2027-pryce-sandfort\",\"p-draft-2027-tyran-stokes\",\"p-draft-2028-gen-40\",\"p-draft-2028-gen-8\",\"p-draft-2029-gen-20\",\"p-draft-2029-gen-3\",\"p-draft-2030-gen-12\",\"p-draft-2031-gen-33\",\"p-draft-2031-gen-4\",\"p-draft-2032-gen-25\",\"p-draft-2032-gen-5\"],[\"BKN-michael-porter-jr\",\"BKN-terance-mann\",\"BOS-baylor-scheierman\",\"BOS-luka-garza\",\"BOS-neemias-queta\",\"MIA-giannis-antetokounmpo\",\"MIL-jaime-jaquez-jr\",\"MIL-kasparas-jakucionis\",\"MIL-kelel-ware\",\"UTA-brice-sensabaugh\",\"WAS-bilal-coulibaly\",\"p-draft-2028-gen-5\",\"p-draft-2030-gen-1\",\"p-draft-2030-gen-4\",\"p-draft-2032-gen-18\"],[\"BOS-jayson-tatum\",\"BOS-mitchell-robinson\",\"CLE-meleek-thomas\",\"DAL-pj-washington\",\"p-draft-2027-caleb-holt\",\"p-draft-2027-jj-andrews\",\"p-draft-2028-gen-30\",\"p-draft-2029-gen-15\",\"p-draft-2029-gen-18\",\"p-draft-2029-gen-28\",\"p-draft-2030-gen-7\",\"p-draft-2030-gen-8\",\"p-draft-2032-gen-20\",\"p-draft-2032-gen-28\",\"p-draft-2032-gen-66\"],[\"BOS-sam-hauser\",\"MEM-gg-jackson\",\"NOP-trendon-watford\",\"ORL-franz-wagner\",\"ORL-jase-richardson\",\"ORL-paolo-banchero\",\"ORL-tristan-da-silva\",\"p-draft-2027-bruce-branch-iii\",\"p-draft-2027-thomas-haugh\",\"p-draft-2028-gen-32\",\"p-draft-2029-gen-1\",\"p-draft-2029-gen-39\",\"p-draft-2030-gen-32\",\"p-draft-2031-gen-49\",\"p-draft-2032-gen-68\"],[\"ATL-asa-newell\",\"CLE-tyrese-proctor\",\"DAL-max-christie\",\"DEN-christian-braun\",\"HOU-amen-thompson\",\"IND-jarace-walker\",\"MEM-isaiah-stewart\",\"MIN-jaylen-clark\",\"NYK-og-anunoby\",\"PHI-jaylen-brown\",\"PHI-joel-embiid\",\"PHI-tyrese-maxey\",\"PHI-vj-edgecombe\",\"SAC-dylan-cardwell\",\"WAS-trae-young\"],[\"BKN-drake-powell\",\"CHA-sion-james\",\"CHI-zach-collins\",\"CLE-khalifa-diop\",\"DAL-daniel-gafford\",\"DEN-aaron-gordon\",\"HOU-tari-eason\",\"NYK-miles-mcbride\",\"TOR-alijah-martin\",\"TOR-collin-murray-boyles\",\"TOR-immanuel-quickley\",\"TOR-jamal-shead\",\"TOR-scottie-barnes\",\"UTA-kyle-filipowski\",\"p-draft-2027-stefan-joksimovic\"],[\"BOS-devin-carter\",\"GSW-deanthony-melton\",\"NYK-landry-shamet\",\"NYK-tyler-kolek\",\"SAS-deaaron-fox\",\"WAS-aj-dybantsa\",\"WAS-alex-sarr\",\"WAS-kyshawn-george\",\"p-draft-2028-gen-70\",\"p-draft-2030-gen-14\",\"p-draft-2030-gen-25\",\"p-draft-2031-gen-30\",\"p-draft-2032-gen-13\",\"p-draft-2032-gen-51\",\"p-draft-2032-gen-67\"],[\"DAL-cooper-flagg\",\"DET-paul-reed\",\"IND-tyrese-haliburton\",\"MIL-tyler-herro\",\"NYK-pacome-dadiet\",\"PHX-koa-peat\",\"WAS-tre-johnson\",\"WAS-tristan-vukcevic\",\"p-draft-2027-na-jai-hines\",\"p-draft-2028-gen-60\",\"p-draft-2029-gen-36\",\"p-draft-2031-gen-23\",\"p-draft-2031-gen-31\",\"p-draft-2032-gen-10\",\"p-draft-2032-gen-17\"],[\"ATL-nickeil-alexander-walker\",\"BKN-noah-clowney\",\"CHA-liam-mcneeley\",\"CHI-leonard-miller\",\"CLE-peyton-watson\",\"DEN-jamal-murray\",\"DEN-nikola-jokic\",\"MEM-cedric-coward\",\"MEM-olivier-maxence-prosper\",\"MIA-bam-adebayo\",\"OKC-jared-mccain\",\"PHI-labaron-philon-jr\",\"PHX-miles-bridges\",\"SAC-precious-achiuwa\",\"TOR-jakobe-walter\"],[\"BOS-payton-pritchard\",\"GSW-yaxel-lendeborg\",\"LAC-rui-hachimura\",\"MIL-brayden-burries\",\"MIL-ryan-rollins\",\"NOP-herbert-jones\",\"NOP-trey-murphy-iii\",\"NYK-karl-anthony-towns\",\"OKC-ajay-mitchell\",\"PHI-anfernee-simons\",\"PHX-jordan-goodwin\",\"PHX-mark-williams\",\"PHX-ryan-dunn\",\"POR-vit-krejci\",\"UTA-lauri-markkanen\"],[\"HOU-alperen-sengun\",\"HOU-jabari-smith-jr\",\"NOP-bryce-mcgowens\",\"NYK-jose-alvarado\",\"OKC-nique-clifford\",\"PHX-collin-gillespie\",\"PHX-khaman-maluach\",\"SAC-zach-lavine\",\"UTA-josh-okogie\",\"p-draft-2027-caleb-gaskins\",\"p-draft-2027-gen-62\",\"p-draft-2027-jordan-smith-jr\",\"p-draft-2027-miles-sadler\",\"p-draft-2031-gen-46\",\"p-draft-2032-gen-53\"],[\"BKN-danny-wolf\",\"DAL-morez-johnson-jr\",\"LAC-keaton-wagler\",\"LAL-collin-sexton\",\"MIL-bogoljub-markovic\",\"MIN-bones-hyland\",\"ORL-noah-penda\",\"UTA-isaiah-collier\",\"WAS-anthony-davis\",\"p-draft-2027-davis-fogle\",\"p-draft-2028-gen-14\",\"p-draft-2029-gen-23\",\"p-draft-2030-gen-18\",\"p-draft-2030-gen-3\",\"p-draft-2032-gen-35\"],[\"DAL-santi-aldama\",\"HOU-reed-sheppard\",\"LAC-brandon-ingram\",\"LAL-austin-reaves\",\"LAL-jake-laravia\",\"LAL-luka-doncic\",\"LAL-quentin-grimes\",\"LAL-sandro-mamukelashvili\",\"LAL-walker-kessler\",\"LAL-ziaire-williams\",\"MEM-taylor-hendricks\",\"OKC-nikola-topic\",\"PHI-jabari-walker\",\"POR-scoot-henderson\",\"p-draft-2027-adonis-ratliff\"],[\"BKN-ben-saraf\",\"LAL-bronny-james\",\"MEM-cameron-boozer\",\"PHX-oso-ighodaro\",\"SAS-jayden-quaintance\",\"p-draft-2028-gen-12\",\"p-draft-2028-gen-38\",\"p-draft-2029-gen-5\",\"p-draft-2031-gen-1\",\"p-draft-2031-gen-8\",\"p-draft-2032-gen-14\",\"p-draft-2032-gen-22\",\"p-draft-2032-gen-30\",\"p-draft-2032-gen-42\",\"p-draft-2032-gen-8\"],[\"BKN-julius-randle\",\"DAL-naji-marshall\",\"DET-kevin-huerter\",\"GL-caleb-love\",\"MIN-anthony-edwards\",\"MIN-jaden-mcdaniels\",\"MIN-joan-beringer\",\"MIN-lamelo-ball\",\"NOP-jordan-poole\",\"NOP-karlo-matkovic\",\"SAC-malik-monk\",\"UTA-darryn-peterson\",\"p-draft-2030-gen-19\",\"p-draft-2030-gen-31\",\"p-draft-2032-gen-4\"],[\"CLE-donovan-mitchell\",\"CLE-jaylon-tyson\",\"DAL-zaccharie-risacher\",\"NOP-jalen-green\",\"NOP-jeremiah-fears\",\"NOP-saddiq-bey\",\"NOP-yves-missi\",\"NOP-zion-williamson\",\"NYK-mohamed-diawara\",\"ORL-wendell-carter-jr\",\"TOR-jamison-battle\",\"WAS-bub-carrington\",\"WAS-justin-champagnie\",\"p-draft-2027-obinna-ekezie-jr\",\"p-draft-2028-gen-21\"],[\"CHA-naz-reid\",\"CHI-jalen-smith\",\"MIA-pelle-larsson\",\"MIN-ayo-dosunmu\",\"MIN-cody-williams\",\"MIN-jonathan-kuminga\",\"OKC-chet-holmgren\",\"OKC-isaiah-hartenstein\",\"OKC-jalen-williams\",\"OKC-shai-gilgeous-alexander\",\"ORL-anthony-black\",\"PHI-dominick-barlow\",\"PHX-devin-booker\",\"UTA-jaren-jackson-jr\",\"p-draft-2029-gen-6\"],[\"BOS-chris-cenac-jr\",\"DAL-sergio-de-larrea\",\"LAC-gradey-dick\",\"OKC-aday-mara\",\"OKC-thomas-sorber\",\"PHI-adem-bona\",\"p-draft-2027-gen-69\",\"p-draft-2027-jeremy-fears-jr\",\"p-draft-2028-gen-31\",\"p-draft-2029-gen-61\",\"p-draft-2029-gen-62\",\"p-draft-2031-gen-16\",\"p-draft-2031-gen-6\",\"p-draft-2032-gen-1\",\"p-draft-2032-gen-40\"],[\"ATL-aaron-wiggins\",\"CHI-jordan-hawkins\",\"CHI-tre-jones\",\"GSW-brandon-williams\",\"MEM-cam-spencer\",\"MEM-scotty-pippen-jr\",\"MIA-nikola-jovic\",\"MIN-terrence-shannon-jr\",\"POR-deni-avdija\",\"POR-donovan-clingan\",\"POR-ja-morant\",\"POR-toumani-camara\",\"SAC-maxime-raynaud\",\"p-draft-2028-gen-10\",\"p-draft-2028-gen-19\"],[\"BKN-josh-minott\",\"BOS-hugo-gonzalez\",\"DET-ebuka-okorie\",\"GSW-gui-santos\",\"GSW-will-richard\",\"OKC-cason-wallace\",\"SAC-darius-acuff-jr\",\"p-draft-2027-sayon-keita\",\"p-draft-2028-gen-1\",\"p-draft-2029-gen-9\",\"p-draft-2030-gen-11\",\"p-draft-2031-gen-20\",\"p-draft-2031-gen-28\",\"p-draft-2031-gen-44\",\"p-draft-2032-gen-9\"],[\"CHI-isaac-okoro\",\"LAC-yanic-konan-niederhauser\",\"MEM-karim-lopez\",\"MIL-ousmane-dieng\",\"ORL-desmond-bane\",\"SAC-alex-karaban\",\"SAS-dylan-harper\",\"SAS-julian-champagnie\",\"SAS-stephon-castle\",\"SAS-victor-wembanyama\",\"p-draft-2027-dash-daniels\",\"p-draft-2030-gen-29\",\"p-draft-2031-gen-29\",\"p-draft-2031-gen-45\",\"p-draft-2032-gen-43\"],[\"ATL-onyeka-okongwu\",\"BKN-dayron-sharpe\",\"DEN-marvin-bagley-iii\",\"HOU-fred-vanvleet\",\"POR-micah-potter\",\"POR-shaedon-sharpe\",\"UTA-ace-bailey\",\"UTA-keyonte-george\",\"UTA-mo-bamba\",\"p-draft-2027-gen-65\",\"p-draft-2030-gen-30\",\"p-draft-2030-gen-44\",\"p-draft-2030-gen-5\",\"p-draft-2031-gen-10\",\"p-draft-2032-gen-11\"]],\"shortfallUsd\":0,\"demands\":10}",
+    "{\"season\":2032,\"champion\":\"MIL\",\"opening\":{\"diagnostics\":{\"payrollDistPctCap\":{\"min\":105,\"p25\":113,\"median\":118.4,\"p75\":124.5,\"max\":133.5,\"mean\":118.6,\"teamsOverCap\":30,\"teamsBelowFloor\":0},\"byPhase\":{\"contender\":{\"teams\":14,\"overTaxTeams\":6,\"payrollMedianPctCap\":121.3,\"payrollMeanPctCap\":117.8},\"competitive\":{\"teams\":4,\"overTaxTeams\":3,\"payrollMedianPctCap\":124.5,\"payrollMeanPctCap\":124.2},\"rebuilding\":{\"teams\":12,\"overTaxTeams\":2,\"payrollMedianPctCap\":116.9,\"payrollMeanPctCap\":117.8}},\"salaryByBand\":{\"90+\":{\"n\":20,\"actualPerTeamPctCap\":15.6,\"expectedPerTeamPctCap\":15.7,\"actualVsExpected\":0.992},\"85-89\":{\"n\":51,\"actualPerTeamPctCap\":27.3,\"expectedPerTeamPctCap\":27.6,\"actualVsExpected\":0.992},\"81-84\":{\"n\":96,\"actualPerTeamPctCap\":32.5,\"expectedPerTeamPctCap\":34.5,\"actualVsExpected\":0.941},\"78-80\":{\"n\":93,\"actualPerTeamPctCap\":17.4,\"expectedPerTeamPctCap\":18.2,\"actualVsExpected\":0.953},\"75-77\":{\"n\":74,\"actualPerTeamPctCap\":7.5,\"expectedPerTeamPctCap\":8.9,\"actualVsExpected\":0.838},\"72-74\":{\"n\":54,\"actualPerTeamPctCap\":4.5,\"expectedPerTeamPctCap\":4.6,\"actualVsExpected\":0.97},\"<72\":{\"n\":62,\"actualPerTeamPctCap\":5.3,\"expectedPerTeamPctCap\":4.2,\"actualVsExpected\":1.279}},\"expiry\":{\"1\":{\"n\":61,\"n85Plus\":5,\"salarySharePct\":10.7},\"2\":{\"n\":230,\"n85Plus\":29,\"salarySharePct\":45.7},\"3\":{\"n\":117,\"n85Plus\":21,\"salarySharePct\":32.6},\"4\":{\"n\":42,\"n85Plus\":16,\"salarySharePct\":11.1},\"5+\":{\"n\":0,\"n85Plus\":0,\"salarySharePct\":0}},\"actualSalaryPerTeamPctCap\":110,\"expectedSalaryPerTeamPctCap\":113.7,\"actualVsExpected\":0.968,\"deadMoneyPerTeamPctCap\":8.6},\"n\":450,\"mean\":78.6,\"n85Plus\":71,\"n90Plus\":20,\"overTaxTeams\":11,\"payrollMedianPctCap\":118.4,\"payrollMeanPctCap\":118.6,\"taxLinePctCap\":121.5,\"generated\":{\"n\":180,\"mean\":76.9,\"n85\":14,\"n90\":0},\"real\":{\"n\":270,\"mean\":79.7,\"n85\":57,\"n90\":20},\"ageBands\":{\"u24\":{\"n\":139,\"mean\":76.1,\"n85\":8},\"a25_29\":{\"n\":139,\"mean\":82.2,\"n85\":38},\"a30_34\":{\"n\":128,\"mean\":79,\"n85\":22},\"a35p\":{\"n\":44,\"mean\":73.7,\"n85\":3}},\"freeAgentPool\":100,\"totalPlayers\":550},\"rosters\":[[\"ATL-dyson-daniels\",\"ATL-jalen-johnson\",\"ATL-kingston-flemings\",\"CHA-liam-mcneeley\",\"GSW-charles-bassey\",\"GSW-moses-moody\",\"MEM-isaiah-stewart\",\"MEM-kris-murray\",\"POR-robert-williams\",\"WAS-justin-champagnie\",\"p-draft-2027-jason-crowe-jr\",\"p-draft-2028-gen-11\",\"p-draft-2030-gen-2\",\"p-draft-2031-gen-24\",\"p-draft-2033-gen-23\"],[\"BKN-julius-randle\",\"CHA-hannes-steinbach\",\"LAC-gradey-dick\",\"LAL-bronny-james\",\"LAL-jarred-vanderbilt\",\"SAS-deaaron-fox\",\"p-draft-2028-gen-26\",\"p-draft-2028-gen-31\",\"p-draft-2028-gen-6\",\"p-draft-2030-gen-13\",\"p-draft-2030-gen-39\",\"p-draft-2030-gen-53\",\"p-draft-2032-gen-29\",\"p-draft-2032-gen-6\",\"p-draft-2033-gen-10\"],[\"BKN-egor-demin\",\"BKN-mikel-brown-jr\",\"CHI-isaac-okoro\",\"MIN-ayo-dosunmu\",\"TOR-allen-graves\",\"p-draft-2028-gen-38\",\"p-draft-2028-gen-9\",\"p-draft-2029-gen-2\",\"p-draft-2029-gen-37\",\"p-draft-2031-gen-11\",\"p-draft-2031-gen-2\",\"p-draft-2031-gen-8\",\"p-draft-2032-gen-2\",\"p-draft-2033-gen-17\",\"p-draft-2033-gen-3\"],[\"CHA-brandon-miller\",\"CHA-coby-white\",\"CHA-kon-knueppel\",\"CHA-moussa-diabate\",\"CHA-ryan-kalkbrenner\",\"CHI-jalen-smith\",\"IND-johnny-furphy\",\"OKC-bennett-stirtz\",\"p-draft-2028-gen-35\",\"p-draft-2029-gen-13\",\"p-draft-2030-gen-34\",\"p-draft-2030-gen-37\",\"p-draft-2030-gen-9\",\"p-draft-2031-gen-26\",\"p-draft-2033-gen-9\"],[\"BKN-moritz-wagner\",\"BOS-baylor-scheierman\",\"BOS-luka-garza\",\"CHI-caleb-wilson\",\"CHI-josh-giddey\",\"CHI-matas-buzelis\",\"MEM-jaylen-wells\",\"MEM-zach-edey\",\"PHI-justin-edwards\",\"SAS-devin-vassell\",\"p-draft-2027-tyler-tanner\",\"p-draft-2028-gen-2\",\"p-draft-2032-gen-41\",\"p-draft-2033-gen-16\",\"p-draft-2033-gen-28\"],[\"BOS-mitchell-robinson\",\"BOS-payton-pritchard\",\"CLE-evan-mobley\",\"DET-daniss-jenkins\",\"NOP-bennedict-mathurin\",\"NYK-jalen-brunson\",\"OKC-nique-clifford\",\"p-draft-2027-austin-goosby\",\"p-draft-2027-ivan-kharchenkov\",\"p-draft-2027-motiejus-krivas\",\"p-draft-2028-gen-12\",\"p-draft-2030-gen-10\",\"p-draft-2030-gen-23\",\"p-draft-2032-gen-3\",\"p-draft-2033-gen-7\"],[\"ATL-nickeil-alexander-walker\",\"CHA-naz-reid\",\"CHI-jordan-hawkins\",\"CLE-khalifa-diop\",\"DET-ausar-thompson\",\"DET-cade-cunningham\",\"DET-jalen-duren\",\"DET-ron-holland-ii\",\"MEM-ty-jerome\",\"POR-sidy-cissoko\",\"p-draft-2028-gen-22\",\"p-draft-2030-gen-15\",\"p-draft-2032-gen-18\",\"p-draft-2033-gen-26\",\"p-draft-2033-gen-32\"],[\"BKN-nolan-traore\",\"CHI-noa-essengue\",\"NOP-derik-queen\",\"SAS-carter-bryant\",\"p-draft-2027-colben-landrew\",\"p-draft-2027-matas-vokietaitis\",\"p-draft-2028-gen-29\",\"p-draft-2028-gen-48\",\"p-draft-2030-gen-68\",\"p-draft-2031-gen-23\",\"p-draft-2031-gen-27\",\"p-draft-2031-gen-3\",\"p-draft-2031-gen-35\",\"p-draft-2032-gen-7\",\"p-draft-2033-gen-38\"],[\"DAL-dereck-lively-ii\",\"DET-kevin-huerter\",\"SAC-malik-monk\",\"p-draft-2027-braylon-mullins\",\"p-draft-2027-thomas-haugh\",\"p-draft-2027-tyran-stokes\",\"p-draft-2028-gen-40\",\"p-draft-2028-gen-8\",\"p-draft-2029-gen-3\",\"p-draft-2030-gen-1\",\"p-draft-2030-gen-12\",\"p-draft-2030-gen-41\",\"p-draft-2031-gen-4\",\"p-draft-2032-gen-36\",\"p-draft-2032-gen-5\"],[\"BKN-joshua-jefferson\",\"BKN-michael-porter-jr\",\"BOS-neemias-queta\",\"LAL-cameron-carr\",\"LAL-jake-laravia\",\"MEM-olivier-maxence-prosper\",\"MIA-giannis-antetokounmpo\",\"MIL-jaime-jaquez-jr\",\"MIL-kasparas-jakucionis\",\"MIL-kelel-ware\",\"UTA-brice-sensabaugh\",\"WAS-bilal-coulibaly\",\"p-draft-2028-gen-5\",\"p-draft-2033-gen-35\",\"p-draft-2033-gen-5\"],[\"CLE-meleek-thomas\",\"GL-caleb-love\",\"MIA-nikola-jovic\",\"OKC-aday-mara\",\"p-draft-2027-caleb-holt\",\"p-draft-2027-jj-andrews\",\"p-draft-2027-miikka-muurinen\",\"p-draft-2029-gen-18\",\"p-draft-2029-gen-28\",\"p-draft-2029-gen-6\",\"p-draft-2031-gen-43\",\"p-draft-2031-gen-5\",\"p-draft-2032-gen-20\",\"p-draft-2032-gen-38\",\"p-draft-2033-gen-14\"],[\"BOS-devin-carter\",\"CHI-dailyn-swain\",\"CLE-naeqwan-tomlin\",\"MEM-gg-jackson\",\"ORL-franz-wagner\",\"ORL-jase-richardson\",\"ORL-paolo-banchero\",\"p-draft-2028-gen-30\",\"p-draft-2028-gen-32\",\"p-draft-2029-gen-1\",\"p-draft-2029-gen-39\",\"p-draft-2030-gen-32\",\"p-draft-2030-gen-6\",\"p-draft-2031-gen-49\",\"p-draft-2032-gen-68\"],[\"ATL-asa-newell\",\"CLE-tyrese-proctor\",\"HOU-amen-thompson\",\"IND-jarace-walker\",\"LAC-isaiah-jackson\",\"LAL-sandro-mamukelashvili\",\"MIA-ryan-conwell\",\"MIL-tyler-herro\",\"ORL-wendell-carter-jr\",\"PHI-jaylen-brown\",\"PHI-tyrese-maxey\",\"PHI-vj-edgecombe\",\"UTA-jaxson-hayes\",\"WAS-trae-young\",\"p-draft-2031-gen-30\"],[\"BKN-drake-powell\",\"CHA-sion-james\",\"DEN-trevon-brazile\",\"DET-chaz-lanier\",\"IND-obi-toppin\",\"LAC-rui-hachimura\",\"MEM-karim-lopez\",\"TOR-collin-murray-boyles\",\"TOR-immanuel-quickley\",\"TOR-jamal-shead\",\"TOR-scottie-barnes\",\"UTA-kyle-filipowski\",\"p-draft-2027-stefan-joksimovic\",\"p-draft-2031-gen-13\",\"p-draft-2033-gen-18\"],[\"DEN-aaron-gordon\",\"MIN-bones-hyland\",\"NYK-og-anunoby\",\"PHX-jordan-goodwin\",\"PHX-oso-ighodaro\",\"WAS-aj-dybantsa\",\"WAS-alex-sarr\",\"WAS-kyshawn-george\",\"p-draft-2028-gen-7\",\"p-draft-2030-gen-14\",\"p-draft-2030-gen-25\",\"p-draft-2032-gen-13\",\"p-draft-2033-gen-37\",\"p-draft-2033-gen-4\",\"p-draft-2033-gen-54\"],[\"DAL-cooper-flagg\",\"DAL-max-christie\",\"DET-paul-reed\",\"PHX-koa-peat\",\"WAS-tre-johnson\",\"WAS-tristan-vukcevic\",\"p-draft-2027-dash-daniels\",\"p-draft-2027-na-jai-hines\",\"p-draft-2028-gen-23\",\"p-draft-2029-gen-36\",\"p-draft-2030-gen-8\",\"p-draft-2031-gen-31\",\"p-draft-2032-gen-10\",\"p-draft-2033-gen-11\",\"p-draft-2033-gen-6\"],[\"BKN-noah-clowney\",\"CHA-grant-williams\",\"CHA-tidjane-salaun\",\"CHI-leonard-miller\",\"CHI-zach-collins\",\"CLE-peyton-watson\",\"DEN-jamal-murray\",\"DEN-nikola-jokic\",\"LAC-darius-garland\",\"MIA-bam-adebayo\",\"OKC-jared-mccain\",\"PHI-labaron-philon-jr\",\"TOR-jakobe-walter\",\"p-draft-2028-gen-3\",\"p-draft-2030-gen-7\"],[\"CHI-tre-jones\",\"GSW-yaxel-lendeborg\",\"MEM-scotty-pippen-jr\",\"MIL-brayden-burries\",\"MIL-ryan-rollins\",\"MIN-anthony-edwards\",\"NOP-karlo-matkovic\",\"NOP-trey-murphy-iii\",\"NYK-karl-anthony-towns\",\"OKC-ajay-mitchell\",\"PHX-mark-williams\",\"PHX-miles-bridges\",\"PHX-ryan-dunn\",\"POR-vit-krejci\",\"p-draft-2033-gen-22\"],[\"BOS-sam-hauser\",\"GSW-deanthony-melton\",\"HOU-alperen-sengun\",\"HOU-fred-vanvleet\",\"HOU-jabari-smith-jr\",\"NOP-bryce-mcgowens\",\"PHX-dillon-brooks\",\"PHX-khaman-maluach\",\"TOR-kawhi-leonard\",\"UTA-mo-bamba\",\"p-draft-2027-jordan-smith-jr\",\"p-draft-2027-miles-sadler\",\"p-draft-2030-gen-4\",\"p-draft-2031-gen-46\",\"p-draft-2033-gen-1\"],[\"BKN-terance-mann\",\"DAL-morez-johnson-jr\",\"LAC-keaton-wagler\",\"MIL-bogoljub-markovic\",\"MIN-donte-divincenzo\",\"POR-micah-potter\",\"SAC-alex-karaban\",\"UTA-isaiah-collier\",\"p-draft-2027-davis-fogle\",\"p-draft-2028-gen-14\",\"p-draft-2028-gen-4\",\"p-draft-2030-gen-18\",\"p-draft-2030-gen-3\",\"p-draft-2032-gen-35\",\"p-draft-2032-gen-44\"],[\"ATL-onyeka-okongwu\",\"ATL-zuby-ejiofor\",\"DAL-zaccharie-risacher\",\"HOU-reed-sheppard\",\"LAL-austin-reaves\",\"LAL-luka-doncic\",\"LAL-walker-kessler\",\"LAL-ziaire-williams\",\"MEM-taylor-hendricks\",\"OKC-nikola-topic\",\"PHI-jabari-walker\",\"POR-scoot-henderson\",\"p-draft-2027-adonis-ratliff\",\"p-draft-2027-quentin-coleman\",\"p-draft-2031-gen-1\"],[\"BKN-ben-saraf\",\"CHA-christian-anderson\",\"DAL-naji-marshall\",\"MEM-cameron-boozer\",\"SAS-jayden-quaintance\",\"UTA-lauri-markkanen\",\"WAS-will-riley\",\"p-draft-2027-joseph-tugler\",\"p-draft-2029-gen-15\",\"p-draft-2029-gen-5\",\"p-draft-2031-gen-33\",\"p-draft-2032-gen-22\",\"p-draft-2032-gen-8\",\"p-draft-2033-gen-12\",\"p-draft-2033-gen-2\"],[\"ATL-aaron-wiggins\",\"ATL-henri-veesaar\",\"DEN-cam-whitmore\",\"MIN-jaden-mcdaniels\",\"MIN-joan-beringer\",\"MIN-lamelo-ball\",\"PHI-joel-embiid\",\"POR-shaedon-sharpe\",\"SAC-precious-achiuwa\",\"TOR-jamison-battle\",\"UTA-darryn-peterson\",\"p-draft-2027-gen-62\",\"p-draft-2028-gen-42\",\"p-draft-2030-gen-19\",\"p-draft-2030-gen-31\"],[\"CHI-patrick-williams\",\"CLE-jaylon-tyson\",\"LAL-jaden-hardy\",\"LAL-quentin-grimes\",\"NOP-jalen-green\",\"NOP-jeremiah-fears\",\"NOP-saddiq-bey\",\"NOP-trendon-watford\",\"NOP-yves-missi\",\"NOP-zion-williamson\",\"ORL-noah-penda\",\"WAS-bub-carrington\",\"p-draft-2027-obinna-ekezie-jr\",\"p-draft-2028-gen-21\",\"p-draft-2031-gen-7\"],[\"BKN-danny-wolf\",\"BOS-jayson-tatum\",\"HOU-tari-eason\",\"MIN-cody-williams\",\"MIN-jonathan-kuminga\",\"MIN-terrence-shannon-jr\",\"NYK-miles-mcbride\",\"OKC-chet-holmgren\",\"OKC-isaiah-hartenstein\",\"OKC-jalen-williams\",\"OKC-shai-gilgeous-alexander\",\"ORL-anthony-black\",\"PHI-dominick-barlow\",\"PHX-devin-booker\",\"UTA-jaren-jackson-jr\"],[\"ATL-luguentz-dort\",\"BOS-chris-cenac-jr\",\"DAL-sergio-de-larrea\",\"DEN-marvin-bagley-iii\",\"MEM-cedric-coward\",\"MIL-nate-ament\",\"NOP-jordan-poole\",\"OKC-thomas-sorber\",\"PHX-collin-gillespie\",\"p-draft-2027-gen-69\",\"p-draft-2027-jeremy-fears-jr\",\"p-draft-2028-gen-10\",\"p-draft-2031-gen-6\",\"p-draft-2032-gen-1\",\"p-draft-2032-gen-40\"],[\"ATL-mouhamed-gueye\",\"BOS-jordan-walsh\",\"CLE-donovan-mitchell\",\"DEN-julian-strawther\",\"GSW-brandon-williams\",\"MEM-cam-spencer\",\"PHI-adem-bona\",\"POR-deni-avdija\",\"POR-donovan-clingan\",\"POR-ja-morant\",\"POR-toumani-camara\",\"p-draft-2027-bruce-branch-iii\",\"p-draft-2028-gen-19\",\"p-draft-2029-gen-23\",\"p-draft-2033-gen-48\"],[\"BKN-josh-minott\",\"BOS-hugo-gonzalez\",\"DAL-santi-aldama\",\"DET-ebuka-okorie\",\"GSW-gui-santos\",\"NYK-pacome-dadiet\",\"OKC-cason-wallace\",\"SAC-darius-acuff-jr\",\"p-draft-2027-sayon-keita\",\"p-draft-2028-gen-1\",\"p-draft-2029-gen-9\",\"p-draft-2030-gen-11\",\"p-draft-2031-gen-44\",\"p-draft-2032-gen-9\",\"p-draft-2033-gen-36\"],[\"DEN-christian-braun\",\"GSW-will-richard\",\"IND-tyrese-haliburton\",\"LAC-yanic-konan-niederhauser\",\"MIL-ousmane-dieng\",\"NYK-mohamed-diawara\",\"ORL-desmond-bane\",\"SAS-dylan-harper\",\"SAS-julian-champagnie\",\"SAS-stephon-castle\",\"SAS-victor-wembanyama\",\"p-draft-2030-gen-29\",\"p-draft-2031-gen-29\",\"p-draft-2031-gen-45\",\"p-draft-2032-gen-17\"],[\"BKN-dayron-sharpe\",\"UTA-ace-bailey\",\"UTA-keyonte-george\",\"p-draft-2027-gen-65\",\"p-draft-2027-pryce-sandfort\",\"p-draft-2028-gen-13\",\"p-draft-2029-gen-20\",\"p-draft-2030-gen-30\",\"p-draft-2030-gen-44\",\"p-draft-2030-gen-5\",\"p-draft-2031-gen-10\",\"p-draft-2031-gen-28\",\"p-draft-2032-gen-11\",\"p-draft-2033-gen-24\",\"p-draft-2033-gen-8\"]],\"shortfallUsd\":0,\"demands\":7}",
+    "{\"season\":2033,\"champion\":\"PHI\",\"opening\":{\"diagnostics\":{\"payrollDistPctCap\":{\"min\":97.1,\"p25\":103.6,\"median\":114.5,\"p75\":124.7,\"max\":141,\"mean\":115.2,\"teamsOverCap\":27,\"teamsBelowFloor\":0},\"byPhase\":{\"contender\":{\"teams\":15,\"overTaxTeams\":3,\"payrollMedianPctCap\":112,\"payrollMeanPctCap\":113.7},\"competitive\":{\"teams\":4,\"overTaxTeams\":4,\"payrollMedianPctCap\":137,\"payrollMeanPctCap\":133.4},\"rebuilding\":{\"teams\":11,\"overTaxTeams\":1,\"payrollMedianPctCap\":113.2,\"payrollMeanPctCap\":110.6}},\"salaryByBand\":{\"90+\":{\"n\":18,\"actualPerTeamPctCap\":13.6,\"expectedPerTeamPctCap\":13.9,\"actualVsExpected\":0.98},\"85-89\":{\"n\":53,\"actualPerTeamPctCap\":28.3,\"expectedPerTeamPctCap\":28.7,\"actualVsExpected\":0.984},\"81-84\":{\"n\":84,\"actualPerTeamPctCap\":31,\"expectedPerTeamPctCap\":31,\"actualVsExpected\":1.001},\"78-80\":{\"n\":93,\"actualPerTeamPctCap\":17.7,\"expectedPerTeamPctCap\":17.8,\"actualVsExpected\":0.994},\"75-77\":{\"n\":77,\"actualPerTeamPctCap\":7.5,\"expectedPerTeamPctCap\":9.4,\"actualVsExpected\":0.792},\"72-74\":{\"n\":45,\"actualPerTeamPctCap\":3.9,\"expectedPerTeamPctCap\":3.8,\"actualVsExpected\":1.023},\"<72\":{\"n\":80,\"actualPerTeamPctCap\":6,\"expectedPerTeamPctCap\":5.1,\"actualVsExpected\":1.195}},\"expiry\":{\"1\":{\"n\":67,\"n85Plus\":8,\"salarySharePct\":13},\"2\":{\"n\":232,\"n85Plus\":25,\"salarySharePct\":43.6},\"3\":{\"n\":107,\"n85Plus\":22,\"salarySharePct\":31.1},\"4\":{\"n\":44,\"n85Plus\":16,\"salarySharePct\":12.3},\"5+\":{\"n\":0,\"n85Plus\":0,\"salarySharePct\":0}},\"actualSalaryPerTeamPctCap\":107.9,\"expectedSalaryPerTeamPctCap\":109.6,\"actualVsExpected\":0.985,\"deadMoneyPerTeamPctCap\":7.3},\"n\":450,\"mean\":77.9,\"n85Plus\":71,\"n90Plus\":18,\"overTaxTeams\":8,\"payrollMedianPctCap\":114.5,\"payrollMeanPctCap\":115.2,\"taxLinePctCap\":121.5,\"generated\":{\"n\":213,\"mean\":76.5,\"n85\":21,\"n90\":1},\"real\":{\"n\":237,\"mean\":79.2,\"n85\":50,\"n90\":17},\"ageBands\":{\"u24\":{\"n\":152,\"mean\":75.2,\"n85\":9},\"a25_29\":{\"n\":124,\"mean\":81.9,\"n85\":37},\"a30_34\":{\"n\":129,\"mean\":79.5,\"n85\":22},\"a35p\":{\"n\":45,\"mean\":72,\"n85\":3}},\"freeAgentPool\":80,\"totalPlayers\":530},\"rosters\":[[\"ATL-dyson-daniels\",\"ATL-jalen-johnson\",\"ATL-kingston-flemings\",\"BOS-neemias-queta\",\"CHA-liam-mcneeley\",\"CHI-jalen-smith\",\"LAL-jaden-hardy\",\"MEM-cam-spencer\",\"UTA-jaxson-hayes\",\"p-draft-2027-jason-crowe-jr\",\"p-draft-2027-thomas-haugh\",\"p-draft-2028-gen-11\",\"p-draft-2030-gen-2\",\"p-draft-2031-gen-24\",\"p-draft-2034-gen-8\"],[\"ATL-aaron-wiggins\",\"BKN-ben-saraf\",\"PHX-dillon-brooks\",\"PHX-khaman-maluach\",\"p-draft-2028-gen-31\",\"p-draft-2030-gen-13\",\"p-draft-2030-gen-4\",\"p-draft-2030-gen-53\",\"p-draft-2031-gen-10\",\"p-draft-2032-gen-44\",\"p-draft-2032-gen-6\",\"p-draft-2032-gen-68\",\"p-draft-2033-gen-10\",\"p-draft-2034-gen-4\",\"p-draft-2034-gen-64\"],[\"BKN-egor-demin\",\"BOS-sam-hauser\",\"MEM-karim-lopez\",\"p-draft-2028-gen-2\",\"p-draft-2029-gen-2\",\"p-draft-2029-gen-37\",\"p-draft-2031-gen-11\",\"p-draft-2031-gen-8\",\"p-draft-2032-gen-21\",\"p-draft-2032-gen-9\",\"p-draft-2033-gen-17\",\"p-draft-2033-gen-3\",\"p-draft-2034-gen-3\",\"p-draft-2034-gen-31\",\"p-draft-2034-gen-9\"],[\"CHA-brandon-miller\",\"CHA-kon-knueppel\",\"CHA-moussa-diabate\",\"IND-johnny-furphy\",\"NOP-bryce-mcgowens\",\"OKC-bennett-stirtz\",\"OKC-thomas-sorber\",\"p-draft-2027-dash-daniels\",\"p-draft-2027-joseph-tugler\",\"p-draft-2028-gen-35\",\"p-draft-2029-gen-13\",\"p-draft-2030-gen-9\",\"p-draft-2031-gen-16\",\"p-draft-2031-gen-26\",\"p-draft-2033-gen-9\"],[\"ATL-henri-veesaar\",\"CHA-christian-anderson\",\"CHI-caleb-wilson\",\"CHI-matas-buzelis\",\"MEM-jaylen-wells\",\"MEM-zach-edey\",\"PHI-justin-edwards\",\"p-draft-2027-tyler-tanner\",\"p-draft-2030-gen-37\",\"p-draft-2031-gen-2\",\"p-draft-2032-gen-41\",\"p-draft-2033-gen-16\",\"p-draft-2033-gen-28\",\"p-draft-2034-gen-24\",\"p-draft-2034-gen-66\"],[\"CLE-evan-mobley\",\"MIL-bogoljub-markovic\",\"NOP-bennedict-mathurin\",\"NYK-jalen-brunson\",\"p-draft-2027-ivan-kharchenkov\",\"p-draft-2027-motiejus-krivas\",\"p-draft-2028-gen-12\",\"p-draft-2028-gen-42\",\"p-draft-2028-gen-48\",\"p-draft-2029-gen-27\",\"p-draft-2030-gen-10\",\"p-draft-2030-gen-23\",\"p-draft-2030-gen-41\",\"p-draft-2030-gen-44\",\"p-draft-2034-gen-16\"],[\"CHA-tidjane-salaun\",\"DEN-trevon-brazile\",\"DET-ausar-thompson\",\"DET-cade-cunningham\",\"DET-jalen-duren\",\"DET-ron-holland-ii\",\"HOU-tari-eason\",\"IND-jarace-walker\",\"LAL-jake-laravia\",\"MEM-isaiah-stewart\",\"POR-sidy-cissoko\",\"p-draft-2028-gen-22\",\"p-draft-2030-gen-15\",\"p-draft-2030-gen-18\",\"p-draft-2034-gen-21\"],[\"BKN-nolan-traore\",\"NOP-derik-queen\",\"SAS-carter-bryant\",\"p-draft-2027-austin-goosby\",\"p-draft-2027-colben-landrew\",\"p-draft-2028-gen-29\",\"p-draft-2028-gen-38\",\"p-draft-2030-gen-68\",\"p-draft-2031-gen-23\",\"p-draft-2031-gen-27\",\"p-draft-2031-gen-35\",\"p-draft-2032-gen-7\",\"p-draft-2033-gen-38\",\"p-draft-2034-gen-10\",\"p-draft-2034-gen-37\"],[\"DAL-dereck-lively-ii\",\"LAL-cameron-carr\",\"WAS-bilal-coulibaly\",\"p-draft-2027-braylon-mullins\",\"p-draft-2027-tyran-stokes\",\"p-draft-2028-gen-40\",\"p-draft-2028-gen-8\",\"p-draft-2029-gen-3\",\"p-draft-2030-gen-1\",\"p-draft-2030-gen-12\",\"p-draft-2030-gen-39\",\"p-draft-2034-gen-12\",\"p-draft-2034-gen-15\",\"p-draft-2034-gen-45\",\"p-draft-2034-gen-5\"],[\"ATL-mouhamed-gueye\",\"BKN-josh-minott\",\"BKN-mikel-brown-jr\",\"DET-daniss-jenkins\",\"DET-kevin-huerter\",\"MIL-kasparas-jakucionis\",\"MIL-kelel-ware\",\"UTA-brice-sensabaugh\",\"WAS-will-riley\",\"p-draft-2028-gen-5\",\"p-draft-2032-gen-5\",\"p-draft-2033-gen-35\",\"p-draft-2033-gen-51\",\"p-draft-2034-gen-50\",\"p-draft-2034-gen-68\"],[\"DAL-max-christie\",\"OKC-aday-mara\",\"p-draft-2027-caleb-holt\",\"p-draft-2027-jj-andrews\",\"p-draft-2027-miikka-muurinen\",\"p-draft-2029-gen-28\",\"p-draft-2029-gen-6\",\"p-draft-2031-gen-34\",\"p-draft-2031-gen-43\",\"p-draft-2031-gen-5\",\"p-draft-2032-gen-38\",\"p-draft-2032-gen-8\",\"p-draft-2033-gen-14\",\"p-draft-2034-gen-1\",\"p-draft-2034-gen-42\"],[\"BOS-devin-carter\",\"CHI-dailyn-swain\",\"MEM-gg-jackson\",\"ORL-franz-wagner\",\"ORL-jase-richardson\",\"ORL-paolo-banchero\",\"p-draft-2028-gen-32\",\"p-draft-2029-gen-1\",\"p-draft-2029-gen-39\",\"p-draft-2030-gen-32\",\"p-draft-2030-gen-6\",\"p-draft-2031-gen-49\",\"p-draft-2032-gen-36\",\"p-draft-2032-gen-4\",\"p-draft-2032-gen-59\"],[\"ATL-asa-newell\",\"BKN-dayron-sharpe\",\"CLE-tyrese-proctor\",\"DAL-santi-aldama\",\"HOU-amen-thompson\",\"MIA-bam-adebayo\",\"MIA-nikola-jovic\",\"MIA-ryan-conwell\",\"MIL-tyler-herro\",\"MIN-ayo-dosunmu\",\"MIN-jaylen-clark\",\"PHI-jaylen-brown\",\"PHI-tyrese-maxey\",\"PHI-vj-edgecombe\",\"p-draft-2031-gen-30\"],[\"BKN-drake-powell\",\"CHA-sion-james\",\"CHI-patrick-williams\",\"MEM-olivier-maxence-prosper\",\"NOP-trendon-watford\",\"OKC-isaiah-hartenstein\",\"ORL-wendell-carter-jr\",\"TOR-collin-murray-boyles\",\"TOR-immanuel-quickley\",\"TOR-jamal-shead\",\"TOR-scottie-barnes\",\"UTA-kyle-filipowski\",\"p-draft-2027-stefan-joksimovic\",\"p-draft-2028-gen-9\",\"p-draft-2031-gen-13\"],[\"ORL-noah-penda\",\"PHX-collin-gillespie\",\"PHX-jordan-goodwin\",\"SAC-precious-achiuwa\",\"TOR-jamison-battle\",\"WAS-aj-dybantsa\",\"WAS-alex-sarr\",\"WAS-kyshawn-george\",\"p-draft-2029-gen-15\",\"p-draft-2030-gen-25\",\"p-draft-2032-gen-13\",\"p-draft-2032-gen-20\",\"p-draft-2033-gen-37\",\"p-draft-2033-gen-4\",\"p-draft-2034-gen-26\"],[\"DAL-cooper-flagg\",\"PHX-koa-peat\",\"WAS-tre-johnson\",\"p-draft-2027-dame-sarr\",\"p-draft-2027-gen-62\",\"p-draft-2027-na-jai-hines\",\"p-draft-2030-gen-34\",\"p-draft-2030-gen-7\",\"p-draft-2030-gen-8\",\"p-draft-2031-gen-31\",\"p-draft-2032-gen-10\",\"p-draft-2032-gen-42\",\"p-draft-2033-gen-6\",\"p-draft-2034-gen-44\",\"p-draft-2034-gen-6\"],[\"BKN-noah-clowney\",\"BOS-luka-garza\",\"CHI-leonard-miller\",\"CLE-peyton-watson\",\"DEN-jamal-murray\",\"DEN-nikola-jokic\",\"LAC-darius-garland\",\"OKC-jared-mccain\",\"PHI-labaron-philon-jr\",\"TOR-jakobe-walter\",\"p-draft-2027-jeremy-fears-jr\",\"p-draft-2028-gen-3\",\"p-draft-2029-gen-36\",\"p-draft-2034-gen-57\",\"p-draft-2034-gen-65\"],[\"BKN-joshua-jefferson\",\"BOS-payton-pritchard\",\"CHI-isaac-okoro\",\"CHI-jordan-hawkins\",\"CHI-tre-jones\",\"MIL-brayden-burries\",\"MIL-ryan-rollins\",\"MIN-anthony-edwards\",\"NOP-trey-murphy-iii\",\"OKC-shai-gilgeous-alexander\",\"PHX-mark-williams\",\"p-draft-2027-pryce-sandfort\",\"p-draft-2028-gen-21\",\"p-draft-2033-gen-22\",\"p-draft-2034-gen-63\"],[\"CHA-hannes-steinbach\",\"CLE-naeqwan-tomlin\",\"DEN-marvin-bagley-iii\",\"DET-chaz-lanier\",\"HOU-alperen-sengun\",\"POR-micah-potter\",\"p-draft-2027-jordan-smith-jr\",\"p-draft-2027-miles-sadler\",\"p-draft-2028-gen-19\",\"p-draft-2031-gen-46\",\"p-draft-2033-gen-1\",\"p-draft-2034-gen-13\",\"p-draft-2034-gen-47\",\"p-draft-2034-gen-67\",\"p-draft-2034-gen-7\"],[\"LAC-keaton-wagler\",\"MEM-kris-murray\",\"NOP-karlo-matkovic\",\"UTA-isaiah-collier\",\"p-draft-2027-davis-fogle\",\"p-draft-2028-gen-14\",\"p-draft-2028-gen-23\",\"p-draft-2028-gen-4\",\"p-draft-2030-gen-3\",\"p-draft-2030-gen-30\",\"p-draft-2031-gen-7\",\"p-draft-2033-gen-36\",\"p-draft-2034-gen-11\",\"p-draft-2034-gen-23\",\"p-draft-2034-gen-43\"],[\"ATL-onyeka-okongwu\",\"ATL-zuby-ejiofor\",\"DAL-zaccharie-risacher\",\"HOU-reed-sheppard\",\"LAL-austin-reaves\",\"LAL-luka-doncic\",\"LAL-walker-kessler\",\"LAL-ziaire-williams\",\"MEM-taylor-hendricks\",\"OKC-nikola-topic\",\"PHI-jabari-walker\",\"POR-scoot-henderson\",\"p-draft-2027-adonis-ratliff\",\"p-draft-2027-quentin-coleman\",\"p-draft-2031-gen-1\"],[\"CLE-khalifa-diop\",\"GSW-charles-bassey\",\"LAL-bronny-james\",\"MEM-cameron-boozer\",\"NOP-jordan-poole\",\"NYK-jose-alvarado\",\"SAS-jayden-quaintance\",\"p-draft-2027-matas-vokietaitis\",\"p-draft-2029-gen-5\",\"p-draft-2031-gen-33\",\"p-draft-2032-gen-29\",\"p-draft-2033-gen-12\",\"p-draft-2033-gen-2\",\"p-draft-2033-gen-5\",\"p-draft-2034-gen-2\"],[\"ATL-nickeil-alexander-walker\",\"BKN-michael-porter-jr\",\"CHA-naz-reid\",\"DEN-cam-whitmore\",\"MIN-jaden-mcdaniels\",\"MIN-joan-beringer\",\"MIN-lamelo-ball\",\"NYK-og-anunoby\",\"ORL-desmond-bane\",\"POR-shaedon-sharpe\",\"TOR-allen-graves\",\"UTA-darryn-peterson\",\"WAS-justin-champagnie\",\"p-draft-2030-gen-19\",\"p-draft-2030-gen-31\"],[\"CLE-jaylon-tyson\",\"CLE-meleek-thomas\",\"DET-paul-reed\",\"GL-caleb-love\",\"GSW-moses-moody\",\"GSW-yaxel-lendeborg\",\"NOP-jalen-green\",\"NOP-yves-missi\",\"NOP-zion-williamson\",\"PHX-oso-ighodaro\",\"WAS-bub-carrington\",\"p-draft-2027-amari-allen\",\"p-draft-2027-obinna-ekezie-jr\",\"p-draft-2031-gen-18\",\"p-draft-2032-gen-35\"],[\"BKN-danny-wolf\",\"BOS-jayson-tatum\",\"GSW-will-richard\",\"IND-obi-toppin\",\"LAC-gradey-dick\",\"LAC-isaiah-jackson\",\"LAL-quentin-grimes\",\"MIN-cody-williams\",\"MIN-jonathan-kuminga\",\"OKC-chet-holmgren\",\"OKC-jalen-williams\",\"ORL-anthony-black\",\"PHI-dominick-barlow\",\"PHX-devin-booker\",\"UTA-jaren-jackson-jr\"],[\"ATL-luguentz-dort\",\"BOS-chris-cenac-jr\",\"CHA-grant-williams\",\"GSW-deanthony-melton\",\"LAC-rui-hachimura\",\"MEM-cedric-coward\",\"MIL-nate-ament\",\"MIN-donte-divincenzo\",\"SAS-deaaron-fox\",\"p-draft-2027-gen-69\",\"p-draft-2028-gen-10\",\"p-draft-2031-gen-3\",\"p-draft-2031-gen-6\",\"p-draft-2032-gen-12\",\"p-draft-2032-gen-40\"],[\"BOS-jordan-walsh\",\"CHA-coby-white\",\"DAL-morez-johnson-jr\",\"GSW-brandon-williams\",\"HOU-jabari-smith-jr\",\"MEM-ty-jerome\",\"PHI-adem-bona\",\"POR-deni-avdija\",\"POR-donovan-clingan\",\"POR-toumani-camara\",\"WAS-trae-young\",\"p-draft-2027-bruce-branch-iii\",\"p-draft-2028-gen-7\",\"p-draft-2030-gen-14\",\"p-draft-2032-gen-25\"],[\"DEN-julian-strawther\",\"DET-ebuka-okorie\",\"MIA-pelle-larsson\",\"NYK-pacome-dadiet\",\"OKC-cason-wallace\",\"OKC-nique-clifford\",\"SAC-darius-acuff-jr\",\"p-draft-2027-sayon-keita\",\"p-draft-2028-gen-1\",\"p-draft-2029-gen-9\",\"p-draft-2030-gen-11\",\"p-draft-2031-gen-44\",\"p-draft-2033-gen-42\",\"p-draft-2034-gen-30\",\"p-draft-2034-gen-52\"],[\"DAL-sergio-de-larrea\",\"GSW-gui-santos\",\"IND-tyrese-haliburton\",\"LAC-yanic-konan-niederhauser\",\"MIL-jaime-jaquez-jr\",\"MIL-ousmane-dieng\",\"NYK-mohamed-diawara\",\"ORL-tristan-da-silva\",\"PHX-ryan-dunn\",\"SAS-dylan-harper\",\"SAS-stephon-castle\",\"SAS-victor-wembanyama\",\"p-draft-2029-gen-23\",\"p-draft-2030-gen-29\",\"p-draft-2031-gen-29\"],[\"BKN-terance-mann\",\"DEN-aaron-gordon\",\"UTA-ace-bailey\",\"UTA-keyonte-george\",\"p-draft-2027-gen-65\",\"p-draft-2028-gen-6\",\"p-draft-2028-gen-70\",\"p-draft-2030-gen-5\",\"p-draft-2031-gen-28\",\"p-draft-2032-gen-11\",\"p-draft-2033-gen-24\",\"p-draft-2033-gen-8\",\"p-draft-2034-gen-14\",\"p-draft-2034-gen-20\",\"p-draft-2034-gen-27\"]],\"shortfallUsd\":0,\"demands\":5}"
+  ]
+}
